@@ -7,24 +7,24 @@
       "category": "vocabulary",
       "pairs": [
         [
-          "integración",
-          "integration"
+          "el arancel",
+          "tariff, customs duty"
         ],
         [
-          "Mercosur",
-          "Mercosur"
+          "la confederación",
+          "confederation"
         ],
         [
-          "Comunidad Andina",
-          "Andean Community"
+          "el tribunal",
+          "court"
         ],
         [
-          "comercio",
-          "trade"
+          "la cumbre",
+          "summit"
         ],
         [
-          "desarrollo",
-          "development"
+          "el gasoducto",
+          "gas pipeline"
         ]
       ],
       "teaches": [
@@ -34,63 +34,61 @@
     {
       "id": "b1-integracionregional-consolidation.ex02",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué afirmación encaja mejor con el tema?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "A raíz de los acuerdos regionales, algunos países han reducido obstáculos que antes dificultaban el comercio.",
-        "La integración elimina automáticamente todas las diferencias económicas.",
-        "Los países dejan de tener intereses nacionales."
+        "Los gobiernos proponen una confederación para que los países sean más fuertes.",
+        "Los gobiernos proponen una confederación para que los países son más fuertes.",
+        "Los gobiernos proponen una confederación para los países sean más fuertes."
       ],
       "correct": 0,
       "teaches": [
-        "b1-regional-integration-vocab"
-      ]
+        "subjuntivo-de-finalidad-para-que"
+      ],
+      "distractor_skills": {
+        "1": "present-tense"
+      }
     },
     {
       "id": "b1-integracionregional-consolidation.ex03",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Una palabra clave de este tema es _____.",
-      "hint": "Southern Common Market",
-      "answer": "Mercosur",
+      "category": "grammar",
+      "sentence": "Después de 1976, Chile _____ de participar en el Pacto Andino.",
+      "answer": "dejó",
+      "english": "After 1976, Chile stopped taking part in the Andean Pact.",
       "teaches": [
-        "b1-regional-integration-vocab"
-      ],
-      "english": "A key word in this topic is the name of the Southern Common Market bloc."
+        "dejar-de-infinitivo"
+      ]
     },
     {
       "id": "b1-integracionregional-consolidation.ex04",
       "type": "sentence-builder",
       "category": "grammar",
       "tiles": [
-        "Se",
-        "han",
-        "creado",
-        "mecanismos",
-        "para",
-        "facilitar",
-        "la",
-        "circulación",
+        "En",
+        "1985",
+        "se",
+        "firmó",
+        "una",
+        "declaración",
         "entre",
-        "los",
-        "países",
-        "miembros."
+        "Argentina",
+        "y",
+        "Brasil."
       ],
       "solution": [
-        "Se",
-        "han",
-        "creado",
-        "mecanismos",
-        "para",
-        "facilitar",
-        "la",
-        "circulación",
+        "En",
+        "1985",
+        "se",
+        "firmó",
+        "una",
+        "declaración",
         "entre",
-        "los",
-        "países",
-        "miembros."
+        "Argentina",
+        "y",
+        "Brasil."
       ],
-      "english": "Mechanisms have been created to facilitate movement among member countries.",
+      "english": "In 1985 a declaration was signed between Argentina and Brazil.",
       "teaches": [
         "pasiva-refleja"
       ]
@@ -100,9 +98,9 @@
       "type": "sentence-order",
       "category": "grammar",
       "sentences": [
-        "Primero, los países ampliaron la cooperación buscando mejorar la infraestructura regional.",
-        "Después, los gobiernos negociaron nuevos acuerdos intentando atraer más inversión.",
-        "Finalmente, el comercio fue creciendo mientras las empresas aprovechaban nuevas oportunidades regionales."
+        "En 1991, a raíz del Tratado de Asunción, nació el Mercosur.",
+        "En 1994, debido al TLCAN, los aranceles bajaron entre México, Estados Unidos y Canadá.",
+        "En 2005, a raíz de la cumbre de Mar del Plata, el ALCA no se concretó."
       ],
       "solution": [
         0,
@@ -110,33 +108,37 @@
         2
       ],
       "teaches": [
-        "ordering-markers"
+        "formal-cause-connectors"
       ]
     },
     {
       "id": "b1-integracionregional-consolidation.ex06",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué afirmación encaja mejor con el tema?",
+      "category": "grammar",
+      "question": "Which sentence expresses a contrast?",
       "options": [
-        "A lo largo de las décadas, la integración ha creado oportunidades, aunque persistan diferencias económicas importantes.",
-        "La integración elimina automáticamente todas las diferencias económicas.",
-        "Los países dejan de tener intereses nacionales."
+        "El Mercosur existe desde 1991; por eso, no todos los socios pesan igual.",
+        "El Mercosur existe desde 1991; además, no todos los socios pesan igual.",
+        "El Mercosur existe desde 1991; sin embargo, no todos los socios pesan igual."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b1-regional-integration-vocab"
-      ]
+        "contrast-concession-connectors"
+      ],
+      "distractor_skills": {
+        "0": "porque-y-por-eso",
+        "1": "ordering-markers"
+      }
     },
     {
       "id": "b1-integracionregional-consolidation.ex07",
       "type": "listening-choice",
       "category": "listening",
-      "sentence": "A lo largo del proceso, los gobiernos han intentado coordinar políticas que afectan a varios países.",
+      "sentence": "En 1980 la ALALC fue reemplazada por la ALADI.",
       "options": [
-        "Throughout the process, governments have tried to coordinate policies that affect several countries.",
-        "During the trade negotiations, national leaders refused to discuss agreements that covered foreign customs.",
-        "Across the entire region, individual states dismantled border agreements that promoted economic ties."
+        "In 1980, the ALALC was replaced by the ALADI.",
+        "In 1960, the ALALC was replaced by the ALADI.",
+        "In 1980, the ALADI was replaced by the ALALC."
       ],
       "correct": 0,
       "teaches": [
@@ -147,13 +149,13 @@
       "id": "b1-integracionregional-consolidation.ex08",
       "type": "listening-choice",
       "category": "listening",
-      "sentence": "Se busca reducir obstáculos en las fronteras, aunque todavía existen diferencias entre los países.",
+      "sentence": "Los gobiernos de Argentina, Brasil, Uruguay, Paraguay y Venezuela se opusieron al proyecto.",
       "options": [
-        "Efforts are made to reduce obstacles at borders, although differences between countries still exist.",
-        "Border tariffs were raised to prevent smuggling, while regional leaders cancelled cross-border trade summits.",
-        "Customs procedures were harmonized immediately, so economic disparities between member states vanished."
+        "The governments of Argentina, Brazil, Uruguay, Paraguay and Venezuela supported the project.",
+        "The governments of Argentina, Brazil, Uruguay, Paraguay and Venezuela opposed the project.",
+        "The governments of Argentina, Brazil, Uruguay, Paraguay and Mexico opposed the project."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "b1-regional-integration-vocab"
       ]
@@ -162,13 +164,13 @@
       "id": "b1-integracionregional-consolidation.ex09",
       "type": "listening-choice",
       "category": "listening",
-      "sentence": "La cooperación regional puede favorecer el desarrollo, pero no garantiza por sí sola una reducción de la desigualdad.",
+      "sentence": "Los cuatro países cobran el mismo arancel a los productos de otros países.",
       "options": [
-        "Regional cooperation can support development, but by itself it does not guarantee a reduction in inequality.",
-        "Economic integration always ensures social equality and automatically eliminates poverty across border regions.",
-        "Bilateral commercial treaties focus exclusively on industrial subsidies without generating job opportunities."
+        "The four countries charge the same tariff on products from each other.",
+        "The four countries charge a different tariff on products from other countries.",
+        "The four countries charge the same tariff on products from other countries."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "b1-regional-integration-vocab"
       ]
@@ -182,20 +184,20 @@
       ],
       "prompt": [
         {
-          "speaker": "A",
-          "text": "El acuerdo fue firmado para facilitar el comercio entre los países miembros."
+          "speaker": "Meg",
+          "text": "¿Qué países firmaron el Acuerdo de Cartagena en 1969?"
         },
         {
-          "speaker": "B",
+          "speaker": "Carlos",
           "text": "_____"
         }
       ],
       "options": [
-        "Algunos aranceles fueron reducidos mediante decisiones que buscaban ampliar el mercado común.",
-        "No hubo ningún cambio en la región.",
-        "Todos los países vivieron exactamente el mismo proceso."
+        "Cinco países: Bolivia, Colombia, Chile, Ecuador y Venezuela.",
+        "Cinco países: Bolivia, Colombia, Chile, Ecuador y Perú.",
+        "Cuatro países: Argentina, Brasil, Paraguay y Uruguay."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-integracionregional-consolidation.ex11",
@@ -206,18 +208,18 @@
       ],
       "prompt": [
         {
-          "speaker": "A",
-          "text": "Los países ampliaron la cooperación buscando mejorar la infraestructura regional."
+          "speaker": "Meg",
+          "text": "¿Qué quería formar la ALALC en 1960?"
         },
         {
-          "speaker": "B",
+          "speaker": "Carlos",
           "text": "_____"
         }
       ],
       "options": [
-        "Los gobiernos negociaron nuevos acuerdos intentando atraer más inversión.",
-        "No hubo ningún cambio en la región.",
-        "Todos los países vivieron exactamente el mismo proceso."
+        "Quería formar una zona de libre comercio, pero avanzó poco.",
+        "Quería formar una zona de libre comercio, y avanzó mucho.",
+        "Quería formar una moneda común, pero avanzó poco."
       ],
       "correct": 0
     },
@@ -230,20 +232,20 @@
       ],
       "prompt": [
         {
-          "speaker": "A",
-          "text": "A lo largo de las décadas, la integración ha creado oportunidades, aunque persistan diferencias económicas importantes."
+          "speaker": "Meg",
+          "text": "¿Qué propuso Estados Unidos en la cumbre de Miami?"
         },
         {
-          "speaker": "B",
+          "speaker": "Carlos",
           "text": "_____"
         }
       ],
       "options": [
-        "La cooperación regional puede favorecer el desarrollo, pero no garantiza por sí sola una reducción de la desigualdad.",
-        "Los acuerdos comerciales eliminaron de inmediato la pobreza y aseguraron salarios idénticos en todos los sectores.",
-        "La apertura económica impidió que las empresas locales comerciaran con países situados fuera del continente americano."
+        "Una zona de libre comercio desde México hasta Tierra del Fuego.",
+        "Una zona de libre comercio solo entre México y Canadá.",
+        "Una zona de libre comercio desde Alaska hasta Tierra del Fuego."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-integracionregional-consolidation.ex13",
@@ -254,8 +256,8 @@
       ],
       "template": [
         {
-          "prompt": "Explica brevemente integración regional y menciona una oportunidad o dificultad.",
-          "answer": "A raíz de los acuerdos regionales, algunos países han reducido obstáculos que antes dificultaban el comercio. Como consecuencia de la cooperación, se han creado mecanismos que facilitan determinadas relaciones económicas."
+          "prompt": "Write one sentence saying that the Treaty of Asunción was signed on 26 March 1991.",
+          "answer": "El 26 de marzo de 1991 se firmó el Tratado de Asunción."
         }
       ]
     },
@@ -268,8 +270,8 @@
       ],
       "template": [
         {
-          "prompt": "Explica brevemente integración del Cono Sur y menciona una oportunidad o dificultad.",
-          "answer": "El acuerdo fue firmado para facilitar el comercio entre los países miembros. Las relaciones comerciales fueron modificadas después de que se establecieran nuevas reglas."
+          "prompt": "Write one sentence saying that Venezuela stopped being a member of the Andean Community in 2006.",
+          "answer": "En 2006, Venezuela dejó de ser miembro de la Comunidad Andina."
         }
       ]
     }
