@@ -2446,3 +2446,14 @@ drafted by Antigravity from `notes/README.md`; read those notes as part of the u
 - A wrong option can be a form many speakers accept (*se vigilaban a los periodistas*); and a lesson
   whose skill is impersonal *se* drills passive *se* agreement: read each grammar item's tag against
   what a wrong answer shows.
+
+### 2026-11-26 → 2026-12-01: ES B1 latam Units 31–36 and the track's level checklist
+
+- **Track done:** 36 units rewritten over 6 batches, ~105–155k tokens a unit, every text new, 216/216
+  lessons walked. Rolling starts kept both slots busy; usage-limit stops (three, plus restarts) cost
+  waiting time but no work, because each worktree's diff was saved before resuming.
+- **The reviewer's notes were the main source of grammar errors**, not the agents: *pidió que
+  protegiera* (B1 Unit 38) and *volvió a* + infinitive (B2) both came from the notes. Check every
+  example in the notes against the knowledge sheet before launch.
+- **Scripted in this pass:** `latam_unit_notes.py`, `check_past_subjunctive.py`,
+  `fix_vocab_slug_alias.py`, `unmet-words.js --challenges`.

@@ -46,6 +46,9 @@ def hits(text):
         if w in NOT or not (FORM.match(w) or w in ("fuera", "fueran", "hubiera", "hubieran")):
             continue
         before = words[max(0, i - 4):i]
+        # *fuera* is also the adverb ("dejaba fuera", "de fuera"): count it only right after *que*
+        if w in ("fuera", "fueran") and "que" not in words[max(0, i - 2):i]:
+            continue
         if "que" in before and "si" not in words[max(0, i - 6):i]:
             yield w
 
