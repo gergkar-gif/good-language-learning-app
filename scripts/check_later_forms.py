@@ -38,9 +38,11 @@ PATTERNS = {
     "ser-passive": [r"\b(?:fue|fueron|es|son|era|eran|será|serán|sido)\s+\w+(?:ad|id)[oa]s?\s+por\b"],
     "subjunctive-influence": [r"\b(?:pid\w*|pide\w*|pedir|recomiend\w*|aconsej\w*|exig\w*|ayud\w*\s+a|permit\w*|prohíb\w*)\s+que\b"],
     "subjuntivo-de-finalidad-para-que": [r"\bpara\s+que\b"],
-    "giving-opinions": [r"\b(?:creo|cree|creen|creemos)\s+que\b", r"\bme\s+parece\s+que\b"],
+    "giving-opinions": [r"\b(?:creo|creemos)\s+que\b", r"\bme\s+parece\s+que\b"],
     "opinion-verbs-mood": [r"\bno\s+(?:creo|cree|creen|creemos)\s+que\b"],
-    "superlatives": [r"\b(?:el|la|los|las)\s+(?:\w+\s+)?(?:más|menos)\s+\w+\s+(?:de|del)\b", r"\b\w+ísim[oa]s?\b"],
+    "superlatives": [r"\b(?:el|la|los|las)\s+(?:\w+\s+)?(?:más|menos)\s+\w+\s+(?:de|del)\b", r"\b\w+ísim[oa]s?\b",
+                     r"\b(?:el|la|los|las)\s+(?:mejor|peor)(?:es)?\b", r"\b(?:el|la|los|las)\s+\w+\s+más\s+\w+\s+(?:del|de\s+(?:españa|europa|todos|todas|la|el))\b"],
+    "sino-vs-pero": [r"\bsino\b"],
     "habitos-soler": [r"\b(?:suel\w+|soler|solía\w*)\b"],
     "futuro-perfecto": [r"\bhabr(?:á|án|é|emos)\s+\w+(?:ad|id)o\b"],
     "verbs-of-change": [r"\b(?:se\s+convirti\w+|se\s+convierte\w*|se\s+volvi\w+|llegó\s+a\s+ser)\b"],
@@ -54,6 +56,25 @@ PATTERNS = {
     "subjunctive-doubt": [r"\b(?:quizás?|tal\s+vez|dud\w+\s+que|es\s+posible\s+que|es\s+probable\s+que)\b"],
     "pasiva-refleja": [r"\bse\s+(?:aprob\w+|eligen?|elegía|vota\w*|firm\w+|public\w+|celebr\w+|habla\w*|reparten?|repartía|crea\w*|cre[óa]|nombr\w+|convoc\w+|constru\w+|llam\w+|conoce\w*|conoci\w+|usa\w*|usó|paga\w*|pagó)\b"],
 }
+
+
+# indirect questions (*decide si…*, A2 `preguntas-indirectas`) and *estar de acuerdo con* are met
+INDIRECT = re.compile(r"(?:decid\w*|decide\w*|sab\w*|sé|pregunt\w*|ver|comprob\w*|comprueb\w*|dec\w+|dic\w+|qué|dud\w*)\s+$")
+ACUERDO = re.compile(r"(?:est\w+|no)\s+$")
+
+
+def false_positive(slug, low, m):
+    before = low[max(0, m.start() - 30):m.start()]
+    if slug == "si-clauses":
+        after = low[m.end():m.end() + 40]
+        # an indirect question, the word named on a screen (*si*), or a blank for the verb (a fill-blank
+        # or choice item on si + imperfect subjunctive)
+        if INDIRECT.search(before) or low[m.start() - 1:m.start()] == "*" or re.match(r"(?:\s+\w+){0,3}\s+_{2,}", after) \
+                or low.strip() == "si":
+            return True
+    if slug == "prepositional-phrases" and m.group(0).startswith("de acuerdo") and ACUERDO.search(before):
+        return True
+    return False
 
 
 def strings(x, key=None):
@@ -122,6 +143,8 @@ def main():
                 for slug, n in later.items():
                     for p in PATTERNS[slug]:
                         for m in re.finditer(p, low):
+                            if false_positive(slug, low, m):
+                                continue
                             found += 1
                             a, b = max(0, m.start() - 50), m.end() + 50
                             print(f"{f.relative_to(ROOT) if f.is_relative_to(ROOT) else f}  {slug} (B1 Unit {n})  | …{s[a:b]}…")
