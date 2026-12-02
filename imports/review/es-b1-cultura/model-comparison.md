@@ -22,7 +22,7 @@ template, same notes format, three units per agent, two agents, same reviewer pr
 | 7–12 | A Sonnet | 7–9 | 492,764 (~164k) | 28 | 0/0, 0/2, 0/0 | 0 | 0 / 1 (*para que* after past) / 6 / 0 / 2 |
 | 7–12 | B Sonnet | 10–12 | 458,566 (~153k) | 29 | 0/0, 0/0, 0/0 | 0 | 0 / 1 (*en que*) / 1 / 1 / 0 |
 | 13–18 | A Sonnet | 13–15 | (pending) | | | | |
-| 13–18 | B Sonnet | 16–18 | (pending) | | | | |
+| 13–18 | B Sonnet | 16–18 | 366,147 (~122k; resumed, the first run stopped before any edit) | 22 | 0/0, 0/0, 0/0 | 0 | 0 / 0 / 1 (fair-trial wording) / 0 / 0; texts 202–214 words (all ≥ 200, below the 220 target) |
 
 Batch 1–6 is left out: both agents were stopped by the usage limit and the brief lacked the later-forms check.
 
@@ -31,7 +31,7 @@ Batch 1–6 is left out: both agents were stopped by the usage limit and the bri
 | Batch | Agent | Units | tokens (per unit) | minutes | errors / suspects on return | later-form hits | reviewer edits |
 |---|---|---|---|---|---|---|---|
 | 19–24 | A Opus low | 19–21 | | | | | |
-| 19–24 | B Opus low | 22–24 | | | | | |
+| 19–24 | B Opus low | 22–24 | (running; started ~14:40 UTC) | | | | |
 
 Caveat: units differ (19–21 regions and municipalities, 22–24 history and literature: history is the
 heaviest for facts), so the comparison is indicative, not controlled. Token counts are not cost: Opus
