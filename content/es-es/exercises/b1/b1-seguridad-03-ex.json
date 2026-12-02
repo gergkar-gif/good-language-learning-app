@@ -3,105 +3,158 @@
   "exercises": [
     {
       "id": "b1-seguridad-03.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué cuerpo policial vigila el tráfico en las carreteras interurbanas y garantiza la seguridad en el medio rural de la mayor parte de España?",
-      "options": [
-        "La Guardia Civil",
-        "La Policía Local",
-        "El Cuerpo de Bomberos",
-        "El Tribunal Supremo"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "militar",
+          "military"
+        ],
+        [
+          "rural",
+          "rural"
+        ],
+        [
+          "el cuartel",
+          "barracks"
+        ],
+        [
+          "la carretera",
+          "road"
+        ],
+        [
+          "el aeropuerto",
+          "airport"
+        ],
+        [
+          "la frontera",
+          "border"
+        ],
+        [
+          "el puerto",
+          "port"
+        ],
+        [
+          "el arma",
+          "weapon"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-armed-forces-security-vocab"
+      ]
     },
     {
       "id": "b1-seguridad-03.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿De qué dos ministerios depende la Guardia Civil según sus funciones?",
+      "question": "When was the Guardia Civil founded, according to the text?",
       "options": [
-        "Del Ministerio del Interior y del Ministerio de Defensa",
-        "Del Ministerio de Justicia y del Ministerio de Cultura",
-        "Del Ministerio de Sanidad y del Ministerio de Trabajo",
-        "Únicamente del Ayuntamiento"
+        "En 1844.",
+        "En 1988.",
+        "En 2001."
       ],
       "correct": 0
     },
     {
       "id": "b1-seguridad-03.ex03",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La Guardia Civil es un instituto armado de naturaleza ___.",
-      "answer": "militar",
-      "english": "The Civil Guard is an armed institute of a military nature.",
-      "teaches": [
-        "b1-armed-forces-security-vocab"
-      ]
+      "type": "multiple-choice",
+      "category": "reading",
+      "question": "What does the SEPRONA do, according to the text?",
+      "options": [
+        "Protege el medio ambiente.",
+        "Controla el tráfico en las ciudades.",
+        "Hace el pasaporte de los españoles."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-seguridad-03.ex04",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El ___ es el servicio de la Guardia Civil encargado de proteger la naturaleza y el medio ambiente.",
-      "answer": "SEPRONA",
-      "english": "SEPRONA is the service of the Civil Guard in charge of protecting nature and the environment.",
+      "category": "grammar",
+      "sentence": "La Guardia Civil es un cuerpo de policía; ___, tiene naturaleza militar.",
+      "answers": [
+        "sin embargo",
+        "no obstante"
+      ],
       "teaches": [
-        "b1-armed-forces-security-vocab"
-      ]
+        "contrast-concession-connectors"
+      ],
+      "english": "The Guardia Civil is a police force; however, it has a military nature."
     },
     {
       "id": "b1-seguridad-03.ex05",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "La",
-        "Guardia",
-        "Civil",
-        "garantiza",
-        "la",
-        "seguridad",
-        "en",
-        "el",
-        "medio",
-        "rural."
+      "type": "multiple-choice",
+      "category": "grammar",
+      "question": "Which sentence joins the two ideas correctly?",
+      "options": [
+        "La Guardia Civil es un cuerpo de policía; sin embargo, tiene naturaleza militar.",
+        "La Guardia Civil es un cuerpo de policía; por eso, tiene naturaleza militar.",
+        "La Guardia Civil es un cuerpo de policía porque tiene naturaleza militar."
       ],
-      "solution": [
-        "La",
-        "Guardia",
-        "Civil",
-        "garantiza",
-        "la",
-        "seguridad",
-        "en",
-        "el",
-        "medio",
-        "rural."
-      ],
-      "english": "The Civil Guard guarantees security in rural areas.",
+      "correct": 0,
       "teaches": [
-        "b1-armed-forces-security-vocab"
-      ]
+        "contrast-concession-connectors"
+      ],
+      "distractor_skills": {
+        "1": "porque-y-por-eso",
+        "2": "porque-y-por-eso"
+      }
     },
     {
       "id": "b1-seguridad-03.ex06",
-      "type": "dictation",
-      "category": "listening",
-      "sentence": "La Guardia Civil vigila el tráfico en las carreteras interurbanas.",
-      "english": "The Civil Guard monitors traffic on interurban highways.",
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "Trabaja",
+        "sobre",
+        "todo",
+        "en",
+        "zonas",
+        "rurales;",
+        "sin",
+        "embargo,",
+        "también",
+        "vigila",
+        "las",
+        "costas."
+      ],
+      "solution": [
+        "Trabaja",
+        "sobre",
+        "todo",
+        "en",
+        "zonas",
+        "rurales;",
+        "sin",
+        "embargo,",
+        "también",
+        "vigila",
+        "las",
+        "costas."
+      ],
+      "english": "It works mainly in rural areas; however, it also watches the coasts.",
       "teaches": [
-        "b1-armed-forces-security-vocab"
+        "contrast-concession-connectors"
       ]
     },
     {
       "id": "b1-seguridad-03.ex07",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué cuerpo tiene la competencia exclusiva en España sobre el control de licencias de armas y explosivos y el resguardo fiscal en aduanas?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Quién controla las armas en España?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "La Guardia Civil",
-        "La Policía Local",
-        "Protección Civil",
-        "La Cruz Roja"
+        "La Guardia Civil controla las armas.",
+        "La Policía Nacional controla las armas.",
+        "La Armada controla las armas."
       ],
       "correct": 0
     },
@@ -109,45 +162,22 @@
       "id": "b1-seguridad-03.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "En puertos y aeropuertos, la Guardia Civil ejerce el resguardo ___ del Estado contra el contrabando.",
-      "answer": "fiscal",
-      "english": "In ports and airports, the Civil Guard exercises the State's fiscal guard against smuggling.",
+      "sentence": "La Guardia Civil controla el tráfico en las ___ interurbanas.",
+      "answer": "carreteras",
       "teaches": [
         "b1-armed-forces-security-vocab"
-      ]
+      ],
+      "english": "The Guardia Civil controls traffic on interurban roads."
     },
     {
       "id": "b1-seguridad-03.ex09",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "El",
-        "SEPRONA",
-        "protege",
-        "los",
-        "bosques",
-        "y",
-        "persigue",
-        "los",
-        "delitos",
-        "ecológicos."
-      ],
-      "solution": [
-        "El",
-        "SEPRONA",
-        "protege",
-        "los",
-        "bosques",
-        "y",
-        "persigue",
-        "los",
-        "delitos",
-        "ecológicos."
-      ],
-      "english": "SEPRONA protects forests and prosecutes environmental crimes.",
+      "type": "dictation",
+      "category": "listening",
+      "sentence": "La Guardia Civil se fundó en 1844.",
       "teaches": [
         "b1-armed-forces-security-vocab"
-      ]
+      ],
+      "english": "The Guardia Civil was founded in 1844."
     }
   ]
 }

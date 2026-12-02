@@ -3,16 +3,42 @@
   "exercises": [
     {
       "id": "b1-seguridad-04.ex01",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Cómo se llama la policía autonómica del País Vasco?",
-      "options": [
-        "Ertzaintza",
-        "Mossos d'Esquadra",
-        "Policía Foral",
-        "Guardia Urbana"
+      "pairs": [
+        [
+          "los Mossos d'Esquadra",
+          "the police of Catalonia"
+        ],
+        [
+          "la Ertzaintza",
+          "the police of the Basque Country"
+        ],
+        [
+          "la Policía Foral",
+          "the police of Navarre"
+        ],
+        [
+          "la Policía Canaria",
+          "the police of the Canary Islands"
+        ],
+        [
+          "propio",
+          "own"
+        ],
+        [
+          "la ordenanza",
+          "local rule"
+        ],
+        [
+          "aparcar",
+          "to park"
+        ],
+        [
+          "la multa",
+          "fine"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-armed-forces-security-vocab"
       ]
@@ -20,94 +46,121 @@
     {
       "id": "b1-seguridad-04.ex02",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama la policía autonómica de Cataluña?",
+      "category": "reading",
+      "question": "Which *policía autonómica* does Catalonia have, according to the text?",
       "options": [
-        "Mossos d'Esquadra",
-        "Ertzaintza",
-        "Policía Foral",
-        "SEPRONA"
+        "Los Mossos d'Esquadra.",
+        "La Ertzaintza.",
+        "La Policía Foral."
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-armed-forces-security-vocab"
-      ]
+      "correct": 0
     },
     {
       "id": "b1-seguridad-04.ex03",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "En Navarra actúa su propia policía autonómica, denominada Policía ___.",
-      "answer": "Foral",
-      "english": "In Navarre its own autonomic police force operates, called the Foral Police.",
-      "teaches": [
-        "b1-armed-forces-security-vocab"
-      ]
+      "type": "multiple-choice",
+      "category": "reading",
+      "question": "What does the Policía Local do, according to the text?",
+      "options": [
+        "Controla el tráfico y las normas del municipio.",
+        "Controla las fronteras y los aeropuertos.",
+        "Hace el DNI y el pasaporte."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-seguridad-04.ex04",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La Policía ___ depende del ayuntamiento y regula el tráfico dentro del casco urbano.",
-      "answer": "Local",
-      "english": "The Local Police depends on the city council and regulates traffic within the urban area.",
+      "category": "grammar",
+      "sentence": "Aunque Cataluña ___ su propia policía, la Policía Nacional también trabaja allí.",
+      "hint": "tener",
+      "answer": "tiene",
       "teaches": [
-        "b1-armed-forces-security-vocab"
-      ]
+        "concesivas-aunque"
+      ],
+      "english": "Although Catalonia has its own police, the Policía Nacional also works there."
     },
     {
       "id": "b1-seguridad-04.ex05",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "La",
-        "Policía",
-        "Local",
-        "regula",
-        "el",
-        "tráfico",
-        "dentro",
-        "de",
-        "su",
-        "municipio."
+      "type": "multiple-choice",
+      "category": "grammar",
+      "question": "Catalonia has its own police, and the Policía Nacional also works there. Which sentence joins the two ideas?",
+      "options": [
+        "Aunque Cataluña tiene su propia policía, la Policía Nacional también trabaja allí.",
+        "Porque Cataluña tiene su propia policía, la Policía Nacional también trabaja allí.",
+        "Cuando Cataluña tiene su propia policía, la Policía Nacional también trabaja allí."
       ],
-      "solution": [
-        "La",
-        "Policía",
-        "Local",
-        "regula",
-        "el",
-        "tráfico",
-        "dentro",
-        "de",
-        "su",
-        "municipio."
-      ],
-      "english": "The Local Police regulates traffic within its municipality.",
+      "correct": 0,
       "teaches": [
-        "b1-armed-forces-security-vocab"
-      ]
+        "concesivas-aunque"
+      ],
+      "distractor_skills": {
+        "1": "porque-y-por-eso",
+        "2": "cuando-mientras"
+      }
     },
     {
       "id": "b1-seguridad-04.ex06",
-      "type": "dictation",
-      "category": "listening",
-      "sentence": "Los Mossos d'Esquadra y la Ertzaintza son policías autonómicas.",
-      "english": "The Mossos d'Esquadra and the Ertzaintza are autonomic police forces.",
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "Aunque",
+        "los",
+        "Mossos",
+        "d'Esquadra",
+        "son",
+        "la",
+        "policía",
+        "de",
+        "Cataluña,",
+        "el",
+        "DNI",
+        "lo",
+        "hace",
+        "la",
+        "Policía",
+        "Nacional."
+      ],
+      "solution": [
+        "Aunque",
+        "los",
+        "Mossos",
+        "d'Esquadra",
+        "son",
+        "la",
+        "policía",
+        "de",
+        "Cataluña,",
+        "el",
+        "DNI",
+        "lo",
+        "hace",
+        "la",
+        "Policía",
+        "Nacional."
+      ],
+      "english": "Although the Mossos d'Esquadra are the police of Catalonia, the Policía Nacional makes the DNI.",
       "teaches": [
-        "b1-armed-forces-security-vocab"
+        "concesivas-aunque"
       ]
     },
     {
       "id": "b1-seguridad-04.ex07",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué cuerpo policial se encarga de vigilar el cumplimiento de las ordenanzas municipales y regular el tráfico en las calles de un pueblo o ciudad?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Para quién trabaja la Policía Local?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "La Policía Local (dependiente del Ayuntamiento)",
-        "La Armada Española",
-        "El Tribunal Constitucional",
-        "El Cuerpo Diplomático"
+        "Trabaja para el ayuntamiento.",
+        "Trabaja para el Ministerio del Interior.",
+        "Trabaja para el Ministerio de Defensa."
       ],
       "correct": 0
     },
@@ -115,51 +168,22 @@
       "id": "b1-seguridad-04.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "La Policía Local vela por el cumplimiento de las ___ municipales aprobadas por el Ayuntamiento.",
-      "answer": "ordenanzas",
-      "english": "The Local Police watches over compliance with the municipal ordinances approved by the City Council.",
+      "sentence": "La Policía Local pone una ___ a un coche mal aparcado.",
+      "answer": "multa",
       "teaches": [
         "b1-armed-forces-security-vocab"
-      ]
+      ],
+      "english": "The local police give a fine to a badly parked car."
     },
     {
       "id": "b1-seguridad-04.ex09",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "La",
-        "Ertzaintza",
-        "actúa",
-        "en",
-        "el",
-        "País",
-        "Vasco",
-        "y",
-        "la",
-        "Policía",
-        "Foral",
-        "en",
-        "Navarra."
-      ],
-      "solution": [
-        "La",
-        "Ertzaintza",
-        "actúa",
-        "en",
-        "el",
-        "País",
-        "Vasco",
-        "y",
-        "la",
-        "Policía",
-        "Foral",
-        "en",
-        "Navarra."
-      ],
-      "english": "The Ertzaintza operates in the Basque Country and the Foral Police in Navarre.",
+      "type": "dictation",
+      "category": "listening",
+      "sentence": "Aunque cada cuerpo tiene sus tareas, todos tienen que colaborar.",
       "teaches": [
-        "b1-armed-forces-security-vocab"
-      ]
+        "concesivas-aunque"
+      ],
+      "english": "Although each force has its own tasks, they all have to work together."
     }
   ]
 }

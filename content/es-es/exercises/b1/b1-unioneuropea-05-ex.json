@@ -3,16 +3,38 @@
   "exercises": [
     {
       "id": "b1-unioneuropea-05.ex01",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué documento permite recibir asistencia médica pública durante un viaje o estancia temporal en otro país de la Unión Europea?",
-      "options": [
-        "La Tarjeta Sanitaria Europea (TSE)",
-        "El carné de biblioteca municipal",
-        "El recibo del impuesto de circulación",
-        "La papeleta electoral"
+      "pairs": [
+        [
+          "la embajada",
+          "embassy"
+        ],
+        [
+          "la Tarjeta Sanitaria Europea",
+          "European Health Insurance Card"
+        ],
+        [
+          "la atención médica",
+          "medical care"
+        ],
+        [
+          "la estancia",
+          "stay"
+        ],
+        [
+          "temporal",
+          "temporary"
+        ],
+        [
+          "el programa Erasmus",
+          "the Erasmus programme"
+        ],
+        [
+          "la universidad",
+          "university"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-spain-in-the-eu-vocab"
       ]
@@ -20,100 +42,106 @@
     {
       "id": "b1-unioneuropea-05.ex02",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cuál es el programa de la Unión Europea destinado a la movilidad de estudiantes, profesores y jóvenes?",
+      "category": "reading",
+      "question": "When can a European citizen ask the embassy of another EU country for help, according to the text?",
       "options": [
-        "Erasmus+",
-        "Cervantes Digital",
-        "Plan Renove",
-        "Pacto de Toledo"
+        "Cuando su país no tiene embajada en el país donde está.",
+        "Cuando quiere votar en las elecciones municipales.",
+        "Cuando necesita atención médica en su propio país."
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-spain-in-the-eu-vocab"
-      ]
+      "correct": 0
     },
     {
       "id": "b1-unioneuropea-05.ex03",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La Tarjeta ___ Europea permite recibir atención médica pública en los países de la Unión.",
-      "answer": "Sanitaria",
-      "english": "The European Health Insurance Card allows receiving public medical care in the countries of the Union.",
-      "teaches": [
-        "b1-spain-in-the-eu-vocab"
-      ]
+      "type": "multiple-choice",
+      "category": "reading",
+      "question": "What is the European Health Insurance Card for, according to the text?",
+      "options": [
+        "Para recibir atención médica en otro país de la Unión.",
+        "Para viajar por la Unión sin pasaporte ni DNI.",
+        "Para estudiar un tiempo en otro país europeo."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-unioneuropea-05.ex04",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El programa europeo de intercambio universitario y educativo más conocido se llama ___.",
-      "answer": "Erasmus+",
-      "english": "The best-known European university and educational exchange program is called Erasmus+.",
+      "category": "grammar",
+      "sentence": "Con el DNI ___ puede viajar por la Unión Europea.",
+      "answer": "se",
       "teaches": [
-        "b1-spain-in-the-eu-vocab"
-      ]
+        "se-impersonal"
+      ],
+      "english": "With the DNI you can travel around the European Union."
     },
     {
       "id": "b1-unioneuropea-05.ex05",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "Los",
-        "ciudadanos",
-        "españoles",
-        "pueden",
-        "trabajar",
-        "libremente",
-        "en",
-        "cualquier",
-        "país",
-        "de",
-        "la",
-        "Unión",
-        "Europea."
+      "type": "multiple-choice",
+      "category": "grammar",
+      "question": "Which sentence says that in another EU country you can study?",
+      "options": [
+        "En otro país de la Unión se puede estudiar.",
+        "En otro país de la Unión puede estudiar.",
+        "En otro país de la Unión se pueden estudiar."
       ],
-      "solution": [
-        "Los",
-        "ciudadanos",
-        "españoles",
-        "pueden",
-        "trabajar",
-        "libremente",
-        "en",
-        "cualquier",
-        "país",
-        "de",
-        "la",
-        "Unión",
-        "Europea."
-      ],
-      "english": "Spanish citizens can work freely in any country of the European Union.",
+      "correct": 0,
       "teaches": [
-        "b1-spain-in-the-eu-vocab"
+        "se-impersonal"
       ]
     },
     {
       "id": "b1-unioneuropea-05.ex06",
-      "type": "dictation",
-      "category": "listening",
-      "sentence": "La Tarjeta Sanitaria Europea permite recibir asistencia médica en Europa.",
-      "english": "The European Health Insurance Card allows receiving medical assistance in Europe.",
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "Con",
+        "Erasmus",
+        "se",
+        "puede",
+        "estudiar",
+        "un",
+        "tiempo",
+        "en",
+        "otro",
+        "país",
+        "europeo."
+      ],
+      "solution": [
+        "Con",
+        "Erasmus",
+        "se",
+        "puede",
+        "estudiar",
+        "un",
+        "tiempo",
+        "en",
+        "otro",
+        "país",
+        "europeo."
+      ],
+      "english": "With Erasmus you can study for a while in another European country.",
       "teaches": [
-        "b1-spain-in-the-eu-vocab"
+        "se-impersonal"
       ]
     },
     {
       "id": "b1-unioneuropea-05.ex07",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Necesita un ciudadano español un visado o permiso de trabajo para trabajar en Francia o Alemania?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué se puede hacer con Erasmus?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "No, tiene derecho a la libre circulación y residencia en toda la Unión Europea",
-        "Sí, debe solicitar un visado cada tres meses",
-        "Solo si es menor de veinticinco años",
-        "Sí, autorizado por el Senado"
+        "Se puede estudiar un tiempo en otro país europeo.",
+        "Se puede pedir ayuda a una embajada europea.",
+        "Se puede viajar por la Unión con el DNI."
       ],
       "correct": 0
     },
@@ -121,47 +149,22 @@
       "id": "b1-unioneuropea-05.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "En un país sin embajada española, un ciudadano español tiene derecho a la protección ___ de cualquier otro Estado de la UE.",
-      "answer": "consular",
-      "english": "In a country without a Spanish embassy, a Spanish citizen has the right to consular protection from any other EU State.",
+      "sentence": "La Tarjeta Sanitaria Europea sirve para recibir atención ___ en otro país.",
+      "answer": "médica",
       "teaches": [
         "b1-spain-in-the-eu-vocab"
-      ]
+      ],
+      "english": "The European Health Insurance Card is for receiving medical care in another country."
     },
     {
       "id": "b1-unioneuropea-05.ex09",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "Erasmus+",
-        "es",
-        "el",
-        "programa",
-        "europeo",
-        "de",
-        "movilidad",
-        "para",
-        "estudiantes",
-        "y",
-        "jóvenes."
-      ],
-      "solution": [
-        "Erasmus+",
-        "es",
-        "el",
-        "programa",
-        "europeo",
-        "de",
-        "movilidad",
-        "para",
-        "estudiantes",
-        "y",
-        "jóvenes."
-      ],
-      "english": "Erasmus+ is the European mobility program for students and young people.",
+      "type": "dictation",
+      "category": "listening",
+      "sentence": "En otro país de la Unión se puede vivir, trabajar y estudiar.",
       "teaches": [
-        "b1-spain-in-the-eu-vocab"
-      ]
+        "se-impersonal"
+      ],
+      "english": "In another country of the Union you can live, work and study."
     }
   ]
 }

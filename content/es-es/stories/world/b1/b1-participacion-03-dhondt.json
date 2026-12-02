@@ -1,16 +1,16 @@
 {
   "id": "story.b1.participacion.03",
-  "title": "La noche del escrutinio",
+  "title": "El sistema proporcional y la Junta Electoral",
   "level": "B1",
   "lesson": 3,
   "order": 3,
   "type": "world",
-  "estimatedMinutes": 5,
-  "summary": "At eight in the evening when polling stations close, a math teacher and her daughter follow the public vote count and see how the provincial constituencies and the Junta Electoral Central guarantee a transparent result.",
+  "estimatedMinutes": 3,
+  "summary": "Seats in the Congress are shared out in proportion to votes in each province with the D'Hondt method; a list needs 3 % of the valid votes in the province; the Junta Electoral Central watches over elections.",
   "characters": [],
-  "location": "Zaragoza",
+  "location": "España",
   "grammar": [
-    "en-proporcion-a"
+    "pasiva-refleja"
   ],
   "vocabularyTopics": [
     "Elecciones y Participación Ciudadana",
@@ -19,141 +19,84 @@
   "paragraphs": [
     {
       "type": "narration",
-      "text": "A las ocho de la tarde se cierran los colegios electorales y comienza el escrutinio, un recuento de votos que en España es un acto totalmente público al que cualquier ciudadano puede asistir en silencio."
+      "text": "Para elegir a los diputados, España usa un sistema proporcional. Esto quiere decir que los escaños se reparten en proporción a los votos: una lista con más votos tiene más escaños. El Congreso tiene 350 diputados."
     },
     {
       "type": "narration",
-      "text": "Carmen, profesora de matemáticas en Zaragoza, le explica a su hija cómo se transforman millones de papeletas en los 350 escaños del Congreso de los Diputados. Según el artículo 68 de la Constitución, la circunscripción electoral básica es la provincia."
+      "text": "Cada provincia es una circunscripción: los votos y los escaños se cuentan provincia por provincia. Los partidos presentan en cada provincia una candidatura, que es una lista de personas. Los votantes eligen una lista de candidatos, no a una sola persona."
     },
     {
       "type": "narration",
-      "text": "Cada una de las cincuenta provincias españolas tiene asignado un mínimo inicial de dos diputados, Ceuta y Melilla eligen un diputado cada una, y los demás escaños se distribuyen en proporción a la población de cada provincia."
+      "text": "Los escaños de cada provincia se reparten con el método D'Hondt. Primero se cuentan los votos válidos de cada lista. Después, el número de votos de cada lista se divide entre 1, entre 2, entre 3, etc. Los escaños son para los números más altos."
     },
     {
       "type": "narration",
-      "text": "Para el Congreso se utilizan listas cerradas y bloqueadas: el elector elige la papeleta completa de un partido sin alterar el orden de los candidatos, y los escaños se reparten mediante la fórmula proporcional de la ley D'Hondt entre las candidaturas que superan el tres por ciento de los votos válidos."
+      "text": "Hay una regla más: una lista necesita al menos el 3 % de los votos válidos de su provincia para tener escaños. Las listas con menos votos no reciben escaños en esa provincia."
     },
     {
       "type": "narration",
-      "text": "Todo el proceso está supervisado por la Administración Electoral, encabezada por la Junta Electoral Central —un órgano permanente integrado por magistrados del Tribunal Supremo y catedráticos de Derecho y Ciencias Políticas— que garantiza la limpieza y objetividad de cada elección."
+      "text": "El día de las elecciones, en cada colegio electoral hay una mesa electoral. En ella hay ciudadanos elegidos por sorteo. Al final del día, la mesa hace el recuento de los votos y cuenta las papeletas."
+    },
+    {
+      "type": "narration",
+      "text": "La Junta Electoral Central vigila todo el proceso electoral y comprueba que se respetan las normas. Es un órgano independiente, y en las provincias también hay juntas electorales."
     }
   ],
   "narration": {
-    "durationSeconds": 85.2,
-    "pacing": {
-      "speedMultiplier": 1.0,
-      "rate_str": "+0%",
-      "rate_wpm": 145,
-      "style": "natural, expressive"
-    },
-    "speakers": {
-      "Narrator": {
-        "role": "narrator",
-        "gender": "neutral",
-        "tone": "clear, warm, steady storytelling guide"
-      }
-    },
-    "segments": [
-      {
-        "paraIndex": 0,
-        "startTime": 0.0,
-        "endTime": 14.7,
-        "speaker": "Narrator",
-        "lang": "es",
-        "cues": [],
-        "pronunciations": []
-      },
-      {
-        "paraIndex": 1,
-        "startTime": 14.7,
-        "endTime": 31.5,
-        "speaker": "Narrator",
-        "lang": "es",
-        "cues": [],
-        "pronunciations": []
-      },
-      {
-        "paraIndex": 2,
-        "startTime": 31.5,
-        "endTime": 47.0,
-        "speaker": "Narrator",
-        "lang": "es",
-        "cues": [],
-        "pronunciations": []
-      },
-      {
-        "paraIndex": 3,
-        "startTime": 47.0,
-        "endTime": 68.4,
-        "speaker": "Narrator",
-        "lang": "es",
-        "cues": [],
-        "pronunciations": []
-      },
-      {
-        "paraIndex": 4,
-        "startTime": 68.4,
-        "endTime": 85.2,
-        "speaker": "Narrator",
-        "lang": "es",
-        "cues": [],
-        "pronunciations": []
-      }
-    ],
     "pedagogical": {
       "keyVocabulary": [
         {
-          "lemma": "circunscripción",
-          "pos": "noun",
+          "lemma": "el método D'Hondt",
+          "pos": "expression",
           "cefr": "B1",
-          "gloss": "electoral district / constituency"
+          "gloss": "the D'Hondt method, a way of sharing out seats in proportion to votes"
         },
         {
-          "lemma": "escrutinio",
+          "lemma": "el recuento",
           "pos": "noun",
           "cefr": "B1",
-          "gloss": "vote count / scrutiny"
+          "gloss": "count (of votes)"
         },
         {
-          "lemma": "proporcional",
-          "pos": "adjective",
+          "lemma": "la Junta Electoral Central",
+          "pos": "expression",
           "cefr": "B1",
-          "gloss": "proportional"
+          "gloss": "the Central Electoral Board"
         }
       ],
       "targetGrammar": [
-        "en-proporcion-a"
+        "pasiva-refleja"
       ],
       "comprehensionQuestions": [
         {
-          "question": "¿Cuál es la circunscripción electoral para las elecciones al Congreso de los Diputados y al Senado en España?",
+          "question": "How many deputies does the Congress have, according to the text?",
           "options": [
-            "La comarca histórica únicamente.",
-            "El barrio o distrito postal.",
-            "La provincia (además de las ciudades autónomas de Ceuta y Melilla)."
-          ],
-          "correctIndex": 2,
-          "explanation": "El artículo 68.2 de la Constitución establece que la circunscripción electoral es la provincia."
-        },
-        {
-          "question": "¿Qué órgano permanente garantiza la transparencia, objetividad e igualdad de los procesos electorales en España?",
-          "options": [
-            "El Consejo de Estado.",
-            "El Tribunal de Cuentas.",
-            "La Junta Electoral Central."
-          ],
-          "correctIndex": 2,
-          "explanation": "La Junta Electoral Central (junto con las juntas provinciales y de zona) integra la Administración Electoral que supervisa las elecciones."
-        },
-        {
-          "question": "¿Cuántos diputados eligen las ciudades autónomas de Ceuta y Melilla en el Congreso?",
-          "options": [
-            "Un diputado cada una.",
-            "Cinco diputados cada una.",
-            "Ningún diputado."
+            "Tiene 350 diputados.",
+            "Tiene 300 diputados.",
+            "Tiene 400 diputados."
           ],
           "correctIndex": 0,
-          "explanation": "Ceuta y Melilla están representadas en el Congreso de los Diputados por un diputado cada una (y dos senadores cada una en el Senado)."
+          "explanation": "The first paragraph says the Congress has 350 deputies."
+        },
+        {
+          "question": "What does a list need to win seats in a province?",
+          "options": [
+            "Al menos el 3 % de los votos válidos de la provincia.",
+            "Al menos el 5 % de los votos válidos de la provincia.",
+            "Al menos el 10 % de los votos válidos de la provincia."
+          ],
+          "correctIndex": 0,
+          "explanation": "The fourth paragraph says a list needs at least 3 % of the valid votes in its province."
+        },
+        {
+          "question": "What does the Junta Electoral Central do?",
+          "options": [
+            "Vigila todo el proceso electoral.",
+            "Hace el recuento en cada colegio electoral.",
+            "Presenta las candidaturas en cada provincia."
+          ],
+          "correctIndex": 0,
+          "explanation": "The last paragraph says it watches over the whole electoral process."
         }
       ]
     }

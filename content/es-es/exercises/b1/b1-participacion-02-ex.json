@@ -3,101 +3,142 @@
   "exercises": [
     {
       "id": "b1-participacion-02.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cada cuántos años se celebran las elecciones generales en España?",
-      "options": [
-        "Cada 4 años",
-        "Cada 5 años",
-        "Cada 3 años",
-        "Cada 6 años"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "las elecciones autonómicas",
+          "regional elections"
+        ],
+        [
+          "las elecciones europeas",
+          "European elections"
+        ],
+        [
+          "el eurodiputado",
+          "member of the European Parliament"
+        ],
+        [
+          "el voto por correo",
+          "postal vote"
+        ],
+        [
+          "la jornada electoral",
+          "election day"
+        ],
+        [
+          "como máximo",
+          "at most"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-elections-participation-vocab"
+      ]
     },
     {
       "id": "b1-participacion-02.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué elecciones pueden votar los ciudadanos de la Unión Europea residentes en España?",
+      "question": "When will the next municipal elections be, according to the text?",
       "options": [
-        "En las elecciones municipales y al Parlamento Europeo",
-        "En las elecciones generales al Congreso",
-        "En las elecciones autonómicas",
-        "En todas las elecciones sin excepción"
+        "En mayo de 2027.",
+        "En mayo de 2028.",
+        "En junio de 2029."
       ],
       "correct": 0
     },
     {
       "id": "b1-participacion-02.ex03",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "En las elecciones ___ se elige a los concejales de los ayuntamientos.",
-      "answer": "municipales",
-      "english": "In municipal elections the councilors of city halls are elected.",
-      "teaches": [
-        "b1-elections-participation-vocab"
-      ]
+      "type": "multiple-choice",
+      "category": "reading",
+      "question": "What does the text say about citizens of other countries that have an *acuerdo* with Spain?",
+      "options": [
+        "Pueden votar en las elecciones municipales.",
+        "Pueden votar en las elecciones generales.",
+        "Pueden votar en las elecciones autonómicas."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-participacion-02.ex04",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Atendiendo a criterios de ___, algunos residentes extranjeros pueden votar en las elecciones locales.",
-      "answer": "reciprocidad",
-      "english": "Based on criteria of reciprocity, some foreign residents can vote in local elections.",
+      "category": "grammar",
+      "sentence": "Los vecinos de cada municipio ___ a sus concejales en mayo de 2027.",
+      "hint": "elegir, they",
+      "answer": "elegirán",
       "teaches": [
-        "b1-elections-participation-vocab"
-      ]
+        "futuro-simple"
+      ],
+      "english": "The residents of each municipality will elect their councillors in May 2027."
     },
     {
       "id": "b1-participacion-02.ex05",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "Las",
-        "elecciones",
-        "generales",
-        "se",
-        "celebran",
-        "cada",
-        "cuatro",
-        "años."
+      "type": "multiple-choice",
+      "category": "grammar",
+      "question": "The next European elections have not happened yet. Which sentence is correct?",
+      "options": [
+        "Los españoles votarán en las elecciones europeas de 2029.",
+        "Los españoles votaron en las elecciones europeas de 2029.",
+        "Los españoles han votado en las elecciones europeas de 2029."
       ],
-      "solution": [
-        "Las",
-        "elecciones",
-        "generales",
-        "se",
-        "celebran",
-        "cada",
-        "cuatro",
-        "años."
-      ],
-      "english": "General elections are held every four years.",
+      "correct": 0,
       "teaches": [
-        "b1-elections-participation-vocab"
-      ]
+        "futuro-simple"
+      ],
+      "distractor_skills": {
+        "1": "preterito-indefinido",
+        "2": "preterito-perfecto"
+      }
     },
     {
       "id": "b1-participacion-02.ex06",
-      "type": "dictation",
-      "category": "listening",
-      "sentence": "En las elecciones generales se elige a los diputados y a los senadores.",
-      "english": "In general elections deputies and senators are elected.",
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "Las",
+        "próximas",
+        "elecciones",
+        "municipales",
+        "serán",
+        "en",
+        "mayo",
+        "de",
+        "2027."
+      ],
+      "solution": [
+        "Las",
+        "próximas",
+        "elecciones",
+        "municipales",
+        "serán",
+        "en",
+        "mayo",
+        "de",
+        "2027."
+      ],
+      "english": "The next local elections will be in May 2027.",
       "teaches": [
-        "b1-elections-participation-vocab"
+        "futuro-simple"
       ]
     },
     {
       "id": "b1-participacion-02.ex07",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Quiénes son elegidos directamente por los ciudadanos en las elecciones generales?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿A quiénes eligen los españoles en las elecciones europeas?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Los diputados y senadores de las Cortes Generales",
-        "El Presidente del Gobierno y los ministros",
-        "Los magistrados del Tribunal Constitucional",
-        "Los alcaldes y concejales"
+        "Eligen a los eurodiputados del Parlamento Europeo.",
+        "Eligen a los senadores del Parlamento Europeo.",
+        "Eligen a los concejales del Parlamento Europeo."
       ],
       "correct": 0
     },
@@ -105,45 +146,22 @@
       "id": "b1-participacion-02.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El ___ de los diputados y concejales españoles tiene una duración de cuatro años.",
-      "answer": "mandato",
-      "english": "The term of office of Spanish deputies and councilors has a duration of four years.",
+      "sentence": "Una persona que no puede ir a votar el domingo puede usar el voto por ___.",
+      "answer": "correo",
       "teaches": [
         "b1-elections-participation-vocab"
-      ]
+      ],
+      "english": "A person who cannot go to vote on Sunday can use the postal vote."
     },
     {
       "id": "b1-participacion-02.ex09",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "Los",
-        "ciudadanos",
-        "europeos",
-        "residentes",
-        "pueden",
-        "votar",
-        "en",
-        "las",
-        "elecciones",
-        "municipales."
-      ],
-      "solution": [
-        "Los",
-        "ciudadanos",
-        "europeos",
-        "residentes",
-        "pueden",
-        "votar",
-        "en",
-        "las",
-        "elecciones",
-        "municipales."
-      ],
-      "english": "Resident European citizens can vote in municipal elections.",
+      "type": "dictation",
+      "category": "listening",
+      "sentence": "En España hay cuatro tipos de elecciones, y se celebran en domingo.",
       "teaches": [
         "b1-elections-participation-vocab"
-      ]
+      ],
+      "english": "In Spain there are four kinds of elections, and they are held on a Sunday."
     }
   ]
 }

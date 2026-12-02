@@ -3,109 +3,152 @@
   "exercises": [
     {
       "id": "b1-seguridad-05.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es el teléfono gratuito de emergencias válido en toda España y en toda la Unión Europea?",
-      "options": [
-        "112",
-        "911",
-        "010",
-        "080"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "la emergencia",
+          "emergency"
+        ],
+        [
+          "la ambulancia",
+          "ambulance"
+        ],
+        [
+          "el bombero",
+          "firefighter"
+        ],
+        [
+          "el accidente",
+          "accident"
+        ],
+        [
+          "la víctima",
+          "victim"
+        ],
+        [
+          "la inundación",
+          "flood"
+        ],
+        [
+          "el permiso de conducir",
+          "driving licence"
+        ],
+        [
+          "la Dirección General de Tráfico",
+          "the DGT, the traffic authority"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-armed-forces-security-vocab"
+      ]
     },
     {
       "id": "b1-seguridad-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿A qué número gratuito se debe llamar en España para recibir información y atención ante casos de violencia de género?",
+      "question": "What is 112, according to the text?",
       "options": [
-        "016",
-        "091",
-        "062",
-        "1004"
+        "El número único de emergencias en España y en la Unión Europea.",
+        "El teléfono de la Guardia Civil.",
+        "El teléfono para las víctimas de la violencia de género."
       ],
       "correct": 0
     },
     {
       "id": "b1-seguridad-05.ex03",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "En caso de urgencia sanitaria, incendio o accidente, debemos llamar al número ___.",
-      "answer": "112",
-      "english": "In case of a medical emergency, fire, or accident, we should call the number 112.",
-      "teaches": [
-        "b1-armed-forces-security-vocab"
-      ]
+      "type": "multiple-choice",
+      "category": "reading",
+      "question": "What does Protección Civil do, according to the text?",
+      "options": [
+        "Organiza la respuesta cuando hay una catástrofe.",
+        "Controla el tráfico en las carreteras.",
+        "Da los permisos de conducir."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-seguridad-05.ex04",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La Dirección General de ___ (DGT) es el organismo que expide los permisos de conducir.",
-      "answer": "Tráfico",
-      "english": "The Directorate-General for Traffic (DGT) is the body that issues driving licenses.",
+      "category": "grammar",
+      "sentence": "Si tienes una emergencia, ___ al 112.",
+      "hint": "llamar, you",
+      "answer": "llama",
       "teaches": [
-        "b1-armed-forces-security-vocab"
-      ]
+        "si-clauses"
+      ],
+      "english": "If you have an emergency, call 112."
     },
     {
       "id": "b1-seguridad-05.ex05",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "El",
-        "teléfono",
-        "112",
-        "es",
-        "gratuito",
-        "y",
-        "funciona",
-        "en",
-        "toda",
-        "la",
-        "Unión",
-        "Europea."
+      "type": "multiple-choice",
+      "category": "grammar",
+      "question": "If you see an accident, you should call 112. Which sentence is correct?",
+      "options": [
+        "Si ves un accidente, llama al 112.",
+        "Si verás un accidente, llama al 112.",
+        "Si vieras un accidente, llama al 112."
       ],
-      "solution": [
-        "El",
-        "teléfono",
-        "112",
-        "es",
-        "gratuito",
-        "y",
-        "funciona",
-        "en",
-        "toda",
-        "la",
-        "Unión",
-        "Europea."
-      ],
-      "english": "The 112 telephone number is free and works throughout the European Union.",
+      "correct": 0,
       "teaches": [
-        "b1-armed-forces-security-vocab"
-      ]
+        "si-clauses"
+      ],
+      "distractor_skills": {
+        "1": "futuro-simple",
+        "2": "hypothetical-structures"
+      }
     },
     {
       "id": "b1-seguridad-05.ex06",
-      "type": "dictation",
-      "category": "listening",
-      "sentence": "El teléfono ciento doce atiende cualquier emergencia las veinticuatro horas.",
-      "english": "The one-one-two telephone number handles any emergency twenty-four hours a day.",
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "Si",
+        "necesitas",
+        "a",
+        "la",
+        "Guardia",
+        "Civil,",
+        "puedes",
+        "llamar",
+        "al",
+        "062."
+      ],
+      "solution": [
+        "Si",
+        "necesitas",
+        "a",
+        "la",
+        "Guardia",
+        "Civil,",
+        "puedes",
+        "llamar",
+        "al",
+        "062."
+      ],
+      "english": "If you need the Guardia Civil, you can call 062.",
       "teaches": [
-        "b1-armed-forces-security-vocab"
+        "si-clauses"
       ]
     },
     {
       "id": "b1-seguridad-05.ex07",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué organismo público gestiona la seguridad vial y el permiso de conducir por puntos en España?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué número llamo para hablar con la Policía Nacional?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "La Dirección General de Tráfico (DGT)",
-        "El Instituto Cervantes",
-        "El Tribunal de Cuentas",
-        "La Junta Electoral Central"
+        "Puedes llamar al 091.",
+        "Puedes llamar al 062.",
+        "Puedes llamar al 016."
       ],
       "correct": 0
     },
@@ -113,45 +156,22 @@
       "id": "b1-seguridad-05.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El teléfono ___ ofrece asesoramiento sobre violencia de género y no deja rastro en la factura.",
-      "answer": "016",
-      "english": "The 016 phone line offers advice on gender violence and leaves no trace on the bill.",
+      "sentence": "El 112 es el número ___ de emergencias en toda la Unión Europea.",
+      "answer": "único",
       "teaches": [
         "b1-armed-forces-security-vocab"
-      ]
+      ],
+      "english": "112 is the single emergency number in the whole European Union."
     },
     {
       "id": "b1-seguridad-05.ex09",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "La",
-        "Dirección",
-        "General",
-        "de",
-        "Tráfico",
-        "expide",
-        "los",
-        "permisos",
-        "de",
-        "conducir."
-      ],
-      "solution": [
-        "La",
-        "Dirección",
-        "General",
-        "de",
-        "Tráfico",
-        "expide",
-        "los",
-        "permisos",
-        "de",
-        "conducir."
-      ],
-      "english": "The Directorate-General for Traffic issues driving licenses.",
+      "type": "dictation",
+      "category": "listening",
+      "sentence": "Si una persona sufre violencia de género, puede llamar al 016.",
       "teaches": [
-        "b1-armed-forces-security-vocab"
-      ]
+        "si-clauses"
+      ],
+      "english": "If a person suffers gender violence, they can call 016."
     }
   ]
 }

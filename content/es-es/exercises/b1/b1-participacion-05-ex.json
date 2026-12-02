@@ -3,105 +3,152 @@
   "exercises": [
     {
       "id": "b1-participacion-05.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuántas firmas acreditadas se necesitan en España para presentar una Iniciativa Legislativa Popular (ILP)?",
-      "options": [
-        "Al menos 500.000 firmas",
-        "Al menos 10.000 firmas",
-        "Al menos 100.000 firmas",
-        "Dos millones de firmas"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "el derecho de petición",
+          "right of petition"
+        ],
+        [
+          "consultivo",
+          "consultative"
+        ],
+        [
+          "autorizar",
+          "to authorise"
+        ],
+        [
+          "la OTAN",
+          "NATO"
+        ],
+        [
+          "internacional",
+          "international"
+        ],
+        [
+          "la propuesta",
+          "proposal"
+        ],
+        [
+          "orgánico",
+          "organic (law)"
+        ],
+        [
+          "la autoridad",
+          "authority"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-elections-participation-vocab"
+      ]
     },
     {
       "id": "b1-participacion-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cómo debe ejercerse siempre el derecho de petición ante los poderes públicos según el artículo 29?",
+      "question": "Who can use the right of petition, according to the text?",
       "options": [
-        "Por escrito",
-        "Únicamente por teléfono",
-        "Por medio de un juez",
-        "En sesión secreta"
+        "Una sola persona o un grupo de personas.",
+        "Solo un grupo de 500.000 personas.",
+        "Solo los diputados y los senadores."
       ],
       "correct": 0
     },
     {
       "id": "b1-participacion-05.ex03",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Para presentar una Iniciativa Legislativa Popular se exigen no menos de 500.000 ___ acreditadas.",
-      "answer": "firmas",
-      "english": "To submit a Popular Legislative Initiative, no fewer than 500,000 accredited signatures are required.",
-      "teaches": [
-        "b1-elections-participation-vocab"
-      ]
+      "type": "multiple-choice",
+      "category": "reading",
+      "question": "How is a consultative referendum called, according to the text?",
+      "options": [
+        "Lo convoca el Rey y el Congreso tiene que autorizarlo.",
+        "Lo convoca el Rey y el Senado tiene que autorizarlo.",
+        "Lo convoca el Congreso y el Rey tiene que autorizarlo."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-participacion-05.ex04",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Las decisiones políticas de especial trascendencia pueden someterse a ___ consultivo.",
-      "answer": "referéndum",
-      "english": "Political decisions of special significance can be submitted to a consultative referendum.",
+      "category": "grammar",
+      "sentence": "En 1986, España ya ___ entrado en la OTAN.",
+      "hint": "haber",
+      "answer": "había",
       "teaches": [
-        "b1-elections-participation-vocab"
-      ]
+        "pluscuamperfecto"
+      ],
+      "english": "In 1986, Spain had already joined NATO."
     },
     {
       "id": "b1-participacion-05.ex05",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "La",
-        "iniciativa",
-        "popular",
-        "exige",
-        "no",
-        "menos",
-        "de",
-        "quinientas",
-        "mil",
-        "firmas."
+      "type": "multiple-choice",
+      "category": "grammar",
+      "question": "Spaniards voted on a European treaty in 2005. The governments signed it in 2004. Which sentence is correct?",
+      "options": [
+        "Cuando los españoles votaron, los gobiernos ya habían firmado el tratado.",
+        "Cuando los españoles votaron, los gobiernos ya firmaban el tratado.",
+        "Cuando los españoles votaron, los gobiernos ya han firmado el tratado."
       ],
-      "solution": [
-        "La",
-        "iniciativa",
-        "popular",
-        "exige",
-        "no",
-        "menos",
-        "de",
-        "quinientas",
-        "mil",
-        "firmas."
-      ],
-      "english": "The popular initiative requires no fewer than five hundred thousand signatures.",
+      "correct": 0,
       "teaches": [
-        "b1-elections-participation-vocab"
-      ]
+        "pluscuamperfecto"
+      ],
+      "distractor_skills": {
+        "1": "imperfect",
+        "2": "preterito-perfecto"
+      }
     },
     {
       "id": "b1-participacion-05.ex06",
-      "type": "dictation",
-      "category": "listening",
-      "sentence": "Se necesitan quinientas mil firmas para presentar una iniciativa legislativa popular.",
-      "english": "Five hundred thousand signatures are needed to submit a popular legislative initiative.",
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "Los",
+        "gobiernos",
+        "europeos",
+        "ya",
+        "habían",
+        "firmado",
+        "el",
+        "tratado",
+        "en",
+        "2004."
+      ],
+      "solution": [
+        "Los",
+        "gobiernos",
+        "europeos",
+        "ya",
+        "habían",
+        "firmado",
+        "el",
+        "tratado",
+        "en",
+        "2004."
+      ],
+      "english": "The European governments had already signed the treaty in 2004.",
       "teaches": [
-        "b1-elections-participation-vocab"
+        "pluscuamperfecto"
       ]
     },
     {
       "id": "b1-participacion-05.ex07",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué cámara debe autorizar previamente la convocatoria de un referéndum consultivo propuesto por el Presidente del Gobierno?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Cuántas firmas necesita una iniciativa legislativa popular?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "El Congreso de los Diputados",
-        "El Senado exclusivamente",
-        "El Tribunal de Cuentas",
-        "La Diputación Provincial"
+        "Necesita al menos 500.000 firmas.",
+        "Necesita al menos 50.000 firmas.",
+        "Necesita al menos 5.000 firmas."
       ],
       "correct": 0
     },
@@ -109,45 +156,22 @@
       "id": "b1-participacion-05.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Todos los españoles tienen el derecho de ___ individual y colectiva por escrito.",
-      "answer": "petición",
-      "english": "All Spaniards have the right of individual and collective petition in writing.",
+      "sentence": "Una persona puede pedir algo a las autoridades por ___.",
+      "answer": "escrito",
       "teaches": [
         "b1-elections-participation-vocab"
-      ]
+      ],
+      "english": "A person can ask the authorities for something in writing."
     },
     {
       "id": "b1-participacion-05.ex09",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "Las",
-        "materias",
-        "tributarias",
-        "quedan",
-        "excluidas",
-        "de",
-        "la",
-        "iniciativa",
-        "legislativa",
-        "popular."
-      ],
-      "solution": [
-        "Las",
-        "materias",
-        "tributarias",
-        "quedan",
-        "excluidas",
-        "de",
-        "la",
-        "iniciativa",
-        "legislativa",
-        "popular."
-      ],
-      "english": "Tax matters are excluded from the popular legislative initiative.",
+      "type": "dictation",
+      "category": "listening",
+      "sentence": "En 1986 los españoles votaron sobre la OTAN.",
       "teaches": [
         "b1-elections-participation-vocab"
-      ]
+      ],
+      "english": "In 1986 Spaniards voted on NATO."
     }
   ]
 }

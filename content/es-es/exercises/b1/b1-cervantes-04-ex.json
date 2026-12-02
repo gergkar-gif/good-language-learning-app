@@ -5,25 +5,23 @@
       "id": "b1-cervantes-04.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué institución tiene como misión la proyección exterior de la lengua y la cultura catalanas?",
+      "question": "What does the Institut Ramon Llull work for, according to the text?",
       "options": [
-        "El Institut Ramon Llull",
-        "El Instituto Nacional de la Seguridad Social",
-        "El Instituto Astrofísico de Canarias",
-        "El Instituto de Salud Carlos III"
+        "Para la lengua y la cultura vascas.",
+        "Para la lengua y la cultura catalanas.",
+        "Para la lengua y la cultura alemanas."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-cervantes-04.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué institución promueve internacionalmente el euskera y la cultura vasca fuera del País Vasco?",
+      "question": "Which institute works for the Basque language and culture, according to the text?",
       "options": [
-        "El Instituto Vasco Etxepare",
-        "El SEPRONA",
-        "El Tribunal de Cuentas",
-        "La Junta Electoral Central"
+        "El Etxepare Euskal Institutua.",
+        "El Institut Ramon Llull, de Cataluña.",
+        "El Goethe-Institut, de Alemania."
       ],
       "correct": 0
     },
@@ -31,94 +29,96 @@
       "id": "b1-cervantes-04.ex03",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El Institut Ramon ___ promueve en el exterior la lengua y la cultura catalanas.",
-      "answer": "Llull",
-      "english": "The Institut Ramon Llull promotes Catalan language and culture abroad.",
+      "sentence": "El Goethe-Institut trabaja para el ___, y la Alliance Française trabaja para el francés.",
+      "answer": "alemán",
       "teaches": [
         "b1-instituto-cervantes-vocab"
-      ]
+      ],
+      "english": "The Goethe-Institut works for German, and the Alliance Française works for French."
     },
     {
       "id": "b1-cervantes-04.ex04",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El Instituto Vasco ___ difunde el euskera y la cultura vasca en el ámbito internacional.",
-      "answer": "Etxepare",
-      "english": "The Etxepare Basque Institute disseminates Euskera and Basque culture internationally.",
+      "category": "grammar",
+      "sentence": "Sus lenguas son diferentes. Sin ___, su trabajo es parecido.",
+      "answer": "embargo",
       "teaches": [
-        "b1-instituto-cervantes-vocab"
-      ]
+        "contrast-concession-connectors"
+      ],
+      "english": "Their languages are different. However, their work is similar."
     },
     {
       "id": "b1-cervantes-04.ex05",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Al",
-        "igual",
-        "que",
-        "el",
-        "Instituto",
-        "Cervantes,",
-        "el",
-        "Instituto",
-        "Etxepare",
-        "promueve",
-        "el",
-        "euskera."
+        "Sus",
+        "lenguas",
+        "son",
+        "diferentes;",
+        "sin",
+        "embargo,",
+        "su",
+        "trabajo",
+        "es",
+        "parecido."
       ],
       "solution": [
-        "Al",
-        "igual",
-        "que",
-        "el",
-        "Instituto",
-        "Cervantes,",
-        "el",
-        "Instituto",
-        "Etxepare",
-        "promueve",
-        "el",
-        "euskera."
+        "Sus",
+        "lenguas",
+        "son",
+        "diferentes;",
+        "sin",
+        "embargo,",
+        "su",
+        "trabajo",
+        "es",
+        "parecido."
       ],
-      "english": "Just like the Instituto Cervantes, the Etxepare Institute promotes Euskera.",
+      "english": "Their languages are different; however, their work is similar.",
       "teaches": [
-        "b1-instituto-cervantes-vocab"
+        "contrast-concession-connectors"
       ]
     },
     {
       "id": "b1-cervantes-04.ex06",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El Institut Ramon Llull difunde la lengua y la cultura catalanas en el exterior.",
-      "english": "The Institut Ramon Llull disseminates Catalan language and culture abroad.",
+      "sentence": "El Institut Ramon Llull se creó en 2002.",
       "teaches": [
         "b1-instituto-cervantes-vocab"
-      ]
+      ],
+      "english": "The Institut Ramon Llull was created in 2002."
     },
     {
       "id": "b1-cervantes-04.ex07",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Con qué otras instituciones compartió el Instituto Cervantes el Premio Príncipe de Asturias de Comunicación y Humanidades en 2005?",
+      "category": "grammar",
+      "question": "The Goethe-Institut and the Alliance Française teach different languages. Which connector fits: \"…, su trabajo es parecido\"?",
       "options": [
-        "Con los principales institutos culturales europeos",
-        "Con los clubes de fútbol de primera división",
-        "Con los bancos centrales europeos",
-        "Con las aerolíneas internacionales"
+        "Por ejemplo, su trabajo es parecido.",
+        "Por eso, su trabajo es parecido.",
+        "Sin embargo, su trabajo es parecido."
       ],
-      "correct": 0
+      "correct": 2,
+      "teaches": [
+        "contrast-concession-connectors"
+      ],
+      "distractor_skills": {
+        "1": "porque-y-por-eso"
+      }
     },
     {
       "id": "b1-cervantes-04.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El Instituto Cervantes es el principal instrumento de la ___ cultural española en el mundo.",
-      "answer": "diplomacia",
-      "english": "The Instituto Cervantes is the main instrument of Spanish cultural diplomacy in the world.",
+      "sentence": "El Instituto Cervantes ___ del Estado.",
+      "hint": "depender, it",
+      "answer": "depende",
       "teaches": [
         "b1-instituto-cervantes-vocab"
-      ]
+      ],
+      "english": "The Instituto Cervantes depends on the State."
     },
     {
       "id": "b1-cervantes-04.ex09",
@@ -126,37 +126,39 @@
       "category": "vocabulary",
       "tiles": [
         "El",
-        "Institut",
-        "Ramon",
-        "Llull",
-        "proyecta",
-        "la",
-        "lengua",
-        "y",
-        "la",
-        "cultura",
-        "catalanas",
+        "Instituto",
+        "Cervantes",
+        "depende",
+        "del",
+        "Estado;",
         "en",
+        "cambio,",
         "el",
-        "exterior."
+        "Etxepare",
+        "depende",
+        "de",
+        "un",
+        "gobierno",
+        "autonómico."
       ],
       "solution": [
         "El",
-        "Institut",
-        "Ramon",
-        "Llull",
-        "proyecta",
-        "la",
-        "lengua",
-        "y",
-        "la",
-        "cultura",
-        "catalanas",
+        "Instituto",
+        "Cervantes",
+        "depende",
+        "del",
+        "Estado;",
         "en",
+        "cambio,",
         "el",
-        "exterior."
+        "Etxepare",
+        "depende",
+        "de",
+        "un",
+        "gobierno",
+        "autonómico."
       ],
-      "english": "The Institut Ramon Llull projects Catalan language and culture abroad.",
+      "english": "The Instituto Cervantes depends on the State; on the other hand, the Etxepare depends on a regional government.",
       "teaches": [
         "b1-instituto-cervantes-vocab"
       ]

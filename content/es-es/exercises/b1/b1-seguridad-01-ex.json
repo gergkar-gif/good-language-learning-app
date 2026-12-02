@@ -3,105 +3,152 @@
   "exercises": [
     {
       "id": "b1-seguridad-01.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuáles son las tres ramas que componen las Fuerzas Armadas españolas?",
-      "options": [
-        "Ejército de Tierra, Armada y Ejército del Aire y del Espacio",
-        "Policía Nacional, Guardia Civil y Policía Local",
-        "Tierra, Guardia Real y Aduanas",
-        "Armada, Cruz Roja y Protección Civil"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "el Ejército de Tierra",
+          "the Army"
+        ],
+        [
+          "la Armada",
+          "the Navy"
+        ],
+        [
+          "el Ejército del Aire y del Espacio",
+          "the Air and Space Force"
+        ],
+        [
+          "la misión",
+          "mission"
+        ],
+        [
+          "garantizar",
+          "to guarantee"
+        ],
+        [
+          "la independencia",
+          "independence"
+        ],
+        [
+          "la integridad territorial",
+          "territorial integrity"
+        ],
+        [
+          "el orden constitucional",
+          "constitutional order"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-armed-forces-security-vocab"
+      ]
     },
     {
       "id": "b1-seguridad-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Es obligatorio actualmente el servicio militar en España?",
+      "question": "Which three armed forces does Spain have, according to the text?",
       "options": [
-        "No, las Fuerzas Armadas son totalmente profesionales desde 2001",
-        "Sí, durante doce meses para los varones",
-        "Sí, para todos los mayores de 18 años",
-        "Solo en las comunidades costeras"
+        "El Ejército de Tierra, la Armada y el Ejército del Aire y del Espacio.",
+        "El Ejército de Tierra, la Armada y la Guardia Civil.",
+        "La Armada, la Policía Nacional y el Ejército del Aire y del Espacio."
       ],
       "correct": 0
     },
     {
       "id": "b1-seguridad-01.ex03",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Las Fuerzas Armadas están integradas por el Ejército de Tierra, la ___ y el Ejército del Aire y del Espacio.",
-      "answer": "Armada",
-      "english": "The Armed Forces are made up of the Army, the Navy, and the Air and Space Force.",
-      "teaches": [
-        "b1-armed-forces-security-vocab"
-      ]
+      "type": "multiple-choice",
+      "category": "reading",
+      "question": "With which organisations do the Armed Forces take part in missions abroad, according to the text?",
+      "options": [
+        "Con la ONU, la OTAN y la Unión Europea.",
+        "Con la ONU, el Senado y la Unión Europea.",
+        "Con la OTAN, el Congreso y la Unión Europea."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-seguridad-01.ex04",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Las Fuerzas Armadas tienen como misión defender la ___ territorial y el ordenamiento constitucional.",
-      "answer": "integridad",
-      "english": "The Armed Forces have the mission of defending territorial integrity and the constitutional order.",
+      "category": "grammar",
+      "sentence": "El Gobierno dirige la defensa para que los ciudadanos ___ en paz.",
+      "hint": "vivir, they",
+      "answer": "vivan",
       "teaches": [
-        "b1-armed-forces-security-vocab"
-      ]
+        "subjuntivo-de-finalidad-para-que"
+      ],
+      "english": "The Government runs defence so that citizens live in peace."
     },
     {
       "id": "b1-seguridad-01.ex05",
+      "type": "multiple-choice",
+      "category": "grammar",
+      "question": "Spain has armed forces so that the country is protected. Which sentence is correct?",
+      "options": [
+        "España tiene Fuerzas Armadas para que el país esté protegido.",
+        "España tiene Fuerzas Armadas para que el país está protegido.",
+        "España tiene Fuerzas Armadas para que el país estará protegido."
+      ],
+      "correct": 0,
+      "teaches": [
+        "subjuntivo-de-finalidad-para-que"
+      ],
+      "distractor_skills": {
+        "1": "present-tense",
+        "2": "futuro-simple"
+      }
+    },
+    {
+      "id": "b1-seguridad-01.ex06",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
         "Las",
         "Fuerzas",
         "Armadas",
-        "garantizan",
-        "la",
-        "soberanía",
-        "e",
-        "independencia",
-        "de",
-        "España."
+        "trabajan",
+        "para",
+        "que",
+        "los",
+        "españoles",
+        "estén",
+        "seguros."
       ],
       "solution": [
         "Las",
         "Fuerzas",
         "Armadas",
-        "garantizan",
-        "la",
-        "soberanía",
-        "e",
-        "independencia",
-        "de",
-        "España."
+        "trabajan",
+        "para",
+        "que",
+        "los",
+        "españoles",
+        "estén",
+        "seguros."
       ],
-      "english": "The Armed Forces guarantee the sovereignty and independence of Spain.",
+      "english": "The Armed Forces work so that Spaniards are safe.",
       "teaches": [
-        "b1-armed-forces-security-vocab"
-      ]
-    },
-    {
-      "id": "b1-seguridad-01.ex06",
-      "type": "dictation",
-      "category": "listening",
-      "sentence": "El Gobierno dirige la administración militar y la defensa del Estado.",
-      "english": "The Government directs the military administration and the defense of the State.",
-      "teaches": [
-        "b1-armed-forces-security-vocab"
+        "subjuntivo-de-finalidad-para-que"
       ]
     },
     {
       "id": "b1-seguridad-01.ex07",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué unidad de las Fuerzas Armadas interviene dentro de España para socorrer a la población en incendios forestales, inundaciones o grandes nevadas?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Hasta cuándo fue obligatorio el servicio militar en España?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "La Unidad Militar de Emergencias (UME)",
-        "La Junta Electoral Central",
-        "El Tribunal de Cuentas",
-        "La Inspección de Hacienda"
+        "Hasta 2001. Hoy las Fuerzas Armadas son profesionales.",
+        "Hasta 1988. Hoy las Fuerzas Armadas son profesionales.",
+        "Hasta 2022. Hoy las Fuerzas Armadas son profesionales."
       ],
       "correct": 0
     },
@@ -109,43 +156,22 @@
       "id": "b1-seguridad-01.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El Rey ostenta el mando supremo de las Fuerzas Armadas, pero el ___ dirige la política de defensa.",
-      "answer": "Gobierno",
-      "english": "The King holds supreme command of the Armed Forces, but the Government directs defense policy.",
+      "sentence": "El servicio militar era ___ hasta 2001.",
+      "answer": "obligatorio",
       "teaches": [
         "b1-armed-forces-security-vocab"
-      ]
+      ],
+      "english": "Military service was compulsory until 2001."
     },
     {
       "id": "b1-seguridad-01.ex09",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "El",
-        "Ministerio",
-        "de",
-        "Defensa",
-        "coordina",
-        "las",
-        "Fuerzas",
-        "Armadas",
-        "españolas."
-      ],
-      "solution": [
-        "El",
-        "Ministerio",
-        "de",
-        "Defensa",
-        "coordina",
-        "las",
-        "Fuerzas",
-        "Armadas",
-        "españolas."
-      ],
-      "english": "The Ministry of Defense coordinates the Spanish Armed Forces.",
+      "type": "dictation",
+      "category": "listening",
+      "sentence": "Las Fuerzas Armadas ayudan cuando hay una catástrofe natural.",
       "teaches": [
         "b1-armed-forces-security-vocab"
-      ]
+      ],
+      "english": "The Armed Forces help when there is a natural disaster."
     }
   ]
 }

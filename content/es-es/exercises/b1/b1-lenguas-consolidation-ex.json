@@ -3,27 +3,43 @@
   "exercises": [
     {
       "id": "b1-lenguas-consolidation.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "Según el artículo 3.1 de la Constitución, ¿cuál es la lengua española oficial del Estado?",
-      "options": [
-        "El castellano",
-        "El catalán",
-        "El euskera",
-        "El gallego"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "bilingüe",
+          "bilingual"
+        ],
+        [
+          "la academia",
+          "academy"
+        ],
+        [
+          "el silbido",
+          "whistle"
+        ],
+        [
+          "el valle",
+          "valley"
+        ],
+        [
+          "la ortografía",
+          "spelling"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-co-official-languages-vocab"
+      ]
     },
     {
       "id": "b1-lenguas-consolidation.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué comunidades autónomas es cooficial el catalán?",
+      "question": "What does the Constitution say about the richness of the languages of Spain, according to the texts?",
       "options": [
-        "En Cataluña y en las Islas Baleares",
-        "En Galicia y Asturias",
-        "En Valencia y Murcia",
-        "En Navarra y Aragón"
+        "Es un patrimonio cultural que merece respeto y protección.",
+        "Es un problema que el Estado quiere reducir poco a poco.",
+        "Es un tema que solo toca a la Real Academia Española."
       ],
       "correct": 0
     },
@@ -31,261 +47,245 @@
       "id": "b1-lenguas-consolidation.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es la lengua cooficial de Galicia?",
+      "question": "Which of these languages is not an Indo-European language, according to the texts?",
       "options": [
-        "El gallego",
-        "El bable",
-        "El aranés",
-        "El euskera"
+        "El gallego.",
+        "El euskera.",
+        "El catalán."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-lenguas-consolidation.ex04",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué comunidades autónomas tiene carácter cooficial el euskera (o vasco)?",
+      "question": "What is the motto of the RAE, according to the texts?",
       "options": [
-        "En el País Vasco y en Navarra",
-        "En Cataluña y Aragón",
-        "En Cantabria y La Rioja",
-        "En Asturias y León"
+        "Plus Ultra.",
+        "Unidad en la diversidad.",
+        "Limpia, fija y da esplendor."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-lenguas-consolidation.ex05",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál de las lenguas oficiales de España es de origen prerromano y NO procede del latín?",
+      "question": "Which of these languages is protected by its Statute but is not official, according to the texts?",
       "options": [
-        "El euskera",
-        "El gallego",
-        "El catalán",
-        "El aranés"
+        "El aragonés.",
+        "El gallego.",
+        "El aranés."
       ],
       "correct": 0
     },
     {
       "id": "b1-lenguas-consolidation.ex06",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué institución fundada en 1713 fija el Diccionario, la Ortografía y la Gramática de la lengua española junto con las academias hispanoamericanas?",
-      "options": [
-        "La Real Academia Española (RAE)",
-        "El Tribunal Constitucional",
-        "La Biblioteca Nacional",
-        "El Consejo Superior de Deportes"
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Dónde se fundó la ASALE?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
       ],
-      "correct": 0
+      "options": [
+        "Se fundó en Madrid, en 1713.",
+        "Se fundó en México, en 1951.",
+        "Se fundó en Madrid, en 1951."
+      ],
+      "correct": 1
     },
     {
       "id": "b1-lenguas-consolidation.ex07",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Todos los españoles tienen el ___ de conocer el castellano y el derecho a usarlo.",
-      "answer": "deber",
-      "english": "All Spaniards have the duty to know Castilian and the right to use it.",
+      "category": "grammar",
+      "sentence": "El catalán es oficial en Cataluña ___ el Estatuto.",
+      "answer": "por",
       "teaches": [
-        "b1-co-official-languages-vocab"
-      ]
+        "por-vs-para"
+      ],
+      "english": "Catalan is official in Catalonia because of the Statute."
     },
     {
       "id": "b1-lenguas-consolidation.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "En la Comunidad Valenciana la lengua propia y cooficial es el ___.",
-      "answer": "valenciano",
-      "english": "In the Valencian Community the own and co-official language is Valencian.",
+      "category": "grammar",
+      "sentence": "En el País Vasco ___ habla euskera.",
+      "answer": "se",
       "teaches": [
-        "b1-co-official-languages-vocab"
-      ]
+        "pasiva-refleja"
+      ],
+      "english": "Basque is spoken in the Basque Country."
     },
     {
       "id": "b1-lenguas-consolidation.ex09",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "En el Valle de Arán (Cataluña) es oficial el ___, una variedad de la lengua occitana.",
-      "answer": "aranés",
-      "english": "In the Val d'Aran (Catalonia) Aranese, a variety of the Occitan language, is official.",
+      "category": "grammar",
+      "sentence": "El euskera es una de las lenguas más antiguas ___ Europa.",
+      "answer": "de",
       "teaches": [
-        "b1-co-official-languages-vocab"
-      ]
+        "superlatives"
+      ],
+      "english": "Basque is one of the oldest languages in Europe."
     },
     {
       "id": "b1-lenguas-consolidation.ex10",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "En el Principado de Asturias se protege la modalidad lingüística del ___ o asturiano.",
-      "answer": "bable",
-      "english": "In the Principality of Asturias the linguistic modality of Bable or Asturian is protected.",
+      "category": "grammar",
+      "sentence": "Las academias cuidan la lengua para que sus hablantes se ___ bien.",
+      "answer": "entiendan",
       "teaches": [
-        "b1-co-official-languages-vocab"
-      ]
+        "subjuntivo-de-finalidad-para-que"
+      ],
+      "english": "The academies look after the language so that its speakers understand each other well."
     },
     {
       "id": "b1-lenguas-consolidation.ex11",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El ___ gomero es un lenguaje silbado de la isla de La Gomera.",
-      "hint": "Canarias",
-      "answer": "silbo",
-      "english": "The Silbo Gomero is a whistled language of the island of La Gomera (Canary Islands).",
+      "category": "grammar",
+      "sentence": "___ algunas lenguas tienen pocos hablantes, la Constitución pide respeto para todas.",
+      "answer": "Aunque",
       "teaches": [
-        "b1-co-official-languages-vocab"
-      ]
+        "concesivas-aunque"
+      ],
+      "english": "Although some languages have few speakers, the Constitution asks for respect for all of them."
     },
     {
       "id": "b1-lenguas-consolidation.ex12",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "La riqueza de las modalidades lingüísticas de España es un ___ cultural protegido.",
-      "answer": "patrimonio",
-      "english": "The richness of the linguistic modalities of Spain is a protected cultural heritage.",
+      "sentence": "Todas las academias están juntas en la ___ de Academias de la Lengua Española.",
+      "answer": "Asociación",
       "teaches": [
         "b1-co-official-languages-vocab"
-      ]
+      ],
+      "english": "All the academies are together in the Association of Academies of the Spanish Language."
     },
     {
       "id": "b1-lenguas-consolidation.ex13",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Todos",
-        "los",
-        "españoles",
-        "tienen",
+        "Esta",
+        "lengua",
+        "se",
+        "habla",
+        "por",
+        "todo",
         "el",
-        "deber",
-        "de",
-        "conocerla",
-        "y",
-        "el",
-        "derecho",
-        "a",
-        "usarla."
+        "país."
       ],
       "solution": [
-        "Todos",
-        "los",
-        "españoles",
-        "tienen",
+        "Esta",
+        "lengua",
+        "se",
+        "habla",
+        "por",
+        "todo",
         "el",
-        "deber",
-        "de",
-        "conocerla",
-        "y",
-        "el",
-        "derecho",
-        "a",
-        "usarla."
+        "país."
       ],
-      "english": "All Spaniards have the duty to know it and the right to use it.",
+      "english": "This language is spoken all over the country.",
       "teaches": [
-        "b1-co-official-languages-vocab"
+        "por-vs-para"
       ]
     },
     {
       "id": "b1-lenguas-consolidation.ex14",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "El",
-        "euskera",
-        "es",
-        "una",
-        "lengua",
-        "prerromana",
-        "que",
-        "no",
-        "procede",
-        "del",
-        "latín."
+        "En",
+        "la",
+        "Comunidad",
+        "Valenciana",
+        "se",
+        "habla",
+        "el",
+        "valenciano."
       ],
       "solution": [
-        "El",
-        "euskera",
-        "es",
-        "una",
-        "lengua",
-        "prerromana",
-        "que",
-        "no",
-        "procede",
-        "del",
-        "latín."
+        "En",
+        "la",
+        "Comunidad",
+        "Valenciana",
+        "se",
+        "habla",
+        "el",
+        "valenciano."
       ],
-      "english": "Euskera is a pre-Roman language that does not come from Latin.",
+      "english": "Valencian is spoken in the Valencian Community.",
       "teaches": [
-        "b1-co-official-languages-vocab"
+        "pasiva-refleja"
       ]
     },
     {
       "id": "b1-lenguas-consolidation.ex15",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "La",
-        "Real",
-        "Academia",
-        "Española",
-        "elabora",
-        "el",
-        "diccionario",
-        "y",
+        "Aunque",
+        "algunas",
+        "lenguas",
+        "tienen",
+        "pocos",
+        "hablantes,",
         "la",
-        "gramática",
-        "del",
-        "español."
+        "Constitución",
+        "pide",
+        "respeto."
       ],
       "solution": [
-        "La",
-        "Real",
-        "Academia",
-        "Española",
-        "elabora",
-        "el",
-        "diccionario",
-        "y",
+        "Aunque",
+        "algunas",
+        "lenguas",
+        "tienen",
+        "pocos",
+        "hablantes,",
         "la",
-        "gramática",
-        "del",
-        "español."
+        "Constitución",
+        "pide",
+        "respeto."
       ],
-      "english": "The Royal Spanish Academy prepares the dictionary and the grammar of Spanish.",
+      "english": "Although some languages have few speakers, the Constitution asks for respect.",
       "teaches": [
-        "b1-co-official-languages-vocab"
+        "concesivas-aunque"
       ]
     },
     {
       "id": "b1-lenguas-consolidation.ex16",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El castellano es la lengua española oficial del Estado.",
-      "english": "Castilian is the official Spanish language of the State.",
+      "sentence": "Cada comunidad decide en su Estatuto qué lenguas son oficiales.",
       "teaches": [
         "b1-co-official-languages-vocab"
-      ]
+      ],
+      "english": "Each community decides in its Statute which languages are official."
     },
     {
       "id": "b1-lenguas-consolidation.ex17",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El gallego es cooficial en Galicia y el valenciano en la Comunidad Valenciana.",
-      "english": "Galician is co-official in Galicia and Valencian in the Valencian Community.",
+      "sentence": "El silbo gomero usa silbidos para decir las palabras.",
       "teaches": [
         "b1-co-official-languages-vocab"
-      ]
+      ],
+      "english": "The silbo gomero uses whistles to say the words."
     },
     {
       "id": "b1-lenguas-consolidation.ex18",
       "type": "dictation",
       "category": "listening",
-      "sentence": "La riqueza de las modalidades lingüísticas de España es un patrimonio cultural.",
-      "english": "The richness of the linguistic modalities of Spain is a cultural heritage.",
+      "sentence": "La RAE se fundó en Madrid en 1713.",
       "teaches": [
         "b1-co-official-languages-vocab"
-      ]
+      ],
+      "english": "The RAE was founded in Madrid in 1713."
     }
   ]
 }

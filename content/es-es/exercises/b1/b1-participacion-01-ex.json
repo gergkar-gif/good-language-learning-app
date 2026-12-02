@@ -3,103 +3,144 @@
   "exercises": [
     {
       "id": "b1-participacion-01.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es la edad mínima para ejercer el derecho al voto en España?",
-      "options": [
-        "18 años",
-        "16 años",
-        "21 años",
-        "25 años"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "universal",
+          "universal, for everyone"
+        ],
+        [
+          "libre",
+          "free"
+        ],
+        [
+          "igual",
+          "equal"
+        ],
+        [
+          "directo",
+          "direct"
+        ],
+        [
+          "secreto",
+          "secret"
+        ],
+        [
+          "el representante",
+          "representative"
+        ],
+        [
+          "participar",
+          "to take part"
+        ],
+        [
+          "presentarse",
+          "to stand (as a candidate)"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-elections-participation-vocab"
+      ]
     },
     {
       "id": "b1-participacion-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cómo es el voto en las elecciones españolas?",
+      "question": "What is active suffrage, according to the text?",
       "options": [
-        "Libre, igual, directo y secreto (y no obligatorio)",
-        "Obligatorio bajo multa económica",
-        "Público y a mano alzada",
-        "Exclusivo para propietarios"
+        "El derecho a votar.",
+        "El derecho a presentarse como candidato.",
+        "El derecho a estar en el censo electoral."
       ],
       "correct": 0
     },
     {
       "id": "b1-participacion-01.ex03",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Los ciudadanos depositan su voto dentro de la ___ en el colegio electoral.",
-      "answer": "urna",
-      "english": "Citizens deposit their vote inside the ballot box at the polling station.",
-      "teaches": [
-        "b1-elections-participation-vocab"
-      ]
+      "type": "multiple-choice",
+      "category": "reading",
+      "question": "What does the text say about voting in Spain?",
+      "options": [
+        "Es un derecho de los ciudadanos, no una obligación.",
+        "Es una obligación de los ciudadanos, no un derecho.",
+        "Es un derecho de los ciudadanos y también una obligación."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-participacion-01.ex04",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Todos los españoles tienen ___ a participar en los asuntos públicos.",
-      "answer": "derecho",
-      "english": "All Spaniards have the right to participate in public affairs.",
+      "category": "grammar",
+      "sentence": "Votar es un derecho, pero nadie ___ que votar.",
+      "hint": "tener",
+      "answer": "tiene",
       "teaches": [
-        "b1-elections-participation-vocab"
-      ]
+        "deber-vs-tener-que"
+      ],
+      "english": "Voting is a right, but nobody has to vote."
     },
     {
       "id": "b1-participacion-01.ex05",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "El",
-        "sufragio",
-        "es",
-        "universal,",
-        "libre,",
-        "igual,",
-        "directo",
-        "y",
-        "secreto."
+      "type": "multiple-choice",
+      "category": "grammar",
+      "question": "You tell a friend that voting is not compulsory. Which sentence says this?",
+      "options": [
+        "No tienes que votar, pero puedes hacerlo.",
+        "No debes votar, pero puedes hacerlo.",
+        "No tienes votar, pero puedes hacerlo."
       ],
-      "solution": [
-        "El",
-        "sufragio",
-        "es",
-        "universal,",
-        "libre,",
-        "igual,",
-        "directo",
-        "y",
-        "secreto."
-      ],
-      "english": "Suffrage is universal, free, equal, direct, and secret.",
+      "correct": 0,
       "teaches": [
-        "b1-elections-participation-vocab"
+        "deber-vs-tener-que"
       ]
     },
     {
       "id": "b1-participacion-01.ex06",
-      "type": "dictation",
-      "category": "listening",
-      "sentence": "En España pueden votar todos los ciudadanos mayores de dieciocho años.",
-      "english": "In Spain all citizens over eighteen years of age can vote.",
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "Los",
+        "ciudadanos",
+        "deben",
+        "estar",
+        "en",
+        "el",
+        "censo",
+        "electoral."
+      ],
+      "solution": [
+        "Los",
+        "ciudadanos",
+        "deben",
+        "estar",
+        "en",
+        "el",
+        "censo",
+        "electoral."
+      ],
+      "english": "Citizens must be on the electoral roll.",
       "teaches": [
-        "b1-elections-participation-vocab"
+        "deber-vs-tener-que"
       ]
     },
     {
       "id": "b1-participacion-01.ex07",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Cómo se selecciona a los ciudadanos que integran una mesa electoral?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "Mi amigo español tiene 17 años. ¿Puede votar ya?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Por sorteo público entre los electores censados",
-        "Por designación del Gobierno",
-        "Por inscripción voluntaria en los partidos",
-        "Entre los policías municipales"
+        "Todavía no: debe esperar hasta los 18 años.",
+        "Todavía no: debe esperar hasta los 16 años.",
+        "Todavía no: debe esperar hasta los 21 años."
       ],
       "correct": 0
     },
@@ -107,47 +148,22 @@
       "id": "b1-participacion-01.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Para poder votar es obligatorio figurar inscrito en el ___ electoral.",
-      "answer": "censo",
-      "english": "To be able to vote it is mandatory to be registered on the electoral roll.",
+      "sentence": "El sufragio ___ es el derecho a presentarse como candidato.",
+      "answer": "pasivo",
       "teaches": [
         "b1-elections-participation-vocab"
-      ]
+      ],
+      "english": "Passive suffrage is the right to stand as a candidate."
     },
     {
       "id": "b1-participacion-01.ex09",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "La",
-        "mesa",
-        "electoral",
-        "está",
-        "compuesta",
-        "por",
-        "un",
-        "presidente",
-        "y",
-        "dos",
-        "vocales."
-      ],
-      "solution": [
-        "La",
-        "mesa",
-        "electoral",
-        "está",
-        "compuesta",
-        "por",
-        "un",
-        "presidente",
-        "y",
-        "dos",
-        "vocales."
-      ],
-      "english": "The polling station board is composed of a president and two members.",
+      "type": "dictation",
+      "category": "listening",
+      "sentence": "El votante debe llevar un documento el día de las elecciones.",
       "teaches": [
-        "b1-elections-participation-vocab"
-      ]
+        "deber-vs-tener-que"
+      ],
+      "english": "Voters must bring a document on election day."
     }
   ]
 }

@@ -3,105 +3,156 @@
   "exercises": [
     {
       "id": "b1-unioneuropea-02.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué año entraron en circulación los billetes y monedas de euro en España?",
-      "options": [
-        "En 2002",
-        "En 1986",
-        "En 1978",
-        "En 2010"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "la peseta",
+          "the peseta"
+        ],
+        [
+          "la moneda",
+          "currency; coin"
+        ],
+        [
+          "adoptar",
+          "to adopt"
+        ],
+        [
+          "sustituir",
+          "to replace"
+        ],
+        [
+          "la cuenta",
+          "account"
+        ],
+        [
+          "a la vez",
+          "at the same time"
+        ],
+        [
+          "el Banco Central Europeo",
+          "the European Central Bank"
+        ],
+        [
+          "el espacio Schengen",
+          "the Schengen area"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-spain-in-the-eu-vocab"
+      ]
     },
     {
       "id": "b1-unioneuropea-02.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué moneda oficial utilizaba España antes del euro?",
+      "question": "Since when does Spain apply the Schengen Agreement, according to the text?",
       "options": [
-        "La peseta",
-        "La lira",
-        "El franco",
-        "El escudo"
+        "España lo aplica desde 1995.",
+        "España lo aplica desde 1991.",
+        "España lo aplica desde 2002."
       ],
       "correct": 0
     },
     {
       "id": "b1-unioneuropea-02.ex03",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El 1 de enero de 2002 el euro sustituyó a la ___ en España.",
-      "answer": "peseta",
-      "english": "On January 1, 2002, the euro replaced the peseta in Spain.",
-      "teaches": [
-        "b1-spain-in-the-eu-vocab"
-      ]
+      "type": "multiple-choice",
+      "category": "reading",
+      "question": "Where are there still checks, according to the text?",
+      "options": [
+        "En las fronteras exteriores.",
+        "En las fronteras interiores.",
+        "En todas las fronteras del espacio Schengen."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-unioneuropea-02.ex04",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El acuerdo de ___ suprime los controles en las fronteras interiores entre los países europeos firmantes.",
-      "answer": "Schengen",
-      "english": "The Schengen agreement abolishes controls at internal borders between signatory European countries.",
+      "category": "grammar",
+      "sentence": "Antes de 2002, los españoles ___ en pesetas.",
+      "hint": "pagar, they",
+      "answer": "pagaban",
       "teaches": [
-        "b1-spain-in-the-eu-vocab"
-      ]
+        "imperfect-vs-present-perfect"
+      ],
+      "english": "Before 2002, Spaniards paid in pesetas."
     },
     {
       "id": "b1-unioneuropea-02.ex05",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "El",
-        "euro",
-        "sustituyó",
-        "a",
-        "la",
-        "peseta",
-        "en",
-        "el",
-        "año",
-        "2002."
+      "type": "multiple-choice",
+      "category": "grammar",
+      "question": "Spaniards began to use the euro in 2002 and still use it. Which sentence is correct?",
+      "options": [
+        "Desde 2002, los españoles han usado el euro.",
+        "Desde 2002, los españoles usaban el euro.",
+        "Desde 2002, los españoles usaron el euro."
       ],
-      "solution": [
-        "El",
-        "euro",
-        "sustituyó",
-        "a",
-        "la",
-        "peseta",
-        "en",
-        "el",
-        "año",
-        "2002."
-      ],
-      "english": "The euro replaced the peseta in the year 2002.",
+      "correct": 0,
       "teaches": [
-        "b1-spain-in-the-eu-vocab"
-      ]
+        "imperfect-vs-present-perfect"
+      ],
+      "distractor_skills": {
+        "1": "imperfect",
+        "2": "preterito-indefinido"
+      }
     },
     {
       "id": "b1-unioneuropea-02.ex06",
-      "type": "dictation",
-      "category": "listening",
-      "sentence": "El euro es la moneda oficial de España desde el año dos mil dos.",
-      "english": "The euro has been the official currency of Spain since the year two thousand and two.",
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "Antes",
+        "los",
+        "españoles",
+        "pagaban",
+        "en",
+        "pesetas;",
+        "desde",
+        "2002",
+        "han",
+        "usado",
+        "el",
+        "euro."
+      ],
+      "solution": [
+        "Antes",
+        "los",
+        "españoles",
+        "pagaban",
+        "en",
+        "pesetas;",
+        "desde",
+        "2002",
+        "han",
+        "usado",
+        "el",
+        "euro."
+      ],
+      "english": "Spaniards used to pay in pesetas; since 2002 they have used the euro.",
       "teaches": [
-        "b1-spain-in-the-eu-vocab"
+        "imperfect-vs-present-perfect"
       ]
     },
     {
       "id": "b1-unioneuropea-02.ex07",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué permite el acuerdo de Schengen a quien viaja entre los países firmantes?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Dónde está el Banco Central Europeo?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Viajar sin controles en las fronteras interiores",
-        "Pagar con pesetas en todos los países",
-        "Votar en el Consejo Europeo",
-        "Cambiar de moneda cada vez que cruza una frontera"
+        "Está en Fráncfort.",
+        "Está en Bruselas.",
+        "Está en Estrasburgo."
       ],
       "correct": 0
     },
@@ -109,47 +160,22 @@
       "id": "b1-unioneuropea-02.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El Banco ___ Europeo (BCE) dirige la política monetaria de la zona del euro.",
-      "answer": "Central",
-      "english": "The European Central Bank (ECB) directs the monetary policy of the euro area.",
+      "sentence": "Desde 1995 no hay ___ en las fronteras interiores del espacio Schengen.",
+      "answer": "controles",
       "teaches": [
         "b1-spain-in-the-eu-vocab"
-      ]
+      ],
+      "english": "Since 1995 there have been no checks at the internal borders of the Schengen area."
     },
     {
       "id": "b1-unioneuropea-02.ex09",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "La",
-        "Unión",
-        "Europea",
-        "garantiza",
-        "la",
-        "libre",
-        "circulación",
-        "de",
-        "personas",
-        "y",
-        "mercancías."
-      ],
-      "solution": [
-        "La",
-        "Unión",
-        "Europea",
-        "garantiza",
-        "la",
-        "libre",
-        "circulación",
-        "de",
-        "personas",
-        "y",
-        "mercancías."
-      ],
-      "english": "The European Union guarantees the free movement of people and goods.",
+      "type": "dictation",
+      "category": "listening",
+      "sentence": "Antes los policías controlaban los pasaportes en la frontera.",
       "teaches": [
-        "b1-spain-in-the-eu-vocab"
-      ]
+        "imperfect-vs-present-perfect"
+      ],
+      "english": "Before, the police used to check passports at the border."
     }
   ]
 }

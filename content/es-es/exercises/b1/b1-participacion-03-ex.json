@@ -3,103 +3,138 @@
   "exercises": [
     {
       "id": "b1-participacion-03.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es la circunscripción electoral en las elecciones generales españolas?",
-      "options": [
-        "La provincia",
-        "El municipio",
-        "El barrio",
-        "La Unión Europea"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "repartir",
+          "to share out"
+        ],
+        [
+          "la candidatura",
+          "list of candidates"
+        ],
+        [
+          "el recuento",
+          "count (of votes)"
+        ],
+        [
+          "vigilar",
+          "to watch over"
+        ],
+        [
+          "la papeleta",
+          "ballot paper"
+        ],
+        [
+          "dividir",
+          "to divide"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-elections-participation-vocab"
+      ]
     },
     {
       "id": "b1-participacion-03.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué institución supervisa la transparencia y legalidad de los procesos electorales en España?",
+      "question": "What happens to a list with less than 3 % of the valid votes in a province?",
       "options": [
-        "La Junta Electoral Central",
-        "El Banco de España",
-        "La Real Academia Española",
-        "El Ministerio de Defensa"
+        "No recibe escaños en esa provincia.",
+        "Recibe un escaño en esa provincia.",
+        "Recibe escaños en otras provincias."
       ],
       "correct": 0
     },
     {
       "id": "b1-participacion-03.ex03",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "En las elecciones generales, la ___ electoral básica es la provincia.",
-      "answer": "circunscripción",
-      "english": "In general elections, the basic electoral constituency is the province.",
-      "teaches": [
-        "b1-elections-participation-vocab"
-      ]
+      "type": "multiple-choice",
+      "category": "reading",
+      "question": "How many deputies does the Congress have, according to the text?",
+      "options": [
+        "Tiene 350 diputados.",
+        "Tiene 300 diputados.",
+        "Tiene 400 diputados."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-participacion-03.ex04",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Los escaños del Congreso se reparten en ___ a los votos obtenidos.",
-      "answer": "proporción",
-      "english": "Seats in Congress are distributed in proportion to the votes obtained.",
+      "category": "grammar",
+      "sentence": "Los escaños se ___ con el método D'Hondt.",
+      "hint": "repartir",
+      "answer": "reparten",
       "teaches": [
-        "b1-elections-participation-vocab"
-      ]
+        "pasiva-refleja"
+      ],
+      "english": "The seats are shared out with the D'Hondt method."
     },
     {
       "id": "b1-participacion-03.ex05",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "La",
-        "circunscripción",
-        "electoral",
-        "para",
-        "el",
-        "Congreso",
-        "es",
-        "la",
-        "provincia."
+      "type": "multiple-choice",
+      "category": "grammar",
+      "question": "Which sentence says that the lists of candidates are presented in each province?",
+      "options": [
+        "Las candidaturas se presentan en cada provincia.",
+        "Las candidaturas se presenta en cada provincia.",
+        "Las candidaturas presentan en cada provincia."
       ],
-      "solution": [
-        "La",
-        "circunscripción",
-        "electoral",
-        "para",
-        "el",
-        "Congreso",
-        "es",
-        "la",
-        "provincia."
-      ],
-      "english": "The electoral constituency for Congress is the province.",
+      "correct": 0,
       "teaches": [
-        "b1-elections-participation-vocab"
+        "pasiva-refleja"
       ]
     },
     {
       "id": "b1-participacion-03.ex06",
-      "type": "dictation",
-      "category": "listening",
-      "sentence": "La Junta Electoral Central garantiza la transparencia de las elecciones.",
-      "english": "The Central Electoral Board guarantees the transparency of the elections.",
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "Primero",
+        "se",
+        "cuentan",
+        "los",
+        "votos",
+        "válidos",
+        "de",
+        "cada",
+        "lista."
+      ],
+      "solution": [
+        "Primero",
+        "se",
+        "cuentan",
+        "los",
+        "votos",
+        "válidos",
+        "de",
+        "cada",
+        "lista."
+      ],
+      "english": "First the valid votes of each list are counted.",
       "teaches": [
-        "b1-elections-participation-vocab"
+        "pasiva-refleja"
       ]
     },
     {
       "id": "b1-participacion-03.ex07",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Cuántos diputados eligen Ceuta y Melilla para el Congreso de los Diputados?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué hay en cada colegio electoral el día de las elecciones?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Un diputado cada una (dos en total)",
-        "Diez diputados cada una",
-        "Tres diputados cada una",
-        "Ninguno"
+        "Hay una mesa electoral con ciudadanos elegidos por sorteo.",
+        "Hay una mesa electoral con jueces elegidos por el Gobierno.",
+        "Hay una mesa electoral con diputados elegidos por el Congreso."
       ],
       "correct": 0
     },
@@ -107,41 +142,22 @@
       "id": "b1-participacion-03.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El ___ de los votos en los colegios electorales es un acto público.",
-      "answer": "escrutinio",
-      "english": "The counting of votes at polling stations is a public act.",
+      "sentence": "La Junta Electoral Central ___ todo el proceso electoral.",
+      "answer": "vigila",
       "teaches": [
         "b1-elections-participation-vocab"
-      ]
+      ],
+      "english": "The Central Electoral Board watches over the whole electoral process."
     },
     {
       "id": "b1-participacion-03.ex09",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "Ceuta",
-        "y",
-        "Melilla",
-        "eligen",
-        "un",
-        "diputado",
-        "cada",
-        "una."
-      ],
-      "solution": [
-        "Ceuta",
-        "y",
-        "Melilla",
-        "eligen",
-        "un",
-        "diputado",
-        "cada",
-        "una."
-      ],
-      "english": "Ceuta and Melilla elect one deputy each.",
+      "type": "dictation",
+      "category": "listening",
+      "sentence": "El número de votos de cada lista se divide entre 1, entre 2 y entre 3.",
       "teaches": [
-        "b1-elections-participation-vocab"
-      ]
+        "pasiva-refleja"
+      ],
+      "english": "The number of votes of each list is divided by 1, by 2 and by 3."
     }
   ]
 }

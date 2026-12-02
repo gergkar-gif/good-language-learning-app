@@ -3,105 +3,149 @@
   "exercises": [
     {
       "id": "b1-unioneuropea-03.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cada cuántos años eligen los ciudadanos a los diputados del Parlamento Europeo?",
-      "options": [
-        "Cada 5 años",
-        "Cada 4 años",
-        "Cada 2 años",
-        "Cada 10 años"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "la Comisión Europea",
+          "the European Commission"
+        ],
+        [
+          "el Consejo de la Unión Europea",
+          "the Council of the EU"
+        ],
+        [
+          "el Consejo Europeo",
+          "the European Council"
+        ],
+        [
+          "el Tribunal de Justicia",
+          "the Court of Justice"
+        ],
+        [
+          "la sede",
+          "seat, headquarters"
+        ],
+        [
+          "la presidencia",
+          "presidency"
+        ],
+        [
+          "el semestre",
+          "half-year"
+        ],
+        [
+          "el jefe de Estado o de Gobierno",
+          "head of state or government"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-spain-in-the-eu-vocab"
+      ]
     },
     {
       "id": "b1-unioneuropea-03.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es el órgano ejecutivo de la Unión Europea encargado de proponer nuevas leyes y velar por el cumplimiento de los tratados?",
+      "question": "Where is the European Parliament, according to the text?",
       "options": [
-        "La Comisión Europea",
-        "El Parlamento Europeo",
-        "El Tribunal de Cuentas",
-        "La OTAN"
+        "En Estrasburgo.",
+        "En Fráncfort.",
+        "En Lisboa."
       ],
       "correct": 0
     },
     {
       "id": "b1-unioneuropea-03.ex03",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El ___ Europeo es la única institución de la UE elegida directamente por los ciudadanos.",
-      "answer": "Parlamento",
-      "english": "The European Parliament is the only EU institution elected directly by citizens.",
-      "teaches": [
-        "b1-spain-in-the-eu-vocab"
-      ]
+      "type": "multiple-choice",
+      "category": "reading",
+      "question": "What does the European Commission do, according to the text?",
+      "options": [
+        "Propone leyes y comprueba que se respetan los tratados.",
+        "Es la reunión de los jefes de Estado o de Gobierno de los países.",
+        "Elige a los eurodiputados cada cinco años."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-unioneuropea-03.ex04",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La ___ Europea tiene su sede en Bruselas y es el órgano ejecutivo encargado de proponer las leyes comunitarias.",
-      "answer": "Comisión",
-      "english": "The European Commission is headquartered in Brussels and is the executive body in charge of proposing EU laws.",
+      "category": "grammar",
+      "sentence": "El Parlamento Europeo ___ en Estrasburgo.",
+      "answer": "está",
       "teaches": [
-        "b1-spain-in-the-eu-vocab"
-      ]
+        "estar"
+      ],
+      "english": "The European Parliament is in Strasbourg."
     },
     {
       "id": "b1-unioneuropea-03.ex05",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "Las",
-        "elecciones",
-        "al",
-        "Parlamento",
-        "Europeo",
-        "se",
-        "celebran",
-        "cada",
-        "cinco",
-        "años."
+      "type": "multiple-choice",
+      "category": "grammar",
+      "question": "Which sentence says where the Court of Justice is?",
+      "options": [
+        "El Tribunal de Justicia está en Luxemburgo.",
+        "El Tribunal de Justicia es en Luxemburgo.",
+        "El Tribunal de Justicia hay en Luxemburgo."
       ],
-      "solution": [
-        "Las",
-        "elecciones",
-        "al",
-        "Parlamento",
-        "Europeo",
-        "se",
-        "celebran",
-        "cada",
-        "cinco",
-        "años."
-      ],
-      "english": "Elections to the European Parliament are held every five years.",
+      "correct": 0,
       "teaches": [
-        "b1-spain-in-the-eu-vocab"
-      ]
+        "estar"
+      ],
+      "distractor_skills": {
+        "1": "ser",
+        "2": "hay"
+      }
     },
     {
       "id": "b1-unioneuropea-03.ex06",
-      "type": "dictation",
-      "category": "listening",
-      "sentence": "La Comisión Europea es el órgano ejecutivo de la Unión Europea.",
-      "english": "The European Commission is the executive body of the European Union.",
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "La",
+        "Comisión",
+        "Europea",
+        "está",
+        "en",
+        "Bruselas",
+        "y",
+        "propone",
+        "leyes."
+      ],
+      "solution": [
+        "La",
+        "Comisión",
+        "Europea",
+        "está",
+        "en",
+        "Bruselas",
+        "y",
+        "propone",
+        "leyes."
+      ],
+      "english": "The European Commission is in Brussels and proposes laws.",
       "teaches": [
-        "b1-spain-in-the-eu-vocab"
+        "estar"
       ]
     },
     {
       "id": "b1-unioneuropea-03.ex07",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Quién representa a España en las reuniones del Consejo Europeo?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué institución decide la dirección general de la Unión?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "El Presidente del Gobierno",
-        "El Defensor del Pueblo",
-        "El Alcalde de Madrid",
-        "El Fiscal General"
+        "El Consejo Europeo.",
+        "La Comisión Europea.",
+        "El Tribunal de Justicia."
       ],
       "correct": 0
     },
@@ -109,45 +153,22 @@
       "id": "b1-unioneuropea-03.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "En el ___ Europeo se reúnen los jefes de Estado o de Gobierno de los veintisiete países.",
-      "answer": "Consejo",
-      "english": "In the European Council the Heads of State or Government of the twenty-seven countries meet.",
+      "sentence": "El Consejo Europeo es la reunión de los jefes de Estado o de ___ de los países.",
+      "answer": "Gobierno",
       "teaches": [
         "b1-spain-in-the-eu-vocab"
-      ]
+      ],
+      "english": "The European Council is the meeting of the heads of state or government of the countries."
     },
     {
       "id": "b1-unioneuropea-03.ex09",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "El",
-        "Parlamento",
-        "Europeo",
-        "aprueba",
-        "las",
-        "leyes",
-        "junto",
-        "con",
-        "el",
-        "Consejo."
-      ],
-      "solution": [
-        "El",
-        "Parlamento",
-        "Europeo",
-        "aprueba",
-        "las",
-        "leyes",
-        "junto",
-        "con",
-        "el",
-        "Consejo."
-      ],
-      "english": "The European Parliament approves laws together with the Council.",
+      "type": "dictation",
+      "category": "listening",
+      "sentence": "La Comisión Europea está en Bruselas y el Tribunal de Justicia está en Luxemburgo.",
       "teaches": [
-        "b1-spain-in-the-eu-vocab"
-      ]
+        "estar"
+      ],
+      "english": "The European Commission is in Brussels and the Court of Justice is in Luxembourg."
     }
   ]
 }
