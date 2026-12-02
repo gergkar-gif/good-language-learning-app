@@ -2487,3 +2487,15 @@ drafted by Antigravity from `notes/README.md`; read those notes as part of the u
 - Setup bug: `git add -N` (used to include untracked files in the saved diff) leaves intent-to-add
   entries that survive `git clean`; reset the worktree index (`git reset -q`) before the next batch.
 
+### 2026-12-02: ES B1 cultura Units 13–18
+
+- **Six units, eleven reviewer edits, none of them later forms:** overclaims (foreigners' rights,
+  digital accessibility, an unsupported "experts believe" line), a misread constitutional term
+  (*nacimiento*), and three ordering slips. Agents did fine on present-day law with the facts checked in
+  advance (VAT, drink-drive limit, nationality, 060).
+- **My notes were wrong once again** (argument markers named for B1 Unit 13 that its screen does not
+  teach): check each example in the notes against the knowledge sheet's screen titles, not the skill title.
+- ~122–133k a unit (Sonnet, near-full runs after an immediate limit stop).
+- Rolling start across a model change: batch 19–24 runs on Opus at low effort (user) to compare;
+  `imports/review/es-b1-cultura/model-comparison.md`.
+

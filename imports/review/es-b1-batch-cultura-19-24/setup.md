@@ -4,3 +4,4 @@ Rolling start. B (Units 22–24 history-hispania-golden-age, contemporary-histor
 
 Baseline check-content (errors / suspects; unmet): 22: 12/22 (94); 23: 10/21 (84); 24: 4/18 (88); 19: 7/13 (62); 20: 9/23 (50); 21: 12/26 (82).
 - B agent (Opus, effort low): a32af2e3545e557db
+- A agent (Opus, effort low): a44540ebacb014719, started 14:27 UTC on 9151a006

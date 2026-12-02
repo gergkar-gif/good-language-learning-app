@@ -74,6 +74,10 @@ def false_positive(slug, low, m):
             return True
     if slug == "prepositional-phrases" and m.group(0).startswith("de acuerdo") and ACUERDO.search(before):
         return True
+    # *lo más importante es que* is taught as a fixed phrase on the B1 Unit 13 screen (b1-13-05), long
+    # before the neuter *lo* of B1 Unit 40 (cultura batch 13-18)
+    if slug == "lo-neutro-abstraccion" and re.match(r"lo\s+más\s+importante\s+es\b", low[m.start():m.end() + 4]):
+        return True
     return False
 
 
