@@ -5,76 +5,99 @@
       "id": "b1-historiaantigua-consolidation.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿A qué cultura prerromana pertenece la famosa escultura de piedra conocida como «la Dama de Elche»?",
+      "question": "Where was the emperor Trajan born, according to the unit?",
       "options": [
-        "Al arte íbero (cultura íbera)",
-        "Al arte gótico medieval",
-        "Al renacimiento italiano",
-        "A la cultura vikinga"
+        "Nació en Itálica, cerca de Sevilla.",
+        "Nació en Segovia, cerca de Madrid.",
+        "Nació en Toledo, cerca de Madrid."
       ],
       "correct": 0
     },
     {
       "id": "b1-historiaantigua-consolidation.ex02",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué pueblo estableció la capital de su reino en la ciudad de Toledo tras la caída del Imperio romano y antes del año 711?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Los visigodos",
-        "Los fenicios",
-        "Los normandos",
-        "Los incas"
+        "Felipe II vivía en El Escorial cuando moría en 1598.",
+        "Felipe II ha vivido en El Escorial cuando murió en 1598.",
+        "Felipe II vivía en El Escorial cuando murió en 1598."
       ],
-      "correct": 0
+      "correct": 2,
+      "distractor_skills": {
+        "1": "preterito-perfecto"
+      },
+      "teaches": [
+        "preterite-vs-imperfect"
+      ]
     },
     {
       "id": "b1-historiaantigua-consolidation.ex03",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Quiénes fueron los monarcas conocidos en la historia de España como «los Reyes Católicos»?",
+      "category": "grammar",
+      "question": "Which sentence says that Granada had already surrendered when Columbus reached the Bahamas?",
       "options": [
-        "Isabel I de Castilla y Fernando II de Aragón",
-        "Carlos I y Felipe II",
-        "Alfonso X el Sabio y Jaime I",
-        "Carlos III y Carlos IV"
+        "Cuando Colón llegó a las Bahamas, Granada ya se había rendido.",
+        "Cuando Colón llegó a las Bahamas, Granada ya se ha rendido.",
+        "Cuando Colón llegó a las Bahamas, Granada ya se habrá rendido."
       ],
-      "correct": 0
+      "correct": 0,
+      "distractor_skills": {
+        "1": "preterito-perfecto",
+        "2": "futuro-perfecto"
+      },
+      "teaches": [
+        "pluscuamperfecto"
+      ]
     },
     {
       "id": "b1-historiaantigua-consolidation.ex04",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué dos navegantes protagonizaron entre 1519 y 1522 la expedición española que logró dar por primera vez la vuelta completa al mundo?",
-      "options": [
-        "Fernando de Magallanes y Juan Sebastián Elcano",
-        "Marco Polo y Vasco da Gama",
-        "James Cook y Roald Amundsen",
-        "Américo Vespucio y Francis Drake"
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Cómo terminó la primera vuelta al mundo?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
       ],
-      "correct": 0
+      "options": [
+        "Al final murió Magallanes en Filipinas y, primero, Elcano volvió en 1522.",
+        "Primero murió Magallanes en Filipinas y, al final, Elcano volvió en 1522.",
+        "Primero murió Magallanes en Filipinas y, al principio, Elcano volvió en 1522."
+      ],
+      "correct": 1,
+      "teaches": [
+        "secuencia-narrativa"
+      ]
     },
     {
       "id": "b1-historiaantigua-consolidation.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué dinastía real llegó al trono de España en el año 1700 con Felipe V y es la misma casa real a la que pertenece el rey actual Felipe VI?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "La Casa de Borbón",
-        "La Casa de Lancaster",
-        "La dinastía Romanov",
-        "La Casa de Orange"
+        "Toledo es la ciudad desde el que gobernaban los reyes visigodos.",
+        "Toledo es la ciudad desde la que gobernaban los reyes visigodos.",
+        "Toledo es la ciudad la que gobernaban desde los reyes visigodos."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "relativas-preposicion-el-que"
+      ]
     },
     {
       "id": "b1-historiaantigua-consolidation.ex06",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La famosa escultura prerromana conocida como la Dama de ___ pertenece al arte íbero.",
-      "answer": "Elche",
-      "english": "The famous pre-Roman sculpture known as the Lady of Elche belongs to Iberian art.",
+      "category": "grammar",
+      "sentence": "A ___ de la guerra de Sucesión, España perdió Gibraltar.",
+      "answer": "raíz",
+      "english": "As a result of the War of the Spanish Succession, Spain lost Gibraltar.",
       "teaches": [
-        "b1-history-hispania-golden-age-vocab"
+        "formal-cause-connectors"
       ]
     },
     {
@@ -82,32 +105,32 @@
       "type": "sentence-builder",
       "category": "vocabulary",
       "tiles": [
-        "Alfonso",
-        "X",
+        "Abderramán",
+        "III",
+        "creó",
         "el",
-        "Sabio",
-        "impulsó",
-        "la",
-        "Escuela",
+        "Califato",
         "de",
-        "Traductores",
-        "de",
-        "Toledo."
+        "Córdoba",
+        "en",
+        "el",
+        "año",
+        "929."
       ],
       "solution": [
-        "Alfonso",
-        "X",
+        "Abderramán",
+        "III",
+        "creó",
         "el",
-        "Sabio",
-        "impulsó",
-        "la",
-        "Escuela",
+        "Califato",
         "de",
-        "Traductores",
-        "de",
-        "Toledo."
+        "Córdoba",
+        "en",
+        "el",
+        "año",
+        "929."
       ],
-      "english": "Alfonso X the Wise promoted the Toledo School of Translators.",
+      "english": "Abderramán III created the Caliphate of Córdoba in 929.",
       "teaches": [
         "b1-history-hispania-golden-age-vocab"
       ]
@@ -116,8 +139,8 @@
       "id": "b1-historiaantigua-consolidation.ex08",
       "type": "dictation",
       "category": "listening",
-      "sentence": "En mil cuatrocientos noventa y dos los Reyes Católicos tomaron Granada y Cristóbal Colón llegó a América.",
-      "english": "In fourteen ninety-two the Catholic Monarchs captured Granada and Christopher Columbus arrived in America.",
+      "sentence": "Antonio de Nebrija publicó la primera gramática del castellano en 1492.",
+      "english": "Antonio de Nebrija published the first grammar of Castilian in 1492.",
       "teaches": [
         "b1-history-hispania-golden-age-vocab"
       ]

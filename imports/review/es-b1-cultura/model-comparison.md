@@ -30,9 +30,22 @@ Batch 1–6 is left out: both agents were stopped by the usage limit and the bri
 
 | Batch | Agent | Units | tokens (per unit) | minutes | errors / suspects on return | later-form hits | reviewer edits |
 |---|---|---|---|---|---|---|---|
-| 19–24 | A Opus low | 19–21 | (running) | | | | |
-| 19–24 | B Opus low | 22–24 | (running; started ~14:40 UTC) | | | | |
+| 19–24 | A Opus low | 19–21 | unknown (limit stop near the end; first run's usage lost; resumed run 264,943 for 2 tool calls) | unknown | 0/0, 0/0, 0/0 | 0 | 1 / 0 / 0 / 0 / 1 (La Palma overclaim; *mil* unmet in an option); texts 215–297 |
+| 19–24 | B Opus low | 22–24 | 291,886 (~97k) | 19 | 0/0, 0/0, 0/1 (deliberate) | 0 | 0 / 0 / 1 (*grave* unmet) / 0 / 0, plus 2 caused by my notes (1714; *en primer lugar*) |
 
 Caveat: units differ (19–21 regions and municipalities, 22–24 history and literature: history is the
 heaviest for facts), so the comparison is indicative, not controlled. Token counts are not cost: Opus
 tokens cost more than Sonnet's.
+
+## Result (2026-12-02)
+
+On the one full Opus run (B, Units 22–24: the history and literature units, the heaviest of the track),
+Opus at low effort used **~97k tokens a unit against Sonnet's ~122–164k**, finished in **19 minutes
+against 22–30**, came back with every check clean, and needed **1 reviewer edit of its own against
+Sonnet's 2–9 per agent**. Its history texts were the cleanest of the track (contested matters attributed,
+no figures, no invented quotes). Opus A's numbers are incomplete (usage lost at a limit stop) but its
+output needed 2 small edits.
+
+What this does not show: cost. Tokens are not price, and Opus uses up the plan's usage limit faster per
+token than Sonnet (both Opus agents ran into the 5-hour limit, as Sonnet agents did in batches 1–6 and
+13–18). One batch of six units is a small sample, and the two models did different units.

@@ -3,27 +3,39 @@
   "exercises": [
     {
       "id": "b1-mediterraneo-03.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuáles son, de norte a sur, las tres provincias que integran la Comunidad Valenciana?",
-      "options": [
-        "Castellón, Valencia y Alicante",
-        "Barcelona, Girona y Tarragona",
-        "Huesca, Zaragoza y Teruel",
-        "Almería, Granada y Málaga"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "el cartón",
+          "cardboard"
+        ],
+        [
+          "la figura",
+          "figure"
+        ],
+        [
+          "la sartén",
+          "frying pan"
+        ],
+        [
+          "ancho",
+          "wide"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-mediterranean-regions-vocab"
+      ]
     },
     {
       "id": "b1-mediterraneo-03.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué ciudad y en qué mes se celebran las famosas fiestas de las Fallas, declaradas Patrimonio de la Humanidad?",
+      "question": "When are the fallas burnt, according to the text?",
       "options": [
-        "En Valencia, en el mes de marzo (del 15 al 19 de marzo)",
-        "En Pamplona, en el mes de julio",
-        "En Sevilla, en el mes de abril",
-        "En Santander, en el mes de agosto"
+        "La noche del 19 de marzo.",
+        "La noche del 24 de junio.",
+        "La noche del 12 de octubre."
       ],
       "correct": 0
     },
@@ -31,126 +43,145 @@
       "id": "b1-mediterraneo-03.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué complejo arquitectónico y cultural vanguardista se levanta en el antiguo cauce del río Turia en la ciudad de Valencia?",
+      "question": "What is the big festival of Alicante, according to the text?",
       "options": [
-        "La Ciudad de las Artes y las Ciencias",
-        "El Museo Guggenheim",
-        "La Alhambra",
-        "El Teatro Romano de Mérida"
+        "Las Fallas de Valencia, en marzo.",
+        "La Diada de Cataluña, en septiembre.",
+        "Las Hogueras de San Juan, en junio."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-mediterraneo-03.ex04",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es el plato de arroz más famoso de la gastronomía de la Comunidad Valenciana e icono internacional de la cocina española?",
-      "options": [
-        "La paella",
-        "La fabada",
-        "El pulpo á feira",
-        "El marmitako"
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "En marzo, Valencia ___ llenarse de gente para las Fallas.",
+      "answer": "suele",
+      "hint": "soler",
+      "teaches": [
+        "habitos-soler"
       ],
-      "correct": 0
+      "english": "In March, Valencia usually fills up with people for the Fallas."
     },
     {
       "id": "b1-mediterraneo-03.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué edificio gótico mercantil del siglo XV situado en el centro de Valencia es Patrimonio de la Humanidad por la UNESCO?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "La Lonja de la Seda",
-        "La Torre de Hércules",
-        "El Acueducto de Segovia",
-        "La Giralda"
+        "Los vecinos suelen trabajan en su falla todo el año.",
+        "Los vecinos suele trabajar en su falla todo el año.",
+        "Los vecinos suelen trabajar en su falla todo el año."
       ],
-      "correct": 0
+      "correct": 2,
+      "teaches": [
+        "habitos-soler"
+      ]
     },
     {
       "id": "b1-mediterraneo-03.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Comunitat Valenciana (Comunidad Valenciana)»?",
-      "options": [
-        "Valencian Community",
-        "the three provinces of the Valencian Community",
-        "Fallas festival of Valencia (March 15–19, UNESCO)",
-        "City of Arts and Sciences (Valencia)"
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "En",
+        "muchas",
+        "casas,",
+        "la",
+        "paella",
+        "suele",
+        "ser",
+        "la",
+        "comida",
+        "del",
+        "domingo."
       ],
-      "correct": 0,
+      "solution": [
+        "En",
+        "muchas",
+        "casas,",
+        "la",
+        "paella",
+        "suele",
+        "ser",
+        "la",
+        "comida",
+        "del",
+        "domingo."
+      ],
+      "english": "In many homes, paella is usually the Sunday meal.",
       "teaches": [
-        "b1-mediterranean-regions-vocab"
+        "habitos-soler"
       ]
     },
     {
       "id": "b1-mediterraneo-03.ex07",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la cremà»?",
-      "options": [
-        "the burning of the fallas monuments on the night of March 19",
-        "City of Arts and Sciences (Valencia)",
-        "Silk Exchange (Gothic building in Valencia, UNESCO)",
-        "Valencian paella / tiger nut milk (horchata)"
+      "type": "dialogue-complete",
+      "category": "reading",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Qué es la cremà?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-mediterranean-regions-vocab"
-      ]
+      "options": [
+        "Es la quema de las fallas, el 19 de marzo.",
+        "Es el plato de arroz de Valencia.",
+        "Es la fiesta de junio en Alicante."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-mediterraneo-03.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Las tres provincias de la Comunidad Valenciana son Castellón, ___ y Alicante.",
-      "answer": "Valencia",
-      "english": "The three provinces of the Valencian Community are Castellón, the regional capital, and Alicante.",
+      "sentence": "La paella es un plato de ___ que se cocina en una sartén.",
+      "answer": "arroz",
       "teaches": [
         "b1-mediterranean-regions-vocab"
-      ]
+      ],
+      "english": "Paella is a rice dish that is cooked in a frying pan."
     },
     {
       "id": "b1-mediterraneo-03.ex09",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "vocabulary",
-      "sentence": "Las fiestas de las ___ se celebran en Valencia cada mes de marzo y terminan el día 19 con la cremà.",
-      "answer": "Fallas",
-      "english": "The famous March festival of Valencia ends on the 19th with the cremà.",
+      "question": "What does *la hoguera* mean?",
+      "options": [
+        "bonfire",
+        "frying pan",
+        "cardboard"
+      ],
+      "correct": 0,
       "teaches": [
         "b1-mediterranean-regions-vocab"
       ]
     },
     {
       "id": "b1-mediterraneo-03.ex10",
-      "type": "sentence-builder",
+      "type": "matching",
       "category": "vocabulary",
-      "tiles": [
-        "La",
-        "Ciudad",
-        "de",
-        "las",
-        "Artes",
-        "y",
-        "las",
-        "Ciencias",
-        "está",
-        "en",
-        "Valencia."
+      "pairs": [
+        [
+          "quemar",
+          "to burn"
+        ],
+        [
+          "la falla",
+          "a large figure that is burnt"
+        ],
+        [
+          "llenarse de",
+          "to fill up with"
+        ],
+        [
+          "la hoguera",
+          "bonfire"
+        ]
       ],
-      "solution": [
-        "La",
-        "Ciudad",
-        "de",
-        "las",
-        "Artes",
-        "y",
-        "las",
-        "Ciencias",
-        "está",
-        "en",
-        "Valencia."
-      ],
-      "english": "The City of Arts and Sciences is in Valencia.",
       "teaches": [
         "b1-mediterranean-regions-vocab"
       ]
@@ -159,11 +190,11 @@
       "id": "b1-mediterraneo-03.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "La Comunidad Valenciana está formada por Castellón, Valencia y Alicante, y celebra las Fallas en marzo.",
-      "english": "The Valencian Community is formed by Castellón, Valencia, and Alicante, and celebrates the Fallas in March.",
+      "sentence": "De norte a sur, las provincias son Castellón, Valencia y Alicante.",
       "teaches": [
         "b1-mediterranean-regions-vocab"
-      ]
+      ],
+      "english": "From north to south, the provinces are Castellón, Valencia and Alicante."
     }
   ]
 }

@@ -5,79 +5,102 @@
       "id": "b1-literatura-04.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué poeta y dramaturgo granadino de la Generación del 27 escribió el «Romancero gitano» y obras teatrales como «Bodas de sangre», «Yerma» y «La casa de Bernarda Alba»?",
+      "question": "What did the Generation of '98 reflect on, according to the text?",
       "options": [
-        "Federico García Lorca",
-        "Benito Pérez Galdós",
-        "Fernando de Rojas",
-        "José Echegaray"
+        "Sobre la vida de Madrid en el siglo XVIII.",
+        "Sobre la crisis de España después de 1898.",
+        "Sobre el homenaje a Góngora en Sevilla."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-literatura-04.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿A qué generación literaria pertenecen Miguel de Unamuno, Pío Baroja, Ramón María del Valle-Inclán, Azorín y el poeta Antonio Machado?",
+      "question": "Where does the name of the Generation of '27 come from, according to the text?",
       "options": [
-        "A la Generación del 98",
-        "Al Romanticismo del siglo XVIII",
-        "A la Escuela de Traductores de Toledo",
-        "Al Mester de Clerecía"
+        "De un homenaje a Góngora en Madrid en 1927.",
+        "De un homenaje a Cervantes en Sevilla en 1927.",
+        "De un homenaje a Góngora en Sevilla en 1927."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-literatura-04.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Quién es el autor del libro de poemas «Campos de Castilla» y de los famosos versos «Caminante, no hay camino, se hace camino al andar»?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué escribió Lorca?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Antonio Machado",
-        "Lope de Vega",
-        "Camilo José Cela",
-        "Leopoldo Alas «Clarín»"
+        "Poemas y obras de teatro.",
+        "Novelas y poemas épicos.",
+        "Novelas picarescas y dramas."
       ],
       "correct": 0
     },
     {
       "id": "b1-literatura-04.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué tres grandes creadores españoles del siglo XX —un poeta, un pintor y un director de cine— entablaron amistad en la Residencia de Estudiantes de Madrid en los años veinte?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Federico García Lorca, Salvador Dalí y Luis Buñuel",
-        "Miguel de Cervantes, Diego Velázquez y Calderón de la Barca",
-        "Francisco de Goya, Gustavo Adolfo Bécquer y José Zorrilla",
-        "Pío Baroja, Joaquín Sorolla y Santiago Calatrava"
+        "Machado es el poeta quien escribió Campos de Castilla.",
+        "Machado es el poeta que escribió Campos de Castilla.",
+        "Machado es el poeta que él escribió Campos de Castilla."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "relative-clauses"
+      ]
     },
     {
       "id": "b1-literatura-04.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué filósofa malagueña vinculada a la Generación del 27 y a «Las Sinsombrero» se convirtió en 1988 en la primera mujer galardonada con el Premio Miguel de Cervantes?",
-      "options": [
-        "María Zambrano",
-        "Concepción Arenal",
-        "Margarita Xirgu",
-        "Sara Montiel"
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Unamuno, ___ escribió Niebla, era profesor en Salamanca.",
+      "answers": [
+        "que",
+        "quien"
       ],
-      "correct": 0
+      "english": "Unamuno, who wrote Niebla, was a professor in Salamanca.",
+      "teaches": [
+        "relative-clauses"
+      ]
     },
     {
       "id": "b1-literatura-04.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Antonio Machado («Campos de Castilla»)»?",
-      "options": [
-        "Antonio Machado (great poet of the Generation of '98, 'Caminante, no hay camino')",
-        "Unamuno and Baroja (leading Basque novelists and thinkers of the Generation of '98)",
-        "Valle-Inclán (Galician playwright and novelist, creator of 'esperpento')",
-        "Federico García Lorca (poet and playwright from Granada, 'Romancero gitano', 'La casa de Bernarda Alba')"
+      "pairs": [
+        [
+          "la generación",
+          "generation"
+        ],
+        [
+          "el homenaje",
+          "tribute"
+        ],
+        [
+          "reflexionar",
+          "to reflect"
+        ],
+        [
+          "el paisaje",
+          "landscape"
+        ],
+        [
+          "el esperpento",
+          "esperpento (a grotesque style)"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-spanish-literature-vocab"
       ]
@@ -86,14 +109,13 @@
       "id": "b1-literatura-04.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Generación del 27»?",
+      "question": "Which word means \"philosopher\" (a woman)?",
       "options": [
-        "Generation of '27 (group of poets gathered in 1927 for the tricentenary of Góngora)",
-        "Federico García Lorca (poet and playwright from Granada, 'Romancero gitano', 'La casa de Bernarda Alba')",
-        "Alberti, Cernuda, and Salinas (poets of the Generation of '27)",
-        "Student Residence of Madrid (cultural hub where Lorca, Dalí, and Buñuel met)"
+        "la generación",
+        "la filósofa",
+        "la escritora"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "b1-spanish-literature-vocab"
       ]
@@ -102,69 +124,74 @@
       "id": "b1-literatura-04.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Federico García ___ es el autor de «La casa de Bernarda Alba» y figura clave de la Generación del 27.",
-      "answer": "Lorca",
-      "english": "Federico García [surname] is the author of 'The House of Bernarda Alba' and a key figure of the Generation of '27.",
+      "sentence": "Muchos escritores vivieron años en el ___.",
+      "answer": "exilio",
+      "english": "Many writers lived for years in exile.",
       "teaches": [
         "b1-spanish-literature-vocab"
       ]
     },
     {
       "id": "b1-literatura-04.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El poeta Antonio ___ escribió el libro «Campos de Castilla» y pertenece a la Generación del 98.",
-      "answer": "Machado",
-      "english": "The poet Antonio [surname] wrote the book 'Fields of Castile' and belongs to the Generation of '98.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Quién era María Zambrano?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Una filósofa quien escribía en esos años.",
+        "Una filósofa cuya escribía en esos años.",
+        "Una filósofa que escribía en esos años."
+      ],
+      "correct": 2,
       "teaches": [
-        "b1-spanish-literature-vocab"
+        "relative-clauses"
       ]
     },
     {
       "id": "b1-literatura-04.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Federico",
-        "García",
         "Lorca",
         "escribió",
-        "La",
-        "casa",
+        "obras",
         "de",
-        "Bernarda",
-        "Alba",
-        "y",
-        "Bodas",
-        "de",
-        "sangre."
+        "teatro",
+        "que",
+        "todavía",
+        "se",
+        "representan."
       ],
       "solution": [
-        "Federico",
-        "García",
         "Lorca",
         "escribió",
-        "La",
-        "casa",
+        "obras",
         "de",
-        "Bernarda",
-        "Alba",
-        "y",
-        "Bodas",
-        "de",
-        "sangre."
+        "teatro",
+        "que",
+        "todavía",
+        "se",
+        "representan."
       ],
-      "english": "Federico García Lorca wrote The House of Bernarda Alba and Blood Wedding.",
+      "english": "Lorca wrote plays that are still staged.",
       "teaches": [
-        "b1-spanish-literature-vocab"
+        "relative-clauses"
       ]
     },
     {
       "id": "b1-literatura-04.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Antonio Machado pertenece a la Generación del noventa y ocho y Federico García Lorca a la del veintisiete.",
-      "english": "Antonio Machado belongs to the Generation of ninety-eight and Federico García Lorca to that of twenty-seven.",
+      "sentence": "Antonio Machado, que escribió Campos de Castilla, murió en Francia en 1939.",
+      "english": "Antonio Machado, who wrote Campos de Castilla, died in France in 1939.",
       "teaches": [
         "b1-spanish-literature-vocab"
       ]

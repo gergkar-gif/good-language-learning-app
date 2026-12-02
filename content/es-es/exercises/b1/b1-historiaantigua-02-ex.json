@@ -5,79 +5,102 @@
       "id": "b1-historiaantigua-02.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué pueblo estableció la capital de su reino en la ciudad de Toledo tras la caída del Imperio romano y antes del año 711?",
+      "question": "From which city did the Visigothic kings rule, according to the text?",
       "options": [
-        "Los visigodos",
-        "Los fenicios",
-        "Los normandos",
-        "Los incas"
+        "Gobernaban desde Córdoba.",
+        "Gobernaban desde Granada.",
+        "Gobernaban desde Toledo."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-historiaantigua-02.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué año comenzó la presencia musulmana en la península ibérica (Al-Ándalus) y cuál fue su etapa de máximo esplendor en el siglo X?",
+      "question": "Which kingdoms were born in the north, according to the text?",
       "options": [
-        "Comenzó en el año 711 y alcanzó su máximo esplendor con el Califato de Córdoba",
-        "Comenzó en 1812 y tuvo su capital en Santander",
-        "Comenzó en 1978 y su capital fue Valladolid",
-        "Comenzó en 1561 en El Escorial"
+        "Unos reinos cristianos, como Castilla y Aragón.",
+        "Unos reinos musulmanes, como Castilla y Aragón.",
+        "Unos reinos romanos, como Castilla y Aragón."
       ],
       "correct": 0
     },
     {
       "id": "b1-historiaantigua-02.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué rey castellano del siglo XIII impulsó el uso escrito del castellano y la célebre Escuela de Traductores de Toledo?",
-      "options": [
-        "Alfonso X el Sabio",
-        "Carlos III",
-        "Felipe V",
-        "Fernando VII"
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Cuál fue el último estado musulmán de la península?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
       ],
-      "correct": 0
+      "options": [
+        "El Califato de Córdoba.",
+        "El reino visigodo de Toledo.",
+        "El reino nazarí de Granada."
+      ],
+      "correct": 2
     },
     {
       "id": "b1-historiaantigua-02.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál fue el último reino musulmán de Al-Ándalus en la península ibérica, que perduró hasta 1492 y construyó la Alhambra?",
+      "category": "grammar",
+      "question": "Which sentence says that the Visigoths had already ruled from Toledo when the Muslims arrived?",
       "options": [
-        "El Reino Nazarí de Granada",
-        "El Reino de Asturias",
-        "El Condado de Barcelona",
-        "El Señorío de Vizcaya"
+        "Cuando llegaron los musulmanes, los visigodos ya habían gobernado desde Toledo.",
+        "Cuando llegaron los musulmanes, los visigodos ya han gobernado desde Toledo.",
+        "Cuando llegaron los musulmanes, los visigodos ya habían gobernando desde Toledo."
       ],
-      "correct": 0
+      "correct": 0,
+      "distractor_skills": {
+        "1": "preterito-perfecto"
+      },
+      "teaches": [
+        "pluscuamperfecto"
+      ]
     },
     {
       "id": "b1-historiaantigua-02.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué ciudad española se celebraron en el año 1188 las primeras Cortes con representantes de las ciudades, reconocidas por la UNESCO como el testimonio documental más antiguo del sistema parlamentario europeo?",
-      "options": [
-        "En León",
-        "En Cádiz",
-        "En Málaga",
-        "En Alicante"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Cuando Isabel y Fernando tomaron Granada, el reino nazarí ya ___ durado más de dos siglos.",
+      "answer": "había",
+      "english": "When Isabel and Fernando took Granada, the Nasrid kingdom had already lasted more than two centuries.",
+      "teaches": [
+        "pluscuamperfecto"
+      ]
     },
     {
       "id": "b1-historiaantigua-02.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Reino Visigodo de Toledo»?",
-      "options": [
-        "Visigothic Kingdom of Toledo (5th–8th centuries)",
-        "Al-Andalus (Muslim-ruled territory of the Iberian Peninsula, 711–1492)",
-        "Caliphate of Córdoba (10th century cultural and political peak)",
-        "the Medieval Christian Kingdoms"
+      "pairs": [
+        [
+          "el reino",
+          "kingdom"
+        ],
+        [
+          "la mezquita",
+          "mosque"
+        ],
+        [
+          "el califato",
+          "caliphate"
+        ],
+        [
+          "el estrecho",
+          "strait"
+        ],
+        [
+          "convivir",
+          "to live side by side"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-history-hispania-golden-age-vocab"
       ]
@@ -86,14 +109,13 @@
       "id": "b1-historiaantigua-02.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Reino Nazarí de Granada»?",
+      "question": "Which word means \"to defeat\"?",
       "options": [
-        "Nasrid Kingdom of Granada (last kingdom of Al-Andalus, until 1492)",
-        "the Medieval Christian Kingdoms",
-        "1188 Cortes of León (cradle of European parliamentarism, UNESCO)",
-        "Alfonso X the Wise (13th-century King of Castile and León)"
+        "convivir",
+        "derrotar",
+        "gobernar"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "b1-history-hispania-golden-age-vocab"
       ]
@@ -102,65 +124,83 @@
       "id": "b1-historiaantigua-02.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "En el siglo X, Al-Ándalus alcanzó su máximo esplendor político y cultural durante el Califato de ___.",
-      "answer": "Córdoba",
-      "english": "In the 10th century, Al-Andalus reached its political and cultural peak during the Caliphate of Córdoba.",
+      "sentence": "Según muchos historiadores, cristianos, musulmanes y ___ convivieron en la península.",
+      "answer": "judíos",
+      "english": "According to many historians, Christians, Muslims and Jews lived side by side in the peninsula.",
       "teaches": [
         "b1-history-hispania-golden-age-vocab"
       ]
     },
     {
       "id": "b1-historiaantigua-02.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El rey Alfonso X el ___ impulsó en el siglo XIII la Escuela de Traductores de Toledo.",
-      "answer": "Sabio",
-      "english": "King Alfonso X the Wise promoted the Toledo School of Translators in the 13th century.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Ya gobernaban los visigodos desde Toledo en 711?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Sí, ya gobiernan desde Toledo más de un siglo.",
+        "Sí, ya habían gobernado desde Toledo más de un siglo.",
+        "Sí, ya habían gobernar desde Toledo más de un siglo."
+      ],
+      "correct": 1,
+      "distractor_skills": {
+        "0": "present-tense"
+      },
       "teaches": [
-        "b1-history-hispania-golden-age-vocab"
+        "pluscuamperfecto"
       ]
     },
     {
       "id": "b1-historiaantigua-02.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Alfonso",
-        "X",
+        "El",
+        "ejército",
+        "musulmán",
+        "ya",
+        "había",
+        "cruzado",
         "el",
-        "Sabio",
-        "impulsó",
-        "la",
-        "Escuela",
-        "de",
-        "Traductores",
-        "de",
-        "Toledo."
+        "estrecho",
+        "cuando",
+        "derrotó",
+        "a",
+        "Rodrigo."
       ],
       "solution": [
-        "Alfonso",
-        "X",
+        "El",
+        "ejército",
+        "musulmán",
+        "ya",
+        "había",
+        "cruzado",
         "el",
-        "Sabio",
-        "impulsó",
-        "la",
-        "Escuela",
-        "de",
-        "Traductores",
-        "de",
-        "Toledo."
+        "estrecho",
+        "cuando",
+        "derrotó",
+        "a",
+        "Rodrigo."
       ],
-      "english": "Alfonso X the Wise promoted the Toledo School of Translators.",
+      "english": "The Muslim army had already crossed the strait when it defeated Rodrigo.",
       "teaches": [
-        "b1-history-hispania-golden-age-vocab"
+        "pluscuamperfecto"
       ]
     },
     {
       "id": "b1-historiaantigua-02.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Los visigodos establecieron su capital en Toledo y en el siglo diez brilló el Califato de Córdoba.",
-      "english": "The Visigoths established their capital in Toledo and in the tenth century the Caliphate of Córdoba shone.",
+      "sentence": "Cristianos, musulmanes y judíos convivieron en la península durante siglos.",
+      "english": "Christians, Muslims and Jews lived side by side in the peninsula for centuries.",
       "teaches": [
         "b1-history-hispania-golden-age-vocab"
       ]

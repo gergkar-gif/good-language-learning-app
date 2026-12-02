@@ -3,27 +3,39 @@
   "exercises": [
     {
       "id": "b1-ciudadesautonomas-01.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuáles son las dos ciudades autónomas de España situadas en el norte del continente africano?",
-      "options": [
-        "Ceuta y Melilla",
-        "Tenerife y Las Palmas",
-        "Cádiz y Algeciras",
-        "Ibiza y Formentera"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "frente a",
+          "opposite"
+        ],
+        [
+          "confirmar",
+          "to confirm"
+        ],
+        [
+          "reclamar",
+          "to claim"
+        ],
+        [
+          "el templo",
+          "temple"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-ceuta-melilla-municipalities-vocab"
+      ]
     },
     {
       "id": "b1-ciudadesautonomas-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué año se aprobaron mediante ley orgánica los Estatutos de Autonomía de Ceuta y de Melilla?",
+      "question": "Where is Ceuta, according to the text?",
       "options": [
-        "En 1995",
-        "En 1812",
-        "En 2018",
-        "En 1960"
+        "En el norte de África, frente a Cádiz.",
+        "En el sur de la península, junto a Cádiz.",
+        "En una isla del Mediterráneo, frente a Málaga."
       ],
       "correct": 0
     },
@@ -31,127 +43,143 @@
       "id": "b1-ciudadesautonomas-01.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuántos diputados y cuántos senadores elige cada una de las ciudades autónomas (Ceuta y Melilla) en las elecciones generales a las Cortes Generales?",
+      "question": "Who is the mayor of Ceuta, according to the text?",
       "options": [
-        "1 diputado en el Congreso y 2 senadores en el Senado cada una",
-        "10 diputados y 10 senadores cada una",
-        "Ninguno",
-        "5 diputados y 4 senadores cada una"
+        "El presidente de la ciudad.",
+        "El delegado del Gobierno.",
+        "El senador de la ciudad."
       ],
       "correct": 0
     },
     {
       "id": "b1-ciudadesautonomas-01.ex04",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué estrecho marítimo, en la orilla norteafricana, se asienta la Ciudad Autónoma de Ceuta?",
-      "options": [
-        "El estrecho de Gibraltar",
-        "El canal de Menorca",
-        "El golfo de Vizcaya",
-        "El cabo de Gata"
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Ceuta ___ en el norte de África, frente a Cádiz.",
+      "answer": "está",
+      "teaches": [
+        "estar"
       ],
-      "correct": 0
+      "english": "Ceuta is in the north of Africa, opposite Cádiz."
     },
     {
       "id": "b1-ciudadesautonomas-01.ex05",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama el órgano representativo de autogobierno de la Ciudad Autónoma de Ceuta, formado por 25 miembros?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "La Asamblea de Ceuta",
-        "El Cabildo de Ceuta",
-        "La Diputación Foral",
-        "El Consejo Insular"
+        "Las Murallas Reales son en el centro de Ceuta.",
+        "Las Murallas Reales están en el centro de Ceuta.",
+        "Las Murallas Reales está en el centro de Ceuta."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b1-ceuta-melilla-municipalities-vocab"
-      ]
+        "estar"
+      ],
+      "distractor_skills": {
+        "0": "ser"
+      }
     },
     {
       "id": "b1-ciudadesautonomas-01.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Ciudad Autónoma de Ceuta»?",
-      "options": [
-        "Autonomous City of Ceuta",
-        "1995 Statute of Autonomy (Organic Law 1/1995)",
-        "Assembly of Ceuta (25 members)",
-        "Royal Walls of Ceuta (fortified moat and walls)"
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "La",
+        "ciudad",
+        "está",
+        "entre",
+        "dos",
+        "mares,",
+        "frente",
+        "a",
+        "Cádiz."
       ],
-      "correct": 0,
+      "solution": [
+        "La",
+        "ciudad",
+        "está",
+        "entre",
+        "dos",
+        "mares,",
+        "frente",
+        "a",
+        "Cádiz."
+      ],
+      "english": "The city is between two seas, opposite Cádiz.",
       "teaches": [
-        "b1-ceuta-melilla-municipalities-vocab"
+        "estar"
       ]
     },
     {
       "id": "b1-ciudadesautonomas-01.ex07",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Presidente-Alcalde»?",
-      "options": [
-        "President-Mayor (head of the autonomous city)",
-        "Royal Walls of Ceuta (fortified moat and walls)",
-        "Mount Hacho (promontory in Ceuta)",
-        "free port / special tax territory"
+      "type": "dialogue-complete",
+      "category": "reading",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "En las noticias hablan de Ceuta. ¿Es una comunidad autónoma?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-ceuta-melilla-municipalities-vocab"
-      ]
+      "options": [
+        "No, es una ciudad autónoma.",
+        "Sí, es una comunidad autónoma.",
+        "No, es una provincia de Cádiz."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-ciudadesautonomas-01.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "España está organizada territorialmente en 17 comunidades autónomas y dos ___ autónomas: Ceuta y Melilla.",
-      "answer": "ciudades",
-      "english": "Spain is territorially organized into 17 autonomous communities and two autonomous cities: Ceuta and Melilla.",
+      "sentence": "En Ceuta viven personas de ___ cristiana, musulmana, judía e hindú.",
+      "answer": "tradición",
       "teaches": [
         "b1-ceuta-melilla-municipalities-vocab"
-      ]
+      ],
+      "english": "People of Christian, Muslim, Jewish and Hindu tradition live in Ceuta."
     },
     {
       "id": "b1-ciudadesautonomas-01.ex09",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "vocabulary",
-      "sentence": "La Ciudad Autónoma de ___ está situada en la orilla norteafricana del estrecho de Gibraltar.",
-      "answer": "Ceuta",
-      "english": "The Autonomous City of Ceuta is located on the North African shore of the Strait of Gibraltar.",
+      "question": "What does *la convivencia* mean?",
+      "options": [
+        "living together",
+        "a Hindu temple",
+        "an old tradition"
+      ],
+      "correct": 0,
       "teaches": [
         "b1-ceuta-melilla-municipalities-vocab"
       ]
     },
     {
       "id": "b1-ciudadesautonomas-01.ex10",
-      "type": "sentence-builder",
+      "type": "matching",
       "category": "vocabulary",
-      "tiles": [
-        "Ceuta",
-        "elige",
-        "un",
-        "diputado",
-        "en",
-        "el",
-        "Congreso",
-        "y",
-        "dos",
-        "senadores."
+      "pairs": [
+        [
+          "portugués",
+          "Portuguese"
+        ],
+        [
+          "la ciudad autónoma",
+          "autonomous city"
+        ],
+        [
+          "hindú",
+          "Hindu"
+        ],
+        [
+          "el foso",
+          "moat"
+        ]
       ],
-      "solution": [
-        "Ceuta",
-        "elige",
-        "un",
-        "diputado",
-        "en",
-        "el",
-        "Congreso",
-        "y",
-        "dos",
-        "senadores."
-      ],
-      "english": "Ceuta elects one deputy in the Congress and two senators.",
       "teaches": [
         "b1-ceuta-melilla-municipalities-vocab"
       ]
@@ -160,11 +188,11 @@
       "id": "b1-ciudadesautonomas-01.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Ceuta y Melilla son las dos ciudades autónomas de España situadas en el norte de África.",
-      "english": "Ceuta and Melilla are the two autonomous cities of Spain located in North Africa.",
+      "sentence": "Ceuta es una ciudad autónoma desde 1995.",
       "teaches": [
         "b1-ceuta-melilla-municipalities-vocab"
-      ]
+      ],
+      "english": "Ceuta has been an autonomous city since 1995."
     }
   ]
 }

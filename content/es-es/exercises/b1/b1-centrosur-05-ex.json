@@ -3,27 +3,39 @@
   "exercises": [
     {
       "id": "b1-centrosur-05.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuáles son las dos provincias en que se divide la comunidad autónoma de las Islas Canarias?",
-      "options": [
-        "Santa Cruz de Tenerife y Las Palmas",
-        "Mallorca y Menorca",
-        "Cádiz y Huelva",
-        "Ceuta y Melilla"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "compartido",
+          "shared"
+        ],
+        [
+          "volcánico",
+          "volcanic"
+        ],
+        [
+          "destruir",
+          "to destroy"
+        ],
+        [
+          "el campo",
+          "field"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-central-southern-regions-vocab"
+      ]
     },
     {
       "id": "b1-centrosur-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cómo se llaman los órganos de gobierno y administración propios de cada una de las islas del archipiélago canario?",
+      "question": "Which two cities share the capital of the Canary Islands, according to the text?",
       "options": [
-        "Cabildos Insulares",
-        "Diputaciones Forales",
-        "Sindicaturas de Cuentas",
-        "Concejos Abiertos"
+        "Santa Cruz de Tenerife y Las Palmas de Gran Canaria.",
+        "Santa Cruz de La Palma y Las Palmas de Gran Canaria.",
+        "Santa Cruz de Tenerife y San Sebastián de La Gomera."
       ],
       "correct": 0
     },
@@ -31,128 +43,144 @@
       "id": "b1-centrosur-05.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué dos ciudades comparten la capitalidad de la comunidad autónoma de Canarias?",
+      "question": "What happened on La Palma in 2021, according to the text?",
       "options": [
-        "Santa Cruz de Tenerife y Las Palmas de Gran Canaria",
-        "Arrecife y Puerto del Rosario",
-        "La Laguna y Maspalomas",
-        "Palma e Ibiza"
+        "Un volcán entró en erupción.",
+        "Hubo una gran inundación.",
+        "Se construyó un aeropuerto nuevo."
       ],
       "correct": 0
     },
     {
       "id": "b1-centrosur-05.ex04",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿A qué provincia canaria pertenecen las islas de Gran Canaria, Fuerteventura, Lanzarote y La Graciosa?",
-      "options": [
-        "A la provincia de Las Palmas",
-        "A la provincia de Santa Cruz de Tenerife",
-        "A la provincia de Baleares",
-        "A la provincia de Cádiz"
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "___ Canarias está cerca de África, es una comunidad autónoma de España.",
+      "answer": "Aunque",
+      "teaches": [
+        "concesivas-aunque"
       ],
-      "correct": 0
+      "english": "Although the Canaries are close to Africa, they are an autonomous community of Spain."
     },
     {
       "id": "b1-centrosur-05.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué isla canaria se conserva el lenguaje silbado conocido como «el silbo gomero», declarado Patrimonio Cultural Inmaterial de la Humanidad?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "En La Gomera",
-        "En Lanzarote",
-        "En Fuerteventura",
-        "En Mallorca"
+        "Aunque Canarias es una sola comunidad, pero cada isla tiene su cabildo.",
+        "Aunque Canarias es una sola comunidad, cada isla tiene su cabildo.",
+        "Aunque Canarias una sola comunidad, cada isla tiene su cabildo."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "concesivas-aunque"
+      ]
     },
     {
       "id": "b1-centrosur-05.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «las Islas Canarias»?",
-      "options": [
-        "Canary Islands",
-        "the two provinces of the Canary Islands",
-        "the western islands (province of Santa Cruz de Tenerife)",
-        "Island Council (governing body of each Canary Island)"
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "La",
+        "lava",
+        "destruyó",
+        "muchas",
+        "casas,",
+        "aunque",
+        "la",
+        "gente",
+        "salió",
+        "a",
+        "tiempo."
       ],
-      "correct": 0,
+      "solution": [
+        "La",
+        "lava",
+        "destruyó",
+        "muchas",
+        "casas,",
+        "aunque",
+        "la",
+        "gente",
+        "salió",
+        "a",
+        "tiempo."
+      ],
+      "english": "The lava destroyed many houses, although people got out in time.",
       "teaches": [
-        "b1-central-southern-regions-vocab"
+        "concesivas-aunque"
       ]
     },
     {
       "id": "b1-centrosur-05.ex07",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Gran Canaria, Fuerteventura, Lanzarote y La Graciosa»?",
-      "options": [
-        "the eastern islands (province of Las Palmas)",
-        "Island Council (governing body of each Canary Island)",
-        "shared regional capital status",
-        "wrinkled potatoes with mojo sauce / toasted grain flour (gofio)"
+      "type": "dialogue-complete",
+      "category": "reading",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "En Madrid son las doce. ¿Qué hora es en Tenerife?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-central-southern-regions-vocab"
-      ]
+      "options": [
+        "Son las once.",
+        "Son las doce.",
+        "Es la una."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-centrosur-05.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "En las Islas Canarias, el órgano de gobierno propio de cada isla se denomina ___ Insular.",
-      "answer": "Cabildo",
-      "english": "In the Canary Islands, each island is governed by its own Island Council (the Canarian word for it).",
+      "sentence": "En 2021, un volcán entró en ___ en La Palma.",
+      "answer": "erupción",
       "teaches": [
         "b1-central-southern-regions-vocab"
-      ]
+      ],
+      "english": "In 2021, a volcano erupted on La Palma."
     },
     {
       "id": "b1-centrosur-05.ex09",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "vocabulary",
-      "sentence": "La capitalidad de Canarias es compartida entre Santa Cruz de Tenerife y Las ___ de Gran Canaria.",
-      "answer": "Palmas",
-      "english": "The capital status of the Canary Islands is shared between Santa Cruz de Tenerife and the largest city of Gran Canaria.",
+      "question": "What does *la presidencia* mean in this lesson?",
+      "options": [
+        "presidency",
+        "volcanic origin",
+        "farm field"
+      ],
+      "correct": 0,
       "teaches": [
         "b1-central-southern-regions-vocab"
       ]
     },
     {
       "id": "b1-centrosur-05.ex10",
-      "type": "sentence-builder",
+      "type": "matching",
       "category": "vocabulary",
-      "tiles": [
-        "Santa",
-        "Cruz",
-        "de",
-        "Tenerife",
-        "y",
-        "Las",
-        "Palmas",
-        "comparten",
-        "la",
-        "capitalidad",
-        "de",
-        "Canarias."
+      "pairs": [
+        [
+          "cambiar de",
+          "to change (city)"
+        ],
+        [
+          "el origen",
+          "origin"
+        ],
+        [
+          "la lava",
+          "lava"
+        ],
+        [
+          "la presidencia",
+          "presidency"
+        ]
       ],
-      "solution": [
-        "Santa",
-        "Cruz",
-        "de",
-        "Tenerife",
-        "y",
-        "Las",
-        "Palmas",
-        "comparten",
-        "la",
-        "capitalidad",
-        "de",
-        "Canarias."
-      ],
-      "english": "Santa Cruz de Tenerife and Las Palmas share the capital status of the Canary Islands.",
       "teaches": [
         "b1-central-southern-regions-vocab"
       ]
@@ -161,11 +189,11 @@
       "id": "b1-centrosur-05.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Las Islas Canarias tienen dos provincias y cada isla está gobernada por un Cabildo Insular.",
-      "english": "The Canary Islands have two provinces and each island is governed by an Island Cabildo.",
+      "sentence": "La capital de Canarias es compartida por dos ciudades.",
       "teaches": [
         "b1-central-southern-regions-vocab"
-      ]
+      ],
+      "english": "The capital of the Canaries is shared by two cities."
     }
   ]
 }

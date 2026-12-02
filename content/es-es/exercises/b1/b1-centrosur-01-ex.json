@@ -3,27 +3,39 @@
   "exercises": [
     {
       "id": "b1-centrosur-01.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "Según el artículo 5 de la Constitución Española, ¿cuál es la capital del Estado?",
-      "options": [
-        "La villa de Madrid",
-        "La ciudad de Toledo",
-        "La ciudad de Valladolid",
-        "La ciudad de Sevilla"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "el cuadro",
+          "painting"
+        ],
+        [
+          "pintar",
+          "to paint"
+        ],
+        [
+          "medir",
+          "to measure"
+        ],
+        [
+          "el punto",
+          "point"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-central-southern-regions-vocab"
+      ]
     },
     {
       "id": "b1-centrosur-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Dónde se concentran los museos del Prado, Thyssen-Bornemisza y Reina Sofía?",
+      "question": "What does the Constitution say about Madrid, according to the text?",
       "options": [
-        "En el Paseo del Prado",
-        "En la Puerta del Sol",
-        "En San Lorenzo de El Escorial",
-        "En Alcalá de Henares"
+        "Es la capital del Estado.",
+        "Es la ciudad más antigua de España.",
+        "Es la sede de la Unión Europea."
       ],
       "correct": 0
     },
@@ -31,128 +43,148 @@
       "id": "b1-centrosur-01.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué tres localidades de la Comunidad de Madrid cuentan con conjuntos históricos declarados Patrimonio de la Humanidad por la UNESCO, además del Paseo del Prado y el Retiro?",
+      "question": "Which famous painting is in the Reina Sofía, according to the text?",
       "options": [
-        "Alcalá de Henares, San Lorenzo de El Escorial y Aranjuez",
-        "Getafe, Leganés y Alcorcón",
-        "Móstoles, Fuenlabrada y Parla",
-        "Torrejón, Coslada y Alcobendas"
+        "Las Meninas, de Velázquez.",
+        "El Guernica, de Picasso.",
+        "La maja desnuda, de Goya."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-centrosur-01.ex04",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Por cuántas provincias está formada la Comunidad de Madrid?",
-      "options": [
-        "Por una sola provincia",
-        "Por cinco provincias",
-        "Por nueve provincias",
-        "Por dos provincias"
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Madrid es la ciudad en la ___ están las instituciones del Estado.",
+      "answer": "que",
+      "teaches": [
+        "relativas-preposicion-el-que"
       ],
-      "correct": 0
+      "english": "Madrid is the city in which the institutions of the State are."
     },
     {
       "id": "b1-centrosur-01.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué plaza del centro de Madrid alberga el «Kilómetro Cero» de las carreteras radiales españolas y el famoso reloj de las campanadas de fin de año?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "La Puerta del Sol",
-        "La Plaza de Oriente",
-        "La Plaza de Castilla",
-        "La Glorieta de Atocha"
+        "El Palacio Real es el palacio el que el rey celebra muchos actos.",
+        "El Palacio Real es el palacio en la que el rey celebra muchos actos.",
+        "El Palacio Real es el palacio en el que el rey celebra muchos actos."
       ],
-      "correct": 0
+      "correct": 2,
+      "teaches": [
+        "relativas-preposicion-el-que"
+      ]
     },
     {
       "id": "b1-centrosur-01.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la villa de Madrid»?",
-      "options": [
-        "the town/city of Madrid (constitutional title)",
-        "Puerta del Sol (Kilometer Zero of Spain's radial roads)",
-        "Paseo del Prado and Buen Retiro ('Landscape of Light', UNESCO)",
-        "Monastery of San Lorenzo de El Escorial (UNESCO)"
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "El",
+        "kilómetro",
+        "cero",
+        "es",
+        "el",
+        "punto",
+        "desde",
+        "el",
+        "que",
+        "se",
+        "miden",
+        "las",
+        "carreteras."
       ],
-      "correct": 0,
+      "solution": [
+        "El",
+        "kilómetro",
+        "cero",
+        "es",
+        "el",
+        "punto",
+        "desde",
+        "el",
+        "que",
+        "se",
+        "miden",
+        "las",
+        "carreteras."
+      ],
+      "english": "Kilometre zero is the point from which the roads are measured.",
       "teaches": [
-        "b1-central-southern-regions-vocab"
+        "relativas-preposicion-el-que"
       ]
     },
     {
       "id": "b1-centrosur-01.ex07",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Museo del Prado / el Museo Reina Sofía»?",
-      "options": [
-        "Prado Museum / Reina Sofía Museum",
-        "Monastery of San Lorenzo de El Escorial / Royal Palace of Madrid",
-        "Alcalá de Henares (UNESCO) / Historic City of Toledo",
-        "Saint Isidore the Laborer / Saint James the Apostle"
+      "type": "dialogue-complete",
+      "category": "reading",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "En Madrid quiero ver el Guernica. ¿En qué museo está?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-central-southern-regions-vocab"
-      ]
+      "options": [
+        "Está en el Museo Reina Sofía.",
+        "Está en el Palacio Real.",
+        "Está en el Museo del Prado."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-centrosur-01.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Según el artículo 5 de la Constitución, la capital del Estado es la ___ de Madrid.",
-      "answer": "villa",
-      "english": "According to Article 5 of the Constitution, the capital of the State is the town (a formal word for it) of Madrid.",
+      "sentence": "El 31 de diciembre, la gente come una uva con cada ___ del reloj.",
+      "answer": "campanada",
       "teaches": [
         "b1-central-southern-regions-vocab"
-      ]
+      ],
+      "english": "On 31 December, people eat a grape with each stroke of the clock."
     },
     {
       "id": "b1-centrosur-01.ex09",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "vocabulary",
-      "sentence": "La ciudad de Alcalá de ___, en la Comunidad de Madrid, es la cuna de Miguel de Cervantes.",
-      "answer": "Henares",
-      "english": "The city of Alcalá, in the Community of Madrid, is the birthplace of Miguel de Cervantes and has a historic university.",
+      "question": "What does *mandar construir* mean?",
+      "options": [
+        "to have something built",
+        "to paint a picture",
+        "to measure a road"
+      ],
+      "correct": 0,
       "teaches": [
         "b1-central-southern-regions-vocab"
       ]
     },
     {
       "id": "b1-centrosur-01.ex10",
-      "type": "sentence-builder",
+      "type": "matching",
       "category": "vocabulary",
-      "tiles": [
-        "El",
-        "Museo",
-        "del",
-        "Prado",
-        "y",
-        "el",
-        "Parque",
-        "del",
-        "Retiro",
-        "están",
-        "en",
-        "Madrid."
+      "pairs": [
+        [
+          "poblado",
+          "populated"
+        ],
+        [
+          "el kilómetro cero",
+          "kilometre zero"
+        ],
+        [
+          "radial",
+          "going out from the centre"
+        ],
+        [
+          "la campanada",
+          "stroke of a clock"
+        ]
       ],
-      "solution": [
-        "El",
-        "Museo",
-        "del",
-        "Prado",
-        "y",
-        "el",
-        "Parque",
-        "del",
-        "Retiro",
-        "están",
-        "en",
-        "Madrid."
-      ],
-      "english": "The Prado Museum and the Retiro Park are in Madrid.",
       "teaches": [
         "b1-central-southern-regions-vocab"
       ]
@@ -161,11 +193,11 @@
       "id": "b1-centrosur-01.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Según el artículo cinco de la Constitución, la capital del Estado es la villa de Madrid.",
-      "english": "According to Article five of the Constitution, the capital of the State is the city of Madrid.",
+      "sentence": "La Constitución dice que la capital del Estado es Madrid.",
       "teaches": [
         "b1-central-southern-regions-vocab"
-      ]
+      ],
+      "english": "The Constitution says that the capital of the State is Madrid."
     }
   ]
 }

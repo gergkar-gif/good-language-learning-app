@@ -5,79 +5,99 @@
       "id": "b1-historiaantigua-05.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué dinastía real llegó al trono de España en el año 1700 con Felipe V y es la misma casa real a la que pertenece el rey actual Felipe VI?",
+      "question": "Whose grandson was Felipe de Borbón, according to the text?",
       "options": [
-        "La Casa de Borbón",
-        "La Casa de Lancaster",
-        "La dinastía Romanov",
-        "La Casa de Orange"
+        "Era nieto de Carlos II de España.",
+        "Era nieto de Luis XIV de Francia.",
+        "Era nieto de Carlos III de España."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-historiaantigua-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué rey ilustrado del siglo XVIII modernizó España y embelleció Madrid con monumentos como la Puerta de Alcalá y el actual Museo del Prado, siendo recordado como «el mejor alcalde de Madrid»?",
+      "question": "What did Spain lose at the peace of Utrecht, according to the text?",
       "options": [
-        "Carlos III",
-        "Felipe II",
-        "Alfonso X",
-        "Recaredo"
+        "Perdió Gibraltar y Mallorca.",
+        "Perdió Menorca y Cádiz.",
+        "Perdió Gibraltar y Menorca."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-historiaantigua-05.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿En qué siglo se desarrolló en España y en Europa el movimiento cultural y reformista conocido como «la Ilustración» o «el Siglo de las Luces», durante el cual se fundó la Real Academia Española?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué mandó construir Carlos III en Madrid?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "En el siglo XVIII",
-        "En el siglo XII",
-        "En el siglo XV",
-        "En el siglo XX"
+        "La Puerta de Alcalá.",
+        "El monasterio de El Escorial.",
+        "Los palacios de la Alhambra."
       ],
       "correct": 0
     },
     {
       "id": "b1-historiaantigua-05.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué tratado internacional firmado en 1713 puso fin en gran medida a la Guerra de Sucesión Española y supuso la cesión de Gibraltar al Reino Unido?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "El Tratado de Utrecht",
-        "El Tratado de Maastricht",
-        "El Tratado de Tordesillas",
-        "El Pacto de la Moncloa"
+        "A raíz la muerte de Carlos II, la corona pasó a Felipe V.",
+        "A raíz de la muerte de Carlos II, la corona pasó a Felipe V.",
+        "Por raíz de la muerte de Carlos II, la corona pasó a Felipe V."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "formal-cause-connectors"
+      ]
     },
     {
       "id": "b1-historiaantigua-05.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué institución lingüística fundamental fue fundada en 1713 bajo el reinado de Felipe V?",
-      "options": [
-        "La Real Academia Española (RAE)",
-        "El Tribunal Constitucional",
-        "La Agencia Espacial Española",
-        "El Defensor del Pueblo"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "___ a este conflicto, empezó la guerra de Sucesión.",
+      "answer": "Debido",
+      "english": "Because of this conflict, the War of the Spanish Succession began.",
+      "teaches": [
+        "formal-cause-connectors"
+      ]
     },
     {
       "id": "b1-historiaantigua-05.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Casa de Borbón»?",
-      "options": [
-        "House of Bourbon (ruling royal dynasty of Spain since 1700)",
-        "War of the Spanish Succession",
-        "Treaty of Utrecht",
-        "the Enlightenment (18th century)"
+      "pairs": [
+        [
+          "la sucesión",
+          "succession"
+        ],
+        [
+          "el decreto",
+          "decree"
+        ],
+        [
+          "la Ilustración",
+          "the Enlightenment"
+        ],
+        [
+          "reinar",
+          "to reign"
+        ],
+        [
+          "la razón",
+          "reason"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-history-hispania-golden-age-vocab"
       ]
@@ -86,12 +106,11 @@
       "id": "b1-historiaantigua-05.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Felipe V»?",
+      "question": "Which word means \"peace\"?",
       "options": [
-        "Philip V (first Bourbon king of Spain, reigned 1700–1746)",
-        "the Enlightenment (18th century)",
-        "Charles III (enlightened 18th-century monarch, 'the best mayor of Madrid')",
-        "Jovellanos (leading thinker and reformer of the Spanish Enlightenment)"
+        "la paz",
+        "la guerra",
+        "la muerte"
       ],
       "correct": 0,
       "teaches": [
@@ -102,65 +121,76 @@
       "id": "b1-historiaantigua-05.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Desde el año 1700, con el rey Felipe V, reina en España la dinastía de la Casa de ___.",
-      "answer": "Borbón",
-      "english": "Since the year 1700, with King Philip V, the dynasty of the House of Bourbon has reigned in Spain.",
+      "sentence": "La Real ___ Española se fundó en 1713.",
+      "answer": "Academia",
+      "english": "The Royal Spanish Academy was founded in 1713.",
       "teaches": [
         "b1-history-hispania-golden-age-vocab"
       ]
     },
     {
       "id": "b1-historiaantigua-05.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El rey ___ III impulsó en el siglo XVIII las reformas de la Ilustración y la construcción de la Puerta de Alcalá.",
-      "answer": "Carlos",
-      "english": "King Charles III promoted the reforms of the Enlightenment and the construction of the Puerta de Alcalá in the 18th century.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Por qué perdió la Corona de Aragón sus instituciones?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Debido de los decretos de Nueva Planta.",
+        "Debido a los decretos de Nueva Planta.",
+        "Debido los decretos de Nueva Planta."
+      ],
+      "correct": 1,
       "teaches": [
-        "b1-history-hispania-golden-age-vocab"
+        "formal-cause-connectors"
       ]
     },
     {
       "id": "b1-historiaantigua-05.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "La",
-        "Casa",
+        "A",
+        "raíz",
         "de",
-        "Borbón",
-        "reina",
-        "en",
+        "la",
+        "guerra,",
         "España",
-        "desde",
-        "el",
-        "siglo",
-        "dieciocho."
+        "perdió",
+        "Gibraltar",
+        "y",
+        "Menorca."
       ],
       "solution": [
-        "La",
-        "Casa",
+        "A",
+        "raíz",
         "de",
-        "Borbón",
-        "reina",
-        "en",
+        "la",
+        "guerra,",
         "España",
-        "desde",
-        "el",
-        "siglo",
-        "dieciocho."
+        "perdió",
+        "Gibraltar",
+        "y",
+        "Menorca."
       ],
-      "english": "The House of Bourbon has reigned in Spain since the eighteenth century.",
+      "english": "As a result of the war, Spain lost Gibraltar and Menorca.",
       "teaches": [
-        "b1-history-hispania-golden-age-vocab"
+        "formal-cause-connectors"
       ]
     },
     {
       "id": "b1-historiaantigua-05.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "En el siglo dieciocho llegó al trono español la Casa de Borbón y brilló el reinado ilustrado de Carlos Tercero.",
-      "english": "In the eighteenth century the House of Bourbon came to the Spanish throne and the enlightened reign of Charles the Third shone.",
+      "sentence": "Menorca volvió a España en 1802, pero Gibraltar todavía es británico.",
+      "english": "Menorca came back to Spain in 1802, but Gibraltar is still British.",
       "teaches": [
         "b1-history-hispania-golden-age-vocab"
       ]

@@ -5,82 +5,99 @@
       "id": "b1-historiacontemporanea-04.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Quién fue el primer presidente del Gobierno de la democracia española durante la Transición, líder de la Unión de Centro Democrático (UCD) y ganador de las elecciones generales de 1977?",
+      "question": "When was Juan Carlos I proclaimed king, according to the text?",
       "options": [
-        "Adolfo Suárez",
-        "Manuel Azaña",
-        "Antonio Cánovas del Castillo",
-        "Práxedes Mateo Sagasta"
+        "El 20 de noviembre de 1975.",
+        "El 22 de noviembre de 1975.",
+        "El 15 de junio de 1977."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-historiacontemporanea-04.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué fecha se celebraron en España las primeras elecciones generales democráticas tras casi cuarenta años de dictadura?",
+      "question": "Who won the elections of 15 June 1977, according to the text?",
       "options": [
-        "El 15 de junio de 1977",
-        "El 12 de octubre de 1992",
-        "El 1 de enero de 1986",
-        "El 14 de abril de 1931"
+        "El Partido Comunista.",
+        "La UCD de Suárez.",
+        "El partido del rey."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-historiacontemporanea-04.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Con qué nombre se conocen los acuerdos económicos, sociales y políticos firmados en octubre de 1977 por todos los partidos parlamentarios con el Gobierno de Adolfo Suárez para estabilizar el país?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué fueron los Pactos de la Moncloa?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Los Pactos de la Moncloa",
-        "El Tratado de Tordesillas",
-        "El Convenio de Vergara",
-        "La Paz de los Pirineos"
+        "Unos acuerdos económicos y políticos.",
+        "Una ley de amnistía de 1977.",
+        "Unas elecciones generales libres."
       ],
       "correct": 0
     },
     {
       "id": "b1-historiacontemporanea-04.ex04",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Con qué nombre se conoce el proceso histórico mediante el cual España pasó pacíficamente de la dictadura de Franco a la democracia constitucional a partir de 1975?",
+      "category": "grammar",
+      "question": "Which marker closes the explanation? \"___, muchos historiadores describen la Transición como un proceso de consenso.\"",
       "options": [
-        "La Transición",
-        "La Reconquista",
-        "La Restauración",
-        "La Ilustración"
+        "Primero",
+        "En resumen",
+        "Además"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b1-contemporary-history-transition-vocab"
+        "argument-markers"
       ]
     },
     {
       "id": "b1-historiacontemporanea-04.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué ley impulsó Adolfo Suárez y fue aprobada por los ciudadanos en el referéndum de diciembre de 1976?",
-      "options": [
-        "La Ley para la Reforma Política",
-        "El Plan de Estabilización",
-        "La Constitución de Cádiz de 1812",
-        "El Tratado de París"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "En primer ___, los partidos políticos fueron legalizados.",
+      "answer": "lugar",
+      "english": "In the first place, the political parties were legalised.",
+      "teaches": [
+        "argument-markers"
+      ]
     },
     {
       "id": "b1-historiacontemporanea-04.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Transición Española (1975–1978)»?",
-      "options": [
-        "Spanish Transition to democracy",
-        "Adolfo Suárez (first Prime Minister of democratic Spain, 1976–1981)",
-        "Union of the Democratic Centre (party led by Adolfo Suárez)",
-        "first democratic general elections since 1936"
+      "pairs": [
+        [
+          "el referéndum",
+          "referendum"
+        ],
+        [
+          "legalizar",
+          "to legalise"
+        ],
+        [
+          "el pacto",
+          "pact"
+        ],
+        [
+          "la amnistía",
+          "amnesty"
+        ],
+        [
+          "el consenso",
+          "consensus"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-contemporary-history-transition-vocab"
       ]
@@ -89,12 +106,11 @@
       "id": "b1-historiacontemporanea-04.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Ley para la Reforma Política (1976)»?",
+      "question": "Which word means \"reform\"?",
       "options": [
-        "Political Reform Act",
-        "first democratic general elections since 1936",
-        "Moncloa Pacts (economic and political consensus agreements)",
-        "the seven Founding Fathers of the 1978 Constitution"
+        "la reforma",
+        "el acuerdo",
+        "el pacto"
       ],
       "correct": 0,
       "teaches": [
@@ -105,65 +121,70 @@
       "id": "b1-historiacontemporanea-04.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Adolfo ___ fue el primer presidente del Gobierno de la democracia española tras ganar las elecciones de junio de 1977.",
-      "answer": "Suárez",
-      "english": "The first Prime Minister of Spanish democracy, Adolfo [surname], won the June 1977 elections.",
+      "sentence": "La Transición fue el paso de la dictadura a la ___.",
+      "answer": "democracia",
+      "english": "The Transition was the move from dictatorship to democracy.",
       "teaches": [
         "b1-contemporary-history-transition-vocab"
       ]
     },
     {
       "id": "b1-historiacontemporanea-04.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "En octubre de 1977, las fuerzas políticas firmaron los Pactos de la ___ para hacer frente a la crisis económica.",
-      "answer": "Moncloa",
-      "english": "In October 1977, political forces signed the historic consensus pacts (name them in Spanish) to address the economic crisis.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Profesora",
+          "text": "¿Cómo fue la Transición?"
+        },
+        {
+          "speaker": "Estudiante",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "En resumen, se legalizaron los partidos. Primero, hubo elecciones libres.",
+        "Primero, se legalizaron los partidos. Además, hubo elecciones libres.",
+        "Además, se legalizaron los partidos. En resumen, hubo elecciones libres."
+      ],
+      "correct": 1,
       "teaches": [
-        "b1-contemporary-history-transition-vocab"
+        "argument-markers"
       ]
     },
     {
       "id": "b1-historiacontemporanea-04.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "La",
-        "Transición",
-        "permitió",
-        "pasar",
-        "pacíficamente",
-        "de",
-        "la",
-        "dictadura",
-        "a",
-        "la",
-        "democracia."
+        "Además,",
+        "en",
+        "1977",
+        "hubo",
+        "elecciones",
+        "generales",
+        "libres."
       ],
       "solution": [
-        "La",
-        "Transición",
-        "permitió",
-        "pasar",
-        "pacíficamente",
-        "de",
-        "la",
-        "dictadura",
-        "a",
-        "la",
-        "democracia."
+        "Además,",
+        "en",
+        "1977",
+        "hubo",
+        "elecciones",
+        "generales",
+        "libres."
       ],
-      "english": "The Transition made it possible to pass peacefully from dictatorship to democracy.",
+      "english": "In addition, in 1977 there were free general elections.",
       "teaches": [
-        "b1-contemporary-history-transition-vocab"
+        "argument-markers"
       ]
     },
     {
       "id": "b1-historiacontemporanea-04.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Adolfo Suárez fue el primer presidente del Gobierno de la democracia tras las elecciones de mil novecientos setenta y siete.",
-      "english": "Adolfo Suárez was the first Prime Minister of the democracy after the elections of nineteen seventy-seven.",
+      "sentence": "En diciembre de 1976 los españoles aprobaron la Ley para la Reforma Política en referéndum.",
+      "english": "In December 1976 the Spanish approved the Political Reform Act in a referendum.",
       "teaches": [
         "b1-contemporary-history-transition-vocab"
       ]

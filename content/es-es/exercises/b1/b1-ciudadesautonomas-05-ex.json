@@ -3,27 +3,39 @@
   "exercises": [
     {
       "id": "b1-ciudadesautonomas-05.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es la población aproximada actual de España según los datos oficiales?",
-      "options": [
-        "Alrededor de 48-49 millones de habitantes",
-        "Alrededor de 15 millones de habitantes",
-        "Más de 120 millones de habitantes",
-        "Menos de 8 millones de habitantes"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "la cifra",
+          "figure, number"
+        ],
+        [
+          "el nacimiento",
+          "birth"
+        ],
+        [
+          "la muerte",
+          "death"
+        ],
+        [
+          "la década",
+          "decade"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-ceuta-melilla-municipalities-vocab"
+      ]
     },
     {
       "id": "b1-ciudadesautonomas-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué organismo público elabora en España el Censo de Población, el Índice de Precios de Consumo (IPC) y las estadísticas demográficas oficiales?",
+      "question": "How many inhabitants did Spain have on 1 January 2026, according to the text?",
       "options": [
-        "El Instituto Nacional de Estadística (INE)",
-        "El Instituto de Cinematografía (ICAA)",
-        "El Instituto Cervantes",
-        "El Consejo Superior de Investigaciones Científicas (CSIC)"
+        "Unos 49,6 millones.",
+        "Unos 40 millones.",
+        "Unos 59,6 millones."
       ],
       "correct": 0
     },
@@ -31,130 +43,150 @@
       "id": "b1-ciudadesautonomas-05.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuáles son las cuatro comunidades autónomas más pobladas de España?",
+      "question": "Why has the population grown, according to the text?",
       "options": [
-        "Andalucía, Cataluña, la Comunidad de Madrid y la Comunidad Valenciana",
-        "La Rioja, Cantabria, Navarra y Asturias",
-        "Extremadura, Aragón, Baleares y Murcia",
-        "Galicia, País Vasco, Canarias y Castilla y León"
+        "Sobre todo por la inmigración.",
+        "Sobre todo por los nacimientos.",
+        "Sobre todo por el turismo."
       ],
       "correct": 0
     },
     {
       "id": "b1-ciudadesautonomas-05.ex04",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cómo es la esperanza de vida de la población española en comparación con el resto del mundo?",
-      "options": [
-        "Es una de las más altas del mundo, superando los 83 años de media",
-        "Es la más baja de Europa occidental (55 años)",
-        "Es exactamente de 60 años",
-        "No se mide desde 1978"
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "En los últimos años, la población ___ crecido.",
+      "answer": "ha",
+      "hint": "haber, ella",
+      "teaches": [
+        "imperfect-vs-present-perfect"
       ],
-      "correct": 0
+      "english": "In recent years, the population has grown."
     },
     {
       "id": "b1-ciudadesautonomas-05.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué zonas de España se registra la menor densidad de población, fenómeno conocido como el «reto demográfico»?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "En provincias del interior peninsular",
-        "En el centro de Madrid y Barcelona",
-        "En la costa de Málaga y Alicante",
-        "En las islas de Tenerife y Mallorca"
-      ],
-      "correct": 0
-    },
-    {
-      "id": "b1-ciudadesautonomas-05.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Instituto Nacional de Estadística (INE)»?",
-      "options": [
-        "National Statistics Institute",
-        "Population and Housing Census",
-        "Municipal Register of Inhabitants",
-        "population density"
+        "Antes había menos habitantes en España.",
+        "Antes ha habido menos habitantes en España.",
+        "Antes hay menos habitantes en España."
       ],
       "correct": 0,
       "teaches": [
-        "b1-ceuta-melilla-municipalities-vocab"
+        "imperfect-vs-present-perfect"
+      ],
+      "distractor_skills": {
+        "2": "present-tense"
+      }
+    },
+    {
+      "id": "b1-ciudadesautonomas-05.ex06",
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "Antes",
+        "la",
+        "gente",
+        "vivía",
+        "menos,",
+        "pero",
+        "la",
+        "calidad",
+        "de",
+        "vida",
+        "ha",
+        "mejorado."
+      ],
+      "solution": [
+        "Antes",
+        "la",
+        "gente",
+        "vivía",
+        "menos,",
+        "pero",
+        "la",
+        "calidad",
+        "de",
+        "vida",
+        "ha",
+        "mejorado."
+      ],
+      "english": "People used to live shorter lives, but the quality of life has improved.",
+      "teaches": [
+        "imperfect-vs-present-perfect"
       ]
     },
     {
       "id": "b1-ciudadesautonomas-05.ex07",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la esperanza de vida»?",
-      "options": [
-        "life expectancy (over 83 years in Spain)",
-        "population density",
-        "demographic aging",
-        "net migration balance"
+      "type": "dialogue-complete",
+      "category": "reading",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Qué hace el INE?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-ceuta-melilla-municipalities-vocab"
-      ]
+      "options": [
+        "Cuenta la población y publica las cifras oficiales.",
+        "Cobra los impuestos de todos los municipios.",
+        "Organiza las elecciones en todos los municipios."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-ciudadesautonomas-05.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El Instituto Nacional de ___ (INE) es el organismo público que elabora los censos de población en España.",
-      "answer": "Estadística",
-      "english": "The National Statistics Institute (INE) is the public body that prepares population censuses in Spain.",
+      "sentence": "En 2025, la ___ de vida al nacer era de más de 84 años.",
+      "answer": "esperanza",
       "teaches": [
         "b1-ceuta-melilla-municipalities-vocab"
-      ]
+      ],
+      "english": "In 2025, life expectancy at birth was more than 84 years."
     },
     {
       "id": "b1-ciudadesautonomas-05.ex09",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "vocabulary",
-      "sentence": "La población total de España supera los cuarenta y ___ millones de habitantes.",
-      "answer": "ocho",
-      "english": "The total population of Spain exceeds forty-eight million inhabitants.",
+      "question": "What does *la estadística* mean?",
+      "options": [
+        "statistics",
+        "population",
+        "decade"
+      ],
+      "correct": 0,
       "teaches": [
         "b1-ceuta-melilla-municipalities-vocab"
       ]
     },
     {
       "id": "b1-ciudadesautonomas-05.ex10",
-      "type": "sentence-builder",
+      "type": "matching",
       "category": "vocabulary",
-      "tiles": [
-        "España",
-        "es",
-        "uno",
-        "de",
-        "los",
-        "países",
-        "con",
-        "mayor",
-        "esperanza",
-        "de",
-        "vida",
-        "del",
-        "mundo."
+      "pairs": [
+        [
+          "la población",
+          "population"
+        ],
+        [
+          "el millón",
+          "million"
+        ],
+        [
+          "mejorar",
+          "to improve"
+        ],
+        [
+          "perder",
+          "to lose"
+        ]
       ],
-      "solution": [
-        "España",
-        "es",
-        "uno",
-        "de",
-        "los",
-        "países",
-        "con",
-        "mayor",
-        "esperanza",
-        "de",
-        "vida",
-        "del",
-        "mundo."
-      ],
-      "english": "Spain is one of the countries with the highest life expectancy in the world.",
       "teaches": [
         "b1-ceuta-melilla-municipalities-vocab"
       ]
@@ -163,11 +195,11 @@
       "id": "b1-ciudadesautonomas-05.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El Instituto Nacional de Estadística elabora los censos oficiales de población en España.",
-      "english": "The National Statistics Institute prepares the official population censuses in Spain.",
+      "sentence": "El INE cuenta la población y publica las cifras oficiales.",
       "teaches": [
         "b1-ceuta-melilla-municipalities-vocab"
-      ]
+      ],
+      "english": "The INE counts the population and publishes the official figures."
     }
   ]
 }

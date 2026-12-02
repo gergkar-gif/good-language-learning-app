@@ -5,12 +5,11 @@
       "id": "b1-historiaantigua-01.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿A qué cultura prerromana pertenece la famosa escultura de piedra conocida como «la Dama de Elche»?",
+      "question": "How old are the human remains at Atapuerca, according to the text?",
       "options": [
-        "Al arte íbero (cultura íbera)",
-        "Al arte gótico medieval",
-        "Al renacimiento italiano",
-        "A la cultura vikinga"
+        "Los restos tienen más de 800.000 años.",
+        "Los restos tienen más de 8.000 años.",
+        "Los restos tienen más de 80.000 años."
       ],
       "correct": 0
     },
@@ -18,66 +17,87 @@
       "id": "b1-historiaantigua-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿De qué lengua antigua proceden el castellano, el catalán y el gallego como herencia de la romanización de Hispania?",
+      "question": "Where is the Dama de Elche today, according to the text?",
       "options": [
-        "Del latín",
-        "Del griego clásico",
-        "Del germánico oriental",
-        "Del sánscrito"
+        "Está en un museo de Elche.",
+        "Está en un museo de Madrid.",
+        "Está en un museo de Cádiz."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-historiaantigua-01.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué dos célebres emperadores romanos nacieron en la ciudad hispana de Itálica (en la actual provincia de Sevilla)?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Quiénes fundaron Gadir?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Trajano y Adriano",
-        "Rómulo y Remo",
-        "Alejandro Magno y Pericles",
-        "Carlomagno y Otón"
+        "Los fenicios fundaron Gadir, que hoy es Cádiz.",
+        "Los romanos fundaron Gadir, que hoy es Cádiz.",
+        "Los íberos fundaron Gadir, que hoy es Cádiz."
       ],
       "correct": 0
     },
     {
       "id": "b1-historiaantigua-01.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué museo de Madrid se conserva y exhibe actualmente la escultura íbera de la Dama de Elche?",
+      "category": "grammar",
+      "question": "Which sentence says that the Romans arrived in 218 BC, when the Iberians lived in the east?",
       "options": [
-        "En el Museo Arqueológico Nacional (MAN)",
-        "En el Museo Reina Sofía",
-        "En el Museo Naval",
-        "En el Museo del Ferrocarril"
+        "Los romanos llegaban en el año 218 antes de Cristo, cuando los íberos vivían en el este.",
+        "Los romanos llegaron en el año 218 antes de Cristo, cuando los íberos vivían en el este.",
+        "Los romanos llegaron en el año 218 antes de Cristo, cuando los íberos vivieron en el este."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "preterite-vs-imperfect"
+      ]
     },
     {
       "id": "b1-historiaantigua-01.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál de los siguientes monumentos españoles fue construido durante la época de la Hispania romana?",
-      "options": [
-        "El Acueducto de Segovia y el Teatro Romano de Mérida",
-        "La Sagrada Familia de Barcelona",
-        "El Museo Guggenheim de Bilbao",
-        "El Monasterio de El Escorial"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Los romanos ___ a la península Hispania.",
+      "answer": "llamaban",
+      "english": "The Romans used to call the peninsula Hispania.",
+      "teaches": [
+        "preterite-vs-imperfect"
+      ]
     },
     {
       "id": "b1-historiaantigua-01.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Dama de Elche»?",
-      "options": [
-        "Lady of Elche",
-        "Iberian and Celtic peoples",
-        "Romanization of Hispania",
-        "Roman Law"
+      "pairs": [
+        [
+          "la prehistoria",
+          "prehistory"
+        ],
+        [
+          "el imperio",
+          "empire"
+        ],
+        [
+          "la calzada",
+          "Roman road"
+        ],
+        [
+          "el acueducto",
+          "aqueduct"
+        ],
+        [
+          "la escultura",
+          "sculpture"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-history-hispania-golden-age-vocab"
       ]
@@ -86,14 +106,13 @@
       "id": "b1-historiaantigua-01.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el latín»?",
+      "question": "Which word means \"conquest\"?",
       "options": [
-        "Latin (origin of Spanish, Catalan, and Galician)",
-        "Roman Law",
-        "Trajan and Hadrian (Roman emperors born in Italica, near Seville)",
-        "Roman road (such as the Vía de la Plata)"
+        "la prehistoria",
+        "la conquista",
+        "la escultura"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "b1-history-hispania-golden-age-vocab"
       ]
@@ -102,67 +121,79 @@
       "id": "b1-historiaantigua-01.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "La famosa escultura prerromana conocida como la Dama de ___ pertenece al arte íbero.",
-      "answer": "Elche",
-      "english": "The famous pre-Roman sculpture known as the Lady of Elche belongs to Iberian art.",
+      "sentence": "Del ___ nacieron el castellano, el catalán, el gallego y el portugués.",
+      "answer": "latín",
+      "english": "Spanish, Catalan, Galician and Portuguese were born from Latin.",
       "teaches": [
         "b1-history-hispania-golden-age-vocab"
       ]
     },
     {
       "id": "b1-historiaantigua-01.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El castellano, el catalán y el gallego son lenguas romances que tienen su origen en el ___.",
-      "answer": "latín",
-      "english": "Spanish, Catalan, and Galician are Romance languages that have their origin in Latin.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Dónde nació el emperador Trajano?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Nacía en Itálica, una ciudad cerca de Sevilla.",
+        "Ha nacido en Itálica, una ciudad cerca de Sevilla.",
+        "Nació en Itálica, una ciudad cerca de Sevilla."
+      ],
+      "correct": 2,
+      "distractor_skills": {
+        "1": "preterito-perfecto"
+      },
       "teaches": [
-        "b1-history-hispania-golden-age-vocab"
+        "preterite-vs-imperfect"
       ]
     },
     {
       "id": "b1-historiaantigua-01.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "El",
-        "Acueducto",
-        "de",
-        "Segovia",
-        "es",
-        "una",
-        "gran",
-        "obra",
-        "de",
-        "la",
-        "Hispania",
-        "romana."
+        "Cuando",
+        "llegaron",
+        "los",
+        "romanos,",
+        "los",
+        "celtas",
+        "vivían",
+        "en",
+        "el",
+        "centro."
       ],
       "solution": [
-        "El",
-        "Acueducto",
-        "de",
-        "Segovia",
-        "es",
-        "una",
-        "gran",
-        "obra",
-        "de",
-        "la",
-        "Hispania",
-        "romana."
+        "Cuando",
+        "llegaron",
+        "los",
+        "romanos,",
+        "los",
+        "celtas",
+        "vivían",
+        "en",
+        "el",
+        "centro."
       ],
-      "english": "The Aqueduct of Segovia is a great work of Roman Hispania.",
+      "english": "When the Romans arrived, the Celts lived in the centre.",
       "teaches": [
-        "b1-history-hispania-golden-age-vocab"
+        "preterite-vs-imperfect"
       ]
     },
     {
       "id": "b1-historiaantigua-01.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "La Dama de Elche pertenece al arte íbero y el castellano tiene su origen en el latín.",
-      "english": "The Lady of Elche belongs to Iberian art and Spanish has its origin in Latin.",
+      "sentence": "Los fenicios fundaron Gadir, y los romanos construyeron calzadas y acueductos.",
+      "english": "The Phoenicians founded Gadir, and the Romans built roads and aqueducts.",
       "teaches": [
         "b1-history-hispania-golden-age-vocab"
       ]

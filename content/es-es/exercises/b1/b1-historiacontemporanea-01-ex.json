@@ -5,79 +5,99 @@
       "id": "b1-historiacontemporanea-01.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué ciudad y en qué año se promulgó la primera Constitución liberal de la historia de España, conocida popularmente como «La Pepa»?",
+      "question": "What happened in Madrid on 2 May 1808, according to the text?",
       "options": [
-        "En Cádiz, el 19 de marzo de 1812",
-        "En Burgos, en 1512",
-        "En Barcelona, en 1931",
-        "En Oviedo, en 1713"
+        "El pueblo de Madrid se levantó contra las tropas británicas.",
+        "El pueblo de Madrid se levantó contra las tropas francesas.",
+        "El pueblo de Cádiz se levantó contra las tropas francesas."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-historiacontemporanea-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Contra la invasión de qué ejército extranjero luchó el pueblo español durante la Guerra de la Independencia (1808–1814), que comenzó con el levantamiento del 2 de mayo de 1808?",
+      "question": "Who did Napoleon make king of Spain, according to the text?",
       "options": [
-        "Contra el ejército francés de Napoleón Bonaparte",
-        "Contra el Imperio otomano",
-        "Contra el Imperio ruso",
-        "Contra el Imperio austrohúngaro"
+        "A su hijo, José Bonaparte.",
+        "A su hermano, José Bonaparte.",
+        "A su hermano, Fernando VII."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-historiacontemporanea-01.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué gran pintor aragonés retrató el levantamiento del 2 de mayo de 1808 en Madrid?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Por qué llamaban a la Constitución de 1812 «la Pepa»?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Francisco de Goya",
-        "Salvador Dalí",
-        "Joan Miró",
-        "Bartolomé Esteban Murillo"
+        "Porque fue aprobada el día de San José.",
+        "Porque fue escrita por una mujer de Cádiz.",
+        "Porque fue abolida el día de San José."
       ],
       "correct": 0
     },
     {
       "id": "b1-historiacontemporanea-01.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Por qué se conoce popularmente como «La Pepa» a la Constitución de Cádiz de 1812?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Porque fue promulgada el 19 de marzo, día de San José",
-        "Porque la redactó una reina llamada Josefa",
-        "Porque se firmó en un barco de ese nombre",
-        "Porque tenía solo doce artículos"
+        "La Constitución fue aprobado en Cádiz en 1812.",
+        "La Constitución fue aprobar en Cádiz en 1812.",
+        "La Constitución fue aprobada en Cádiz en 1812."
       ],
-      "correct": 0
+      "correct": 2,
+      "teaches": [
+        "ser-passive"
+      ]
     },
     {
       "id": "b1-historiacontemporanea-01.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué principio revolucionario proclamó la Constitución de Cádiz de 1812 frente al absolutismo?",
-      "options": [
-        "La soberanía nacional, la división de poderes y la libertad de imprenta",
-        "El poder absoluto e ilimitado del monarca",
-        "La prohibición de las imprentas y periódicos",
-        "La supresión de las Cortes parlamentarias"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Los cuadros del 2 y el 3 de mayo fueron ___ por Goya.",
+      "answer": "pintados",
+      "english": "The paintings of the 2nd and the 3rd of May were painted by Goya.",
+      "teaches": [
+        "ser-passive"
+      ]
     },
     {
       "id": "b1-historiacontemporanea-01.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Guerra de la Independencia (1808–1814)»?",
-      "options": [
-        "Spanish War of Independence (Peninsular War)",
-        "May 2, 1808 uprising in Madrid",
-        "Cortes of Cádiz (constituent assembly)",
-        "national sovereignty"
+      "pairs": [
+        [
+          "las tropas",
+          "troops"
+        ],
+        [
+          "la independencia",
+          "independence"
+        ],
+        [
+          "la soberanía",
+          "sovereignty"
+        ],
+        [
+          "abolir",
+          "to abolish"
+        ],
+        [
+          "las Cortes",
+          "the Spanish parliament"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-contemporary-history-transition-vocab"
       ]
@@ -86,14 +106,13 @@
       "id": "b1-historiacontemporanea-01.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Constitución de 1812 («La Pepa»)»?",
+      "question": "Which word means \"to rise up\"?",
       "options": [
-        "Constitution of 1812 ('La Pepa', Spain's first liberal constitution)",
-        "national sovereignty",
-        "separation of powers",
-        "Saint Joseph's Day (March 19, why the 1812 Constitution is called 'La Pepa')"
+        "abolir",
+        "levantarse",
+        "aprobar"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "b1-contemporary-history-transition-vocab"
       ]
@@ -102,67 +121,77 @@
       "id": "b1-historiacontemporanea-01.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "La primera Constitución española se aprobó en ___ el 19 de marzo de 1812.",
-      "answer": "Cádiz",
-      "english": "The first Spanish Constitution was approved in this Andalusian port city on March 19, 1812.",
+      "sentence": "En la Constitución de 1812, las Cortes, el rey y los jueces tenían ___ diferentes.",
+      "answer": "poderes",
+      "english": "In the Constitution of 1812, the Cortes, the king and the judges had different powers.",
       "teaches": [
         "b1-contemporary-history-transition-vocab"
       ]
     },
     {
       "id": "b1-historiacontemporanea-01.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La Constitución de 1812 es conocida popularmente con el nombre de «La ___».",
-      "answer": "Pepa",
-      "english": "The Constitution of 1812 is popularly known by a nickname tied to Saint Joseph's Day.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Quién ayudó a los españoles en la guerra?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Fueron ayudadas por los británicos.",
+        "Fueron ayudados por los británicos.",
+        "Fueron ayudados para los británicos."
+      ],
+      "correct": 1,
+      "distractor_skills": {
+        "2": "por-vs-para"
+      },
       "teaches": [
-        "b1-contemporary-history-transition-vocab"
+        "ser-passive"
       ]
     },
     {
       "id": "b1-historiacontemporanea-01.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "La",
-        "Constitución",
-        "de",
-        "Cádiz",
-        "de",
-        "mil",
-        "ochocientos",
-        "doce",
-        "proclamó",
+        "En",
+        "1814",
         "la",
-        "soberanía",
-        "nacional."
+        "Constitución",
+        "fue",
+        "abolida",
+        "por",
+        "Fernando",
+        "VII."
       ],
       "solution": [
-        "La",
-        "Constitución",
-        "de",
-        "Cádiz",
-        "de",
-        "mil",
-        "ochocientos",
-        "doce",
-        "proclamó",
+        "En",
+        "1814",
         "la",
-        "soberanía",
-        "nacional."
+        "Constitución",
+        "fue",
+        "abolida",
+        "por",
+        "Fernando",
+        "VII."
       ],
-      "english": "The Cádiz Constitution of eighteen twelve proclaimed national sovereignty.",
+      "english": "In 1814 the Constitution was abolished by Fernando VII.",
       "teaches": [
-        "b1-contemporary-history-transition-vocab"
+        "ser-passive"
       ]
     },
     {
       "id": "b1-historiacontemporanea-01.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "La primera Constitución española se promulgó en Cádiz en mil ochocientos doce y se conoce como La Pepa.",
-      "english": "The first Spanish Constitution was promulgated in Cádiz in eighteen twelve and is known as La Pepa.",
+      "sentence": "Las Cortes se reunieron en Cádiz y aprobaron una constitución liberal.",
+      "english": "The Cortes met in Cádiz and approved a liberal constitution.",
       "teaches": [
         "b1-contemporary-history-transition-vocab"
       ]

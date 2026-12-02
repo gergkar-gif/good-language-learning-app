@@ -3,27 +3,39 @@
   "exercises": [
     {
       "id": "b1-mediterraneo-01.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuáles son las tres provincias que integran la comunidad autónoma de Aragón?",
-      "options": [
-        "Huesca, Zaragoza y Teruel",
-        "Lleida, Girona y Tarragona",
-        "Castellón, Valencia y Alicante",
-        "Álava, Bizkaia y Gipuzkoa"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "el noreste",
+          "north-east"
+        ],
+        [
+          "la orilla",
+          "bank (of a river)"
+        ],
+        [
+          "el ladrillo",
+          "brick"
+        ],
+        [
+          "la ofrenda",
+          "offering"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-mediterranean-regions-vocab"
+      ]
     },
     {
       "id": "b1-mediterraneo-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es la capital de la comunidad autónoma de Aragón, situada a orillas del río Ebro?",
+      "question": "Which three provinces does Aragón have, according to the text?",
       "options": [
-        "Zaragoza",
-        "Huesca",
-        "Teruel",
-        "Logroño"
+        "Huesca, Zaragoza y Teruel.",
+        "Huesca, Lleida y Teruel.",
+        "Zaragoza, Teruel y Castellón."
       ],
       "correct": 0
     },
@@ -31,128 +43,150 @@
       "id": "b1-mediterraneo-01.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué estilo arquitectónico de ladrillo y cerámica vidriada, muy característico de Teruel y Zaragoza, es Patrimonio de la Humanidad por la UNESCO?",
+      "question": "Where do the Cortes de Aragón work today, according to the text?",
       "options": [
-        "El arte mudéjar aragonés",
-        "El arte faraónico",
-        "El gótico báltico",
-        "El barroco colonial"
+        "En la Basílica del Pilar.",
+        "En el palacio de la Aljafería.",
+        "En una torre mudéjar de Teruel."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-mediterraneo-01.ex04",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué palacio histórico de origen islámico en Zaragoza alberga hoy la sede de las Cortes de Aragón?",
-      "options": [
-        "El Palacio de la Aljafería",
-        "El Palacio de la Magdalena",
-        "El Palacio de Carlos V",
-        "El Palacio de la Generalitat"
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Zaragoza es una ciudad ___ está a orillas del río Ebro.",
+      "answer": "que",
+      "teaches": [
+        "relative-clauses"
       ],
-      "correct": 0
+      "english": "Zaragoza is a city that stands on the banks of the River Ebro."
     },
     {
       "id": "b1-mediterraneo-01.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es el canto y baile tradicional más representativo del folclore de Aragón?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "La jota aragonesa",
-        "La sardana",
-        "La muñeira",
-        "El aurresku"
+        "Los Pirineos son las montañas separan España de Francia.",
+        "Los Pirineos son las montañas que separan España de Francia.",
+        "Los Pirineos son las montañas quien separan España de Francia."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "relative-clauses"
+      ]
     },
     {
       "id": "b1-mediterraneo-01.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Aragón»?",
-      "options": [
-        "Aragon",
-        "the three provinces of Aragon",
-        "Zaragoza (capital of Aragon)",
-        "Aljafería Palace (Islamic palace and seat of the Cortes of Aragon)"
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "El",
+        "Justicia",
+        "de",
+        "Aragón",
+        "es",
+        "una",
+        "persona",
+        "que",
+        "defiende",
+        "los",
+        "derechos",
+        "de",
+        "los",
+        "ciudadanos."
       ],
-      "correct": 0,
+      "solution": [
+        "El",
+        "Justicia",
+        "de",
+        "Aragón",
+        "es",
+        "una",
+        "persona",
+        "que",
+        "defiende",
+        "los",
+        "derechos",
+        "de",
+        "los",
+        "ciudadanos."
+      ],
+      "english": "The Justicia de Aragón is a person who defends citizens' rights.",
       "teaches": [
-        "b1-mediterranean-regions-vocab"
+        "relative-clauses"
       ]
     },
     {
       "id": "b1-mediterraneo-01.ex07",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Basílica del Pilar»?",
-      "options": [
-        "Basilica of Our Lady of the Pillar (Zaragoza)",
-        "Aljafería Palace (Islamic palace and seat of the Cortes of Aragon)",
-        "Aragonese Mudéjar architecture (UNESCO)",
-        "Justicia de Aragón (historic Aragonese Ombudsman)"
+      "type": "dialogue-complete",
+      "category": "reading",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "En mi libro de viajes hablan de la Basílica del Pilar. ¿Dónde está?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-mediterranean-regions-vocab"
-      ]
+      "options": [
+        "Está en Zaragoza, a orillas del Ebro.",
+        "Está en Teruel, en el sur de Aragón.",
+        "Está en Huesca, en los Pirineos."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-mediterraneo-01.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Las tres provincias de Aragón son Huesca, ___ y Teruel.",
-      "answer": "Zaragoza",
-      "english": "The three provinces of Aragon are Huesca, the regional capital, and Teruel.",
+      "sentence": "El arte mudéjar usa mucho el ___.",
+      "answer": "ladrillo",
       "teaches": [
         "b1-mediterranean-regions-vocab"
-      ]
+      ],
+      "english": "Mudéjar art uses a lot of brick."
     },
     {
       "id": "b1-mediterraneo-01.ex09",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "vocabulary",
-      "sentence": "La Basílica de Nuestra Señora del ___ se levanta a orillas del río Ebro en Zaragoza.",
-      "answer": "Pilar",
-      "english": "The basilica dedicated to Our Lady stands on the banks of the Ebro River in Zaragoza.",
+      "question": "What does *la jota* mean in this lesson?",
+      "options": [
+        "a traditional song and dance",
+        "a large, important church",
+        "a river bank"
+      ],
+      "correct": 0,
       "teaches": [
         "b1-mediterranean-regions-vocab"
       ]
     },
     {
       "id": "b1-mediterraneo-01.ex10",
-      "type": "sentence-builder",
+      "type": "matching",
       "category": "vocabulary",
-      "tiles": [
-        "Zaragoza",
-        "es",
-        "la",
-        "capital",
-        "de",
-        "Aragón",
-        "y",
-        "está",
-        "bañada",
-        "por",
-        "el",
-        "Ebro."
+      "pairs": [
+        [
+          "los Pirineos",
+          "the Pyrenees"
+        ],
+        [
+          "la basílica",
+          "basilica"
+        ],
+        [
+          "mudéjar",
+          "Mudéjar"
+        ],
+        [
+          "el Justicia de Aragón",
+          "Aragón's ombudsman"
+        ]
       ],
-      "solution": [
-        "Zaragoza",
-        "es",
-        "la",
-        "capital",
-        "de",
-        "Aragón",
-        "y",
-        "está",
-        "bañada",
-        "por",
-        "el",
-        "Ebro."
-      ],
-      "english": "Zaragoza is the capital of Aragon and is bathed by the Ebro.",
       "teaches": [
         "b1-mediterranean-regions-vocab"
       ]
@@ -161,11 +195,11 @@
       "id": "b1-mediterraneo-01.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "La comunidad autónoma de Aragón está formada por Huesca, Zaragoza y Teruel, y su capital es Zaragoza.",
-      "english": "The autonomous community of Aragon is formed by Huesca, Zaragoza, and Teruel, and its capital is Zaragoza.",
+      "sentence": "Aragón tiene tres provincias: Huesca, Zaragoza y Teruel.",
       "teaches": [
         "b1-mediterranean-regions-vocab"
-      ]
+      ],
+      "english": "Aragón has three provinces: Huesca, Zaragoza and Teruel."
     }
   ]
 }

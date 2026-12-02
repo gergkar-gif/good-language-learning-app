@@ -3,27 +3,39 @@
   "exercises": [
     {
       "id": "b1-mediterraneo-02.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuáles son las cuatro provincias que forman la comunidad autónoma de Cataluña?",
-      "options": [
-        "Barcelona, Girona, Lleida y Tarragona",
-        "Castellón, Valencia, Alicante y Murcia",
-        "Huesca, Zaragoza, Teruel y Soria",
-        "A Coruña, Lugo, Ourense y Pontevedra"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "la obra",
+          "building work"
+        ],
+        [
+          "entregar",
+          "to hand over"
+        ],
+        [
+          "renovar",
+          "to renovate"
+        ],
+        [
+          "la rosa",
+          "rose"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-mediterranean-regions-vocab"
+      ]
     },
     {
       "id": "b1-mediterraneo-02.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Quién fue el arquitecto modernista autor de la Sagrada Familia, el Parc Güell y La Pedrera en Barcelona?",
+      "question": "Which languages are official in Catalonia, according to the text?",
       "options": [
-        "Antoni Gaudí",
-        "Santiago Calatrava",
-        "Rafael Moneo",
-        "Juan de Herrera"
+        "El catalán, el castellano y el aranés.",
+        "Solo el catalán y el aranés.",
+        "El catalán, el castellano y el francés."
       ],
       "correct": 0
     },
@@ -31,124 +43,140 @@
       "id": "b1-mediterraneo-02.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es la danza tradicional de Cataluña que se baila en círculo dándose las manos?",
+      "question": "When did work on the Sagrada Familia begin, according to the text?",
       "options": [
-        "La sardana",
-        "La jota",
-        "La sevillana",
-        "El chotis"
+        "En 1882.",
+        "En 1992.",
+        "En 1926."
       ],
       "correct": 0
     },
     {
       "id": "b1-mediterraneo-02.ex04",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál de las cuatro provincias de Cataluña es la única que no tiene costa en el mar Mediterráneo?",
-      "options": [
-        "Lleida",
-        "Girona",
-        "Tarragona",
-        "Barcelona"
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "La Sagrada Familia fue ___ por Antoni Gaudí.",
+      "answer": "diseñada",
+      "teaches": [
+        "ser-passive"
       ],
-      "correct": 0
+      "english": "The Sagrada Familia was designed by Antoni Gaudí."
     },
     {
       "id": "b1-mediterraneo-02.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cómo se llama la institución de autogobierno de Cataluña, integrada por el Parlament y el Govern?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "La Generalitat de Catalunya",
-        "La Junta de Andalucía",
-        "El Cabildo Insular",
-        "El Consejo Insular"
+        "Varias zonas de la ciudad fue renovadas para los Juegos.",
+        "Varias zonas de la ciudad fueron renovadas para los Juegos.",
+        "Varias zonas de la ciudad fueron renovado para los Juegos."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "ser-passive"
+      ]
     },
     {
       "id": "b1-mediterraneo-02.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Cataluña (Catalunya)»?",
-      "options": [
-        "Catalonia",
-        "the four provinces of Catalonia",
-        "Autonomous Government and institutions of Catalonia",
-        "Catalan Modernisme (Art Nouveau architecture)"
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "El",
+        "proyecto",
+        "fue",
+        "entregado",
+        "a",
+        "Gaudí",
+        "un",
+        "año",
+        "después."
       ],
-      "correct": 0,
+      "solution": [
+        "El",
+        "proyecto",
+        "fue",
+        "entregado",
+        "a",
+        "Gaudí",
+        "un",
+        "año",
+        "después."
+      ],
+      "english": "The project was handed over to Gaudí a year later.",
       "teaches": [
-        "b1-mediterranean-regions-vocab"
+        "ser-passive"
       ]
     },
     {
       "id": "b1-mediterraneo-02.ex07",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Sagrada Familia / el Parc Güell»?",
-      "options": [
-        "Sagrada Familia / Park Güell (works by Antoni Gaudí in Barcelona)",
-        "Catalan Modernisme (Art Nouveau) / Gothic Quarter (historic center of Barcelona)",
-        "human towers (Castells) / sardana (traditional Catalan folk dance)",
-        "Saint George's Day (Day of the Rose) / National Day of Catalonia (La Diada)"
+      "type": "dialogue-complete",
+      "category": "reading",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "Mañana vamos a ver la Sagrada Familia. ¿Ya está terminada?"
+        },
+        {
+          "speaker": "Guía",
+          "text": "_____"
+        }
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-mediterranean-regions-vocab"
-      ]
+      "options": [
+        "No, todavía está en construcción.",
+        "Sí, la terminaron en 1882.",
+        "Sí, la terminaron en 1926."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-mediterraneo-02.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Las cuatro provincias de Cataluña son Barcelona, Girona, ___ y Tarragona.",
-      "answer": "Lleida",
-      "english": "The four provinces of Catalonia are Barcelona, Girona, the one with no coast, and Tarragona.",
+      "sentence": "El 11 de septiembre es la ___, el día de Cataluña.",
+      "answer": "Diada",
       "teaches": [
         "b1-mediterranean-regions-vocab"
-      ]
+      ],
+      "english": "11 September is the Diada, Catalonia's day."
     },
     {
       "id": "b1-mediterraneo-02.ex09",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "vocabulary",
-      "sentence": "La Basílica de la Sagrada Familia de Barcelona es la obra maestra del arquitecto Antoni ___.",
-      "answer": "Gaudí",
-      "english": "The Basilica of the Sagrada Familia in Barcelona is the masterpiece of the modernist architect Antoni (his surname).",
+      "question": "What are *los castells*?",
+      "options": [
+        "human towers",
+        "Catalan art nouveau",
+        "the Olympic Games"
+      ],
+      "correct": 0,
       "teaches": [
         "b1-mediterranean-regions-vocab"
       ]
     },
     {
       "id": "b1-mediterraneo-02.ex10",
-      "type": "sentence-builder",
+      "type": "matching",
       "category": "vocabulary",
-      "tiles": [
-        "La",
-        "Sagrada",
-        "Familia",
-        "de",
-        "Barcelona",
-        "fue",
-        "diseñada",
-        "por",
-        "Antoni",
-        "Gaudí."
+      "pairs": [
+        [
+          "el modernismo",
+          "Catalan art nouveau"
+        ],
+        [
+          "en construcción",
+          "under construction"
+        ],
+        [
+          "los Juegos Olímpicos",
+          "the Olympic Games"
+        ],
+        [
+          "la Diada",
+          "Catalonia's day"
+        ]
       ],
-      "solution": [
-        "La",
-        "Sagrada",
-        "Familia",
-        "de",
-        "Barcelona",
-        "fue",
-        "diseñada",
-        "por",
-        "Antoni",
-        "Gaudí."
-      ],
-      "english": "The Sagrada Familia in Barcelona was designed by Antoni Gaudí.",
       "teaches": [
         "b1-mediterranean-regions-vocab"
       ]
@@ -157,11 +185,11 @@
       "id": "b1-mediterraneo-02.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Cataluña está formada por las provincias de Barcelona, Girona, Lleida y Tarragona.",
-      "english": "Catalonia is formed by the provinces of Barcelona, Girona, Lleida, and Tarragona.",
+      "sentence": "Cataluña tiene cuatro provincias: Barcelona, Girona, Lleida y Tarragona.",
       "teaches": [
         "b1-mediterranean-regions-vocab"
-      ]
+      ],
+      "english": "Catalonia has four provinces: Barcelona, Girona, Lleida and Tarragona."
     }
   ]
 }

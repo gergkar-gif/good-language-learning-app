@@ -5,79 +5,99 @@
       "id": "b1-literatura-02.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Quién es el autor de «El ingenioso hidalgo don Quijote de la Mancha» y en qué ciudad de la Comunidad de Madrid nació?",
+      "question": "Where and when was Cervantes born, according to the text?",
       "options": [
-        "Miguel de Cervantes, nacido en Alcalá de Henares",
-        "Lope de Vega, nacido en Sevilla",
-        "Calderón de la Barca, nacido en Valencia",
-        "Francisco de Quevedo, nacido en Bilbao"
+        "En Madrid, en 1547.",
+        "En Alcalá de Henares, en 1547.",
+        "En Alcalá de Henares, en 1616."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-literatura-02.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cómo se llama el fiel escudero que acompaña a don Quijote en sus aventuras y cómo se llama la dama a la que don Quijote dedica sus hazañas?",
+      "question": "What happened to Cervantes after Lepanto, according to the text?",
       "options": [
-        "El escudero es Sancho Panza y la dama es Dulcinea del Toboso",
-        "El escudero es Calisto y la dama es Melibea",
-        "El escudero es Segismundo y la dama es Laurencia",
-        "El escudero es Lázaro y la dama es Celestina"
+        "Fue cautivo en Argel durante cinco años.",
+        "Fue cautivo en Argel durante quince años.",
+        "Fue cautivo en Madrid durante cinco años."
       ],
       "correct": 0
     },
     {
       "id": "b1-literatura-02.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué dramaturgo del Siglo de Oro español escribió la famosa obra teatral filosófica «La vida es sueño»?",
-      "options": [
-        "Pedro Calderón de la Barca",
-        "Miguel de Unamuno",
-        "Jacinto Benavente",
-        "Leopoldo Alas «Clarín»"
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Cuándo salieron las dos partes del Quijote?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
       ],
-      "correct": 0
+      "options": [
+        "En 1547 y en 1616.",
+        "En 1571 y en 1605.",
+        "En 1605 y en 1615."
+      ],
+      "correct": 2
     },
     {
       "id": "b1-literatura-02.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Por qué se celebra cada año el Día Internacional del Libro el 23 de abril?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "En conmemoración del fallecimiento de Miguel de Cervantes (y de Shakespeare) en abril de 1616",
-        "Porque ese día se inauguró la primera línea del AVE",
-        "Porque ese día se aprobó la Constitución de 1978",
-        "Porque ese día terminan las Fallas de Valencia"
+        "Cervantes, cuyo novela más famosa es el Quijote, nació en 1547.",
+        "Cervantes, cuya novela más famosa es el Quijote, nació en 1547.",
+        "Cervantes, que su novela más famosa es el Quijote, nació en 1547."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "relativo-posesivo-cuyo"
+      ]
     },
     {
       "id": "b1-literatura-02.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué autor teatral del Siglo de Oro escribió «Fuenteovejuna» y «El perro del hortelano»?",
-      "options": [
-        "Lope de Vega",
-        "Antonio Machado",
-        "Gustavo Adolfo Bécquer",
-        "Camilo José Cela"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Calderón, ___ obra más conocida es La vida es sueño, escribió para el teatro.",
+      "answer": "cuya",
+      "english": "Calderón, whose best-known work is Life Is a Dream, wrote for the theatre.",
+      "teaches": [
+        "relativo-posesivo-cuyo"
+      ]
     },
     {
       "id": "b1-literatura-02.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Miguel de Cervantes Saavedra (1547–1616)»?",
-      "options": [
-        "Miguel de Cervantes (author of Don Quixote, born in Alcalá de Henares)",
-        "Don Quixote (considered the first modern novel in world literature)",
-        "Alonso Quijano (Don Quixote) and his squire Sancho Panza",
-        "Lope de Vega (great Golden Age playwright, 'Fénix de los Ingenios')"
+      "pairs": [
+        [
+          "el cautivo",
+          "captive, prisoner"
+        ],
+        [
+          "el caballero",
+          "knight"
+        ],
+        [
+          "el escudero",
+          "squire"
+        ],
+        [
+          "el poeta",
+          "poet"
+        ],
+        [
+          "la novela",
+          "novel"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-spanish-literature-vocab"
       ]
@@ -86,12 +106,11 @@
       "id": "b1-literatura-02.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Dulcinea del Toboso / Rocinante»?",
+      "question": "Which word means \"theatre\"?",
       "options": [
-        "Dulcinea del Toboso (lady idealized by Don Quixote) / Rocinante (his horse)",
-        "Lope de Vega (Golden Age playwright) / Pedro Calderón de la Barca (Baroque playwright)",
-        "Garcilaso de la Vega (Renaissance poet) / Luis de Góngora (Baroque poet)",
-        "World Book Day (commemorating Cervantes) / Miguel de Cervantes Prize (literary award)"
+        "el teatro",
+        "el poeta",
+        "el escudero"
       ],
       "correct": 0,
       "teaches": [
@@ -102,65 +121,78 @@
       "id": "b1-literatura-02.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Miguel de ___ es el autor de «Don Quijote de la Mancha», la obra cumbre de la literatura en español.",
-      "answer": "Cervantes",
-      "english": "Miguel de [surname] is the author of 'Don Quixote of La Mancha', the masterpiece of literature in Spanish.",
+      "sentence": "Cervantes perdió el uso de la ___ izquierda en Lepanto.",
+      "answer": "mano",
+      "english": "Cervantes lost the use of his left hand at Lepanto.",
       "teaches": [
         "b1-spanish-literature-vocab"
       ]
     },
     {
       "id": "b1-literatura-02.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "En sus aventuras por La Mancha, don Quijote va siempre acompañado de su fiel escudero ___ Panza.",
-      "answer": "Sancho",
-      "english": "In his adventures through La Mancha, Don Quixote is always accompanied by his faithful squire [first name] Panza.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Quién era Santa Teresa de Jesús?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Una escritora cuyos libros hablan de la vida espiritual.",
+        "Una escritora cuyas libros hablan de la vida espiritual.",
+        "Una escritora cuyo libros hablan de la vida espiritual."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-spanish-literature-vocab"
+        "relativo-posesivo-cuyo"
       ]
     },
     {
       "id": "b1-literatura-02.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Cada",
-        "veintitrés",
-        "de",
-        "abril",
-        "se",
-        "celebra",
+        "Cervantes,",
+        "cuya",
+        "novela",
+        "más",
+        "famosa",
+        "es",
         "el",
-        "Día",
-        "Internacional",
-        "del",
-        "Libro."
+        "Quijote,",
+        "nació",
+        "en",
+        "Alcalá."
       ],
       "solution": [
-        "Cada",
-        "veintitrés",
-        "de",
-        "abril",
-        "se",
-        "celebra",
+        "Cervantes,",
+        "cuya",
+        "novela",
+        "más",
+        "famosa",
+        "es",
         "el",
-        "Día",
-        "Internacional",
-        "del",
-        "Libro."
+        "Quijote,",
+        "nació",
+        "en",
+        "Alcalá."
       ],
-      "english": "Every twenty-third of April, World Book Day is celebrated.",
+      "english": "Cervantes, whose most famous novel is Don Quixote, was born in Alcalá.",
       "teaches": [
-        "b1-spanish-literature-vocab"
+        "relativo-posesivo-cuyo"
       ]
     },
     {
       "id": "b1-literatura-02.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Miguel de Cervantes nació en Alcalá de Henares y escribió El ingenioso hidalgo don Quijote de la Mancha.",
-      "english": "Miguel de Cervantes was born in Alcalá de Henares and wrote The Ingenious Gentleman Don Quixote of La Mancha.",
+      "sentence": "Cervantes luchó en Lepanto y fue cautivo en Argel durante cinco años.",
+      "english": "Cervantes fought at Lepanto and was a captive in Algiers for five years.",
       "teaches": [
         "b1-spanish-literature-vocab"
       ]

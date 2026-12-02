@@ -5,79 +5,99 @@
       "id": "b1-historiacontemporanea-02.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué abogada y diputada defendió en las Cortes Constituyentes de 1931 el reconocimiento del derecho al voto de las mujeres en España?",
+      "question": "Besides Puerto Rico, what did Spain lose in 1898, according to the text?",
       "options": [
-        "Clara Campoamor",
-        "Emilia Pardo Bazán",
-        "Rosalía de Castro",
-        "Margarita Salas"
+        "Perdió Cuba y Gibraltar.",
+        "Perdió Menorca y Filipinas.",
+        "Perdió Cuba y Filipinas."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-historiacontemporanea-02.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué años tuvo lugar la Guerra Civil Española?",
+      "question": "When was the Second Republic proclaimed, according to the text?",
       "options": [
-        "Entre 1936 y 1939",
-        "Entre 1914 y 1918",
-        "Entre 1808 y 1814",
-        "Entre 1975 y 1978"
+        "El 14 de abril de 1873.",
+        "El 14 de abril de 1931.",
+        "El 18 de julio de 1936."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-historiacontemporanea-02.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué tres últimos territorios de ultramar dejó de administrar España en el año 1898, hecho que dio nombre a la «Generación del 98»?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Quién defendió el voto de las mujeres en las Cortes?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Cuba, Puerto Rico y Filipinas",
-        "Mallorca, Menorca e Ibiza",
-        "Tenerife, Gran Canaria y Lanzarote",
-        "Flandes, Nápoles y Sicilia"
+        "Clara Campoamor.",
+        "Primo de Rivera.",
+        "Alfonso XIII."
       ],
       "correct": 0
     },
     {
       "id": "b1-historiacontemporanea-02.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué año votaron por primera vez las mujeres españolas en unas elecciones generales tras el reconocimiento constitucional de 1931?",
+      "category": "grammar",
+      "question": "Which sentence says that in 1898 Spain stopped having colonies in America?",
       "options": [
-        "En 1933",
-        "En 1812",
-        "En 1995",
-        "En 2004"
+        "En 1898 España dejó tener colonias en América.",
+        "En 1898 España dejó de tener colonias en América.",
+        "En 1898 España dejó a tener colonias en América."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "dejar-de-infinitivo"
+      ]
     },
     {
       "id": "b1-historiacontemporanea-02.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué régimen político existía en España cuando se aprobó por primera vez el sufragio femenino en 1931?",
-      "options": [
-        "La Segunda República",
-        "El Califato de Córdoba",
-        "El Imperio de Carlos V",
-        "La Regencia de Espartero"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "En 1931 España dejó ___ ser una monarquía.",
+      "answer": "de",
+      "english": "In 1931 Spain stopped being a monarchy.",
+      "teaches": [
+        "dejar-de-infinitivo"
+      ]
     },
     {
       "id": "b1-historiacontemporanea-02.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Desastre del 98 (1898)»?",
-      "options": [
-        "Crisis of 1898 (loss of Cuba, Puerto Rico, and the Philippines)",
-        "Second Spanish Republic",
-        "women's suffrage (approved in 1931, first voted in 1933)",
-        "Spanish Civil War"
+      "pairs": [
+        [
+          "la república",
+          "republic"
+        ],
+        [
+          "la colonia",
+          "colony"
+        ],
+        [
+          "el golpe de Estado",
+          "coup"
+        ],
+        [
+          "proclamar",
+          "to proclaim"
+        ],
+        [
+          "el voto",
+          "vote"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-contemporary-history-transition-vocab"
       ]
@@ -86,14 +106,13 @@
       "id": "b1-historiacontemporanea-02.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Clara Campoamor»?",
+      "question": "Which word means \"writer\"?",
       "options": [
-        "Clara Campoamor (lawyer and deputy who championed women's right to vote in 1931)",
-        "Spanish Civil War",
-        "bombing of Guernica",
-        "Generation of '98 (literary and intellectual movement)"
+        "el general",
+        "el dictador",
+        "el escritor"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "b1-contemporary-history-transition-vocab"
       ]
@@ -102,79 +121,76 @@
       "id": "b1-historiacontemporanea-02.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "La diputada Clara ___ fue la gran impulsora del reconocimiento del voto femenino en 1931.",
-      "answer": "Campoamor",
-      "english": "Deputy Clara [surname] was the great promoter of the recognition of women's suffrage in 1931.",
+      "sentence": "Entre 1923 y 1930, el general Primo de Rivera gobernó como ___.",
+      "answer": "dictador",
+      "english": "Between 1923 and 1930, General Primo de Rivera governed as a dictator.",
       "teaches": [
         "b1-contemporary-history-transition-vocab"
       ]
     },
     {
       "id": "b1-historiacontemporanea-02.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La Guerra ___ Española tuvo lugar entre los años 1936 y 1939.",
-      "answer": "Civil",
-      "english": "The Spanish [adjective for a war within one country] War took place between the years 1936 and 1939.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué pasó con el rey en 1931?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Salió de España, y España dejó de era una monarquía.",
+        "Salió de España, y España dejó de ser una monarquía.",
+        "Salió de España, y España dejó en ser una monarquía."
+      ],
+      "correct": 1,
       "teaches": [
-        "b1-contemporary-history-transition-vocab"
+        "dejar-de-infinitivo"
       ]
     },
     {
       "id": "b1-historiacontemporanea-02.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "La",
-        "Guerra",
-        "Civil",
-        "Española",
-        "tuvo",
-        "lugar",
-        "entre",
-        "mil",
-        "novecientos",
-        "treinta",
-        "y",
-        "seis",
-        "y",
-        "mil",
-        "novecientos",
-        "treinta",
-        "y",
-        "nueve."
+        "Después",
+        "de",
+        "1898,",
+        "España",
+        "dejó",
+        "de",
+        "tener",
+        "colonias",
+        "en",
+        "América."
       ],
       "solution": [
-        "La",
-        "Guerra",
-        "Civil",
-        "Española",
-        "tuvo",
-        "lugar",
-        "entre",
-        "mil",
-        "novecientos",
-        "treinta",
-        "y",
-        "seis",
-        "y",
-        "mil",
-        "novecientos",
-        "treinta",
-        "y",
-        "nueve."
+        "Después",
+        "de",
+        "1898,",
+        "España",
+        "dejó",
+        "de",
+        "tener",
+        "colonias",
+        "en",
+        "América."
       ],
-      "english": "The Spanish Civil War took place between nineteen thirty-six and nineteen thirty-nine.",
+      "english": "After 1898, Spain no longer had colonies in America.",
       "teaches": [
-        "b1-contemporary-history-transition-vocab"
+        "dejar-de-infinitivo"
       ]
     },
     {
       "id": "b1-historiacontemporanea-02.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Clara Campoamor defendió el voto de las mujeres en mil novecientos treinta y uno durante la Segunda República.",
-      "english": "Clara Campoamor defended women's right to vote in nineteen thirty-one during the Second Republic.",
+      "sentence": "En 1936 empezó la guerra civil, y terminó en 1939.",
+      "english": "In 1936 the civil war began, and it ended in 1939.",
       "teaches": [
         "b1-contemporary-history-transition-vocab"
       ]

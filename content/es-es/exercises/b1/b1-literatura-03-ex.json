@@ -5,79 +5,99 @@
       "id": "b1-literatura-03.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Quién es el gran novelista canario del realismo español del siglo XIX, autor de «Fortunata y Jacinta» y de los cuarenta y seis «Episodios Nacionales»?",
+      "question": "When was Don Juan Tenorio written, according to the text?",
       "options": [
-        "Benito Pérez Galdós",
-        "Luis de Góngora",
-        "Tirso de Molina",
-        "Vicente Aleixandre"
+        "En 1863.",
+        "En 1844.",
+        "En 1871."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-literatura-03.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué poeta sevillano del siglo XIX escribió el famoso libro de poemas y relatos «Rimas y Leyendas»?",
+      "question": "In which language did Rosalía de Castro write Cantares gallegos, according to the text?",
       "options": [
-        "Gustavo Adolfo Bécquer",
-        "Jorge Manrique",
-        "Garcilaso de la Vega",
-        "Camilo José Cela"
+        "En castellano.",
+        "En catalán.",
+        "En gallego."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-literatura-03.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué escritora nacida en Santiago de Compostela es la gran figura literaria de Galicia en el siglo XIX, autora de «Cantares gallegos», «Follas novas» y «En las orillas del Sar»?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Cuándo se publicaron las Rimas de Bécquer?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Rosalía de Castro",
-        "Clara Campoamor",
-        "María Zambrano",
-        "Santa Teresa de Jesús"
+        "En 1871, después de su muerte.",
+        "En 1871, antes de su muerte.",
+        "En 1844, después de su muerte."
       ],
       "correct": 0
     },
     {
       "id": "b1-literatura-03.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Quién escribió la gran novela realista del siglo XIX «La Regenta», ambientada en la ciudad de Vetusta (Oviedo)?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Leopoldo Alas «Clarín»",
-        "Fernando de Rojas",
-        "Miguel Hernández",
-        "Pío Baroja"
+        "A través sus novelas, Galdós retrató la vida de Madrid.",
+        "A través de sus novelas, Galdós retrató la vida de Madrid.",
+        "A través por sus novelas, Galdós retrató la vida de Madrid."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "prepositional-phrases"
+      ]
     },
     {
       "id": "b1-literatura-03.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué escritora gallega nacida en A Coruña escribió la novela «Los pazos de Ulloa» y fue una pionera en la defensa de la educación de la mujer?",
-      "options": [
-        "Emilia Pardo Bazán",
-        "Almudena Grandes",
-        "Carmen Laforet",
-        "Rosa Chacel"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "La Regenta retrata una ciudad de provincias ___ la historia de una mujer.",
+      "answer": "mediante",
+      "english": "La Regenta portrays a provincial city by means of the story of a woman.",
+      "teaches": [
+        "prepositional-phrases"
+      ]
     },
     {
       "id": "b1-literatura-03.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Gustavo Adolfo Bécquer («Rimas y Leyendas»)»?",
-      "options": [
-        "Gustavo Adolfo Bécquer (19th-century Romantic poet from Seville)",
-        "Rosalía de Castro (great 19th-century Galician and Spanish poet)",
-        "Benito Pérez Galdós (greatest 19th-century Spanish realist novelist)",
-        "Emilia Pardo Bazán (pioneer novelist and feminist intellectual from A Coruña)"
+      "pairs": [
+        [
+          "el romanticismo",
+          "Romanticism"
+        ],
+        [
+          "el realismo",
+          "realism"
+        ],
+        [
+          "la leyenda",
+          "legend"
+        ],
+        [
+          "el drama",
+          "drama, play"
+        ],
+        [
+          "retratar",
+          "to portray"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-spanish-literature-vocab"
       ]
@@ -86,14 +106,13 @@
       "id": "b1-literatura-03.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Leopoldo Alas «Clarín» («La Regenta»)»?",
+      "question": "Which word means \"feelings\"?",
       "options": [
-        "Leopoldo Alas 'Clarín' (author of the masterpiece novel 'La Regenta')",
-        "Emilia Pardo Bazán (pioneer novelist and feminist intellectual from A Coruña)",
-        "José Zorrilla (Romantic playwright, author of 'Don Juan Tenorio')",
-        "realist novel"
+        "las leyendas",
+        "los sentimientos",
+        "las sociedades"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "b1-spanish-literature-vocab"
       ]
@@ -102,67 +121,80 @@
       "id": "b1-literatura-03.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Benito Pérez ___ es el autor de «Fortunata y Jacinta» y de los «Episodios Nacionales».",
-      "answer": "Galdós",
-      "english": "Benito Pérez [surname] is the author of 'Fortunata and Jacinta' and of the 'National Episodes'.",
+      "sentence": "Cantares gallegos es un libro de poemas en ___.",
+      "answer": "gallego",
+      "english": "Cantares gallegos is a book of poems in Galician.",
       "teaches": [
         "b1-spanish-literature-vocab"
       ]
     },
     {
       "id": "b1-literatura-03.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El poeta sevillano Gustavo Adolfo ___ escribió las famosas «Rimas y Leyendas».",
-      "answer": "Bécquer",
-      "english": "The Sevillian poet Gustavo Adolfo [surname] wrote the famous 'Rhymes and Legends'.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Cómo cuenta Galdós la historia de España?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Mediante de los Episodios nacionales.",
+        "Mediante los Episodios nacionales.",
+        "Mediante a los Episodios nacionales."
+      ],
+      "correct": 1,
       "teaches": [
-        "b1-spanish-literature-vocab"
+        "prepositional-phrases"
       ]
     },
     {
       "id": "b1-literatura-03.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Rosalía",
+        "Muchos",
+        "teatros",
+        "representan",
+        "Don",
+        "Juan",
+        "Tenorio",
+        "en",
+        "torno",
+        "al",
+        "1",
         "de",
-        "Castro",
-        "es",
-        "la",
-        "gran",
-        "poeta",
-        "de",
-        "Galicia",
-        "del",
-        "siglo",
-        "diecinueve."
+        "noviembre."
       ],
       "solution": [
-        "Rosalía",
+        "Muchos",
+        "teatros",
+        "representan",
+        "Don",
+        "Juan",
+        "Tenorio",
+        "en",
+        "torno",
+        "al",
+        "1",
         "de",
-        "Castro",
-        "es",
-        "la",
-        "gran",
-        "poeta",
-        "de",
-        "Galicia",
-        "del",
-        "siglo",
-        "diecinueve."
+        "noviembre."
       ],
-      "english": "Rosalía de Castro is the great poet of Galicia of the nineteenth century.",
+      "english": "Many theatres stage Don Juan Tenorio around 1 November.",
       "teaches": [
-        "b1-spanish-literature-vocab"
+        "prepositional-phrases"
       ]
     },
     {
       "id": "b1-literatura-03.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Benito Pérez Galdós escribió Fortunata y Jacinta y Leopoldo Alas Clarín escribió La Regenta.",
-      "english": "Benito Pérez Galdós wrote Fortunata and Jacinta and Leopoldo Alas Clarín wrote La Regenta.",
+      "sentence": "Los escritores románticos escribían sobre los sentimientos, la libertad y la sociedad.",
+      "english": "Romantic writers wrote about feelings, freedom and society.",
       "teaches": [
         "b1-spanish-literature-vocab"
       ]

@@ -5,79 +5,99 @@
       "id": "b1-literatura-01.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es el poema épico o cantar de gesta más antiguo y famoso de la literatura española medieval, que narra las hazañas de Rodrigo Díaz de Vivar?",
+      "question": "What is the Cantar de mio Cid, according to the text?",
       "options": [
-        "El Cantar de mio Cid",
-        "La Odisea",
-        "El Romancero gitano",
-        "Campos de Castilla"
+        "Una novela picaresca sobre el Cid.",
+        "Un poema épico anónimo sobre el Cid.",
+        "Una obra en diálogo sobre el Cid."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-literatura-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué obra anónima publicada en 1554 cuenta las peripecias de un muchacho salmantino al servicio de un ciego e inauguró el género de la novela picaresca?",
+      "question": "When was the Lazarillo de Tormes published, according to the text?",
       "options": [
-        "El Lazarillo de Tormes",
-        "Platero y yo",
-        "La Regenta",
-        "Fuenteovejuna"
+        "En 1499.",
+        "En 1207.",
+        "En 1554."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-literatura-01.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Quién escribió en 1499 «La Celestina» (Tragicomedia de Calisto y Melibea)?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Quién escribió La Celestina?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Fernando de Rojas",
-        "Federico García Lorca",
-        "Camilo José Cela",
-        "Pío Baroja"
+        "Fernando de Rojas.",
+        "Per Abbat.",
+        "Rodrigo Díaz de Vivar."
       ],
       "correct": 0
     },
     {
       "id": "b1-literatura-01.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cómo se llamaba en la vida real el caballero castellano del siglo XI conocido como «el Cid Campeador»?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Rodrigo Díaz de Vivar",
-        "Alonso Quijano",
-        "Gonzalo de Berceo",
-        "Jorge Manrique"
+        "El Cantar fue escrito por un autor anónimo.",
+        "El Cantar fue escrita por un autor anónimo.",
+        "El Cantar fue escribido por un autor anónimo."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "ser-passive"
+      ]
     },
     {
       "id": "b1-literatura-01.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué dos grandes escritores del siglo XVI son los máximos representantes de la literatura mística española del Renacimiento?",
-      "options": [
-        "Santa Teresa de Jesús y San Juan de la Cruz",
-        "Benito Pérez Galdós y Clarín",
-        "Azorín y Valle-Inclán",
-        "Rafael Alberti y Luis Cernuda"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "El Lazarillo de Tormes fue ___ en 1554.",
+      "answer": "publicado",
+      "english": "The Lazarillo de Tormes was published in 1554.",
+      "teaches": [
+        "ser-passive"
+      ]
     },
     {
       "id": "b1-literatura-01.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Cantar de mio Cid»?",
-      "options": [
-        "The Lay of the Cid (oldest preserved Spanish epic poem, c. 1200)",
-        "Rodrigo Díaz de Vivar (11th-century Castilian knight and hero of the epic)",
-        "medieval epic poem (chanson de geste)",
-        "The Life of Lazarillo de Tormes (anonymous picaresque novel)"
+      "pairs": [
+        [
+          "la obra",
+          "work (of literature or art)"
+        ],
+        [
+          "épico",
+          "epic"
+        ],
+        [
+          "anónimo",
+          "anonymous"
+        ],
+        [
+          "el manuscrito",
+          "manuscript"
+        ],
+        [
+          "el amo",
+          "master (of a servant)"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-spanish-literature-vocab"
       ]
@@ -86,14 +106,13 @@
       "id": "b1-literatura-01.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «La Celestina (Fernando de Rojas)»?",
+      "question": "Which word means \"copy\"?",
       "options": [
-        "La Celestina (Tragicomedy of Calisto and Melibea, 1499)",
-        "The Life of Lazarillo de Tormes (anonymous picaresque novel)",
-        "picaresque novel",
-        "Jorge Manrique (15th-century poet, author of 'Coplas por la muerte de su padre')"
+        "la obra",
+        "la copia",
+        "el poema"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "b1-spanish-literature-vocab"
       ]
@@ -102,65 +121,72 @@
       "id": "b1-literatura-01.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El «Cantar de mio ___» es el poema épico medieval que narra la vida de Rodrigo Díaz de Vivar.",
-      "answer": "Cid",
-      "english": "The medieval epic poem that narrates the life of Rodrigo Díaz de Vivar is called 'The Lay of [his nickname]'.",
+      "sentence": "El Lazarillo es la primera novela ___.",
+      "answer": "picaresca",
+      "english": "The Lazarillo is the first picaresque novel.",
       "teaches": [
         "b1-spanish-literature-vocab"
       ]
     },
     {
       "id": "b1-literatura-01.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "«El ___ de Tormes» es una novela anónima del siglo XVI que dio origen a la novela picaresca.",
-      "answer": "Lazarillo",
-      "english": "'[Name of the boy] de Tormes' is an anonymous 16th-century novel that gave rise to the picaresque novel.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Cuándo fue escrito el Cantar de mio Cid?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Probablemente fue escrita hacia el año 1200.",
+        "Probablemente fue escrito hacia el año 1200.",
+        "Probablemente fue escribir hacia el año 1200."
+      ],
+      "correct": 1,
       "teaches": [
-        "b1-spanish-literature-vocab"
+        "ser-passive"
       ]
     },
     {
       "id": "b1-literatura-01.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Fernando",
-        "de",
-        "Rojas",
-        "escribió",
         "La",
         "Celestina",
-        "a",
-        "finales",
-        "del",
-        "siglo",
-        "quince."
+        "fue",
+        "escrita",
+        "por",
+        "Fernando",
+        "de",
+        "Rojas."
       ],
       "solution": [
-        "Fernando",
-        "de",
-        "Rojas",
-        "escribió",
         "La",
         "Celestina",
-        "a",
-        "finales",
-        "del",
-        "siglo",
-        "quince."
+        "fue",
+        "escrita",
+        "por",
+        "Fernando",
+        "de",
+        "Rojas."
       ],
-      "english": "Fernando de Rojas wrote La Celestina at the end of the fifteenth century.",
+      "english": "La Celestina was written by Fernando de Rojas.",
       "teaches": [
-        "b1-spanish-literature-vocab"
+        "ser-passive"
       ]
     },
     {
       "id": "b1-literatura-01.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El Cantar de mio Cid es un poema épico medieval y El Lazarillo de Tormes es una novela picaresca.",
-      "english": "The Lay of the Cid is a medieval epic poem and Lazarillo de Tormes is a picaresque novel.",
+      "sentence": "Solo hay un manuscrito del poema: es una copia del siglo XIV.",
+      "english": "There is only one manuscript of the poem: it is a copy from the 14th century.",
       "teaches": [
         "b1-spanish-literature-vocab"
       ]

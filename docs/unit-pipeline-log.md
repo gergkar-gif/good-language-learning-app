@@ -2499,3 +2499,14 @@ drafted by Antigravity from `notes/README.md`; read those notes as part of the u
 - Rolling start across a model change: batch 19–24 runs on Opus at low effort (user) to compare;
   `imports/review/es-b1-cultura/model-comparison.md`.
 
+### 2026-12-02: ES B1 cultura Units 19–24 (Opus at low effort; comparison with Sonnet)
+
+- **Opus low, one full run (Units 22–24): ~97k a unit, 19 minutes, 1 own reviewer edit**, against Sonnet's
+  ~122–164k, 22–30 minutes and 2–9 edits per agent on this track. Details and caveats:
+  `imports/review/es-b1-cultura/model-comparison.md`. The other Opus run lost its usage at a limit stop.
+- **My notes caused two of the batch's edits again** (a date; *en primer lugar* named as known though
+  first listed at B2). `unmet-words.js` misses multi-word phrases: check every phrase in the notes against
+  `word-lesson-index.json` (byLemma) before launch.
+- `git add -N` in a worktree plus a later `git reset` is needed between batches; a `sed` over a folder also
+  hits saved `.patch` records: target content files only.
+

@@ -4,121 +4,155 @@
     {
       "id": "b1-ciudadesautonomas-consolidation.ex01",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuáles son las dos ciudades autónomas de España situadas en el norte del continente africano?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Ceuta y Melilla",
-        "Tenerife y Las Palmas",
-        "Cádiz y Algeciras",
-        "Ibiza y Formentera"
+        "Melilla es en la costa mediterránea de África.",
+        "Melilla está en la costa mediterránea de África.",
+        "Melilla están en la costa mediterránea de África."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "estar"
+      ],
+      "distractor_skills": {
+        "0": "ser"
+      }
     },
     {
       "id": "b1-ciudadesautonomas-consolidation.ex02",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué mar se encuentra bañada la costa de la Ciudad Autónoma de Melilla?",
-      "options": [
-        "En el mar Mediterráneo (mar de Alborán)",
-        "En el mar Cantábrico",
-        "En el mar Báltico",
-        "En el océano Índico"
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Ceuta y Melilla son ciudades autónomas ___ 1995.",
+      "answer": "desde",
+      "teaches": [
+        "desde-desde-hace"
       ],
-      "correct": 0
+      "english": "Ceuta and Melilla have been autonomous cities since 1995."
     },
     {
       "id": "b1-ciudadesautonomas-consolidation.ex03",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "Según el artículo 140 de la Constitución Española, ¿qué órgano gobierna y administra cada municipio y quiénes lo integran?",
-      "options": [
-        "El Ayuntamiento, integrado por el Alcalde y los Concejales",
-        "El Senado, integrado por los senadores provinciales",
-        "El Consejo de Estado, integrado por exministros",
-        "La Audiencia Provincial, integrada por magistrados"
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "Los",
+        "ciudadanos",
+        "europeos",
+        "pueden",
+        "votar",
+        "siempre",
+        "que",
+        "se",
+        "inscriban",
+        "en",
+        "el",
+        "censo."
       ],
-      "correct": 0
+      "solution": [
+        "Los",
+        "ciudadanos",
+        "europeos",
+        "pueden",
+        "votar",
+        "siempre",
+        "que",
+        "se",
+        "inscriban",
+        "en",
+        "el",
+        "censo."
+      ],
+      "english": "European citizens can vote as long as they register on the electoral roll.",
+      "teaches": [
+        "conditional-conjunctions"
+      ]
     },
     {
       "id": "b1-ciudadesautonomas-consolidation.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuántas provincias existen en total en España?",
+      "category": "grammar",
+      "question": "Which word completes the sentence? *El cabildo es la institución ___ gobierna cada isla de Canarias.*",
       "options": [
-        "50 provincias",
-        "17 provincias",
-        "36 provincias",
-        "65 provincias"
+        "que",
+        "quien",
+        "cuya"
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "relative-clauses"
+      ],
+      "distractor_skills": {
+        "2": "relativo-posesivo-cuyo"
+      }
     },
     {
       "id": "b1-ciudadesautonomas-consolidation.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es la población aproximada actual de España según los datos oficiales?",
-      "options": [
-        "Alrededor de 48-49 millones de habitantes",
-        "Alrededor de 15 millones de habitantes",
-        "Más de 120 millones de habitantes",
-        "Menos de 8 millones de habitantes"
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Antes muchas personas ___ en los pueblos.",
+      "answer": "vivían",
+      "hint": "vivir, they",
+      "teaches": [
+        "imperfect-vs-present-perfect"
       ],
-      "correct": 0
+      "english": "Many people used to live in the villages."
     },
     {
       "id": "b1-ciudadesautonomas-consolidation.ex06",
-      "type": "fill-blank",
+      "type": "matching",
       "category": "vocabulary",
-      "sentence": "España está organizada territorialmente en 17 comunidades autónomas y dos ___ autónomas: Ceuta y Melilla.",
-      "answer": "ciudades",
-      "english": "Spain is territorially organized into 17 autonomous communities and two autonomous cities: Ceuta and Melilla.",
+      "pairs": [
+        [
+          "reclamar",
+          "to claim"
+        ],
+        [
+          "la valla",
+          "fence"
+        ],
+        [
+          "el alumbrado",
+          "street lighting"
+        ],
+        [
+          "la esperanza de vida",
+          "life expectancy"
+        ]
+      ],
       "teaches": [
         "b1-ceuta-melilla-municipalities-vocab"
       ]
     },
     {
       "id": "b1-ciudadesautonomas-consolidation.ex07",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "El",
-        "Presidente",
-        "de",
-        "Melilla",
-        "ejerce",
-        "también",
-        "las",
-        "funciones",
-        "de",
-        "Alcalde."
+      "type": "dialogue-complete",
+      "category": "reading",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "En clase hablamos de las provincias. ¿Cuántas hay?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
       ],
-      "solution": [
-        "El",
-        "Presidente",
-        "de",
-        "Melilla",
-        "ejerce",
-        "también",
-        "las",
-        "funciones",
-        "de",
-        "Alcalde."
+      "options": [
+        "Hay cincuenta.",
+        "Hay diecisiete.",
+        "Hay ochenta."
       ],
-      "english": "The President of Melilla also exercises the functions of Mayor.",
-      "teaches": [
-        "b1-ceuta-melilla-municipalities-vocab"
-      ]
+      "correct": 0
     },
     {
       "id": "b1-ciudadesautonomas-consolidation.ex08",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El gobierno y la administración de los municipios corresponden a los Ayuntamientos, integrados por el Alcalde y los Concejales.",
-      "english": "The government and administration of municipalities correspond to the City Councils, made up of the Mayor and the Councillors.",
+      "sentence": "Melilla está en la costa mediterránea de África, más al este que Ceuta.",
       "teaches": [
         "b1-ceuta-melilla-municipalities-vocab"
-      ]
+      ],
+      "english": "Melilla is on the Mediterranean coast of Africa, further east than Ceuta."
     }
   ]
 }

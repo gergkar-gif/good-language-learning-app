@@ -3,27 +3,39 @@
   "exercises": [
     {
       "id": "b1-ciudadesautonomas-03.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "Según el artículo 140 de la Constitución Española, ¿qué órgano gobierna y administra cada municipio y quiénes lo integran?",
-      "options": [
-        "El Ayuntamiento, integrado por el Alcalde y los Concejales",
-        "El Senado, integrado por los senadores provinciales",
-        "El Consejo de Estado, integrado por exministros",
-        "La Audiencia Provincial, integrada por magistrados"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "la unidad",
+          "unit"
+        ],
+        [
+          "la alcaldesa",
+          "mayor (a woman)"
+        ],
+        [
+          "local",
+          "local"
+        ],
+        [
+          "presentar",
+          "to show (a document)"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-ceuta-melilla-municipalities-vocab"
+      ]
     },
     {
       "id": "b1-ciudadesautonomas-03.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cómo se elige de forma general al Alcalde o Alcaldesa de un municipio en España?",
+      "question": "Who elects the mayor, according to the text?",
       "options": [
-        "Los vecinos eligen a los concejales y estos al alcalde",
-        "Lo nombra directamente el Ministro de Hacienda por sorteo",
-        "El cargo se hereda de padres a hijos",
-        "Lo designa el Tribunal Constitucional cada diez años"
+        "Los concejales.",
+        "El Gobierno de España.",
+        "El rey."
       ],
       "correct": 0
     },
@@ -31,127 +43,148 @@
       "id": "b1-ciudadesautonomas-03.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál de los siguientes servicios públicos es competencia propia de los Ayuntamientos en los municipios españoles?",
+      "question": "When are the next municipal elections, according to the text?",
       "options": [
-        "El alumbrado público, la recogida de basuras, el abastecimiento de agua potable y la limpieza de calles",
-        "La defensa militar de las fronteras y el mando de la Armada",
-        "La expedición de títulos de piloto de aviación comercial",
-        "La firma de tratados internacionales con otros Estados"
+        "En mayo de 2027.",
+        "En mayo de 2026.",
+        "En noviembre de 2026."
       ],
       "correct": 0
     },
     {
       "id": "b1-ciudadesautonomas-03.ex04",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cada cuántos años se celebran en España las elecciones municipales para renovar los Ayuntamientos?",
-      "options": [
-        "Cada 4 años",
-        "Cada 8 años",
-        "Cada 2 años",
-        "Cada 10 años"
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Pueden votar en las municipales siempre que ___ empadronados.",
+      "answer": "estén",
+      "hint": "estar, they",
+      "teaches": [
+        "conditional-conjunctions"
       ],
-      "correct": 0
+      "english": "They can vote in local elections as long as they are registered as residents."
     },
     {
       "id": "b1-ciudadesautonomas-03.ex05",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama el régimen especial de democracia directa que funciona en los pueblos muy pequeños de España, donde todos los vecinos forman la Asamblea Vecinal?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Concejo Abierto",
-        "Estado de Sitio",
-        "Cuestión de Confianza",
-        "Recurso de Amparo"
+        "Nadie puede empadronarse a menos que presenta un documento.",
+        "Nadie puede empadronarse a menos que presente un documento.",
+        "Nadie puede empadronarse a menos presente un documento."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b1-ceuta-melilla-municipalities-vocab"
-      ]
+        "conditional-conjunctions"
+      ],
+      "distractor_skills": {
+        "0": "present-tense"
+      }
     },
     {
       "id": "b1-ciudadesautonomas-03.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el municipio»?",
-      "options": [
-        "municipality (basic local territorial entity)",
-        "City Council / Town Hall",
-        "Mayor",
-        "Municipal Plenary Session (all councillors and the mayor)"
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "Los",
+        "españoles",
+        "pueden",
+        "votar",
+        "siempre",
+        "que",
+        "estén",
+        "inscritos",
+        "en",
+        "el",
+        "censo."
       ],
-      "correct": 0,
+      "solution": [
+        "Los",
+        "españoles",
+        "pueden",
+        "votar",
+        "siempre",
+        "que",
+        "estén",
+        "inscritos",
+        "en",
+        "el",
+        "censo."
+      ],
+      "english": "Spaniards can vote as long as they are on the electoral roll.",
       "teaches": [
-        "b1-ceuta-melilla-municipalities-vocab"
+        "conditional-conjunctions"
       ]
     },
     {
       "id": "b1-ciudadesautonomas-03.ex07",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Concejal / la Concejala»?",
-      "options": [
-        "City Councillor",
-        "Municipal Plenary Session (all councillors and the mayor)",
-        "Open Council (direct assembly democracy in very small villages)",
-        "mandatory municipal public services"
+      "type": "dialogue-complete",
+      "category": "reading",
+      "prompt": [
+        {
+          "speaker": "Estudiante",
+          "text": "¿Quién elige al alcalde?"
+        },
+        {
+          "speaker": "Profesora",
+          "text": "_____"
+        }
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-ceuta-melilla-municipalities-vocab"
-      ]
+      "options": [
+        "Lo eligen los concejales.",
+        "Lo elige el presidente del Gobierno.",
+        "Lo elige el rey."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-ciudadesautonomas-03.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El gobierno y la administración de los municipios corresponden a los ___, integrados por los Alcaldes y los Concejales.",
-      "answer": "Ayuntamientos",
-      "english": "The government and administration of municipalities correspond to the City Councils, made up of Mayors and Councillors.",
+      "sentence": "El ayuntamiento se ocupa de la ___ de la basura.",
+      "answer": "recogida",
       "teaches": [
         "b1-ceuta-melilla-municipalities-vocab"
-      ]
+      ],
+      "english": "The town hall takes care of rubbish collection."
     },
     {
       "id": "b1-ciudadesautonomas-03.ex09",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "vocabulary",
-      "sentence": "Los ___ son elegidos por los vecinos del municipio mediante sufragio universal.",
-      "answer": "Concejales",
-      "english": "Councillors are elected by the residents of the municipality through universal suffrage.",
+      "question": "What does *el alumbrado* mean?",
+      "options": [
+        "street lighting",
+        "street cleaning",
+        "rubbish collection"
+      ],
+      "correct": 0,
       "teaches": [
         "b1-ceuta-melilla-municipalities-vocab"
       ]
     },
     {
       "id": "b1-ciudadesautonomas-03.ex10",
-      "type": "sentence-builder",
+      "type": "matching",
       "category": "vocabulary",
-      "tiles": [
-        "Los",
-        "vecinos",
-        "eligen",
-        "a",
-        "los",
-        "concejales",
-        "en",
-        "las",
-        "elecciones",
-        "municipales."
+      "pairs": [
+        [
+          "inscribirse",
+          "to register"
+        ],
+        [
+          "inscrito",
+          "registered"
+        ],
+        [
+          "la limpieza",
+          "cleaning"
+        ],
+        [
+          "el alumbrado",
+          "street lighting"
+        ]
       ],
-      "solution": [
-        "Los",
-        "vecinos",
-        "eligen",
-        "a",
-        "los",
-        "concejales",
-        "en",
-        "las",
-        "elecciones",
-        "municipales."
-      ],
-      "english": "Residents elect the councillors in the municipal elections.",
       "teaches": [
         "b1-ceuta-melilla-municipalities-vocab"
       ]
@@ -160,11 +193,11 @@
       "id": "b1-ciudadesautonomas-03.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El gobierno y la administración de los municipios corresponden a los Ayuntamientos, integrados por el Alcalde y los Concejales.",
-      "english": "The government and administration of municipalities correspond to the City Councils, made up of the Mayor and the Councillors.",
+      "sentence": "Las elecciones municipales se celebran cada cuatro años.",
       "teaches": [
         "b1-ceuta-melilla-municipalities-vocab"
-      ]
+      ],
+      "english": "Municipal elections are held every four years."
     }
   ]
 }

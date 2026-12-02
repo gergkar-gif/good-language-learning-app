@@ -5,12 +5,11 @@
       "id": "b1-historiaantigua-03.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Quiénes fueron los monarcas conocidos en la historia de España como «los Reyes Católicos»?",
+      "question": "What did each crown keep after the marriage, according to the text?",
       "options": [
-        "Isabel I de Castilla y Fernando II de Aragón",
-        "Carlos I y Felipe II",
-        "Alfonso X el Sabio y Jaime I",
-        "Carlos III y Carlos IV"
+        "Cada corona tenía sus propias leyes.",
+        "Las dos coronas tenían las leyes de Castilla.",
+        "Las dos coronas tenían las leyes de Aragón."
       ],
       "correct": 0
     },
@@ -18,66 +17,87 @@
       "id": "b1-historiaantigua-03.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué dos grandes acontecimientos históricos tuvieron lugar en el año 1492 durante el reinado de los Reyes Católicos?",
+      "question": "When did Columbus reach an island of the Bahamas, according to the text?",
       "options": [
-        "La toma de Granada y la llegada de Cristóbal Colón a América (el 12 de octubre de 1492)",
-        "La Constitución de Cádiz y la Guerra de la Independencia",
-        "El ingreso de España en la Unión Europea y los Juegos Olímpicos",
-        "La proclamación de la Segunda República y la Guerra Civil"
+        "El 2 de enero de 1492.",
+        "El 31 de marzo de 1492.",
+        "El 12 de octubre de 1492."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-historiaantigua-03.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Quién escribió y publicó en 1492 la primera «Gramática de la lengua castellana», primera gramática de una lengua moderna en Europa?",
-      "options": [
-        "Antonio de Nebrija",
-        "Miguel de Unamuno",
-        "Gustavo Adolfo Bécquer",
-        "Benito Pérez Galdós"
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Quién dio a Isabel y a Fernando el título de Reyes Católicos?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
       ],
-      "correct": 0
+      "options": [
+        "Nebrija, en 1496.",
+        "El Papa, en 1496.",
+        "Colón, en 1496."
+      ],
+      "correct": 1
     },
     {
       "id": "b1-historiaantigua-03.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿De qué puerto de la provincia de Huelva partió el 3 de agosto de 1492 la expedición de Cristóbal Colón con la Pinta, la Niña y la Santa María?",
+      "category": "grammar",
+      "question": "Granada surrendered first; Columbus reached the Bahamas later. Which sentence says this?",
       "options": [
-        "De Palos de la Frontera",
-        "De Santander",
-        "De Tarragona",
-        "De Gijón"
+        "Primero se rindió Granada. Más tarde, Colón llegó a las Bahamas.",
+        "Al final se rindió Granada. Primero, Colón llegó a las Bahamas.",
+        "Primero se rindió Granada. Al principio, Colón llegó a las Bahamas."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "secuencia-narrativa"
+      ]
     },
     {
       "id": "b1-historiaantigua-03.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué fecha exacta llegó la expedición de Cristóbal Colón a América, fecha que hoy conmemora la Fiesta Nacional de España?",
-      "options": [
-        "El 12 de octubre de 1492",
-        "El 6 de diciembre de 1492",
-        "El 2 de mayo de 1492",
-        "El 23 de abril de 1492"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Al ___, en 1496, el Papa les dio el título de Reyes Católicos.",
+      "answer": "final",
+      "english": "In the end, in 1496, the Pope gave them the title of Catholic Monarchs.",
+      "teaches": [
+        "secuencia-narrativa"
+      ]
     },
     {
       "id": "b1-historiaantigua-03.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «los Reyes Católicos (Isabel I de Castilla y Fernando II de Aragón)»?",
-      "options": [
-        "the Catholic Monarchs",
-        "dynastic union (of Castile and Aragon)",
-        "capture/surrender of Granada",
-        "Arrival in America (October 12, 1492)"
+      "pairs": [
+        [
+          "la corona",
+          "crown"
+        ],
+        [
+          "el Papa",
+          "the Pope"
+        ],
+        [
+          "rendirse",
+          "to surrender"
+        ],
+        [
+          "la isla",
+          "island"
+        ],
+        [
+          "el apoyo",
+          "support"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-history-hispania-golden-age-vocab"
       ]
@@ -86,12 +106,11 @@
       "id": "b1-historiaantigua-03.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Cristóbal Colón»?",
+      "question": "Which word means \"title\"?",
       "options": [
-        "Christopher Columbus",
-        "Arrival in America (October 12, 1492)",
-        "the three ships of Columbus's first voyage",
-        "Sephardic Jews (descendants of Spanish Jews expelled in 1492)"
+        "el título",
+        "la corona",
+        "la gramática"
       ],
       "correct": 0,
       "teaches": [
@@ -102,65 +121,78 @@
       "id": "b1-historiaantigua-03.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Los Reyes Católicos fueron la reina ___ I de Castilla y el rey Fernando II de Aragón.",
-      "answer": "Isabel",
-      "english": "The Catholic Monarchs were Queen Isabella I of Castile and King Ferdinand II of Aragon.",
+      "sentence": "En 1492, Antonio de Nebrija publicó la primera ___ del castellano.",
+      "answer": "gramática",
+      "english": "In 1492, Antonio de Nebrija published the first grammar of Castilian.",
       "teaches": [
         "b1-history-hispania-golden-age-vocab"
       ]
     },
     {
       "id": "b1-historiaantigua-03.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El 12 de octubre de 1492, la expedición de Cristóbal ___ llegó al continente americano.",
-      "answer": "Colón",
-      "english": "On October 12, 1492, the expedition of Christopher Columbus arrived on the American continent.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué pasó primero en 1492?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Al final se rindió Granada, el 2 de enero.",
+        "Primero se rindió Granada, el 2 de enero.",
+        "Por eso se rindió Granada, el 2 de enero."
+      ],
+      "correct": 1,
       "teaches": [
-        "b1-history-hispania-golden-age-vocab"
+        "secuencia-narrativa"
       ]
     },
     {
       "id": "b1-historiaantigua-03.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Isabel",
+        "Más",
+        "tarde,",
+        "el",
+        "navegante",
+        "llegó",
+        "a",
+        "una",
+        "isla",
         "de",
-        "Castilla",
-        "y",
-        "Fernando",
-        "de",
-        "Aragón",
-        "fueron",
-        "los",
-        "Reyes",
-        "Católicos."
+        "las",
+        "Bahamas."
       ],
       "solution": [
-        "Isabel",
+        "Más",
+        "tarde,",
+        "el",
+        "navegante",
+        "llegó",
+        "a",
+        "una",
+        "isla",
         "de",
-        "Castilla",
-        "y",
-        "Fernando",
-        "de",
-        "Aragón",
-        "fueron",
-        "los",
-        "Reyes",
-        "Católicos."
+        "las",
+        "Bahamas."
       ],
-      "english": "Isabella of Castile and Ferdinand of Aragon were the Catholic Monarchs.",
+      "english": "Later, the navigator reached an island of the Bahamas.",
       "teaches": [
-        "b1-history-hispania-golden-age-vocab"
+        "secuencia-narrativa"
       ]
     },
     {
       "id": "b1-historiaantigua-03.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "En mil cuatrocientos noventa y dos los Reyes Católicos tomaron Granada y Cristóbal Colón llegó a América.",
-      "english": "In fourteen ninety-two the Catholic Monarchs captured Granada and Christopher Columbus arrived in America.",
+      "sentence": "Después, los reyes ordenaron salir a los judíos que no aceptaban la religión cristiana.",
+      "english": "Then the monarchs ordered the Jews who did not accept the Christian religion to leave.",
       "teaches": [
         "b1-history-hispania-golden-age-vocab"
       ]

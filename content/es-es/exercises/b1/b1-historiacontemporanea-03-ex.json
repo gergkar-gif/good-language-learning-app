@@ -5,79 +5,102 @@
       "id": "b1-historiacontemporanea-03.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Entre qué años se prolongó en España la dictadura del general Francisco Franco?",
+      "question": "When did the dictatorship end, according to the text?",
       "options": [
-        "Desde 1939 hasta 1975",
-        "Desde 1812 hasta 1898",
-        "Desde 1978 hasta 1986",
-        "Desde 1900 hasta 1931"
+        "Con la muerte de Franco, en 1969.",
+        "Con la muerte de Franco, en 1975.",
+        "Con la muerte de Franco, en 1955."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-historiacontemporanea-03.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué año falleció Francisco Franco y comenzó en España el proceso histórico conocido como «la Transición a la democracia»?",
+      "question": "What happened in 1955, according to the text?",
       "options": [
-        "En 1975",
-        "En 1939",
-        "En 1992",
-        "En 1955"
+        "España entró en la ONU.",
+        "España entró en la OTAN.",
+        "España entró en la Comunidad Europea."
       ],
       "correct": 0
     },
     {
       "id": "b1-historiacontemporanea-03.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué situación tenían los partidos políticos y los sindicatos libres en España durante la etapa de 1939 a 1975?",
-      "options": [
-        "Estaban prohibidos y no se celebraban elecciones democráticas libres",
-        "Se celebraban elecciones generales multipartidistas cada dos años",
-        "Existían diecisiete parlamentos autonómicos en funcionamiento",
-        "Funcionaba el Tribunal Constitucional de 1978"
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Para qué emigraban muchos españoles en los años sesenta?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
       ],
-      "correct": 0
+      "options": [
+        "Para estudiar en otros países europeos.",
+        "Para trabajar en otros países europeos.",
+        "Para vivir en las playas españolas."
+      ],
+      "correct": 1
     },
     {
       "id": "b1-historiacontemporanea-03.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué organización internacional ingresó España en 1955 tras años de aislamiento internacional de posguerra?",
+      "category": "grammar",
+      "question": "Which sentence describes the dictatorship correctly?",
       "options": [
-        "En las Naciones Unidas",
-        "En la zona euro",
-        "En el espacio Schengen",
-        "En el Mercosur"
+        "Durante la dictadura no habían elecciones libres.",
+        "Durante la dictadura no habrá elecciones libres.",
+        "Durante la dictadura no había elecciones libres."
       ],
-      "correct": 0
+      "correct": 2,
+      "distractor_skills": {
+        "1": "futuro-simple"
+      },
+      "teaches": [
+        "imperfect"
+      ]
     },
     {
       "id": "b1-historiacontemporanea-03.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Quién fue proclamado Rey de España el 22 de noviembre de 1975 tras el fallecimiento de Francisco Franco, impulsando la Transición a la democracia?",
-      "options": [
-        "El rey Juan Carlos I",
-        "El rey Carlos III",
-        "El rey Alfonso XII",
-        "El rey Felipe II"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "En los años sesenta, muchos españoles ___ a otros países europeos para trabajar.",
+      "answer": "emigraban",
+      "english": "In the 1960s, many Spaniards used to emigrate to other European countries to work.",
+      "teaches": [
+        "imperfect"
+      ]
     },
     {
       "id": "b1-historiacontemporanea-03.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la dictadura de Francisco Franco (1939–1975)»?",
-      "options": [
-        "dictatorship of Francisco Franco",
-        "post-war period and economic autarky (1940s)",
-        "ration books",
-        "Republican exile (to Mexico, France, Argentina, etc.)"
+      "pairs": [
+        [
+          "la dictadura",
+          "dictatorship"
+        ],
+        [
+          "la censura",
+          "censorship"
+        ],
+        [
+          "la prensa",
+          "the press"
+        ],
+        [
+          "el partido",
+          "political party"
+        ],
+        [
+          "el sucesor",
+          "successor"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-contemporary-history-transition-vocab"
       ]
@@ -86,12 +109,11 @@
       "id": "b1-historiacontemporanea-03.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la supresión de libertades políticas»?",
+      "question": "Which word means \"repression\"?",
       "options": [
-        "suppression of political freedoms",
-        "Republican exile (to Mexico, France, Argentina, etc.)",
-        "1959 Stabilization Plan (economic opening)",
-        "November 20, 1975 (death of Franco and end of the dictatorship)"
+        "la represión",
+        "la censura",
+        "la prensa"
       ],
       "correct": 0,
       "teaches": [
@@ -102,67 +124,76 @@
       "id": "b1-historiacontemporanea-03.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "La dictadura de Francisco Franco comenzó en 1939 y terminó con su fallecimiento en noviembre de ___.",
-      "answer": "1975",
-      "english": "The dictatorship of Francisco Franco began in 1939 and ended with his death in November, thirty-six years later.",
+      "sentence": "En los años sesenta, el ___ fue muy importante para la economía.",
+      "answer": "turismo",
+      "english": "In the 1960s, tourism was very important for the economy.",
       "teaches": [
         "b1-contemporary-history-transition-vocab"
       ]
     },
     {
       "id": "b1-historiacontemporanea-03.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El 22 de noviembre de 1975 fue proclamado Rey de España ___ Carlos I.",
-      "answer": "Juan",
-      "english": "On November 22, 1975, King [first name, 'John'] Carlos I was proclaimed King of Spain.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Cómo era la prensa durante la dictadura?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Había censura, y la prensa no podía publicar todo.",
+        "Habrá censura, y la prensa no podrá publicar todo.",
+        "Habría censura, y la prensa no podría publicar todo."
+      ],
+      "correct": 0,
+      "distractor_skills": {
+        "1": "futuro-simple",
+        "2": "condicional-regular"
+      },
       "teaches": [
-        "b1-contemporary-history-transition-vocab"
+        "imperfect"
       ]
     },
     {
       "id": "b1-historiacontemporanea-03.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "En",
-        "noviembre",
-        "de",
-        "mil",
-        "novecientos",
-        "setenta",
-        "y",
-        "cinco",
-        "comenzó",
+        "Durante",
         "la",
-        "Transición",
-        "democrática."
+        "dictadura",
+        "los",
+        "otros",
+        "partidos",
+        "estaban",
+        "prohibidos."
       ],
       "solution": [
-        "En",
-        "noviembre",
-        "de",
-        "mil",
-        "novecientos",
-        "setenta",
-        "y",
-        "cinco",
-        "comenzó",
+        "Durante",
         "la",
-        "Transición",
-        "democrática."
+        "dictadura",
+        "los",
+        "otros",
+        "partidos",
+        "estaban",
+        "prohibidos."
       ],
-      "english": "In November nineteen seventy-five the democratic Transition began.",
+      "english": "During the dictatorship the other parties were banned.",
       "teaches": [
-        "b1-contemporary-history-transition-vocab"
+        "imperfect"
       ]
     },
     {
       "id": "b1-historiacontemporanea-03.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "La dictadura de Francisco Franco terminó en mil novecientos setenta y cinco y dio paso a la Transición.",
-      "english": "The dictatorship of Francisco Franco ended in nineteen seventy-five and gave way to the Transition.",
+      "sentence": "No había elecciones libres, y los opositores sufrían la represión.",
+      "english": "There were no free elections, and opponents suffered repression.",
       "teaches": [
         "b1-contemporary-history-transition-vocab"
       ]

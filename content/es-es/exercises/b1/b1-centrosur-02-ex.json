@@ -3,165 +3,199 @@
   "exercises": [
     {
       "id": "b1-centrosur-02.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es la comunidad autónoma más extensa de España y cuántas provincias la integran?",
-      "options": [
-        "Castilla y León, integrada por 9 provincias",
-        "Andalucía, integrada por 12 provincias",
-        "Cataluña, integrada por 3 provincias",
-        "Galicia, integrada por 6 provincias"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "extenso",
+          "large in area"
+        ],
+        [
+          "cruzar",
+          "to cross"
+        ],
+        [
+          "rodear",
+          "to surround"
+        ],
+        [
+          "los restos",
+          "remains"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-central-southern-regions-vocab"
+      ]
     },
     {
       "id": "b1-centrosur-02.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué ciudad de Castilla y León se encuentra el famoso Acueducto romano de piedra construido sin argamasa?",
+      "question": "How many provinces does Castilla y León have, according to the text?",
       "options": [
-        "En Segovia",
-        "En Soria",
-        "En Palencia",
-        "En Valladolid"
+        "Ocho provincias.",
+        "Cinco provincias.",
+        "Nueve provincias."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-centrosur-02.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué ciudad de Castilla y León se encuentra la universidad en activo más antigua de España, fundada en 1218?",
+      "question": "When was the University of Salamanca founded, according to the text?",
       "options": [
-        "En Salamanca",
-        "En Ávila",
-        "En Zamora",
-        "En Teruel"
+        "En 1218.",
+        "En 1492.",
+        "En 1985."
       ],
       "correct": 0
     },
     {
       "id": "b1-centrosur-02.ex04",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué ciudad tienen su sede la Junta de Castilla y León y las Cortes de Castilla y León?",
-      "options": [
-        "En Valladolid",
-        "En Santander",
-        "En Logroño",
-        "En Toledo"
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Castilla y León es la comunidad ___ extensa de España.",
+      "answer": "más",
+      "teaches": [
+        "superlatives"
       ],
-      "correct": 0
+      "english": "Castilla y León is the largest community in Spain."
     },
     {
       "id": "b1-centrosur-02.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué provincia de Castilla y León se encuentran los famosos yacimientos prehistóricos de Atapuerca y una célebre Catedral gótica?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "En Burgos",
-        "En Zamora",
-        "En Soria",
-        "En Ávila"
-      ],
-      "correct": 0
-    },
-    {
-      "id": "b1-centrosur-02.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Castilla y León»?",
-      "options": [
-        "Castile and León (largest autonomous community in Spain, 9 provinces)",
-        "Valladolid (seat of the regional government and Cortes of Castile and León)",
-        "Roman Aqueduct of Segovia (UNESCO)",
-        "Cathedral of Burgos / Atapuerca archaeological site (UNESCO)"
+        "Salamanca tiene una de las universidades más antiguas de Europa.",
+        "Salamanca tiene una de la universidad más antigua de Europa.",
+        "Salamanca tiene una de las universidades más antiguas que Europa."
       ],
       "correct": 0,
       "teaches": [
-        "b1-central-southern-regions-vocab"
+        "superlatives"
+      ]
+    },
+    {
+      "id": "b1-centrosur-02.ex06",
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "La",
+        "muralla",
+        "de",
+        "Ávila",
+        "es",
+        "una",
+        "de",
+        "las",
+        "mejor",
+        "conservadas",
+        "de",
+        "Europa."
+      ],
+      "solution": [
+        "La",
+        "muralla",
+        "de",
+        "Ávila",
+        "es",
+        "una",
+        "de",
+        "las",
+        "mejor",
+        "conservadas",
+        "de",
+        "Europa."
+      ],
+      "english": "The walls of Ávila are among the best preserved in Europe.",
+      "teaches": [
+        "superlatives"
       ]
     },
     {
       "id": "b1-centrosur-02.ex07",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Universidad de Salamanca»?",
-      "options": [
-        "University of Salamanca (founded in 1218, oldest in Spain)",
-        "Cathedral of Burgos / Atapuerca archaeological site (UNESCO)",
-        "Medieval Walls of Ávila (UNESCO)",
-        "Douro River basin"
+      "type": "dialogue-complete",
+      "category": "reading",
+      "prompt": [
+        {
+          "speaker": "Estudiante",
+          "text": "¿Para qué construyeron los romanos el acueducto de Segovia?"
+        },
+        {
+          "speaker": "Profesora",
+          "text": "_____"
+        }
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-central-southern-regions-vocab"
-      ]
+      "options": [
+        "Para llevar agua a la ciudad.",
+        "Para rodear el casco antiguo.",
+        "Para cruzar el río Duero."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-centrosur-02.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Castilla y León es la comunidad autónoma más extensa de España y está formada por ___ provincias.",
-      "answer": "nueve",
-      "english": "Castile and León is the largest autonomous community in Spain and has more provinces than any other.",
+      "sentence": "En Atapuerca, los investigadores han encontrado ___ de personas muy antiguas.",
+      "answer": "restos",
       "teaches": [
         "b1-central-southern-regions-vocab"
-      ]
+      ],
+      "english": "At Atapuerca, researchers have found remains of very early people."
     },
     {
       "id": "b1-centrosur-02.ex09",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "vocabulary",
-      "sentence": "El famoso Acueducto romano se encuentra en la ciudad castellana de ___.",
-      "answer": "Segovia",
-      "english": "The famous Roman Aqueduct is located in this Castilian city.",
+      "question": "What does *el yacimiento* mean?",
+      "options": [
+        "archaeological site",
+        "medieval city walls",
+        "a very old university"
+      ],
+      "correct": 0,
       "teaches": [
         "b1-central-southern-regions-vocab"
       ]
     },
     {
       "id": "b1-centrosur-02.ex10",
-      "type": "sentence-builder",
-      "category": "grammar",
-      "tiles": [
-        "La",
-        "Universidad",
-        "de",
-        "Salamanca",
-        "es",
-        "la",
-        "más",
-        "antigua",
-        "de",
-        "España."
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "medieval",
+          "medieval"
+        ],
+        [
+          "conservado",
+          "preserved"
+        ],
+        [
+          "el acueducto",
+          "aqueduct"
+        ],
+        [
+          "en pie",
+          "standing"
+        ]
       ],
-      "solution": [
-        "La",
-        "Universidad",
-        "de",
-        "Salamanca",
-        "es",
-        "la",
-        "más",
-        "antigua",
-        "de",
-        "España."
-      ],
-      "english": "The University of Salamanca is the oldest in Spain.",
       "teaches": [
-        "superlatives"
+        "b1-central-southern-regions-vocab"
       ]
     },
     {
       "id": "b1-centrosur-02.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Castilla y León está formada por nueve provincias y la sede de sus instituciones está en Valladolid.",
-      "english": "Castile and León is formed by nine provinces and the seat of its institutions is in Valladolid.",
+      "sentence": "Castilla y León tiene nueve provincias y es la comunidad más extensa.",
       "teaches": [
         "b1-central-southern-regions-vocab"
-      ]
+      ],
+      "english": "Castilla y León has nine provinces and is the largest community."
     }
   ]
 }

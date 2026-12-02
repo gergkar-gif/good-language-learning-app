@@ -5,79 +5,99 @@
       "id": "b1-literatura-05.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué poeta andaluz nacido en Moguer (Huelva) escribió la famosa obra «Platero y yo» y recibió el Premio Nobel de Literatura en 1956?",
+      "question": "How many writers born in Spain have won the Nobel Prize in Literature, according to the text?",
       "options": [
-        "Juan Ramón Jiménez",
-        "Gustavo Adolfo Bécquer",
-        "Luis de Góngora",
-        "Jorge Manrique"
+        "Tres.",
+        "Cinco.",
+        "Siete."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-literatura-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué escritor gallego ganó el Premio Nobel de Literatura en 1989 y es autor de las novelas «La colmena», «La familia de Pascual Duarte» y «Viaje a la Alcarria»?",
+      "question": "When did Camilo José Cela win the Nobel Prize, according to the text?",
       "options": [
-        "Camilo José Cela",
-        "Ramón María del Valle-Inclán",
-        "Benito Pérez Galdós",
-        "Fernando de Rojas"
+        "En 1977.",
+        "En 1956.",
+        "En 1989."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-literatura-05.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Cuál es el premio institucional más importante que se concede anualmente en España al conjunto de la obra de un escritor en lengua castellana, entregado cada 23 de abril en la Universidad de Alcalá de Henares?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Quién fue el primer ganador del Premio Cervantes?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "El Premio Cervantes",
-        "El Premio Goya",
-        "La Concha de Oro",
-        "El Premio Pritzker"
+        "Guillén, en 1976.",
+        "Guillén, en 1956.",
+        "Aleixandre, en 1976."
       ],
       "correct": 0
     },
     {
       "id": "b1-literatura-05.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál de los siguientes escritores españoles fue galardonado con el Premio Nobel de Literatura en 1977 como miembro de la Generación del 27?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Vicente Aleixandre",
-        "Lope de Vega",
-        "Miguel de Cervantes",
-        "Mariano José de Larra"
+        "Para muchos críticos, el Premio Cervantes es el premio más importante que las letras en español.",
+        "Para muchos críticos, el Premio Cervantes es el premio más importante de las letras en español.",
+        "Para muchos críticos, el Premio Cervantes es el más premio importante de las letras en español."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "superlatives"
+      ]
     },
     {
       "id": "b1-literatura-05.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Además de los cinco Premios Nobel de Literatura nacidos en España, qué dos científicos españoles ganaron el Premio Nobel de Fisiología o Medicina en 1906 y 1959?",
-      "options": [
-        "Santiago Ramón y Cajal (1906) y Severo Ochoa (1959)",
-        "Isaac Peral y Juan de la Cierva",
-        "Leonardo Torres Quevedo y Emilio Herrera",
-        "Miguel Servet y Francisco Javier Balmis"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Para muchos lectores, el Nobel es el premio literario más importante ___ mundo.",
+      "answer": "del",
+      "english": "For many readers, the Nobel is the most important literary prize in the world.",
+      "teaches": [
+        "superlatives"
+      ]
     },
     {
       "id": "b1-literatura-05.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Premio Nobel de Literatura»?",
-      "options": [
-        "Nobel Prize in Literature",
-        "Juan Ramón Jiménez (Andalusian poet from Moguer, 1956 Nobel laureate)",
-        "Vicente Aleixandre (Generation of '27 poet, 1977 Nobel laureate)",
-        "Echegaray and Benavente (the first two Spanish Nobel laureates in Literature)"
+      "pairs": [
+        [
+          "el ganador",
+          "winner"
+        ],
+        [
+          "la nacionalidad",
+          "nationality"
+        ],
+        [
+          "el dramaturgo",
+          "playwright"
+        ],
+        [
+          "la costumbre",
+          "custom"
+        ],
+        [
+          "peruano",
+          "Peruvian"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-spanish-literature-vocab"
       ]
@@ -86,12 +106,11 @@
       "id": "b1-literatura-05.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Camilo José Cela (Nobel 1989, «La colmena», «La familia de Pascual Duarte»)»?",
+      "question": "Which word means \"prose\"?",
       "options": [
-        "Camilo José Cela (Galician novelist, 1989 Nobel laureate)",
-        "Echegaray and Benavente (the first two Spanish Nobel laureates in Literature)",
-        "Mario Vargas Llosa (Peruvian-Spanish writer, 2010 Nobel laureate)",
-        "Miguel Delibes and Carmen Laforet (great 20th-century Spanish novelists)"
+        "la prosa",
+        "el premio",
+        "el lector"
       ],
       "correct": 0,
       "teaches": [
@@ -102,71 +121,76 @@
       "id": "b1-literatura-05.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El poeta Juan Ramón ___, autor de «Platero y yo», ganó el Premio Nobel de Literatura en 1956.",
-      "answer": "Jiménez",
-      "english": "The poet Juan Ramón [surname], author of 'Platero and I', won the Nobel Prize in Literature in 1956.",
+      "sentence": "Juan Ramón Jiménez escribió un libro sobre un ___ y un pueblo de Andalucía.",
+      "answer": "burro",
+      "english": "Juan Ramón Jiménez wrote a book about a donkey and a village in Andalusia.",
       "teaches": [
         "b1-spanish-literature-vocab"
       ]
     },
     {
       "id": "b1-literatura-05.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El novelista gallego Camilo José ___ ganó el Premio Nobel de Literatura en 1989 y escribió «La colmena».",
-      "answer": "Cela",
-      "english": "The Galician novelist Camilo José [surname] won the Nobel Prize in Literature in 1989 and wrote 'The Hive'.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué piensan muchos lectores del Quijote?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Que es la obra más importante que la literatura en español.",
+        "Que es la obra mayor importante de la literatura en español.",
+        "Que es la obra más importante de la literatura en español."
+      ],
+      "correct": 2,
       "teaches": [
-        "b1-spanish-literature-vocab"
+        "superlatives"
       ]
     },
     {
       "id": "b1-literatura-05.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "El",
-        "Premio",
-        "Cervantes",
-        "se",
-        "entrega",
-        "cada",
-        "año",
-        "en",
+        "Para",
+        "muchos",
+        "lectores,",
+        "el",
+        "Quijote",
+        "es",
         "la",
-        "Universidad",
-        "de",
-        "Alcalá",
-        "de",
-        "Henares."
+        "novela",
+        "más",
+        "importante."
       ],
       "solution": [
-        "El",
-        "Premio",
-        "Cervantes",
-        "se",
-        "entrega",
-        "cada",
-        "año",
-        "en",
+        "Para",
+        "muchos",
+        "lectores,",
+        "el",
+        "Quijote",
+        "es",
         "la",
-        "Universidad",
-        "de",
-        "Alcalá",
-        "de",
-        "Henares."
+        "novela",
+        "más",
+        "importante."
       ],
-      "english": "The Cervantes Prize is awarded every year at the University of Alcalá de Henares.",
+      "english": "For many readers, Don Quixote is the most important novel.",
       "teaches": [
-        "b1-spanish-literature-vocab"
+        "superlatives"
       ]
     },
     {
       "id": "b1-literatura-05.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Juan Ramón Jiménez escribió Platero y yo y Camilo José Cela escribió La colmena.",
-      "english": "Juan Ramón Jiménez wrote Platero and I and Camilo José Cela wrote The Hive.",
+      "sentence": "Vargas Llosa, un escritor peruano con nacionalidad española, ganó el Nobel en 2010.",
+      "english": "Vargas Llosa, a Peruvian writer with Spanish nationality, won the Nobel Prize in 2010.",
       "teaches": [
         "b1-spanish-literature-vocab"
       ]
