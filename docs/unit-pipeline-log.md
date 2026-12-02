@@ -2476,3 +2476,14 @@ drafted by Antigravity from `notes/README.md`; read those notes as part of the u
   challenge target naming the wrong countersigner, narrator advice.
 - ~130k a unit on the resumed runs alone (A 380k, B 386k for three units each); both stopped at the 5-hour
   limit once. Next batch: three units per agent, started at a reset.
+
+### 2026-12-02: ES B1 cultura Units 7–12
+
+- **Fewer reviewer edits than batch 1–6, none of them later forms:** `check_later_forms.py` was in the
+  brief from the start and both agents returned 0 hits. What remained was language a check cannot see
+  (a broken relative, present tense for Beethoven, an ambiguous negative comparison) and one tense slip the
+  script does not cover: *para que* + present subjunctive after a past verb. Script it if it recurs.
+- ~153–164k a unit on full runs (no limit stop), above batch 1–6's ~130k on resumed runs only.
+- Setup bug: `git add -N` (used to include untracked files in the saved diff) leaves intent-to-add
+  entries that survive `git clean`; reset the worktree index (`git reset -q`) before the next batch.
+
