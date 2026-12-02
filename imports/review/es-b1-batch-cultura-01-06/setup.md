@@ -19,3 +19,8 @@ Brief = header.txt + units-<a|b>.txt + scripts/templates/edit-spanish-cultura-b1
 | regional-local-institutions | 20 / 1 | 91 |
 
 Resume a stopped agent with SendMessage to its id; never start a new one. Save each worktree's diff to agent-<a|b>.patch before resuming.
+
+## Agents (edit-in-place, Sonnet), started 2026-12-02
+
+- A (cultura Units 1–3; /home/user/parlour-read-a): agent abd7bb5e72b7fbc60
+- B (cultura Units 4–6; /home/user/parlour-read-b): agent a229b375a6e54fce5
