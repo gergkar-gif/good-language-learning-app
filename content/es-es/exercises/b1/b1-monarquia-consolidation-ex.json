@@ -7,36 +7,28 @@
       "category": "vocabulary",
       "pairs": [
         [
-          "ostentar",
-          "to hold (an office or title)"
+          "la Corona",
+          "the Crown"
         ],
         [
-          "el Palacio de la Zarzuela",
-          "Zarzuela Palace (royal residence)"
+          "refrendar",
+          "to countersign"
         ],
         [
-          "el refrendo",
-          "countersignature, endorsement"
+          "convocar",
+          "to call (elections)"
         ],
         [
-          "inviolable",
-          "inviolable"
+          "hereditario",
+          "hereditary"
         ],
         [
-          "la Princesa de Asturias",
-          "Princess of Asturias (heir)"
+          "el embajador",
+          "ambassador"
         ],
         [
-          "prestar juramento",
-          "to take an oath"
-        ],
-        [
-          "el mando supremo",
-          "supreme command"
-        ],
-        [
-          "acreditar",
-          "to accredit (ambassadors)"
+          "la Casa Real",
+          "the Royal Household"
         ]
       ],
       "teaches": [
@@ -46,139 +38,137 @@
     {
       "id": "b1-monarquia-consolidation.ex02",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué oración emplea el verbo adecuado para indicar que Felipe VI ocupa la Jefatura del Estado?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "El Rey Felipe VI ostenta la Jefatura del Estado español.",
-        "El Rey Felipe VI carece la Jefatura del Estado español.",
-        "El Rey Felipe VI acredita la Jefatura del Estado español."
+        "El Rey está en el Palacio Real para la ceremonia de hoy.",
+        "El Rey es en el Palacio Real para la ceremonia de hoy.",
+        "El Rey hay en el Palacio Real para la ceremonia de hoy."
       ],
       "correct": 0,
       "teaches": [
-        "b1-crown-head-of-state-vocab"
-      ]
+        "estar"
+      ],
+      "distractor_skills": {
+        "1": "ser",
+        "2": "hay"
+      }
     },
     {
       "id": "b1-monarquia-consolidation.ex03",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se expresa constitucionalmente que el Presidente del Gobierno indica al Rey a qué ministros nombrar?",
+      "category": "grammar",
+      "question": "Which sentence replaces *las elecciones* correctly?",
       "options": [
-        "El Rey nombra a los ministros a propuesta del Presidente del Gobierno.",
-        "El Rey nombra a los ministros en contra del Presidente del Gobierno.",
-        "El Rey nombra a los ministros sin propuesta del Presidente."
+        "El Rey las convoca.",
+        "El Rey los convoca.",
+        "El Rey le convoca."
       ],
       "correct": 0,
       "teaches": [
-        "b1-crown-head-of-state-vocab"
-      ]
+        "objeto-directo"
+      ],
+      "distractor_skills": {
+        "2": "objeto-indirecto"
+      }
     },
     {
       "id": "b1-monarquia-consolidation.ex04",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué expresión jurídica indica que un acto del Rey sin refrendo es nulo?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Los actos del Rey carecerán de validez sin dicho refrendo.",
-        "Los actos del Rey contarán de validez sin refrendo.",
-        "Los actos del Rey ostentarán validez sin refrendo."
+        "Para ser válido, el acto necesita el refrendo.",
+        "Por ser válido, el acto necesita el refrendo.",
+        "A ser válido, el acto necesita el refrendo."
       ],
       "correct": 0,
       "teaches": [
-        "b1-crown-head-of-state-vocab"
+        "por-vs-para"
       ]
     },
     {
       "id": "b1-monarquia-consolidation.ex05",
       "type": "multiple-choice",
       "category": "grammar",
-      "question": "¿Qué estructura temporal expresa el momento en que la Princesa de Asturias jura la Constitución?",
+      "question": "Which sentence says what will happen, according to the Constitution?",
       "options": [
-        "Presta juramento ante las Cortes Generales al alcanzar la mayoría de edad.",
-        "Presta juramento ante las Cortes Generales por alcanzando la mayoría de edad.",
-        "Presta juramento ante las Cortes Generales de alcanzar la mayoría de edad."
+        "Cuando Leonor sea reina, tendrá el mando supremo de las Fuerzas Armadas.",
+        "Cuando Leonor sea reina, tenía el mando supremo de las Fuerzas Armadas.",
+        "Cuando Leonor sea reina, tuvo el mando supremo de las Fuerzas Armadas."
       ],
       "correct": 0,
       "teaches": [
-        "antes-despues-infinitive"
-      ]
+        "futuro-simple"
+      ],
+      "distractor_skills": {
+        "1": "imperfect",
+        "2": "preterito-indefinido"
+      }
     },
     {
       "id": "b1-monarquia-consolidation.ex06",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El Rey nombra y separa a los miembros del Gobierno, a ___ de su Presidente.",
-      "hint": "proposal",
-      "answer": "propuesta",
+      "category": "grammar",
+      "sentence": "Los embajadores ___ en el Palacio Real para la ceremonia.",
+      "hint": "estar, they",
+      "answer": "están",
       "teaches": [
-        "b1-crown-head-of-state-vocab"
+        "estar"
       ],
-      "english": "The King appoints and dismisses the members of the Government, at the proposal of its President."
+      "english": "The ambassadors are in the Royal Palace for the ceremony."
     },
     {
       "id": "b1-monarquia-consolidation.ex07",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Los actos oficiales del Rey ___ de validez si no están refrendados.",
-      "hint": "carecer",
+      "category": "grammar",
+      "sentence": "El Congreso vota al candidato y el Rey ___ nombra presidente.",
+      "hint": "him",
+      "answer": "lo",
       "teaches": [
-        "b1-crown-head-of-state-vocab"
+        "objeto-directo"
       ],
-      "english": "The official acts of the King lack validity if they are not countersigned.",
-      "answers": [
-        "carecen",
-        "carecerán"
-      ]
+      "english": "The Congress votes on the candidate and the King appoints him President."
     },
     {
       "id": "b1-monarquia-consolidation.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "En ___ de Jefe del Estado, el Rey acredita a los embajadores de España.",
-      "hint": "capacity",
-      "answer": "calidad",
+      "category": "grammar",
+      "sentence": "El Rey recibe a los embajadores ___ con ellos.",
+      "hint": "hablar",
+      "answer": "hablando",
       "teaches": [
-        "b1-crown-head-of-state-vocab"
+        "gerundio-acciones-paralelas"
       ],
-      "english": "In his capacity as Head of State, the King accredits Spain's ambassadors."
+      "english": "The King receives the ambassadors, talking with them."
     },
     {
       "id": "b1-monarquia-consolidation.ex09",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
         "El",
-        "Rey",
-        "es",
-        "el",
-        "Jefe",
+        "presidente",
         "del",
-        "Estado,",
-        "símbolo",
-        "de",
-        "su",
-        "unidad",
-        "y",
-        "permanencia."
+        "Gobierno",
+        "responde",
+        "por",
+        "el",
+        "Rey."
       ],
       "solution": [
         "El",
-        "Rey",
-        "es",
-        "el",
-        "Jefe",
+        "presidente",
         "del",
-        "Estado,",
-        "símbolo",
-        "de",
-        "su",
-        "unidad",
-        "y",
-        "permanencia."
+        "Gobierno",
+        "responde",
+        "por",
+        "el",
+        "Rey."
       ],
-      "english": "The King is the Head of State, symbol of its unity and permanence.",
+      "english": "The President of the Government answers for the King.",
       "teaches": [
-        "b1-crown-head-of-state-vocab"
+        "por-vs-para"
       ]
     },
     {
@@ -186,9 +176,9 @@
       "type": "sentence-order",
       "category": "vocabulary",
       "sentences": [
-        "El Rey celebra consultas con los grupos políticos con representación parlamentaria. [The King holds consultations with the political groups with parliamentary representation.]",
-        "A continuación, propone un candidato a la Presidencia del Gobierno a través del Presidente del Congreso. [Next, he proposes a candidate for Prime Minister through the President of Congress.]",
-        "Una vez investido por el Congreso, el Rey lo nombra oficialmente Presidente del Gobierno. [Once invested by Congress, the King officially appoints him Prime Minister.]"
+        "El Rey propone un candidato. [The King proposes a candidate.]",
+        "El Congreso vota al candidato. [The Congress votes on the candidate.]",
+        "El Rey nombra al presidente del Gobierno. [The King appoints the President of the Government.]"
       ],
       "solution": [
         0,
@@ -205,18 +195,18 @@
       "category": "reading",
       "prompt": [
         {
-          "speaker": "A",
-          "text": "¿Dónde reside oficialmente el Rey y dónde reside el Presidente del Gobierno?"
+          "speaker": "Meg",
+          "text": "¿Quién propone a los ministros?"
         },
         {
-          "speaker": "B",
+          "speaker": "Carlos",
           "text": "_____"
         }
       ],
       "options": [
-        "El Rey en la Zarzuela y el Presidente en la Moncloa.",
-        "Ambos residen en el Palacio Real de la plaza de Oriente.",
-        "El Rey reside en la Moncloa y el Presidente en la Zarzuela."
+        "El presidente del Gobierno los propone, y el Rey los nombra.",
+        "El Rey los propone, y el presidente del Gobierno los nombra.",
+        "Los jueces los proponen, y el Rey los nombra."
       ],
       "correct": 0
     },
@@ -224,11 +214,11 @@
       "id": "b1-monarquia-consolidation.ex12",
       "type": "listening-choice",
       "category": "listening",
-      "sentence": "Al Rey le corresponde sancionar y promulgar las leyes, convocar y disolver las Cortes Generales y ostentar el mando supremo de las Fuerzas Armadas.",
+      "sentence": "El Rey tiene el mando supremo de las Fuerzas Armadas.",
       "options": [
-        "It falls to the King to sanction and promulgate laws, convene and dissolve the Cortes Generales, and hold supreme command of the Armed Forces.",
-        "The King exercises executive power, writes the national budget, and directs the police force in every municipality.",
-        "The Royal Household is part of the Constitutional Court and exercises the judicial authority to repeal unfair laws."
+        "The King has the supreme command of the Armed Forces.",
+        "The King has the supreme command of the Government.",
+        "The King has the supreme command of the Cortes."
       ],
       "correct": 0,
       "teaches": [
@@ -239,11 +229,11 @@
       "id": "b1-monarquia-consolidation.ex13",
       "type": "listening-choice",
       "category": "listening",
-      "sentence": "La Princesa de Asturias, Leonor de Borbón, es la heredera de la Corona y prestó juramento ante las Cortes Generales al cumplir dieciocho años.",
+      "sentence": "El heredero será el nuevo jefe del Estado.",
       "options": [
-        "The Princess of Asturias, Leonor de Borbón, is the heir to the Crown and took an oath before the Cortes Generales upon turning eighteen.",
-        "The title of Princess of Asturias is given to the President of the Senate.",
-        "The Spanish monarchy is elective rather than hereditary."
+        "The heir will be the new head of State.",
+        "The heir is the new head of State.",
+        "The heir will be the new head of Government."
       ],
       "correct": 0,
       "teaches": [
@@ -254,11 +244,11 @@
       "id": "b1-monarquia-consolidation.ex14",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El Rey ostenta el mando supremo de las Fuerzas Armadas.",
+      "sentence": "El Rey es inviolable y no responde ante los tribunales.",
       "teaches": [
         "b1-crown-head-of-state-vocab"
       ],
-      "english": "The King holds the supreme command of the Armed Forces."
+      "english": "The King is inviolable and does not answer before the courts."
     },
     {
       "id": "b1-monarquia-consolidation.ex15",
@@ -266,8 +256,8 @@
       "category": "writing",
       "template": [
         {
-          "prompt": "Explica qué es el refrendo y quién asume la responsabilidad de los actos del Rey. [Explain what the countersignature is and who assumes responsibility for the King's acts.]",
-          "answer": "Los actos del Rey son refrendados por el Presidente del Gobierno o los ministros competentes, quienes asumen la responsabilidad política y jurídica de los mismos."
+          "prompt": "Say that the Cortes approve the laws and the King signs them.",
+          "answer": "Las Cortes aprueban las leyes y el Rey las sanciona."
         }
       ],
       "teaches": [
@@ -280,8 +270,8 @@
       "category": "writing",
       "template": [
         {
-          "prompt": "Indica quién es el actual Rey de España, quién es la heredera de la Corona y qué título ostenta. [State who the current King of Spain is, who the heir to the Crown is, and what title she holds.]",
-          "answer": "El actual Rey de España es Felipe VI y la heredera de la Corona es su hija Leonor de Borbón, quien ostenta el título de Princesa de Asturias."
+          "prompt": "Say that an act of the King without countersignature is not valid.",
+          "answer": "Un acto del Rey sin refrendo no es válido."
         }
       ],
       "teaches": [
@@ -294,8 +284,8 @@
       "category": "writing",
       "template": [
         {
-          "prompt": "Resume las funciones del Rey en las relaciones internacionales y en el ámbito cultural. [Summarise the King's functions in international relations and in the cultural sphere.]",
-          "answer": "El Rey asume la más alta representación internacional de España, acredita a los embajadores y ejerce el Alto Patronazgo de las Reales Academias."
+          "prompt": "Say that Leonor will be queen when her father's reign ends.",
+          "answer": "Leonor será reina cuando termine el reinado de su padre."
         }
       ],
       "teaches": [
@@ -308,18 +298,18 @@
       "category": "reading",
       "prompt": [
         {
-          "speaker": "A",
-          "text": "¿Para qué se utiliza el Palacio Real de Madrid si los Reyes viven en la Zarzuela?"
+          "speaker": "Carlos",
+          "text": "¿Qué hace el Rey con los embajadores extranjeros?"
         },
         {
-          "speaker": "B",
+          "speaker": "Meg",
           "text": "_____"
         }
       ],
       "options": [
-        "Se utiliza para los actos solemnes de Estado, recepciones oficiales y entrega de cartas credenciales.",
-        "Se utiliza como vivienda privada de los diputados y senadores.",
-        "Se utiliza únicamente como archivo cerrado al público."
+        "Los recibe en el Palacio Real.",
+        "Los nombra ministros.",
+        "Los vota en el Congreso."
       ],
       "correct": 0
     }

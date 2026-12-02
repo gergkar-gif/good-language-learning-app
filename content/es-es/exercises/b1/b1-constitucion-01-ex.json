@@ -15,12 +15,20 @@
           "referendum"
         ],
         [
-          "ratificar",
-          "to ratify"
+          "votar",
+          "to vote"
         ],
         [
-          "emanar",
-          "to emanate, originate from"
+          "aprobar",
+          "to approve, to pass"
+        ],
+        [
+          "entrar en vigor",
+          "to come into force"
+        ],
+        [
+          "la Constitución",
+          "constitution"
         ]
       ],
       "teaches": [
@@ -33,20 +41,28 @@
       "category": "vocabulary",
       "pairs": [
         [
-          "el consenso",
-          "consensus"
-        ],
-        [
-          "entrar en vigor",
-          "to enter into force"
-        ],
-        [
-          "el boletín oficial",
+          "el Boletín Oficial del Estado",
           "official state gazette"
         ],
         [
+          "las Cortes Generales",
+          "the Cortes Generales (parliament)"
+        ],
+        [
+          "el diputado",
+          "deputy"
+        ],
+        [
           "el Estado de Derecho",
-          "rule of law"
+          "state under the rule of law"
+        ],
+        [
+          "la ley",
+          "law"
+        ],
+        [
+          "el texto",
+          "text (of a law)"
         ]
       ],
       "teaches": [
@@ -57,11 +73,11 @@
       "id": "b1-constitucion-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué fecha ratificaron los españoles en referéndum la Constitución de 1978?",
+      "question": "When did the Spanish people vote on the Constitution in the referendum?",
       "options": [
         "El 6 de diciembre de 1978.",
-        "El 12 de octubre de 1978.",
-        "El 23 de febrero de 1981."
+        "El 31 de octubre de 1978.",
+        "El 29 de diciembre de 1978."
       ],
       "correct": 0
     },
@@ -69,11 +85,11 @@
       "id": "b1-constitucion-01.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "Según el artículo 1.2 de la Constitución Española, ¿dónde reside la soberanía nacional?",
+      "question": "Who wrote the first text of the Constitution, according to the text?",
       "options": [
-        "En el pueblo español, del que emanan los poderes del Estado.",
-        "En el Gobierno de la Nación y el Consejo de Ministros.",
-        "En el Tribunal Supremo y el Consejo General del Poder Judicial."
+        "Siete diputados con ideas diferentes.",
+        "Siete diputados con las mismas ideas.",
+        "Cuarenta diputados con ideas diferentes."
       ],
       "correct": 0
     },
@@ -81,71 +97,64 @@
       "id": "b1-constitucion-01.ex04",
       "type": "fill-blank",
       "category": "grammar",
-      "sentence": "España ___ constituye en un Estado social y democrático de Derecho.",
-      "hint": "pronoun",
-      "answer": "se",
+      "sentence": "Cuando los españoles votaron, las Cortes ya ___ aprobado el texto.",
+      "hint": "haber, they",
+      "answer": "habían",
       "teaches": [
-        "pasiva-refleja"
+        "pluscuamperfecto"
       ],
-      "english": "Spain is constituted as a social and democratic State under the rule of law."
+      "english": "When the Spanish people voted, the Cortes had already approved the text."
     },
     {
       "id": "b1-constitucion-01.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuándo entró en vigor la Constitución Española?",
+      "category": "grammar",
+      "question": "The referendum was on 6 December and the Constitution came into force on 29 December 1978. Which sentence is correct?",
       "options": [
-        "El 29 de diciembre de 1978, el día de su publicación en el Boletín Oficial del Estado (BOE).",
-        "El 31 de octubre de 1978, antes del referéndum nacional.",
-        "El 1 de enero de 1986, con la entrada en la Comunidad Europea."
+        "Cuando la Constitución entró en vigor, los españoles ya habían votado.",
+        "Cuando la Constitución entró en vigor, los españoles ya votaban.",
+        "Cuando la Constitución entró en vigor, los españoles ya han votado."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "pluscuamperfecto"
+      ],
+      "distractor_skills": {
+        "1": "imperfect",
+        "2": "preterito-perfecto"
+      }
     },
     {
       "id": "b1-constitucion-01.ex06",
       "type": "sentence-builder",
       "category": "grammar",
       "tiles": [
-        "Las",
-        "leyes",
-        "se",
-        "publican",
-        "en",
-        "el",
-        "Boletín",
-        "Oficial",
+        "Antes",
         "del",
-        "Estado."
+        "referéndum,",
+        "las",
+        "Cortes",
+        "ya",
+        "habían",
+        "aprobado",
+        "el",
+        "texto."
       ],
-      "english": "Laws are published in the Official State Gazette.",
+      "solution": [
+        "Antes",
+        "del",
+        "referéndum,",
+        "las",
+        "Cortes",
+        "ya",
+        "habían",
+        "aprobado",
+        "el",
+        "texto."
+      ],
+      "english": "Before the referendum, the Cortes had already approved the text.",
       "teaches": [
-        "pasiva-refleja"
-      ],
-      "solutions": [
-        [
-          "Las",
-          "leyes",
-          "se",
-          "publican",
-          "en",
-          "el",
-          "Boletín",
-          "Oficial",
-          "del",
-          "Estado."
-        ],
-        [
-          "En",
-          "el",
-          "Boletín",
-          "Oficial",
-          "del",
-          "Estado",
-          "se",
-          "publican",
-          "las",
-          "leyes."
-        ]
+        "pluscuamperfecto"
       ]
     },
     {
@@ -154,18 +163,18 @@
       "category": "reading",
       "prompt": [
         {
-          "speaker": "Elena",
-          "text": "¿Por qué es festivo en toda España el 6 de diciembre?"
+          "speaker": "Meg",
+          "text": "¿Por qué es fiesta el 6 de diciembre en España?"
         },
         {
-          "speaker": "Marco",
+          "speaker": "Carlos",
           "text": "_____"
         }
       ],
       "options": [
-        "Porque ese día de 1978 el pueblo español ratificó la Constitución mediante referéndum.",
-        "Porque ese día se celebraron las primeras elecciones municipales de la historia.",
-        "Porque ese día España firmó su adhesión a la Unión Europea."
+        "Porque ese día los españoles votaron la Constitución en un referéndum.",
+        "Porque ese día las Cortes aprobaron el texto de la Constitución.",
+        "Porque ese día la Constitución entró en vigor en toda España."
       ],
       "correct": 0
     },
@@ -173,11 +182,11 @@
       "id": "b1-constitucion-01.ex08",
       "type": "listening-choice",
       "category": "listening",
-      "sentence": "La Constitución entró en vigor el 29 de diciembre de 1978 tras publicarse en el Boletín Oficial del Estado.",
+      "sentence": "Las Cortes Generales aprobaron el texto el 31 de octubre de 1978.",
       "options": [
-        "The Constitution entered into force on December 29, 1978 after being published in the Official State Gazette.",
-        "The Constitution was rejected in the December 1978 national referendum.",
-        "The Constitution was drafted without the participation of Parliament."
+        "The Cortes approved the text on 31 October 1978.",
+        "The Cortes approved the text on 13 October 1978.",
+        "The Cortes wrote the text on 31 October 1978."
       ],
       "correct": 0,
       "teaches": [

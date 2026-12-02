@@ -11,16 +11,20 @@
           "hereditary"
         ],
         [
-          "el sucesor",
-          "successor"
+          "el heredero",
+          "heir"
         ],
         [
-          "la Princesa de Asturias",
-          "Princess of Asturias (heir to the Crown)"
+          "la sucesión",
+          "succession"
+        ],
+        [
+          "el título",
+          "title"
         ],
         [
           "la mayoría de edad",
-          "legal age of majority (18 years)"
+          "legal age of majority"
         ]
       ],
       "teaches": [
@@ -33,20 +37,20 @@
       "category": "vocabulary",
       "pairs": [
         [
-          "prestar juramento",
-          "to take an oath"
+          "jurar",
+          "to swear (an oath)"
         ],
         [
           "la abdicación",
           "abdication"
         ],
         [
-          "la regencia",
-          "regency"
+          "abdicar",
+          "to abdicate"
         ],
         [
-          "la primogenitura",
-          "primogeniture"
+          "el descendiente",
+          "descendant"
         ]
       ],
       "teaches": [
@@ -57,11 +61,11 @@
       "id": "b1-monarquia-04.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué título ostenta constitucionalmente el heredero o heredera de la Corona de España?",
+      "question": "When was Leonor born, according to the text?",
       "options": [
-        "Príncipe o Princesa de Asturias.",
-        "Príncipe o Princesa de Madrid.",
-        "Duque o Duquesa de Toledo."
+        "El 31 de octubre de 2005.",
+        "El 31 de octubre de 2023.",
+        "El 19 de junio de 2014."
       ],
       "correct": 0
     },
@@ -69,11 +73,11 @@
       "id": "b1-monarquia-04.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Quién es en la actualidad la heredera de la Corona de España?",
+      "question": "What did Leonor do on 31 October 2023, according to the text?",
       "options": [
-        "Leonor de Borbón.",
-        "La Infanta Sofía.",
-        "La Reina Sofía."
+        "Juró la Constitución ante las Cortes.",
+        "Abdicó como rey ante las Cortes.",
+        "Votó la Constitución en un referéndum."
       ],
       "correct": 0
     },
@@ -81,68 +85,58 @@
       "id": "b1-monarquia-04.ex04",
       "type": "fill-blank",
       "category": "grammar",
-      "sentence": "La Princesa de Asturias prestó juramento ante las Cortes Generales ___ alcanzar la mayoría de edad.",
-      "hint": "upon",
-      "answer": "al",
+      "sentence": "Según la Constitución, Leonor ___ reina cuando termine el reinado de su padre.",
+      "hint": "ser, she",
+      "answer": "será",
       "teaches": [
-        "antes-despues-infinitive"
+        "futuro-simple"
       ],
-      "english": "The Princess of Asturias took an oath before the Cortes Generales upon reaching the age of majority."
+      "english": "According to the Constitution, Leonor will be queen when her father's reign ends."
     },
     {
       "id": "b1-monarquia-04.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué tipo de norma resuelve las abdicaciones y renuncias en el orden de sucesión a la Corona según el artículo 57.5?",
+      "category": "grammar",
+      "question": "Which sentence says what will happen, according to the Constitution?",
       "options": [
-        "Una ley orgánica aprobada por las Cortes Generales.",
-        "Un reglamento municipal.",
-        "Una orden ministerial simple."
+        "Leonor será la jefa del Estado cuando termine el reinado de su padre.",
+        "Leonor sería la jefa del Estado cuando termine el reinado de su padre.",
+        "Leonor es la jefa del Estado cuando termine el reinado de su padre."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "futuro-simple"
+      ],
+      "distractor_skills": {
+        "1": "condicional-irregular",
+        "2": "ser"
+      }
     },
     {
       "id": "b1-monarquia-04.ex06",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "La",
-        "Corona",
-        "de",
-        "España",
-        "es",
-        "hereditaria",
-        "según",
+        "Los",
+        "descendientes",
+        "del",
+        "Rey",
+        "heredarán",
         "la",
-        "Constitución."
+        "Corona."
       ],
-      "english": "The Crown of Spain is hereditary according to the Constitution.",
+      "solution": [
+        "Los",
+        "descendientes",
+        "del",
+        "Rey",
+        "heredarán",
+        "la",
+        "Corona."
+      ],
+      "english": "The descendants of the King will inherit the Crown.",
       "teaches": [
-        "b1-crown-head-of-state-vocab"
-      ],
-      "solutions": [
-        [
-          "La",
-          "Corona",
-          "de",
-          "España",
-          "es",
-          "hereditaria",
-          "según",
-          "la",
-          "Constitución."
-        ],
-        [
-          "Según",
-          "la",
-          "Constitución,",
-          "la",
-          "Corona",
-          "de",
-          "España",
-          "es",
-          "hereditaria."
-        ]
+        "futuro-simple"
       ]
     },
     {
@@ -151,18 +145,18 @@
       "category": "reading",
       "prompt": [
         {
-          "speaker": "Inés",
-          "text": "¿Cuándo presta juramento de fidelidad a la Constitución el heredero o heredera de la Corona?"
+          "speaker": "Carlos",
+          "text": "¿Qué es Leonor?"
         },
         {
-          "speaker": "Mateo",
+          "speaker": "Meg",
           "text": "_____"
         }
       ],
       "options": [
-        "Al alcanzar la mayoría de edad, a los dieciocho años, en sesión solemne ante las Cortes Generales.",
-        "Únicamente después de cumplir cuarenta años.",
-        "No tiene obligación de jurar la Constitución hasta ser proclamado Rey o Reina."
+        "Es la Princesa de Asturias, la heredera de la Corona.",
+        "Es la Reina de España, la jefa del Estado.",
+        "Es la hermana del Rey, la heredera de la Corona."
       ],
       "correct": 0
     },
@@ -170,11 +164,11 @@
       "id": "b1-monarquia-04.ex08",
       "type": "listening-choice",
       "category": "listening",
-      "sentence": "El heredero de la Corona tiene la dignidad de Príncipe o Princesa de Asturias y presta juramento ante las Cortes Generales al alcanzar la mayoría de edad.",
+      "sentence": "El heredero de la Corona tiene el título de Príncipe de Asturias.",
       "options": [
-        "The heir to the Crown holds the title of Prince or Princess of Asturias and takes an oath before the Cortes Generales upon reaching the age of majority.",
-        "The heir to the Crown is elected every four years by the Senate and takes command of municipal police departments.",
-        "The title of Princess of Asturias belongs to the Prime Minister who takes an oath before the regional parliaments."
+        "The heir to the Crown has the title of Prince of Asturias.",
+        "The heir to the Crown has the title of Prince of Spain.",
+        "The King has the title of Prince of Asturias."
       ],
       "correct": 0,
       "teaches": [

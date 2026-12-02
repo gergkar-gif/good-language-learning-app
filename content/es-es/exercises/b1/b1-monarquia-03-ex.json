@@ -8,19 +8,23 @@
       "pairs": [
         [
           "el refrendo",
-          "countersignature, endorsement"
+          "countersignature"
         ],
         [
           "refrendar",
-          "to countersign, endorse"
+          "to countersign"
         ],
         [
           "inviolable",
           "inviolable"
         ],
         [
-          "la validez",
-          "validity"
+          "la responsabilidad",
+          "responsibility"
+        ],
+        [
+          "responder por",
+          "to answer for"
         ]
       ],
       "teaches": [
@@ -33,20 +37,24 @@
       "category": "vocabulary",
       "pairs": [
         [
-          "la responsabilidad",
-          "liability, responsibility"
+          "válido",
+          "valid"
         ],
         [
-          "carecer de",
-          "to lack, be devoid of"
+          "la firma",
+          "signature"
         ],
         [
-          "estar sujeto a",
-          "to be subject to"
+          "el acto",
+          "act"
         ],
         [
-          "el ministro competente",
-          "competent minister (in charge of the area)"
+          "el tribunal",
+          "court"
+        ],
+        [
+          "el presidente del Congreso",
+          "the President of the Congress"
         ]
       ],
       "teaches": [
@@ -57,11 +65,11 @@
       "id": "b1-monarquia-03.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "Según los artículos 56 y 64 de la Constitución, ¿por quién son refrendados los actos del Rey?",
+      "question": "Who is responsible for an act of the King that has a countersignature, according to the text?",
       "options": [
-        "Por el Presidente del Gobierno y los ministros competentes.",
-        "Por el Presidente del Tribunal Constitucional.",
-        "Por el Fiscal General del Estado."
+        "La persona que lo refrenda.",
+        "El Rey, el jefe del Estado.",
+        "Los jueces de los tribunales."
       ],
       "correct": 0
     },
@@ -69,92 +77,74 @@
       "id": "b1-monarquia-03.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Quién es responsable jurídicamente y políticamente de los actos del Rey?",
+      "question": "What happens to an act of the King without a countersignature, according to the text?",
       "options": [
-        "Las personas que los refrenden.",
-        "El jefe de protocolo de Patrimonio Nacional.",
-        "El Cuerpo Diplomático extranjero."
+        "No es válido.",
+        "Es válido, pero el Rey responde.",
+        "Es válido, pero los jueces lo cambian."
       ],
       "correct": 0
     },
     {
       "id": "b1-monarquia-03.ex04",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Los actos del Rey ___ de validez sin el refrendo establecido en la Constitución.",
-      "hint": "carecer",
+      "category": "grammar",
+      "sentence": "El ministro responde ___ el Rey.",
+      "hint": "on behalf of",
+      "answer": "por",
       "teaches": [
-        "b1-crown-head-of-state-vocab"
+        "por-vs-para"
       ],
-      "english": "The King's acts lack validity without the countersignature established in the Constitution.",
-      "answers": [
-        "carecen",
-        "carecerán"
-      ]
+      "english": "The minister answers for the King."
     },
     {
       "id": "b1-monarquia-03.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué acto puede realizar el Rey libremente sin necesidad de refrendo según el artículo 65.2?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Nombrar y relevar a los miembros civiles y militares de su Casa Real.",
-        "Aprobar un Real Decreto-ley de urgencia.",
-        "Declarar la guerra y firmar tratados comerciales."
+        "El Rey necesita una firma para sancionar la ley.",
+        "El Rey necesita una firma por sancionar la ley.",
+        "El Rey necesita una firma de sancionar la ley."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "por-vs-para"
+      ]
     },
     {
       "id": "b1-monarquia-03.ex06",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "De",
-        "los",
-        "actos",
-        "del",
+        "Para",
+        "sancionar",
+        "una",
+        "ley,",
+        "el",
         "Rey",
-        "serán",
-        "responsables",
-        "las",
-        "personas",
-        "que",
-        "los",
-        "refrenden."
+        "necesita",
+        "el",
+        "refrendo",
+        "del",
+        "presidente."
       ],
-      "english": "The persons who countersign the King's acts shall be responsible for them.",
+      "solution": [
+        "Para",
+        "sancionar",
+        "una",
+        "ley,",
+        "el",
+        "Rey",
+        "necesita",
+        "el",
+        "refrendo",
+        "del",
+        "presidente."
+      ],
+      "english": "To sign a law into force, the King needs the countersignature of the President.",
       "teaches": [
-        "b1-crown-head-of-state-vocab"
-      ],
-      "solutions": [
-        [
-          "De",
-          "los",
-          "actos",
-          "del",
-          "Rey",
-          "serán",
-          "responsables",
-          "las",
-          "personas",
-          "que",
-          "los",
-          "refrenden."
-        ],
-        [
-          "Las",
-          "personas",
-          "que",
-          "los",
-          "refrenden",
-          "serán",
-          "responsables",
-          "de",
-          "los",
-          "actos",
-          "del",
-          "Rey."
-        ]
+        "por-vs-para"
       ]
     },
     {
@@ -163,18 +153,18 @@
       "category": "reading",
       "prompt": [
         {
-          "speaker": "Beatriz",
-          "text": "¿Quién refrenda el nombramiento del nuevo Presidente del Gobierno tras la votación de investidura?"
+          "speaker": "Carlos",
+          "text": "¿Quién responde por el Rey?"
         },
         {
-          "speaker": "Óscar",
+          "speaker": "Meg",
           "text": "_____"
         }
       ],
       "options": [
-        "El Presidente del Congreso de los Diputados.",
-        "El Alcalde de la villa de Madrid.",
-        "El Presidente saliente del Senado."
+        "Responde la persona que firma el refrendo.",
+        "Responde el Rey ante los tribunales.",
+        "Responde un diputado que firma el decreto."
       ],
       "correct": 0
     },
@@ -182,11 +172,11 @@
       "id": "b1-monarquia-03.ex08",
       "type": "listening-choice",
       "category": "listening",
-      "sentence": "La persona del Rey es inviolable y no está sujeta a responsabilidad; sus actos estarán siempre refrendados.",
+      "sentence": "Un acto del Rey sin refrendo no es válido.",
       "options": [
-        "The person of the King is inviolable and is not subject to liability; his acts shall always be countersigned.",
-        "The King's acts do not require the signature of any minister.",
-        "The President of the Supreme Court countersigns all royal decrees."
+        "An act of the King without countersignature is not valid.",
+        "An act of the King with countersignature is not valid.",
+        "An act of the King without countersignature is valid."
       ],
       "correct": 0,
       "teaches": [

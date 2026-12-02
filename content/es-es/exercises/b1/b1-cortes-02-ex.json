@@ -8,19 +8,23 @@
       "pairs": [
         [
           "el Senado",
-          "Senate (Upper House)"
+          "the Senate"
         ],
         [
-          "la Cámara Alta",
-          "Upper House"
+          "el senador",
+          "senator"
         ],
         [
-          "la representación territorial",
-          "territorial representation"
+          "la representación",
+          "representation"
+        ],
+        [
+          "territorial",
+          "territorial"
         ],
         [
           "designar",
-          "to designate, appoint"
+          "to designate"
         ]
       ],
       "teaches": [
@@ -34,19 +38,27 @@
       "pairs": [
         [
           "la enmienda",
-          "amendment (to a bill)"
+          "amendment"
         ],
         [
           "el veto",
           "veto"
         ],
         [
-          "la asamblea legislativa",
-          "legislative assembly (regional parliament)"
+          "vetar",
+          "to veto"
         ],
         [
-          "el cabildo insular",
-          "island council (Canary Islands)"
+          "el parlamento",
+          "parliament (of a region)"
+        ],
+        [
+          "la isla",
+          "island"
+        ],
+        [
+          "la última palabra",
+          "the last word"
         ]
       ],
       "teaches": [
@@ -57,11 +69,11 @@
       "id": "b1-cortes-02.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál de las dos cámaras de las Cortes Generales es la Cámara de representación territorial?",
+      "question": "What does the Senate represent, according to the text?",
       "options": [
-        "El Senado.",
-        "El Congreso de los Diputados.",
-        "El Consejo de Ministros."
+        "Los territorios de España.",
+        "Los partidos más grandes.",
+        "Los jueces de los tribunales."
       ],
       "correct": 0
     },
@@ -69,11 +81,11 @@
       "id": "b1-cortes-02.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuántos senadores se eligen por sufragio directo en cada provincia peninsular?",
+      "question": "Who designates part of the senators, according to the text?",
       "options": [
-        "Cuatro senadores.",
-        "Dos senadores.",
-        "Ocho senadores."
+        "Los parlamentos de las comunidades autónomas.",
+        "El Rey y el presidente del Gobierno de España.",
+        "El Congreso de los Diputados de Madrid."
       ],
       "correct": 0
     },
@@ -81,53 +93,67 @@
       "id": "b1-cortes-02.ex04",
       "type": "fill-blank",
       "category": "grammar",
-      "sentence": "El Senado está compuesto ___ por senadores provinciales como por senadores designados por las comunidades autónomas.",
-      "hint": "both",
-      "answer": "tanto",
+      "sentence": "___ el Senado vota las leyes, el Congreso tiene la última palabra.",
+      "answer": "Aunque",
       "teaches": [
-        "correlativos-no-solo-sino"
+        "concesivas-aunque"
       ],
-      "english": "The Senate is composed both of provincial senators and of senators designated by the autonomous communities."
+      "english": "Although the Senate votes on the laws, the Congress has the last word."
     },
     {
       "id": "b1-cortes-02.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué cámara tiene la última palabra para levantar un veto del Senado durante la aprobación de una ley?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "El Congreso de los Diputados.",
-        "El Tribunal de Cuentas.",
-        "El Parlamento Europeo."
+        "Aunque el Senado puede vetar una ley, el Congreso puede rechazar el veto.",
+        "Porque el Senado puede vetar una ley, el Congreso puede rechazar el veto.",
+        "Por eso el Senado puede vetar una ley, el Congreso puede rechazar el veto."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "concesivas-aunque"
+      ],
+      "distractor_skills": {
+        "1": "porque-y-por-eso",
+        "2": "porque-y-por-eso"
+      }
     },
     {
       "id": "b1-cortes-02.ex06",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "El",
+        "Aunque",
+        "el",
         "Senado",
-        "es",
+        "vota",
+        "las",
+        "leyes,",
+        "el",
+        "Congreso",
+        "tiene",
         "la",
-        "Cámara",
-        "de",
-        "representación",
-        "territorial."
+        "última",
+        "palabra."
       ],
       "solution": [
-        "El",
+        "Aunque",
+        "el",
         "Senado",
-        "es",
+        "vota",
+        "las",
+        "leyes,",
+        "el",
+        "Congreso",
+        "tiene",
         "la",
-        "Cámara",
-        "de",
-        "representación",
-        "territorial."
+        "última",
+        "palabra."
       ],
-      "english": "The Senate is the Chamber of territorial representation.",
+      "english": "Although the Senate votes on the laws, the Congress has the last word.",
       "teaches": [
-        "b1-cortes-generales-vocab"
+        "concesivas-aunque"
       ]
     },
     {
@@ -136,18 +162,18 @@
       "category": "reading",
       "prompt": [
         {
-          "speaker": "Adrián",
-          "text": "¿Cuántos senadores eligen los ciudadanos de Ceuta y de Melilla?"
+          "speaker": "Meg",
+          "text": "¿Qué cámara tiene la última palabra sobre las leyes?"
         },
         {
-          "speaker": "Paula",
+          "speaker": "Carlos",
           "text": "_____"
         }
       ],
       "options": [
-        "Las poblaciones de Ceuta y de Melilla eligen cada una de ellas dos senadores.",
-        "No eligen ningún senador ni ningún diputado.",
-        "Eligen diez senadores cada una."
+        "El Congreso, aunque el Senado también vota las leyes.",
+        "El Senado, aunque el Congreso también vota las leyes.",
+        "El Rey, aunque el Senado también vota las leyes."
       ],
       "correct": 0
     },
@@ -155,11 +181,11 @@
       "id": "b1-cortes-02.ex08",
       "type": "listening-choice",
       "category": "listening",
-      "sentence": "El Senado es la Cámara Alta de las Cortes Generales y actúa como cámara de representación territorial.",
+      "sentence": "El Senado es la cámara de representación territorial.",
       "options": [
-        "The Senate is the Upper House of the Cortes Generales and acts as the chamber of territorial representation.",
-        "The Senate is the Lower House and has 350 members.",
-        "Senators are appointed by the Constitutional Court for nine years."
+        "The Senate is the chamber of territorial representation.",
+        "The Senate is the chamber of the political parties.",
+        "The Congress is the chamber of territorial representation."
       ],
       "correct": 0,
       "teaches": [

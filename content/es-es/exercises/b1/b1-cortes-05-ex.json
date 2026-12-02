@@ -8,19 +8,23 @@
       "pairs": [
         [
           "el proyecto de ley",
-          "government bill (submitted by the Cabinet)"
+          "government bill"
         ],
         [
           "la proposición de ley",
-          "parliamentary or popular bill"
+          "bill from deputies, regions or citizens"
         ],
         [
           "la iniciativa legislativa popular",
-          "popular legislative initiative (500,000 signatures)"
+          "popular legislative initiative"
         ],
         [
           "la ley orgánica",
-          "organic law (requires absolute majority)"
+          "organic law"
+        ],
+        [
+          "los Presupuestos Generales del Estado",
+          "General State Budget"
         ]
       ],
       "teaches": [
@@ -33,20 +37,24 @@
       "category": "vocabulary",
       "pairs": [
         [
-          "los Presupuestos Generales del Estado",
-          "General State Budget"
+          "el impuesto",
+          "tax"
         ],
         [
-          "la firma acreditada",
-          "certified signature"
+          "el indulto",
+          "pardon"
         ],
         [
-          "la potestad legislativa",
-          "legislative power"
+          "la comisión",
+          "committee"
         ],
         [
-          "aprobar",
-          "to pass, approve (a law or budget)"
+          "el pleno",
+          "plenary session"
+        ],
+        [
+          "presentar",
+          "to present, to submit"
         ]
       ],
       "teaches": [
@@ -57,11 +65,11 @@
       "id": "b1-cortes-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuántas firmas de ciudadanos se necesitan como mínimo en España para presentar una iniciativa legislativa popular?",
+      "question": "How many signatures does a popular legislative initiative need, according to the text?",
       "options": [
-        "500.000 firmas acreditadas.",
-        "50.000 firmas acreditadas.",
-        "1.000.000 de firmas acreditadas."
+        "Al menos 500.000 firmas.",
+        "Al menos 50.000 firmas.",
+        "Al menos 5.000.000 de firmas."
       ],
       "correct": 0
     },
@@ -69,11 +77,11 @@
       "id": "b1-cortes-05.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué institución elabora los Presupuestos Generales del Estado y qué institución los aprueba?",
+      "question": "Who prepares the General State Budget, according to the text?",
       "options": [
-        "El Gobierno los elabora y las Cortes Generales los examinan, enmiendan y aprueban.",
-        "Las Cortes los elaboran y el Tribunal Constitucional los aprueba.",
-        "El Consejo de Estado los elabora y el Rey los aprueba sin intervención parlamentaria."
+        "El Gobierno.",
+        "El Senado.",
+        "Los jueces."
       ],
       "correct": 0
     },
@@ -81,55 +89,66 @@
       "id": "b1-cortes-05.ex04",
       "type": "fill-blank",
       "category": "grammar",
-      "sentence": "Los derechos fundamentales y los Estatutos de Autonomía se regulan ___ ley orgánica.",
-      "hint": "by means of",
-      "answer": "mediante",
+      "sentence": "Antes de ___ una ley, el Congreso la estudia en una comisión.",
+      "hint": "to vote",
+      "answer": "votar",
       "teaches": [
-        "prepositional-phrases"
+        "antes-despues-infinitive"
       ],
-      "english": "Fundamental rights and Statutes of Autonomy are regulated by means of an organic law."
+      "english": "Before voting on a law, the Congress studies it in a committee."
     },
     {
       "id": "b1-cortes-05.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué mayoría requiere el Congreso de los Diputados para aprobar o modificar una ley orgánica según el artículo 81?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Mayoría absoluta del Congreso.",
-        "Mayoría simple de diez diputados.",
-        "Sorteo entre los senadores."
+        "Después de aprobarla, el Congreso la manda al Senado.",
+        "Después de aprobar, el Congreso la manda al Senado la.",
+        "Después aprobarla, el Congreso la manda al Senado."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "antes-despues-infinitive"
+      ]
     },
     {
       "id": "b1-cortes-05.ex06",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "La",
-        "iniciativa",
-        "legislativa",
-        "popular",
-        "exige",
-        "quinientas",
-        "mil",
-        "firmas",
-        "acreditadas."
+        "Antes",
+        "de",
+        "entrar",
+        "en",
+        "vigor,",
+        "la",
+        "ley",
+        "tiene",
+        "que",
+        "aparecer",
+        "en",
+        "el",
+        "BOE."
       ],
       "solution": [
-        "La",
-        "iniciativa",
-        "legislativa",
-        "popular",
-        "exige",
-        "quinientas",
-        "mil",
-        "firmas",
-        "acreditadas."
+        "Antes",
+        "de",
+        "entrar",
+        "en",
+        "vigor,",
+        "la",
+        "ley",
+        "tiene",
+        "que",
+        "aparecer",
+        "en",
+        "el",
+        "BOE."
       ],
-      "english": "A popular legislative initiative requires five hundred thousand certified signatures.",
+      "english": "Before coming into force, the law has to appear in the BOE.",
       "teaches": [
-        "b1-cortes-generales-vocab"
+        "antes-despues-infinitive"
       ]
     },
     {
@@ -138,18 +157,18 @@
       "category": "reading",
       "prompt": [
         {
-          "speaker": "Sergio",
-          "text": "¿Qué sucede si el 1 de enero aún no se han aprobado los nuevos Presupuestos Generales del Estado?"
+          "speaker": "Carlos",
+          "text": "¿Qué necesita una ley orgánica?"
         },
         {
-          "speaker": "Natalia",
+          "speaker": "Meg",
           "text": "_____"
         }
       ],
       "options": [
-        "Se consideran automáticamente prorrogados los Presupuestos del ejercicio anterior hasta la aprobación de los nuevos.",
-        "Se cierran todos los hospitales y colegios públicos del país.",
-        "Se disuelven inmediatamente los ayuntamientos."
+        "Necesita la mayoría absoluta del Congreso en una votación final.",
+        "Necesita la firma de 500.000 ciudadanos del país.",
+        "Necesita la firma del Rey y la del Gobierno de España."
       ],
       "correct": 0
     },
@@ -157,11 +176,11 @@
       "id": "b1-cortes-05.ex08",
       "type": "listening-choice",
       "category": "listening",
-      "sentence": "Corresponde al Gobierno la elaboración de los Presupuestos Generales del Estado y a las Cortes Generales su examen, enmienda y aprobación.",
+      "sentence": "Después de pasar por las dos cámaras, la ley llega al Rey.",
       "options": [
-        "It falls to the Government to draft the General State Budget and to the Cortes Generales to examine, amend, and approve it.",
-        "Popular legislative initiatives require only five thousand signatures.",
-        "Organic laws do not need to be voted on by the Congress of Deputies."
+        "After going through the two chambers, the law reaches the King.",
+        "Before going through the two chambers, the law reaches the King.",
+        "After going through the two chambers, the law reaches the Government."
       ],
       "correct": 0,
       "teaches": [

@@ -8,19 +8,19 @@
       "pairs": [
         [
           "el Consejo de Ministros",
-          "Council of Ministers (Cabinet)"
+          "the Council of Ministers"
+        ],
+        [
+          "el real decreto",
+          "the royal decree"
         ],
         [
           "el real decreto-ley",
-          "royal decree-law (emergency executive norm)"
+          "the royal decree-law"
         ],
         [
-          "el real decreto legislativo",
-          "royal legislative decree (delegated by Cortes)"
-        ],
-        [
-          "el reglamento",
-          "regulation, statutory instrument"
+          "el decreto legislativo",
+          "the legislative decree"
         ]
       ],
       "teaches": [
@@ -34,19 +34,19 @@
       "pairs": [
         [
           "convalidar",
-          "to validate, confirm (a decree-law in Congress)"
+          "to validate"
         ],
         [
-          "derogar",
-          "to repeal, revoke"
+          "rechazar",
+          "to reject"
         ],
         [
-          "la urgente necesidad",
-          "urgent need"
+          "el proyecto de ley",
+          "the bill"
         ],
         [
-          "el órgano colegiado",
-          "collegiate body"
+          "urgente",
+          "urgent"
         ]
       ],
       "teaches": [
@@ -56,83 +56,94 @@
     {
       "id": "b1-gobierno-02.ex02",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se denomina la norma provisional con rango de ley que puede dictar el Gobierno en caso de extraordinaria y urgente necesidad?",
+      "category": "reading",
+      "question": "When does the Council of Ministers meet, according to the text?",
       "options": [
-        "Real Decreto-ley.",
-        "Ley Orgánica.",
-        "Estatuto de Autonomía."
+        "Cada semana, normalmente los martes.",
+        "Cada semana, normalmente los viernes.",
+        "Cada mes, normalmente los martes."
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-government-administration-vocab"
-      ]
+      "correct": 0
     },
     {
       "id": "b1-gobierno-02.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué plazo máximo debe pronunciarse el Congreso de los Diputados sobre la convalidación o derogación de un Real Decreto-ley?",
+      "question": "When can the Government pass a decree-law, according to the text?",
       "options": [
-        "En el plazo de treinta días siguientes a su promulgación.",
-        "En el plazo de cuatro años.",
-        "En el plazo de un año natural."
+        "Cuando hay una necesidad extraordinaria y urgente.",
+        "Cuando quiere cambiar una ley normal de las Cortes.",
+        "Cuando las Cortes no tienen tiempo para estudiarla."
       ],
       "correct": 0
     },
     {
       "id": "b1-gobierno-02.ex04",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El Real Decreto-ley debe ser convalidado por el Congreso en el ___ de treinta días.",
-      "hint": "period",
-      "answer": "plazo",
+      "category": "grammar",
+      "sentence": "La Constitución pide que el Congreso ___ el decreto-ley en treinta días.",
+      "hint": "votar",
+      "answer": "vote",
       "teaches": [
-        "b1-government-administration-vocab"
+        "subjunctive-influence"
       ],
-      "english": "The Royal Decree-Law must be validated by Congress within the period of thirty days."
+      "english": "The Constitution asks the Congress to vote on the decree-law within thirty days."
     },
     {
       "id": "b1-gobierno-02.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Dónde se reúne habitualmente cada semana el Consejo de Ministros?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "En el Palacio de la Moncloa.",
-        "En el Palacio de la Zarzuela.",
-        "En la sede del Defensor del Pueblo."
+        "El Gobierno quiere que el Congreso convalide el decreto-ley.",
+        "El Gobierno quiere que el Congreso convalida el decreto-ley.",
+        "El Gobierno quiere que el Congreso convalidar el decreto-ley."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "subjunctive-influence"
+      ],
+      "distractor_skills": {
+        "1": "present-tense"
+      }
     },
     {
       "id": "b1-gobierno-02.ex06",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "El",
-        "Consejo",
-        "de",
-        "Ministros",
-        "aprueba",
-        "los",
-        "proyectos",
+        "Las",
+        "Cortes",
+        "quieren",
+        "que",
+        "el",
+        "Gobierno",
+        "escriba",
+        "un",
+        "texto",
+        "con",
+        "valor",
         "de",
         "ley."
       ],
       "solution": [
-        "El",
-        "Consejo",
-        "de",
-        "Ministros",
-        "aprueba",
-        "los",
-        "proyectos",
+        "Las",
+        "Cortes",
+        "quieren",
+        "que",
+        "el",
+        "Gobierno",
+        "escriba",
+        "un",
+        "texto",
+        "con",
+        "valor",
         "de",
         "ley."
       ],
-      "english": "The Council of Ministers approves government bills.",
+      "english": "The Cortes want the Government to write a text with the value of a law.",
       "teaches": [
-        "b1-government-administration-vocab"
+        "subjunctive-influence"
       ]
     },
     {
@@ -141,18 +152,18 @@
       "category": "reading",
       "prompt": [
         {
-          "speaker": "Gema",
-          "text": "¿Puede el Gobierno utilizar un Real Decreto-ley de urgencia para modificar el régimen electoral general?"
+          "speaker": "Carlos",
+          "text": "¿Qué hace el Congreso con un decreto-ley?"
         },
         {
-          "speaker": "Iván",
+          "speaker": "Meg",
           "text": "_____"
         }
       ],
       "options": [
-        "No, el artículo 86 prohíbe que los decretos-leyes afecten a los derechos fundamentales, a las comunidades autónomas o al régimen electoral general.",
-        "Sí, el Gobierno puede cambiar la ley electoral por decreto-ley sin límite alguno.",
-        "Sí, siempre que lo firme un alcalde."
+        "Lo convalida o lo rechaza en treinta días.",
+        "Lo escribe y lo firma en treinta días.",
+        "Lo envía otra vez al Gobierno el martes."
       ],
       "correct": 0
     },
@@ -160,11 +171,11 @@
       "id": "b1-gobierno-02.ex08",
       "type": "listening-choice",
       "category": "listening",
-      "sentence": "En caso de extraordinaria y urgente necesidad, el Gobierno puede dictar reales decretos-leyes que deben ser convalidados por el Congreso en treinta días.",
+      "sentence": "El Consejo de Ministros aprueba reales decretos y proyectos de ley.",
       "options": [
-        "In cases of extraordinary and urgent need, the Government may issue royal decree-laws that must be validated by Congress within thirty days.",
-        "Royal decree-laws can abolish fundamental constitutional rights permanently.",
-        "The Council of Ministers only meets once every four years."
+        "The Council of Ministers approves royal decrees and bills.",
+        "The Council of Ministers votes the decree-laws in thirty days.",
+        "The Congress approves royal decrees and bills."
       ],
       "correct": 0,
       "teaches": [

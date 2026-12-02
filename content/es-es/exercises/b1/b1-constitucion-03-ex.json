@@ -7,20 +7,28 @@
       "category": "vocabulary",
       "pairs": [
         [
+          "la libertad",
+          "freedom"
+        ],
+        [
+          "la justicia",
+          "justice"
+        ],
+        [
+          "la igualdad",
+          "equality"
+        ],
+        [
           "el pluralismo político",
           "political pluralism"
         ],
         [
-          "el ordenamiento jurídico",
-          "legal order"
+          "el castellano",
+          "Castilian"
         ],
         [
-          "cooficial",
-          "co-official"
-        ],
-        [
-          "el patrimonio cultural",
-          "cultural heritage"
+          "la lengua",
+          "language"
         ]
       ],
       "teaches": [
@@ -33,8 +41,16 @@
       "category": "vocabulary",
       "pairs": [
         [
+          "cooficial",
+          "co-official"
+        ],
+        [
+          "la bandera",
+          "flag"
+        ],
+        [
           "la franja",
-          "stripe, band"
+          "stripe"
         ],
         [
           "la anchura",
@@ -42,11 +58,7 @@
         ],
         [
           "el deber",
-          "duty, obligation"
-        ],
-        [
-          "propugnar",
-          "to advocate, uphold"
+          "duty"
         ]
       ],
       "teaches": [
@@ -57,11 +69,11 @@
       "id": "b1-constitucion-03.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuáles son los valores superiores del ordenamiento jurídico que propugna España según el artículo 1.1?",
+      "question": "Which of these is one of the highest values named in article 1, according to the text?",
       "options": [
-        "La libertad, la justicia, la igualdad y el pluralismo político.",
-        "La unidad, la jerarquía, la disciplina y el comercio.",
-        "La competencia económica, la seguridad y el bipartidismo."
+        "La igualdad.",
+        "La salud.",
+        "La familia."
       ],
       "correct": 0
     },
@@ -69,80 +81,69 @@
       "id": "b1-constitucion-03.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "Según el artículo 3 de la Constitución, ¿qué relación tienen los españoles con el castellano?",
+      "question": "What duty and what right do all Spaniards have regarding Castilian, according to the text?",
       "options": [
-        "Todos los españoles tienen el deber de conocerlo y el derecho a usarlo.",
-        "Su uso es obligatorio únicamente en la capital del Estado.",
-        "Tienen el derecho de conocerlo, pero ningún deber constitucional."
+        "El deber de conocerlo y el derecho a usarlo.",
+        "El deber de usarlo y el derecho a conocerlo.",
+        "El deber de enseñarlo y el derecho a cambiarlo."
       ],
       "correct": 0
     },
     {
       "id": "b1-constitucion-03.ex04",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Todos los españoles tienen el deber ___ conocer la lengua oficial y el derecho a usarla.",
-      "hint": "of",
-      "answer": "de",
+      "category": "grammar",
+      "sentence": "Por un lado, el Rey sanciona las leyes; por ___ lado, las Cortes las hacen.",
+      "answer": "otro",
       "teaches": [
-        "b1-constitution-1978-vocab"
+        "ordering-markers"
       ],
-      "english": "All Spaniards have the duty to know the official language and the right to use it."
+      "english": "On the one hand, the King signs the laws into force; on the other hand, the Cortes make them."
     },
     {
       "id": "b1-constitucion-03.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cómo es la franja amarilla de la bandera de España según el artículo 4.1?",
+      "category": "grammar",
+      "question": "Which sentence presents the two sides in the right order?",
       "options": [
-        "Es de doble anchura que cada una de las dos franjas rojas.",
-        "Tiene exactamente la misma anchura que las franjas rojas.",
-        "Es la mitad de estrecha que las franjas rojas."
+        "Por un lado, el castellano es oficial en todo el Estado; por otro lado, otras lenguas son oficiales en algunas comunidades.",
+        "Por un lado, el castellano es oficial en todo el Estado; por un lado, otras lenguas son oficiales en algunas comunidades.",
+        "Por otro lado, el castellano es oficial en todo el Estado; por un lado, otras lenguas son oficiales en algunas comunidades."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "ordering-markers"
+      ]
     },
     {
       "id": "b1-constitucion-03.ex06",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "La",
-        "capital",
-        "del",
-        "Estado",
+        "Además,",
+        "el",
+        "castellano",
         "es",
         "la",
-        "villa",
+        "lengua",
+        "oficial",
         "de",
-        "Madrid."
+        "España."
       ],
-      "english": "The capital of the State is the town of Madrid.",
+      "solution": [
+        "Además,",
+        "el",
+        "castellano",
+        "es",
+        "la",
+        "lengua",
+        "oficial",
+        "de",
+        "España."
+      ],
+      "english": "Also, Castilian is the official language of Spain.",
       "teaches": [
-        "b1-constitution-1978-vocab"
-      ],
-      "solutions": [
-        [
-          "La",
-          "capital",
-          "del",
-          "Estado",
-          "es",
-          "la",
-          "villa",
-          "de",
-          "Madrid."
-        ],
-        [
-          "La",
-          "villa",
-          "de",
-          "Madrid",
-          "es",
-          "la",
-          "capital",
-          "del",
-          "Estado."
-        ]
+        "ordering-markers"
       ]
     },
     {
@@ -151,18 +152,18 @@
       "category": "reading",
       "prompt": [
         {
-          "speaker": "Clara",
-          "text": "¿Son oficiales en toda España lenguas como el catalán, el gallego o el euskera?"
+          "speaker": "Carlos",
+          "text": "Meg, ¿qué es el pluralismo político?"
         },
         {
-          "speaker": "Jorge",
+          "speaker": "Meg",
           "text": "_____"
         }
       ],
       "options": [
-        "Son también oficiales en sus respectivas comunidades autónomas, de acuerdo con sus Estatutos.",
-        "No, la Constitución prohíbe que las comunidades autónomas tengan lenguas cooficiales.",
-        "Sí, son obligatorias en las diecisiete comunidades autónomas por igual."
+        "Que puede haber ideas políticas diferentes.",
+        "Que todos tienen que pensar lo mismo.",
+        "Que solo hay una lengua oficial."
       ],
       "correct": 0
     },
@@ -170,11 +171,11 @@
       "id": "b1-constitucion-03.ex08",
       "type": "listening-choice",
       "category": "listening",
-      "sentence": "España propugna como valores superiores de su ordenamiento jurídico la libertad, la justicia, la igualdad y el pluralismo político.",
+      "sentence": "La franja del centro tiene el doble de anchura que cada franja roja.",
       "options": [
-        "Spain upholds as supreme values of its legal order liberty, justice, equality, and political pluralism.",
-        "Spain establishes a single political party and abolishes regional languages.",
-        "The Spanish flag consists of three vertical stripes of equal width."
+        "The middle stripe is twice as wide as each red stripe.",
+        "The middle stripe is half as wide as each red stripe.",
+        "The middle stripe is as wide as each red stripe."
       ],
       "correct": 0,
       "teaches": [

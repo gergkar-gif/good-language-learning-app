@@ -7,20 +7,20 @@
       "category": "vocabulary",
       "pairs": [
         [
-          "responder solidariamente",
-          "to be jointly and collectively accountable"
+          "la responsabilidad colectiva",
+          "collective responsibility"
         ],
         [
-          "el cese",
-          "cessation of office, dismissal"
+          "la cuestión de confianza",
+          "the confidence vote"
+        ],
+        [
+          "la moción de censura",
+          "the no-confidence motion"
         ],
         [
           "la dimisión",
-          "resignation"
-        ],
-        [
-          "el Gobierno en funciones",
-          "caretaker / acting Government"
+          "the resignation"
         ]
       ],
       "teaches": [
@@ -33,20 +33,20 @@
       "category": "vocabulary",
       "pairs": [
         [
+          "el Gobierno en funciones",
+          "the caretaker Government"
+        ],
+        [
           "la toma de posesión",
-          "swearing-in, taking of office"
+          "the swearing-in"
         ],
         [
-          "el despacho ordinario",
-          "ordinary day-to-day administration"
+          "las elecciones generales",
+          "the general elections"
         ],
         [
-          "el estado de alarma",
-          "state of alarm"
-        ],
-        [
-          "la gestión política",
-          "political management"
+          "el asunto",
+          "the matter"
         ]
       ],
       "teaches": [
@@ -57,11 +57,11 @@
       "id": "b1-gobierno-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Ante qué cámara responde solidariamente el Gobierno en su gestión política según el artículo 108?",
+      "question": "Who answers to the Congress, according to the text?",
       "options": [
-        "Ante el Congreso de los Diputados.",
-        "Ante el Tribunal de Cuentas.",
-        "Ante la Asamblea municipal."
+        "Todo el Gobierno junto.",
+        "Solo el presidente.",
+        "Solo un ministro."
       ],
       "correct": 0
     },
@@ -69,11 +69,11 @@
       "id": "b1-gobierno-05.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué situación queda el Gobierno desde el día de las elecciones generales hasta que toma posesión el nuevo Ejecutivo?",
+      "question": "What does a caretaker Government do, according to the text?",
       "options": [
-        "Continúa como Gobierno en funciones.",
-        "Se disuelve sin que nadie gestione los ministerios.",
-        "Se integra en el Poder Judicial."
+        "Se ocupa de los asuntos del día a día.",
+        "Empieza proyectos políticos grandes.",
+        "Hace leyes nuevas para el país."
       ],
       "correct": 0
     },
@@ -81,57 +81,61 @@
       "id": "b1-gobierno-05.ex04",
       "type": "fill-blank",
       "category": "grammar",
-      "sentence": "El Gobierno cesante continuará en funciones hasta que ___ posesión el nuevo Gobierno.",
-      "hint": "tomar, presente de subjuntivo",
-      "answer": "tome",
+      "sentence": "Si el Congreso ___ una moción de censura, el Gobierno tendría que irse.",
+      "hint": "aprobar",
+      "answer": "aprobara",
       "teaches": [
-        "cuando-subjuntivo"
+        "hypothetical-structures"
       ],
-      "english": "The outgoing Government shall continue in office until the new Government takes office."
+      "english": "If the Congress approved a no-confidence motion, the Government would have to go."
     },
     {
       "id": "b1-gobierno-05.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué órgano declara mediante decreto el estado de alarma por un plazo máximo inicial de quince días según el artículo 116?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "El Gobierno (dando cuenta al Congreso de los Diputados, sin cuya autorización no puede prorrogarse).",
-        "Los alcaldes de cada municipio sin dar cuenta al Congreso.",
-        "El Defensor del Pueblo."
+        "Si el Congreso negara su confianza, el Gobierno presentaría su dimisión.",
+        "Si el Congreso negaría su confianza, el Gobierno presentaría su dimisión.",
+        "Si el Congreso negara su confianza, el Gobierno presenta su dimisión."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "hypothetical-structures"
+      ],
+      "distractor_skills": {
+        "2": "present-tense"
+      }
     },
     {
       "id": "b1-gobierno-05.ex06",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "El",
-        "Gobierno",
-        "responde",
-        "solidariamente",
-        "ante",
+        "Si",
+        "el",
+        "presidente",
+        "pidiera",
+        "la",
+        "confianza,",
         "el",
         "Congreso",
-        "de",
-        "los",
-        "Diputados."
+        "votaría."
       ],
       "solution": [
-        "El",
-        "Gobierno",
-        "responde",
-        "solidariamente",
-        "ante",
+        "Si",
+        "el",
+        "presidente",
+        "pidiera",
+        "la",
+        "confianza,",
         "el",
         "Congreso",
-        "de",
-        "los",
-        "Diputados."
+        "votaría."
       ],
-      "english": "The Government is collectively accountable before the Congress of Deputies.",
+      "english": "If the president asked for a confidence vote, the Congress would vote.",
       "teaches": [
-        "b1-government-administration-vocab"
+        "hypothetical-structures"
       ]
     },
     {
@@ -140,18 +144,18 @@
       "category": "reading",
       "prompt": [
         {
-          "speaker": "Alicia",
-          "text": "¿Puede un Gobierno que está en funciones aprobar el proyecto de Ley de Presupuestos Generales del Estado?"
+          "speaker": "Carlos",
+          "text": "¿Cuándo termina un Gobierno?"
         },
         {
-          "speaker": "Fernando",
+          "speaker": "Meg",
           "text": "_____"
         }
       ],
       "options": [
-        "No, el Gobierno en funciones se limita al despacho ordinario y no puede presentar el proyecto de Presupuestos ni proyectos de ley.",
-        "Sí, tiene exactamente las mismas facultades legislativas que un Gobierno con plenas funciones.",
-        "Sí, puede incluso reformar la Constitución por decreto."
+        "Después de unas elecciones generales o cuando el presidente muere.",
+        "Después de una oposición o cuando el presidente muere.",
+        "Después de unas elecciones generales o cuando un ministro muere."
       ],
       "correct": 0
     },
@@ -159,11 +163,11 @@
       "id": "b1-gobierno-05.ex08",
       "type": "listening-choice",
       "category": "listening",
-      "sentence": "El Gobierno cesa tras la celebración de elecciones generales, pero continúa en funciones hasta la toma de posesión del nuevo Gobierno.",
+      "sentence": "Un Gobierno en funciones tiene poderes limitados.",
       "options": [
-        "The Government ceases after general elections are held, but continues in a caretaker capacity until the new Government takes office.",
-        "The Government is accountable only to the Constitutional Court.",
-        "The resignation of the Prime Minister does not affect the rest of the Government."
+        "A caretaker Government has limited powers.",
+        "A caretaker Government has more powers than usual.",
+        "A caretaker Government has the same powers as before."
       ],
       "correct": 0,
       "teaches": [

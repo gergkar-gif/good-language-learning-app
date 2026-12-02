@@ -7,10 +7,6 @@
       "category": "vocabulary",
       "pairs": [
         [
-          "ostentar",
-          "to hold (an office or title)"
-        ],
-        [
           "la Corona",
           "the Crown"
         ],
@@ -19,8 +15,16 @@
           "monarch"
         ],
         [
-          "el Palacio de la Zarzuela",
-          "Zarzuela Palace (official royal residence)"
+          "la Casa Real",
+          "the Royal Household"
+        ],
+        [
+          "el palacio",
+          "palace"
+        ],
+        [
+          "la residencia",
+          "residence"
         ]
       ],
       "teaches": [
@@ -33,20 +37,20 @@
       "category": "vocabulary",
       "pairs": [
         [
-          "el Palacio Real",
-          "Royal Palace (ceremonial palace in Madrid)"
+          "la ceremonia",
+          "ceremony"
+        ],
+        [
+          "representar",
+          "to represent"
+        ],
+        [
+          "el símbolo",
+          "symbol"
         ],
         [
           "la neutralidad",
           "neutrality"
-        ],
-        [
-          "la Casa Real",
-          "Royal Household"
-        ],
-        [
-          "el acto solemne",
-          "solemn state ceremony"
         ]
       ],
       "teaches": [
@@ -57,11 +61,11 @@
       "id": "b1-monarquia-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es la residencia oficial del Rey de España y de la Familia Real?",
+      "question": "Where is the King's official residence, according to the text?",
       "options": [
-        "El Palacio de la Zarzuela.",
-        "El Palacio de la Moncloa.",
-        "El Palacio de Cibeles."
+        "En el Palacio de la Zarzuela.",
+        "En el Palacio Real.",
+        "En una casa del centro de Madrid."
       ],
       "correct": 0
     },
@@ -69,69 +73,70 @@
       "id": "b1-monarquia-01.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué título regula la institución de la Corona en la Constitución Española?",
+      "question": "What is the Palacio Real used for, according to the text?",
       "options": [
-        "El Título II (artículos 56 a 65).",
-        "El Título VIII (sobre la organización territorial).",
-        "El Título X (sobre la reforma constitucional)."
+        "Para los actos del Estado.",
+        "Para la vida diaria del Rey.",
+        "Para las reuniones del Gobierno."
       ],
       "correct": 0
     },
     {
       "id": "b1-monarquia-01.ex04",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El Rey Felipe VI ___ la Jefatura del Estado español desde el año 2014.",
-      "hint": "ostentar",
-      "answer": "ostenta",
+      "category": "grammar",
+      "sentence": "El Palacio de la Zarzuela ___ en Madrid.",
+      "hint": "estar, it",
+      "answer": "está",
       "teaches": [
-        "b1-crown-head-of-state-vocab"
+        "estar"
       ],
-      "english": "King Felipe VI has held the Headship of the Spanish State since 2014."
+      "english": "The Zarzuela Palace is in Madrid."
     },
     {
       "id": "b1-monarquia-01.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Quién es el Rey de España en la actualidad?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Felipe VI.",
-        "Juan Carlos II.",
-        "Felipe V."
+        "El Palacio Real está en el centro de Madrid.",
+        "El Palacio Real es en el centro de Madrid.",
+        "El Palacio Real hay en el centro de Madrid."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "estar"
+      ],
+      "distractor_skills": {
+        "1": "ser",
+        "2": "hay"
+      }
     },
     {
       "id": "b1-monarquia-01.ex06",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
         "El",
-        "Rey",
-        "asume",
-        "la",
-        "más",
-        "alta",
-        "representación",
-        "del",
-        "Estado",
-        "español."
+        "Palacio",
+        "Real",
+        "también",
+        "está",
+        "en",
+        "Madrid."
       ],
       "solution": [
         "El",
-        "Rey",
-        "asume",
-        "la",
-        "más",
-        "alta",
-        "representación",
-        "del",
-        "Estado",
-        "español."
+        "Palacio",
+        "Real",
+        "también",
+        "está",
+        "en",
+        "Madrid."
       ],
-      "english": "The King assumes the highest representation of the Spanish State.",
+      "english": "The Royal Palace is also in Madrid.",
       "teaches": [
-        "b1-crown-head-of-state-vocab"
+        "estar"
       ]
     },
     {
@@ -140,18 +145,18 @@
       "category": "reading",
       "prompt": [
         {
-          "speaker": "Carmen",
-          "text": "¿Vive el Rey en el Palacio de la Moncloa o en el Palacio de la Zarzuela?"
+          "speaker": "Carlos",
+          "text": "Voy a visitar Madrid. ¿Dónde está el Palacio Real?"
         },
         {
-          "speaker": "Álvaro",
+          "speaker": "Meg",
           "text": "_____"
         }
       ],
       "options": [
-        "El Rey reside en el Palacio de la Zarzuela; el Palacio de la Moncloa es la residencia del Presidente del Gobierno.",
-        "El Rey vive en el Palacio de la Moncloa junto a todos los ministros.",
-        "El Rey reside en el edificio del Senado."
+        "Está en el centro de Madrid.",
+        "Está en el centro de Barcelona.",
+        "Está en el centro de Sevilla."
       ],
       "correct": 0
     },
@@ -159,11 +164,11 @@
       "id": "b1-monarquia-01.ex08",
       "type": "listening-choice",
       "category": "listening",
-      "sentence": "El Palacio Real de Madrid se utiliza para las ceremonias de Estado, mientras que la residencia oficial del Rey es el Palacio de la Zarzuela.",
+      "sentence": "La residencia del Rey está en el Palacio de la Zarzuela.",
       "options": [
-        "The Royal Palace of Madrid is used for State ceremonies, while the King's official residence is the Zarzuela Palace.",
-        "The King lives in the Moncloa Palace and presides over Parliament every day.",
-        "Title II of the Constitution regulates municipal taxes rather than the Crown."
+        "The King's residence is in the Zarzuela Palace.",
+        "The King's residence is in the Royal Palace.",
+        "The Prime Minister's residence is in the Zarzuela Palace."
       ],
       "correct": 0,
       "teaches": [
