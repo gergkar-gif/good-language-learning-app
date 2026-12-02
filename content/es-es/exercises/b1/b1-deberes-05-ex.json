@@ -3,159 +3,186 @@
   "exercises": [
     {
       "id": "b1-deberes-05.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es la velocidad máxima genérica permitida para turismos y motocicletas en las autopistas y autovías de España?",
-      "options": [
-        "120 km/h",
-        "150 km/h",
-        "80 km/h",
-        "100 km/h"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "el conductor",
+          "driver"
+        ],
+        [
+          "el cinturón de seguridad",
+          "seat belt"
+        ],
+        [
+          "el contenedor",
+          "recycling bin"
+        ],
+        [
+          "el medio ambiente",
+          "environment"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-civic-duties-taxes-vocab"
+      ]
     },
     {
       "id": "b1-deberes-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué organismo del Ministerio del Interior gestiona la seguridad vial y expide el permiso de conducir en España?",
+      "question": "On which roads is the maximum speed 120 km/h, according to the text?",
       "options": [
-        "La Dirección General de Tráfico (DGT)",
-        "La Agencia Tributaria (AEAT)",
-        "El Instituto Nacional de Estadística (INE)",
-        "La Tesorería General de la Seguridad Social"
+        "En las calles de una ciudad grande.",
+        "En las autopistas y en las autovías.",
+        "En los caminos del campo y del monte."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-deberes-05.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "En los municipios españoles, ¿qué residuos deben depositarse en el contenedor azul y en el contenedor amarillo?",
+      "question": "Which recycling bin is for glass, according to the text?",
       "options": [
-        "En el azul, papel y cartón; en el amarillo, envases de plástico, latas y briks",
-        "En el azul, vidrio; en el amarillo, muebles antiguos",
-        "En el azul, baterías de coche; en el amarillo, papel de periódico",
-        "Todos los residuos van juntos sin separar"
+        "El amarillo.",
+        "El azul.",
+        "El verde."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-deberes-05.ex04",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué inspección periódica obligatoria deben superar los automóviles en España para comprobar su buen estado técnico y de seguridad?",
-      "options": [
-        "La ITV (Inspección Técnica de Vehículos)",
-        "La prueba CCSE",
-        "El censo electoral",
-        "La declaración del IRPF"
-      ],
-      "correct": 0,
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "No ___ a más de 120 en la autopista.",
+      "answer": "conduzcas",
+      "hint": "conducir, you",
       "teaches": [
-        "b1-civic-duties-taxes-vocab"
-      ]
+        "imperativo-negativo"
+      ],
+      "english": "Do not drive faster than 120 on the motorway."
     },
     {
       "id": "b1-deberes-05.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "Además de superar la ITV, ¿qué obligación tiene todo vehículo en España?",
+      "category": "grammar",
+      "question": "You tell a friend not to drive faster than 120. Which sentence is correct?",
       "options": [
-        "Contar con seguro en vigor",
-        "Llevar siempre un casco rojo",
-        "Pagar el IVA cada mes",
-        "Circular solo de día"
+        "No conduces a más de 120 en la autopista.",
+        "No conduzca a más de 120 en la autopista.",
+        "No conduzcas a más de 120 en la autopista."
       ],
-      "correct": 0
+      "correct": 2,
+      "teaches": [
+        "imperativo-negativo"
+      ],
+      "distractor_skills": {
+        "0": "present-tense"
+      }
     },
     {
       "id": "b1-deberes-05.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Dirección General de Tráfico (DGT)»?",
-      "options": [
-        "Directorate-General for Traffic",
-        "points-based driving licence",
-        "toll highway / dual carriageway",
-        "compulsory motor insurance"
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "No",
+        "pongas",
+        "una",
+        "botella",
+        "de",
+        "vidrio",
+        "en",
+        "el",
+        "contenedor",
+        "azul."
       ],
-      "correct": 0,
+      "solution": [
+        "No",
+        "pongas",
+        "una",
+        "botella",
+        "de",
+        "vidrio",
+        "en",
+        "el",
+        "contenedor",
+        "azul."
+      ],
+      "english": "Do not put a glass bottle in the blue bin.",
       "teaches": [
-        "b1-civic-duties-taxes-vocab"
+        "imperativo-negativo"
       ]
     },
     {
       "id": "b1-deberes-05.ex07",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Inspección Técnica de Vehículos (ITV)»?",
-      "options": [
-        "mandatory vehicle inspection (MOT)",
-        "compulsory motor insurance",
-        "the environment",
-        "blood alcohol limit"
+      "type": "dialogue-complete",
+      "category": "reading",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Para qué es el contenedor verde?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-civic-duties-taxes-vocab"
-      ]
+      "options": [
+        "Es para el vidrio.",
+        "Es para el papel y el cartón.",
+        "Es para el plástico y las latas."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-deberes-05.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "En las autopistas y autovías españolas, la velocidad máxima para turismos es de ___ kilómetros por hora.",
-      "answer": "120",
-      "english": "On Spanish motorways and dual carriageways, the maximum speed for passenger cars is 120 kilometers per hour.",
+      "sentence": "La tasa de alcohol es de 0,5 ___ por litro de sangre.",
+      "answer": "gramos",
       "teaches": [
         "b1-civic-duties-taxes-vocab"
-      ]
+      ],
+      "english": "The alcohol limit is 0.5 grams per litre of blood."
     },
     {
       "id": "b1-deberes-05.ex09",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "vocabulary",
-      "sentence": "El artículo 45 de la Constitución establece el derecho a disfrutar de un medio ___ adecuado y el deber de conservarlo.",
-      "answer": "ambiente",
-      "english": "Article 45 of the Constitution establishes the right to enjoy an adequate environment and the duty to preserve it.",
+      "question": "What does *reciclar* mean?",
+      "options": [
+        "to use materials again",
+        "to throw things away",
+        "to buy new things"
+      ],
+      "correct": 0,
       "teaches": [
         "b1-civic-duties-taxes-vocab"
       ]
     },
     {
       "id": "b1-deberes-05.ex10",
-      "type": "sentence-builder",
+      "type": "matching",
       "category": "vocabulary",
-      "tiles": [
-        "La",
-        "Dirección",
-        "General",
-        "de",
-        "Tráfico",
-        "expide",
-        "el",
-        "permiso",
-        "de",
-        "conducir",
-        "en",
-        "España."
+      "pairs": [
+        [
+          "la DGT",
+          "traffic authority"
+        ],
+        [
+          "la autopista",
+          "motorway"
+        ],
+        [
+          "el casco",
+          "helmet"
+        ],
+        [
+          "la lata",
+          "can"
+        ]
       ],
-      "solution": [
-        "La",
-        "Dirección",
-        "General",
-        "de",
-        "Tráfico",
-        "expide",
-        "el",
-        "permiso",
-        "de",
-        "conducir",
-        "en",
-        "España."
-      ],
-      "english": "The Directorate-General for Traffic issues the driving licence in Spain.",
       "teaches": [
         "b1-civic-duties-taxes-vocab"
       ]
@@ -164,11 +191,11 @@
       "id": "b1-deberes-05.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "La velocidad máxima permitida para turismos en autopistas y autovías es de ciento veinte kilómetros por hora.",
-      "english": "The maximum speed permitted for passenger cars on motorways and dual carriageways is one hundred and twenty kilometers per hour.",
+      "sentence": "En una moto es obligatorio llevar casco.",
       "teaches": [
         "b1-civic-duties-taxes-vocab"
-      ]
+      ],
+      "english": "On a motorbike it is compulsory to wear a helmet."
     }
   ]
 }

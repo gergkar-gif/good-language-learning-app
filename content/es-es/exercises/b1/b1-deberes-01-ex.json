@@ -3,158 +3,185 @@
   "exercises": [
     {
       "id": "b1-deberes-01.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿A partir de qué edad es obligatorio poseer el Documento Nacional de Identidad (DNI) para los ciudadanos españoles?",
-      "options": [
-        "A partir de los 14 años",
-        "A partir de los 18 años",
-        "A partir de los 21 años",
-        "Solo al jubilarse"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "el deber",
+          "duty"
+        ],
+        [
+          "el servicio militar",
+          "military service"
+        ],
+        [
+          "la catástrofe",
+          "disaster"
+        ],
+        [
+          "el riesgo",
+          "risk"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-civic-duties-taxes-vocab"
+      ]
     },
     {
       "id": "b1-deberes-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "Según el artículo 30 de la Constitución, ¿en qué situaciones extraordinarias puede la ley regular los deberes de colaboración de los ciudadanos?",
+      "question": "What happened to military service in 2001, according to the text?",
       "options": [
-        "En los casos de grave riesgo, catástrofe o calamidad pública",
-        "En las inauguraciones de exposiciones artísticas",
-        "Durante los campeonatos deportivos de verano",
-        "Cuando se estrena una película española"
+        "Empezó a ser obligatorio.",
+        "Dejó de ser obligatorio.",
+        "Pasó a durar más tiempo."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-deberes-01.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué registro municipal acredita la residencia habitual de cualquier vecino en un municipio español?",
+      "question": "Who must have the DNI, according to the text?",
       "options": [
-        "El Padrón Municipal (empadronamiento)",
-        "El Registro Mercantil Central",
-        "El Catastro Vitivinícola",
-        "El Boletín de Propiedad Industrial"
+        "Un español de dieciocho años o más.",
+        "Un español de diez años o más.",
+        "Un español de catorce años o más."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-deberes-01.ex04",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "Según el artículo 35 de la Constitución, ¿qué deber tienen todos los españoles junto con el derecho al trabajo?",
-      "options": [
-        "El deber de trabajar",
-        "El deber de votar",
-        "El deber de viajar",
-        "El deber de estudiar"
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Todas las personas ___ cumplir las leyes.",
+      "answer": "deben",
+      "hint": "deber, they",
+      "teaches": [
+        "deber-vs-tener-que"
       ],
-      "correct": 0
+      "english": "Everyone must obey the laws."
     },
     {
       "id": "b1-deberes-01.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "Según el artículo 30 de la Constitución, ¿qué tienen los españoles el derecho y el deber de hacer?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Defender a España",
-        "Cambiar de nombre cada año",
-        "Votar en otros países",
-        "Emigrar cada año"
+        "Las personas deben que cumplir las leyes.",
+        "Las personas tienen cumplir las leyes.",
+        "Las personas deben cumplir las leyes."
       ],
-      "correct": 0
+      "correct": 2,
+      "teaches": [
+        "deber-vs-tener-que"
+      ]
     },
     {
       "id": "b1-deberes-01.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el derecho y el deber»?",
-      "options": [
-        "the right and the duty",
-        "to defend Spain",
-        "conscientious objection",
-        "public calamity"
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "Hasta",
+        "2001,",
+        "los",
+        "jóvenes",
+        "españoles",
+        "tenían",
+        "que",
+        "hacer",
+        "el",
+        "servicio",
+        "militar."
       ],
-      "correct": 0,
+      "solution": [
+        "Hasta",
+        "2001,",
+        "los",
+        "jóvenes",
+        "españoles",
+        "tenían",
+        "que",
+        "hacer",
+        "el",
+        "servicio",
+        "militar."
+      ],
+      "english": "Until 2001, young Spaniards had to do military service.",
       "teaches": [
-        "b1-civic-duties-taxes-vocab"
+        "deber-vs-tener-que"
       ]
     },
     {
       "id": "b1-deberes-01.ex07",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el grave riesgo o catástrofe»?",
-      "options": [
-        "grave risk or catastrophe",
-        "public calamity",
-        "National Identity Document",
-        "municipal registration (padrón)"
+      "type": "dialogue-complete",
+      "category": "reading",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Qué es el padrón?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-civic-duties-taxes-vocab"
-      ]
+      "options": [
+        "Es la lista de los habitantes de cada municipio.",
+        "Es el documento para conducir un coche.",
+        "Es la lista de las leyes de cada municipio."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-deberes-01.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "En España, el Documento Nacional de Identidad (DNI) es obligatorio a partir de los ___ años.",
-      "answer": "catorce",
-      "english": "In Spain, the National Identity Document (DNI) is mandatory from fourteen years of age.",
+      "sentence": "Una persona que no quería hacer el servicio militar podía pedir la ___ de conciencia.",
+      "answer": "objeción",
       "teaches": [
         "b1-civic-duties-taxes-vocab"
-      ]
+      ],
+      "english": "A person who did not want to do military service could ask for conscientious objection."
     },
     {
       "id": "b1-deberes-01.ex09",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "vocabulary",
-      "sentence": "Los españoles tienen el derecho y el ___ de defender a España según el artículo 30 de la Constitución.",
-      "answer": "deber",
-      "english": "Spaniards have the right and the duty to defend Spain according to Article 30 of the Constitution.",
+      "question": "What does *empadronarse* mean?",
+      "options": [
+        "to register as a resident",
+        "to ask for a new passport",
+        "to pay local taxes"
+      ],
+      "correct": 0,
       "teaches": [
         "b1-civic-duties-taxes-vocab"
       ]
     },
     {
       "id": "b1-deberes-01.ex10",
-      "type": "sentence-builder",
+      "type": "matching",
       "category": "vocabulary",
-      "tiles": [
-        "Todos",
-        "los",
-        "españoles",
-        "tienen",
-        "el",
-        "deber",
-        "de",
-        "trabajar",
-        "y",
-        "el",
-        "derecho",
-        "al",
-        "trabajo."
+      "pairs": [
+        [
+          "la calamidad pública",
+          "public calamity"
+        ],
+        [
+          "el empleo",
+          "job"
+        ],
+        [
+          "profesional",
+          "professional"
+        ],
+        [
+          "empadronarse",
+          "to register as a resident"
+        ]
       ],
-      "solution": [
-        "Todos",
-        "los",
-        "españoles",
-        "tienen",
-        "el",
-        "deber",
-        "de",
-        "trabajar",
-        "y",
-        "el",
-        "derecho",
-        "al",
-        "trabajo."
-      ],
-      "english": "All Spaniards have the duty to work and the right to work.",
       "teaches": [
         "b1-civic-duties-taxes-vocab"
       ]
@@ -163,11 +190,11 @@
       "id": "b1-deberes-01.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "En España el Documento Nacional de Identidad es obligatorio a partir de los catorce años.",
-      "english": "In Spain the National Identity Document is mandatory from fourteen years of age.",
+      "sentence": "Los españoles tienen el derecho y el deber de defender a España.",
       "teaches": [
         "b1-civic-duties-taxes-vocab"
-      ]
+      ],
+      "english": "Spaniards have the right and the duty to defend Spain."
     }
   ]
 }

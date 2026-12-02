@@ -3,157 +3,190 @@
   "exercises": [
     {
       "id": "b1-deberes-04.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es la edad mínima legal para poder trabajar en España según el Estatuto de los Trabajadores?",
-      "options": [
-        "16 años",
-        "12 años",
-        "14 años",
-        "21 años"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "cotizar",
+          "to pay contributions"
+        ],
+        [
+          "la cotización",
+          "contribution"
+        ],
+        [
+          "el Estatuto de los Trabajadores",
+          "main law on workers' rights"
+        ],
+        [
+          "el SEPE",
+          "state employment service"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-civic-duties-taxes-vocab"
+      ]
     },
     {
       "id": "b1-deberes-04.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es la duración mínima legal de las vacaciones anuales pagadas en España?",
+      "question": "Which document says how many days a person has worked and paid contributions, according to the text?",
       "options": [
-        "30 días naturales por año trabajado",
-        "7 días al año",
-        "10 días cada dos años",
-        "No existen vacaciones pagadas por ley"
+        "El convenio colectivo.",
+        "El Estatuto de los Trabajadores.",
+        "El informe de vida laboral."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-deberes-04.ex03",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué documento oficial de la Seguridad Social recoge de forma cronológica todos los periodos en que una persona ha trabajado y cotizado?",
+      "category": "reading",
+      "question": "What does the SEPE do for people who look for work, according to the text?",
       "options": [
-        "El Informe de Vida Laboral",
-        "El Libro de Familia",
-        "El Padrón Municipal",
-        "El Certificado de Empadronamiento"
+        "Les da información y cursos.",
+        "Les da un trabajo en el Estado.",
+        "Les cobra una multa."
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-civic-duties-taxes-vocab"
-      ]
+      "correct": 0
     },
     {
       "id": "b1-deberes-04.ex04",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuántas horas semanales de trabajo efectivo, de promedio en cómputo anual, es la jornada ordinaria máxima según el Estatuto de los Trabajadores?",
-      "options": [
-        "40 horas semanales",
-        "30 horas semanales",
-        "50 horas semanales",
-        "60 horas semanales"
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "___ pierdes el trabajo, el SEPE puede ayudarte.",
+      "answer": "Si",
+      "teaches": [
+        "si-clauses"
       ],
-      "correct": 0
+      "english": "If you lose your job, the SEPE can help you."
     },
     {
       "id": "b1-deberes-04.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué organismo público gestiona las prestaciones por desempleo («el paro») en España?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "El SEPE (Servicio Público de Empleo Estatal)",
-        "La Dirección General de Tráfico (DGT)",
-        "El Instituto Geográfico Nacional",
-        "AENA"
+        "Si una persona perderá el trabajo, el SEPE puede ayudarla.",
+        "Si una persona pierde el trabajo, el SEPE puede ayudarla.",
+        "Si una persona perdiera el trabajo, el SEPE puede ayudarla."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "si-clauses"
+      ],
+      "distractor_skills": {
+        "0": "futuro-simple",
+        "2": "imperfect-subjunctive-forms"
+      }
     },
     {
       "id": "b1-deberes-04.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «cotizar a la Seguridad Social»?",
-      "options": [
-        "to contribute to Social Security",
-        "official employment history report",
-        "Workers' Statute",
-        "collective bargaining agreement"
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "Si",
+        "una",
+        "persona",
+        "busca",
+        "trabajo,",
+        "el",
+        "SEPE",
+        "le",
+        "da",
+        "información",
+        "y",
+        "cursos."
       ],
-      "correct": 0,
+      "solution": [
+        "Si",
+        "una",
+        "persona",
+        "busca",
+        "trabajo,",
+        "el",
+        "SEPE",
+        "le",
+        "da",
+        "información",
+        "y",
+        "cursos."
+      ],
+      "english": "If a person looks for work, the SEPE gives them information and courses.",
       "teaches": [
-        "b1-civic-duties-taxes-vocab"
+        "si-clauses"
       ]
     },
     {
       "id": "b1-deberes-04.ex07",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Salario Mínimo Interprofesional (SMI)»?",
-      "options": [
-        "Minimum Interprofessional Wage",
-        "collective bargaining agreement",
-        "unemployment benefit",
-        "State Public Employment Service"
+      "type": "dialogue-complete",
+      "category": "reading",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué es el paro?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-civic-duties-taxes-vocab"
-      ]
+      "options": [
+        "Es la prestación que paga el SEPE a una persona sin trabajo.",
+        "Es la prestación que paga la empresa a una persona sin trabajo.",
+        "Es la multa que paga una persona sin trabajo."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-deberes-04.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "En España, la edad mínima legal para trabajar es de ___ años.",
-      "answer": "dieciséis",
-      "english": "In Spain, the minimum legal age to work is sixteen years.",
+      "sentence": "El salario ___ es el sueldo más bajo que una empresa puede pagar.",
+      "answer": "mínimo",
       "teaches": [
         "b1-civic-duties-taxes-vocab"
-      ]
+      ],
+      "english": "The minimum wage is the lowest pay a company can give."
     },
     {
       "id": "b1-deberes-04.ex09",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "vocabulary",
-      "sentence": "Las vacaciones anuales retribuidas nunca pueden ser inferiores a ___ días naturales.",
-      "answer": "treinta",
-      "english": "Annual paid vacations can never be less than thirty calendar days.",
+      "question": "What does *cotizar* mean?",
+      "options": [
+        "to pay contributions",
+        "to take sick leave",
+        "to look for a job"
+      ],
+      "correct": 0,
       "teaches": [
         "b1-civic-duties-taxes-vocab"
       ]
     },
     {
       "id": "b1-deberes-04.ex10",
-      "type": "sentence-builder",
+      "type": "matching",
       "category": "vocabulary",
-      "tiles": [
-        "El",
-        "Gobierno",
-        "fija",
-        "cada",
-        "año",
-        "el",
-        "Salario",
-        "Mínimo",
-        "Interprofesional",
-        "en",
-        "España."
+      "pairs": [
+        [
+          "la baja por enfermedad",
+          "sick leave"
+        ],
+        [
+          "el convenio colectivo",
+          "collective agreement"
+        ],
+        [
+          "el autónomo",
+          "self-employed worker"
+        ],
+        [
+          "la prestación por desempleo",
+          "unemployment benefit"
+        ]
       ],
-      "solution": [
-        "El",
-        "Gobierno",
-        "fija",
-        "cada",
-        "año",
-        "el",
-        "Salario",
-        "Mínimo",
-        "Interprofesional",
-        "en",
-        "España."
-      ],
-      "english": "The Government sets the Minimum Interprofessional Wage in Spain every year.",
       "teaches": [
         "b1-civic-duties-taxes-vocab"
       ]
@@ -162,11 +195,11 @@
       "id": "b1-deberes-04.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "En España la edad mínima para trabajar es de dieciséis años y las vacaciones son de treinta días naturales.",
-      "english": "In Spain the minimum age to work is sixteen years and vacations are thirty calendar days.",
+      "sentence": "El SEPE es el servicio público de empleo del Estado.",
       "teaches": [
         "b1-civic-duties-taxes-vocab"
-      ]
+      ],
+      "english": "The SEPE is the state public employment service."
     }
   ]
 }

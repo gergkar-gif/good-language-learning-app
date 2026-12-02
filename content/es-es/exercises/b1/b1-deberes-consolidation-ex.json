@@ -3,127 +3,178 @@
   "exercises": [
     {
       "id": "b1-deberes-consolidation.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿A partir de qué edad es obligatorio poseer el Documento Nacional de Identidad (DNI) para los ciudadanos españoles?",
-      "options": [
-        "A partir de los 14 años",
-        "A partir de los 18 años",
-        "A partir de los 21 años",
-        "Solo al jubilarse"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "el deber",
+          "duty"
+        ],
+        [
+          "el IVA",
+          "VAT"
+        ],
+        [
+          "la cotización",
+          "contribution"
+        ],
+        [
+          "el casco",
+          "helmet"
+        ],
+        [
+          "el contenedor",
+          "recycling bin"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-civic-duties-taxes-vocab"
+      ]
     },
     {
       "id": "b1-deberes-consolidation.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "Según el artículo 31 de la Constitución Española, ¿en qué principios debe inspirarse el sistema tributario?",
+      "question": "Which government body collects the taxes of the State, according to the texts?",
       "options": [
-        "En los principios de igualdad y progresividad, de acuerdo con la capacidad económica y sin alcance confiscatorio",
-        "En que las personas con menos ingresos paguen el doble de impuestos",
-        "En la confiscación total de los ahorros familiares",
-        "En la voluntariedad absoluta del pago de impuestos"
+        "La Agencia Tributaria, también llamada Hacienda.",
+        "El SEPE, el servicio público de empleo.",
+        "La DGT, la Dirección General de Tráfico."
       ],
       "correct": 0
     },
     {
       "id": "b1-deberes-consolidation.ex03",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa la sigla IRPF y qué tipo de impuesto es?",
-      "options": [
-        "Impuesto sobre la Renta de las Personas Físicas, y es un impuesto directo",
-        "Impuesto Regional de Productos Farmacéuticos, y es un impuesto indirecto",
-        "Índice de Recaudación de Puertos y Ferrocarriles, y es una tasa municipal",
-        "Impuesto de Registro de Propiedades Forestales"
-      ],
-      "correct": 0,
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Los españoles ___ cumplir las leyes y respetar a sus vecinos.",
+      "answer": "deben",
+      "hint": "deber, they",
       "teaches": [
-        "b1-civic-duties-taxes-vocab"
-      ]
+        "deber-vs-tener-que"
+      ],
+      "english": "Spaniards must obey the laws and respect their neighbours."
     },
     {
       "id": "b1-deberes-consolidation.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es la edad mínima legal para poder trabajar en España según el Estatuto de los Trabajadores?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "16 años",
-        "12 años",
-        "14 años",
-        "21 años"
+        "Las declaraciones de la renta pueden resultar difícil.",
+        "Las declaraciones de la renta pueden resultar difíciles.",
+        "Las declaraciones de la renta pueden resultan difíciles."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "resultar-adjective"
+      ]
     },
     {
       "id": "b1-deberes-consolidation.ex05",
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "Los",
+        "libros",
+        "tienen",
+        "un",
+        "IVA",
+        "más",
+        "bajo",
+        "que",
+        "los",
+        "coches."
+      ],
+      "solution": [
+        "Los",
+        "libros",
+        "tienen",
+        "un",
+        "IVA",
+        "más",
+        "bajo",
+        "que",
+        "los",
+        "coches."
+      ],
+      "english": "Books have a lower VAT than cars.",
+      "teaches": [
+        "comparatives"
+      ]
+    },
+    {
+      "id": "b1-deberes-consolidation.ex06",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es la velocidad máxima genérica permitida para turismos y motocicletas en las autopistas y autovías de España?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "120 km/h",
-        "150 km/h",
-        "80 km/h",
-        "100 km/h"
+        "Si una persona pierde el trabajo, puede pedir el paro.",
+        "Si una persona perderá el trabajo, puede pedir el paro.",
+        "Si una persona perdiera el trabajo, puede pedir el paro."
+      ],
+      "correct": 0,
+      "teaches": [
+        "si-clauses"
+      ],
+      "distractor_skills": {
+        "1": "futuro-simple",
+        "2": "imperfect-subjunctive-forms"
+      }
+    },
+    {
+      "id": "b1-deberes-consolidation.ex07",
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "No ___ mucho ruido por la noche.",
+      "answer": "hagas",
+      "hint": "hacer, you",
+      "teaches": [
+        "imperativo-negativo"
+      ],
+      "english": "Do not make a lot of noise at night."
+    },
+    {
+      "id": "b1-deberes-consolidation.ex08",
+      "type": "dialogue-complete",
+      "category": "reading",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Cuántos puntos tiene un conductor nuevo?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Tiene ocho puntos.",
+        "Tiene doce puntos.",
+        "Tiene cuatro puntos."
       ],
       "correct": 0
     },
     {
-      "id": "b1-deberes-consolidation.ex06",
+      "id": "b1-deberes-consolidation.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "En España, el Documento Nacional de Identidad (DNI) es obligatorio a partir de los ___ años.",
-      "answer": "catorce",
-      "english": "In Spain, the National Identity Document (DNI) is mandatory from fourteen years of age.",
+      "sentence": "Una persona que trabaja por su cuenta es un ___.",
+      "answer": "autónomo",
       "teaches": [
         "b1-civic-duties-taxes-vocab"
-      ]
+      ],
+      "english": "A person who works for themselves is self-employed."
     },
     {
-      "id": "b1-deberes-consolidation.ex07",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "tiles": [
-        "La",
-        "Agencia",
-        "Tributaria",
-        "se",
-        "encarga",
-        "de",
-        "recaudar",
-        "los",
-        "impuestos",
-        "del",
-        "Estado."
-      ],
-      "solution": [
-        "La",
-        "Agencia",
-        "Tributaria",
-        "se",
-        "encarga",
-        "de",
-        "recaudar",
-        "los",
-        "impuestos",
-        "del",
-        "Estado."
-      ],
-      "english": "The Tax Agency is responsible for collecting State taxes.",
-      "teaches": [
-        "b1-civic-duties-taxes-vocab"
-      ]
-    },
-    {
-      "id": "b1-deberes-consolidation.ex08",
+      "id": "b1-deberes-consolidation.ex10",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El IRPF es un impuesto directo sobre la renta y el IVA es un impuesto indirecto sobre el consumo.",
-      "english": "IRPF is a direct tax on income and IVA is an indirect tax on consumption.",
+      "sentence": "La Seguridad Social paga las pensiones y las bajas por enfermedad.",
       "teaches": [
         "b1-civic-duties-taxes-vocab"
-      ]
+      ],
+      "english": "Social Security pays pensions and sick leave."
     }
   ]
 }

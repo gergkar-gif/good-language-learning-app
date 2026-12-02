@@ -3,152 +3,187 @@
   "exercises": [
     {
       "id": "b1-igualdad-05.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es el plazo general de residencia legal y continuada exigido en España para solicitar la nacionalidad por residencia?",
-      "options": [
-        "10 años",
-        "20 años",
-        "3 años",
-        "15 años"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "el tratado",
+          "treaty"
+        ],
+        [
+          "el asilo",
+          "asylum"
+        ],
+        [
+          "la solicitud",
+          "application"
+        ],
+        [
+          "la nacionalidad",
+          "nationality"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-gender-equality-vocab"
+      ]
     },
     {
       "id": "b1-igualdad-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuántos años de residencia legal necesitan los nacionales de origen de países iberoamericanos, Andorra, Filipinas, Guinea Ecuatorial, Portugal o los sefardíes?",
+      "question": "How long does a person normally have to live in Spain to ask for nationality by residence, according to the text?",
       "options": [
-        "2 años",
-        "10 años",
-        "8 años",
-        "6 meses"
+        "Dos años.",
+        "Veinte años.",
+        "Diez años."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-igualdad-05.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué plazo de residencia legal se exige a una persona que lleva un año casada con un ciudadano español (sin estar separada) o que ha nacido en territorio español?",
+      "question": "Which people need only two years, according to the text?",
       "options": [
-        "1 año",
-        "5 años",
-        "10 años",
-        "4 años"
+        "Las personas de Francia o de Alemania.",
+        "Las personas de Portugal o de Guinea Ecuatorial.",
+        "Las personas con un trabajo en España."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-igualdad-05.ex04",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuántos años de residencia legal se exigen en España a las personas que han obtenido la condición de refugiado?",
-      "options": [
-        "5 años",
-        "10 años",
-        "15 años",
-        "25 años"
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Para pedir la nacionalidad, una persona ___ que vivir en España diez años.",
+      "answer": "tiene",
+      "hint": "tener, she",
+      "teaches": [
+        "tener-que"
       ],
-      "correct": 0
+      "english": "To ask for nationality, a person has to live in Spain for ten years."
     },
     {
       "id": "b1-igualdad-05.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "Según el artículo 11 de la Constitución, ¿puede un español de origen ser privado de su nacionalidad?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "No, ningún español de origen podrá ser privado de su nacionalidad",
-        "Sí, por decisión de un alcalde",
-        "Sí, si viaja al extranjero durante un mes",
-        "Sí, al cumplir los 65 años"
+        "Una persona que pide asilo tiene presentar una solicitud.",
+        "Una persona que pide asilo tiene de presentar una solicitud.",
+        "Una persona que pide asilo tiene que presentar una solicitud."
       ],
-      "correct": 0
+      "correct": 2,
+      "teaches": [
+        "tener-que"
+      ]
     },
     {
       "id": "b1-igualdad-05.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la nacionalidad por residencia»?",
-      "options": [
-        "nationality by residence",
-        "legal and continuous residence",
-        "right of asylum",
-        "dual nationality"
+      "type": "sentence-builder",
+      "category": "grammar",
+      "tiles": [
+        "Un",
+        "extranjero",
+        "tiene",
+        "que",
+        "vivir",
+        "en",
+        "España",
+        "con",
+        "residencia",
+        "legal",
+        "y",
+        "continuada."
       ],
-      "correct": 0,
+      "solution": [
+        "Un",
+        "extranjero",
+        "tiene",
+        "que",
+        "vivir",
+        "en",
+        "España",
+        "con",
+        "residencia",
+        "legal",
+        "y",
+        "continuada."
+      ],
+      "english": "A foreigner has to live in Spain with legal and continuous residence.",
       "teaches": [
-        "b1-gender-equality-vocab"
+        "tener-que"
       ]
     },
     {
       "id": "b1-igualdad-05.ex07",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la condición de refugiado»?",
-      "options": [
-        "refugee status",
-        "dual nationality",
-        "Sephardic origin",
-        "degree of integration"
+      "type": "dialogue-complete",
+      "category": "reading",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Dónde se pide asilo en España?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-gender-equality-vocab"
-      ]
+      "options": [
+        "Se pide en la Oficina de Asilo y Refugio.",
+        "Se pide en las elecciones municipales.",
+        "Se pide en el examen CCSE."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-igualdad-05.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El plazo general para adquirir la nacionalidad española por residencia es de ___ años legales y continuados.",
-      "answer": "diez",
-      "english": "The general period to acquire Spanish nationality by residence is ten legal and continuous years.",
+      "sentence": "Un español de origen nunca puede perder su ___.",
+      "answer": "nacionalidad",
       "teaches": [
         "b1-gender-equality-vocab"
-      ]
+      ],
+      "english": "A Spaniard by origin can never lose their nationality."
     },
     {
       "id": "b1-igualdad-05.ex09",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "vocabulary",
-      "sentence": "Para los ciudadanos de origen de países iberoamericanos o de Portugal bastan ___ años de residencia legal.",
-      "answer": "dos",
-      "english": "For citizens of origin from Ibero-American countries or Portugal, two years of legal residence are sufficient.",
+      "question": "What does *de origen sefardí* mean?",
+      "options": [
+        "from the Jewish families expelled from Spain in 1492",
+        "from a country that signed a treaty with Spain",
+        "from a family that lives in Andorra"
+      ],
+      "correct": 0,
       "teaches": [
         "b1-gender-equality-vocab"
       ]
     },
     {
       "id": "b1-igualdad-05.ex10",
-      "type": "sentence-builder",
+      "type": "matching",
       "category": "vocabulary",
-      "tiles": [
-        "Ningún",
-        "español",
-        "de",
-        "origen",
-        "podrá",
-        "ser",
-        "privado",
-        "de",
-        "su",
-        "nacionalidad."
+      "pairs": [
+        [
+          "perseguido",
+          "persecuted"
+        ],
+        [
+          "las elecciones municipales",
+          "local elections"
+        ],
+        [
+          "la buena conducta cívica",
+          "good civic conduct"
+        ],
+        [
+          "el grado de integración",
+          "level of integration"
+        ]
       ],
-      "solution": [
-        "Ningún",
-        "español",
-        "de",
-        "origen",
-        "podrá",
-        "ser",
-        "privado",
-        "de",
-        "su",
-        "nacionalidad."
-      ],
-      "english": "No Spaniard by origin may be deprived of their nationality.",
       "teaches": [
         "b1-gender-equality-vocab"
       ]
@@ -157,11 +192,11 @@
       "id": "b1-igualdad-05.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Para los nacionales de países iberoamericanos bastan dos años de residencia legal y continuada en España.",
-      "english": "For nationals of Ibero-American countries, two years of legal and continuous residence in Spain are sufficient.",
+      "sentence": "Para las personas de países iberoamericanos, la nacionalidad por residencia necesita dos años.",
       "teaches": [
         "b1-gender-equality-vocab"
-      ]
+      ],
+      "english": "For people from Ibero-American countries, nationality by residence needs two years."
     }
   ]
 }
