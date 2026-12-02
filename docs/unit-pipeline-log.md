@@ -2457,3 +2457,22 @@ drafted by Antigravity from `notes/README.md`; read those notes as part of the u
   example in the notes against the knowledge sheet before launch.
 - **Scripted in this pass:** `latam_unit_notes.py`, `check_past_subjunctive.py`,
   `fix_vocab_slug_alias.py`, `unmet-words.js --challenges`.
+
+### 2026-12-02: ES B1 cultura Units 1–6 (first batch of the Spain culture and citizenship track)
+
+- **The user's decisions (2026-12-02):** placement stays interleaved (cultura Unit N after core Unit N),
+  every text rewritten at B1, Unit 36 (CCSE mock exam) kept with its facts checked
+  (`imports/review/es-b1-cultura/decisions.md`). Brief `scripts/templates/edit-spanish-cultura-b1-track.txt`,
+  adapted from the latam B1 one.
+- **Interleaving makes "later" the main risk:** Units 1–6 know almost no B1 grammar, and the agents used
+  *si* + indicative, *dejar de*, *quien*, superlatives, *sino*, *lo que* without noticing; check-content sees
+  later skills only in tags. **Scripted:** `scripts/check_later_forms.py <course> <level> <unit ids>
+  [--challenges …]` (surface patterns per skill against the unit's position; `CHECK_ROOT=<worktree>` for a
+  reader's worktree). It is a heuristic: indirect-question *si*, *si* before a blank and third-person *creer
+  que* are skipped; *válido por* still shows as a false passive.
+- **Present-day facts were stale in the old texts** (three reforms instead of four; the 2026 election);
+  checking them before launch put the right facts in the notes and neither agent got them wrong.
+- The reviewer's read still found what no check sees: a regional cabinet "elected", a dangling subject, a
+  challenge target naming the wrong countersigner, narrator advice.
+- ~130k a unit on the resumed runs alone (A 380k, B 386k for three units each); both stopped at the 5-hour
+  limit once. Next batch: three units per agent, started at a reset.
