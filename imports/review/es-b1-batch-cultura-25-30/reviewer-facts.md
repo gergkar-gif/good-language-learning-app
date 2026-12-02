@@ -1,0 +1,7 @@
+# Reviewer facts, ES B1 cultura Units 25–30 (checked 2026-12-02, during batch 19–24)
+
+| Claim | Verdict | Source |
+|---|---|---|
+| University entrance exam: since 2025 the PAU (formerly EBAU/EvAU, "selectividad"), approved June 2024; two phases (compulsory access, voluntary admission); final mark 60 % Bachillerato average + 40 % PAU; a single nationwide exam is only a bill (July 2026) | say PAU ("antes, selectividad"); no bill | https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/educacion-fp-deportes/Paginas/2024/pau-prueba-acceso-universidad.aspx ; https://www.congreso.es/public_oficiales/L15/CONG/BOCG/B/BOCG-15-B-348-1.PDF |
+| Health: Real Decreto 180/2026 (March 2026) develops universal access to the SNS for foreigners without legal residence (a health card with no expiry; common criteria in all communities) | true; one neutral dated line at most | https://www.boe.es/eli/es/rd/2026/03/11/180 ; https://maldita.es/malditateexplica/20260312/cobertura-sanitaria-inmigrantes-irregular/ |
+| Spain's UNESCO intangible heritage: 22 elements after the 2024 session (Asturian cider culture added in 2024); 2025 Spanish additions not confirmed | give no total | https://www.exteriores.gob.es/RepresentacionesPermanentes/unesco/es/Comunicacion/Noticias/Paginas/Articulos/--La-UNESCO-declara-la-%E2%80%98Cultura-sidrera-asturiana%E2%80%99-como-Patrimonio-Cultural-Inmaterial-de-la-Humanidad.aspx |
