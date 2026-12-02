@@ -50,6 +50,7 @@ Write one challenge per lesson of each unit, consolidation included (six per uni
 - `python scripts/check_unit_refs.py es-es b1 <unit id> --labels --bare`.
 - `python scripts/check_es_c1_forms.py es-es --track cultura`: no hit in your units' files (C1 forms such as *el cual*, *sin haber* + participle, *más de lo que*).
 - `python scripts/check_past_subjunctive.py es-es b1 <unit id>`: every hit is an imperfect subjunctive after *que* outside a *si* clause (B1 Unit 38, later): rewrite it (historical present, or another known form) or give a one-line reason in the report if the hit is not a subjunctive.
+- `python scripts/check_later_forms.py es-es b1 <unit id> --challenges <your challenges file>`: forms of skills the unit has not met yet (*si* + indicative before B1 Unit 8, *dejar de* before Unit 12, *quien* before Unit 5, superlatives before Unit 7, *con el que* before Unit 20 …). Fix every real hit; list false positives with one line each in the report.
 - `python scripts/validate-content.py --changed`: "locked tags changed" is expected (the reviewer re-locks); **every other failure is yours to fix** (batch 25–30 hid a fill-blank with both `answer` and `answers` behind the lock failures: a fill-blank takes `answer` or `answers`, never both).
 
 ## Report
