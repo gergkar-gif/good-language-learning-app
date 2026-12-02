@@ -3,78 +3,107 @@
   "exercises": [
     {
       "id": "b1-geografia-consolidation.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué mar u océano se encuentran situados los dos archipiélagos españoles, las Islas Baleares y las Islas Canarias?",
-      "options": [
-        "Las Islas Baleares en el mar Mediterráneo y las Islas Canarias en el océano Atlántico",
-        "Ambos archipiélagos están en el mar Cantábrico",
-        "Las Islas Baleares en el Atlántico y las Canarias en el Mediterráneo",
-        "En el mar del Norte"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "la meseta",
+          "plateau"
+        ],
+        [
+          "desembocar",
+          "to flow into"
+        ],
+        [
+          "el clima",
+          "climate"
+        ],
+        [
+          "el parque nacional",
+          "national park"
+        ],
+        [
+          "el archipiélago",
+          "archipelago"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-physical-geography-vocab"
+      ]
     },
     {
       "id": "b1-geografia-consolidation.ex02",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es el pico más alto de toda España y en qué isla se encuentra?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "El Teide (3.718 m), en la isla de Tenerife (Islas Canarias)",
-        "El Mulhacén, en la isla de Mallorca",
-        "El Aneto, en la isla de Gran Canaria",
-        "El Moncayo, en la isla de Ibiza"
+        "En Canarias hay un volcán muy alto.",
+        "En Canarias hay un volcanes muy alto.",
+        "En Canarias están un volcán muy alto."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "hay"
+      ],
+      "distractor_skills": {
+        "2": "estar"
+      }
     },
     {
       "id": "b1-geografia-consolidation.ex03",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es el río más largo de la península ibérica, que pasa por Toledo y desemboca en el océano Atlántico en Lisboa?",
+      "category": "grammar",
+      "question": "Which sentence is correct for the highest of a group?",
       "options": [
-        "El río Tajo",
-        "El río Segura",
-        "El río Miño",
-        "El río Nervión"
+        "El Mulhacén es el pico más alto de la península.",
+        "El Mulhacén es pico más alto de la península.",
+        "El Mulhacén es el pico más alto que la península."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "superlatives"
+      ]
     },
     {
       "id": "b1-geografia-consolidation.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué tipo de clima es característico de las Islas Canarias, con temperaturas suaves y primaverales durante todo el año?",
+      "category": "grammar",
+      "question": "Which sentence is correct for comparing two rivers?",
       "options": [
-        "El clima subtropical",
-        "El clima polar ártico",
-        "El clima alpino de alta montaña en todas sus playas",
-        "El clima continental extremo"
+        "El Duero es más largo que el Miño.",
+        "El Duero es más largo como el Miño.",
+        "El Duero es tan largo que el Miño."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "comparatives"
+      ]
     },
     {
       "id": "b1-geografia-consolidation.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué comunidad autónoma se encuentra el Parque Nacional de Doñana, famoso por sus marismas, aves migratorias y la protección del lince ibérico?",
+      "category": "grammar",
+      "question": "Which sentence is correct for the north?",
       "options": [
-        "En Andalucía",
-        "En el País Vasco",
-        "En La Rioja",
-        "En la Región de Murcia"
+        "En el norte llueve a menudo.",
+        "En el norte llueven a menudo.",
+        "En el norte llueve de menudo."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "frequency-adverbs"
+      ]
     },
     {
       "id": "b1-geografia-consolidation.ex06",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Las Islas Baleares están bañadas por el mar ___ y las Islas Canarias por el océano Atlántico.",
-      "answer": "Mediterráneo",
-      "english": "The Balearic Islands are washed by the Mediterranean Sea and the Canary Islands by the Atlantic Ocean.",
+      "category": "grammar",
+      "sentence": "En 1918 se ___ los dos primeros parques nacionales.",
+      "hint": "crear",
+      "answer": "crearon",
+      "english": "In 1918 the first two national parks were created.",
       "teaches": [
-        "b1-physical-geography-vocab"
+        "pasiva-refleja"
       ]
     },
     {
@@ -83,33 +112,31 @@
       "category": "vocabulary",
       "tiles": [
         "El",
-        "Sistema",
-        "Central",
-        "divide",
-        "la",
-        "Meseta",
+        "Ebro",
+        "desemboca",
         "en",
-        "Submeseta",
-        "Norte",
+        "el",
+        "mar",
+        "Mediterráneo",
         "y",
-        "Submeseta",
-        "Sur."
+        "forma",
+        "un",
+        "delta."
       ],
       "solution": [
         "El",
-        "Sistema",
-        "Central",
-        "divide",
-        "la",
-        "Meseta",
+        "Ebro",
+        "desemboca",
         "en",
-        "Submeseta",
-        "Norte",
+        "el",
+        "mar",
+        "Mediterráneo",
         "y",
-        "Submeseta",
-        "Sur."
+        "forma",
+        "un",
+        "delta."
       ],
-      "english": "The Central System divides the Meseta into the Northern Sub-plateau and the Southern Sub-plateau.",
+      "english": "The Ebro flows into the Mediterranean Sea and forms a delta.",
       "teaches": [
         "b1-physical-geography-vocab"
       ]
@@ -118,8 +145,8 @@
       "id": "b1-geografia-consolidation.ex08",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El río Tajo desemboca en el océano Atlántico y el río Ebro desemboca en el mar Mediterráneo.",
-      "english": "The Tagus River empties into the Atlantic Ocean and the Ebro River empties into the Mediterranean Sea.",
+      "sentence": "La Meseta Central es una zona alta y plana.",
+      "english": "The Meseta Central is a high, flat area.",
       "teaches": [
         "b1-physical-geography-vocab"
       ]

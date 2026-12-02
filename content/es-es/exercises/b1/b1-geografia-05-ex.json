@@ -5,12 +5,11 @@
       "id": "b1-geografia-05.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué comunidad autónoma se encuentra el Parque Nacional de Doñana, famoso por sus marismas, aves migratorias y la protección del lince ibérico?",
+      "question": "When were the first two national parks created, according to the text?",
       "options": [
-        "En Andalucía",
-        "En el País Vasco",
-        "En La Rioja",
-        "En la Región de Murcia"
+        "En 1918.",
+        "En 1978.",
+        "En 2021."
       ],
       "correct": 0
     },
@@ -18,12 +17,11 @@
       "id": "b1-geografia-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué tres comunidades autónomas comparten el Parque Nacional de los Picos de Europa, el más antiguo de España (1918)?",
+      "question": "What is Doñana, according to the text?",
       "options": [
-        "El Principado de Asturias, Cantabria y Castilla y León (León)",
-        "Cataluña, Aragón y la Comunidad Valenciana",
-        "Extremadura, Madrid y Andalucía",
-        "Galicia, Navarra y Murcia"
+        "Una zona de humedales con muchas aves.",
+        "Una zona con volcanes en Lanzarote.",
+        "Un bosque en la isla de La Gomera."
       ],
       "correct": 0
     },
@@ -31,51 +29,47 @@
       "id": "b1-geografia-05.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué isla de las Canarias se encuentra el Parque Nacional volcánico de Timanfaya?",
+      "question": "Which park was declared in 2021, according to the text?",
       "options": [
-        "En Lanzarote",
-        "En Mallorca",
-        "En Ibiza",
-        "En Menorca"
+        "La Sierra de las Nieves.",
+        "El parque de Timanfaya.",
+        "La Montaña de Covadonga."
       ],
       "correct": 0
     },
     {
       "id": "b1-geografia-05.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué comunidad autónoma está situado el Parque Nacional de Monfragüe?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "En Extremadura (provincia de Cáceres)",
-        "En Cantabria",
-        "En las Islas Baleares",
-        "En Navarra"
+        "Los dos primeros parques se crearon en 1918.",
+        "Los dos primeros parques se creó en 1918.",
+        "Los dos primeros parques crearon en 1918."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "pasiva-refleja"
+      ]
     },
     {
       "id": "b1-geografia-05.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué provincia aragonesa del Pirineo se encuentra el Parque Nacional de Ordesa y Monte Perdido?",
-      "options": [
-        "En Huesca (Aragón)",
-        "En Almería",
-        "En Pontevedra",
-        "En Badajoz"
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Cuántos parques nacionales hay en España?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
       ],
-      "correct": 0
-    },
-    {
-      "id": "b1-geografia-05.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Parque Nacional»?",
       "options": [
-        "National Park",
-        "UNESCO Biosphere Reserve",
-        "Picos de Europa (first National Park in Spain, 1918)",
-        "Timanfaya National Park (Lanzarote)"
+        "Hay dieciséis, y el último se declaró en 2021.",
+        "Hay doce, y el último se declaró en 2021.",
+        "Hay dieciséis, y el último se declaró en 1918."
       ],
       "correct": 0,
       "teaches": [
@@ -83,17 +77,53 @@
       ]
     },
     {
-      "id": "b1-geografia-05.ex07",
-      "type": "multiple-choice",
+      "id": "b1-geografia-05.ex06",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Parque Nacional de Doñana»?",
-      "options": [
-        "Doñana National Park (Andalusia)",
-        "Timanfaya National Park (Lanzarote)",
-        "Ordesa y Monte Perdido National Park (Pyrenees, Huesca)",
-        "biodiversity"
+      "pairs": [
+        [
+          "el parque nacional",
+          "national park"
+        ],
+        [
+          "la naturaleza",
+          "nature"
+        ],
+        [
+          "proteger",
+          "to protect"
+        ],
+        [
+          "el humedal",
+          "wetland"
+        ],
+        [
+          "el ave",
+          "bird"
+        ]
       ],
-      "correct": 0,
+      "teaches": [
+        "b1-physical-geography-vocab"
+      ]
+    },
+    {
+      "id": "b1-geografia-05.ex07",
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "el bosque",
+          "forest"
+        ],
+        [
+          "crear",
+          "to create"
+        ],
+        [
+          "declarar",
+          "to declare"
+        ]
+      ],
       "teaches": [
         "b1-physical-geography-vocab"
       ]
@@ -101,21 +131,22 @@
     {
       "id": "b1-geografia-05.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El Parque Nacional de ___ está situado en Andalucía y es uno de los grandes refugios del lince ibérico.",
-      "answer": "Doñana",
-      "english": "Doñana National Park is located in Andalusia and is one of the great sanctuaries of the Iberian lynx.",
+      "category": "grammar",
+      "sentence": "La Sierra de las Nieves se ___ parque nacional en 2021.",
+      "hint": "declarar",
+      "answer": "declaró",
+      "english": "The Sierra de las Nieves was declared a national park in 2021.",
       "teaches": [
-        "b1-physical-geography-vocab"
+        "pasiva-refleja"
       ]
     },
     {
       "id": "b1-geografia-05.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El Parque Nacional de los ___ de Europa fue el primer espacio declarado Parque Nacional en España en 1918.",
-      "answer": "Picos",
-      "english": "Picos de Europa National Park was the first area declared a National Park in Spain in 1918.",
+      "sentence": "Doñana es una zona de ___ con muchas aves.",
+      "answer": "humedales",
+      "english": "Doñana is a wetland area with many birds.",
       "teaches": [
         "b1-physical-geography-vocab"
       ]
@@ -123,46 +154,44 @@
     {
       "id": "b1-geografia-05.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Los",
-        "Picos",
-        "de",
-        "Europa",
-        "fueron",
-        "el",
-        "primer",
-        "Parque",
-        "Nacional",
-        "declarado",
-        "en",
-        "España."
+        "En",
+        "los",
+        "parques",
+        "nacionales",
+        "se",
+        "protegen",
+        "los",
+        "animales",
+        "y",
+        "las",
+        "plantas."
       ],
       "solution": [
-        "Los",
-        "Picos",
-        "de",
-        "Europa",
-        "fueron",
-        "el",
-        "primer",
-        "Parque",
-        "Nacional",
-        "declarado",
-        "en",
-        "España."
+        "En",
+        "los",
+        "parques",
+        "nacionales",
+        "se",
+        "protegen",
+        "los",
+        "animales",
+        "y",
+        "las",
+        "plantas."
       ],
-      "english": "The Picos de Europa were the first National Park declared in Spain.",
+      "english": "Animals and plants are protected in the national parks.",
       "teaches": [
-        "b1-physical-geography-vocab"
+        "pasiva-refleja"
       ]
     },
     {
       "id": "b1-geografia-05.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El Parque Nacional de Doñana se encuentra en Andalucía y el de Timanfaya está en Lanzarote.",
-      "english": "Doñana National Park is located in Andalusia and Timanfaya is in Lanzarote.",
+      "sentence": "Los dos primeros parques se crearon en 1918.",
+      "english": "The first two parks were created in 1918.",
       "teaches": [
         "b1-physical-geography-vocab"
       ]

@@ -5,12 +5,11 @@
       "id": "b1-norte-05.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es la capital de la Comunidad Foral de Navarra, mundialmente famosa por celebrar en julio las fiestas de San Fermín?",
+      "question": "When is the San Fermín festival, according to the text?",
       "options": [
-        "Pamplona",
-        "Logroño",
-        "Vitoria-Gasteiz",
-        "Zaragoza"
+        "Del 6 al 14 de julio.",
+        "Del 6 al 14 de junio.",
+        "Del 1 al 9 de julio."
       ],
       "correct": 0
     },
@@ -18,12 +17,11 @@
       "id": "b1-norte-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es la capital de la comunidad autónoma uniprovincial de La Rioja?",
+      "question": "What are the encierros, according to the text?",
       "options": [
-        "Logroño",
-        "Pamplona",
-        "Soria",
-        "Burgos"
+        "Los toros corren por las calles hasta la plaza.",
+        "Las personas bailan por las calles hasta la plaza.",
+        "Los toros corren por el campo hasta el río."
       ],
       "correct": 0
     },
@@ -31,69 +29,101 @@
       "id": "b1-norte-05.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué monasterios situados en La Rioja son Patrimonio de la Humanidad por ser considerados la cuna de las primeras palabras escritas en romance castellano y en euskera?",
+      "question": "Which river crosses La Rioja, according to the text?",
       "options": [
-        "San Millán de la Cogolla",
-        "El Monasterio de El Escorial",
-        "El Monasterio de Poblet",
-        "El Monasterio de Guadalupe"
+        "El Ebro.",
+        "El Tajo.",
+        "El Duero."
       ],
       "correct": 0
     },
     {
       "id": "b1-norte-05.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Por qué producto agroalimentario con Denominación de Origen Calificada es mundialmente conocida la comunidad autónoma de La Rioja?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Por sus vinos (vino de Rioja)",
-        "Por los plátanos subtropicales",
-        "Por el arroz de marisma",
-        "Por los dátiles"
+        "En La Rioja se produce mucho vino.",
+        "En La Rioja se producen mucho vino.",
+        "En La Rioja producen se mucho vino."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "pasiva-refleja"
+      ]
     },
     {
       "id": "b1-norte-05.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué día comienzan las fiestas de San Fermín en Pamplona con el lanzamiento del chupinazo?",
-      "options": [
-        "El 6 de julio",
-        "El 19 de marzo",
-        "El 15 de mayo",
-        "El 31 de diciembre"
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Qué se hace en Pamplona en julio?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
       ],
-      "correct": 0
+      "options": [
+        "Se celebran las fiestas de San Fermín.",
+        "Se celebra las fiestas de San Fermín.",
+        "Celebran las fiestas de San Fermín."
+      ],
+      "correct": 0,
+      "teaches": [
+        "pasiva-refleja"
+      ]
     },
     {
       "id": "b1-norte-05.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Comunidad Foral de Navarra»?",
-      "options": [
-        "Chartered Community of Navarre",
-        "Pamplona (capital of Navarre)",
-        "San Fermín festival (July 6–14, Pamplona)",
-        "Logroño (capital of La Rioja)"
+      "pairs": [
+        [
+          "la Comunidad Foral",
+          "Foral Community"
+        ],
+        [
+          "el encierro",
+          "bull run"
+        ],
+        [
+          "el toro",
+          "bull"
+        ],
+        [
+          "el vino",
+          "wine"
+        ],
+        [
+          "la uva",
+          "grape"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-northern-regions-vocab"
       ]
     },
     {
       "id": "b1-norte-05.ex07",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «las Glosas Emilianenses»?",
-      "options": [
-        "Emilianense Glosses (first written notes in Spanish and Basque)",
-        "Logroño (capital of La Rioja)",
-        "Monasteries of San Millán de la Cogolla (Suso and Yuso, UNESCO)",
-        "Rioja Qualified Designation of Origin (wine)"
+      "pairs": [
+        [
+          "producir",
+          "to produce"
+        ],
+        [
+          "el monasterio",
+          "monastery"
+        ],
+        [
+          "la nota",
+          "note"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-northern-regions-vocab"
       ]
@@ -101,21 +131,22 @@
     {
       "id": "b1-norte-05.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La capital de la Comunidad Foral de Navarra es la ciudad de ___.",
-      "answer": "Pamplona",
-      "english": "The capital of the Chartered Community of Navarre is the city of Pamplona.",
+      "category": "grammar",
+      "sentence": "En La Rioja se ___ mucho vino.",
+      "hint": "producir",
+      "answer": "produce",
+      "english": "In La Rioja a lot of wine is produced.",
       "teaches": [
-        "b1-northern-regions-vocab"
+        "pasiva-refleja"
       ]
     },
     {
       "id": "b1-norte-05.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "La capital de la comunidad autónoma de La Rioja es la ciudad de ___.",
-      "answer": "Logroño",
-      "english": "The capital of the autonomous community of La Rioja is the city of Logroño.",
+      "sentence": "En La Rioja se cultiva la ___ cerca del Ebro.",
+      "answer": "uva",
+      "english": "In La Rioja the grape is grown near the Ebro.",
       "teaches": [
         "b1-northern-regions-vocab"
       ]
@@ -123,48 +154,44 @@
     {
       "id": "b1-norte-05.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Los",
-        "Monasterios",
+        "En",
+        "Pamplona",
+        "se",
+        "celebran",
+        "las",
+        "fiestas",
         "de",
         "San",
-        "Millán",
-        "de",
-        "la",
-        "Cogolla",
-        "se",
-        "encuentran",
+        "Fermín",
         "en",
-        "La",
-        "Rioja."
+        "julio."
       ],
       "solution": [
-        "Los",
-        "Monasterios",
+        "En",
+        "Pamplona",
+        "se",
+        "celebran",
+        "las",
+        "fiestas",
         "de",
         "San",
-        "Millán",
-        "de",
-        "la",
-        "Cogolla",
-        "se",
-        "encuentran",
+        "Fermín",
         "en",
-        "La",
-        "Rioja."
+        "julio."
       ],
-      "english": "The Monasteries of San Millán de la Cogolla are located in La Rioja.",
+      "english": "The San Fermín festival is held in Pamplona in July.",
       "teaches": [
-        "b1-northern-regions-vocab"
+        "pasiva-refleja"
       ]
     },
     {
       "id": "b1-norte-05.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Pamplona es la capital de la Comunidad Foral de Navarra y Logroño es la capital de La Rioja.",
-      "english": "Pamplona is the capital of the Chartered Community of Navarre and Logroño is the capital of La Rioja.",
+      "sentence": "Cada mañana se hacen los encierros en las calles de Pamplona.",
+      "english": "Every morning the bull runs are held in the streets of Pamplona.",
       "teaches": [
         "b1-northern-regions-vocab"
       ]

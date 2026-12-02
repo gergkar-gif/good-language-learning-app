@@ -4,29 +4,24 @@
     {
       "id": "b1-garantias-05.ex01",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué documento oficial están obligados a tener todos los comercios y establecimientos abiertos al público en España para que el cliente pueda formular una queja?",
+      "category": "reading",
+      "question": "How many days do you have to return an online purchase, according to the text?",
       "options": [
-        "La hoja de reclamaciones",
-        "El padrón electoral",
-        "El libro de sesiones del Senado",
-        "La carta náutica"
+        "Catorce días.",
+        "Treinta días.",
+        "Siete días."
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-constitutional-guarantees-ombudsman-vocab"
-      ]
+      "correct": 0
     },
     {
       "id": "b1-garantias-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es actualmente el plazo general de la garantía legal para los productos nuevos de consumo en España?",
+      "question": "What does an OMIC do, according to the text?",
       "options": [
-        "3 años desde la entrega del producto",
-        "15 días desde la compra",
-        "3 meses únicamente",
-        "No existe garantía obligatoria por ley"
+        "Da información y ayuda a los consumidores.",
+        "Hace las leyes de consumo.",
+        "Resuelve los problemas en un tribunal."
       ],
       "correct": 0
     },
@@ -34,69 +29,105 @@
       "id": "b1-garantias-05.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué oficina de los ayuntamientos asesora gratuitamente a los vecinos sobre sus derechos como compradores y tramita sus reclamaciones de consumo?",
+      "question": "Why does the text suggest keeping the receipt?",
       "options": [
-        "La OMIC (Oficina Municipal de Información al Consumidor)",
-        "La Jefatura Provincial de Tráfico",
-        "La Capitanía Marítima",
-        "La Confederación Hidrográfica"
+        "Para demostrar qué compraste y cuándo.",
+        "Para pagar menos impuestos.",
+        "Para pedir cita en la sede electrónica."
       ],
       "correct": 0
     },
     {
       "id": "b1-garantias-05.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué protege el artículo 51 de la Constitución mediante procedimientos eficaces?",
+      "category": "grammar",
+      "question": "The shop gives the money back to you. Which sentence says it with two pronouns?",
       "options": [
-        "La seguridad, la salud y los intereses económicos de los consumidores",
-        "La velocidad en las carreteras",
-        "Los partidos políticos",
-        "Las fronteras exteriores"
+        "La tienda te lo devuelve.",
+        "La tienda lo te devuelve.",
+        "La tienda se lo devuelve."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "pronombres-combinados"
+      ]
     },
     {
       "id": "b1-garantias-05.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué artículo de la Constitución Española encomienda a los poderes públicos la defensa de los consumidores y usuarios?",
-      "options": [
-        "El artículo 51",
-        "El artículo 3",
-        "El artículo 66",
-        "El artículo 159"
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "El teléfono nuevo de mi hermana no funciona. ¿Qué hace la tienda?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
       ],
-      "correct": 0
+      "options": [
+        "Si es nuevo, la tienda se lo arregla o se lo cambia.",
+        "Si es nuevo, la tienda me lo arregla o me lo cambia.",
+        "Si es nuevo, la tienda lo se arregla o lo se cambia."
+      ],
+      "correct": 0,
+      "teaches": [
+        "pronombres-combinados"
+      ]
     },
     {
       "id": "b1-garantias-05.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el consumidor y usuario»?",
-      "options": [
-        "consumer and user",
-        "official complaint form",
-        "legal warranty",
-        "Municipal Consumer Information Office"
+      "pairs": [
+        [
+          "el consumidor",
+          "consumer"
+        ],
+        [
+          "la hoja de reclamaciones",
+          "complaint form"
+        ],
+        [
+          "la OMIC",
+          "municipal consumer office"
+        ],
+        [
+          "la garantía",
+          "guarantee"
+        ],
+        [
+          "devolver",
+          "to give back"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-constitutional-guarantees-ombudsman-vocab"
       ]
     },
     {
       "id": "b1-garantias-05.ex07",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el derecho de desistimiento»?",
-      "options": [
-        "right of withdrawal (cooling-off period)",
-        "Municipal Consumer Information Office",
-        "Consumer Arbitration System",
-        "receipt or purchase invoice"
+      "pairs": [
+        [
+          "arreglar",
+          "to repair"
+        ],
+        [
+          "el arbitraje de consumo",
+          "consumer arbitration"
+        ],
+        [
+          "el recibo",
+          "receipt"
+        ],
+        [
+          "la factura",
+          "invoice"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-constitutional-guarantees-ombudsman-vocab"
       ]
@@ -104,21 +135,21 @@
     {
       "id": "b1-garantias-05.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Si un cliente no recibe una atención correcta en un comercio, puede solicitar la ___ de reclamaciones.",
-      "answer": "hoja",
-      "english": "If a customer does not receive proper service in a shop, they can request the official complaint form.",
+      "category": "grammar",
+      "sentence": "Si tu producto no funciona, la tienda te ___ arregla.",
+      "answer": "lo",
+      "english": "If your product does not work, the shop repairs it for you.",
       "teaches": [
-        "b1-constitutional-guarantees-ombudsman-vocab"
+        "pronombres-combinados"
       ]
     },
     {
       "id": "b1-garantias-05.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "En España, los productos nuevos de consumo cuentan con una ___ legal de tres años.",
-      "answer": "garantía",
-      "english": "In Spain, new consumer products come with a three-year legal warranty.",
+      "sentence": "Todas las tiendas deben tener hojas de ___.",
+      "answer": "reclamaciones",
+      "english": "All shops must have complaint forms.",
       "teaches": [
         "b1-constitutional-guarantees-ombudsman-vocab"
       ]
@@ -126,44 +157,42 @@
     {
       "id": "b1-garantias-05.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Los",
-        "poderes",
-        "públicos",
-        "garantizan",
+        "Si",
+        "el",
+        "producto",
+        "no",
+        "funciona,",
         "la",
-        "defensa",
-        "de",
-        "los",
-        "consumidores",
-        "y",
-        "usuarios."
+        "tienda",
+        "te",
+        "lo",
+        "cambia."
       ],
       "solution": [
-        "Los",
-        "poderes",
-        "públicos",
-        "garantizan",
+        "Si",
+        "el",
+        "producto",
+        "no",
+        "funciona,",
         "la",
-        "defensa",
-        "de",
-        "los",
-        "consumidores",
-        "y",
-        "usuarios."
+        "tienda",
+        "te",
+        "lo",
+        "cambia."
       ],
-      "english": "Public authorities guarantee the defense of consumers and users.",
+      "english": "If the product does not work, the shop exchanges it for you.",
       "teaches": [
-        "b1-constitutional-guarantees-ombudsman-vocab"
+        "pronombres-combinados"
       ]
     },
     {
       "id": "b1-garantias-05.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Todos los establecimientos comerciales están obligados a disponer de hojas de reclamaciones para los consumidores.",
-      "english": "All commercial establishments are obliged to have official complaint forms available for consumers.",
+      "sentence": "Si compras algo por internet, normalmente puedes devolverlo en catorce días.",
+      "english": "If you buy something online, you can usually return it within fourteen days.",
       "teaches": [
         "b1-constitutional-guarantees-ombudsman-vocab"
       ]

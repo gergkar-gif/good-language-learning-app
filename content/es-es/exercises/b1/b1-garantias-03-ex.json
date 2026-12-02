@@ -5,12 +5,11 @@
       "id": "b1-garantias-03.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Quién declara inicialmente el estado de alarma en España y por qué plazo máximo antes de necesitar autorización del Congreso para su prórroga?",
+      "question": "Who declares a state of alarm, according to the text?",
       "options": [
-        "El Gobierno mediante decreto acordado en Consejo de Ministros, por un plazo máximo de 15 días",
-        "Los alcaldes de las capitales de provincia, por un plazo de dos años",
-        "El Tribunal de Cuentas, por seis meses",
-        "La Real Academia Española, de forma indefinida"
+        "El Gobierno.",
+        "El Congreso.",
+        "El Tribunal Constitucional."
       ],
       "correct": 0
     },
@@ -18,12 +17,11 @@
       "id": "b1-garantias-03.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué órgano declara el estado de sitio en España según el artículo 116.4 de la Constitución?",
+      "question": "What does the Government need before declaring a state of exception, according to the text?",
       "options": [
-        "El Congreso de los Diputados por mayoría absoluta, a propuesta exclusiva del Gobierno",
-        "El Ministerio de Agricultura sin consultar a las Cortes",
-        "Cualquier comisaría de policía",
-        "Las diputaciones provinciales"
+        "La autorización del Congreso.",
+        "El voto del Senado.",
+        "La decisión del Tribunal Constitucional."
       ],
       "correct": 0
     },
@@ -31,51 +29,51 @@
       "id": "b1-garantias-03.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Se puede disolver el Congreso de los Diputados mientras esté vigente un estado de alarma, de excepción o de sitio?",
+      "question": "What did the Constitutional Court say in 2021, according to the text?",
       "options": [
-        "No, el artículo 116.5 prohíbe expresamente disolver el Congreso mientras estén declarados",
-        "Sí, queda disuelto automáticamente el primer día",
-        "Sí, si lo pide un concejal",
-        "Solo en los meses de invierno"
+        "Algunas medidas iban demasiado lejos.",
+        "Algunas medidas eran demasiado largas.",
+        "Algunas medidas eran demasiado caras."
       ],
       "correct": 0
     },
     {
       "id": "b1-garantias-03.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuáles son los tres estados extraordinarios regulados en el artículo 116 de la Constitución Española?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Los estados de alarma, de excepción y de sitio",
-        "Los estados de primavera, verano y otoño",
-        "Los estados municipal, provincial y comarcal",
-        "Los estados civil, mercantil y laboral"
+        "Si hubiera una epidemia grave, el Gobierno podría declarar el estado de alarma.",
+        "Si habría una epidemia grave, el Gobierno podría declarar el estado de alarma.",
+        "Si hubiera una epidemia grave, el Gobierno puede declarar el estado de alarma."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "hypothetical-structures"
+      ],
+      "distractor_skills": {
+        "1": "condicional-irregular",
+        "2": "present-tense"
+      }
     },
     {
       "id": "b1-garantias-03.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué requisito previo necesita el Gobierno para poder declarar el estado de excepción?",
-      "options": [
-        "La previa autorización del Congreso de los Diputados",
-        "El permiso de los bancos privados",
-        "Un sorteo público municipal",
-        "Ninguno, puede declararlo por cinco años sin consultar a nadie"
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Quién declara el estado de sitio?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
       ],
-      "correct": 0
-    },
-    {
-      "id": "b1-garantias-03.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el estado de alarma»?",
       "options": [
-        "state of alarm",
-        "state of emergency / exception",
-        "state of siege / martial law",
-        "extension (of a deadline)"
+        "Lo declara el Congreso, con la mayoría absoluta.",
+        "Lo declara el Gobierno, con la mayoría absoluta.",
+        "Lo declara el Congreso, con el permiso del Senado."
       ],
       "correct": 0,
       "teaches": [
@@ -83,17 +81,65 @@
       ]
     },
     {
-      "id": "b1-garantias-03.ex07",
-      "type": "multiple-choice",
+      "id": "b1-garantias-03.ex06",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el decreto acordado en Consejo de Ministros»?",
-      "options": [
-        "decree approved by the Council of Ministers",
-        "extension (of a deadline)",
-        "prior authorization",
-        "dissolution of Congress"
+      "pairs": [
+        [
+          "el estado de alarma",
+          "state of alarm"
+        ],
+        [
+          "el estado de excepción",
+          "state of exception"
+        ],
+        [
+          "el estado de sitio",
+          "state of siege"
+        ],
+        [
+          "la epidemia",
+          "epidemic"
+        ],
+        [
+          "declarar",
+          "to declare"
+        ]
       ],
-      "correct": 0,
+      "teaches": [
+        "b1-constitutional-guarantees-ombudsman-vocab"
+      ]
+    },
+    {
+      "id": "b1-garantias-03.ex07",
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "prolongar",
+          "to extend"
+        ],
+        [
+          "la autorización",
+          "authorisation"
+        ],
+        [
+          "la mayoría absoluta",
+          "absolute majority"
+        ],
+        [
+          "la huelga",
+          "strike"
+        ],
+        [
+          "el controlador aéreo",
+          "air traffic controller"
+        ],
+        [
+          "la pandemia",
+          "pandemic"
+        ]
+      ],
       "teaches": [
         "b1-constitutional-guarantees-ombudsman-vocab"
       ]
@@ -101,21 +147,22 @@
     {
       "id": "b1-garantias-03.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El estado de ___ es declarado por el Gobierno mediante decreto por un plazo máximo de quince días.",
-      "answer": "alarma",
-      "english": "The state of alarm is declared by the Government by decree for a maximum period of fifteen days.",
+      "category": "grammar",
+      "sentence": "Si hubiera una epidemia grave, el Gobierno ___ declarar el estado de alarma.",
+      "hint": "poder",
+      "answer": "podría",
+      "english": "If there were a serious epidemic, the Government could declare a state of alarm.",
       "teaches": [
-        "b1-constitutional-guarantees-ombudsman-vocab"
+        "hypothetical-structures"
       ]
     },
     {
       "id": "b1-garantias-03.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Para prorrogar el estado de alarma más allá de quince días es indispensable la autorización del ___ de los Diputados.",
-      "answer": "Congreso",
-      "english": "To extend the state of alarm beyond fifteen days, the authorization of the Congress of Deputies is indispensable.",
+      "sentence": "Para ___ el estado de alarma, el Gobierno necesita el permiso del Congreso.",
+      "answer": "prolongar",
+      "english": "To extend the state of alarm, the Government needs the Congress's permission.",
       "teaches": [
         "b1-constitutional-guarantees-ombudsman-vocab"
       ]
@@ -123,46 +170,50 @@
     {
       "id": "b1-garantias-03.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "La",
-        "Constitución",
-        "regula",
-        "los",
-        "estados",
+        "Si",
+        "hubiera",
+        "una",
+        "crisis",
+        "más",
+        "grave,",
+        "el",
+        "Gobierno",
+        "podría",
+        "declarar",
+        "el",
+        "estado",
         "de",
-        "alarma,",
-        "de",
-        "excepción",
-        "y",
-        "de",
-        "sitio."
+        "excepción."
       ],
       "solution": [
-        "La",
-        "Constitución",
-        "regula",
-        "los",
-        "estados",
+        "Si",
+        "hubiera",
+        "una",
+        "crisis",
+        "más",
+        "grave,",
+        "el",
+        "Gobierno",
+        "podría",
+        "declarar",
+        "el",
+        "estado",
         "de",
-        "alarma,",
-        "de",
-        "excepción",
-        "y",
-        "de",
-        "sitio."
+        "excepción."
       ],
-      "english": "The Constitution regulates the states of alarm, exception, and siege.",
+      "english": "If there were a more serious crisis, the Government could declare a state of exception.",
       "teaches": [
-        "b1-constitutional-guarantees-ombudsman-vocab"
+        "hypothetical-structures"
       ]
     },
     {
       "id": "b1-garantias-03.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El estado de alarma es declarado por el Gobierno por un plazo máximo de quince días.",
-      "english": "The state of alarm is declared by the Government for a maximum period of fifteen days.",
+      "sentence": "En una situación muy grave se pueden limitar algunos derechos.",
+      "english": "In a very serious situation some rights can be limited.",
       "teaches": [
         "b1-constitutional-guarantees-ombudsman-vocab"
       ]

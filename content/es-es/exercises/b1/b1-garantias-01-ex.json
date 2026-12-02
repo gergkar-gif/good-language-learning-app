@@ -5,12 +5,11 @@
       "id": "b1-garantias-01.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "Según el artículo 54 de la Constitución Española, ¿qué institución designa al Defensor del Pueblo y ante quién da cuenta de su gestión?",
+      "question": "According to the text, who does the Ombudsman work for?",
       "options": [
-        "Las Cortes Generales (Congreso de los Diputados y Senado)",
-        "El Banco Central Europeo",
-        "El Ministerio de Hacienda",
-        "Las cámaras de comercio provinciales"
+        "Para las Cortes Generales.",
+        "Para el Gobierno.",
+        "Para el Tribunal Constitucional."
       ],
       "correct": 0
     },
@@ -18,12 +17,11 @@
       "id": "b1-garantias-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es la función principal del Defensor del Pueblo?",
+      "question": "Which administrations does the Ombudsman watch over, according to the text?",
       "options": [
-        "Defender los derechos fundamentales de los ciudadanos supervisando la actividad de la Administración",
-        "Recaudar el Impuesto sobre el Valor Añadido (IVA)",
-        "Dirigir la política exterior y militar del Gobierno",
-        "Imponer multas de tráfico en las carreteras"
+        "El Estado, las comunidades autónomas y los ayuntamientos.",
+        "Los bancos, las tiendas y los ayuntamientos.",
+        "El Estado, los tribunales y las universidades."
       ],
       "correct": 0
     },
@@ -31,51 +29,47 @@
       "id": "b1-garantias-01.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuánto cuesta presentar una queja ante el Defensor del Pueblo en España?",
+      "question": "For how many years do the Cortes choose the Ombudsman, according to the text?",
       "options": [
-        "Es un trámite totalmente gratuito y no requiere abogado ni procurador",
-        "Cuesta 300 euros de tasa obligatoria",
-        "Exige contratar a tres abogados mercantiles",
-        "Solo pueden presentarla los diputados y senadores"
+        "Para cinco años.",
+        "Para tres años.",
+        "Para diez años."
       ],
       "correct": 0
     },
     {
       "id": "b1-garantias-01.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Por cuántos años es elegido el Defensor del Pueblo por las Cortes Generales?",
+      "category": "grammar",
+      "question": "Which sentence says that people in general can file a complaint?",
       "options": [
-        "Por 5 años",
-        "Por 2 años",
-        "De forma vitalicia",
-        "Por 10 meses"
+        "Se puede presentar una queja gratis.",
+        "Puede se presentar una queja gratis.",
+        "Se pueden presentar una queja gratis."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "se-impersonal"
+      ]
     },
     {
       "id": "b1-garantias-01.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "Según el artículo 54 de la Constitución, ¿qué tipo de ley regula la institución del Defensor del Pueblo?",
-      "options": [
-        "Una ley orgánica",
-        "Una ley municipal",
-        "Un decreto de alcaldía",
-        "Una ordenanza deportiva"
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Cuesta dinero presentar una queja al Defensor del Pueblo?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
       ],
-      "correct": 0
-    },
-    {
-      "id": "b1-garantias-01.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Defensor del Pueblo»?",
       "options": [
-        "Ombudsman",
-        "high commissioner",
-        "to supervise the activity",
-        "to report to the Cortes Generales"
+        "No, la queja es gratis y no se necesita abogado.",
+        "No, la queja es gratis, pero se necesita abogado.",
+        "Sí, la queja cuesta dinero, pero no se necesita abogado."
       ],
       "correct": 0,
       "teaches": [
@@ -83,17 +77,53 @@
       ]
     },
     {
-      "id": "b1-garantias-01.ex07",
-      "type": "multiple-choice",
+      "id": "b1-garantias-01.ex06",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «presentar una queja»?",
-      "options": [
-        "to file a complaint",
-        "to report to the Cortes Generales",
-        "administrative action",
-        "annual report"
+      "pairs": [
+        [
+          "el Defensor del Pueblo",
+          "Ombudsman"
+        ],
+        [
+          "el alto comisionado",
+          "high commissioner"
+        ],
+        [
+          "la queja",
+          "complaint"
+        ],
+        [
+          "gratis",
+          "free of charge"
+        ]
       ],
-      "correct": 0,
+      "teaches": [
+        "b1-constitutional-guarantees-ombudsman-vocab"
+      ]
+    },
+    {
+      "id": "b1-garantias-01.ex07",
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "vigilar",
+          "to supervise"
+        ],
+        [
+          "el recurso de amparo",
+          "appeal to the Constitutional Court"
+        ],
+        [
+          "el informe",
+          "report"
+        ],
+        [
+          "tres quintos",
+          "three fifths"
+        ]
+      ],
       "teaches": [
         "b1-constitutional-guarantees-ombudsman-vocab"
       ]
@@ -101,21 +131,22 @@
     {
       "id": "b1-garantias-01.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El Defensor del Pueblo es el alto ___ de las Cortes Generales para defender los derechos ciudadanos.",
-      "answer": "comisionado",
-      "english": "The Ombudsman is the high commissioner of the Cortes Generales to defend citizens' rights.",
+      "category": "grammar",
+      "sentence": "No se ___ abogado para presentar una queja.",
+      "hint": "necesitar",
+      "answer": "necesita",
+      "english": "A lawyer is not needed to file a complaint.",
       "teaches": [
-        "b1-constitutional-guarantees-ombudsman-vocab"
+        "se-impersonal"
       ]
     },
     {
       "id": "b1-garantias-01.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Para defender los derechos del Título I, el Defensor del Pueblo supervisa la actividad de la ___.",
-      "answer": "Administración",
-      "english": "To defend the rights of Title I, the Ombudsman supervises the activity of the Administration.",
+      "sentence": "El Defensor del Pueblo vigila a la administración y presenta un ___ a las Cortes cada año.",
+      "answer": "informe",
+      "english": "The Ombudsman supervises the administration and presents a report to the Cortes every year.",
       "teaches": [
         "b1-constitutional-guarantees-ombudsman-vocab"
       ]
@@ -123,46 +154,36 @@
     {
       "id": "b1-garantias-01.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Cualquier",
-        "ciudadano",
+        "Se",
         "puede",
         "presentar",
         "una",
         "queja",
-        "gratuita",
-        "ante",
-        "el",
-        "Defensor",
-        "del",
-        "Pueblo."
+        "sin",
+        "abogado."
       ],
       "solution": [
-        "Cualquier",
-        "ciudadano",
+        "Se",
         "puede",
         "presentar",
         "una",
         "queja",
-        "gratuita",
-        "ante",
-        "el",
-        "Defensor",
-        "del",
-        "Pueblo."
+        "sin",
+        "abogado."
       ],
-      "english": "Any citizen can file a free complaint with the Ombudsman.",
+      "english": "A complaint can be filed without a lawyer.",
       "teaches": [
-        "b1-constitutional-guarantees-ombudsman-vocab"
+        "se-impersonal"
       ]
     },
     {
       "id": "b1-garantias-01.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El Defensor del Pueblo es el alto comisionado de las Cortes Generales y supervisa la actividad de la Administración.",
-      "english": "The Ombudsman is the high commissioner of the Cortes Generales and supervises the activity of the Administration.",
+      "sentence": "Se puede presentar una queja gratis y no se necesita abogado.",
+      "english": "A complaint can be filed free of charge and a lawyer is not needed.",
       "teaches": [
         "b1-constitutional-guarantees-ombudsman-vocab"
       ]

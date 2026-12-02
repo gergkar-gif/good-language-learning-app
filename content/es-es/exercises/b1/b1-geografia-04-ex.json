@@ -5,12 +5,11 @@
       "id": "b1-geografia-04.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué tipo de clima es característico de las Islas Canarias, con temperaturas suaves y primaverales durante todo el año?",
+      "question": "What is the weather like in the north, according to the text?",
       "options": [
-        "El clima subtropical",
-        "El clima polar ártico",
-        "El clima alpino de alta montaña en todas sus playas",
-        "El clima continental extremo"
+        "Las temperaturas son suaves y llueve a menudo.",
+        "Los inviernos son fríos y llueve pocas veces.",
+        "Los veranos son secos y llueve a veces."
       ],
       "correct": 0
     },
@@ -18,12 +17,11 @@
       "id": "b1-geografia-04.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué clima predomina en el norte de España (Galicia, Asturias, Cantabria y País Vasco), caracterizado por lluvias abundantes todo el año y paisajes verdes?",
+      "question": "Which climate do the Canary Islands have, according to the text?",
       "options": [
-        "El clima oceánico o atlántico",
-        "El clima desértico",
-        "El clima tropical monzónico",
-        "El clima ecuatorial"
+        "Subtropical.",
+        "Continental.",
+        "Oceánico."
       ],
       "correct": 0
     },
@@ -31,51 +29,47 @@
       "id": "b1-geografia-04.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cómo son los inviernos y los veranos en el clima mediterráneo de interior (o continentalizado) propio de la Meseta Central?",
+      "question": "What are the winters like in the interior, according to the text?",
       "options": [
-        "Los inviernos son fríos y los veranos son muy calurosos y secos",
-        "No existe diferencia de temperatura entre enero y agosto",
-        "Llueve torrencialmente todos los días de julio y agosto",
-        "La temperatura nunca baja de 25 grados en invierno"
+        "Fríos.",
+        "Suaves.",
+        "Calurosos."
       ],
       "correct": 0
     },
     {
       "id": "b1-geografia-04.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué zona del sureste de España se registra el clima mediterráneo más seco y árido de Europa?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "En Almería, Murcia y parte de Alicante",
-        "En A Coruña y Lugo",
-        "En Oviedo y Santander",
-        "En San Sebastián y Bilbao"
+        "En Canarias casi nunca hace frío.",
+        "En Canarias no casi nunca hace frío.",
+        "En Canarias casi nunca hacen frío."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "frequency-adverbs"
+      ]
     },
     {
       "id": "b1-geografia-04.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Dónde se localiza en España el clima de montaña con abundantes nevadas invernales?",
-      "options": [
-        "En grandes cordilleras como los Pirineos",
-        "En las playas de Fuerteventura",
-        "En el Delta del Ebro al nivel del mar",
-        "En la bahía de Cádiz"
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Llueve mucho en el norte de España?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
       ],
-      "correct": 0
-    },
-    {
-      "id": "b1-geografia-04.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el clima oceánico (o atlántico)»?",
       "options": [
-        "oceanic climate",
-        "Mediterranean climate",
-        "subtropical climate (Canary Islands)",
-        "abundant rainfall"
+        "Sí, allí llueve a menudo y el paisaje es muy verde.",
+        "Sí, allí llueve a menudo y el paisaje es muy seco.",
+        "No, allí llueve poco y el paisaje es muy verde."
       ],
       "correct": 0,
       "teaches": [
@@ -83,17 +77,61 @@
       ]
     },
     {
-      "id": "b1-geografia-04.ex07",
-      "type": "multiple-choice",
+      "id": "b1-geografia-04.ex06",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el clima de montaña»?",
-      "options": [
-        "mountain climate",
-        "abundant rainfall",
-        "temperature range (difference between winter and summer)",
-        "to be characterized by"
+      "pairs": [
+        [
+          "el clima",
+          "climate"
+        ],
+        [
+          "la temperatura",
+          "temperature"
+        ],
+        [
+          "suave",
+          "mild"
+        ],
+        [
+          "llover",
+          "to rain"
+        ],
+        [
+          "nevar",
+          "to snow"
+        ]
       ],
-      "correct": 0,
+      "teaches": [
+        "b1-physical-geography-vocab"
+      ]
+    },
+    {
+      "id": "b1-geografia-04.ex07",
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "oceánico",
+          "oceanic"
+        ],
+        [
+          "continental",
+          "continental"
+        ],
+        [
+          "subtropical",
+          "subtropical"
+        ],
+        [
+          "seco",
+          "dry"
+        ],
+        [
+          "el paisaje",
+          "landscape"
+        ]
+      ],
       "teaches": [
         "b1-physical-geography-vocab"
       ]
@@ -101,24 +139,21 @@
     {
       "id": "b1-geografia-04.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Las Islas Canarias disfrutan de un clima ___ con temperaturas suaves durante todo el año.",
-      "answer": "subtropical",
-      "english": "The Canary Islands enjoy a subtropical climate with mild temperatures throughout the year.",
+      "category": "grammar",
+      "sentence": "En Canarias casi ___ hace frío en la costa.",
+      "answer": "nunca",
+      "english": "In the Canary Islands it is almost never cold on the coast.",
       "teaches": [
-        "b1-physical-geography-vocab"
+        "frequency-adverbs"
       ]
     },
     {
       "id": "b1-geografia-04.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El clima ___ del norte de España se caracteriza por precipitaciones abundantes y regulares.",
-      "answers": [
-        "oceánico",
-        "atlántico"
-      ],
-      "english": "The oceanic climate of northern Spain is characterized by abundant and regular rainfall.",
+      "sentence": "En el norte llueve a menudo y las ___ son suaves.",
+      "answer": "temperaturas",
+      "english": "In the north it often rains and the temperatures are mild.",
       "teaches": [
         "b1-physical-geography-vocab"
       ]
@@ -126,50 +161,34 @@
     {
       "id": "b1-geografia-04.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "El",
+        "En",
+        "el",
         "norte",
-        "de",
-        "España",
-        "se",
-        "caracteriza",
-        "por",
-        "su",
-        "clima",
-        "oceánico",
-        "y",
-        "sus",
-        "paisajes",
-        "verdes."
+        "llueve",
+        "a",
+        "menudo."
       ],
       "solution": [
-        "El",
+        "En",
+        "el",
         "norte",
-        "de",
-        "España",
-        "se",
-        "caracteriza",
-        "por",
-        "su",
-        "clima",
-        "oceánico",
-        "y",
-        "sus",
-        "paisajes",
-        "verdes."
+        "llueve",
+        "a",
+        "menudo."
       ],
-      "english": "Northern Spain is characterized by its oceanic climate and its green landscapes.",
+      "english": "In the north it often rains.",
       "teaches": [
-        "b1-physical-geography-vocab"
+        "frequency-adverbs"
       ]
     },
     {
       "id": "b1-geografia-04.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Las Islas Canarias tienen un clima subtropical con temperaturas suaves durante todo el año.",
-      "english": "The Canary Islands have a subtropical climate with mild temperatures throughout the year.",
+      "sentence": "En el interior los inviernos son fríos y los veranos son calurosos.",
+      "english": "In the interior the winters are cold and the summers are hot.",
       "teaches": [
         "b1-physical-geography-vocab"
       ]

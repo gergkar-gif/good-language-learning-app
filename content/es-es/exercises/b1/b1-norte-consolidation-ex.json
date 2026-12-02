@@ -3,78 +3,106 @@
   "exercises": [
     {
       "id": "b1-norte-consolidation.ex01",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuáles son las cuatro provincias que integran la comunidad autónoma de Galicia?",
-      "options": [
-        "A Coruña, Lugo, Ourense y Pontevedra",
-        "Oviedo, Santander, Bilbao y Vitoria",
-        "León, Zamora, Salamanca y Palencia",
-        "Huesca, Zaragoza, Teruel y Soria"
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "la ría",
+          "sea inlet"
+        ],
+        [
+          "el Principado",
+          "principality"
+        ],
+        [
+          "la cueva",
+          "cave"
+        ],
+        [
+          "el museo",
+          "museum"
+        ],
+        [
+          "el vino",
+          "wine"
+        ]
       ],
-      "correct": 0
+      "teaches": [
+        "b1-northern-regions-vocab"
+      ]
     },
     {
       "id": "b1-norte-consolidation.ex02",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es la capital de la comunidad autónoma uniprovincial del Principado de Asturias, sede de la entrega de los Premios Princesa de Asturias?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Oviedo",
-        "Santander",
-        "Pamplona",
-        "Santiago de Compostela"
+        "La muralla romana de Lugo fue declarada Patrimonio de la Humanidad.",
+        "La muralla romana de Lugo fue declarado Patrimonio de la Humanidad.",
+        "La muralla romana de Lugo declaró Patrimonio de la Humanidad."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "ser-passive"
+      ]
     },
     {
       "id": "b1-norte-consolidation.ex03",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es la capital de la comunidad autónoma uniprovincial de Cantabria?",
+      "category": "grammar",
+      "question": "Which sentence compares two regions correctly?",
       "options": [
-        "Santander",
-        "Oviedo",
-        "Vitoria-Gasteiz",
-        "Bilbao"
+        "Asturias es más pequeña que Galicia.",
+        "Asturias es más pequeña como Galicia.",
+        "Asturias es tan pequeña que Galicia."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "comparatives"
+      ]
     },
     {
       "id": "b1-norte-consolidation.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuáles son las tres provincias (o territorios históricos) que componen la comunidad autónoma del País Vasco?",
+      "category": "grammar",
+      "question": "Which sentence says what had already happened?",
       "options": [
-        "Álava, Bizkaia (Vizcaya) y Gipuzkoa (Guipúzcoa)",
-        "A Coruña, Lugo y Ourense",
-        "Huesca, Zaragoza y Teruel",
-        "León, Palencia y Burgos"
+        "Antes de 1879, los expertos no habían visto pinturas tan antiguas.",
+        "Antes de 1879, los expertos no ha visto pinturas tan antiguas.",
+        "Antes de 1879, los expertos no habían vistos pinturas tan antiguas."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "pluscuamperfecto"
+      ],
+      "distractor_skills": {
+        "1": "preterito-perfecto"
+      }
     },
     {
       "id": "b1-norte-consolidation.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es la capital de la Comunidad Foral de Navarra, mundialmente famosa por celebrar en julio las fiestas de San Fermín?",
+      "category": "grammar",
+      "question": "Which sentence says since when the museum is open?",
       "options": [
-        "Pamplona",
-        "Logroño",
-        "Vitoria-Gasteiz",
-        "Zaragoza"
+        "El museo Guggenheim está abierto desde 1997.",
+        "El museo Guggenheim está abierto desde hace 1997.",
+        "El museo Guggenheim está abierto hace 1997."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "desde-desde-hace"
+      ]
     },
     {
       "id": "b1-norte-consolidation.ex06",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La comunidad autónoma de Galicia tiene su capital en ___ de Compostela.",
-      "answer": "Santiago",
-      "english": "The autonomous community of Galicia has its capital in Santiago de Compostela.",
+      "category": "grammar",
+      "sentence": "En Asturias se ___ sidra con manzanas.",
+      "answer": "hace",
+      "english": "In Asturias cider is made from apples.",
       "teaches": [
-        "b1-northern-regions-vocab"
+        "pasiva-refleja"
       ]
     },
     {
@@ -82,36 +110,24 @@
       "type": "sentence-builder",
       "category": "vocabulary",
       "tiles": [
-        "Los",
-        "Premios",
-        "Princesa",
-        "de",
-        "Asturias",
-        "se",
-        "entregan",
-        "en",
-        "el",
-        "Teatro",
-        "Campoamor",
-        "de",
-        "Oviedo."
+        "Vitoria-Gasteiz",
+        "es",
+        "la",
+        "capital",
+        "del",
+        "País",
+        "Vasco."
       ],
       "solution": [
-        "Los",
-        "Premios",
-        "Princesa",
-        "de",
-        "Asturias",
-        "se",
-        "entregan",
-        "en",
-        "el",
-        "Teatro",
-        "Campoamor",
-        "de",
-        "Oviedo."
+        "Vitoria-Gasteiz",
+        "es",
+        "la",
+        "capital",
+        "del",
+        "País",
+        "Vasco."
       ],
-      "english": "The Princess of Asturias Awards are presented at the Campoamor Theater in Oviedo.",
+      "english": "Vitoria-Gasteiz is the capital of the Basque Country.",
       "teaches": [
         "b1-northern-regions-vocab"
       ]
@@ -120,8 +136,8 @@
       "id": "b1-norte-consolidation.ex08",
       "type": "dictation",
       "category": "listening",
-      "sentence": "La Cueva de Altamira se encuentra en Cantabria y la capital de la comunidad es Santander.",
-      "english": "The Cave of Altamira is located in Cantabria and the capital of the community is Santander.",
+      "sentence": "Santander es la capital de Cantabria.",
+      "english": "Santander is the capital of Cantabria.",
       "teaches": [
         "b1-northern-regions-vocab"
       ]

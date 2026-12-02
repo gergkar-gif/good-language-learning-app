@@ -5,12 +5,11 @@
       "id": "b1-norte-01.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuáles son las cuatro provincias que integran la comunidad autónoma de Galicia?",
+      "question": "How many provinces does Galicia have, according to the text?",
       "options": [
-        "A Coruña, Lugo, Ourense y Pontevedra",
-        "Oviedo, Santander, Bilbao y Vitoria",
-        "León, Zamora, Salamanca y Palencia",
-        "Huesca, Zaragoza, Teruel y Soria"
+        "Cuatro.",
+        "Tres.",
+        "Cinco."
       ],
       "correct": 0
     },
@@ -18,12 +17,11 @@
       "id": "b1-norte-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es la capital de la comunidad autónoma de Galicia, meta del célebre camino de peregrinación europeo?",
+      "question": "What is the Camino de Santiago, according to the text?",
       "options": [
-        "Santiago de Compostela",
-        "La ciudad de Vigo",
-        "La ciudad de Ourense",
-        "La ciudad de Pontevedra"
+        "Un camino que se hace a pie hasta Santiago.",
+        "Un camino que se hace en barco hasta Santiago.",
+        "Un camino que se hace a pie hasta Lugo."
       ],
       "correct": 0
     },
@@ -31,51 +29,47 @@
       "id": "b1-norte-01.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué ciudad gallega se encuentra la Torre de Hércules, el faro romano en activo más antiguo del mundo?",
+      "question": "What is a ría, according to the text?",
       "options": [
-        "En A Coruña",
-        "En Ourense",
-        "En Pontevedra",
-        "En Lugo"
+        "Una entrada del mar en la tierra.",
+        "Un río que baja de las montañas.",
+        "Una isla cerca de la costa."
       ],
       "correct": 0
     },
     {
       "id": "b1-norte-01.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál de las cuatro provincias de Galicia es la única que no tiene costa marítima?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Ourense",
-        "Pontevedra",
-        "A Coruña",
-        "Lugo"
+        "El casco antiguo de Santiago fue declarado Patrimonio de la Humanidad.",
+        "El casco antiguo de Santiago fue declarada Patrimonio de la Humanidad.",
+        "El casco antiguo de Santiago declaró Patrimonio de la Humanidad."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "ser-passive"
+      ]
     },
     {
       "id": "b1-norte-01.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué ciudad gallega es famosa por conservar completo todo el perímetro de su Muralla romana, declarada Patrimonio de la Humanidad?",
-      "options": [
-        "Lugo",
-        "Vigo",
-        "Santiago de Compostela",
-        "Pontevedra"
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Cuál es la capital de Galicia?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
       ],
-      "correct": 0
-    },
-    {
-      "id": "b1-norte-01.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Santiago de Compostela»?",
       "options": [
-        "Santiago de Compostela (capital of Galicia)",
-        "the four provinces of Galicia",
-        "ria / coastal inlet",
-        "Tower of Hercules (Roman lighthouse in A Coruña)"
+        "Santiago de Compostela, donde termina el Camino de Santiago.",
+        "Vigo, donde termina el Camino de Santiago.",
+        "Santiago de Compostela, donde está la Torre de Hércules."
       ],
       "correct": 0,
       "teaches": [
@@ -83,17 +77,69 @@
       ]
     },
     {
-      "id": "b1-norte-01.ex07",
-      "type": "multiple-choice",
+      "id": "b1-norte-01.ex06",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Camino de Santiago»?",
-      "options": [
-        "Way of St. James (pilgrimage route)",
-        "Tower of Hercules (Roman lighthouse in A Coruña)",
-        "Roman Walls of Lugo (UNESCO)",
-        "bagpiper / traditional Galician dance"
+      "pairs": [
+        [
+          "la ría",
+          "sea inlet"
+        ],
+        [
+          "la pesca",
+          "fishing"
+        ],
+        [
+          "la catedral",
+          "cathedral"
+        ],
+        [
+          "el casco antiguo",
+          "old town"
+        ],
+        [
+          "el faro",
+          "lighthouse"
+        ],
+        [
+          "la muralla",
+          "city wall"
+        ]
       ],
-      "correct": 0,
+      "teaches": [
+        "b1-northern-regions-vocab"
+      ]
+    },
+    {
+      "id": "b1-norte-01.ex07",
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "el puerto",
+          "port"
+        ],
+        [
+          "el gallego",
+          "Galician"
+        ],
+        [
+          "el Patrimonio de la Humanidad",
+          "World Heritage Site"
+        ],
+        [
+          "la provincia",
+          "province"
+        ],
+        [
+          "la capital",
+          "capital city"
+        ],
+        [
+          "romano",
+          "Roman"
+        ]
+      ],
       "teaches": [
         "b1-northern-regions-vocab"
       ]
@@ -101,21 +147,21 @@
     {
       "id": "b1-norte-01.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La comunidad autónoma de Galicia tiene su capital en ___ de Compostela.",
-      "answer": "Santiago",
-      "english": "The autonomous community of Galicia has its capital in Santiago de Compostela.",
+      "category": "grammar",
+      "sentence": "El casco antiguo de Santiago ___ declarado Patrimonio de la Humanidad en 1985.",
+      "answer": "fue",
+      "english": "The old town of Santiago was declared a World Heritage Site in 1985.",
       "teaches": [
-        "b1-northern-regions-vocab"
+        "ser-passive"
       ]
     },
     {
       "id": "b1-norte-01.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Las cuatro provincias de Galicia son A Coruña, Lugo, ___ y Pontevedra.",
-      "answer": "Ourense",
-      "english": "The four provinces of Galicia are A Coruña, Lugo, Ourense, and Pontevedra.",
+      "sentence": "En los puertos de la costa, la ___ es una actividad importante.",
+      "answer": "pesca",
+      "english": "In the ports of the coast, fishing is an important activity.",
       "teaches": [
         "b1-northern-regions-vocab"
       ]
@@ -123,46 +169,46 @@
     {
       "id": "b1-norte-01.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
         "La",
         "Torre",
         "de",
         "Hércules",
-        "es",
-        "un",
-        "faro",
-        "romano",
-        "situado",
+        "fue",
+        "declarada",
+        "Patrimonio",
+        "de",
+        "la",
+        "Humanidad",
         "en",
-        "A",
-        "Coruña."
+        "2009."
       ],
       "solution": [
         "La",
         "Torre",
         "de",
         "Hércules",
-        "es",
-        "un",
-        "faro",
-        "romano",
-        "situado",
+        "fue",
+        "declarada",
+        "Patrimonio",
+        "de",
+        "la",
+        "Humanidad",
         "en",
-        "A",
-        "Coruña."
+        "2009."
       ],
-      "english": "The Tower of Hercules is a Roman lighthouse located in A Coruña.",
+      "english": "The Tower of Hercules was declared a World Heritage Site in 2009.",
       "teaches": [
-        "b1-northern-regions-vocab"
+        "ser-passive"
       ]
     },
     {
       "id": "b1-norte-01.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Galicia tiene su capital en Santiago de Compostela y está formada por A Coruña, Lugo, Ourense y Pontevedra.",
-      "english": "Galicia has its capital in Santiago de Compostela and is formed by A Coruña, Lugo, Ourense, and Pontevedra.",
+      "sentence": "Santiago de Compostela es la capital de Galicia.",
+      "english": "Santiago de Compostela is the capital of Galicia.",
       "teaches": [
         "b1-northern-regions-vocab"
       ]

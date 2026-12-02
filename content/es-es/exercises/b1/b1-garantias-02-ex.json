@@ -5,12 +5,11 @@
       "id": "b1-garantias-02.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué garantiza el artículo 119 de la Constitución Española a las personas que acrediten insuficiencia de recursos económicos para litigar en un juicio?",
+      "question": "What does the Constitution call the right to go to the courts to defend your rights?",
       "options": [
-        "La asistencia jurídica gratuita (justicia gratuita y abogado de oficio)",
-        "La exención perpetua de cumplir las leyes de tráfico",
-        "Un puesto vitalicio en el Consejo General del Poder Judicial",
-        "El cierre inmediato del juzgado"
+        "La tutela judicial efectiva.",
+        "La presunción de inocencia.",
+        "El recurso de amparo."
       ],
       "correct": 0
     },
@@ -18,12 +17,11 @@
       "id": "b1-garantias-02.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Ante qué órgano se presenta el recurso de amparo cuando se vulneran los derechos fundamentales de los artículos 14 a 29 de la Constitución?",
+      "question": "What do people accused of a crime have the right to, according to the text?",
       "options": [
-        "Ante el Tribunal Constitucional",
-        "Ante el Ayuntamiento del municipio",
-        "Ante el Banco de España",
-        "Ante la Agencia Tributaria"
+        "A saber de qué las acusan.",
+        "A elegir el juez de su caso.",
+        "A tener un juicio privado."
       ],
       "correct": 0
     },
@@ -31,51 +29,51 @@
       "id": "b1-garantias-02.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "Según el artículo 24 de la Constitución, ¿cómo se considera a toda persona acusada de un delito mientras no se demuestre su culpabilidad en un juicio con todas las garantías?",
+      "question": "What is a sentencia, according to the text?",
       "options": [
-        "Se le garantiza la presunción de inocencia",
-        "Se la considera culpable desde el primer minuto",
-        "Pierde su nacionalidad de origen",
-        "Tiene obligación de confesarse culpable"
+        "La decisión escrita del juez.",
+        "La pregunta del abogado.",
+        "La prueba del juicio."
       ],
       "correct": 0
     },
     {
       "id": "b1-garantias-02.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué prohíbe expresamente el artículo 24.1 de la Constitución al garantizar la tutela judicial efectiva?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Que pueda producirse indefensión en ningún caso",
-        "Que los ciudadanos contraten abogados",
-        "Que las sentencias sean motivadas",
-        "Que existan recursos de apelación"
+        "Una persona es inocente hasta que un juez demuestre lo contrario.",
+        "Una persona es inocente hasta que un juez demuestra lo contrario.",
+        "Una persona es inocente hasta que un juez demostrará lo contrario."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "cuando-subjuntivo"
+      ],
+      "distractor_skills": {
+        "1": "present-tense",
+        "2": "futuro-simple"
+      }
     },
     {
       "id": "b1-garantias-02.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "Según el artículo 24 de la Constitución, ¿de quién tienen derecho las personas a obtener la tutela efectiva?",
-      "options": [
-        "De los jueces y tribunales",
-        "Del alcalde de su municipio",
-        "De los bancos",
-        "De las empresas privadas"
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Una persona acusada es culpable desde el primer día?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
       ],
-      "correct": 0
-    },
-    {
-      "id": "b1-garantias-02.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la tutela judicial efectiva»?",
       "options": [
-        "effective judicial protection",
-        "defenselessness / lack of legal defense",
-        "presumption of innocence",
-        "court-appointed public defender"
+        "No, es inocente hasta que un juez demuestre lo contrario.",
+        "No, es inocente hasta que la policía la acuse.",
+        "Sí, es culpable hasta que un juez demuestre lo contrario."
       ],
       "correct": 0,
       "teaches": [
@@ -83,17 +81,69 @@
       ]
     },
     {
-      "id": "b1-garantias-02.ex07",
-      "type": "multiple-choice",
+      "id": "b1-garantias-02.ex06",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la asistencia jurídica gratuita»?",
-      "options": [
-        "free legal aid",
-        "court-appointed public defender",
-        "constitutional appeal for protection of fundamental rights",
-        "public trial without undue delays"
+      "pairs": [
+        [
+          "el juicio",
+          "trial"
+        ],
+        [
+          "el tribunal",
+          "court"
+        ],
+        [
+          "el juez",
+          "judge"
+        ],
+        [
+          "el abogado",
+          "lawyer"
+        ],
+        [
+          "acusar",
+          "to accuse"
+        ],
+        [
+          "demostrar",
+          "to show, to prove"
+        ]
       ],
-      "correct": 0,
+      "teaches": [
+        "b1-constitutional-guarantees-ombudsman-vocab"
+      ]
+    },
+    {
+      "id": "b1-garantias-02.ex07",
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "la prueba",
+          "piece of evidence"
+        ],
+        [
+          "el delito",
+          "crime"
+        ],
+        [
+          "culpable",
+          "guilty"
+        ],
+        [
+          "la sentencia",
+          "ruling"
+        ],
+        [
+          "la tutela judicial efectiva",
+          "effective judicial protection"
+        ],
+        [
+          "la presunción de inocencia",
+          "presumption of innocence"
+        ]
+      ],
       "teaches": [
         "b1-constitutional-guarantees-ombudsman-vocab"
       ]
@@ -101,21 +151,22 @@
     {
       "id": "b1-garantias-02.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Todas las personas tienen derecho a la tutela judicial efectiva, sin que pueda producirse ___.",
-      "answer": "indefensión",
-      "english": "All persons have the right to effective judicial protection, without defenselessness occurring.",
+      "category": "grammar",
+      "sentence": "Cuando el juez ___ que la persona es culpable, escribe una sentencia.",
+      "hint": "decidir",
+      "answer": "decida",
+      "english": "When the judge decides that the person is guilty, he or she writes a ruling.",
       "teaches": [
-        "b1-constitutional-guarantees-ombudsman-vocab"
+        "cuando-subjuntivo"
       ]
     },
     {
       "id": "b1-garantias-02.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El recurso de ___ ante el Tribunal Constitucional protege los derechos fundamentales de los artículos 14 a 29.",
-      "answer": "amparo",
-      "english": "The appeal for constitutional protection (amparo) before the Constitutional Court protects the fundamental rights of Articles 14 to 29.",
+      "sentence": "La persona acusada puede usar una ___ para defenderse, por ejemplo, un documento.",
+      "answer": "prueba",
+      "english": "The accused person can use a piece of evidence to defend themselves, for example a document.",
       "teaches": [
         "b1-constitutional-guarantees-ombudsman-vocab"
       ]
@@ -123,42 +174,44 @@
     {
       "id": "b1-garantias-02.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Todas",
-        "las",
-        "personas",
-        "tienen",
-        "derecho",
+        "Cuando",
+        "alguien",
+        "tenga",
+        "un",
+        "problema",
+        "grave,",
+        "puede",
+        "ir",
         "a",
-        "la",
-        "presunción",
-        "de",
-        "inocencia."
+        "un",
+        "juez."
       ],
       "solution": [
-        "Todas",
-        "las",
-        "personas",
-        "tienen",
-        "derecho",
+        "Cuando",
+        "alguien",
+        "tenga",
+        "un",
+        "problema",
+        "grave,",
+        "puede",
+        "ir",
         "a",
-        "la",
-        "presunción",
-        "de",
-        "inocencia."
+        "un",
+        "juez."
       ],
-      "english": "All persons have the right to the presumption of innocence.",
+      "english": "When someone has a serious problem, he or she can go to a judge.",
       "teaches": [
-        "b1-constitutional-guarantees-ombudsman-vocab"
+        "cuando-subjuntivo"
       ]
     },
     {
       "id": "b1-garantias-02.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "La justicia será gratuita respecto de quienes acrediten insuficiencia de recursos para litigar.",
-      "english": "Justice shall be free for those who prove insufficient resources to litigate.",
+      "sentence": "Todas las personas pueden ir a los tribunales para defender sus derechos.",
+      "english": "All persons can go to the courts to defend their rights.",
       "teaches": [
         "b1-constitutional-guarantees-ombudsman-vocab"
       ]

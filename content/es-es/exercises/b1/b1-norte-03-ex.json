@@ -5,12 +5,11 @@
       "id": "b1-norte-03.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es la capital de la comunidad autónoma uniprovincial de Cantabria?",
+      "question": "What do the paintings of Altamira show, according to the text?",
       "options": [
-        "Santander",
-        "Oviedo",
-        "Vitoria-Gasteiz",
-        "Bilbao"
+        "Bisontes.",
+        "Casas.",
+        "Barcos."
       ],
       "correct": 0
     },
@@ -18,12 +17,11 @@
       "id": "b1-norte-03.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué comunidad autónoma se encuentra la famosa Cueva de Altamira, declarada Patrimonio de la Humanidad por sus pinturas rupestres paleolíticas de bisontes?",
+      "question": "When were the paintings found, according to the text?",
       "options": [
-        "En Cantabria",
-        "En la Región de Murcia",
-        "En las Islas Baleares",
-        "En Extremadura"
+        "En 1879.",
+        "En 1985.",
+        "En 1997."
       ],
       "correct": 0
     },
@@ -31,51 +29,50 @@
       "id": "b1-norte-03.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué gran río español nace en Fontibre, en las montañas de Cantabria, antes de cruzar el noreste peninsular hasta el Mediterráneo?",
+      "question": "What does the museum near the cave have, according to the text?",
       "options": [
-        "El río Ebro",
-        "El río Guadalquivir",
-        "El río Guadiana",
-        "El río Segura"
+        "Una copia de la cueva.",
+        "Las pinturas originales.",
+        "Un faro romano."
       ],
       "correct": 0
     },
     {
       "id": "b1-norte-03.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué palacio de Santander acoge cada verano los cursos internacionales de la Universidad Internacional Menéndez Pelayo (UIMP)?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "El Palacio de la Magdalena",
-        "El Palacio de la Aljafería",
-        "El Palacio de San Telmo",
-        "El Palacio de Fuensalida"
+        "Cuando encontraron las pinturas, nadie había visto pinturas tan antiguas.",
+        "Cuando encontraron las pinturas, nadie ha visto pinturas tan antiguas.",
+        "Cuando encontraron las pinturas, nadie habían visto pinturas tan antiguas."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "pluscuamperfecto"
+      ],
+      "distractor_skills": {
+        "1": "preterito-perfecto"
+      }
     },
     {
       "id": "b1-norte-03.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuáles son los dulces típicos más conocidos de los Valles Pasiegos en Cantabria?",
-      "options": [
-        "Los sobaos pasiegos y la quesada pasiega",
-        "Los piononos de Santa Fe",
-        "El turrón de Jijona",
-        "Los fartons valencianos"
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Por qué dudaban los expertos de las pinturas?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
       ],
-      "correct": 0
-    },
-    {
-      "id": "b1-norte-03.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «las anchoas de Santoña»?",
       "options": [
-        "anchovies from Santoña",
-        "Santander (capital of Cantabria)",
-        "Cave of Altamira (Paleolithic cave art, UNESCO)",
-        "Santillana del Mar (historic town in Cantabria)"
+        "Porque no habían visto nada parecido.",
+        "Porque habían visto muchas pinturas iguales.",
+        "Porque las pinturas eran muy nuevas."
       ],
       "correct": 0,
       "teaches": [
@@ -83,17 +80,57 @@
       ]
     },
     {
-      "id": "b1-norte-03.ex07",
-      "type": "multiple-choice",
+      "id": "b1-norte-03.ex06",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el arte rupestre paleolítico»?",
-      "options": [
-        "Paleolithic rock/cave art",
-        "Santillana del Mar (historic town in Cantabria)",
-        "Magdalena Palace (Santander)",
-        "anchovies from Santoña"
+      "pairs": [
+        [
+          "la cueva",
+          "cave"
+        ],
+        [
+          "la pintura",
+          "painting"
+        ],
+        [
+          "el bisonte",
+          "bison"
+        ],
+        [
+          "paleolítico",
+          "Palaeolithic"
+        ],
+        [
+          "antiguo",
+          "ancient"
+        ]
       ],
-      "correct": 0,
+      "teaches": [
+        "b1-northern-regions-vocab"
+      ]
+    },
+    {
+      "id": "b1-norte-03.ex07",
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "el experto",
+          "expert"
+        ],
+        [
+          "dudar",
+          "to doubt"
+        ],
+        [
+          "el valle",
+          "valley"
+        ],
+        [
+          "la copia",
+          "copy"
+        ]
+      ],
       "teaches": [
         "b1-northern-regions-vocab"
       ]
@@ -101,21 +138,21 @@
     {
       "id": "b1-norte-03.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La capital de la comunidad autónoma de Cantabria es la ciudad costera de ___.",
-      "answer": "Santander",
-      "english": "The capital of the autonomous community of Cantabria is the coastal city of Santander.",
+      "category": "grammar",
+      "sentence": "Cuando encontraron las pinturas, nadie ___ visto pinturas tan antiguas.",
+      "answer": "había",
+      "english": "When they found the paintings, nobody had seen such ancient paintings.",
       "teaches": [
-        "b1-northern-regions-vocab"
+        "pluscuamperfecto"
       ]
     },
     {
       "id": "b1-norte-03.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "La Cueva de ___, en Cantabria, es mundialmente famosa por sus pinturas prehistóricas de bisontes.",
-      "answer": "Altamira",
-      "english": "The Cave of Altamira, in Cantabria, is world-famous for its prehistoric paintings of bison.",
+      "sentence": "La cueva original está casi siempre cerrada, pero el museo tiene una ___.",
+      "answer": "copia",
+      "english": "The original cave is almost always closed, but the museum has a copy.",
       "teaches": [
         "b1-northern-regions-vocab"
       ]
@@ -123,46 +160,46 @@
     {
       "id": "b1-norte-03.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "La",
-        "Cueva",
+        "Los",
+        "artistas",
+        "del",
+        "Paleolítico",
+        "habían",
+        "pintado",
+        "los",
+        "bisontes",
+        "miles",
         "de",
-        "Altamira",
-        "es",
-        "famosa",
-        "por",
-        "sus",
-        "pinturas",
-        "rupestres",
-        "en",
-        "Cantabria."
+        "años",
+        "antes."
       ],
       "solution": [
-        "La",
-        "Cueva",
+        "Los",
+        "artistas",
+        "del",
+        "Paleolítico",
+        "habían",
+        "pintado",
+        "los",
+        "bisontes",
+        "miles",
         "de",
-        "Altamira",
-        "es",
-        "famosa",
-        "por",
-        "sus",
-        "pinturas",
-        "rupestres",
-        "en",
-        "Cantabria."
+        "años",
+        "antes."
       ],
-      "english": "The Cave of Altamira is famous for its cave paintings in Cantabria.",
+      "english": "The Palaeolithic artists had painted the bison thousands of years earlier.",
       "teaches": [
-        "b1-northern-regions-vocab"
+        "pluscuamperfecto"
       ]
     },
     {
       "id": "b1-norte-03.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "La Cueva de Altamira se encuentra en Cantabria y la capital de la comunidad es Santander.",
-      "english": "The Cave of Altamira is located in Cantabria and the capital of the community is Santander.",
+      "sentence": "La cueva de Altamira tiene pinturas muy antiguas.",
+      "english": "The cave of Altamira has very ancient paintings.",
       "teaches": [
         "b1-northern-regions-vocab"
       ]

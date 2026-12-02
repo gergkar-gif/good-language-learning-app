@@ -5,12 +5,11 @@
       "id": "b1-norte-04.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuáles son las tres provincias (o territorios históricos) que componen la comunidad autónoma del País Vasco?",
+      "question": "How many provinces does the Basque Country have, according to the text?",
       "options": [
-        "Álava, Bizkaia (Vizcaya) y Gipuzkoa (Guipúzcoa)",
-        "A Coruña, Lugo y Ourense",
-        "Huesca, Zaragoza y Teruel",
-        "León, Palencia y Burgos"
+        "Tres.",
+        "Cuatro.",
+        "Una."
       ],
       "correct": 0
     },
@@ -18,12 +17,11 @@
       "id": "b1-norte-04.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es la capital institucional de la comunidad autónoma del País Vasco, sede del Parlamento Vasco y del Gobierno Vasco?",
+      "question": "Where do the Basque Parliament and Government sit, according to the text?",
       "options": [
-        "Vitoria-Gasteiz",
-        "Bilbao",
-        "Donostia-San Sebastián",
-        "Pamplona"
+        "En Vitoria-Gasteiz.",
+        "En Bilbao.",
+        "En Donostia-San Sebastián."
       ],
       "correct": 0
     },
@@ -31,72 +29,105 @@
       "id": "b1-norte-04.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué ciudad del País Vasco se encuentra el famoso Museo Guggenheim de arte contemporáneo, diseñado por Frank Gehry?",
+      "question": "Who designed the Guggenheim building, according to the text?",
       "options": [
-        "En Bilbao",
-        "En Vitoria-Gasteiz",
-        "En San Sebastián",
-        "En Santander"
+        "El arquitecto Frank Gehry.",
+        "El arquitecto Santiago Calatrava.",
+        "El arquitecto Antoni Gaudí."
       ],
       "correct": 0
     },
     {
       "id": "b1-norte-04.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué ciudad vasca celebra cada mes de septiembre un prestigioso Festival Internacional de Cine en el que se entrega la «Concha de Oro»?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Donostia-San Sebastián",
-        "Vitoria-Gasteiz",
-        "Barakaldo",
-        "Eibar"
-      ],
-      "correct": 0
-    },
-    {
-      "id": "b1-norte-04.ex05",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué nombre recibe el presidente del Gobierno Vasco?",
-      "options": [
-        "Lehendakari",
-        "Síndic",
-        "Justicia Mayor",
-        "Regidor"
+        "El museo Guggenheim está abierto desde 1997.",
+        "El museo Guggenheim está abierto desde hace 1997.",
+        "El museo Guggenheim está abierto hace 1997."
       ],
       "correct": 0,
       "teaches": [
-        "b1-northern-regions-vocab"
+        "desde-desde-hace"
+      ]
+    },
+    {
+      "id": "b1-norte-04.ex05",
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Desde cuándo está abierto el Guggenheim de Bilbao?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Está abierto desde 1997.",
+        "Está abierto desde hace 1997.",
+        "Está abierto hace 1997."
+      ],
+      "correct": 0,
+      "teaches": [
+        "desde-desde-hace"
       ]
     },
     {
       "id": "b1-norte-04.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el País Vasco (Euskadi)»?",
-      "options": [
-        "Basque Country",
-        "the three provinces of the Basque Country",
-        "Vitoria-Gasteiz (capital of Álava and institutional capital of the Basque Country)",
-        "San Sebastián (capital of Gipuzkoa, film festival host)"
+      "pairs": [
+        [
+          "el territorio histórico",
+          "historical territory"
+        ],
+        [
+          "el Parlamento",
+          "parliament"
+        ],
+        [
+          "el museo",
+          "museum"
+        ],
+        [
+          "el arquitecto",
+          "architect"
+        ],
+        [
+          "diseñar",
+          "to design"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-northern-regions-vocab"
       ]
     },
     {
       "id": "b1-norte-04.ex07",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Bilbao»?",
-      "options": [
-        "Bilbao (capital of Bizkaia, home to the Guggenheim Museum)",
-        "San Sebastián (capital of Gipuzkoa, film festival host)",
-        "Guggenheim Museum Bilbao",
-        "Basque Economic Agreement (foral tax system)"
+      "pairs": [
+        [
+          "el euskera",
+          "Basque"
+        ],
+        [
+          "abierto",
+          "open"
+        ],
+        [
+          "oficial",
+          "official"
+        ],
+        [
+          "Vitoria-Gasteiz",
+          "capital of the Basque Country"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-northern-regions-vocab"
       ]
@@ -104,21 +135,21 @@
     {
       "id": "b1-norte-04.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La sede del Parlamento Vasco y capital del País Vasco es la ciudad de ___-Gasteiz.",
-      "answer": "Vitoria",
-      "english": "The seat of the Basque Parliament and capital of the Basque Country is the city of Vitoria-Gasteiz.",
+      "category": "grammar",
+      "sentence": "El euskera se habla ___ hace muchos siglos.",
+      "answer": "desde",
+      "english": "Basque has been spoken for many centuries.",
       "teaches": [
-        "b1-northern-regions-vocab"
+        "desde-desde-hace"
       ]
     },
     {
       "id": "b1-norte-04.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El famoso Museo Guggenheim de arquitectura de titanio se encuentra en la ciudad de ___.",
-      "answer": "Bilbao",
-      "english": "The famous Guggenheim Museum of titanium architecture is located in the city of Bilbao.",
+      "sentence": "Frank Gehry es el ___ del museo Guggenheim de Bilbao.",
+      "answer": "arquitecto",
+      "english": "Frank Gehry is the architect of the Guggenheim Museum in Bilbao.",
       "teaches": [
         "b1-northern-regions-vocab"
       ]
@@ -126,44 +157,42 @@
     {
       "id": "b1-norte-04.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
         "El",
-        "Museo",
-        "Guggenheim",
-        "se",
-        "encuentra",
-        "en",
-        "la",
-        "ciudad",
-        "vasca",
+        "museo",
+        "está",
+        "abierto",
+        "desde",
+        "hace",
+        "más",
         "de",
-        "Bilbao."
+        "veinticinco",
+        "años."
       ],
       "solution": [
         "El",
-        "Museo",
-        "Guggenheim",
-        "se",
-        "encuentra",
-        "en",
-        "la",
-        "ciudad",
-        "vasca",
+        "museo",
+        "está",
+        "abierto",
+        "desde",
+        "hace",
+        "más",
         "de",
-        "Bilbao."
+        "veinticinco",
+        "años."
       ],
-      "english": "The Guggenheim Museum is located in the Basque city of Bilbao.",
+      "english": "The museum has been open for more than twenty-five years.",
       "teaches": [
-        "b1-northern-regions-vocab"
+        "desde-desde-hace"
       ]
     },
     {
       "id": "b1-norte-04.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El País Vasco está formado por Álava, Bizkaia y Gipuzkoa y su capital es Vitoria-Gasteiz.",
-      "english": "The Basque Country is formed by Álava, Bizkaia, and Gipuzkoa and its capital is Vitoria-Gasteiz.",
+      "sentence": "Bilbao es la ciudad más grande del País Vasco, y tiene un puerto desde hace muchos siglos. Donostia-San Sebastián está en la costa, cerca de Francia, y tiene playas en el centro de la ciudad.",
+      "english": "Bilbao has had a port for many centuries.",
       "teaches": [
         "b1-northern-regions-vocab"
       ]

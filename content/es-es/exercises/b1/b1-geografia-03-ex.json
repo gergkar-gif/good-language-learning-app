@@ -5,12 +5,11 @@
       "id": "b1-geografia-03.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es el río más largo de la península ibérica, que pasa por Toledo y desemboca en el océano Atlántico en Lisboa?",
+      "question": "Into which sea does the Ebro flow, according to the text?",
       "options": [
-        "El río Tajo",
-        "El río Segura",
-        "El río Miño",
-        "El río Nervión"
+        "En el mar Mediterráneo.",
+        "En el mar Cantábrico.",
+        "En el océano Atlántico."
       ],
       "correct": 0
     },
@@ -18,12 +17,11 @@
       "id": "b1-geografia-03.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es el río más caudaloso de España y el más largo de los que desembocan en el mar Mediterráneo, pasando por Zaragoza?",
+      "question": "Which river is the longest of the peninsula, according to the text?",
       "options": [
-        "El río Ebro",
-        "El río Duero",
-        "El río Guadalquivir",
-        "El río Guadiana"
+        "El Tajo.",
+        "El Ebro.",
+        "El Duero."
       ],
       "correct": 0
     },
@@ -31,69 +29,101 @@
       "id": "b1-geografia-03.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es el único río de España navegable desde el mar hasta una gran ciudad interior (Sevilla), pasando antes por Córdoba?",
+      "question": "Which city does the Guadalquivir go through, according to the text?",
       "options": [
-        "El río Guadalquivir",
-        "El río Manzanares",
-        "El río Turia",
-        "El río Bidasoa"
+        "Sevilla.",
+        "Valencia.",
+        "Barcelona."
       ],
       "correct": 0
     },
     {
       "id": "b1-geografia-03.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué océano o mar desembocan los ríos Miño, Duero, Tajo, Guadiana y Guadalquivir?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "En el océano Atlántico",
-        "En el mar Mediterráneo",
-        "En el mar Cantábrico",
-        "En el mar Negro"
+        "El Tajo es más largo que el Ebro.",
+        "El Tajo es más largo como el Ebro.",
+        "El Tajo es tan largo que el Ebro."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "comparatives"
+      ]
     },
     {
       "id": "b1-geografia-03.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué río baña la ciudad de Valencia y desemboca en el mar Mediterráneo?",
-      "options": [
-        "El río Turia",
-        "El río Duero",
-        "El río Miño",
-        "El río Nalón"
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Qué río tiene más agua, el Tajo o el Ebro?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
       ],
-      "correct": 0
+      "options": [
+        "El Ebro tiene más agua que el Tajo.",
+        "El Tajo tiene más agua que el Ebro.",
+        "El Ebro tiene más agua el Tajo."
+      ],
+      "correct": 0,
+      "teaches": [
+        "comparatives"
+      ]
     },
     {
       "id": "b1-geografia-03.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la vertiente hidrográfica»?",
-      "options": [
-        "watershed / drainage basin",
-        "to flow into / empty into (a sea or ocean)",
-        "Tagus River (longest of the Iberian Peninsula)",
-        "Douro River"
+      "pairs": [
+        [
+          "el río",
+          "river"
+        ],
+        [
+          "la vertiente",
+          "drainage area"
+        ],
+        [
+          "desembocar",
+          "to flow into"
+        ],
+        [
+          "el delta",
+          "delta"
+        ],
+        [
+          "el caudal",
+          "flow of water"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-physical-geography-vocab"
       ]
     },
     {
       "id": "b1-geografia-03.ex07",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el río Ebro»?",
-      "options": [
-        "Ebro River (most voluminous river in Spain)",
-        "Douro River",
-        "Guadalquivir River (navigable up to Seville)",
-        "water flow / voluminous"
+      "pairs": [
+        [
+          "caudaloso",
+          "with a lot of water"
+        ],
+        [
+          "largo",
+          "long"
+        ],
+        [
+          "corto",
+          "short"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-physical-geography-vocab"
       ]
@@ -101,21 +131,22 @@
     {
       "id": "b1-geografia-03.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El río ___ es el más largo de la península ibérica y pasa por ciudades como Aranjuez y Toledo.",
-      "answer": "Tajo",
-      "english": "The Tagus River is the longest on the Iberian Peninsula and passes through cities such as Aranjuez and Toledo.",
+      "category": "grammar",
+      "sentence": "El Miño es ___ corto que el Duero.",
+      "answer": "más",
+      "english": "The Miño is shorter than the Duero.",
       "teaches": [
-        "b1-physical-geography-vocab"
+        "comparatives"
       ]
     },
     {
       "id": "b1-geografia-03.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El río ___ pasa por Zaragoza y desemboca en el mar Mediterráneo en la provincia de Tarragona.",
-      "answer": "Ebro",
-      "english": "The Ebro River passes through Zaragoza and flows into the Mediterranean Sea in the province of Tarragona.",
+      "sentence": "El Ebro ___ en el mar Mediterráneo y forma un delta.",
+      "hint": "desembocar",
+      "answer": "desemboca",
+      "english": "The Ebro flows into the Mediterranean Sea and forms a delta.",
       "teaches": [
         "b1-physical-geography-vocab"
       ]
@@ -123,46 +154,38 @@
     {
       "id": "b1-geografia-03.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
         "El",
-        "Guadalquivir",
-        "pasa",
-        "por",
-        "Córdoba",
-        "y",
-        "Sevilla",
-        "y",
-        "desemboca",
-        "en",
+        "Tajo",
+        "es",
+        "más",
+        "largo",
+        "que",
         "el",
-        "Atlántico."
+        "Ebro."
       ],
       "solution": [
         "El",
-        "Guadalquivir",
-        "pasa",
-        "por",
-        "Córdoba",
-        "y",
-        "Sevilla",
-        "y",
-        "desemboca",
-        "en",
+        "Tajo",
+        "es",
+        "más",
+        "largo",
+        "que",
         "el",
-        "Atlántico."
+        "Ebro."
       ],
-      "english": "The Guadalquivir passes through Córdoba and Seville and empties into the Atlantic.",
+      "english": "The Tajo is longer than the Ebro.",
       "teaches": [
-        "b1-physical-geography-vocab"
+        "comparatives"
       ]
     },
     {
       "id": "b1-geografia-03.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El río Tajo desemboca en el océano Atlántico y el río Ebro desemboca en el mar Mediterráneo.",
-      "english": "The Tagus River empties into the Atlantic Ocean and the Ebro River empties into the Mediterranean Sea.",
+      "sentence": "El Ebro tiene más agua que el Tajo.",
+      "english": "The Ebro has more water than the Tajo.",
       "teaches": [
         "b1-physical-geography-vocab"
       ]

@@ -5,12 +5,11 @@
       "id": "b1-geografia-01.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué mar u océano se encuentran situados los dos archipiélagos españoles, las Islas Baleares y las Islas Canarias?",
+      "question": "What does Spain share with Portugal, Andorra and Gibraltar, according to the text?",
       "options": [
-        "Las Islas Baleares en el mar Mediterráneo y las Islas Canarias en el océano Atlántico",
-        "Ambos archipiélagos están en el mar Cantábrico",
-        "Las Islas Baleares en el Atlántico y las Canarias en el Mediterráneo",
-        "En el mar del Norte"
+        "La península ibérica.",
+        "Los Pirineos.",
+        "Las islas Canarias."
       ],
       "correct": 0
     },
@@ -18,12 +17,11 @@
       "id": "b1-geografia-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Con qué dos Estados limita España al noreste a lo largo de la cordillera de los Pirineos?",
+      "question": "Where are the Canary Islands, according to the text?",
       "options": [
-        "Con Francia y Andorra",
-        "Con Italia y Suiza",
-        "Con Portugal y Bélgica",
-        "Con Alemania y Austria"
+        "En el océano Atlántico, cerca de África.",
+        "En el mar Mediterráneo, cerca de Italia.",
+        "En el mar Cantábrico, cerca de Francia."
       ],
       "correct": 0
     },
@@ -31,51 +29,50 @@
       "id": "b1-geografia-01.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué mar baña toda la costa norte de España, desde Galicia hasta el País Vasco?",
+      "question": "What is the strait of Gibraltar, according to the text?",
       "options": [
-        "El mar Cantábrico",
-        "El mar Adriático",
-        "El mar Egeo",
-        "El mar Báltico"
+        "Un lugar estrecho entre España y África.",
+        "Una frontera entre España y Portugal.",
+        "Una isla del mar Mediterráneo."
       ],
       "correct": 0
     },
     {
       "id": "b1-geografia-01.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Con qué país tiene España su frontera terrestre más larga, situada al oeste de la península ibérica?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Con Portugal",
-        "Con Francia",
-        "Con Andorra",
-        "Con Marruecos"
+        "En España hay dos archipiélagos.",
+        "En España hay dos archipiélago.",
+        "En España están dos archipiélagos."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "hay"
+      ],
+      "distractor_skills": {
+        "2": "estar"
+      }
     },
     {
       "id": "b1-geografia-01.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué estrecho separa el sur de la península ibérica del norte de África y une el océano Atlántico con el mar Mediterráneo?",
-      "options": [
-        "El estrecho de Gibraltar",
-        "El canal de la Mancha",
-        "El estrecho de Mesina",
-        "El estrecho de Magallanes"
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Hay mar en el norte de España?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
       ],
-      "correct": 0
-    },
-    {
-      "id": "b1-geografia-01.ex06",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la península ibérica»?",
       "options": [
-        "Iberian Peninsula",
-        "archipelago",
-        "to border on",
-        "Cantabrian Sea (Bay of Biscay)"
+        "Sí, en el norte hay un mar: el mar Cantábrico.",
+        "Sí, en el norte hay un mar: el mar Mediterráneo.",
+        "Sí, en el norte hay un mar: el estrecho de Gibraltar."
       ],
       "correct": 0,
       "teaches": [
@@ -83,17 +80,65 @@
       ]
     },
     {
-      "id": "b1-geografia-01.ex07",
-      "type": "multiple-choice",
+      "id": "b1-geografia-01.ex06",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «estar bañado/a por»?",
-      "options": [
-        "to be bordered by (a sea or ocean)",
-        "Cantabrian Sea (Bay of Biscay)",
-        "Mediterranean Sea",
-        "Strait of Gibraltar"
+      "pairs": [
+        [
+          "la península ibérica",
+          "Iberian Peninsula"
+        ],
+        [
+          "el archipiélago",
+          "archipelago"
+        ],
+        [
+          "la isla",
+          "island"
+        ],
+        [
+          "la frontera",
+          "border"
+        ],
+        [
+          "el estrecho",
+          "strait"
+        ]
       ],
-      "correct": 0,
+      "teaches": [
+        "b1-physical-geography-vocab"
+      ]
+    },
+    {
+      "id": "b1-geografia-01.ex07",
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "el mar Cantábrico",
+          "Cantabrian Sea"
+        ],
+        [
+          "el océano Atlántico",
+          "Atlantic Ocean"
+        ],
+        [
+          "el mar Mediterráneo",
+          "Mediterranean Sea"
+        ],
+        [
+          "británico",
+          "British"
+        ],
+        [
+          "el kilómetro cuadrado",
+          "square kilometre"
+        ],
+        [
+          "el oeste",
+          "west"
+        ]
+      ],
       "teaches": [
         "b1-physical-geography-vocab"
       ]
@@ -101,21 +146,21 @@
     {
       "id": "b1-geografia-01.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Las Islas Baleares están bañadas por el mar ___ y las Islas Canarias por el océano Atlántico.",
-      "answer": "Mediterráneo",
-      "english": "The Balearic Islands are washed by the Mediterranean Sea and the Canary Islands by the Atlantic Ocean.",
+      "category": "grammar",
+      "sentence": "En el sur de España ___ un estrecho entre Europa y África.",
+      "answer": "hay",
+      "english": "In the south of Spain there is a strait between Europe and Africa.",
       "teaches": [
-        "b1-physical-geography-vocab"
+        "hay"
       ]
     },
     {
       "id": "b1-geografia-01.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Al noreste, a lo largo de los Pirineos, España limita con Francia y con el Principado de ___.",
-      "answer": "Andorra",
-      "english": "To the northeast, along the Pyrenees, Spain borders France and the Principality of Andorra.",
+      "sentence": "Las islas Baleares y las islas Canarias son dos ___.",
+      "answer": "archipiélagos",
+      "english": "The Balearic Islands and the Canary Islands are two archipelagos.",
       "teaches": [
         "b1-physical-geography-vocab"
       ]
@@ -123,50 +168,32 @@
     {
       "id": "b1-geografia-01.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Las",
-        "costas",
-        "de",
+        "En",
         "España",
-        "están",
-        "bañadas",
-        "por",
-        "el",
-        "Cantábrico,",
-        "el",
-        "Atlántico",
-        "y",
-        "el",
-        "Mediterráneo."
+        "hay",
+        "dos",
+        "archipiélagos."
       ],
       "solution": [
-        "Las",
-        "costas",
-        "de",
+        "En",
         "España",
-        "están",
-        "bañadas",
-        "por",
-        "el",
-        "Cantábrico,",
-        "el",
-        "Atlántico",
-        "y",
-        "el",
-        "Mediterráneo."
+        "hay",
+        "dos",
+        "archipiélagos."
       ],
-      "english": "The coasts of Spain are washed by the Cantabrian, the Atlantic, and the Mediterranean.",
+      "english": "In Spain there are two archipelagos.",
       "teaches": [
-        "b1-physical-geography-vocab"
+        "hay"
       ]
     },
     {
       "id": "b1-geografia-01.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "España limita al oeste con Portugal y al noreste con Francia y Andorra a través de los Pirineos.",
-      "english": "Spain borders Portugal to the west and France and Andorra to the northeast across the Pyrenees.",
+      "sentence": "España comparte la península ibérica con Portugal y Andorra.",
+      "english": "Spain shares the Iberian Peninsula with Portugal and Andorra.",
       "teaches": [
         "b1-physical-geography-vocab"
       ]
