@@ -7,7 +7,7 @@ colors:
   ink-navy-deep: "#0A1D33"
   ink-navy-mid: "#3C5570"
   slate-grey: "#5F6B7E"
-  muted-blue-grey: "#55677D"
+  muted-blue-grey: "#506277"
   card-white: "#FFFFFF"
   note-cream: "#FDFBF6"
   vermilion: "#E94B16"
@@ -114,7 +114,7 @@ A near-monochrome paper-and-ink palette. Accent colours are punctuation, not fil
 - **Sand Tone** (#E9DFC9): The tonal fill for large discs and arcs, and the quiet region behind the Journey mountain.
 - **Sand Wash** (#E7DCC3), **Note Cream** (#FDFBF6): Rare washes for regions that need to sit forward or back.
 - **Card White** (#FFFFFF): Text on filled buttons and the vermilion or brick accents only.
-- **Muted Blue-Grey** (#55677D): Secondary and muted text, empty tracks' labels.
+- **Muted Blue-Grey** (#506277; darkened from #55677D on 2026-12-03 to clear 4.5:1 on the sand wash): Secondary and muted text, empty tracks' labels.
 - **Hairlines**: Ink Navy at 16 to 18% alpha.
 
 ### Semantic

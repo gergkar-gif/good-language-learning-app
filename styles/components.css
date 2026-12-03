@@ -3326,6 +3326,9 @@
   display: block;
   margin: 4px 0 12px;
 }
+/* display: block above beat the hidden attribute, leaving an empty button
+   in every word popup without a lesson link (a11y audit 2026-12-03). */
+.wp-lesson-link[hidden] { display: none; }
 
 .wp-add {
   width: 100%;

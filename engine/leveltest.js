@@ -406,7 +406,7 @@ const LevelTest = (function () {
         const isRight = chosen === right;
 
         const select = `
-            <select class="lt-select" data-q="${esc(q.id)}" ${marked ? 'disabled' : ''}>
+            <select class="lt-select" data-q="${esc(q.id)}" aria-label="Choose the missing word" ${marked ? 'disabled' : ''}>
                 <option value=""${chosen ? '' : ' selected'}>—</option>
                 ${order[q.id].map(option => `
                     <option value="${esc(option)}"${chosen === option ? ' selected' : ''}>${esc(option)}</option>

@@ -908,12 +908,12 @@ const StoryAudioPlayer = {
         const speedBtn = document.getElementById('story-audio-speed-btn');
 
         if (speedBtn) {
-            speedBtn.textContent = this.speed.toFixed(1) + '×';
+            speedBtn.textContent = this.speed.toFixed(1) + '×'; speedBtn.setAttribute('aria-label', 'Playback speed ' + speedBtn.textContent);
             speedBtn.onclick = () => {
                 const nextIdx = (this.speeds.indexOf(this.speed) + 1) % this.speeds.length;
                 this.speed = this.speeds[nextIdx];
                 ParlourTTS.setRate(this.speed);
-                speedBtn.textContent = this.speed.toFixed(1) + '×';
+                speedBtn.textContent = this.speed.toFixed(1) + '×'; speedBtn.setAttribute('aria-label', 'Playback speed ' + speedBtn.textContent);
             };
         }
 
@@ -1189,9 +1189,19 @@ window.Reader = {
     // unread story — and it must not depend on the Library having been opened
     // first, which is what reading Reader.stories directly would require.
     // Content caches by path, so this is one fetch however often it is called.
+    // The course can change while the fetch is in flight (a ?lang= link
+    // switches it during boot; so does the course picker). The
+    // language-changed handler clears this.stories, but a late response used
+    // to write the old course's list back, so a Hungarian learner was shown
+    // Spanish recommendations that 404 on open. A list fetched for a course
+    // that is no longer current is dropped and fetched again.
     async ensureStories() {
         if (this.stories.length) return this.stories;
+        const course = (typeof Lang !== 'undefined') ? Lang.code() : null;
         const manifest = await Content.manifest('stories');
+        if (course && typeof Lang !== 'undefined' && Lang.code() !== course) {
+            return this.ensureStories();
+        }
         this.stories = (manifest.stories || []).filter(s => !s.hidden);   // hidden tracks (build-manifest.py HIDDEN_TRACKS)
         return this.stories;
     },
@@ -2195,7 +2205,7 @@ window.Reader = {
                         <span class="ssp-time-cur" id="story-audio-time-cur">1/${story.paragraphs.length}</span>
                         <span class="ssp-time-rem" id="story-audio-time-rem"></span>
                     </div>
-                    <button type="button" class="ssp-speed-btn" id="story-audio-speed-btn" aria-label="Playback speed" title="Playback speed">1.0×</button>
+                    <button type="button" class="ssp-speed-btn" id="story-audio-speed-btn" aria-label="Playback speed 1.0×" title="Playback speed">1.0×</button>
                 </div>
             `;
         }
@@ -2809,6 +2819,12 @@ document.addEventListener('language-changed', () => {
         window.Reader.stories = [];
         window.Reader.currentStory = null;
         window.Reader.currentStoryId = null;
+        // The course picker switches without a reload, so the Library's
+        // shelves and recommendations must be redrawn for the new course;
+        // otherwise they keep the old course's cards, which 404 on open.
+        if (document.getElementById('reader-library') && typeof window.Reader.renderLibrary === 'function') {
+            window.Reader.renderLibrary();
+        }
     }
 });
 

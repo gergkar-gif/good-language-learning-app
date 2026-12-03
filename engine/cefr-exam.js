@@ -1098,7 +1098,7 @@ const CefrExam = (function () {
                         if (!skillData) return '';
                         const taskCount = (skillData.tareas || []).length;
                         return `
-                            <button type="button" class="cefr-skill-chip ${_state.activeSkill === s ? 'is-active' : ''}" data-cefr-skill="${s}">
+                            <button type="button" class="cefr-skill-chip ${_state.activeSkill === s ? 'is-active' : ''}" data-cefr-skill="${s}" role="tab" aria-selected="${_state.activeSkill === s}">
                                 <span class="cefr-chip-title">${_esc(skillLabels[s] || skillData.name)}</span>
                                 <span class="cefr-chip-count">${taskCount} ${_t('tareas', 'feladat', 'exercices', 'prove')}</span>
                             </button>

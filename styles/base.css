@@ -27,7 +27,7 @@
      — the spec treats navy as *the* text colour, not one colour among
      several. */
   --text: var(--primary);
-  --muted: #55677D;
+  --muted: #506277;
   --text-muted: var(--muted);
   /* Margin notes (engine/guide.js): eggshell, a shade over white. */
   --note-bg: #FDFBF6;
@@ -232,7 +232,9 @@
   }
 }
 
-/* In dark mode, primary solid buttons and level badges invert to warm cream with navy text */
+/* In dark mode, primary solid buttons and level badges invert to warm cream with navy text.
+   Anything with background: var(--primary) and white text belongs here: --primary
+   turns cream in dark mode, so white text on it disappears (1.1:1; a11y audit 2026-12-03). */
 [data-theme="dark"] .btn-primary,
 [data-theme="dark"] .vbtn-primary,
 [data-theme="dark"] .br-primary,
@@ -247,6 +249,13 @@
 [data-theme="dark"] .story-level-badge,
 [data-theme="dark"] .jr-theme-tag,
 [data-theme="dark"] .sp-level-pill,
+[data-theme="dark"] .lt-opt-btn.is-selected,
+[data-theme="dark"] .wk-primary-btn,
+[data-theme="dark"] .soc-avatar.is-self,
+[data-theme="dark"] .gd-chip.active,
+[data-theme="dark"] .cefr-item-play-btn.is-playing,
+[data-theme="dark"] .wk-music-btn.is-active,
+[data-theme="dark"] .wk-music-pop-btn,
 [data-theme="dark"] .vtable-tense {
   background: var(--primary);
   color: var(--bg);
@@ -283,6 +292,13 @@
   :root:not([data-theme="light"]) .story-level-badge,
   :root:not([data-theme="light"]) .jr-theme-tag,
   :root:not([data-theme="light"]) .sp-level-pill,
+  :root:not([data-theme="light"]) .lt-opt-btn.is-selected,
+  :root:not([data-theme="light"]) .wk-primary-btn,
+  :root:not([data-theme="light"]) .soc-avatar.is-self,
+  :root:not([data-theme="light"]) .gd-chip.active,
+  :root:not([data-theme="light"]) .cefr-item-play-btn.is-playing,
+  :root:not([data-theme="light"]) .wk-music-btn.is-active,
+  :root:not([data-theme="light"]) .wk-music-pop-btn,
   :root:not([data-theme="light"]) .vtable-tense {
     background: var(--primary);
     color: var(--bg);
