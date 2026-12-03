@@ -5,12 +5,11 @@
       "id": "b1-arte-04.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué gran escultor vasco nacido en San Sebastián es el autor de la famosa obra en acero «El Peine del Viento», situada junto al mar Cantábrico?",
+      "question": "Where is the Peine del Viento, according to the text?",
       "options": [
-        "Eduardo Chillida",
-        "Joaquín Sorolla",
-        "Mariano Benlliure",
-        "Francisco Salzillo"
+        "En la bahía de San Sebastián.",
+        "En la bahía de Valencia.",
+        "En una plaza de Barcelona."
       ],
       "correct": 0
     },
@@ -18,66 +17,90 @@
       "id": "b1-arte-04.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué arquitecto e ingeniero valenciano diseñó la mayor parte del complejo de la Ciudad de las Artes y las Ciencias de Valencia y numerosos puentes internacionales?",
+      "question": "When did Rafael Moneo receive the Pritzker Prize, according to the text?",
       "options": [
-        "Santiago Calatrava",
-        "Juan de Herrera",
-        "Juan de Villanueva",
-        "Ventura Rodríguez"
+        "En 1996.",
+        "En 1986.",
+        "En 2007."
       ],
       "correct": 0
     },
     {
       "id": "b1-arte-04.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué arquitecto español nacido en Tudela (Navarra), autor del Museo Nacional de Arte Romano de Mérida y de la ampliación del Museo del Prado, fue el primer español en ganar el Premio Pritzker de Arquitectura?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué obras de Plensa hay en muchas plazas del mundo?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Rafael Moneo",
-        "Antoni Gaudí",
-        "Enrique Nieto",
-        "Lluís Domènech i Montaner"
+        "Grandes cabezas de mujer.",
+        "Grandes esculturas de piedra.",
+        "Grandes relojes blandos."
       ],
       "correct": 0
     },
     {
       "id": "b1-arte-04.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué ciudad vasca se encuentra la escultura «El Peine del Viento» de Eduardo Chillida?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "En Donostia-San Sebastián",
-        "En Vitoria-Gasteiz",
-        "En Santander",
-        "En Pamplona"
+        "El Peine del Viento fue creada por Chillida.",
+        "El Peine del Viento fue creado por Chillida.",
+        "El Peine del Viento fue creado para Chillida."
       ],
-      "correct": 0
+      "correct": 1,
+      "distractor_skills": {
+        "2": "por-vs-para"
+      },
+      "teaches": [
+        "ser-passive"
+      ]
     },
     {
       "id": "b1-arte-04.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué escultor barcelonés contemporáneo es célebre por sus grandes rostros serenos en silencio, como la escultura «Julia» en la plaza de Colón de Madrid?",
-      "options": [
-        "Jaume Plensa",
-        "Pablo Gargallo",
-        "Alonso Berruguete",
-        "Juan Martínez Montañés"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "La ampliación del Museo del Prado fue ___ por Rafael Moneo.",
+      "answer": "diseñada",
+      "english": "The extension of the Prado Museum was designed by Rafael Moneo.",
+      "teaches": [
+        "ser-passive"
+      ]
     },
     {
       "id": "b1-arte-04.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Eduardo Chillida (1924–2002)»?",
-      "options": [
-        "Eduardo Chillida (Basque sculptor, author of 'The Comb of the Wind')",
-        "The Comb of the Wind (iconic steel sculptures by Chillida in Donostia-San Sebastián)",
-        "Jaume Plensa and Cristina Iglesias (leading contemporary Spanish sculptors)",
-        "Santiago Calatrava (Valencian architect and engineer, City of Arts and Sciences)"
+      "pairs": [
+        [
+          "el hierro",
+          "iron"
+        ],
+        [
+          "el acero",
+          "steel"
+        ],
+        [
+          "la piedra",
+          "stone"
+        ],
+        [
+          "la ola",
+          "wave"
+        ],
+        [
+          "diseñar",
+          "to design"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-painting-sculpture-vocab"
       ]
@@ -86,12 +109,11 @@
       "id": "b1-arte-04.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Rafael Moneo (Premio Pritzker 1996)»?",
+      "question": "Which word means \"extension (of a building)\"?",
       "options": [
-        "Rafael Moneo (Navarrese architect, designer of the Mérida Roman Art Museum and Prado extension)",
-        "Santiago Calatrava (Valencian architect and engineer, City of Arts and Sciences)",
-        "Pritzker Architecture Prize",
-        "Juan de Herrera (architect of the Monastery of El Escorial)"
+        "la ampliación",
+        "la exposición",
+        "la piedra"
       ],
       "correct": 0,
       "teaches": [
@@ -102,69 +124,72 @@
       "id": "b1-arte-04.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "La famosa escultura «El Peine del Viento» en San Sebastián es obra del escultor vasco Eduardo ___.",
-      "answer": "Chillida",
-      "english": "The famous sculpture 'The Comb of the Wind' in San Sebastián is the work of the Basque sculptor (first name Eduardo).",
+      "sentence": "Cuando hay tormenta, las ___ pasan entre las esculturas del Peine del Viento.",
+      "answer": "olas",
+      "english": "When there is a storm, the waves pass between the sculptures of the Peine del Viento.",
       "teaches": [
         "b1-painting-sculpture-vocab"
       ]
     },
     {
       "id": "b1-arte-04.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El arquitecto navarro Rafael ___ diseñó el Museo Nacional de Arte Romano de Mérida y ganó el Premio Pritzker.",
-      "answer": "Moneo",
-      "english": "The Navarrese architect (first name Rafael) designed the National Museum of Roman Art in Mérida and won the Pritzker Prize.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Quién diseñó el Museo de Arte Romano de Mérida?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Fue diseñado por Rafael Moneo.",
+        "Fue diseñando por Rafael Moneo.",
+        "Fue diseñados por Rafael Moneo."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-painting-sculpture-vocab"
+        "ser-passive"
       ]
     },
     {
       "id": "b1-arte-04.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Santiago",
-        "Calatrava",
-        "diseñó",
-        "la",
-        "Ciudad",
+        "El",
+        "museo",
         "de",
-        "las",
-        "Artes",
-        "y",
-        "las",
-        "Ciencias",
-        "de",
-        "Valencia."
+        "Mérida",
+        "fue",
+        "inaugurado",
+        "en",
+        "1986."
       ],
       "solution": [
-        "Santiago",
-        "Calatrava",
-        "diseñó",
-        "la",
-        "Ciudad",
+        "El",
+        "museo",
         "de",
-        "las",
-        "Artes",
-        "y",
-        "las",
-        "Ciencias",
-        "de",
-        "Valencia."
+        "Mérida",
+        "fue",
+        "inaugurado",
+        "en",
+        "1986."
       ],
-      "english": "Santiago Calatrava designed the City of Arts and Sciences in Valencia.",
+      "english": "The museum in Mérida was opened in 1986.",
       "teaches": [
-        "b1-painting-sculpture-vocab"
+        "ser-passive"
       ]
     },
     {
       "id": "b1-arte-04.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "La escultura El Peine del Viento de Eduardo Chillida se encuentra en la costa de San Sebastián.",
-      "english": "The sculpture The Comb of the Wind by Eduardo Chillida is located on the coast of San Sebastián.",
+      "sentence": "El Peine del Viento son tres esculturas de acero sobre las rocas.",
+      "english": "The Peine del Viento is three sculptures of steel on the rocks.",
       "teaches": [
         "b1-painting-sculpture-vocab"
       ]

@@ -4,83 +4,100 @@
     {
       "id": "b1-musicacine-04.ex01",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llaman los premios anuales más importantes que concede la Academia de las Artes y las Ciencias Cinematográficas de España?",
+      "category": "reading",
+      "question": "Which Oscar did Javier Bardem win in 2008, according to the text?",
       "options": [
-        "Los Premios Goya",
-        "Los Premios Cervantes",
-        "Los Premios Planeta",
-        "Los Premios Pritzker"
+        "El Óscar al mejor actor secundario.",
+        "El Óscar al mejor actor.",
+        "El Óscar a la mejor película."
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-music-dance-cinema-vocab"
-      ]
+      "correct": 0
     },
     {
       "id": "b1-musicacine-04.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué dos intérpretes españoles hicieron historia al convertirse en el primer actor y la primera actriz de España en ganar el premio Óscar de interpretación en Hollywood?",
+      "question": "Since when have the Goya Awards been given, according to the text?",
       "options": [
-        "Javier Bardem y Penélope Cruz",
-        "Rafael Nadal y Pau Gasol",
-        "Plácido Domingo y Montserrat Caballé",
-        "Paco de Lucía y Sara Baras"
+        "Desde 1987.",
+        "Desde 2008.",
+        "Desde 1929."
       ],
       "correct": 0
     },
     {
       "id": "b1-musicacine-04.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Cuál es la profesión de los españoles Antonio Banderas, José Sacristán, Luis Tosar, Carmen Maura y Maribel Verdú?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Con qué director empezó Antonio Banderas?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Actores y actrices de cine y teatro",
-        "Pintores del Barroco",
-        "Presidentes de parlamentos autonómicos",
-        "Científicos del CSIC"
+        "Con Pedro Almodóvar.",
+        "Con Luis Buñuel.",
+        "Con Carlos Saura."
       ],
       "correct": 0
     },
     {
       "id": "b1-musicacine-04.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué ciudad andaluza nació el actor y director internacional Antonio Banderas?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "En Málaga",
-        "En Burgos",
-        "En Lugo",
-        "En Huesca"
+        "Los Goya son los premios más importantes en el cine español.",
+        "Los Goya son los premios más importantes del cine español.",
+        "Los Goya son los premios más importante del cine español."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "superlatives"
+      ]
     },
     {
       "id": "b1-musicacine-04.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿A qué gran pintor español representa la estatuilla o busto que se entrega a los ganadores de los premios anuales del cine español?",
-      "options": [
-        "A Francisco de Goya",
-        "A El Greco",
-        "A Diego Velázquez",
-        "A Salvador Dalí"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Para muchas personas, Bardem es uno de los actores españoles ___ conocidos del mundo.",
+      "answer": "más",
+      "english": "For many people, Bardem is one of the best-known Spanish actors in the world.",
+      "teaches": [
+        "superlatives"
+      ]
     },
     {
       "id": "b1-musicacine-04.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «los Premios Goya»?",
-      "options": [
-        "Goya Awards (annual awards of the Spanish Film Academy)",
-        "Spanish Academy of Film Arts and Sciences",
-        "Javier Bardem (first Spanish actor to win an acting Oscar)",
-        "Antonio Banderas (actor and director born in Málaga)"
+      "pairs": [
+        [
+          "el actor",
+          "actor"
+        ],
+        [
+          "la actriz",
+          "actress"
+        ],
+        [
+          "el papel",
+          "role"
+        ],
+        [
+          "la estatuilla",
+          "statuette"
+        ],
+        [
+          "la ceremonia",
+          "ceremony"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-music-dance-cinema-vocab"
       ]
@@ -89,12 +106,11 @@
       "id": "b1-musicacine-04.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Penélope Cruz (Óscar 2008)»?",
+      "question": "Which word means \"supporting (role)\"?",
       "options": [
-        "Penélope Cruz (first Spanish actress to win an acting Oscar)",
-        "Antonio Banderas (actor and director born in Málaga)",
-        "classic legends of Spanish acting",
-        "acclaimed Spanish actors"
+        "secundario",
+        "extranjero",
+        "clásico"
       ],
       "correct": 0,
       "teaches": [
@@ -105,63 +121,72 @@
       "id": "b1-musicacine-04.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Los Premios ___ son los galardones que otorga anualmente la Academia de Cine de España.",
-      "answer": "Goya",
-      "english": "The awards named after a famous Spanish painter are the prizes granted annually by the Film Academy of Spain.",
+      "sentence": "La estatuilla de los Goya es un ___ del pintor.",
+      "answer": "busto",
+      "english": "The Goya statuette is a bust of the painter.",
       "teaches": [
         "b1-music-dance-cinema-vocab"
       ]
     },
     {
       "id": "b1-musicacine-04.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Penélope ___ fue la primera actriz española en ganar el premio Óscar de interpretación.",
-      "answer": "Cruz",
-      "english": "Penélope, born in Alcobendas (Madrid), was the first Spanish actress to win the Oscar for acting.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué premio ganó Penélope Cruz en 2009?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "El Óscar a la mejor actriz secundaria.",
+        "El Óscar a la más buena actriz secundaria.",
+        "El Óscar a la más mejor actriz secundaria."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-music-dance-cinema-vocab"
+        "superlatives"
       ]
     },
     {
       "id": "b1-musicacine-04.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "La",
-        "Academia",
-        "de",
-        "Cine",
-        "entrega",
-        "cada",
-        "año",
-        "los",
-        "Premios",
-        "Goya."
+        "Para",
+        "muchos,",
+        "Banderas",
+        "es",
+        "conocidísimo",
+        "en",
+        "Estados",
+        "Unidos."
       ],
       "solution": [
-        "La",
-        "Academia",
-        "de",
-        "Cine",
-        "entrega",
-        "cada",
-        "año",
-        "los",
-        "Premios",
-        "Goya."
+        "Para",
+        "muchos,",
+        "Banderas",
+        "es",
+        "conocidísimo",
+        "en",
+        "Estados",
+        "Unidos."
       ],
-      "english": "The Film Academy presents the Goya Awards every year.",
+      "english": "For many people, Banderas is extremely well known in the United States.",
       "teaches": [
-        "b1-music-dance-cinema-vocab"
+        "superlatives"
       ]
     },
     {
       "id": "b1-musicacine-04.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Javier Bardem y Penélope Cruz son dos actores españoles que han ganado el premio Óscar.",
-      "english": "Javier Bardem and Penélope Cruz are two Spanish actors who have won the Oscar award.",
+      "sentence": "La Academia de cine da los Premios Goya cada año.",
+      "english": "The film Academy gives the Goya Awards every year.",
       "teaches": [
         "b1-music-dance-cinema-vocab"
       ]

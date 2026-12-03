@@ -5,12 +5,11 @@
       "id": "b1-fiestas-05.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué deportes han destacado mundialmente los campeones españoles Rafael Nadal, Pau Gasol y Fernando Alonso, respectivamente?",
+      "question": "When did the Spanish women's team become world champion, according to the text?",
       "options": [
-        "Rafael Nadal en tenis, Pau Gasol en baloncesto y Fernando Alonso en automovilismo (Fórmula 1)",
-        "Rafael Nadal en ciclismo, Pau Gasol en natación y Fernando Alonso en golf",
-        "Los tres son jugadores de balonmano",
-        "Rafael Nadal en esquí, Pau Gasol en esgrima y Fernando Alonso en remo"
+        "En 2023.",
+        "En 2010.",
+        "En 2024."
       ],
       "correct": 0
     },
@@ -18,66 +17,87 @@
       "id": "b1-fiestas-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué deportista navarro hizo historia en el ciclismo mundial al ganar cinco veces consecutivas el Tour de Francia entre 1991 y 1995?",
+      "question": "How many times did Induráin win the Tour de France, according to the text?",
       "options": [
-        "Miguel Induráin",
-        "Severiano Ballesteros",
-        "Andrés Iniesta",
-        "Marc Márquez"
+        "Cinco veces.",
+        "Dos veces.",
+        "Catorce veces."
       ],
       "correct": 0
     },
     {
       "id": "b1-fiestas-05.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿En qué deporte han conquistado el campeonato del mundo tanto la selección española masculina (en 2010) como la selección española femenina (en 2023), contando con ganadoras del Balón de Oro como Alexia Putellas y Aitana Bonmatí?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Dónde jugaron Pau y Marc Gasol?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "En el fútbol",
-        "En el hockey sobre hielo",
-        "En el béisbol",
-        "En el rugby"
+        "En la NBA, en Estados Unidos.",
+        "En el Real Madrid, en España.",
+        "En Roland Garros, en París."
       ],
       "correct": 0
     },
     {
       "id": "b1-fiestas-05.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué disciplina deportiva han ganado medallas olímpicas y paralímpicas las deportistas españolas Mireia Belmonte y Teresa Perales?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "En natación",
-        "En hípica",
-        "En tiro con arco",
-        "En halterofilia"
+        "En 2010 España se convirtió campeona del mundo.",
+        "En 2010 España se convirtió en campeona del mundo.",
+        "En 2010 España se puso en campeona del mundo."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "verbs-of-change"
+      ]
     },
     {
       "id": "b1-fiestas-05.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué organismo impulsa a nivel estatal el fomento del deporte en España, junto al Comité Olímpico Español (COE) y al Comité Paralímpico Español?",
-      "options": [
-        "El Consejo Superior de Deportes (CSD)",
-        "El Consejo de Estado",
-        "El Instituto Geográfico Nacional",
-        "La Real Academia de Bellas Artes"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Con el Tour de Francia, Induráin se ___ muy famoso.",
+      "answer": "hizo",
+      "english": "With the Tour de France, Induráin became very famous.",
+      "teaches": [
+        "verbs-of-change"
+      ]
     },
     {
       "id": "b1-fiestas-05.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Rafael Nadal y Carlos Alcaraz (tenis)»?",
-      "options": [
-        "Rafael Nadal and Carlos Alcaraz (world-famous Spanish tennis champions)",
-        "Pau and Marc Gasol (Spanish NBA and World Cup basketball champions)",
-        "Fernando Alonso and Carlos Sainz (motorsport / Formula 1 and rally champions)",
-        "Mireia Belmonte and Teresa Perales (Olympic and Paralympic swimming champions)"
+      "pairs": [
+        [
+          "el campeón",
+          "champion"
+        ],
+        [
+          "la selección",
+          "national team"
+        ],
+        [
+          "el Mundial",
+          "World Cup"
+        ],
+        [
+          "el ciclismo",
+          "cycling"
+        ],
+        [
+          "el baloncesto",
+          "basketball"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-festivals-traditions-vocab"
       ]
@@ -86,12 +106,11 @@
       "id": "b1-fiestas-05.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Miguel Induráin (ciclismo, 5 Tours de Francia) y La Vuelta a España»?",
+      "question": "Which word means \"to retire\"?",
       "options": [
-        "Miguel Induráin (cycling legend) and the Vuelta a España",
-        "Mireia Belmonte and Teresa Perales (Olympic and Paralympic swimming champions)",
-        "Carolina Marín (badminton champion) and Seve Ballesteros (golf legend)",
-        "Higher Sports Council and Spanish Olympic Committee"
+        "retirarse",
+        "convertirse",
+        "quedarse"
       ],
       "correct": 0,
       "teaches": [
@@ -102,69 +121,78 @@
       "id": "b1-fiestas-05.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El deportista mallorquín Rafael ___ y el murciano Carlos Alcaraz son grandes campeones mundiales de tenis.",
-      "answer": "Nadal",
-      "english": "The Mallorcan athlete Rafael [surname] and the Murcian Carlos Alcaraz are great world tennis champions.",
+      "sentence": "Rafael Nadal es un ___ español que ganó 14 veces en Roland Garros.",
+      "answer": "tenista",
+      "english": "Rafael Nadal is a Spanish tennis player who won 14 times at Roland Garros.",
       "teaches": [
         "b1-festivals-traditions-vocab"
       ]
     },
     {
       "id": "b1-fiestas-05.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Los hermanos Pau y Marc ___ son dos leyendas de la historia del baloncesto español.",
-      "answer": "Gasol",
-      "english": "Brothers Pau and Marc [surname] are two legends in the history of Spanish basketball.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Profesora",
+          "text": "¿Qué pasó con Fernando Alonso en 2005?"
+        },
+        {
+          "speaker": "Estudiante",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Se convirtió en campeón del mundo.",
+        "Se volvió en campeón del mundo.",
+        "Se quedó en campeón del mundo."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-festivals-traditions-vocab"
+        "verbs-of-change"
       ]
     },
     {
       "id": "b1-fiestas-05.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
         "La",
         "selección",
-        "española",
         "femenina",
-        "de",
-        "fútbol",
-        "ganó",
-        "el",
-        "Mundial",
+        "se",
+        "convirtió",
         "en",
-        "dos",
-        "mil",
-        "veintitrés."
+        "campeona",
+        "del",
+        "mundo",
+        "en",
+        "2023."
       ],
       "solution": [
         "La",
         "selección",
-        "española",
         "femenina",
-        "de",
-        "fútbol",
-        "ganó",
-        "el",
-        "Mundial",
+        "se",
+        "convirtió",
         "en",
-        "dos",
-        "mil",
-        "veintitrés."
+        "campeona",
+        "del",
+        "mundo",
+        "en",
+        "2023."
       ],
-      "english": "The Spanish women's national football team won the World Cup in twenty twenty-three.",
+      "english": "The women's team became world champion in 2023.",
       "teaches": [
-        "b1-festivals-traditions-vocab"
+        "verbs-of-change"
       ]
     },
     {
       "id": "b1-fiestas-05.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Rafael Nadal destaca en el tenis, Pau Gasol en el baloncesto y Fernando Alonso en la Fórmula Uno.",
-      "english": "Rafael Nadal excels in tennis, Pau Gasol in basketball, and Fernando Alonso in Formula One.",
+      "sentence": "El Real Madrid y el FC Barcelona juegan en la liga española.",
+      "english": "Real Madrid and FC Barcelona play in the Spanish league.",
       "teaches": [
         "b1-festivals-traditions-vocab"
       ]

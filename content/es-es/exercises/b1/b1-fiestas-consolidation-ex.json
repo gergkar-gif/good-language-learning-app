@@ -5,76 +5,88 @@
       "id": "b1-fiestas-consolidation.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es la tradición que cumplen millones de españoles a las doce de la noche del 31 de diciembre (Nochevieja) para dar la bienvenida al Año Nuevo?",
+      "question": "Which festival is in Buñol, according to the unit?",
       "options": [
-        "Comer doce uvas al compás de las doce campanadas",
-        "Quemar monumentos de cartón piedra en las playas",
-        "Saltar siete olas en el mar Cantábrico",
-        "Lanzar tomates maduros desde los balcones"
+        "La Tomatina.",
+        "San Fermín.",
+        "La Mercè."
       ],
       "correct": 0
     },
     {
       "id": "b1-fiestas-consolidation.ex02",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué celebración tradicional española salen a las calles las cofradías y hermandades acompañando en procesión los «pasos» o «tronos» con esculturas religiosas?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "En la Semana Santa",
-        "En la Nochevieja",
-        "En la Tomatina",
-        "En el Día de la Constitución"
+        "Cuando llegue la Nochevieja, comeremos doce uvas.",
+        "Cuando llegará la Nochevieja, comeremos doce uvas.",
+        "Cuando llega la Nochevieja, comeremos doce uvas."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "cuando-subjuntivo"
+      ]
     },
     {
       "id": "b1-fiestas-consolidation.ex03",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué fecha se celebra en las playas de España (y como fiesta mayor oficial de la ciudad de Alicante) la fiesta de las Hogueras de San Juan?",
-      "options": [
-        "La noche del 23 al 24 de junio",
-        "El 31 de diciembre en invierno",
-        "El 1 de noviembre en otoño",
-        "El 6 de enero"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "La gente va al Rocío ___ y bailando.",
+      "answer": "cantando",
+      "english": "People go to El Rocío singing and dancing.",
+      "teaches": [
+        "gerundio-acciones-paralelas"
+      ]
     },
     {
       "id": "b1-fiestas-consolidation.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuántos días festivos laborales retribuidos al año existen en España según el Estatuto de los Trabajadores, y cuántos de ellos son fiestas locales de cada municipio?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "14 días festivos al año en total, de los cuales 2 son fiestas locales de cada municipio",
-        "30 días festivos nacionales y 10 locales",
-        "Solo 3 días festivos al año en total",
-        "No existen días festivos oficiales en España"
+        "Se puede correr en el encierro a menos que se tengan 18 años.",
+        "Se puede correr en el encierro con tal de que se tengan 18 años.",
+        "Se puede correr en el encierro con tal de que se tienen 18 años."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "conditional-conjunctions"
+      ]
     },
     {
       "id": "b1-fiestas-consolidation.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué deportes han destacado mundialmente los campeones españoles Rafael Nadal, Pau Gasol y Fernando Alonso, respectivamente?",
-      "options": [
-        "Rafael Nadal en tenis, Pau Gasol en baloncesto y Fernando Alonso en automovilismo (Fórmula 1)",
-        "Rafael Nadal en ciclismo, Pau Gasol en natación y Fernando Alonso en golf",
-        "Los tres son jugadores de balonmano",
-        "Rafael Nadal en esquí, Pau Gasol en esgrima y Fernando Alonso en remo"
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Por qué es festivo el 12 de octubre?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
       ],
-      "correct": 0
+      "options": [
+        "Por la Fiesta Nacional de España.",
+        "Para la Fiesta Nacional de España.",
+        "De la Fiesta Nacional de España."
+      ],
+      "correct": 0,
+      "teaches": [
+        "por-vs-para"
+      ]
     },
     {
       "id": "b1-fiestas-consolidation.ex06",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "En la medianoche del 31 de diciembre (Nochevieja), es tradición en España tomar las doce ___ de la suerte.",
-      "answer": "uvas",
-      "english": "At midnight on December 31 (New Year's Eve), it is a tradition in Spain to eat the twelve lucky grapes.",
+      "category": "grammar",
+      "sentence": "En 2010 la selección española se ___ en campeona del mundo.",
+      "answer": "convirtió",
+      "english": "In 2010 the Spanish team became world champion.",
       "teaches": [
-        "b1-festivals-traditions-vocab"
+        "verbs-of-change"
       ]
     },
     {
@@ -82,32 +94,26 @@
       "type": "sentence-builder",
       "category": "vocabulary",
       "tiles": [
-        "La",
-        "Fiesta",
-        "de",
+        "Las",
+        "cofradías",
+        "llevan",
         "los",
-        "Patios",
-        "se",
-        "celebra",
+        "pasos",
         "en",
-        "mayo",
-        "en",
-        "Córdoba."
+        "Semana",
+        "Santa."
       ],
       "solution": [
-        "La",
-        "Fiesta",
-        "de",
+        "Las",
+        "cofradías",
+        "llevan",
         "los",
-        "Patios",
-        "se",
-        "celebra",
+        "pasos",
         "en",
-        "mayo",
-        "en",
-        "Córdoba."
+        "Semana",
+        "Santa."
       ],
-      "english": "The Courtyards Festival is celebrated in May in Córdoba.",
+      "english": "The brotherhoods carry the floats in Holy Week.",
       "teaches": [
         "b1-festivals-traditions-vocab"
       ]
@@ -116,8 +122,8 @@
       "id": "b1-fiestas-consolidation.ex08",
       "type": "dictation",
       "category": "listening",
-      "sentence": "La noche de San Juan se celebra en junio con hogueras en las playas y la Tomatina se celebra en Buñol.",
-      "english": "Saint John's Eve is celebrated in June with bonfires on the beaches and the Tomatina is celebrated in Buñol.",
+      "sentence": "El 28 de diciembre la gente se hace bromas.",
+      "english": "On 28 December people play jokes on each other.",
       "teaches": [
         "b1-festivals-traditions-vocab"
       ]

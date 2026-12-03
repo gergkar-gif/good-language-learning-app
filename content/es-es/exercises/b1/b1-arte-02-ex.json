@@ -5,12 +5,11 @@
       "id": "b1-arte-02.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué provincia y comunidad autónoma nació el pintor Francisco de Goya, autor de «La maja vestida» y «El 3 de mayo en Madrid»?",
+      "question": "Where was Goya born, according to the text?",
       "options": [
-        "En Fuendetodos (provincia de Zaragoza, Aragón)",
-        "En Figueres (Girona, Cataluña)",
-        "En Málaga (Andalucía)",
-        "En Santiago de Compostela (Galicia)"
+        "En un pueblo pequeño de Zaragoza.",
+        "En un pueblo pequeño de Valencia.",
+        "En una ciudad de Francia."
       ],
       "correct": 0
     },
@@ -18,66 +17,87 @@
       "id": "b1-arte-02.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué pintor español nacido en Valencia en 1863 es célebre internacionalmente como «el pintor de la luz» por sus cuadros de playas y escenas del mar Mediterráneo?",
+      "question": "Where did Goya paint the Pinturas negras, according to the text?",
       "options": [
-        "Joaquín Sorolla",
-        "Francisco de Zurbarán",
-        "El Greco",
-        "Eduardo Chillida"
+        "En las paredes de su casa.",
+        "En las paredes de una iglesia.",
+        "En las paredes del Museo del Prado."
       ],
       "correct": 0
     },
     {
       "id": "b1-arte-02.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿En qué museo se conservan «La familia de Carlos IV», «El 3 de mayo en Madrid» y las «Pinturas negras» de Francisco de Goya?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué pintaba Sorolla?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "En el Museo Nacional del Prado (Madrid)",
-        "En el Museo Guggenheim (Bilbao)",
-        "En el Museo Picasso (Málaga)",
-        "En el Museo Nacional de Arte Romano (Mérida)"
+        "Pintaba playas, barcos y niños en el agua.",
+        "Pintaba soldados y escenas de la guerra.",
+        "Pintaba retratos de la familia real."
       ],
       "correct": 0
     },
     {
       "id": "b1-arte-02.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En honor de qué gran pintor español reciben su nombre los premios anuales de la Academia de las Artes y las Ciencias Cinematográficas de España?",
+      "category": "grammar",
+      "question": "Goya was left deaf after an illness. Which sentence says this?",
       "options": [
-        "De Francisco de Goya (los Premios Goya)",
-        "De Diego Velázquez",
-        "De Bartolomé Esteban Murillo",
-        "De Joan Miró"
+        "Después de una enfermedad, Goya se quedó sordo.",
+        "Después de una enfermedad, Goya se puso sordo.",
+        "Después de una enfermedad, Goya se hizo sordo."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "verbs-of-change"
+      ]
     },
     {
       "id": "b1-arte-02.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál de las siguientes obras pertenece a Francisco de Goya?",
-      "options": [
-        "«La maja vestida», «La maja desnuda» y «Los caprichos»",
-        "«Las Meninas» y «La rendición de Breda»",
-        "«La persistencia de la memoria»",
-        "«El entierro del conde de Orgaz»"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Con el tiempo, Goya se ___ en pintor de la corte.",
+      "answer": "convirtió",
+      "english": "In time, Goya became a painter at the court.",
+      "teaches": [
+        "verbs-of-change"
+      ]
     },
     {
       "id": "b1-arte-02.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Francisco de Goya y Lucientes (1746–1828)»?",
-      "options": [
-        "Francisco de Goya (Aragonese painter and printmaker, father of modern art)",
-        "The Third of May 1808 in Madrid (masterpiece by Goya in the Prado Museum)",
-        "The Nude Maja and The Clothed Maja (paintings by Goya)",
-        "Joaquín Sorolla (Valencian painter of Mediterranean light)"
+      "pairs": [
+        [
+          "la enfermedad",
+          "illness"
+        ],
+        [
+          "sordo",
+          "deaf"
+        ],
+        [
+          "el soldado",
+          "soldier"
+        ],
+        [
+          "disparar",
+          "to shoot"
+        ],
+        [
+          "real",
+          "royal"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-painting-sculpture-vocab"
       ]
@@ -86,12 +106,11 @@
       "id": "b1-arte-02.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «las Pinturas negras / Los caprichos»?",
+      "question": "Which word means \"dark\"?",
       "options": [
-        "the Black Paintings / Los Caprichos engravings (by Goya)",
-        "Joaquín Sorolla (Valencian painter of Mediterranean light)",
-        "Stroll on the Beach / Children on the Beach (paintings by Sorolla)",
-        "Spanish Film Academy Awards (named in honor of Francisco de Goya)"
+        "oscuro",
+        "desnudo",
+        "vestido"
       ],
       "correct": 0,
       "teaches": [
@@ -102,69 +121,76 @@
       "id": "b1-arte-02.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El pintor aragonés Francisco de ___ es el autor de «El 3 de mayo en Madrid» y de las «Pinturas negras».",
-      "answer": "Goya",
-      "english": "The Aragonese painter (first name Francisco) is the author of 'The Third of May in Madrid' and the 'Black Paintings'.",
+      "sentence": "En El 3 de mayo de 1808, unos soldados franceses ___ contra un grupo de personas.",
+      "answer": "disparan",
+      "english": "In The Third of May 1808, some French soldiers shoot at a group of people from Madrid.",
       "teaches": [
         "b1-painting-sculpture-vocab"
       ]
     },
     {
       "id": "b1-arte-02.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El pintor valenciano Joaquín ___ es mundialmente famoso por sus luminosos cuadros de playas mediterráneas.",
-      "answer": "Sorolla",
-      "english": "The Valencian painter (first name Joaquín) is world-famous for his luminous paintings of Mediterranean beaches.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Profesora",
+          "text": "¿Cómo cambió la pintura de Goya después de la enfermedad?"
+        },
+        {
+          "speaker": "Estudiante",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Según muchos críticos, se volvió más oscura.",
+        "Según muchos críticos, se volvió en más oscura.",
+        "Según muchos críticos, se convirtió más oscura."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-painting-sculpture-vocab"
+        "verbs-of-change"
       ]
     },
     {
       "id": "b1-arte-02.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Los",
-        "cuadros",
-        "más",
-        "famosos",
-        "de",
-        "Goya",
+        "Sorolla",
         "se",
-        "conservan",
+        "hizo",
+        "famoso",
         "en",
-        "el",
-        "Museo",
-        "del",
-        "Prado."
+        "Europa",
+        "y",
+        "en",
+        "Estados",
+        "Unidos."
       ],
       "solution": [
-        "Los",
-        "cuadros",
-        "más",
-        "famosos",
-        "de",
-        "Goya",
+        "Sorolla",
         "se",
-        "conservan",
+        "hizo",
+        "famoso",
         "en",
-        "el",
-        "Museo",
-        "del",
-        "Prado."
+        "Europa",
+        "y",
+        "en",
+        "Estados",
+        "Unidos."
       ],
-      "english": "The most famous paintings by Goya are preserved in the Prado Museum.",
+      "english": "Sorolla became famous in Europe and in the United States.",
       "teaches": [
-        "b1-painting-sculpture-vocab"
+        "verbs-of-change"
       ]
     },
     {
       "id": "b1-arte-02.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Francisco de Goya nació en Zaragoza y Joaquín Sorolla nació en la ciudad de Valencia.",
-      "english": "Francisco de Goya was born in Zaragoza and Joaquín Sorolla was born in the city of Valencia.",
+      "sentence": "Sorolla pintaba playas, barcos y niños en el agua del Mediterráneo.",
+      "english": "Sorolla painted beaches, boats and children in the water of the Mediterranean.",
       "teaches": [
         "b1-painting-sculpture-vocab"
       ]

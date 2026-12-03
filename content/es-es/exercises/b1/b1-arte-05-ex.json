@@ -5,12 +5,11 @@
       "id": "b1-arte-05.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué tres grandes museos forman el famoso «Triángulo del Arte» en el entorno del Paseo del Prado de Madrid?",
+      "question": "What kind of art does the Reina Sofía have, according to the text?",
       "options": [
-        "El Museo Nacional del Prado, el Museo Nacional Centro de Arte Reina Sofía y el Museo Nacional Thyssen-Bornemisza",
-        "El Museo Guggenheim, el Teatro-Museo Dalí y el IVAM",
-        "El Museo Naval, el Museo del Ferrocarril y el Museo de Ciencias Naturales",
-        "La Alhambra, la Mezquita de Córdoba y el Alcázar de Sevilla"
+        "Arte del siglo XX y arte contemporáneo.",
+        "Pintura española y europea hasta el siglo XIX.",
+        "Obras de muchas épocas, desde la Edad Media."
       ],
       "correct": 0
     },
@@ -18,66 +17,87 @@
       "id": "b1-arte-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es la diferencia principal entre las colecciones del Museo del Prado y las del Museo Reina Sofía en Madrid?",
+      "question": "Since when has the Paisaje de la Luz been on the UNESCO list, according to the text?",
       "options": [
-        "El Prado alberga pintura clásica hasta el siglo XIX (como Velázquez y Goya) y el Reina Sofía arte del siglo XX y contemporáneo (como el «Guernica» de Picasso)",
-        "El Prado solo expone aviones antiguos y el Reina Sofía solo expone monedas romanas",
-        "El Prado está en Bilbao y el Reina Sofía está en Sevilla",
-        "No hay ninguna diferencia, son el mismo edificio"
+        "Desde 2021.",
+        "Desde 1993.",
+        "Desde 1819."
       ],
       "correct": 0
     },
     {
       "id": "b1-arte-05.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿En qué ciudad de Extremadura se encuentra el Museo Nacional de Arte Romano, proyectado por el arquitecto Rafael Moneo?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿De quién era la colección del Museo Thyssen?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "En Mérida (Badajoz)",
-        "En Cáceres",
-        "En Toledo",
-        "En Salamanca"
+        "Era de la familia Thyssen-Bornemisza.",
+        "Era del rey Felipe IV.",
+        "Era del pintor Joaquín Sorolla."
       ],
       "correct": 0
     },
     {
       "id": "b1-arte-05.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué museo de Madrid se puede contemplar el famoso tríptico «El jardín de las delicias» de El Bosco junto a las obras de Velázquez y Goya?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "En el Museo Nacional del Prado",
-        "En el Museo del Traje",
-        "En el Museo América",
-        "En el Museo Romántico"
+        "El Reina Sofía es el museo en la que está el Guernica.",
+        "El Reina Sofía es el museo el que está el Guernica.",
+        "El Reina Sofía es el museo en el que está el Guernica."
       ],
-      "correct": 0
+      "correct": 2,
+      "teaches": [
+        "relativas-preposicion-el-que"
+      ]
     },
     {
       "id": "b1-arte-05.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué arquitecto diseñó el Museo Guggenheim de Bilbao, inaugurado en 1997?",
-      "options": [
-        "Frank Gehry",
-        "Antoni Gaudí",
-        "Juan de Villanueva",
-        "Ildefons Cerdà"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Málaga es la ciudad en la ___ nació Picasso.",
+      "answer": "que",
+      "english": "Málaga is the city in which Picasso was born.",
+      "teaches": [
+        "relativas-preposicion-el-que"
+      ]
     },
     {
       "id": "b1-arte-05.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Paseo del Arte (Triángulo del Arte de Madrid)»?",
-      "options": [
-        "Golden Triangle of Art in Madrid (Prado, Reina Sofía, and Thyssen)",
-        "Prado National Museum",
-        "Reina Sofía National Art Center Museum",
-        "Guggenheim Museum Bilbao"
+      "pairs": [
+        [
+          "la colección",
+          "collection"
+        ],
+        [
+          "el Estado",
+          "the State"
+        ],
+        [
+          "el patrimonio",
+          "heritage"
+        ],
+        [
+          "la Edad Media",
+          "the Middle Ages"
+        ],
+        [
+          "la visita",
+          "visit"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-painting-sculpture-vocab"
       ]
@@ -86,12 +106,11 @@
       "id": "b1-arte-05.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Museo Nacional Thyssen-Bornemisza»?",
+      "question": "Which word means \"contemporary\"?",
       "options": [
-        "Thyssen-Bornemisza National Museum",
-        "Guggenheim Museum Bilbao",
-        "Dalí Theatre-Museum in Figueres",
-        "art gallery / painting museum"
+        "contemporáneo",
+        "el patrimonio",
+        "la Edad Media"
       ],
       "correct": 0,
       "teaches": [
@@ -102,69 +121,82 @@
       "id": "b1-arte-05.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El Museo Nacional del ___, en Madrid, alberga las obras maestras de Diego Velázquez y Francisco de Goya.",
-      "answer": "Prado",
-      "english": "The national museum in Madrid that houses the masterpieces of Diego Velázquez and Francisco de Goya.",
+      "sentence": "El Estado español compró la ___ Thyssen-Bornemisza en 1993.",
+      "answer": "colección",
+      "english": "The Spanish State bought the Thyssen-Bornemisza collection in 1993.",
       "teaches": [
         "b1-painting-sculpture-vocab"
       ]
     },
     {
       "id": "b1-arte-05.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El Museo Nacional Centro de Arte ___ Sofía alberga el arte español del siglo XX, incluido el «Guernica».",
-      "answer": "Reina",
-      "english": "The national art centre museum in Madrid, named after a queen, houses 20th-century Spanish art, including 'Guernica'.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Dónde está el cuadro de la infanta Margarita?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "En el Prado, el museo del que te hablé.",
+        "En el Prado, el museo de la que te hablé.",
+        "En el Prado, el museo que te hablé."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-painting-sculpture-vocab"
+        "relativas-preposicion-el-que"
       ]
     },
     {
       "id": "b1-arte-05.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Las",
-        "obras",
-        "de",
-        "Velázquez",
-        "y",
-        "Goya",
-        "se",
-        "exponen",
-        "en",
-        "el",
-        "Museo",
+        "El",
+        "Paseo",
         "del",
-        "Prado."
+        "Prado",
+        "es",
+        "la",
+        "calle",
+        "en",
+        "la",
+        "que",
+        "están",
+        "tres",
+        "museos."
       ],
       "solution": [
-        "Las",
-        "obras",
-        "de",
-        "Velázquez",
-        "y",
-        "Goya",
-        "se",
-        "exponen",
-        "en",
-        "el",
-        "Museo",
+        "El",
+        "Paseo",
         "del",
-        "Prado."
+        "Prado",
+        "es",
+        "la",
+        "calle",
+        "en",
+        "la",
+        "que",
+        "están",
+        "tres",
+        "museos."
       ],
-      "english": "The works of Velázquez and Goya are exhibited in the Prado Museum.",
+      "english": "The Paseo del Prado is the street on which there are three museums.",
       "teaches": [
-        "b1-painting-sculpture-vocab"
+        "relativas-preposicion-el-que"
       ]
     },
     {
       "id": "b1-arte-05.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El Museo del Prado, el Museo Reina Sofía y el Museo Thyssen forman el Triángulo del Arte de Madrid.",
-      "english": "The Prado Museum, the Reina Sofía Museum, and the Thyssen Museum form the Golden Triangle of Art in Madrid.",
+      "sentence": "El Prado tiene pintura española y europea hasta el siglo XIX.",
+      "english": "The Prado has Spanish and European painting up to the 19th century.",
       "teaches": [
         "b1-painting-sculpture-vocab"
       ]

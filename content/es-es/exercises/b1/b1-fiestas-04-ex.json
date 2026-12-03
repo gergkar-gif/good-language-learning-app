@@ -5,12 +5,11 @@
       "id": "b1-fiestas-04.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuántos días festivos laborales retribuidos al año existen en España según el Estatuto de los Trabajadores, y cuántos de ellos son fiestas locales de cada municipio?",
+      "question": "How many of the paid holidays are local, according to the text?",
       "options": [
-        "14 días festivos al año en total, de los cuales 2 son fiestas locales de cada municipio",
-        "30 días festivos nacionales y 10 locales",
-        "Solo 3 días festivos al año en total",
-        "No existen días festivos oficiales en España"
+        "Dos.",
+        "Cuatro.",
+        "Seis."
       ],
       "correct": 0
     },
@@ -18,66 +17,87 @@
       "id": "b1-fiestas-04.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué se celebra en toda España el día 1 de mayo, festivo nacional?",
+      "question": "What is 12 October, according to the text?",
       "options": [
-        "La Fiesta del Trabajo (Día Internacional de los Trabajadores)",
-        "El Día de la Constitución Española",
-        "El Día de Todos los Santos",
-        "El Día de los Reyes Magos"
+        "La Fiesta Nacional de España.",
+        "El Día de la Constitución.",
+        "El Día de Andalucía."
       ],
       "correct": 0
     },
     {
       "id": "b1-fiestas-04.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué dos días festivos nacionales se celebran muy seguidos en la primera semana de diciembre, dando lugar al conocido «puente de diciembre»?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué día es el 28 de febrero?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "El 6 de diciembre y el 8 de diciembre",
-        "El 1 de mayo y el 15 de agosto",
-        "El 12 de octubre y el 1 de noviembre",
-        "El 23 de abril y el 24 de junio"
+        "El Día de Andalucía.",
+        "El Día de Cataluña.",
+        "El Día de la Constitución."
       ],
       "correct": 0
     },
     {
       "id": "b1-fiestas-04.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué fecha se celebra la Fiesta Nacional de España en todo el país?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "El 12 de octubre",
-        "El 1 de mayo",
-        "El 6 de diciembre",
-        "El 15 de agosto"
+        "El 6 de diciembre es festivo para el Día de la Constitución.",
+        "El 6 de diciembre es festivo por el Día de la Constitución.",
+        "El 6 de diciembre es festivo en el Día de la Constitución."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "por-vs-para"
+      ]
     },
     {
       "id": "b1-fiestas-04.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué se conmemora en España cada 6 de diciembre?",
-      "options": [
-        "El Día de la Constitución Española de 1978",
-        "El ingreso de España en las Naciones Unidas",
-        "El inicio del curso escolar",
-        "El solsticio de verano"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "El 1 de mayo es un día ___ los trabajadores.",
+      "answer": "para",
+      "english": "The 1st of May is a day for workers.",
+      "teaches": [
+        "por-vs-para"
+      ]
     },
     {
       "id": "b1-fiestas-04.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el calendario laboral (14 días festivos al año)»?",
-      "options": [
-        "official working calendar (14 paid public holidays per year)",
-        "non-replaceable national public holiday",
-        "May 1 (International Workers' Day / Labor Day)",
-        "December 6 (Spanish Constitution Day)"
+      "pairs": [
+        [
+          "el festivo",
+          "public holiday"
+        ],
+        [
+          "el calendario",
+          "calendar"
+        ],
+        [
+          "nacional",
+          "national"
+        ],
+        [
+          "local",
+          "local"
+        ],
+        [
+          "trasladar",
+          "to move (a date)"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-festivals-traditions-vocab"
       ]
@@ -86,12 +106,11 @@
       "id": "b1-fiestas-04.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el 12 de octubre (Fiesta Nacional de España)»?",
+      "question": "Which word means \"working, work-related\"?",
       "options": [
-        "October 12 (National Day of Spain)",
-        "December 6 (Spanish Constitution Day)",
-        "December 8 (Feast of the Immaculate Conception)",
-        "the two local municipal holidays set by each town hall"
+        "laboral",
+        "nacional",
+        "local"
       ],
       "correct": 0,
       "teaches": [
@@ -102,67 +121,72 @@
       "id": "b1-fiestas-04.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "En España existen catorce días festivos al año, de los cuales ___ son fiestas locales fijadas por cada ayuntamiento.",
-      "answer": "dos",
-      "english": "In Spain there are fourteen public holidays per year, of which [number] are local holidays set by each town hall.",
+      "sentence": "Cuando un festivo cae en martes, mucha gente hace ___ y no trabaja el lunes.",
+      "answer": "puente",
+      "english": "When a holiday falls on a Tuesday, many people take a long weekend and do not work on Monday.",
       "teaches": [
         "b1-festivals-traditions-vocab"
       ]
     },
     {
       "id": "b1-fiestas-04.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El 1 de mayo es festivo en toda España porque se celebra la Fiesta del ___.",
-      "answer": "Trabajo",
-      "english": "May 1 is a public holiday throughout Spain because Labor Day is celebrated.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Para qué eligen los pueblos sus fiestas locales?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Para celebrar sus propias fiestas.",
+        "Por celebrar sus propias fiestas.",
+        "De celebrar sus propias fiestas."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-festivals-traditions-vocab"
+        "por-vs-para"
       ]
     },
     {
       "id": "b1-fiestas-04.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "El",
-        "uno",
-        "de",
-        "mayo",
-        "se",
-        "celebra",
-        "la",
-        "Fiesta",
-        "del",
-        "Trabajo",
+        "Muchas",
+        "familias",
+        "viajan",
+        "por",
+        "España",
         "en",
-        "España."
+        "los",
+        "puentes."
       ],
       "solution": [
-        "El",
-        "uno",
-        "de",
-        "mayo",
-        "se",
-        "celebra",
-        "la",
-        "Fiesta",
-        "del",
-        "Trabajo",
+        "Muchas",
+        "familias",
+        "viajan",
+        "por",
+        "España",
         "en",
-        "España."
+        "los",
+        "puentes."
       ],
-      "english": "On the first of May Labor Day is celebrated in Spain.",
+      "english": "Many families travel around Spain on long weekends.",
       "teaches": [
-        "b1-festivals-traditions-vocab"
+        "por-vs-para"
       ]
     },
     {
       "id": "b1-fiestas-04.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El seis de diciembre se celebra el Día de la Constitución y el doce de octubre la Fiesta Nacional.",
-      "english": "On December sixth Constitution Day is celebrated and on October twelfth the National Day.",
+      "sentence": "El calendario laboral no es igual en toda España.",
+      "english": "The working calendar is not the same all over Spain.",
       "teaches": [
         "b1-festivals-traditions-vocab"
       ]

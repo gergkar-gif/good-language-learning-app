@@ -5,12 +5,11 @@
       "id": "b1-musicacine-02.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué gran guitarrista español nacido en Algeciras (Cádiz), autor de «Entre dos aguas», revolucionó la guitarra flamenca y recibió el Premio Príncipe de Asturias de las Artes?",
+      "question": "Since when has flamenco been on the UNESCO list, according to the text?",
       "options": [
-        "Paco de Lucía",
-        "Pau Casals",
-        "Salvador Dalí",
-        "Rafael Moneo"
+        "Desde 2010.",
+        "Desde 2014.",
+        "Desde 1947."
       ],
       "correct": 0
     },
@@ -18,72 +17,87 @@
       "id": "b1-musicacine-02.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué profesión artística han destacado internacionalmente los españoles Sara Baras, Antonio Gades, Joaquín Cortés y Tamara Rojo?",
+      "question": "How do people dance the sardana, according to the text?",
       "options": [
-        "En la danza y el baile (flamenco y ballet)",
-        "En la arquitectura de puentes",
-        "En la novela realista del siglo XIX",
-        "En la investigación bioquímica"
+        "Se dan la mano en un círculo.",
+        "Bailan en parejas, en la calle.",
+        "Bailan solos, en un teatro."
       ],
       "correct": 0
     },
     {
       "id": "b1-musicacine-02.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Cuál es la danza tradicional propia de Galicia y cuál es el baile castizo típico de las fiestas de San Isidro en Madrid?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Dónde nació Paco de Lucía?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "En Galicia la muñeira y en Madrid el chotis",
-        "En Galicia la sardana y en Madrid el aurresku",
-        "En Galicia la isa canaria y en Madrid la muñeira",
-        "Ambos bailes son exclusivos de las Islas Baleares"
+        "En Algeciras, en 1947.",
+        "En Cádiz, en 1947.",
+        "En Algeciras, en 2014."
       ],
       "correct": 0
     },
     {
       "id": "b1-musicacine-02.ex04",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cuáles son las tres disciplinas fundamentales que integran el arte del flamenco?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "El cante, el toque (guitarra) y el baile",
-        "La pintura, la escultura y el grabado",
-        "La novela, el ensayo y el periodismo",
-        "El remo, la vela y la natación"
+        "Las sevillanas se baila en parejas.",
+        "Las sevillanas se bailan en parejas.",
+        "Las sevillanas se bailó en parejas."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b1-music-dance-cinema-vocab"
+        "pasiva-refleja"
       ]
     },
     {
       "id": "b1-musicacine-02.ex05",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama la danza solemne de reverencia y honor tradicional del País Vasco, interpretada al toque del txistu?",
-      "options": [
-        "El aurresku",
-        "El chotis",
-        "La sevillana",
-        "La muñeira"
-      ],
-      "correct": 0,
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "El flamenco se canta, se toca y se ___.",
+      "answer": "baila",
+      "english": "Flamenco is sung, played and danced.",
       "teaches": [
-        "b1-music-dance-cinema-vocab"
+        "pasiva-refleja"
       ]
     },
     {
       "id": "b1-musicacine-02.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el flamenco (cante, toque y baile)»?",
-      "options": [
-        "flamenco (singing, guitar playing, and dance; UNESCO Intangible Heritage)",
-        "Paco de Lucía (legendary flamenco guitarist from Algeciras, Cádiz)",
-        "Camarón de la Isla and Enrique Morente (great flamenco singers / cantaores)",
-        "muñeira (Galician dance) / sardana (Catalan circle dance)"
+      "pairs": [
+        [
+          "el cante",
+          "flamenco singing"
+        ],
+        [
+          "el toque",
+          "flamenco guitar playing"
+        ],
+        [
+          "el baile",
+          "dance"
+        ],
+        [
+          "el guitarrista",
+          "guitarist"
+        ],
+        [
+          "el cantaor",
+          "flamenco singer"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-music-dance-cinema-vocab"
       ]
@@ -92,12 +106,11 @@
       "id": "b1-musicacine-02.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Sara Baras, Carmen Amaya y Antonio Gades»?",
+      "question": "Which expression means \"to clap in rhythm\"?",
       "options": [
-        "Sara Baras, Carmen Amaya, and Antonio Gades (world-famous flamenco dancers)",
-        "muñeira (Galician dance) / sardana (Catalan circle dance)",
-        "jota (Aragonese dance) / aurresku (traditional Basque ceremonial dance)",
-        "National Ballet of Spain / Tamara Rojo (classical ballet dancer)"
+        "dar palmas",
+        "dar la mano",
+        "dar un paseo"
       ],
       "correct": 0,
       "teaches": [
@@ -108,67 +121,79 @@
       "id": "b1-musicacine-02.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El guitarrista gaditano ___ de Lucía es una de las mayores leyendas mundiales de la guitarra flamenca.",
-      "answer": "Paco",
-      "english": "The Cádiz-born guitarist (first name only) 'de Lucía' is one of the greatest world legends of the flamenco guitar.",
+      "sentence": "El flamenco está en la lista del ___ Cultural Inmaterial de la UNESCO.",
+      "answer": "Patrimonio",
+      "english": "Flamenco is on UNESCO's Intangible Cultural Heritage list.",
       "teaches": [
         "b1-music-dance-cinema-vocab"
       ]
     },
     {
       "id": "b1-musicacine-02.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La ___ es el baile tradicional de Galicia, mientras que la sardana es propia de Cataluña.",
-      "answer": "muñeira",
-      "english": "The dance of the bagpipe (gaita) is the traditional dance of Galicia, while the sardana is typical of Catalonia.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué danza se baila en Galicia?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "En Galicia se baila la muiñeira.",
+        "En Galicia se bailan la muiñeira.",
+        "En Galicia se baile la muiñeira."
+      ],
+      "correct": 0,
+      "distractor_skills": {
+        "2": "subjuntivo-morfologia"
+      },
       "teaches": [
-        "b1-music-dance-cinema-vocab"
+        "pasiva-refleja"
       ]
     },
     {
       "id": "b1-musicacine-02.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Sara",
-        "Baras",
+        "La",
+        "jota",
+        "se",
+        "baila",
+        "en",
+        "Aragón",
         "y",
-        "Tamara",
-        "Rojo",
-        "son",
-        "grandes",
-        "figuras",
-        "de",
-        "la",
-        "danza",
-        "española."
+        "en",
+        "otras",
+        "regiones."
       ],
       "solution": [
-        "Sara",
-        "Baras",
+        "La",
+        "jota",
+        "se",
+        "baila",
+        "en",
+        "Aragón",
         "y",
-        "Tamara",
-        "Rojo",
-        "son",
-        "grandes",
-        "figuras",
-        "de",
-        "la",
-        "danza",
-        "española."
+        "en",
+        "otras",
+        "regiones."
       ],
-      "english": "Sara Baras and Tamara Rojo are great figures of Spanish dance.",
+      "english": "The jota is danced in Aragon and in other regions.",
       "teaches": [
-        "b1-music-dance-cinema-vocab"
+        "pasiva-refleja"
       ]
     },
     {
       "id": "b1-musicacine-02.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El flamenco fue declarado Patrimonio Cultural Inmaterial de la Humanidad y Paco de Lucía fue su gran guitarrista.",
-      "english": "Flamenco was declared an Intangible Cultural Heritage of Humanity and Paco de Lucía was its great guitarist.",
+      "sentence": "El flamenco tiene tres partes: el cante, el toque y el baile.",
+      "english": "Flamenco has three parts: singing, guitar playing and dance.",
       "teaches": [
         "b1-music-dance-cinema-vocab"
       ]

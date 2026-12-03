@@ -5,76 +5,94 @@
       "id": "b1-arte-consolidation.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué gran pintor del Siglo de Oro español, nacido en Sevilla en 1599, es el autor del famoso cuadro «Las Meninas»?",
+      "question": "Which painter was a painter at the court of Carlos IV, according to the unit?",
       "options": [
-        "Diego Velázquez",
-        "Pablo Picasso",
-        "Salvador Dalí",
-        "Joan Miró"
+        "Goya.",
+        "Velázquez.",
+        "Sorolla."
       ],
       "correct": 0
     },
     {
       "id": "b1-arte-consolidation.ex02",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué provincia y comunidad autónoma nació el pintor Francisco de Goya, autor de «La maja vestida» y «El 3 de mayo en Madrid»?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "En Fuendetodos (provincia de Zaragoza, Aragón)",
-        "En Figueres (Girona, Cataluña)",
-        "En Málaga (Andalucía)",
-        "En Santiago de Compostela (Galicia)"
+        "Dalí, cuyo museo está en Figueres, nació en 1904.",
+        "Dalí, cuyo el museo está en Figueres, nació en 1904.",
+        "Dalí, cuya museo está en Figueres, nació en 1904."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "relativo-posesivo-cuyo"
+      ]
     },
     {
       "id": "b1-arte-consolidation.ex03",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Quién pintó el famoso cuadro «Guernica» en 1937 y en qué museo de Madrid se exhibe actualmente?",
-      "options": [
-        "Lo pintó el malagueño Pablo Picasso y se exhibe en el Museo Nacional Centro de Arte Reina Sofía",
-        "Lo pintó Diego Velázquez y se exhibe en el Museo del Prado",
-        "Lo pintó Salvador Dalí y se exhibe en el Museo de Figueres",
-        "Lo pintó El Greco y se exhibe en Toledo"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "En 1792 y 1793 Goya tuvo una enfermedad y se ___ sordo.",
+      "answer": "quedó",
+      "english": "In 1792 and 1793 Goya had an illness and was left deaf.",
+      "teaches": [
+        "verbs-of-change"
+      ]
     },
     {
       "id": "b1-arte-consolidation.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué gran escultor vasco nacido en San Sebastián es el autor de la famosa obra en acero «El Peine del Viento», situada junto al mar Cantábrico?",
+      "category": "grammar",
+      "question": "When Picasso painted Guernica, there was a war in Spain. Which sentence says this?",
       "options": [
-        "Eduardo Chillida",
-        "Joaquín Sorolla",
-        "Mariano Benlliure",
-        "Francisco Salzillo"
+        "Cuando Picasso pintó el Guernica, había una guerra en España.",
+        "Cuando Picasso pintó el Guernica, hubo una guerra en España.",
+        "Cuando Picasso pintó el Guernica, habrá una guerra en España."
       ],
-      "correct": 0
+      "correct": 0,
+      "distractor_skills": {
+        "2": "futuro-simple"
+      },
+      "teaches": [
+        "preterite-vs-imperfect"
+      ]
     },
     {
       "id": "b1-arte-consolidation.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué tres grandes museos forman el famoso «Triángulo del Arte» en el entorno del Paseo del Prado de Madrid?",
-      "options": [
-        "El Museo Nacional del Prado, el Museo Nacional Centro de Arte Reina Sofía y el Museo Nacional Thyssen-Bornemisza",
-        "El Museo Guggenheim, el Teatro-Museo Dalí y el IVAM",
-        "El Museo Naval, el Museo del Ferrocarril y el Museo de Ciencias Naturales",
-        "La Alhambra, la Mezquita de Córdoba y el Alcázar de Sevilla"
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Profesora",
+          "text": "¿Quién creó el Peine del Viento?"
+        },
+        {
+          "speaker": "Estudiante",
+          "text": "_____"
+        }
       ],
-      "correct": 0
+      "options": [
+        "Fue creado por Eduardo Chillida.",
+        "Fue creado para Eduardo Chillida.",
+        "Fue crear por Eduardo Chillida."
+      ],
+      "correct": 0,
+      "distractor_skills": {
+        "1": "por-vs-para"
+      },
+      "teaches": [
+        "ser-passive"
+      ]
     },
     {
       "id": "b1-arte-consolidation.ex06",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El cuadro «Las ___» fue pintado por Diego Velázquez y se conserva en el Museo del Prado.",
-      "answer": "Meninas",
-      "english": "The painting of the infanta Margarita and her maids of honour was painted by Diego Velázquez and is preserved in the Prado Museum.",
+      "category": "grammar",
+      "sentence": "El Prado es el museo en el ___ están muchos cuadros de Goya.",
+      "answer": "que",
+      "english": "The Prado is the museum in which many of Goya's paintings are.",
       "teaches": [
-        "b1-painting-sculpture-vocab"
+        "relativas-preposicion-el-que"
       ]
     },
     {
@@ -82,36 +100,28 @@
       "type": "sentence-builder",
       "category": "vocabulary",
       "tiles": [
-        "Los",
-        "cuadros",
-        "más",
-        "famosos",
-        "de",
-        "Goya",
-        "se",
-        "conservan",
-        "en",
-        "el",
-        "Museo",
+        "Sorolla",
+        "pintaba",
+        "la",
+        "luz",
         "del",
-        "Prado."
+        "sol",
+        "en",
+        "la",
+        "playa."
       ],
       "solution": [
-        "Los",
-        "cuadros",
-        "más",
-        "famosos",
-        "de",
-        "Goya",
-        "se",
-        "conservan",
-        "en",
-        "el",
-        "Museo",
+        "Sorolla",
+        "pintaba",
+        "la",
+        "luz",
         "del",
-        "Prado."
+        "sol",
+        "en",
+        "la",
+        "playa."
       ],
-      "english": "The most famous paintings by Goya are preserved in the Prado Museum.",
+      "english": "Sorolla painted the light of the sun on the beach.",
       "teaches": [
         "b1-painting-sculpture-vocab"
       ]
@@ -120,8 +130,8 @@
       "id": "b1-arte-consolidation.ex08",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Pablo Picasso nació en Málaga y pintó el Guernica, que se expone en el Museo Reina Sofía.",
-      "english": "Pablo Picasso was born in Málaga and painted Guernica, which is exhibited at the Reina Sofía Museum.",
+      "sentence": "El Guernica está en el Museo Reina Sofía desde 1992.",
+      "english": "Guernica has been in the Reina Sofía Museum since 1992.",
       "teaches": [
         "b1-painting-sculpture-vocab"
       ]

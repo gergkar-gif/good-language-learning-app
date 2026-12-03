@@ -5,12 +5,11 @@
       "id": "b1-musicacine-05.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es el máximo galardón que se entrega a la mejor película en el Festival Internacional de Cine de San Sebastián?",
+      "question": "What is the main prize of the San Sebastián festival, according to the text?",
       "options": [
-        "La Concha de Oro",
-        "El Oso de Plata",
-        "El León de Bronce",
-        "La Palma del Desierto"
+        "La Concha de Oro.",
+        "La Biznaga de Oro.",
+        "La Espiga de Oro."
       ],
       "correct": 0
     },
@@ -18,72 +17,87 @@
       "id": "b1-musicacine-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué corporación pública estatal gestiona en España los canales de televisión «La 1», «La 2» y «Canal 24 Horas», así como «Radio Nacional de España (RNE)»?",
+      "question": "Which films are shown at the Málaga festival, according to the text?",
       "options": [
-        "Radiotelevisión Española (RTVE)",
-        "La Agencia Tributaria (AEAT)",
-        "La Red de Parques Nacionales",
-        "Patrimonio Nacional"
+        "Películas en español.",
+        "Películas de terror.",
+        "Películas sin palabras."
       ],
       "correct": 0
     },
     {
       "id": "b1-musicacine-05.ex03",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama la principal agencia internacional de noticias de España y la más importante del mundo en lengua española?",
-      "options": [
-        "La Agencia EFE",
-        "La Agencia AENA",
-        "La Agencia AEMET",
-        "La Agencia RENFE"
-      ],
-      "correct": 0,
-      "teaches": [
-        "b1-music-dance-cinema-vocab"
-      ]
-    },
-    {
-      "id": "b1-musicacine-05.ex04",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿En qué localidad manchega de la provincia de Ciudad Real se conserva un famoso Corral de Comedias del siglo XVII y se celebra cada verano el Festival Internacional de Teatro Clásico del Siglo de Oro?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué es RTVE?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "En Almagro",
-        "En Sitges",
-        "En Ribadesella",
-        "En Santoña"
+        "La radio y televisión pública de España.",
+        "Una agencia de noticias privada.",
+        "Un periódico de Valladolid."
       ],
       "correct": 0
     },
     {
-      "id": "b1-musicacine-05.ex05",
+      "id": "b1-musicacine-05.ex04",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llaman los premios anuales más importantes del teatro y la danza (artes escénicas) en España?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Los Premios Max",
-        "Los Premios Goya",
-        "Los Premios Cervantes",
-        "Los Premios Planeta"
+        "El festival de San Sebastián suele celebrarse en septiembre.",
+        "El festival de San Sebastián suele se celebra en septiembre.",
+        "El festival de San Sebastián suelen celebrarse en septiembre."
       ],
       "correct": 0,
       "teaches": [
-        "b1-music-dance-cinema-vocab"
+        "habitos-soler"
+      ]
+    },
+    {
+      "id": "b1-musicacine-05.ex05",
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "En Sitges ___ ponerse películas de terror.",
+      "answer": "suelen",
+      "english": "Horror films are usually shown in Sitges.",
+      "teaches": [
+        "habitos-soler"
       ]
     },
     {
       "id": "b1-musicacine-05.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Festival Internacional de Cine de San Sebastián (Concha de Oro)»?",
-      "options": [
-        "San Sebastián International Film Festival (Golden Shell award)",
-        "Málaga Film Festival and Valladolid International Film Week",
-        "Sitges International Fantastic Film Festival",
-        "Max Awards for the Performing Arts (theater and dance)"
+      "pairs": [
+        [
+          "el jurado",
+          "jury"
+        ],
+        [
+          "la concha",
+          "shell"
+        ],
+        [
+          "la emisora",
+          "radio station"
+        ],
+        [
+          "el periódico",
+          "newspaper"
+        ],
+        [
+          "la cadena",
+          "channel"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-music-dance-cinema-vocab"
       ]
@@ -92,12 +106,11 @@
       "id": "b1-musicacine-05.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Festival Internacional de Teatro Clásico de Almagro (Ciudad Real)»?",
+      "question": "Which word means \"public\"?",
       "options": [
-        "Almagro International Classical Theater Festival (Corral de Comedias)",
-        "Max Awards for the Performing Arts (theater and dance)",
-        "Spanish Public Broadcasting Corporation (public TV and radio)",
-        "Ondas Awards (radio, television, and music awards)"
+        "público",
+        "privado",
+        "extranjero"
       ],
       "correct": 0,
       "teaches": [
@@ -108,63 +121,74 @@
       "id": "b1-musicacine-05.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El Festival Internacional de Cine de San Sebastián entrega como máximo premio la ___ de Oro.",
-      "answer": "Concha",
-      "english": "The San Sebastián International Film Festival awards the Golden Shell as its highest prize.",
+      "sentence": "EFE es la ___ de noticias española.",
+      "answer": "agencia",
+      "english": "EFE is the Spanish news agency.",
       "teaches": [
         "b1-music-dance-cinema-vocab"
       ]
     },
     {
       "id": "b1-musicacine-05.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La Agencia ___ es la agencia internacional de noticias más importante del mundo en lengua española.",
-      "answer": "EFE",
-      "english": "The news agency founded in 1939 is the most important international news agency in the world in the Spanish language.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Cómo lees tú las noticias?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Suelo leerlas en el móvil.",
+        "Suelo las leo en el móvil.",
+        "Suelo leía en el móvil."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-music-dance-cinema-vocab"
+        "habitos-soler"
       ]
     },
     {
       "id": "b1-musicacine-05.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Radiotelevisión",
-        "Española",
-        "es",
-        "la",
-        "corporación",
-        "pública",
-        "de",
-        "radio",
-        "y",
-        "televisión."
+        "Mucha",
+        "gente",
+        "suele",
+        "leer",
+        "las",
+        "noticias",
+        "en",
+        "el",
+        "móvil."
       ],
       "solution": [
-        "Radiotelevisión",
-        "Española",
-        "es",
-        "la",
-        "corporación",
-        "pública",
-        "de",
-        "radio",
-        "y",
-        "televisión."
+        "Mucha",
+        "gente",
+        "suele",
+        "leer",
+        "las",
+        "noticias",
+        "en",
+        "el",
+        "móvil."
       ],
-      "english": "Spanish Radio and Television is the public radio and television corporation.",
+      "english": "Many people usually read the news on their mobile phone.",
       "teaches": [
-        "b1-music-dance-cinema-vocab"
+        "habitos-soler"
       ]
     },
     {
       "id": "b1-musicacine-05.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El Festival Internacional de Cine de San Sebastián entrega la Concha de Oro a la mejor película.",
-      "english": "The San Sebastián International Film Festival awards the Golden Shell to the best film.",
+      "sentence": "Un jurado ve las películas y decide los premios.",
+      "english": "A jury watches the films and decides the prizes.",
       "teaches": [
         "b1-music-dance-cinema-vocab"
       ]

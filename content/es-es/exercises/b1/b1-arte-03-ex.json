@@ -5,12 +5,11 @@
       "id": "b1-arte-03.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Quién pintó el famoso cuadro «Guernica» en 1937 y en qué museo de Madrid se exhibe actualmente?",
+      "question": "Where was Picasso born, according to the text?",
       "options": [
-        "Lo pintó el malagueño Pablo Picasso y se exhibe en el Museo Nacional Centro de Arte Reina Sofía",
-        "Lo pintó Diego Velázquez y se exhibe en el Museo del Prado",
-        "Lo pintó Salvador Dalí y se exhibe en el Museo de Figueres",
-        "Lo pintó El Greco y se exhibe en Toledo"
+        "En Málaga, en 1881.",
+        "En Figueres, en 1904.",
+        "En Barcelona, en 1893."
       ],
       "correct": 0
     },
@@ -18,66 +17,90 @@
       "id": "b1-arte-03.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿A qué movimiento artístico de vanguardia del siglo XX pertenece principalmente el pintor catalán Salvador Dalí, autor de «La persistencia de la memoria»?",
+      "question": "Where is Guernica today, according to the text?",
       "options": [
-        "Al surrealismo",
-        "Al arte románico",
-        "Al neoclasicismo del siglo XVIII",
-        "Al gótico flamígero"
+        "En el Museo Reina Sofía de Madrid.",
+        "En el Museo del Prado de Madrid.",
+        "En un museo de Nueva York."
       ],
       "correct": 0
     },
     {
       "id": "b1-arte-03.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿En qué ciudad andaluza nació en 1881 el pintor Pablo Ruiz Picasso, creador del cubismo?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué hay en los cuadros de Miró?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "En Málaga",
-        "En Córdoba",
-        "En Almería",
-        "En Jaén"
+        "Hay estrellas, lunas y pájaros.",
+        "Hay relojes blandos y sueños.",
+        "Hay soldados, aviones y un pueblo."
       ],
       "correct": 0
     },
     {
       "id": "b1-arte-03.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué pintor, escultor y ceramista nacido en Barcelona es célebre por su lenguaje poético de estrellas, pájaros, lunas y colores primarios?",
+      "category": "grammar",
+      "question": "When Picasso painted Guernica, he was living in Paris. Which sentence says this?",
       "options": [
-        "Joan Miró",
-        "Francisco de Zurbarán",
-        "José de Ribera",
-        "Mariano Fortuny"
+        "Cuando Picasso pintó el Guernica, vivía en París.",
+        "Cuando Picasso pintó el Guernica, vivió en París.",
+        "Cuando Picasso pintó el Guernica, vive en París."
       ],
-      "correct": 0
+      "correct": 0,
+      "distractor_skills": {
+        "2": "present-tense"
+      },
+      "teaches": [
+        "preterite-vs-imperfect"
+      ]
     },
     {
       "id": "b1-arte-03.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué localidad catalana de la provincia de Girona nació Salvador Dalí y se encuentra hoy el famoso Teatro-Museo Dalí?",
-      "options": [
-        "En Figueres",
-        "En Reus",
-        "En Manresa",
-        "En Tortosa"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Cuando Picasso ___ niño, ya pintaba muy bien.",
+      "answer": "era",
+      "english": "When Picasso was a child, he already painted very well.",
+      "teaches": [
+        "preterite-vs-imperfect"
+      ]
     },
     {
       "id": "b1-arte-03.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Pablo Ruiz Picasso (1881–1973)»?",
-      "options": [
-        "Pablo Picasso (born in Málaga, creator of Cubism and painter of 'Guernica')",
-        "Cubism (avant-garde movement created by Picasso and Juan Gris)",
-        "Guernica (Picasso's anti-war masterpiece in the Reina Sofía Museum)",
-        "Salvador Dalí (Catalan Surrealist painter born in Figueres, Girona)"
+      "pairs": [
+        [
+          "el cubismo",
+          "Cubism"
+        ],
+        [
+          "el surrealismo",
+          "Surrealism"
+        ],
+        [
+          "el bombardeo",
+          "bombing"
+        ],
+        [
+          "la exposición",
+          "exhibition"
+        ],
+        [
+          "el pájaro",
+          "bird"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-painting-sculpture-vocab"
       ]
@@ -86,12 +109,11 @@
       "id": "b1-arte-03.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Las señoritas de Avignon (1907)»?",
+      "question": "Which word means \"soft\"?",
       "options": [
-        "Les Demoiselles d'Avignon (foundational painting of Cubism by Picasso)",
-        "Salvador Dalí (Catalan Surrealist painter born in Figueres, Girona)",
-        "Surrealism",
-        "Joan Miró (Barcelona painter, sculptor, and ceramicist)"
+        "blando",
+        "oscuro",
+        "delgado"
       ],
       "correct": 0,
       "teaches": [
@@ -102,65 +124,77 @@
       "id": "b1-arte-03.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El famoso cuadro «___», pintado por Pablo Picasso en 1937, se exhibe en el Museo Reina Sofía de Madrid.",
-      "answer": "Guernica",
-      "english": "The famous painting about the bombing of a Basque town, painted by Pablo Picasso in 1937, is exhibited at the Reina Sofía Museum in Madrid.",
+      "sentence": "En el cuadro de Dalí hay relojes ___.",
+      "answer": "blandos",
+      "english": "In Dalí's painting there are soft clocks.",
       "teaches": [
         "b1-painting-sculpture-vocab"
       ]
     },
     {
       "id": "b1-arte-03.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El pintor catalán Salvador ___ es mundialmente famoso por sus obras surrealistas como los relojes blandos.",
-      "answer": "Dalí",
-      "english": "The Catalan painter (first name Salvador) is world-famous for his Surrealist works such as the melting watches.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Dónde conoció Picasso a Georges Braque?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Lo conoció mientras vivía en París.",
+        "Lo conocía mientras vivía en París.",
+        "Lo conoce mientras vivía en París."
+      ],
+      "correct": 0,
+      "distractor_skills": {
+        "2": "present-tense"
+      },
       "teaches": [
-        "b1-painting-sculpture-vocab"
+        "preterite-vs-imperfect"
       ]
     },
     {
       "id": "b1-arte-03.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Salvador",
-        "Dalí",
-        "y",
-        "Joan",
-        "Miró",
-        "fueron",
-        "dos",
-        "grandes",
-        "maestros",
-        "del",
-        "surrealismo."
+        "En",
+        "1937",
+        "unos",
+        "aviones",
+        "bombardearon",
+        "el",
+        "pueblo",
+        "de",
+        "Guernica."
       ],
       "solution": [
-        "Salvador",
-        "Dalí",
-        "y",
-        "Joan",
-        "Miró",
-        "fueron",
-        "dos",
-        "grandes",
-        "maestros",
-        "del",
-        "surrealismo."
+        "En",
+        "1937",
+        "unos",
+        "aviones",
+        "bombardearon",
+        "el",
+        "pueblo",
+        "de",
+        "Guernica."
       ],
-      "english": "Salvador Dalí and Joan Miró were two great masters of Surrealism.",
+      "english": "In 1937 some aeroplanes bombed the town of Guernica.",
       "teaches": [
-        "b1-painting-sculpture-vocab"
+        "preterite-vs-imperfect"
       ]
     },
     {
       "id": "b1-arte-03.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Pablo Picasso nació en Málaga y pintó el Guernica, que se expone en el Museo Reina Sofía.",
-      "english": "Pablo Picasso was born in Málaga and painted Guernica, which is exhibited at the Reina Sofía Museum.",
+      "sentence": "Picasso pintó el Guernica para la Exposición Internacional de París.",
+      "english": "Picasso painted Guernica for the International Exhibition in Paris.",
       "teaches": [
         "b1-painting-sculpture-vocab"
       ]

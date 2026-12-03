@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FORM = re.compile(r"^[a-záéíóúñ]+(?:aras?|aran|ieras?|ieran|ases?|asen|ieses?|iesen)$")
-NOT = {"para", "cara", "clara", "claras", "separa", "declara", "prepara", "compara", "ampara", "repara",
+NOT = {"para", "cara", "caras", "clara", "claras", "separa", "declara", "prepara", "compara", "ampara", "repara",
        "dispara", "vara", "base", "bases", "clase", "clases", "fase", "fases", "frase", "frases", "casa",
        "pase", "caso", "masa", "tasa", "tasas", "raza", "fiera", "fieras", "pradera", "carrera", "bandera",
        "frontera", "fronteras", "manera", "maneras", "primera", "primeras", "tercera", "cualquiera",

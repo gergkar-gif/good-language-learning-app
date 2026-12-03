@@ -5,12 +5,11 @@
       "id": "b1-arte-01.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué gran pintor del Siglo de Oro español, nacido en Sevilla en 1599, es el autor del famoso cuadro «Las Meninas»?",
+      "question": "Where did El Greco live until his death, according to the text?",
       "options": [
-        "Diego Velázquez",
-        "Pablo Picasso",
-        "Salvador Dalí",
-        "Joan Miró"
+        "En Toledo.",
+        "En Sevilla.",
+        "En Creta."
       ],
       "correct": 0
     },
@@ -18,66 +17,87 @@
       "id": "b1-arte-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué museo de España se encuentra expuesto el cuadro «Las Meninas» de Diego Velázquez?",
+      "question": "Where is El entierro del conde de Orgaz, according to the text?",
       "options": [
-        "En el Museo Nacional del Prado, en Madrid",
-        "En el Museo Guggenheim, en Bilbao",
-        "En el Teatro-Museo Dalí, en Figueres",
-        "En el IVAM, en Valencia"
+        "En una iglesia de Toledo.",
+        "En un museo de Madrid.",
+        "En una iglesia de Sevilla."
       ],
       "correct": 0
     },
     {
       "id": "b1-arte-01.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿En qué ciudad española se estableció y pintó sus grandes obras maestras (como «El entierro del conde de Orgaz») el pintor renacentista conocido como El Greco?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Para quién trabajó Velázquez en Madrid?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "En Toledo",
-        "En Santander",
-        "En Vigo",
-        "En Pamplona"
+        "Para el rey Felipe IV.",
+        "Para una iglesia de Toledo.",
+        "Para la infanta Margarita."
       ],
       "correct": 0
     },
     {
       "id": "b1-arte-01.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Quién pintó «El caballero de la mano en el pecho» y «El entierro del conde de Orgaz»?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "El Greco",
-        "Francisco de Goya",
-        "Joaquín Sorolla",
-        "Antoni Tàpies"
+        "Velázquez, cuya cuadro más conocido es Las meninas, nació en Sevilla.",
+        "Velázquez, cuyo cuadro más conocido es Las meninas, nació en Sevilla.",
+        "Velázquez, que su cuadro más conocido es Las meninas, nació en Sevilla."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "relativo-posesivo-cuyo"
+      ]
     },
     {
       "id": "b1-arte-01.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿De qué rey de la Casa de Austria fue pintor de cámara Diego Velázquez?",
-      "options": [
-        "De Felipe IV",
-        "De Fernando VII",
-        "De Carlos III",
-        "De Alfonso XIII"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Toledo es una ciudad ___ calles aparecen en algunos cuadros de El Greco.",
+      "answer": "cuyas",
+      "english": "Toledo is a city whose streets appear in some of El Greco's paintings.",
+      "teaches": [
+        "relativo-posesivo-cuyo"
+      ]
     },
     {
       "id": "b1-arte-01.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «El Greco (Doménikos Theotokópoulos)»?",
-      "options": [
-        "El Greco (Renaissance/Mannerist painter settled in Toledo)",
-        "The Burial of the Count of Orgaz / The Nobleman with his Hand on his Chest",
-        "Diego Velázquez (Sevillian Baroque painter, master of light and perspective)",
-        "The Surrender of Breda / The Spinners (works by Velázquez)"
+      "pairs": [
+        [
+          "el retrato",
+          "portrait"
+        ],
+        [
+          "la corte",
+          "royal court"
+        ],
+        [
+          "la iglesia",
+          "church"
+        ],
+        [
+          "el espejo",
+          "mirror"
+        ],
+        [
+          "el fondo",
+          "background"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-painting-sculpture-vocab"
       ]
@@ -86,12 +106,11 @@
       "id": "b1-arte-01.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Las Meninas (La familia de Felipe IV)»?",
+      "question": "Which word means \"thin\"?",
       "options": [
-        "Las Meninas (masterpiece by Diego Velázquez in the Prado Museum)",
-        "The Surrender of Breda / The Spinners (works by Velázquez)",
-        "Murillo and Zurbarán (great painters of the Spanish Baroque)",
-        "Prado National Museum (Madrid)"
+        "delgado",
+        "largo",
+        "grande"
       ],
       "correct": 0,
       "teaches": [
@@ -102,63 +121,74 @@
       "id": "b1-arte-01.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El cuadro «Las ___» fue pintado por Diego Velázquez y se conserva en el Museo del Prado.",
-      "answer": "Meninas",
-      "english": "The painting of the infanta Margarita and her maids of honour was painted by Diego Velázquez and is preserved in the Prado Museum.",
+      "sentence": "Velázquez trabajó como pintor de la ___ del rey Felipe IV.",
+      "answer": "corte",
+      "english": "Velázquez worked as a painter at the court of King Felipe IV.",
       "teaches": [
         "b1-painting-sculpture-vocab"
       ]
     },
     {
       "id": "b1-arte-01.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El pintor conocido como El ___ realizó en Toledo «El entierro del conde de Orgaz».",
-      "answer": "Greco",
-      "english": "The painter from Crete who settled in Toledo made 'The Burial of the Count of Orgaz' there.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Quién es el hombre de ese retrato de El Greco?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Es un hombre cuyo nombre no conocemos.",
+        "Es un hombre cuyo el nombre no conocemos.",
+        "Es un hombre cuya nombre no conocemos."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-painting-sculpture-vocab"
+        "relativo-posesivo-cuyo"
       ]
     },
     {
       "id": "b1-arte-01.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Diego",
-        "Velázquez",
-        "pintó",
-        "Las",
-        "Meninas",
-        "y",
-        "La",
-        "rendición",
-        "de",
-        "Breda."
+        "El",
+        "Greco,",
+        "cuyas",
+        "figuras",
+        "son",
+        "largas,",
+        "vivió",
+        "en",
+        "Toledo."
       ],
       "solution": [
-        "Diego",
-        "Velázquez",
-        "pintó",
-        "Las",
-        "Meninas",
-        "y",
-        "La",
-        "rendición",
-        "de",
-        "Breda."
+        "El",
+        "Greco,",
+        "cuyas",
+        "figuras",
+        "son",
+        "largas,",
+        "vivió",
+        "en",
+        "Toledo."
       ],
-      "english": "Diego Velázquez painted Las Meninas and The Surrender of Breda.",
+      "english": "El Greco, whose figures are long, lived in Toledo.",
       "teaches": [
-        "b1-painting-sculpture-vocab"
+        "relativo-posesivo-cuyo"
       ]
     },
     {
       "id": "b1-arte-01.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El cuadro Las Meninas fue pintado por Diego Velázquez y se expone en el Museo del Prado en Madrid.",
-      "english": "The painting Las Meninas was painted by Diego Velázquez and is exhibited in the Prado Museum in Madrid.",
+      "sentence": "Velázquez fue pintor de la corte del rey Felipe IV en Madrid.",
+      "english": "Velázquez was a painter at the court of King Felipe IV in Madrid.",
       "teaches": [
         "b1-painting-sculpture-vocab"
       ]

@@ -5,12 +5,11 @@
       "id": "b1-musicacine-03.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál fue la primera película española en ganar el premio Óscar de Hollywood a la mejor película en lengua extranjera (en 1982/1983) y quién la dirigió?",
+      "question": "Where did Buñuel work for many years after the Civil War, according to the text?",
       "options": [
-        "«Volver a empezar», dirigida por José Luis Garci",
-        "«Lo que el viento se llevó», dirigida por Victor Fleming",
-        "«La dolce vita», dirigida por Federico Fellini",
-        "«Ciudadano Kane», dirigida por Orson Welles"
+        "En México.",
+        "En Francia.",
+        "En Calanda."
       ],
       "correct": 0
     },
@@ -18,66 +17,90 @@
       "id": "b1-musicacine-03.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué director de cine manchego ha ganado dos premios Óscar por «Todo sobre mi madre» y «Hable con ella», y es autor de películas como «Volver» y «Mujeres al borde de un ataque de nervios»?",
+      "question": "Which prize did Viridiana win, according to the text?",
       "options": [
-        "Pedro Almodóvar",
-        "Eduardo Chillida",
-        "Paco de Lucía",
-        "Camilo José Cela"
+        "Un premio del Festival de Cannes.",
+        "El Óscar a la mejor película extranjera.",
+        "El Óscar al mejor guion."
       ],
       "correct": 0
     },
     {
       "id": "b1-musicacine-03.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué director de cine español dirigió «Mar adentro» (ganadora del Óscar en 2004), «Tesis» y «Los otros»?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Quién rodó Belle Époque?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Alejandro Amenábar",
-        "Luis García Berlanga",
-        "Segundo de Chomón",
-        "Fructuós Gelabert"
+        "Fernando Trueba.",
+        "José Luis Garci.",
+        "Pedro Almodóvar."
       ],
       "correct": 0
     },
     {
       "id": "b1-musicacine-03.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué director valenciano es el autor de comedias clásicas fundamentales del cine español como «Bienvenido, Míster Marshall» y «El verdugo»?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Luis García Berlanga",
-        "Joaquín Sorolla",
-        "Vicente Blasco Ibáñez",
-        "Santiago Calatrava"
+        "Almodóvar ha ganado el primer Óscar en 2000.",
+        "Almodóvar ganó el primer Óscar en 2000.",
+        "Almodóvar gana el primer Óscar en 2000."
       ],
-      "correct": 0
+      "correct": 1,
+      "distractor_skills": {
+        "2": "present-tense"
+      },
+      "teaches": [
+        "preterito-perfecto-vs-indefinido"
+      ]
     },
     {
       "id": "b1-musicacine-03.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es la profesión de las españolas Isabel Coixet, Iciar Bollaín y Carla Simón?",
-      "options": [
-        "Directoras de cine",
-        "Magistradas del Tribunal Supremo",
-        "Jugadoras de baloncesto",
-        "Soprano de zarzuela"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Hasta hoy, el cine español ___ ganado cuatro Óscar a la mejor película extranjera.",
+      "answer": "ha",
+      "english": "Up to now, Spanish cinema has won four Oscars for best foreign-language film.",
+      "teaches": [
+        "preterito-perfecto-vs-indefinido"
+      ]
     },
     {
       "id": "b1-musicacine-03.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Luis Buñuel (1900–1983)»?",
-      "options": [
-        "Luis Buñuel (Aragonese surrealist film director, 'Viridiana')",
-        "Luis García Berlanga (Valencian film director, master of social satire)",
-        "José Luis Garci (director of Spain's first Academy Award-winning film)",
-        "Alejandro Amenábar (film director and composer, Oscar winner for 'The Sea Inside')"
+      "pairs": [
+        [
+          "el director",
+          "director"
+        ],
+        [
+          "rodar",
+          "to shoot (a film)"
+        ],
+        [
+          "el guion",
+          "screenplay"
+        ],
+        [
+          "extranjero",
+          "foreign"
+        ],
+        [
+          "el exilio",
+          "exile"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-music-dance-cinema-vocab"
       ]
@@ -86,12 +109,11 @@
       "id": "b1-musicacine-03.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Pedro Almodóvar («Todo sobre mi madre», «Volver», «Mujeres al borde de un ataque de nervios»)»?",
+      "question": "Which word means \"cinema\"?",
       "options": [
-        "Pedro Almodóvar (Manchego film director, winner of two Oscars)",
-        "Alejandro Amenábar (film director and composer, Oscar winner for 'The Sea Inside')",
-        "Fernando Trueba (Oscar-winning film director)",
-        "J. A. Bayona (contemporary film director from Barcelona)"
+        "el cine",
+        "el guion",
+        "el teatro"
       ],
       "correct": 0,
       "teaches": [
@@ -102,67 +124,74 @@
       "id": "b1-musicacine-03.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El cineasta manchego Pedro ___ dirigió «Todo sobre mi madre» y «Mujeres al borde de un ataque de nervios».",
-      "answer": "Almodóvar",
-      "english": "The filmmaker from La Mancha (first name Pedro) directed 'All About My Mother' and 'Women on the Verge of a Nervous Breakdown'.",
+      "sentence": "En 1961 Buñuel ___ Viridiana en España.",
+      "answer": "rodó",
+      "english": "In 1961 Buñuel shot Viridiana in Spain.",
       "teaches": [
         "b1-music-dance-cinema-vocab"
       ]
     },
     {
       "id": "b1-musicacine-03.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El director aragonés Luis ___ fue una figura clave del cine surrealista mundial con obras como «Viridiana».",
-      "answer": "Buñuel",
-      "english": "The Aragonese director (first name Luis), born in Calanda, was a key figure of world Surrealist cinema with works such as 'Viridiana'.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Cuántos Óscar ha ganado Almodóvar?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Ha ganado dos.",
+        "Había ganado dos.",
+        "Habrá ganado dos."
+      ],
+      "correct": 0,
+      "distractor_skills": {
+        "1": "pluscuamperfecto",
+        "2": "futuro-perfecto"
+      },
       "teaches": [
-        "b1-music-dance-cinema-vocab"
+        "preterito-perfecto-vs-indefinido"
       ]
     },
     {
       "id": "b1-musicacine-03.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "José",
-        "Luis",
-        "Garci",
+        "Fernando",
+        "Trueba",
         "ganó",
         "el",
-        "primer",
-        "premio",
         "Óscar",
-        "para",
-        "el",
-        "cine",
-        "español."
+        "en",
+        "1994."
       ],
       "solution": [
-        "José",
-        "Luis",
-        "Garci",
+        "Fernando",
+        "Trueba",
         "ganó",
         "el",
-        "primer",
-        "premio",
         "Óscar",
-        "para",
-        "el",
-        "cine",
-        "español."
+        "en",
+        "1994."
       ],
-      "english": "José Luis Garci won the first Oscar award for Spanish cinema.",
+      "english": "Fernando Trueba won the Oscar in 1994.",
       "teaches": [
-        "b1-music-dance-cinema-vocab"
+        "preterito-perfecto-vs-indefinido"
       ]
     },
     {
       "id": "b1-musicacine-03.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Pedro Almodóvar ganó el premio Óscar con la película Todo sobre mi madre.",
-      "english": "Pedro Almodóvar won the Oscar award with the film All About My Mother.",
+      "sentence": "Almodóvar ha ganado dos premios Óscar.",
+      "english": "Almodóvar has won two Oscar awards.",
       "teaches": [
         "b1-music-dance-cinema-vocab"
       ]

@@ -5,12 +5,11 @@
       "id": "b1-fiestas-02.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué celebración tradicional española salen a las calles las cofradías y hermandades acompañando en procesión los «pasos» o «tronos» con esculturas religiosas?",
+      "question": "When is Holy Week, according to the text?",
       "options": [
-        "En la Semana Santa",
-        "En la Nochevieja",
-        "En la Tomatina",
-        "En el Día de la Constitución"
+        "En marzo o en abril.",
+        "En febrero o en marzo.",
+        "En mayo o en junio."
       ],
       "correct": 0
     },
@@ -18,69 +17,90 @@
       "id": "b1-fiestas-02.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué ciudad andaluza se celebra cada primavera, dos semanas después de la Semana Santa, la famosa Feria de Abril con casetas, farolillos y baile por sevillanas?",
+      "question": "Where are the tamborradas famous, according to the text?",
       "options": [
-        "En Sevilla",
-        "En Lugo",
-        "En Santander",
-        "En Logroño"
+        "En algunos pueblos de Aragón.",
+        "En algunos pueblos de Andalucía.",
+        "En algunas ciudades de Castilla."
       ],
       "correct": 0
     },
     {
       "id": "b1-fiestas-02.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿En qué provincia andaluza (municipio de Almonte, cerca de las marismas de Doñana) tiene lugar cada primavera la multitudinaria Romería de El Rocío?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Cómo llegan los peregrinos al Rocío?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "En Huelva",
-        "En Jaén",
-        "En Almería",
-        "En Soria"
+        "A pie o a caballo.",
+        "En tren o en avión.",
+        "En coche o en autobús."
       ],
       "correct": 0
     },
     {
       "id": "b1-fiestas-02.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué ciudad andaluza celebra cada mes de mayo la famosa «Fiesta de los Patios», en la que los vecinos abren gratuitamente sus patios repletos de flores?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "Córdoba",
-        "Oviedo",
-        "Pamplona",
-        "Bilbao"
+        "Las cofradías recorren las calles llevar los pasos.",
+        "Las cofradías recorren las calles llevando los pasos.",
+        "Las cofradías recorren las calles llevado los pasos."
       ],
-      "correct": 0
+      "correct": 1,
+      "distractor_skills": {
+        "2": "past-participles"
+      },
+      "teaches": [
+        "gerundio-acciones-paralelas"
+      ]
     },
     {
       "id": "b1-fiestas-02.ex05",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cuál es el dulce tradicional elaborado con pan, leche, huevo, canela y miel que se consume en toda España durante la Semana Santa?",
-      "options": [
-        "Las torrijas",
-        "Las doce uvas",
-        "El roscón de Reyes",
-        "Los panellets"
-      ],
-      "correct": 0,
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "En Calanda la gente pasa la noche ___ el tambor.",
+      "answer": "tocando",
+      "english": "In Calanda people spend the night playing the drum.",
       "teaches": [
-        "b1-festivals-traditions-vocab"
+        "gerundio-acciones-paralelas"
       ]
     },
     {
       "id": "b1-fiestas-02.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Semana Santa (las procesiones y cofradías)»?",
-      "options": [
-        "Holy Week (religious brotherhoods and processions)",
-        "processional float carrying wooden sculptures",
-        "robed brotherhood member and float bearer",
-        "April Fair of Seville (casetas, sevillanas, and farolillos)"
+      "pairs": [
+        [
+          "la procesión",
+          "procession"
+        ],
+        [
+          "la cofradía",
+          "brotherhood"
+        ],
+        [
+          "el tambor",
+          "drum"
+        ],
+        [
+          "la feria",
+          "fair"
+        ],
+        [
+          "el santuario",
+          "shrine"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-festivals-traditions-vocab"
       ]
@@ -89,12 +109,11 @@
       "id": "b1-fiestas-02.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la saeta»?",
+      "question": "Which word means \"pilgrimage (to a shrine)\"?",
       "options": [
-        "saeta (emotional flamenco song sung from a balcony during a procession)",
-        "April Fair of Seville (casetas, sevillanas, and farolillos)",
-        "Pilgrimage of El Rocío in Huelva (Pentecost)",
-        "Moors and Christians festivals"
+        "la romería",
+        "la tamborrada",
+        "la procesión"
       ],
       "correct": 0,
       "teaches": [
@@ -105,65 +124,70 @@
       "id": "b1-fiestas-02.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Durante la Semana ___, las cofradías recorren las calles de las ciudades españolas en procesión.",
-      "answer": "Santa",
-      "english": "During Holy Week, brotherhoods walk through the streets of Spanish cities in procession.",
+      "sentence": "Las cofradías llevan los pasos, unas esculturas ___ muy grandes.",
+      "answer": "religiosas",
+      "english": "The brotherhoods carry the floats, some very big religious sculptures.",
       "teaches": [
         "b1-festivals-traditions-vocab"
       ]
     },
     {
       "id": "b1-fiestas-02.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Dos semanas después de la Semana Santa, la ciudad de Sevilla celebra su famosa Feria de ___.",
-      "answer": "Abril",
-      "english": "Two weeks after Holy Week, the city of Seville celebrates its famous April Fair.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Profesora",
+          "text": "¿Cómo van los peregrinos al santuario?"
+        },
+        {
+          "speaker": "Estudiante",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Van cantando y bailando.",
+        "Van cantados y bailados.",
+        "Van cantan y bailan."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-festivals-traditions-vocab"
+        "gerundio-acciones-paralelas"
       ]
     },
     {
       "id": "b1-fiestas-02.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "La",
-        "Fiesta",
-        "de",
-        "los",
-        "Patios",
-        "se",
-        "celebra",
-        "en",
-        "mayo",
-        "en",
-        "Córdoba."
+        "En",
+        "Zamora",
+        "las",
+        "cofradías",
+        "pasan",
+        "caminando",
+        "despacio."
       ],
       "solution": [
-        "La",
-        "Fiesta",
-        "de",
-        "los",
-        "Patios",
-        "se",
-        "celebra",
-        "en",
-        "mayo",
-        "en",
-        "Córdoba."
+        "En",
+        "Zamora",
+        "las",
+        "cofradías",
+        "pasan",
+        "caminando",
+        "despacio."
       ],
-      "english": "The Courtyards Festival is celebrated in May in Córdoba.",
+      "english": "In Zamora the brotherhoods pass by walking slowly.",
       "teaches": [
-        "b1-festivals-traditions-vocab"
+        "gerundio-acciones-paralelas"
       ]
     },
     {
       "id": "b1-fiestas-02.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Durante la Semana Santa las cofradías salen en procesión y después se celebra la Feria de Abril en Sevilla.",
-      "english": "During Holy Week the brotherhoods go out in procession and afterwards the April Fair is celebrated in Seville.",
+      "sentence": "La Semana Santa se celebra en marzo o en abril.",
+      "english": "Holy Week is celebrated in March or in April.",
       "teaches": [
         "b1-festivals-traditions-vocab"
       ]

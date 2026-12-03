@@ -5,12 +5,11 @@
       "id": "b1-musicacine-01.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Quién compuso el famoso «Concierto de Aranjuez» para guitarra y orquesta, una de las piezas musicales españolas más célebres en todo el mundo?",
+      "question": "Where did Manuel de Falla die, according to the text?",
       "options": [
-        "Joaquín Rodrigo",
-        "Pedro Almodóvar",
-        "Eduardo Chillida",
-        "Camilo José Cela"
+        "En Argentina, en 1946.",
+        "En Cádiz, en 1946.",
+        "En Madrid, en 1876."
       ],
       "correct": 0
     },
@@ -18,69 +17,87 @@
       "id": "b1-musicacine-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué gran compositor español nacido en Cádiz es el autor de los ballets «El amor brujo» y «El sombrero de tres picos»?",
+      "question": "How old was Joaquín Rodrigo when he became blind, according to the text?",
       "options": [
-        "Manuel de Falla",
-        "Santiago Calatrava",
-        "Benito Pérez Galdós",
-        "Luis Buñuel"
+        "Tres años.",
+        "Trece años.",
+        "Treinta años."
       ],
       "correct": 0
     },
     {
       "id": "b1-musicacine-01.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué profesión artística compartieron figuras españolas de fama mundial como Montserrat Caballé, Plácido Domingo, José Carreras, Alfredo Kraus y Teresa Berganza?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué cuentan muchas zarzuelas?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Cantantes de ópera y lírica",
-        "Arquitectos modernistas",
-        "Directores de fotografía",
-        "Escultores abstractos"
+        "Historias de la gente de los barrios de Madrid.",
+        "Historias de los reyes de España.",
+        "Historias de la gente de los pueblos de Andalucía."
       ],
       "correct": 0
     },
     {
       "id": "b1-musicacine-01.ex04",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama el género musical escénico tradicionalmente español que combina partes cantadas y habladas, con obras como «La verbena de la Paloma»?",
+      "category": "grammar",
+      "question": "Which sentence is correct?",
       "options": [
-        "La zarzuela",
-        "La sonata",
-        "El madrigal",
-        "La fuga"
+        "Albéniz es el compositor quien escribió Iberia.",
+        "Albéniz es el compositor que escribió Iberia.",
+        "Albéniz es el compositor cuyo escribió Iberia."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b1-music-dance-cinema-vocab"
+        "relative-clauses"
       ]
     },
     {
       "id": "b1-musicacine-01.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué instrumento musical tocaba con maestría universal el músico catalán Pau Casals?",
-      "options": [
-        "El violonchelo",
-        "La gaita",
-        "La trompeta",
-        "El acordeón"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "La zarzuela es un teatro musical ___ tiene partes cantadas y partes habladas.",
+      "answer": "que",
+      "english": "Zarzuela is a musical theatre that has sung parts and spoken parts.",
+      "teaches": [
+        "relative-clauses"
+      ]
     },
     {
       "id": "b1-musicacine-01.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «Manuel de Falla (1876–1946)»?",
-      "options": [
-        "Manuel de Falla (Andalusian classical composer, 'El amor brujo')",
-        "Joaquín Rodrigo (blind Valencian composer of the 'Concierto de Aranjuez')",
-        "Albéniz and Granados (great Catalan pianist-composers)",
-        "Montserrat Caballé and Teresa Berganza (legendary Spanish opera singers)"
+      "pairs": [
+        [
+          "el compositor",
+          "composer"
+        ],
+        [
+          "la orquesta",
+          "orchestra"
+        ],
+        [
+          "la ópera",
+          "opera"
+        ],
+        [
+          "ciego",
+          "blind"
+        ],
+        [
+          "el teatro",
+          "theatre"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-music-dance-cinema-vocab"
       ]
@@ -89,12 +106,11 @@
       "id": "b1-musicacine-01.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la zarzuela»?",
+      "question": "Which word means \"to compose\"?",
       "options": [
-        "zarzuela (traditional Spanish lyric-dramatic operetta genre)",
-        "Montserrat Caballé and Teresa Berganza (legendary Spanish opera singers)",
-        "Plácido Domingo, José Carreras, and Alfredo Kraus (world-famous Spanish tenors)",
-        "Royal Theater of Madrid / Liceu Opera House of Barcelona"
+        "componer",
+        "cantar",
+        "tocar"
       ],
       "correct": 0,
       "teaches": [
@@ -105,65 +121,80 @@
       "id": "b1-musicacine-01.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El famoso «Concierto de ___» para guitarra y orquesta fue compuesto por Joaquín Rodrigo.",
-      "answer": "Aranjuez",
-      "english": "The famous concerto for guitar and orchestra, evoking the gardens of a royal palace, was composed by Joaquín Rodrigo.",
+      "sentence": "Domingo y Carreras son dos ___ de ópera muy conocidos.",
+      "answer": "cantantes",
+      "english": "Domingo and Carreras are two very well-known opera singers.",
       "teaches": [
         "b1-music-dance-cinema-vocab"
       ]
     },
     {
       "id": "b1-musicacine-01.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El compositor gaditano Manuel de ___ es el autor de «El amor brujo».",
-      "answer": "Falla",
-      "english": "The Cádiz-born composer (1876–1946) is the author of 'Love, the Magician'.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Quién era Joaquín Rodrigo?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Un compositor que era ciego.",
+        "Un compositor quien era ciego.",
+        "Un compositor el que era ciego."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-music-dance-cinema-vocab"
+        "relative-clauses"
       ]
     },
     {
       "id": "b1-musicacine-01.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Montserrat",
-        "Caballé",
-        "y",
-        "Plácido",
-        "Domingo",
-        "son",
-        "grandes",
-        "figuras",
+        "Falla",
+        "escribió",
+        "un",
+        "ballet",
+        "que",
+        "se",
+        "llama",
+        "El",
+        "sombrero",
         "de",
-        "la",
-        "ópera."
+        "tres",
+        "picos."
       ],
       "solution": [
-        "Montserrat",
-        "Caballé",
-        "y",
-        "Plácido",
-        "Domingo",
-        "son",
-        "grandes",
-        "figuras",
+        "Falla",
+        "escribió",
+        "un",
+        "ballet",
+        "que",
+        "se",
+        "llama",
+        "El",
+        "sombrero",
         "de",
-        "la",
-        "ópera."
+        "tres",
+        "picos."
       ],
-      "english": "Montserrat Caballé and Plácido Domingo are great figures of opera.",
+      "english": "Falla wrote a ballet called The Three-Cornered Hat.",
       "teaches": [
-        "b1-music-dance-cinema-vocab"
+        "relative-clauses"
       ]
     },
     {
       "id": "b1-musicacine-01.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Manuel de Falla compuso El amor brujo y Joaquín Rodrigo compuso el Concierto de Aranjuez.",
-      "english": "Manuel de Falla composed Love, the Magician and Joaquín Rodrigo composed the Concierto de Aranjuez.",
+      "sentence": "El Concierto de Aranjuez es una obra de música clásica para guitarra y orquesta.",
+      "english": "The Concierto de Aranjuez is a classical work for guitar and orchestra.",
       "teaches": [
         "b1-music-dance-cinema-vocab"
       ]
