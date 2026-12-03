@@ -358,6 +358,10 @@ const Sync = (function () {
         return new Promise((resolve, reject) => {
             _turnstileResolve = resolve;
             _turnstileReject = reject;
+            // A token is single-use, and an already-solved widget has to be
+            // reset before it will mint another (a second sign-in request, or
+            // a bug report after signing in).
+            try { turnstile.reset(_turnstileWidgetId); } catch {}
             turnstile.execute(_turnstileWidgetId);
         });
     }
@@ -1640,7 +1644,7 @@ const Sync = (function () {
 
     const api = {
         isLoggedIn, email, getUserName, getToken, getWorkerUrl: () => WORKER_URL,
-        logout, requestLink, completeVerify,
+        logout, requestLink, completeVerify, getTurnstileToken,
         loginWithGoogle, renderGoogleButton, promptGoogleOneTap,
         isGoogleAuthAvailable, getGoogleClientId,
         gatherSnapshot, applySnapshot, backup, restore, status,

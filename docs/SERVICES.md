@@ -69,8 +69,14 @@ restricts requests by `Origin` to the app's own domains.
 2. In the Worker: **Settings** then **Variables and Secrets**, add `GITHUB_TOKEN`
    with the token, **Encrypt**.
 3. Put the Worker URL in `WORKER_URL` near the top of `engine/bugreport.js`.
+4. **Bot check (needed before the site is public).** Reports land as public
+   issues, and an `Origin` header is easy to fake from a script. Add the sign-in
+   Turnstile widget's secret (the same value as `TURNSTILE_SECRET_KEY` on the sync
+   Worker) as the encrypted secret `TURNSTILE_SECRET_KEY` here too. The client
+   gets its token from `Sync.getTurnstileToken()` (same site key). The Worker
+   skips the check while the secret is unset.
 
-**Guardrails and verification.** Enforces allowed `Origin` headers and a per-isolate rate limit (5 reports per IP per 10 minutes, 25 global per hour). `GET /health` reports `{ status: "ok", hasGithubToken }`.
+**Guardrails and verification.** Enforces allowed `Origin` headers, a Turnstile token when `TURNSTILE_SECRET_KEY` is set (`403` without a valid one; the popup then offers the prefilled GitHub link), and a per-isolate rate limit (5 reports per IP per 10 minutes, 25 global per hour). `GET /health` reports `{ status: "ok", hasGithubToken, turnstileEnabled }`.
 
 **Handling reports.** Ask Claude to check for open `bug-report` issues; it
 investigates and fixes each one, or asks a follow-up in the issue. A scheduled

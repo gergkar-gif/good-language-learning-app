@@ -144,14 +144,29 @@ const BugReport = (function () {
     // ----------------------------------------
     // SUBMIT
     // ----------------------------------------
+    // Bot check: reports become public GitHub issues, so the worker refuses
+    // a request without a Turnstile token once TURNSTILE_SECRET_KEY is set
+    // on it. The widget lives in engine/sync.js (same site key); a failure
+    // here just sends no token and lets the worker decide.
+    async function turnstileToken() {
+        if (typeof Sync === 'undefined' || typeof Sync.getTurnstileToken !== 'function') return null;
+        try {
+            return await Sync.getTurnstileToken();
+        } catch {
+            return null;
+        }
+    }
+
     async function submit(note) {
         const ctx = captureContext();
+        const token = await turnstileToken();
         const res = await fetch(WORKER_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 title: formatTitle(ctx),
-                body: formatBody(ctx, note)
+                body: formatBody(ctx, note),
+                turnstileToken: token
             })
         });
         if (!res.ok) throw new Error('Worker responded ' + res.status);

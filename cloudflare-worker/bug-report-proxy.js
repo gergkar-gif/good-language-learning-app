@@ -58,6 +58,29 @@ function checkRateLimit(ip, now) {
     return true;
 }
 
+// Turnstile bot check (same widget as sign-in, see docs/SERVICES.md).
+// Skipped entirely while TURNSTILE_SECRET_KEY isn't set, so deploying this
+// before the secret exists keeps reports working rather than refusing all.
+async function verifyTurnstile(token, ip, env) {
+    if (!env.TURNSTILE_SECRET_KEY) return true;
+    if (!token || typeof token !== 'string') return false;
+    const form = 'secret=' + encodeURIComponent(env.TURNSTILE_SECRET_KEY) +
+        '&response=' + encodeURIComponent(token) +
+        (ip && ip !== 'unknown' ? '&remoteip=' + encodeURIComponent(ip) : '');
+    try {
+        const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: form
+        });
+        if (!res.ok) return false;
+        const data = await res.json();
+        return Boolean(data.success);
+    } catch {
+        return false;
+    }
+}
+
 function isAllowedOrigin(origin) {
     if (!origin) return false;
     if (ALLOWED_ORIGINS.includes(origin)) return true;
@@ -83,7 +106,8 @@ export default {
             return new Response(JSON.stringify({
                 status: 'ok',
                 service: 'parlour-bug-report',
-                hasGithubToken: Boolean(env && env.GITHUB_TOKEN)
+                hasGithubToken: Boolean(env && env.GITHUB_TOKEN),
+                turnstileEnabled: Boolean(env && env.TURNSTILE_SECRET_KEY)
             }), {
                 status: 200,
                 headers: {
@@ -116,6 +140,10 @@ export default {
             payload = await request.json();
         } catch (e) {
             return new Response('Bad request', { status: 400, headers: cors });
+        }
+
+        if (!(await verifyTurnstile(payload.turnstileToken, ip, env))) {
+            return new Response('Verification failed', { status: 403, headers: cors });
         }
 
         const title = typeof payload.title === 'string' ? payload.title.slice(0, 250) : '';
