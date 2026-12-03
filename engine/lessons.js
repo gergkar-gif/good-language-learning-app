@@ -2026,7 +2026,7 @@ const stepRenderers = {
 
                 ${stepState.cues && stepState.cues.length ? `
                     <div style="background:var(--wash); border:1px solid var(--border-light); border-radius:var(--radius-sm); padding:10px 14px; margin-top:10px;">
-                        <span style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:var(--text-muted);">${isSentenceMode ? 'Hint:' : 'Points to include:'}</span>
+                        <span style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:var(--text);">${isSentenceMode ? 'Hint:' : 'Points to include:'}</span>
                         <ul style="margin:6px 0 0 0; padding-left:20px; font-size:0.92rem; color:var(--text);">
                             ${stepState.cues.map(c => `<li style="margin-bottom:4px;">${esc(c)}</li>`).join('')}
                         </ul>

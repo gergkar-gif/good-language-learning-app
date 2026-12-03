@@ -20,7 +20,7 @@ colors:
   sand-wash: "#E7DCC3"
   brick-danger: "#B23A22"
   brick-tint: "#F6E4DF"
-  pine-success: "#2F7A4D"
+  pine-success: "#2C744A"
   pine-tint: "#E3EFE7"
   night-bg: "#0C1B2B"
   night-surface: "#12253B"
@@ -118,11 +118,11 @@ A near-monochrome paper-and-ink palette. Accent colours are punctuation, not fil
 - **Hairlines**: Ink Navy at 16 to 18% alpha.
 
 ### Semantic
-- **Pine** (#2F7A4D, tint #E3EFE7): Finished or right.
+- **Pine** (#2C744A, tint #E3EFE7; darkened from #2F7A4D on 2026-12-03 to clear 4.5:1 on its own tint): Finished or right.
 - **Brick** (#B23A22, tint #F6E4DF): Wrong or needs redoing.
 
 ### Dark theme
-Night Bg (#0C1B2B) ground, Night Surface (#12253B), Night Wash (#1E3A5A), navy and cream swapped (text cream, "navy" shapes cream), sand tone becomes #16304B, pine #52A374, brick #E87A63, vermilion text #F0784A. Hairlines become cream at 18% alpha.
+Night Bg (#0C1B2B) ground, Night Surface (#12253B), Night Wash (#1E3A5A), navy and cream swapped (text cream, "navy" shapes cream), sand tone becomes #16304B, pine #56A878 (was #52A374, raised for 4.5:1 on its tint), brick #E87A63, vermilion text #F0784A. Hairlines become cream at 18% alpha.
 
 ### Colour semantics
 Every colour has one meaning, everywhere in the app. State is never carried by colour alone: always a word, a mark or a shape as well.

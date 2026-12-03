@@ -44,4 +44,4 @@ Real curriculum and exercise content in `content/`; ROADMAP.md and ACHIEVED.md; 
 5. Reuse external resources (dictionaries, conjugations, frequency lists) rather than reinvent them.
 
 ## Accessibility & Inclusion
-WCAG 2.2 AA (decided by the user 2026-12-03, before the public launch; ROADMAP 157). Audit with axe plus keyboard and screen-reader spot checks.
+WCAG 2.2 AA (decided by the user 2026-12-03, before the public launch; ROADMAP 157). Audit with axe (`scripts/a11y_audit.js`) plus keyboard and screen-reader spot checks. Target-language text must carry a `lang` attribute (open, ROADMAP 157).
