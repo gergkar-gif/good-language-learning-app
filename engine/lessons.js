@@ -2210,6 +2210,7 @@ function renderStep() {
     }
 
     container.innerHTML = html;
+    markTargetLanguage(container, step);
     const scrollParent = container.closest('.content') || document.querySelector('.content');
     if (scrollParent) scrollParent.scrollTop = 0;
     else window.scrollTo(0, 0);
@@ -2237,6 +2238,66 @@ function renderStep() {
     }
 
     lessonGuideNotes(container);
+}
+
+// WCAG 3.1.2 (language of parts): the page is English, so every piece of
+// target-language text needs a lang attribute or a screen reader reads it in
+// an English voice. Done once after a step renders, from the class names the
+// renderers already use (.lsn-es is the target-text class for every course,
+// not only Spanish). Containers whose contents are re-rendered on taps
+// (#build-target, #build-bank, the matching column) carry the attribute
+// themselves so new children inherit it. English nested inside a marked
+// container gets lang="en". Checked by scripts/a11y_audit.js --lang.
+function markTargetLanguage(container, step) {
+    if (!container || typeof Lang === 'undefined' || typeof Lang.htmlLang !== 'function') return;
+    const tag = Lang.htmlLang();
+    const mark = el => { if (el && !el.hasAttribute('lang')) el.setAttribute('lang', tag); };
+    const markEn = el => { if (el && !el.hasAttribute('lang')) el.setAttribute('lang', 'en'); };
+    const all = sel => Array.from(container.querySelectorAll(sel));
+
+    // English inside containers that are marked below: mark it first so the
+    // target marking (which skips elements that already have lang) leaves it.
+    all('.lsn-blank-hint, .lsn-option .lsn-hint, .lsn-model-label, .lsn-key-hint').forEach(markEn);
+
+    // Always target-language.
+    all('.lsn-es, .sp-es-text, .word, .lsn-sub-base, #build-target, #build-bank, .lsn-match-col:first-child, input.lsn-input, textarea.lsn-input').forEach(mark);
+
+    // Italics in English prose are target-language terms by the authoring
+    // convention (docs/unit-agent-rules.md: "the Spanish term in italics").
+    // (closest() would always find <html lang="en">, so stop at the container.)
+    all('em').forEach(em => {
+        const marked = em.closest('[lang], .lsn-en, .sp-en-sub, .sp-en-prompt');
+        if (!marked || !container.contains(marked)) mark(em);
+    });
+
+    const type = step && step.type;
+    const optionTexts = type === 'sentence-order' ? all('.lsn-options > .lsn-option')
+        : type === 'substitution' ? all('.lsn-write-row > .lsn-option[data-sub-index]')
+        : all('.lsn-option-text');
+    let optionsAreTarget = type === 'dialogue-complete' || type === 'sentence-order' || type === 'substitution';
+    if (!optionsAreTarget && type === 'multiple-choice' && stepState.spoken) {
+        // An option list is in the target language when the correct option is
+        // what the step speaks afterwards (stepState.spoken: the answer, or the
+        // sentence with the blank filled). "What does X mean?" speaks X, whose
+        // options are English. Options are shuffled, so the correct one is
+        // read from the rendered list (stepState.correct indexes it).
+        const correct = Array.isArray(stepState.correct) ? stepState.correct[0] : stepState.correct;
+        const el = optionTexts[correct];
+        const answer = el ? el.textContent.trim().toLowerCase() : '';
+        const spoken = String(stepState.spoken).toLowerCase();
+        if (answer.length >= 2) {
+            const escRe = answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            optionsAreTarget = new RegExp('(^|[^\\p{L}])' + escRe + '($|[^\\p{L}])', 'u').test(spoken);
+        }
+    }
+    if (optionsAreTarget) optionTexts.forEach(mark);
+
+    // The question is the target sentence itself in a gap-fill, and in a
+    // multiple choice whose blank the target options fill.
+    const question = container.querySelector('.lsn-question');
+    if (question && (type === 'fill-blank' || (optionsAreTarget && type === 'multiple-choice' && /_{2,}/.test(question.textContent)))) {
+        mark(question);
+    }
 }
 
 // The first-lesson basics, each shown once. Only on steps that aren't
@@ -3007,7 +3068,7 @@ function buildBankHtml() {
 
 function buildTargetHtml() {
     if (!stepState.built.length) {
-        return '<span class="lsn-target-empty">Tap the words below.</span>';
+        return '<span class="lsn-target-empty" lang="en">Tap the words below.</span>';
     }
     return stepState.built.map((tileIndex, position) => `
         <button class="lsn-tile" onclick="lessonRemoveTile(${position})">${esc(tileText(tileIndex))}</button>

@@ -1082,6 +1082,14 @@ function renderCard() {
         document.getElementById('review-back').textContent = displayEnglish;
         document.getElementById('review-context').innerHTML = contextHtml;
     }
+    // WCAG 3.1.2: the target word's side carries the course language so a
+    // screen reader switches voice; the English side is marked English.
+    if (typeof Lang !== 'undefined' && Lang.htmlLang) {
+        const front = document.getElementById('review-front');
+        const back = document.getElementById('review-back');
+        if (front) front.setAttribute('lang', englishFirst ? 'en' : Lang.htmlLang());
+        if (back) back.setAttribute('lang', englishFirst ? Lang.htmlLang() : 'en');
+    }
     reviewExpectedSpanish = targetWord;
     reviewExpectedEnglish = displayEnglish;
 

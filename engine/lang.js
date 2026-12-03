@@ -633,6 +633,15 @@ const Lang = (function () {
         return current;
     }
 
+    // BCP 47 tag for marking target-language text with a lang attribute
+    // (WCAG 3.1.2), so screen readers switch voice. Course codes aren't valid
+    // tags themselves: es-latam is Latin American Spanish, es-419.
+    const HTML_LANG = { 'es-es': 'es-ES', 'es-latam': 'es-419', hu: 'hu' };
+    function htmlLang(targetCode) {
+        const c = targetCode || current;
+        return HTML_LANG[c] || String(c).split('-')[0];
+    }
+
     function defaultCode() {
         return DEFAULT;
     }
@@ -833,8 +842,36 @@ const Lang = (function () {
 
     migrateLegacyKeys();
 
+    // App-wide language-of-parts marking (WCAG 3.1.2). Elements with these
+    // classes hold target-language text wherever they appear (Library reader
+    // words, Decks word lists, Workshop speaking recaps, level tests); an
+    // observer marks them as they're added, so each renderer doesn't have
+    // to. Lessons do more (options, questions, italics) in
+    // markTargetLanguage() in engine/lessons.js.
+    const TARGET_SELECTOR = '.lsn-es, .sp-es-text, .sp-es-lead, .sp-recap-es, .dk-word-es, ' +
+        '.dk-picker-result-es, .lt-vocab-es, .hce-fact-hu, .word';
+    function markTargetIn(root) {
+        if (!root || root.nodeType !== 1) return;
+        const tag = htmlLang();
+        const mark = el => { if (!el.hasAttribute('lang')) el.setAttribute('lang', tag); };
+        if (root.matches && root.matches(TARGET_SELECTOR)) mark(root);
+        root.querySelectorAll(TARGET_SELECTOR).forEach(mark);
+    }
+    if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined') {
+        const start = () => {
+            markTargetIn(document.body);
+            new MutationObserver(records => {
+                for (const r of records) r.addedNodes.forEach(markTargetIn);
+            }).observe(document.body, { childList: true, subtree: true });
+        };
+        if (document.body) start();
+        else document.addEventListener('DOMContentLoaded', start);
+    }
+
     return {
         code,
+        htmlLang,
+        markTargetIn,
         current: code,
         defaultCode,
         name,
