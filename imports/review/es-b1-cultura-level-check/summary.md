@@ -27,5 +27,4 @@ so; the rest are standard facts read in every text.
 1. **Native read:** the track has had no native speaker's read.
 2. **B1 core, outside this pass:** the 4 `story-attribution` suspects on core classics, and 29 core
    classics with no unit (`reader_orphans.py`), both open since the latam checklist.
-3. **The combined readings' `grammar` field** still lists the old topic phrases on every track (latam
-   too). The Reader does not show it.
+3. **Done 2026-12-03:** the combined readings' `grammar` field on all three culture tracks (es-es `cultura` B1, es-latam `latam` B1 and B2; 108 units) regenerated from each unit's five lesson skills (the registry titles); all 108 units refrozen with their accepted findings.
