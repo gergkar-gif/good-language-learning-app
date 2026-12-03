@@ -29,6 +29,17 @@ if git diff --name-only origin/master...HEAD 2>/dev/null | grep -qE '^(engine/(l
   done
 fi
 
+# Placement (diagnostic) test: scoring, feedback and the engine.
+if git diff --name-only origin/master...HEAD 2>/dev/null | grep -qE '^(engine/diagnostic\.js|content/[^/]+/diagnostic-test\.json|tests/(drills/)?test-diagnostic)'; then
+  echo "pre-push: running placement-test tests..."
+  for t in tests/drills/test-diagnostic-test.js tests/test-diagnostic-engine.js tests/test-diagnostic-feedback.js tests/test-diagnostic.js; do
+    if ! node "$t" > /dev/null; then
+      echo "pre-push: push blocked. $t fails; run it for the details."
+      exit 1
+    fi
+  done
+fi
+
 # Only validate content files if the commits being pushed actually touch content/
 if ! git diff --name-only origin/master...HEAD 2>/dev/null | grep -q '^content/'; then
   exit 0

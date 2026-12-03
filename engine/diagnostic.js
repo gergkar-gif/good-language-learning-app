@@ -34,6 +34,8 @@ const DiagnosticTest = (function () {
     let _openingTab = 'home';
     let _exitCallback = null;
 
+    let _isRetake = false;
+
     function _storageKey() {
         return (typeof Lang !== 'undefined') ? Lang.key('diagnosticResult') : 'parlour_diagnostic_result';
     }
@@ -294,7 +296,22 @@ const DiagnosticTest = (function () {
         });
     }
 
+    // Quit mid-test throws the answers away (nothing is saved until a tier is
+    // marked), so ask first once anything has been answered (ROADMAP 155).
+    function _quitTest() {
+        const answered = Object.keys(_answers || {}).length;
+        if (answered && typeof confirm === 'function' &&
+            !confirm(`Quit the placement test? Your ${answered} answer${answered === 1 ? '' : 's'} so far will be lost.`)) {
+            return;
+        }
+        close();
+    }
+
     function _startTesting() {
+        // A retake doesn't send its answers to the learner model again: the
+        // first take seeds each skill, and resending the same "diag:" cards
+        // on every retake piled up misses as lapses (ROADMAP 155).
+        _isRetake = hasTaken();
         _currentTierIdx = 0;
         _currentQuestionIdx = 0;
         _answers = {};
@@ -424,7 +441,7 @@ const DiagnosticTest = (function () {
             `;
 
             const closeBtn = host.querySelector('[data-action="close-diag"]');
-            if (closeBtn) closeBtn.addEventListener('click', close);
+            if (closeBtn) closeBtn.addEventListener('click', _quitTest);
 
             if (isTextInput) {
                 const inputEl = host.querySelector('.diag-text-input');
@@ -638,7 +655,7 @@ const DiagnosticTest = (function () {
         `;
 
         const closeBtn = host.querySelector('[data-action="close-diag"]');
-        if (closeBtn) closeBtn.addEventListener('click', close);
+        if (closeBtn) closeBtn.addEventListener('click', _quitTest);
 
         host.querySelectorAll('[data-rq-id]').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -735,7 +752,7 @@ const DiagnosticTest = (function () {
         // day one and is outweighed as real practice builds up, unlike a
         // level-test miss, which lowers a skill a tier for good. Tiers
         // never reached send nothing.
-        if (evidence.length && typeof Recycle !== 'undefined' && Recycle.credit) {
+        if (evidence.length && !_isRetake && typeof Recycle !== 'undefined' && Recycle.credit) {
             Recycle.credit(evidence);
         }
 
