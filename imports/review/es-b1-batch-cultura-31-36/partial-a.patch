@@ -1,0 +1,3483 @@
+diff --git a/content/es-es/exercises/b1/b1-empleo-01-ex.json b/content/es-es/exercises/b1/b1-empleo-01-ex.json
+index 1098bd22..e52eaaa5 100644
+--- a/content/es-es/exercises/b1/b1-empleo-01-ex.json
++++ b/content/es-es/exercises/b1/b1-empleo-01-ex.json
+@@ -5,88 +5,99 @@
+       "id": "b1-empleo-01.ex01",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Cuál es la edad mínima legal para poder trabajar en España (con autorización de los padres o tutores si aún no se es mayor de edad)?",
++      "question": "What does a young person of 16 or 17 need to work, according to the text?",
+       "options": [
+-        "16 años",
+-        "12 años",
+-        "14 años",
+-        "21 años"
++        "El permiso de sus padres.",
++        "El permiso del Gobierno.",
++        "Un contrato temporal."
+       ],
+       "correct": 0
+     },
+     {
+       "id": "b1-empleo-01.ex02",
+       "type": "multiple-choice",
+-      "category": "vocabulary",
+-      "question": "¿Cómo se llama la ley principal que regula los derechos y deberes de los trabajadores asalariados y las empresas en España?",
++      "category": "reading",
++      "question": "Since when has the permanent contract been the normal contract, according to the text?",
+       "options": [
+-        "El Estatuto de los Trabajadores",
+-        "El Código de la Circulación",
+-        "La Ley de Propiedad Horizontal",
+-        "La Ley de Costas"
++        "Desde la reforma laboral de 2021.",
++        "Desde el Estatuto de los Trabajadores de 1980.",
++        "Desde la reforma laboral de 2026."
+       ],
+-      "correct": 0,
+-      "teaches": [
+-        "b1-labour-market-social-security-vocab"
+-      ]
++      "correct": 0
+     },
+     {
+       "id": "b1-empleo-01.ex03",
+-      "type": "multiple-choice",
++      "type": "dialogue-complete",
+       "category": "reading",
+-      "question": "¿Cuántos días naturales de vacaciones pagadas al año corresponden como mínimo por ley a un trabajador en España?",
++      "prompt": [
++        {
++          "speaker": "Meg",
++          "text": "¿Qué es un contrato fijo discontinuo?"
++        },
++        {
++          "speaker": "Carlos",
++          "text": "_____"
++        }
++      ],
+       "options": [
+-        "30 días naturales al año",
+-        "7 días naturales al año",
+-        "10 días naturales cada dos años",
+-        "Ninguno si tiene contrato indefinido"
++        "Es un contrato para los trabajos de una temporada.",
++        "Es un contrato para sustituir a un trabajador enfermo.",
++        "Es un contrato para los jóvenes de 16 y 17 años."
+       ],
+       "correct": 0
+     },
+     {
+       "id": "b1-empleo-01.ex04",
+       "type": "multiple-choice",
+-      "category": "vocabulary",
+-      "question": "¿Qué significan las siglas laborales SMI en España?",
++      "category": "grammar",
++      "question": "The contract is the document in which the conditions of the job are set out. Which sentence says this?",
+       "options": [
+-        "Salario Mínimo Interprofesional",
+-        "Servicio Médico Infantil",
+-        "Sistema Monetario Internacional",
+-        "Sindicato de Maestros Independientes"
++        "El contrato es el documento en el que están las condiciones.",
++        "El contrato es el documento en la que están las condiciones.",
++        "El contrato es el documento el que están las condiciones."
+       ],
+       "correct": 0,
+       "teaches": [
+-        "b1-labour-market-social-security-vocab"
++        "relativas-preposicion-el-que"
+       ]
+     },
+     {
+       "id": "b1-empleo-01.ex05",
+-      "type": "multiple-choice",
+-      "category": "vocabulary",
+-      "question": "¿Cómo se llama el acuerdo negociado entre los sindicatos de trabajadores y los representantes de los empresarios para regular los sueldos y horarios de un sector concreto?",
+-      "options": [
+-        "El convenio colectivo",
+-        "El testamento vital",
+-        "La escritura hipotecaria",
+-        "El padrón municipal"
+-      ],
+-      "correct": 0,
++      "type": "fill-blank",
++      "category": "grammar",
++      "sentence": "El verano es la temporada en ___ que los hoteles necesitan más trabajadores.",
++      "answer": "la",
++      "english": "Summer is the season in which hotels need more workers.",
+       "teaches": [
+-        "b1-labour-market-social-security-vocab"
++        "relativas-preposicion-el-que"
+       ]
+     },
+     {
+       "id": "b1-empleo-01.ex06",
+-      "type": "multiple-choice",
++      "type": "matching",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «el Estatuto de los Trabajadores»?",
+-      "options": [
+-        "Workers' Statute (Spanish labor law)",
+-        "permanent employment contract",
+-        "National Minimum Wage (SMI)",
+-        "paid holidays / paid annual leave"
++      "pairs": [
++        [
++          "el trabajador",
++          "worker"
++        ],
++        [
++          "la temporada",
++          "season"
++        ],
++        [
++          "sustituir",
++          "to replace, to stand in for"
++        ],
++        [
++          "como máximo",
++          "at most"
++        ],
++        [
++          "la reforma laboral",
++          "labour reform"
++        ]
+       ],
+-      "correct": 0,
+       "teaches": [
+         "b1-labour-market-social-security-vocab"
+       ]
+@@ -95,12 +106,11 @@
+       "id": "b1-empleo-01.ex07",
+       "type": "multiple-choice",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «la jornada laboral»?",
++      "question": "Which phrase means \"temporary contract\"?",
+       "options": [
+-        "working hours / workday",
+-        "paid holidays / paid annual leave",
+-        "bonus / extra salary payment (summer and Christmas)",
+-        "salaried employee (working for an employer)"
++        "el contrato temporal",
++        "el contrato indefinido",
++        "la jornada laboral"
+       ],
+       "correct": 0,
+       "teaches": [
+@@ -111,65 +121,78 @@
+       "id": "b1-empleo-01.ex08",
+       "type": "fill-blank",
+       "category": "vocabulary",
+-      "sentence": "La edad mínima legal para trabajar en España es de ___ años.",
+-      "answer": "16",
+-      "english": "The minimum legal age to work in Spain is [number] years.",
++      "sentence": "Desde 2022, el contrato normal es el contrato ___.",
++      "answer": "indefinido",
++      "english": "Since 2022, the normal contract has been the permanent contract.",
+       "teaches": [
+         "b1-labour-market-social-security-vocab"
+       ]
+     },
+     {
+       "id": "b1-empleo-01.ex09",
+-      "type": "fill-blank",
+-      "category": "vocabulary",
+-      "sentence": "La ley fundamental que protege los derechos laborales en España es el ___ de los Trabajadores.",
+-      "answer": "Estatuto",
+-      "english": "The fundamental law protecting labor rights in Spain is the Workers' Statute.",
++      "type": "dialogue-complete",
++      "category": "grammar",
++      "prompt": [
++        {
++          "speaker": "Profesora",
++          "text": "¿Qué es el Estatuto de los Trabajadores?"
++        },
++        {
++          "speaker": "Estudiante",
++          "text": "_____"
++        }
++      ],
++      "options": [
++        "Es la ley en la que están los derechos de los trabajadores.",
++        "Es la ley en el que están los derechos de los trabajadores.",
++        "Es la ley la que están los derechos de los trabajadores."
++      ],
++      "correct": 0,
+       "teaches": [
+-        "b1-labour-market-social-security-vocab"
++        "relativas-preposicion-el-que"
+       ]
+     },
+     {
+       "id": "b1-empleo-01.ex10",
+       "type": "sentence-builder",
+-      "category": "vocabulary",
++      "category": "grammar",
+       "tiles": [
+         "La",
+-        "edad",
+-        "mínima",
++        "empresa",
+         "para",
+-        "trabajar",
++        "la",
++        "que",
++        "trabaja",
++        "mi",
++        "hermano",
++        "está",
+         "en",
+-        "España",
+-        "es",
+-        "de",
+-        "dieciséis",
+-        "años."
++        "Madrid."
+       ],
+       "solution": [
+         "La",
+-        "edad",
+-        "mínima",
++        "empresa",
+         "para",
+-        "trabajar",
++        "la",
++        "que",
++        "trabaja",
++        "mi",
++        "hermano",
++        "está",
+         "en",
+-        "España",
+-        "es",
+-        "de",
+-        "dieciséis",
+-        "años."
++        "Madrid."
+       ],
+-      "english": "The minimum age to work in Spain is sixteen years.",
++      "english": "The company my brother works for is in Madrid.",
+       "teaches": [
+-        "b1-labour-market-social-security-vocab"
++        "relativas-preposicion-el-que"
+       ]
+     },
+     {
+       "id": "b1-empleo-01.ex11",
+       "type": "dictation",
+       "category": "listening",
+-      "sentence": "El Estatuto de los Trabajadores garantiza treinta días naturales de vacaciones pagadas al año.",
+-      "english": "The Workers' Statute guarantees thirty calendar days of paid vacation per year.",
++      "sentence": "La jornada laboral es de cuarenta horas a la semana como máximo.",
++      "english": "The working week is forty hours at most.",
+       "teaches": [
+         "b1-labour-market-social-security-vocab"
+       ]
+diff --git a/content/es-es/exercises/b1/b1-empleo-02-ex.json b/content/es-es/exercises/b1/b1-empleo-02-ex.json
+index 624538f4..ba93aac8 100644
+--- a/content/es-es/exercises/b1/b1-empleo-02-ex.json
++++ b/content/es-es/exercises/b1/b1-empleo-02-ex.json
+@@ -4,89 +4,104 @@
+     {
+       "id": "b1-empleo-02.ex01",
+       "type": "multiple-choice",
+-      "category": "vocabulary",
+-      "question": "¿Cómo se llama el recibo mensual oficial donde se detallan el sueldo bruto, las cotizaciones a la Seguridad Social, las retenciones de IRPF y el sueldo neto de un trabajador?",
++      "category": "reading",
++      "question": "What is the NUSS, according to the text?",
+       "options": [
+-        "La nómina",
+-        "La factura de la luz",
+-        "El certificado de empadronamiento",
+-        "La letra del tesoro"
++        "El número de la Seguridad Social del trabajador.",
++        "El documento con las cuentas del sueldo.",
++        "El impuesto sobre la renta del trabajador."
+       ],
+-      "correct": 0,
+-      "teaches": [
+-        "b1-labour-market-social-security-vocab"
+-      ]
++      "correct": 0
+     },
+     {
+       "id": "b1-empleo-02.ex02",
+       "type": "multiple-choice",
+-      "category": "vocabulary",
+-      "question": "¿Qué es el salario neto (o líquido a percibir) de una nómina?",
++      "category": "reading",
++      "question": "What happens to the IRPF the company withholds, according to the text?",
+       "options": [
+-        "La cantidad final que recibe el trabajador tras los descuentos",
+-        "El sueldo antes de aplicar ningún descuento legal",
+-        "El impuesto que paga el ayuntamiento por las basuras",
+-        "La multa por llegar tarde al trabajo"
++        "La empresa lo paga a Hacienda.",
++        "La empresa lo paga a la Seguridad Social.",
++        "La empresa lo devuelve al trabajador."
+       ],
+-      "correct": 0,
+-      "teaches": [
+-        "b1-labour-market-social-security-vocab"
+-      ]
++      "correct": 0
+     },
+     {
+       "id": "b1-empleo-02.ex03",
+-      "type": "multiple-choice",
+-      "category": "vocabulary",
+-      "question": "¿Qué documento oficial expedido por la Seguridad Social recoge de forma cronológica todas las empresas y el total de días en los que una persona ha trabajado y cotizado en España?",
++      "type": "dialogue-complete",
++      "category": "reading",
++      "prompt": [
++        {
++          "speaker": "Meg",
++          "text": "¿Qué es el salario bruto?"
++        },
++        {
++          "speaker": "Carlos",
++          "text": "_____"
++        }
++      ],
+       "options": [
+-        "El Informe de Vida Laboral",
+-        "El libro de familia",
+-        "El carné por puntos",
+-        "La partida de bautismo"
++        "Es el sueldo antes de pagar nada.",
++        "Es el dinero que recibes en el banco.",
++        "Es la cotización que paga la empresa."
+       ],
+-      "correct": 0,
+-      "teaches": [
+-        "b1-labour-market-social-security-vocab"
+-      ]
++      "correct": 0
+     },
+     {
+       "id": "b1-empleo-02.ex04",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Qué dos conceptos principales se descuentan del salario bruto en la nómina mensual de un trabajador en España?",
++      "category": "grammar",
++      "question": "The worker's contributions are deducted on the payslip. Which sentence says this?",
+       "options": [
+-        "Las cotizaciones a la Seguridad Social y la retención del IRPF (impuesto sobre la renta)",
+-        "El abono transporte y el recibo del agua",
+-        "El seguro del coche y el IBI municipal",
+-        "El pago de la hipoteca y la comunidad de vecinos"
++        "En la nómina se descuentan las cotizaciones.",
++        "En la nómina se descuenta las cotizaciones.",
++        "En la nómina se descontaron las cotizaciones."
+       ],
+-      "correct": 0
++      "correct": 0,
++      "teaches": [
++        "pasiva-refleja"
++      ],
++      "distractor_skills": {
++        "2": "preterito-indefinido"
++      }
+     },
+     {
+       "id": "b1-empleo-02.ex05",
+-      "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Quién tiene la obligación de dar de alta en la Seguridad Social a un trabajador contratado por una empresa?",
+-      "options": [
+-        "La empresa que lo contrata, antes de empezar",
+-        "El vecino del piso superior",
+-        "El colegio donde estudió la Primaria",
+-        "Nadie, el alta es opcional"
+-      ],
+-      "correct": 0
++      "type": "fill-blank",
++      "category": "grammar",
++      "sentence": "Al final se ___ el salario neto.",
++      "answer": "calcula",
++      "english": "At the end, the net salary is worked out.",
++      "hint": "calcular",
++      "teaches": [
++        "pasiva-refleja"
++      ]
+     },
+     {
+       "id": "b1-empleo-02.ex06",
+-      "type": "multiple-choice",
++      "type": "matching",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «la Seguridad Social»?",
+-      "options": [
+-        "Social Security system",
+-        "payslip / monthly payroll statement",
+-        "Social Security contribution",
+-        "net salary / take-home pay"
++      "pairs": [
++        [
++          "la nómina",
++          "payslip"
++        ],
++        [
++          "bruto",
++          "gross"
++        ],
++        [
++          "neto",
++          "net"
++        ],
++        [
++          "descontar",
++          "to deduct"
++        ],
++        [
++          "la cantidad",
++          "amount"
++        ]
+       ],
+-      "correct": 0,
+       "teaches": [
+         "b1-labour-market-social-security-vocab"
+       ]
+@@ -95,12 +110,11 @@
+       "id": "b1-empleo-02.ex07",
+       "type": "multiple-choice",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «el salario bruto»?",
++      "question": "Which word means \"to withhold\"?",
+       "options": [
+-        "gross salary (before taxes and contributions)",
+-        "net salary / take-home pay",
+-        "official employment history report (Informe de Vida Laboral)",
+-        "General Treasury of Social Security (TGSS)"
++        "retener",
++        "contratar",
++        "descontar"
+       ],
+       "correct": 0,
+       "teaches": [
+@@ -111,63 +125,72 @@
+       "id": "b1-empleo-02.ex08",
+       "type": "fill-blank",
+       "category": "vocabulary",
+-      "sentence": "El documento mensual que recibe el trabajador con el desglose de su sueldo y descuentos se llama ___.",
+-      "answer": "nómina",
+-      "english": "The monthly document received by the worker with the breakdown of their salary and deductions is called a payslip.",
++      "sentence": "Cuando una empresa contrata a una persona, tiene que darla de ___ en la Seguridad Social.",
++      "answer": "alta",
++      "english": "When a company hires a person, it has to register them with the Social Security.",
+       "teaches": [
+         "b1-labour-market-social-security-vocab"
+       ]
+     },
+     {
+       "id": "b1-empleo-02.ex09",
+-      "type": "fill-blank",
+-      "category": "vocabulary",
+-      "sentence": "El informe de ___ laboral recoge todos los periodos en los que un ciudadano ha cotizado a la Seguridad Social.",
+-      "answer": "vida",
+-      "english": "The employment history report records all periods in which a citizen has contributed to Social Security.",
++      "type": "dialogue-complete",
++      "category": "grammar",
++      "prompt": [
++        {
++          "speaker": "Estudiante",
++          "text": "¿Qué pasa con la cotización de la empresa?"
++        },
++        {
++          "speaker": "Profesora",
++          "text": "_____"
++        }
++      ],
++      "options": [
++        "La empresa la paga, pero no se descuenta del sueldo.",
++        "La empresa la paga, pero no se descuentan del sueldo.",
++        "La empresa la paga, pero no se descontar del sueldo."
++      ],
++      "correct": 0,
+       "teaches": [
+-        "b1-labour-market-social-security-vocab"
++        "pasiva-refleja"
+       ]
+     },
+     {
+       "id": "b1-empleo-02.ex10",
+       "type": "sentence-builder",
+-      "category": "vocabulary",
++      "category": "grammar",
+       "tiles": [
+-        "La",
+-        "empresa",
+-        "y",
++        "Del",
++        "salario",
++        "bruto",
++        "se",
++        "descuenta",
++        "también",
+         "el",
+-        "trabajador",
+-        "cotizan",
+-        "a",
+-        "la",
+-        "Seguridad",
+-        "Social."
++        "IRPF."
+       ],
+       "solution": [
+-        "La",
+-        "empresa",
+-        "y",
++        "Del",
++        "salario",
++        "bruto",
++        "se",
++        "descuenta",
++        "también",
+         "el",
+-        "trabajador",
+-        "cotizan",
+-        "a",
+-        "la",
+-        "Seguridad",
+-        "Social."
++        "IRPF."
+       ],
+-      "english": "The company and the worker contribute to Social Security.",
++      "english": "Income tax is also deducted from the gross salary.",
+       "teaches": [
+-        "b1-labour-market-social-security-vocab"
++        "pasiva-refleja"
+       ]
+     },
+     {
+       "id": "b1-empleo-02.ex11",
+       "type": "dictation",
+       "category": "listening",
+-      "sentence": "En la nómina mensual se descuentan la cotización a la Seguridad Social y la retención del IRPF.",
+-      "english": "On the monthly payslip, the Social Security contribution and the IRPF withholding are deducted.",
++      "sentence": "La Seguridad Social paga las pensiones y la baja por enfermedad.",
++      "english": "The Social Security pays pensions and sick leave.",
+       "teaches": [
+         "b1-labour-market-social-security-vocab"
+       ]
+diff --git a/content/es-es/exercises/b1/b1-empleo-03-ex.json b/content/es-es/exercises/b1/b1-empleo-03-ex.json
+index 930854c5..1a123c1b 100644
+--- a/content/es-es/exercises/b1/b1-empleo-03-ex.json
++++ b/content/es-es/exercises/b1/b1-empleo-03-ex.json
+@@ -4,89 +4,103 @@
+     {
+       "id": "b1-empleo-03.ex01",
+       "type": "multiple-choice",
+-      "category": "vocabulary",
+-      "question": "¿Cómo se llama en España a la persona que realiza una actividad económica o profesional de forma habitual, personal y directa por cuenta propia, sin estar sujeta a un contrato de trabajo con un jefe?",
++      "category": "reading",
++      "question": "Which taxes does a self-employed worker file with Hacienda, according to the text?",
+       "options": [
+-        "Trabajador autónomo (o por cuenta propia)",
+-        "Funcionario interino",
+-        "Pensionista pasivo",
+-        "Trabajador por cuenta ajena"
++        "Sobre todo el IRPF y el IVA.",
++        "Sobre todo el IBI y el IVA.",
++        "Sobre todo el IRPF y el IBI."
+       ],
+-      "correct": 0,
+-      "teaches": [
+-        "b1-labour-market-social-security-vocab"
+-      ]
++      "correct": 0
+     },
+     {
+       "id": "b1-empleo-03.ex02",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿En qué dos organismos públicos debe darse de alta obligatoriamente una persona para empezar a trabajar como autónomo en España?",
++      "question": "What happens if a self-employed worker has no clients one month, according to the text?",
+       "options": [
+-        "En la Agencia Tributaria y en la Seguridad Social",
+-        "En el Museo del Prado y en el Senado",
+-        "En la Dirección General de Tráfico y en AENA",
+-        "Únicamente en el club deportivo de su barrio"
++        "Tiene que pagar la cuota igual.",
++        "No tiene que pagar la cuota.",
++        "La Seguridad Social le paga la cuota."
+       ],
+       "correct": 0
+     },
+     {
+       "id": "b1-empleo-03.ex03",
+-      "type": "multiple-choice",
+-      "category": "vocabulary",
+-      "question": "¿Qué significan las siglas mercantiles «S. L.» que acompañan al nombre de muchas pequeñas y medianas empresas españolas?",
++      "type": "dialogue-complete",
++      "category": "reading",
++      "prompt": [
++        {
++          "speaker": "Carlos",
++          "text": "En el libro hablan de Mondragón. ¿Qué es?"
++        },
++        {
++          "speaker": "Meg",
++          "text": "_____"
++        }
++      ],
+       "options": [
+-        "Sociedad Limitada",
+-        "Sindicato Libre",
+-        "Servicio Local",
+-        "Sector Laboral"
++        "Es un grupo de cooperativas del País Vasco.",
++        "Es un grupo de autónomos de Andalucía.",
++        "Es una empresa con un solo dueño."
+       ],
+-      "correct": 0,
+-      "teaches": [
+-        "b1-labour-market-social-security-vocab"
+-      ]
++      "correct": 0
+     },
+     {
+       "id": "b1-empleo-03.ex04",
+       "type": "multiple-choice",
+-      "category": "vocabulary",
+-      "question": "¿Qué significan las siglas españolas «pyme», muy utilizadas en la economía y las noticias laborales?",
++      "category": "grammar",
++      "question": "A self-employed worker has no boss. However, they have to find clients. Which sentence says this?",
+       "options": [
+-        "Pequeña y mediana empresa",
+-        "Plan y método educativo",
+-        "Partido y movimiento electoral",
+-        "Puerto y marina española"
++        "No tiene jefe. Sin embargo, tiene que buscar clientes.",
++        "No tiene jefe. Por eso, tiene que buscar clientes.",
++        "No tiene jefe. Además, tiene que buscar clientes."
+       ],
+       "correct": 0,
+       "teaches": [
+-        "b1-labour-market-social-security-vocab"
+-      ]
++        "contrast-concession-connectors"
++      ],
++      "distractor_skills": {
++        "2": "ordering-markers"
++      }
+     },
+     {
+       "id": "b1-empleo-03.ex05",
+-      "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Cómo declara habitualmente un trabajador autónomo el IVA de sus facturas ante la Agencia Tributaria?",
+-      "options": [
+-        "Mediante declaraciones trimestrales ante Hacienda",
+-        "Una sola vez cada diez años",
+-        "Pagándolo en efectivo al alcalde de su pueblo",
+-        "Los autónomos nunca cobran ni declaran IVA"
+-      ],
+-      "correct": 0
++      "type": "fill-blank",
++      "category": "grammar",
++      "sentence": "___ trabaja solo, el autónomo también cotiza a la Seguridad Social.",
++      "answer": "Aunque",
++      "english": "Although he works alone, the self-employed worker also pays contributions to the Social Security.",
++      "teaches": [
++        "contrast-concession-connectors"
++      ]
+     },
+     {
+       "id": "b1-empleo-03.ex06",
+-      "type": "multiple-choice",
++      "type": "matching",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «el trabajador autónomo»?",
+-      "options": [
+-        "self-employed worker / freelancer",
+-        "self-employed / on one's own account",
+-        "Special Scheme for Self-Employed Workers (Social Security)",
+-        "Limited Liability Company (S.L.)"
++      "pairs": [
++        [
++          "por cuenta propia",
++          "for oneself (self-employed)"
++        ],
++        [
++          "por cuenta ajena",
++          "for an employer"
++        ],
++        [
++          "la cuota",
++          "monthly payment, fee"
++        ],
++        [
++          "los ingresos",
++          "income"
++        ],
++        [
++          "el dueño",
++          "owner"
++        ]
+       ],
+-      "correct": 0,
+       "teaches": [
+         "b1-labour-market-social-security-vocab"
+       ]
+@@ -95,12 +109,11 @@
+       "id": "b1-empleo-03.ex07",
+       "type": "multiple-choice",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «la factura»?",
++      "question": "In a cooperative, the workers are the owners. Which word names them?",
+       "options": [
+-        "invoice",
+-        "Limited Liability Company (S.L.)",
+-        "small and medium-sized enterprise (SME)",
+-        "entrepreneur"
++        "los socios",
++        "los clientes",
++        "los jefes"
+       ],
+       "correct": 0,
+       "teaches": [
+@@ -111,64 +124,74 @@
+       "id": "b1-empleo-03.ex08",
+       "type": "fill-blank",
+       "category": "vocabulary",
+-      "sentence": "Quien trabaja de forma independiente sin jefe ni empresa empleadora es un trabajador ___ o por cuenta propia.",
+-      "answer": "autónomo",
+-      "english": "Someone who works independently without a boss or employing company is a self-employed worker.",
++      "sentence": "Desde 2023, la cuota del autónomo ___ de sus ingresos.",
++      "answer": "depende",
++      "english": "Since 2023, the self-employed worker's payment has depended on their income.",
+       "teaches": [
+         "b1-labour-market-social-security-vocab"
+       ]
+     },
+     {
+       "id": "b1-empleo-03.ex09",
+-      "type": "fill-blank",
+-      "category": "vocabulary",
+-      "sentence": "Las pequeñas y medianas empresas se conocen en España con la palabra formada por sus siglas: ___.",
+-      "answers": [
+-        "pymes",
+-        "pyme"
++      "type": "dialogue-complete",
++      "category": "grammar",
++      "prompt": [
++        {
++          "speaker": "Profesora",
++          "text": "¿Es fácil ser autónomo?"
++        },
++        {
++          "speaker": "Estudiante",
++          "text": "_____"
++        }
++      ],
++      "options": [
++        "Decides tu horario. No obstante, tienes muchos papeles.",
++        "Decides tu horario. Por eso, tienes muchos papeles.",
++        "Decides tu horario. Además, tienes muchos papeles."
+       ],
+-      "english": "Small and medium-sized enterprises are known in Spain by the word formed from their acronym.",
++      "correct": 0,
+       "teaches": [
+-        "b1-labour-market-social-security-vocab"
++        "contrast-concession-connectors"
+       ]
+     },
+     {
+       "id": "b1-empleo-03.ex10",
+       "type": "sentence-builder",
+-      "category": "vocabulary",
++      "category": "grammar",
+       "tiles": [
+-        "El",
+-        "trabajador",
+-        "autónomo",
+-        "realiza",
+-        "su",
+-        "actividad",
++        "Aunque",
++        "trabaja",
+         "por",
+         "cuenta",
+-        "propia."
++        "propia,",
++        "también",
++        "tiene",
++        "una",
++        "pensión."
+       ],
+       "solution": [
+-        "El",
+-        "trabajador",
+-        "autónomo",
+-        "realiza",
+-        "su",
+-        "actividad",
++        "Aunque",
++        "trabaja",
+         "por",
+         "cuenta",
+-        "propia."
++        "propia,",
++        "también",
++        "tiene",
++        "una",
++        "pensión."
+       ],
+-      "english": "The self-employed worker carries out their activity on their own account.",
++      "english": "Although he works for himself, he also has a pension.",
+       "teaches": [
+-        "b1-labour-market-social-security-vocab"
++        "contrast-concession-connectors"
+       ]
+     },
+     {
+       "id": "b1-empleo-03.ex11",
+       "type": "dictation",
+       "category": "listening",
+-      "sentence": "Las pequeñas y medianas empresas y los autónomos crean la mayor parte del empleo en España.",
+-      "english": "Small and medium-sized enterprises and self-employed workers create most of the jobs in Spain.",
++      "sentence": "En una cooperativa, los socios toman juntos las decisiones importantes.",
++      "english": "In a cooperative, the members take the important decisions together.",
+       "teaches": [
+         "b1-labour-market-social-security-vocab"
+       ]
+diff --git a/content/es-es/exercises/b1/b1-empleo-04-ex.json b/content/es-es/exercises/b1/b1-empleo-04-ex.json
+index 5eb04ff0..366f20a4 100644
+--- a/content/es-es/exercises/b1/b1-empleo-04-ex.json
++++ b/content/es-es/exercises/b1/b1-empleo-04-ex.json
+@@ -5,12 +5,11 @@
+       "id": "b1-empleo-04.ex01",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Qué organismo público gestiona en España las prestaciones por desempleo (el «paro») y la orientación laboral a nivel estatal?",
++      "question": "What does the SEPE offer besides unemployment benefit, according to the text?",
+       "options": [
+-        "El Servicio Público de Empleo Estatal (SEPE)",
+-        "La Dirección General de Tráfico (DGT)",
+-        "El Instituto Geográfico Nacional (IGN)",
+-        "La Agencia Estatal de Meteorología (AEMET)"
++        "Cursos y ayuda para buscar un empleo.",
++        "Pensiones y ayuda para buscar un empleo.",
++        "Cursos y el permiso por nacimiento."
+       ],
+       "correct": 0
+     },
+@@ -18,69 +17,87 @@
+       "id": "b1-empleo-04.ex02",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Cuántas semanas de permiso retribuido al cien por cien corresponden por ley en España a cada progenitor (tanto a la madre como al otro progenitor) por el nacimiento o adopción de un hijo?",
++      "question": "What is the normal retirement age in 2026, according to the text?",
+       "options": [
+-        "16 semanas para cada progenitor",
+-        "2 semanas para el padre y 8 para la madre",
+-        "1 sola semana sin sueldo",
+-        "52 semanas solo para el abuelo"
++        "66 años y 10 meses.",
++        "67 años y 10 meses.",
++        "65 años y 3 meses."
+       ],
+       "correct": 0
+     },
+     {
+       "id": "b1-empleo-04.ex03",
+-      "type": "multiple-choice",
++      "type": "dialogue-complete",
+       "category": "reading",
+-      "question": "¿En torno a qué edades se sitúa la edad legal ordinaria de jubilación en España según los años cotizados?",
++      "prompt": [
++        {
++          "speaker": "Meg",
++          "text": "¿Puede un padre dar su permiso por nacimiento a la madre?"
++        },
++        {
++          "speaker": "Carlos",
++          "text": "_____"
++        }
++      ],
+       "options": [
+-        "Entre los 65 y los 67 años",
+-        "A los 50 años exactamente",
+-        "A los 45 años para todos los sectores",
+-        "A los 80 años obligatoriamente"
++        "No, el permiso es de cada uno.",
++        "Sí, si la madre lo pide al INSS.",
++        "Sí, pero solo durante el primer mes."
+       ],
+       "correct": 0
+     },
+     {
+       "id": "b1-empleo-04.ex04",
+       "type": "multiple-choice",
+-      "category": "vocabulary",
+-      "question": "¿Cómo se conoce popularmente en España tanto a la situación de desempleo como a la prestación económica que recibe quien pierde su trabajo?",
++      "category": "grammar",
++      "question": "If you lose your job, the SEPE helps you. Which sentence says this?",
+       "options": [
+-        "El paro",
+-        "El censo",
+-        "El vado",
+-        "El fuero"
++        "Si pierdes el trabajo, el SEPE te ayuda.",
++        "Si perderás el trabajo, el SEPE te ayuda.",
++        "Si perderías el trabajo, el SEPE te ayuda."
+       ],
+       "correct": 0,
+       "teaches": [
+-        "b1-labour-market-social-security-vocab"
++        "si-clauses"
+       ]
+     },
+     {
+       "id": "b1-empleo-04.ex05",
+-      "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Qué organismo reconoce y abona las prestaciones económicas por incapacidad temporal (la «baja médica» por enfermedad o accidente)?",
+-      "options": [
+-        "El Instituto Nacional de la Seguridad Social (INSS)",
+-        "La Dirección General de Tráfico (DGT)",
+-        "El Instituto Cervantes",
+-        "La Agencia Estatal de Meteorología (AEMET)"
+-      ],
+-      "correct": 0
++      "type": "fill-blank",
++      "category": "grammar",
++      "sentence": "Si una persona ha cotizado 38 años y 3 meses, ___ jubilarse a los 65.",
++      "answer": "puede",
++      "english": "If a person has paid contributions for 38 years and 3 months, they can retire at 65.",
++      "teaches": [
++        "si-clauses"
++      ]
+     },
+     {
+       "id": "b1-empleo-04.ex06",
+-      "type": "multiple-choice",
++      "type": "matching",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «el SEPE»?",
+-      "options": [
+-        "Public State Employment Service (Servicio Público de Empleo Estatal)",
+-        "unemployment / unemployment benefit (colloquial and standard)",
+-        "unemployment benefit",
+-        "sick leave (incapacidad temporal)"
++      "pairs": [
++        [
++          "jubilarse",
++          "to retire"
++        ],
++        [
++          "la jubilación",
++          "retirement"
++        ],
++        [
++          "anterior",
++          "previous"
++        ],
++        [
++          "nacer",
++          "to be born"
++        ],
++        [
++          "ofrecer",
++          "to offer"
++        ]
+       ],
+-      "correct": 0,
+       "teaches": [
+         "b1-labour-market-social-security-vocab"
+       ]
+@@ -89,12 +106,11 @@
+       "id": "b1-empleo-04.ex07",
+       "type": "multiple-choice",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «la pensión de jubilación»?",
++      "question": "Which phrase means \"to lose one's job\"?",
+       "options": [
+-        "retirement pension",
+-        "sick leave (incapacidad temporal)",
+-        "maternity / paternity parental leave (16 weeks each)",
+-        "National Institute of Social Security"
++        "quedarse sin trabajo",
++        "buscar un trabajo",
++        "jubilarse"
+       ],
+       "correct": 0,
+       "teaches": [
+@@ -105,62 +121,78 @@
+       "id": "b1-empleo-04.ex08",
+       "type": "fill-blank",
+       "category": "vocabulary",
+-      "sentence": "El organismo estatal encargado de pagar la prestación por desempleo es el ___.",
+-      "hint": "Servicio Público de Empleo Estatal",
+-      "answer": "SEPE",
+-      "english": "The state agency in charge of paying unemployment benefits is the [acronym].",
++      "sentence": "El INSS paga la pensión de ___.",
++      "answer": "jubilación",
++      "english": "The INSS pays the retirement pension.",
+       "teaches": [
+         "b1-labour-market-social-security-vocab"
+       ]
+     },
+     {
+       "id": "b1-empleo-04.ex09",
+-      "type": "fill-blank",
+-      "category": "vocabulary",
+-      "sentence": "En España, la edad ordinaria de ___ se sitúa entre los 65 y los 67 años.",
+-      "answer": "jubilación",
+-      "english": "In Spain, the ordinary retirement age is between 65 and 67 years old.",
++      "type": "dialogue-complete",
++      "category": "grammar",
++      "prompt": [
++        {
++          "speaker": "Profesora",
++          "text": "¿Qué harías si te quedaras sin trabajo?"
++        },
++        {
++          "speaker": "Estudiante",
++          "text": "_____"
++        }
++      ],
++      "options": [
++        "Si me quedara sin trabajo, haría un curso del SEPE.",
++        "Si me quedaría sin trabajo, haría un curso del SEPE.",
++        "Si me quedo sin trabajo, haría un curso del SEPE."
++      ],
++      "correct": 0,
+       "teaches": [
+-        "b1-labour-market-social-security-vocab"
++        "si-clauses"
+       ]
+     },
+     {
+       "id": "b1-empleo-04.ex10",
+       "type": "sentence-builder",
+-      "category": "vocabulary",
++      "category": "grammar",
+       "tiles": [
+-        "El",
++        "Si",
++        "quieres",
++        "aprender",
++        "un",
++        "trabajo",
++        "nuevo,",
++        "el",
+         "SEPE",
+-        "gestiona",
+-        "las",
+-        "prestaciones",
+-        "por",
+-        "desempleo",
+-        "en",
+-        "España."
++        "te",
++        "ofrece",
++        "cursos."
+       ],
+       "solution": [
+-        "El",
++        "Si",
++        "quieres",
++        "aprender",
++        "un",
++        "trabajo",
++        "nuevo,",
++        "el",
+         "SEPE",
+-        "gestiona",
+-        "las",
+-        "prestaciones",
+-        "por",
+-        "desempleo",
+-        "en",
+-        "España."
++        "te",
++        "ofrece",
++        "cursos."
+       ],
+-      "english": "SEPE manages unemployment benefits in Spain.",
++      "english": "If you want to learn a new job, the SEPE offers you courses.",
+       "teaches": [
+-        "b1-labour-market-social-security-vocab"
++        "si-clauses"
+       ]
+     },
+     {
+       "id": "b1-empleo-04.ex11",
+       "type": "dictation",
+       "category": "listening",
+-      "sentence": "El permiso por nacimiento y cuidado de menor es de dieciséis semanas para cada progenitor.",
+-      "english": "Parental leave for birth and childcare is sixteen weeks for each parent.",
++      "sentence": "Cuando nace un hijo, los dos padres tienen un permiso igual.",
++      "english": "When a child is born, both parents have equal leave.",
+       "teaches": [
+         "b1-labour-market-social-security-vocab"
+       ]
+diff --git a/content/es-es/exercises/b1/b1-empleo-05-ex.json b/content/es-es/exercises/b1/b1-empleo-05-ex.json
+index adf81301..56755f22 100644
+--- a/content/es-es/exercises/b1/b1-empleo-05-ex.json
++++ b/content/es-es/exercises/b1/b1-empleo-05-ex.json
+@@ -5,85 +5,104 @@
+       "id": "b1-empleo-05.ex01",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Quién tiene la obligación legal de proporcionar gratuitamente a los trabajadores los Equipos de Protección Individual (casco, guantes, botas de seguridad) necesarios para su trabajo?",
++      "question": "What protective equipment does the text name?",
+       "options": [
+-        "La empresa o el empresario que los contrata",
+-        "El propio trabajador pagándolo de su sueldo neto",
+-        "El ayuntamiento de la localidad",
+-        "La Cruz Roja Española"
++        "Cascos, guantes y gafas.",
++        "Cascos, zapatos y gafas.",
++        "Guantes, zapatos y cascos."
+       ],
+       "correct": 0
+     },
+     {
+       "id": "b1-empleo-05.ex02",
+       "type": "multiple-choice",
+-      "category": "vocabulary",
+-      "question": "¿Cómo se llama el órgano representativo elegido por los trabajadores en las empresas españolas que tienen 50 o más empleados?",
++      "category": "reading",
++      "question": "What do the workers' representatives talk about with the company, according to the text?",
+       "options": [
+-        "El Comité de Empresa",
+-        "El Senado Provincial",
+-        "La Junta de Propietarios",
+-        "El Consejo Escolar"
++        "Los sueldos, los horarios y la seguridad.",
++        "Los impuestos, los horarios y la seguridad.",
++        "Los sueldos, los impuestos y las multas."
+       ],
+-      "correct": 0,
+-      "teaches": [
+-        "b1-labour-market-social-security-vocab"
+-      ]
++      "correct": 0
+     },
+     {
+       "id": "b1-empleo-05.ex03",
+-      "type": "multiple-choice",
++      "type": "dialogue-complete",
+       "category": "reading",
+-      "question": "¿Qué organismo público vigila que las empresas cumplan las leyes laborales, den de alta a sus empleados en la Seguridad Social y respeten la seguridad en el trabajo?",
++      "prompt": [
++        {
++          "speaker": "Meg",
++          "text": "En las noticias, un trabajador avisa a la Inspección de Trabajo. ¿Puede hacerlo?"
++        },
++        {
++          "speaker": "Carlos",
++          "text": "_____"
++        }
++      ],
+       "options": [
+-        "La Inspección de Trabajo y Seguridad Social",
+-        "El Instituto Cervantes",
+-        "Patrimonio Nacional",
+-        "La Sociedad Estatal de Loterías"
++        "Sí, cualquier trabajador puede avisar a la Inspección.",
++        "No, solo el comité de empresa puede avisar a la Inspección.",
++        "No, solo los delegados de personal pueden avisar a la Inspección."
+       ],
+       "correct": 0
+     },
+     {
+       "id": "b1-empleo-05.ex04",
+       "type": "multiple-choice",
+-      "category": "vocabulary",
+-      "question": "¿Qué son la CEOE y la CEPYME en el ámbito económico y laboral español?",
++      "category": "grammar",
++      "question": "The law requires companies to protect their workers. Which sentence says this?",
+       "options": [
+-        "Organizaciones empresariales que representan a la patronal",
+-        "Dos sindicatos de estudiantes de Bachillerato",
+-        "Dos cuerpos de policía autonómica",
+-        "Dos impuestos municipales sobre vehículos"
++        "La ley exige que las empresas protejan a sus trabajadores.",
++        "La ley exige que las empresas protegen a sus trabajadores.",
++        "La ley exige que las empresas protegerán a sus trabajadores."
+       ],
+       "correct": 0,
+       "teaches": [
+-        "b1-labour-market-social-security-vocab"
+-      ]
++        "subjunctive-influence"
++      ],
++      "distractor_skills": {
++        "1": "present-tense",
++        "2": "futuro-simple"
++      }
+     },
+     {
+       "id": "b1-empleo-05.ex05",
+-      "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Cuáles son los dos sindicatos de trabajadores más representativos a nivel estatal en España?",
+-      "options": [
+-        "Comisiones Obreras y UGT",
+-        "RENFE y ADIF",
+-        "AENA y Puertos del Estado",
+-        "ONCE y Cruz Roja"
+-      ],
+-      "correct": 0
++      "type": "fill-blank",
++      "category": "grammar",
++      "sentence": "La ley pide que la empresa ___ formación a los trabajadores.",
++      "answer": "dé",
++      "english": "The law asks the company to give the workers training.",
++      "hint": "dar",
++      "teaches": [
++        "subjunctive-influence"
++      ]
+     },
+     {
+       "id": "b1-empleo-05.ex06",
+-      "type": "multiple-choice",
++      "type": "matching",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «la prevención de riesgos laborales»?",
+-      "options": [
+-        "occupational risk prevention / workplace health and safety",
+-        "Personal Protective Equipment (PPE / EPI)",
+-        "Works Council (in companies with 50+ employees)",
+-        "Labor and Social Security Inspectorate"
++      "pairs": [
++        [
++          "la formación",
++          "training"
++        ],
++        [
++          "el equipo de protección",
++          "protective equipment"
++        ],
++        [
++          "el delegado de personal",
++          "staff representative"
++        ],
++        [
++          "el comité de empresa",
++          "works council"
++        ],
++        [
++          "cumplir",
++          "to comply with"
++        ]
+       ],
+-      "correct": 0,
+       "teaches": [
+         "b1-labour-market-social-security-vocab"
+       ]
+@@ -92,12 +111,11 @@
+       "id": "b1-empleo-05.ex07",
+       "type": "multiple-choice",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «el delegado de personal»?",
++      "question": "Which body checks that companies comply with labour law?",
+       "options": [
+-        "staff representative (in companies with 6–49 employees)",
+-        "Labor and Social Security Inspectorate",
+-        "social dialogue (government, unions, employers)",
+-        "workplace / occupational accident"
++        "la Inspección de Trabajo",
++        "el comité de empresa",
++        "el delegado de personal"
+       ],
+       "correct": 0,
+       "teaches": [
+@@ -108,65 +126,82 @@
+       "id": "b1-empleo-05.ex08",
+       "type": "fill-blank",
+       "category": "vocabulary",
+-      "sentence": "En las empresas de 50 o más trabajadores, el órgano que representa a los empleados se llama ___ de Empresa.",
+-      "answer": "Comité",
+-      "english": "In companies with 50 or more workers, the body that represents employees is called the Works Council.",
++      "sentence": "Si una empresa no ___ la ley, la Inspección le puede poner una multa.",
++      "answer": "cumple",
++      "english": "If a company does not comply with the law, the Inspectorate can fine it.",
+       "teaches": [
+         "b1-labour-market-social-security-vocab"
+       ]
+     },
+     {
+       "id": "b1-empleo-05.ex09",
+-      "type": "fill-blank",
+-      "category": "vocabulary",
+-      "sentence": "La ___ de Trabajo y Seguridad Social vigila que las empresas cumplan las normas laborales.",
+-      "answer": "Inspección",
+-      "english": "The Labor and Social Security Inspectorate ensures that companies comply with labor rules.",
++      "type": "dialogue-complete",
++      "category": "grammar",
++      "prompt": [
++        {
++          "speaker": "Profesora",
++          "text": "¿Qué piden muchas veces los representantes?"
++        },
++        {
++          "speaker": "Estudiante",
++          "text": "_____"
++        }
++      ],
++      "options": [
++        "Piden que la empresa mejore las condiciones de trabajo.",
++        "Piden que la empresa mejora las condiciones de trabajo.",
++        "Piden que la empresa mejorará las condiciones de trabajo."
++      ],
++      "correct": 0,
+       "teaches": [
+-        "b1-labour-market-social-security-vocab"
+-      ]
++        "subjunctive-influence"
++      ],
++      "distractor_skills": {
++        "1": "present-tense",
++        "2": "futuro-simple"
++      }
+     },
+     {
+       "id": "b1-empleo-05.ex10",
+       "type": "sentence-builder",
+-      "category": "vocabulary",
++      "category": "grammar",
+       "tiles": [
+-        "Las",
++        "La",
++        "Inspección",
++        "de",
++        "Trabajo",
++        "exige",
++        "que",
++        "las",
+         "empresas",
+-        "deben",
+-        "garantizar",
++        "cumplan",
+         "la",
+-        "seguridad",
+-        "y",
+-        "salud",
+-        "de",
+-        "los",
+-        "trabajadores."
++        "ley."
+       ],
+       "solution": [
+-        "Las",
++        "La",
++        "Inspección",
++        "de",
++        "Trabajo",
++        "exige",
++        "que",
++        "las",
+         "empresas",
+-        "deben",
+-        "garantizar",
++        "cumplan",
+         "la",
+-        "seguridad",
+-        "y",
+-        "salud",
+-        "de",
+-        "los",
+-        "trabajadores."
++        "ley."
+       ],
+-      "english": "Companies must guarantee the safety and health of workers.",
++      "english": "The Labour Inspectorate requires companies to comply with the law.",
+       "teaches": [
+-        "b1-labour-market-social-security-vocab"
++        "subjunctive-influence"
+       ]
+     },
+     {
+       "id": "b1-empleo-05.ex11",
+       "type": "dictation",
+       "category": "listening",
+-      "sentence": "El Comité de Empresa y los delegados de personal representan a los trabajadores en las empresas.",
+-      "english": "The Works Council and staff representatives represent workers in companies.",
++      "sentence": "La Ley de Prevención de Riesgos Laborales protege la salud de los trabajadores.",
++      "english": "The Occupational Risk Prevention Act protects workers' health.",
+       "teaches": [
+         "b1-labour-market-social-security-vocab"
+       ]
+diff --git a/content/es-es/exercises/b1/b1-empleo-consolidation-ex.json b/content/es-es/exercises/b1/b1-empleo-consolidation-ex.json
+index 16c471b8..68540851 100644
+--- a/content/es-es/exercises/b1/b1-empleo-consolidation-ex.json
++++ b/content/es-es/exercises/b1/b1-empleo-consolidation-ex.json
+@@ -5,113 +5,124 @@
+       "id": "b1-empleo-consolidation.ex01",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Cuál es la edad mínima legal para poder trabajar en España (con autorización de los padres o tutores si aún no se es mayor de edad)?",
++      "question": "Which public body pays unemployment benefit, according to the unit's texts?",
+       "options": [
+-        "16 años",
+-        "12 años",
+-        "14 años",
+-        "21 años"
++        "El SEPE.",
++        "El INSS.",
++        "La Inspección de Trabajo."
+       ],
+       "correct": 0
+     },
+     {
+       "id": "b1-empleo-consolidation.ex02",
+       "type": "multiple-choice",
+-      "category": "vocabulary",
+-      "question": "¿Cómo se llama el recibo mensual oficial donde se detallan el sueldo bruto, las cotizaciones a la Seguridad Social, las retenciones de IRPF y el sueldo neto de un trabajador?",
++      "category": "grammar",
++      "question": "Seasonal work is the work in which the worker only works part of the year. Which sentence says this?",
+       "options": [
+-        "La nómina",
+-        "La factura de la luz",
+-        "El certificado de empadronamiento",
+-        "La letra del tesoro"
++        "Es un trabajo en el que solo trabajas una parte del año.",
++        "Es un trabajo en la que solo trabajas una parte del año.",
++        "Es un trabajo el que solo trabajas una parte del año."
+       ],
+       "correct": 0,
+       "teaches": [
+-        "b1-labour-market-social-security-vocab"
++        "relativas-preposicion-el-que"
+       ]
+     },
+     {
+       "id": "b1-empleo-consolidation.ex03",
+-      "type": "multiple-choice",
+-      "category": "vocabulary",
+-      "question": "¿Cómo se llama en España a la persona que realiza una actividad económica o profesional de forma habitual, personal y directa por cuenta propia, sin estar sujeta a un contrato de trabajo con un jefe?",
+-      "options": [
+-        "Trabajador autónomo (o por cuenta propia)",
+-        "Funcionario interino",
+-        "Pensionista pasivo",
+-        "Trabajador por cuenta ajena"
+-      ],
+-      "correct": 0,
++      "type": "fill-blank",
++      "category": "grammar",
++      "sentence": "En la nómina se ___ el IRPF del salario bruto.",
++      "answer": "descuenta",
++      "english": "On the payslip, income tax is deducted from the gross salary.",
++      "hint": "descontar",
+       "teaches": [
+-        "b1-labour-market-social-security-vocab"
++        "pasiva-refleja"
+       ]
+     },
+     {
+       "id": "b1-empleo-consolidation.ex04",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Qué organismo público gestiona en España las prestaciones por desempleo (el «paro») y la orientación laboral a nivel estatal?",
++      "category": "grammar",
++      "question": "Although she works for herself, she pays a monthly fee to the Social Security. Which sentence says this?",
+       "options": [
+-        "El Servicio Público de Empleo Estatal (SEPE)",
+-        "La Dirección General de Tráfico (DGT)",
+-        "El Instituto Geográfico Nacional (IGN)",
+-        "La Agencia Estatal de Meteorología (AEMET)"
++        "Aunque trabaja por cuenta propia, paga una cuota a la Seguridad Social.",
++        "Por eso trabaja por cuenta propia, paga una cuota a la Seguridad Social.",
++        "Además trabaja por cuenta propia, paga una cuota a la Seguridad Social."
+       ],
+-      "correct": 0
++      "correct": 0,
++      "teaches": [
++        "contrast-concession-connectors"
++      ]
+     },
+     {
+       "id": "b1-empleo-consolidation.ex05",
+-      "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Quién tiene la obligación legal de proporcionar gratuitamente a los trabajadores los Equipos de Protección Individual (casco, guantes, botas de seguridad) necesarios para su trabajo?",
++      "type": "dialogue-complete",
++      "category": "grammar",
++      "prompt": [
++        {
++          "speaker": "Meg",
++          "text": "¿Qué pasa si una persona ha cotizado 38 años y 6 meses?"
++        },
++        {
++          "speaker": "Carlos",
++          "text": "_____"
++        }
++      ],
+       "options": [
+-        "La empresa o el empresario que los contrata",
+-        "El propio trabajador pagándolo de su sueldo neto",
+-        "El ayuntamiento de la localidad",
+-        "La Cruz Roja Española"
++        "Desde 2027, si ha cotizado tanto, podrá jubilarse a los 65.",
++        "Desde 2027, si habrá cotizado tanto, podrá jubilarse a los 65.",
++        "Desde 2027, si habría cotizado tanto, podrá jubilarse a los 65."
+       ],
+-      "correct": 0
++      "correct": 0,
++      "teaches": [
++        "si-clauses"
++      ]
+     },
+     {
+       "id": "b1-empleo-consolidation.ex06",
+-      "type": "fill-blank",
+-      "category": "vocabulary",
+-      "sentence": "La edad mínima legal para trabajar en España es de ___ años.",
+-      "answer": "16",
+-      "english": "The minimum legal age to work in Spain is [number] years.",
++      "type": "multiple-choice",
++      "category": "grammar",
++      "question": "The representatives ask the company to improve safety. Which sentence says this?",
++      "options": [
++        "Los representantes piden que la empresa mejore la seguridad.",
++        "Los representantes piden que la empresa mejora la seguridad.",
++        "Los representantes piden que la empresa mejorar la seguridad."
++      ],
++      "correct": 0,
+       "teaches": [
+-        "b1-labour-market-social-security-vocab"
+-      ]
++        "subjunctive-influence"
++      ],
++      "distractor_skills": {
++        "1": "present-tense"
++      }
+     },
+     {
+       "id": "b1-empleo-consolidation.ex07",
+-      "type": "sentence-builder",
++      "type": "matching",
+       "category": "vocabulary",
+-      "tiles": [
+-        "La",
+-        "empresa",
+-        "y",
+-        "el",
+-        "trabajador",
+-        "cotizan",
+-        "a",
+-        "la",
+-        "Seguridad",
+-        "Social."
+-      ],
+-      "solution": [
+-        "La",
+-        "empresa",
+-        "y",
+-        "el",
+-        "trabajador",
+-        "cotizan",
+-        "a",
+-        "la",
+-        "Seguridad",
+-        "Social."
++      "pairs": [
++        [
++          "el contrato indefinido",
++          "permanent contract"
++        ],
++        [
++          "la nómina",
++          "payslip"
++        ],
++        [
++          "por cuenta propia",
++          "self-employed"
++        ],
++        [
++          "jubilarse",
++          "to retire"
++        ],
++        [
++          "la formación",
++          "training"
++        ]
+       ],
+-      "english": "The company and the worker contribute to Social Security.",
+       "teaches": [
+         "b1-labour-market-social-security-vocab"
+       ]
+@@ -120,8 +131,8 @@
+       "id": "b1-empleo-consolidation.ex08",
+       "type": "dictation",
+       "category": "listening",
+-      "sentence": "Las pequeñas y medianas empresas y los autónomos crean la mayor parte del empleo en España.",
+-      "english": "Small and medium-sized enterprises and self-employed workers create most of the jobs in Spain.",
++      "sentence": "El autónomo paga una cuota que depende de sus ingresos.",
++      "english": "The self-employed worker pays a monthly fee that depends on their income.",
+       "teaches": [
+         "b1-labour-market-social-security-vocab"
+       ]
+diff --git a/content/es-es/grammar/b1/b1-empleo-01-limites-legales-estatuto-trabajadores-gr.json b/content/es-es/grammar/b1/b1-empleo-01-limites-legales-estatuto-trabajadores-gr.json
+index ce6cdd93..ed7c2b7e 100644
+--- a/content/es-es/grammar/b1/b1-empleo-01-limites-legales-estatuto-trabajadores-gr.json
++++ b/content/es-es/grammar/b1/b1-empleo-01-limites-legales-estatuto-trabajadores-gr.json
+@@ -1,31 +1,36 @@
+ {
+   "id": "grammar.b1.empleo.01.limites-legales-estatuto-trabajadores",
+-  "title": "Construcciones concesivas y de límite legal («a partir de los dieciséis años», «como máximo»)",
++  "title": "Relative clauses with a preposition in labour law",
+   "sections": [
+     {
+       "type": "text",
+-      "content": "Para describir los derechos y límites legales del trabajo en España se usan locuciones preposicionales de límite (**a partir de, como máximo, como mínimo**) y pasivas reflejas:\n\n- *En España **se puede trabajar legalmente a partir de los dieciséis años** (con autorización de los padres o tutores entre los 16 y los 18).*\n- *La jornada laboral ordinaria es de **cuarenta horas semanales como máximo** de promedio anual y las vacaciones pagadas son de **treinta días naturales como mínimo** al año.*"
++      "title": "What you already know",
++      "content": "You know relative clauses with a preposition from B1 Unit 20. When the verb in the relative clause needs a preposition, the preposition goes first and *el que*, *la que*, *los que* or *las que* follows, agreeing with the noun: *el contrato en el que están las condiciones* (*estar en*), *la empresa para la que trabaja* (*trabajar para*). You met the *Estatuto de los Trabajadores* in B1 Cultura Unit 15; here you use these clauses to say what a law or a contract contains and who works for whom."
+     },
+     {
+       "type": "examples",
+       "items": [
+         {
+-          "spanish": "El Estatuto de los Trabajadores regula los contratos, los salarios y las vacaciones.",
+-          "english": "Workers' Statute (Spanish labor law)"
++          "spanish": "El contrato es el documento en el que están las condiciones del trabajo.",
++          "english": "The contract is the document in which the conditions of the job are set out."
+         },
+         {
+-          "spanish": "El contrato indefinido ofrece estabilidad laboral sin fecha fija de finalización.",
+-          "english": "permanent employment contract"
++          "spanish": "El Estatuto de los Trabajadores es la ley en la que están los derechos de los trabajadores.",
++          "english": "The Workers' Statute is the law that contains workers' rights."
+         },
+         {
+-          "spanish": "Ningún trabajador a jornada completa puede cobrar menos del Salario Mínimo Interprofesional.",
+-          "english": "National Minimum Wage (SMI)"
++          "spanish": "El verano es la temporada en la que los hoteles necesitan más trabajadores.",
++          "english": "Summer is the season in which hotels need more workers."
++        },
++        {
++          "spanish": "La empresa para la que trabaja mi hermano tiene sus oficinas en Madrid.",
++          "english": "The company my brother works for has its offices in Madrid."
+         }
+       ]
+     },
+     {
+       "type": "tip",
+-      "content": "Dato clave CCSE: Conocer el marco legal de las relaciones laborales en España (Estatuto de los Trabajadores), la edad mínima para trabajar (16 años) y los derechos básicos."
++      "content": "The article agrees with the noun before it: *el documento en el que*, *la ley en la que*, *los días en los que*. Keep the preposition: *la temporada en la que trabaja*, not *la temporada la que trabaja*."
+     }
+   ]
+ }
+diff --git a/content/es-es/grammar/b1/b1-empleo-02-verbos-aportacion-retencion-nomina-gr.json b/content/es-es/grammar/b1/b1-empleo-02-verbos-aportacion-retencion-nomina-gr.json
+index 78ae071e..2e74e511 100644
+--- a/content/es-es/grammar/b1/b1-empleo-02-verbos-aportacion-retencion-nomina-gr.json
++++ b/content/es-es/grammar/b1/b1-empleo-02-verbos-aportacion-retencion-nomina-gr.json
+@@ -1,31 +1,36 @@
+ {
+   "id": "grammar.b1.empleo.02.verbos-aportacion-retencion-nomina",
+-  "title": "Verbos de aportación y retención financiera («cotizar a», «deducir de», «percibir el salario neto»)",
++  "title": "Passive se on a payslip",
+   "sections": [
+     {
+       "type": "text",
+-      "content": "Para explicar la nómina y las cotizaciones sociales en España se emplean verbos con régimen preposicional específico:\n\n- *Tanto la empresa como el trabajador **cotizan mensualmente a** la Seguridad Social.*\n- *Del salario bruto **se deducen** las cotizaciones sociales y la retención del IRPF.*\n- *El trabajador **percibe** en su cuenta bancaria el **salario líquido o neto**.*"
++      "title": "What you already know",
++      "content": "You know passive *se* from B1 Unit 6: *se* + a verb in the third person says what is done without saying who does it, and the verb agrees with the noun. One thing: *se descuenta la cotización*. More than one: *se descuentan las cotizaciones*. You met the *cotización* and the *IRPF* in B1 Cultura Unit 15. A payslip explains what is done with your salary, so it is a natural place for passive *se*."
+     },
+     {
+       "type": "examples",
+       "items": [
+         {
+-          "spanish": "Todo trabajador en España debe estar dado de alta en la Seguridad Social.",
+-          "english": "Social Security system"
++          "spanish": "En la nómina se descuentan las cotizaciones del trabajador.",
++          "english": "The worker's contributions are deducted on the payslip."
+         },
+         {
+-          "spanish": "La nómina detalla el salario bruto, las deducciones y el salario neto mensual.",
+-          "english": "payslip / monthly payroll statement"
++          "spanish": "Del salario bruto se descuenta también el IRPF.",
++          "english": "Income tax (IRPF) is also deducted from the gross salary."
+         },
+         {
+-          "spanish": "Las cotizaciones a la Seguridad Social dan derecho a la jubilación y al paro.",
+-          "english": "Social Security contribution"
++          "spanish": "Al final se calcula el salario neto.",
++          "english": "At the end, the net salary is worked out."
++        },
++        {
++          "spanish": "La nómina se recibe una vez al mes.",
++          "english": "The payslip is received once a month."
+         }
+       ]
+     },
+     {
+       "type": "tip",
+-      "content": "Dato clave CCSE: Comprender el funcionamiento de la Seguridad Social española, el número de afiliación (NUSS), las cotizaciones y la estructura de una nómina mensual."
++      "content": "Look at the noun after the verb: *se descuenta el IRPF* (one), *se descuentan dos cantidades* (two). The noun usually comes after the verb, but it can also come first: *la nómina se recibe cada mes*."
+     }
+   ]
+ }
+diff --git a/content/es-es/grammar/b1/b1-empleo-03-contraste-cuenta-propia-cuenta-ajena-gr.json b/content/es-es/grammar/b1/b1-empleo-03-contraste-cuenta-propia-cuenta-ajena-gr.json
+index e00e573c..ca20a120 100644
+--- a/content/es-es/grammar/b1/b1-empleo-03-contraste-cuenta-propia-cuenta-ajena-gr.json
++++ b/content/es-es/grammar/b1/b1-empleo-03-contraste-cuenta-propia-cuenta-ajena-gr.json
+@@ -1,31 +1,36 @@
+ {
+   "id": "grammar.b1.empleo.03.contraste-cuenta-propia-cuenta-ajena",
+-  "title": "Contraste léxico y preposicional («trabajar por cuenta propia» frente a «trabajar por cuenta ajena»)",
++  "title": "Contrast connectors: two sides of working for yourself",
+   "sections": [
+     {
+       "type": "text",
+-      "content": "En la terminología laboral y fiscal del CCSE es esencial distinguir dos locuciones adverbiales opuestas:\n\n- **Trabajar por cuenta ajena**: ser empleado asalariado de una empresa o administración y recibir una nómina.\n- **Trabajar por cuenta propia (ser autónomo)**: ejercer una actividad económica o profesional de forma independiente, emitir facturas y pagar la cuota mensual del **RETA (Régimen Especial de Trabajadores Autónomos)**."
++      "title": "What you already know",
++      "content": "You know *sin embargo* and *aunque* from A2 Unit 28 and *no obstante* from B1 Unit 1. *Sin embargo* and *no obstante* start a new sentence or clause and show a contrast with what came before: *El autónomo decide su horario. Sin embargo, tiene más papeles.* *No obstante* is a little more formal. *Aunque* joins two ideas in one sentence: *Aunque trabaja solo, cotiza a la Seguridad Social.* You met the *autónomo* in B1 Cultura Unit 15; here you weigh the good and the hard sides of working for yourself."
+     },
+     {
+       "type": "examples",
+       "items": [
+         {
+-          "spanish": "El trabajador autónomo ejerce su profesión por cuenta propia y emite facturas.",
+-          "english": "self-employed worker / freelancer"
++          "spanish": "Un autónomo no tiene jefe. Sin embargo, tiene que buscar sus propios clientes.",
++          "english": "A self-employed worker has no boss. However, they have to find their own clients."
+         },
+         {
+-          "spanish": "Más de tres millones de personas trabajan por cuenta propia en España.",
+-          "english": "self-employed / on one's own account"
++          "spanish": "El autónomo decide su horario. No obstante, muchas veces trabaja más horas.",
++          "english": "A self-employed worker decides their hours. Nevertheless, they often work longer hours."
+         },
+         {
+-          "spanish": "Los autónomos cotizan mensualmente en el RETA de la Seguridad Social.",
+-          "english": "Special Scheme for Self-Employed Workers (Social Security)"
++          "spanish": "Aunque trabaja por cuenta propia, también cotiza a la Seguridad Social.",
++          "english": "Although they work for themselves, they also pay contributions to the Social Security."
++        },
++        {
++          "spanish": "En una cooperativa no hay un solo dueño; por eso los socios deciden juntos.",
++          "english": "In a cooperative there is no single owner; that's why the members decide together."
+         }
+       ]
+     },
+     {
+       "type": "tip",
+-      "content": "Dato clave CCSE: Distinguir entre trabajador asalariado (por cuenta ajena) y trabajador autónomo (por cuenta propia) y conocer las obligaciones del régimen RETA y Hacienda."
++      "content": "Put a comma after *sin embargo* and *no obstante* when they start a sentence. *Aunque* can start the sentence or come in the middle: *Trabaja solo, aunque tiene muchos clientes.*"
+     }
+   ]
+ }
+diff --git a/content/es-es/grammar/b1/b1-empleo-04-condicionales-requisito-contributivo-sepe-gr.json b/content/es-es/grammar/b1/b1-empleo-04-condicionales-requisito-contributivo-sepe-gr.json
+index 54f35100..3b1b2f62 100644
+--- a/content/es-es/grammar/b1/b1-empleo-04-condicionales-requisito-contributivo-sepe-gr.json
++++ b/content/es-es/grammar/b1/b1-empleo-04-condicionales-requisito-contributivo-sepe-gr.json
+@@ -1,31 +1,36 @@
+ {
+   "id": "grammar.b1.empleo.04.condicionales-requisito-contributivo-sepe",
+-  "title": "Condicionales de requisito contributivo («para tener derecho a..., es preciso haber cotizado...»)",
++  "title": "Conditions with si: benefits and pensions",
+   "sections": [
+     {
+       "type": "text",
+-      "content": "Para explicar el acceso a las prestaciones económicas de la Seguridad Social se emplean **oraciones condicionales y finales de requisito**:\n\n- ***Para tener derecho a** la prestación contributiva por desempleo («el paro»), **es preciso haber cotizado** al menos 360 días en los últimos seis años.*\n- *La pensión de jubilación **es gestionada por** el Instituto Nacional de la Seguridad Social (INSS).*"
++      "title": "What you already know",
++      "content": "You know conditional sentences with *si* from B1 Unit 8. For a real condition, use *si* + present, and the present or the future for the result: *Si ha cotizado 360 días, puede cobrar el paro.* For a situation that is only imagined, use *si* + imperfect subjunctive and the conditional (B1 Unit 4): *Si me quedara sin trabajo, iría al SEPE.* You met the *SEPE* and the *paro* in B1 Cultura Unit 15; rules about benefits and pensions are full of conditions."
+     },
+     {
+       "type": "examples",
+       "items": [
+         {
+-          "spanish": "El SEPE tramita las prestaciones por desempleo y ofrece cursos gratuitos de formación.",
+-          "english": "Public State Employment Service (Servicio Público de Empleo Estatal)"
++          "spanish": "Si una persona pierde su trabajo, el SEPE la ayuda.",
++          "english": "If a person loses their job, the SEPE helps them."
+         },
+         {
+-          "spanish": "Cobrar el paro requiere haber cotizado al menos trescientos sesenta días.",
+-          "english": "unemployment / unemployment benefit (colloquial and standard)"
++          "spanish": "Si has cotizado 360 días en los seis años anteriores, puedes cobrar el paro.",
++          "english": "If you have paid contributions for 360 days in the previous six years, you can receive unemployment benefit."
+         },
+         {
+-          "spanish": "La prestación por desempleo protege a quien pierde su trabajo de manera involuntaria.",
+-          "english": "unemployment benefit"
++          "spanish": "Si quieres aprender un trabajo nuevo, el SEPE te ofrece cursos.",
++          "english": "If you want to learn a new job, the SEPE offers you courses."
++        },
++        {
++          "spanish": "Si me quedara sin trabajo, haría un curso.",
++          "english": "If I lost my job, I would do a course."
+         }
+       ]
+     },
+     {
+       "type": "tip",
+-      "content": "Dato clave CCSE: Conocer el funcionamiento del Servicio Público de Empleo Estatal (SEPE), la prestación por desempleo, los permisos de nacimiento y la pensión de jubilación (INSS)."
++      "content": "Never put the future or the conditional right after *si*: *si pierdes el trabajo*, not *si perderás el trabajo*; *si me quedara*, not *si me quedaría*."
+     }
+   ]
+ }
+diff --git a/content/es-es/grammar/b1/b1-empleo-05-obligacion-empresarial-prevencion-riesgos-gr.json b/content/es-es/grammar/b1/b1-empleo-05-obligacion-empresarial-prevencion-riesgos-gr.json
+index f52423af..4c68bc69 100644
+--- a/content/es-es/grammar/b1/b1-empleo-05-obligacion-empresarial-prevencion-riesgos-gr.json
++++ b/content/es-es/grammar/b1/b1-empleo-05-obligacion-empresarial-prevencion-riesgos-gr.json
+@@ -1,31 +1,36 @@
+ {
+   "id": "grammar.b1.empleo.05.obligacion-empresarial-prevencion-riesgos",
+-  "title": "Oraciones sustantivas de obligación empresarial («velar por que + subjuntivo», «proporcionar equipos de protección»)",
++  "title": "The law asks that…: the subjunctive after influence",
+   "sections": [
+     {
+       "type": "text",
+-      "content": "Para expresar las obligaciones legales de seguridad e higiene en el trabajo se utiliza **tener la obligación de + infinitivo** o **velar por que + presente de subjuntivo**:\n\n- *Las empresas **tienen la obligación de garantizar** la seguridad y la salud de sus empleados.*\n- *La Inspección de Trabajo **vela por que se cumpla** la legislación laboral y de Seguridad Social.*"
++      "title": "What you already know",
++      "content": "You know the subjunctive after verbs of advice, requests and orders from B1 Unit 4. When one person or a law wants someone else to do something, *que* + present subjunctive follows: *La ley exige que la empresa proteja a sus trabajadores.* The same happens after *pedir que*, *recomendar que* and *es necesario que*. You met *el riesgo* and *el casco* in B1 Cultura Unit 15; rules about safety at work use this pattern all the time."
+     },
+     {
+       "type": "examples",
+       "items": [
+         {
+-          "spanish": "La empresa debe impartir un curso de prevención de riesgos laborales a cada empleado.",
+-          "english": "occupational risk prevention / workplace health and safety"
++          "spanish": "La ley exige que las empresas protejan la salud de sus trabajadores.",
++          "english": "The law requires companies to protect their workers' health."
+         },
+         {
+-          "spanish": "El casco y las botas reforzadas son Equipos de Protección Individual obligatorios en la obra.",
+-          "english": "Personal Protective Equipment (PPE / EPI)"
++          "spanish": "La ley pide que la empresa dé formación a los trabajadores.",
++          "english": "The law asks the company to give the workers training."
+         },
+         {
+-          "spanish": "El Comité de Empresa representa a la plantilla ante la dirección de la compañía.",
+-          "english": "Works Council (in companies with 50+ employees)"
++          "spanish": "Los representantes piden que la empresa mejore la seguridad.",
++          "english": "The representatives ask the company to improve safety."
++        },
++        {
++          "spanish": "La Inspección de Trabajo exige que las empresas cumplan la ley.",
++          "english": "The Labour Inspectorate requires companies to comply with the law."
+         }
+       ]
+     },
+     {
+       "type": "tip",
+-      "content": "Dato clave CCSE: Conocer la Ley de Prevención de Riesgos Laborales, los representantes de los trabajadores (comités de empresa) y la función de la Inspección de Trabajo."
++      "content": "Two different people (or a law and a person) take *que* + subjunctive: *exijo que cumplas la ley*. One person alone takes the infinitive: *quiero cumplir la ley*. *Dar* has an accent in the subjunctive: *dé*."
+     }
+   ]
+ }
+diff --git a/content/es-es/lessons/b1/b1-empleo-01.json b/content/es-es/lessons/b1/b1-empleo-01.json
+index bf5d5fe3..b2e177b7 100644
+--- a/content/es-es/lessons/b1/b1-empleo-01.json
++++ b/content/es-es/lessons/b1/b1-empleo-01.json
+@@ -1,16 +1,17 @@
+ {
+   "id": "lesson.b1.empleo.01",
+-  "title": "El Estatuto de los Trabajadores, los contratos y la jornada laboral",
++  "title": "Labour law and the employment contract",
+   "level": "B1",
+-  "goal": "Conocer el marco legal de las relaciones laborales en España (Estatuto de los Trabajadores), la edad mínima para trabajar (16 años) y los derechos básicos.",
+-  "grammar": "Construcciones concesivas y de límite legal («a partir de los dieciséis años», «como máximo»)",
++  "goal": "I can explain what the Estatuto de los Trabajadores is and what a contract says.",
++  "grammar": "relative clauses with a preposition: en el que, para la que (B1 Unit 20)",
+   "sections": [
+     {
+       "type": "goal",
+       "items": [
+-        "Conocer el marco legal de las relaciones laborales en España (Estatuto de los Trabajadores), la edad mínima para trabajar (16 años) y los derechos básicos.",
+-        "Master 8 key CCSE vocabulary terms related to El Estatuto de los Trabajadores, los contratos y la jornada laboral",
+-        "Apply 'Construcciones concesivas y de límite legal («a partir de los dieciséis años», «como máximo»)' in civic and constitutional contexts"
++        "I can explain what the Estatuto de los Trabajadores is and what a contract says.",
++        "I can say the minimum age to work in Spain.",
++        "I can tell a permanent, a temporary and a seasonal contract apart.",
++        "I can say how many hours a week and how many days of holiday a worker has."
+       ]
+     },
+     {
+@@ -53,9 +54,10 @@
+     {
+       "type": "checklist",
+       "items": [
+-        "I can conocer el marco legal de las relaciones laborales en España (Estatuto de los Trabajadores), la edad mínima para trabajar (16 años) y los derechos básicos.",
+-        "I can master 8 key CCSE vocabulary terms related to El Estatuto de los Trabajadores, los contratos y la jornada laboral",
+-        "I can apply 'Construcciones concesivas y de límite legal («a partir de los dieciséis años», «como máximo»)' in civic and constitutional contexts"
++        "I can explain what the Estatuto de los Trabajadores is and what a contract says.",
++        "I can say the minimum age to work in Spain.",
++        "I can tell a permanent, a temporary and a seasonal contract apart.",
++        "I can say how many hours a week and how many days of holiday a worker has."
+       ]
+     }
+   ]
+diff --git a/content/es-es/lessons/b1/b1-empleo-02.json b/content/es-es/lessons/b1/b1-empleo-02.json
+index fec5f6bc..331a9124 100644
+--- a/content/es-es/lessons/b1/b1-empleo-02.json
++++ b/content/es-es/lessons/b1/b1-empleo-02.json
+@@ -1,16 +1,17 @@
+ {
+   "id": "lesson.b1.empleo.02",
+-  "title": "La Seguridad Social, las cotizaciones y la nómina",
++  "title": "Social Security and the payslip",
+   "level": "B1",
+-  "goal": "Comprender el funcionamiento de la Seguridad Social española, el número de afiliación (NUSS), las cotizaciones y la estructura de una nómina mensual.",
+-  "grammar": "Verbos de aportación y retención financiera («cotizar a», «deducir de», «percibir el salario neto»)",
++  "goal": "I can say what is deducted from a salary on a Spanish payslip.",
++  "grammar": "passive se: se descuenta, se descuentan (B1 Unit 6)",
+   "sections": [
+     {
+       "type": "goal",
+       "items": [
+-        "Comprender el funcionamiento de la Seguridad Social española, el número de afiliación (NUSS), las cotizaciones y la estructura de una nómina mensual.",
+-        "Master 8 key CCSE vocabulary terms related to La Seguridad Social, las cotizaciones y la nómina",
+-        "Apply 'Verbos de aportación y retención financiera («cotizar a», «deducir de», «percibir el salario neto»)' in civic and constitutional contexts"
++        "I can say what is deducted from a salary on a Spanish payslip.",
++        "I can explain the difference between gross and net salary.",
++        "I can say what an employer must do when it hires a worker.",
++        "I can say what the Social Security pays for."
+       ]
+     },
+     {
+@@ -53,9 +54,10 @@
+     {
+       "type": "checklist",
+       "items": [
+-        "I can comprender el funcionamiento de la Seguridad Social española, el número de afiliación (NUSS), las cotizaciones y la estructura de una nómina mensual.",
+-        "I can master 8 key CCSE vocabulary terms related to La Seguridad Social, las cotizaciones y la nómina",
+-        "I can apply 'Verbos de aportación y retención financiera («cotizar a», «deducir de», «percibir el salario neto»)' in civic and constitutional contexts"
++        "I can say what is deducted from a salary on a Spanish payslip.",
++        "I can explain the difference between gross and net salary.",
++        "I can say what an employer must do when it hires a worker.",
++        "I can say what the Social Security pays for."
+       ]
+     }
+   ]
+diff --git a/content/es-es/lessons/b1/b1-empleo-03.json b/content/es-es/lessons/b1/b1-empleo-03.json
+index 6cb987b9..e4ca2e3a 100644
+--- a/content/es-es/lessons/b1/b1-empleo-03.json
++++ b/content/es-es/lessons/b1/b1-empleo-03.json
+@@ -1,16 +1,17 @@
+ {
+   "id": "lesson.b1.empleo.03",
+-  "title": "Trabajadores autónomos, emprendimiento y cooperativas",
++  "title": "Working for yourself: the self-employed and cooperatives",
+   "level": "B1",
+-  "goal": "Distinguir entre trabajador asalariado (por cuenta ajena) y trabajador autónomo (por cuenta propia) y conocer las obligaciones del régimen RETA y Hacienda.",
+-  "grammar": "Contraste léxico y preposicional («trabajar por cuenta propia» frente a «trabajar por cuenta ajena»)",
++  "goal": "I can say what a self-employed worker must do to work legally in Spain.",
++  "grammar": "contrast connectors: sin embargo, no obstante, aunque (A2 Unit 28, B1 Unit 1)",
+   "sections": [
+     {
+       "type": "goal",
+       "items": [
+-        "Distinguir entre trabajador asalariado (por cuenta ajena) y trabajador autónomo (por cuenta propia) y conocer las obligaciones del régimen RETA y Hacienda.",
+-        "Master 8 key CCSE vocabulary terms related to Trabajadores autónomos, emprendimiento y cooperativas",
+-        "Apply 'Contraste léxico y preposicional («trabajar por cuenta propia» frente a «trabajar por cuenta ajena»)' in civic and constitutional contexts"
++        "I can say what a self-employed worker must do to work legally in Spain.",
++        "I can compare working for a company and working for yourself.",
++        "I can explain what a cooperative is.",
++        "I can link two ideas with sin embargo, no obstante and aunque."
+       ]
+     },
+     {
+@@ -53,9 +54,10 @@
+     {
+       "type": "checklist",
+       "items": [
+-        "I can distinguir entre trabajador asalariado (por cuenta ajena) y trabajador autónomo (por cuenta propia) y conocer las obligaciones del régimen RETA y Hacienda.",
+-        "I can master 8 key CCSE vocabulary terms related to Trabajadores autónomos, emprendimiento y cooperativas",
+-        "I can apply 'Contraste léxico y preposicional («trabajar por cuenta propia» frente a «trabajar por cuenta ajena»)' in civic and constitutional contexts"
++        "I can say what a self-employed worker must do to work legally in Spain.",
++        "I can compare working for a company and working for yourself.",
++        "I can explain what a cooperative is.",
++        "I can link two ideas with sin embargo, no obstante and aunque."
+       ]
+     }
+   ]
+diff --git a/content/es-es/lessons/b1/b1-empleo-04.json b/content/es-es/lessons/b1/b1-empleo-04.json
+index 5c16ec8f..a0157423 100644
+--- a/content/es-es/lessons/b1/b1-empleo-04.json
++++ b/content/es-es/lessons/b1/b1-empleo-04.json
+@@ -1,16 +1,17 @@
+ {
+   "id": "lesson.b1.empleo.04",
+-  "title": "El SEPE, la prestación por desempleo (el paro) y las pensiones de jubilación",
++  "title": "Unemployment benefit and pensions",
+   "level": "B1",
+-  "goal": "Conocer el funcionamiento del Servicio Público de Empleo Estatal (SEPE), la prestación por desempleo, los permisos de nacimiento y la pensión de jubilación (INSS).",
+-  "grammar": "Condicionales de requisito contributivo («para tener derecho a..., es preciso haber cotizado...»)",
++  "goal": "I can say when a person can receive unemployment benefit in Spain.",
++  "grammar": "conditional sentences with si (B1 Unit 8)",
+   "sections": [
+     {
+       "type": "goal",
+       "items": [
+-        "Conocer el funcionamiento del Servicio Público de Empleo Estatal (SEPE), la prestación por desempleo, los permisos de nacimiento y la pensión de jubilación (INSS).",
+-        "Master 8 key CCSE vocabulary terms related to El SEPE, la prestación por desempleo (el paro) y las pensiones de jubilación",
+-        "Apply 'Condicionales de requisito contributivo («para tener derecho a..., es preciso haber cotizado...»)' in civic and constitutional contexts"
++        "I can say when a person can receive unemployment benefit in Spain.",
++        "I can say at what age people in Spain retire in 2026 and from 2027.",
++        "I can explain birth leave for both parents.",
++        "I can describe a condition and its result with si."
+       ]
+     },
+     {
+@@ -53,9 +54,10 @@
+     {
+       "type": "checklist",
+       "items": [
+-        "I can conocer el funcionamiento del Servicio Público de Empleo Estatal (SEPE), la prestación por desempleo, los permisos de nacimiento y la pensión de jubilación (INSS).",
+-        "I can master 8 key CCSE vocabulary terms related to El SEPE, la prestación por desempleo (el paro) y las pensiones de jubilación",
+-        "I can apply 'Condicionales de requisito contributivo («para tener derecho a..., es preciso haber cotizado...»)' in civic and constitutional contexts"
++        "I can say when a person can receive unemployment benefit in Spain.",
++        "I can say at what age people in Spain retire in 2026 and from 2027.",
++        "I can explain birth leave for both parents.",
++        "I can describe a condition and its result with si."
+       ]
+     }
+   ]
+diff --git a/content/es-es/lessons/b1/b1-empleo-05.json b/content/es-es/lessons/b1/b1-empleo-05.json
+index b00c2588..ce889073 100644
+--- a/content/es-es/lessons/b1/b1-empleo-05.json
++++ b/content/es-es/lessons/b1/b1-empleo-05.json
+@@ -1,16 +1,17 @@
+ {
+   "id": "lesson.b1.empleo.05",
+-  "title": "Prevención de riesgos laborales, representación sindical e Inspección de Trabajo",
++  "title": "Safety at work and workers' representatives",
+   "level": "B1",
+-  "goal": "Conocer la Ley de Prevención de Riesgos Laborales, los representantes de los trabajadores (comités de empresa) y la función de la Inspección de Trabajo.",
+-  "grammar": "Oraciones sustantivas de obligación empresarial («velar por que + subjuntivo», «proporcionar equipos de protección»)",
++  "goal": "I can say what the law asks companies to do to protect their workers.",
++  "grammar": "the subjunctive after exigir, pedir and obligar a (B1 Unit 4)",
+   "sections": [
+     {
+       "type": "goal",
+       "items": [
+-        "Conocer la Ley de Prevención de Riesgos Laborales, los representantes de los trabajadores (comités de empresa) y la función de la Inspección de Trabajo.",
+-        "Master 8 key CCSE vocabulary terms related to Prevención de riesgos laborales, representación sindical e Inspección de Trabajo",
+-        "Apply 'Oraciones sustantivas de obligación empresarial («velar por que + subjuntivo», «proporcionar equipos de protección»)' in civic and constitutional contexts"
++        "I can say what the law asks companies to do to protect their workers.",
++        "I can say how workers choose their representatives.",
++        "I can explain what the Inspección de Trabajo does.",
++        "I can say what a law or a person asks someone to do with que + subjunctive."
+       ]
+     },
+     {
+@@ -53,9 +54,10 @@
+     {
+       "type": "checklist",
+       "items": [
+-        "I can conocer la Ley de Prevención de Riesgos Laborales, los representantes de los trabajadores (comités de empresa) y la función de la Inspección de Trabajo.",
+-        "I can master 8 key CCSE vocabulary terms related to Prevención de riesgos laborales, representación sindical e Inspección de Trabajo",
+-        "I can apply 'Oraciones sustantivas de obligación empresarial («velar por que + subjuntivo», «proporcionar equipos de protección»)' in civic and constitutional contexts"
++        "I can say what the law asks companies to do to protect their workers.",
++        "I can say how workers choose their representatives.",
++        "I can explain what the Inspección de Trabajo does.",
++        "I can say what a law or a person asks someone to do with que + subjunctive."
+       ]
+     }
+   ]
+diff --git a/content/es-es/lessons/b1/b1-empleo-consolidation.json b/content/es-es/lessons/b1/b1-empleo-consolidation.json
+index e5264e7d..cdb79e05 100644
+--- a/content/es-es/lessons/b1/b1-empleo-consolidation.json
++++ b/content/es-es/lessons/b1/b1-empleo-consolidation.json
+@@ -1,15 +1,16 @@
+ {
+   "id": "lesson.b1.empleo.consolidation",
+-  "title": "Consolidación: Mercado Laboral y Seguridad Social",
++  "title": "Review: work and Social Security in Spain",
+   "level": "B1",
+-  "goal": "Consolidate your knowledge of Mercado Laboral y Seguridad Social for the CCSE citizenship exam.",
+-  "grammar": "Review of grammatical structures from Mercado Laboral y Seguridad Social",
++  "goal": "I can talk about contracts, payslips, the self-employed, benefits and safety at work in Spain.",
++  "grammar": "Review of the unit's five skills",
+   "sections": [
+     {
+       "type": "goal",
+       "items": [
+-        "Review all 5 lessons of Mercado Laboral y Seguridad Social for the CCSE citizenship exam",
+-        "Consolidate 40 civic vocabulary terms and 5 B1 grammatical structures"
++        "I can talk about contracts, payslips, the self-employed, benefits and safety at work in Spain.",
++        "I can say which public body does what: the Social Security, the SEPE, the INSS and the Inspección de Trabajo.",
++        "I can use el que with a preposition, passive se, sin embargo and aunque, si and que + subjunctive to talk about work."
+       ]
+     },
+     {
+@@ -34,8 +35,9 @@
+     {
+       "type": "checklist",
+       "items": [
+-        "I can review all 5 lessons of Mercado Laboral y Seguridad Social for the CCSE citizenship exam",
+-        "I can consolidate 40 civic vocabulary terms and 5 B1 grammatical structures"
++        "I can talk about contracts, payslips, the self-employed, benefits and safety at work in Spain.",
++        "I can say which public body does what: the Social Security, the SEPE, the INSS and the Inspección de Trabajo.",
++        "I can use el que with a preposition, passive se, sin embargo and aunque, si and que + subjunctive to talk about work."
+       ]
+     }
+   ]
+diff --git a/content/es-es/stories/world/b1/b1-empleo-01-limiteslegalesestatutotrabajadores.json b/content/es-es/stories/world/b1/b1-empleo-01-limiteslegalesestatutotrabajadores.json
+index db912a47..4b018f44 100644
+--- a/content/es-es/stories/world/b1/b1-empleo-01-limiteslegalesestatutotrabajadores.json
++++ b/content/es-es/stories/world/b1/b1-empleo-01-limiteslegalesestatutotrabajadores.json
+@@ -1,45 +1,45 @@
+ {
+   "id": "story.b1.empleo.01",
+-  "title": "Derechos y garantías en el puesto de trabajo",
++  "title": "El Estatuto de los Trabajadores y el contrato",
+   "level": "B1",
+   "lesson": 1,
+   "order": 1,
+   "type": "world",
+   "estimatedMinutes": 5,
+-  "summary": "Conocer el marco legal de las relaciones laborales en España (Estatuto de los Trabajadores), la edad mínima para trabajar (16 años) y los derechos básicos.",
++  "summary": "Spain's main labour law, the minimum age to work, the kinds of contract, working hours and holidays.",
+   "characters": [],
+   "location": "España",
+   "grammar": [
+-    "limites-legales-estatuto-trabajadores"
++    "relativas-preposicion-el-que"
+   ],
+   "vocabularyTopics": [
+     "Mercado Laboral y Seguridad Social",
+-    "El Estatuto de los Trabajadores, los contratos y la jornada laboral"
++    "Labour law and the employment contract"
+   ],
+   "paragraphs": [
+     {
+       "type": "narration",
+-      "text": "El artículo 35 de la Constitución Española reconoce que todos los españoles tienen el deber de trabajar y el derecho al trabajo, a la libre elección de profesión u oficio y a una remuneración suficiente sin que en ningún caso pueda hacerse discriminación por razón de sexo. La ley fundamental que desarrolla estos principios y regula las relaciones entre empresas y empleados asalariados es el Estatuto de los Trabajadores."
++      "text": "En España, la ley más importante sobre el trabajo es el Estatuto de los Trabajadores. Es una ley de 1980. Es la ley en la que están los derechos y los deberes de los trabajadores y de las empresas. Habla de los contratos, de los sueldos, de las horas de trabajo y de las vacaciones."
+     },
+     {
+       "type": "narration",
+-      "text": "De acuerdo con la legislación laboral española, la edad mínima legal para trabajar en España es de dieciséis años (16 años). No obstante, los menores de dieciocho años y mayores de dieciséis necesitan la autorización expresa de sus padres o tutores legales y tienen prohibido realizar trabajos nocturnos, horas extraordinarias o actividades declaradas insalubres o peligrosas."
++      "text": "Para trabajar en España, una persona tiene que tener por lo menos 16 años. Entre los 16 y los 18 años, un joven necesita el permiso de sus padres. Además, los jóvenes no pueden trabajar de noche ni hacer trabajos peligrosos."
+     },
+     {
+       "type": "narration",
+-      "text": "El contrato de trabajo es el acuerdo entre el empresario y el trabajador por el que este presta sus servicios a cambio de un salario. Tras las recientes reformas laborales para combatir la precariedad, el contrato ordinario general en España es el contrato indefinido (a tiempo completo o a tiempo parcial), existiendo además contratos formativos para jóvenes y contratos de duración determinada por circunstancias de la producción o sustitución."
++      "text": "Antes de empezar a trabajar, el trabajador y la empresa firman un contrato. El contrato es el documento en el que están las condiciones del trabajo: el sueldo, el horario, las vacaciones y las tareas. Desde la reforma laboral de 2021, que empezó a aplicarse en 2022, el contrato normal es el contrato indefinido, un contrato sin fecha de final. El contrato temporal solo es posible en pocos casos. Por ejemplo, una empresa puede hacer un contrato temporal para sustituir a un trabajador enfermo."
+     },
+     {
+       "type": "narration",
+-      "text": "El Estatuto de los Trabajadores garantiza un conjunto de derechos irrenunciables: una jornada máxima legal ordinaria de cuarenta horas semanales de trabajo efectivo de promedio en cómputo anual, un descanso mínimo semanal de día y medio ininterrumpido y unas vacaciones anuales retribuidas (pagadas) que en ningún caso pueden ser inferiores a treinta días naturales por año trabajado."
++      "text": "Hay trabajos que solo existen en una parte del año, como el trabajo en los hoteles de la costa en verano. Para ellos existe el contrato fijo discontinuo. El trabajador es fijo, pero solo trabaja durante la temporada en la que la empresa lo necesita. Cada año, la empresa lo llama otra vez."
+     },
+     {
+       "type": "narration",
+-      "text": "Asimismo, el Gobierno fija anualmente, previa consulta con los sindicatos y las asociaciones empresariales más representativas, el Salario Mínimo Interprofesional (SMI), que establece la cuantía retributiva mínima que debe percibir cualquier trabajador a jornada completa en España, habitualmente distribuida en catorce pagas anuales (doce mensualidades más dos pagas extraordinarias en verano y Navidad)."
++      "text": "La jornada laboral normal es de 40 horas a la semana como máximo, de media durante el año. Cada trabajador tiene por lo menos 30 días de vacaciones pagadas al año, y además los 14 días festivos. El salario mínimo es el sueldo más bajo que una empresa puede pagar por un trabajo a jornada completa. El Gobierno lo decide cada año."
+     }
+   ],
+   "narration": {
+-    "durationSeconds": 127.7,
++    "durationSeconds": 122.2,
+     "pacing": {
+       "speedMultiplier": 1.0,
+       "rate_str": "+0%",
+@@ -57,7 +57,7 @@
+       {
+         "paraIndex": 0,
+         "startTime": 0.0,
+-        "endTime": 29.0,
++        "endTime": 22.8,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -65,8 +65,8 @@
+       },
+       {
+         "paraIndex": 1,
+-        "startTime": 29.0,
+-        "endTime": 52.5,
++        "startTime": 22.8,
++        "endTime": 39.8,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -74,8 +74,8 @@
+       },
+       {
+         "paraIndex": 2,
+-        "startTime": 52.5,
+-        "endTime": 81.5,
++        "startTime": 39.8,
++        "endTime": 74.6,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -83,8 +83,8 @@
+       },
+       {
+         "paraIndex": 3,
+-        "startTime": 81.5,
+-        "endTime": 105.4,
++        "startTime": 74.6,
++        "endTime": 96.5,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -92,8 +92,8 @@
+       },
+       {
+         "paraIndex": 4,
+-        "startTime": 105.4,
+-        "endTime": 127.7,
++        "startTime": 96.5,
++        "endTime": 122.2,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -106,54 +106,54 @@
+           "lemma": "el Estatuto de los Trabajadores",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "Workers' Statute (Spanish labor law)"
++          "gloss": "Workers' Statute (Spain's main labour law)"
+         },
+         {
+-          "lemma": "el contrato indefinido",
++          "lemma": "el trabajador",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "permanent employment contract"
++          "gloss": "worker"
+         },
+         {
+-          "lemma": "el Salario Mínimo Interprofesional",
++          "lemma": "el contrato indefinido",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "National Minimum Wage (SMI)"
++          "gloss": "permanent contract"
+         }
+       ],
+       "targetGrammar": [
+-        "limites-legales-estatuto-trabajadores"
++        "relativas-preposicion-el-que"
+       ],
+       "comprehensionQuestions": [
+         {
+-          "question": "¿Cuál es la edad mínima legal para poder trabajar en España (con autorización de los padres o tutores si aún no se es mayor de edad)?",
++          "question": "From what age can a person work in Spain, according to the text?",
+           "options": [
+-            "14 años",
+-            "16 años",
+-            "12 años",
+-            "21 años"
++            "Desde los 16 años, con el permiso de sus padres.",
++            "Desde los 14 años, con el permiso de sus padres.",
++            "Desde los 18 años, sin el permiso de sus padres."
+           ],
+-          "correctIndex": 1
++          "correctIndex": 0,
++          "explanation": "The second paragraph says a person must be at least 16, and needs the parents' permission until 18."
+         },
+         {
+-          "question": "¿Cómo se llama la ley principal que regula los derechos y deberes de los trabajadores asalariados y las empresas en España?",
++          "question": "What is the normal contract since the labour reform, according to the text?",
+           "options": [
+-            "La Ley de Propiedad Horizontal",
+-            "El Código de la Circulación",
+-            "La Ley de Costas",
+-            "El Estatuto de los Trabajadores"
++            "El contrato indefinido, sin fecha de final.",
++            "El contrato temporal, con fecha de final.",
++            "El contrato fijo discontinuo, solo en verano."
+           ],
+-          "correctIndex": 3
++          "correctIndex": 0,
++          "explanation": "The third paragraph says the permanent contract has been the normal one since the 2021 reform."
+         },
+         {
+-          "question": "¿Cuántos días naturales de vacaciones pagadas al año corresponden como mínimo por ley a un trabajador en España?",
++          "question": "Who decides the minimum wage, according to the text?",
+           "options": [
+-            "Ninguno si tiene contrato indefinido",
+-            "30 días naturales al año (o 22 días laborables)",
+-            "7 días naturales al año",
+-            "10 días naturales cada dos años"
++            "El Gobierno, cada año.",
++            "Las empresas, cada año.",
++            "Los trabajadores, cada año."
+           ],
+-          "correctIndex": 1
++          "correctIndex": 0,
++          "explanation": "The last paragraph says the Government decides the minimum wage every year."
+         }
+       ]
+     }
+diff --git a/content/es-es/stories/world/b1/b1-empleo-02-verbosaportacionretencionnomina.json b/content/es-es/stories/world/b1/b1-empleo-02-verbosaportacionretencionnomina.json
+index 7e329cb6..ae4874de 100644
+--- a/content/es-es/stories/world/b1/b1-empleo-02-verbosaportacionretencionnomina.json
++++ b/content/es-es/stories/world/b1/b1-empleo-02-verbosaportacionretencionnomina.json
+@@ -1,45 +1,45 @@
+ {
+   "id": "story.b1.empleo.02",
+-  "title": "El escudo solidario que protege a los trabajadores",
++  "title": "La Seguridad Social y la nómina",
+   "level": "B1",
+   "lesson": 2,
+   "order": 2,
+   "type": "world",
+   "estimatedMinutes": 5,
+-  "summary": "Comprender el funcionamiento de la Seguridad Social española, el número de afiliación (NUSS), las cotizaciones y la estructura de una nómina mensual.",
++  "summary": "The Social Security number, registering a worker, and what a Spanish payslip shows: gross salary, deductions and net pay.",
+   "characters": [],
+   "location": "España",
+   "grammar": [
+-    "verbos-aportacion-retencion-nomina"
++    "pasiva-refleja"
+   ],
+   "vocabularyTopics": [
+     "Mercado Laboral y Seguridad Social",
+-    "La Seguridad Social, las cotizaciones y la nómina"
++    "Social Security and the payslip"
+   ],
+   "paragraphs": [
+     {
+       "type": "narration",
+-      "text": "El artículo 41 de la Constitución Española establece que los poderes públicos mantendrán un régimen público de Seguridad Social para todos los ciudadanos, que garantice la asistencia y prestaciones sociales suficientes ante situaciones de necesidad, especialmente en caso de desempleo, enfermedad, maternidad, incapacidad laboral o jubilación."
++      "text": "La Seguridad Social es el sistema público que protege a los trabajadores y a sus familias. Paga, por ejemplo, las pensiones, la baja por enfermedad y el permiso por nacimiento. Funciona sobre todo con el dinero de las cotizaciones: cada mes, las empresas y los trabajadores pagan una parte del sueldo a la Seguridad Social."
+     },
+     {
+       "type": "narration",
+-      "text": "Toda persona que va a iniciar una actividad laboral por primera vez en España —ya sea como empleado asalariado o por cuenta propia— debe disponer de un Número de la Seguridad Social (NUSS) o número de afiliación, que es único para toda la vida laboral. Cuando una empresa contrata a un trabajador, tiene la obligación legal de tramitar su «alta» en la Tesorería General de la Seguridad Social (TGSS) antes de que empiece a trabajar."
++      "text": "Cada trabajador tiene un número de la Seguridad Social, el NUSS. Es el mismo número para toda la vida laboral. Cuando una empresa contrata a una persona, tiene que darla de alta en la Seguridad Social antes de su primer día de trabajo. Sin el alta, el trabajador no cotiza y no está protegido."
+     },
+     {
+       "type": "narration",
+-      "text": "El sistema contributivo de la Seguridad Social se financia mediante las «cotizaciones sociales», que son aportaciones económicas mensuales obligatorias pagadas mayoritariamente por la empresa empleadora y, en una proporción menor, por el propio trabajador."
++      "text": "Cada mes, el trabajador recibe su nómina. Es un documento con los datos de la empresa y del trabajador y con las cuentas del sueldo. Primero aparece el salario bruto: es el sueldo completo, antes de pagar nada."
+     },
+     {
+       "type": "narration",
+-      "text": "Cada mes, el trabajador recibe un recibo oficial de salarios conocido como la «nómina». En la nómina figuran los datos de la empresa y del empleado, su categoría profesional, el «salario bruto» (el total devengado antes de descuentos) y las dos grandes deducciones legales: la cotización a la Seguridad Social y la retención a cuenta del Impuesto sobre la Renta de las Personas Físicas (IRPF)."
++      "text": "Después, en la nómina se descuentan dos cantidades. Por un lado, la cotización del trabajador a la Seguridad Social. Por otro lado, la empresa retiene una parte del sueldo para el IRPF, el impuesto sobre la renta, y después la paga a Hacienda. Por eso, el trabajador ya ha pagado una parte de su IRPF cuando hace la declaración de la renta."
+     },
+     {
+       "type": "narration",
+-      "text": "La cantidad final que el trabajador recibe efectivamente en su cuenta bancaria tras restar al salario bruto las cotizaciones sociales y el IRPF se denomina «salario neto» o «líquido a percibir». En cualquier momento, el ciudadano puede consultar por internet o teléfono su «Informe de Vida Laboral», documento oficial que recoge todos los días cotizados y empresas en las que ha trabajado."
++      "text": "Al final se calcula el salario neto. Es el dinero que el trabajador recibe de verdad en su cuenta del banco, y siempre es más bajo que el salario bruto. La empresa también paga su propia cotización por cada trabajador. Esa cotización es más alta que la del trabajador, pero no se descuenta del sueldo."
+     }
+   ],
+   "narration": {
+-    "durationSeconds": 118.4,
++    "durationSeconds": 109.3,
+     "pacing": {
+       "speedMultiplier": 1.0,
+       "rate_str": "+0%",
+@@ -57,7 +57,7 @@
+       {
+         "paraIndex": 0,
+         "startTime": 0.0,
+-        "endTime": 19.3,
++        "endTime": 22.8,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -65,8 +65,8 @@
+       },
+       {
+         "paraIndex": 1,
+-        "startTime": 19.3,
+-        "endTime": 50.8,
++        "startTime": 22.8,
++        "endTime": 45.1,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -74,8 +74,8 @@
+       },
+       {
+         "paraIndex": 2,
+-        "startTime": 50.8,
+-        "endTime": 65.1,
++        "startTime": 45.1,
++        "endTime": 60.8,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -83,8 +83,8 @@
+       },
+       {
+         "paraIndex": 3,
+-        "startTime": 65.1,
+-        "endTime": 92.4,
++        "startTime": 60.8,
++        "endTime": 86.5,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -92,8 +92,8 @@
+       },
+       {
+         "paraIndex": 4,
+-        "startTime": 92.4,
+-        "endTime": 118.4,
++        "startTime": 86.5,
++        "endTime": 109.3,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -103,57 +103,57 @@
+     "pedagogical": {
+       "keyVocabulary": [
+         {
+-          "lemma": "la Seguridad Social",
++          "lemma": "la nómina",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "Social Security system"
++          "gloss": "payslip"
+         },
+         {
+-          "lemma": "la nómina",
+-          "pos": "noun",
++          "lemma": "dar de alta",
++          "pos": "expression",
+           "cefr": "B1",
+-          "gloss": "payslip / monthly payroll statement"
++          "gloss": "to register (a worker) with the Social Security"
+         },
+         {
+-          "lemma": "la cotización",
+-          "pos": "noun",
++          "lemma": "contratar",
++          "pos": "verb",
+           "cefr": "B1",
+-          "gloss": "Social Security contribution"
++          "gloss": "to hire, to take on"
+         }
+       ],
+       "targetGrammar": [
+-        "verbos-aportacion-retencion-nomina"
++        "pasiva-refleja"
+       ],
+       "comprehensionQuestions": [
+         {
+-          "question": "¿Cómo se llama el recibo mensual oficial donde se detallan el sueldo bruto, las cotizaciones a la Seguridad Social, las retenciones de IRPF y el sueldo neto de un trabajador?",
++          "question": "When must a company register a new worker with the Social Security, according to the text?",
+           "options": [
+-            "La nómina",
+-            "La letra del tesoro",
+-            "La factura de la luz",
+-            "El certificado de empadronamiento"
++            "Antes de su primer día de trabajo.",
++            "Después de su primer mes de trabajo.",
++            "Cuando el trabajador hace la declaración de la renta."
+           ],
+-          "correctIndex": 0
++          "correctIndex": 0,
++          "explanation": "The second paragraph says the company must register the worker before the first day of work."
+         },
+         {
+-          "question": "¿Qué es el salario neto (o líquido a percibir) de una nómina?",
++          "question": "Which two amounts are deducted on the payslip, according to the text?",
+           "options": [
+-            "La cantidad final de dinero que recibe realmente el trabajador tras descontar impuestos (IRPF) y cotizaciones a la Seguridad Social",
+-            "El sueldo antes de aplicar ningún descuento legal",
+-            "La multa por llegar tarde al trabajo",
+-            "El impuesto que paga el ayuntamiento por las basuras"
++            "La cotización del trabajador y el IRPF.",
++            "La cotización de la empresa y el IVA.",
++            "El salario neto y el IRPF."
+           ],
+-          "correctIndex": 0
++          "correctIndex": 0,
++          "explanation": "The fourth paragraph names the worker's contribution and the income tax withheld."
+         },
+         {
+-          "question": "¿Qué documento oficial expedido por la Seguridad Social recoge de forma cronológica todas las empresas y el total de días en los que una persona ha trabajado y cotizado en España?",
++          "question": "What is the net salary, according to the text?",
+           "options": [
+-            "El carné por puntos",
+-            "El Informe de Vida Laboral",
+-            "La partida de bautismo",
+-            "El libro de familia"
++            "El dinero que el trabajador recibe de verdad.",
++            "El sueldo completo, antes de pagar nada.",
++            "La cotización que paga la empresa."
+           ],
+-          "correctIndex": 1
++          "correctIndex": 0,
++          "explanation": "The last paragraph says the net salary is the money the worker really gets in the bank."
+         }
+       ]
+     }
+diff --git a/content/es-es/stories/world/b1/b1-empleo-03-contrastecuentapropiacuentaajena.json b/content/es-es/stories/world/b1/b1-empleo-03-contrastecuentapropiacuentaajena.json
+index 3d60d2b4..40aa8319 100644
+--- a/content/es-es/stories/world/b1/b1-empleo-03-contrastecuentapropiacuentaajena.json
++++ b/content/es-es/stories/world/b1/b1-empleo-03-contrastecuentapropiacuentaajena.json
+@@ -1,45 +1,45 @@
+ {
+   "id": "story.b1.empleo.03",
+-  "title": "Emprender y trabajar por cuenta propia en España",
++  "title": "Autónomos y cooperativas",
+   "level": "B1",
+   "lesson": 3,
+   "order": 3,
+   "type": "world",
+   "estimatedMinutes": 5,
+-  "summary": "Distinguir entre trabajador asalariado (por cuenta ajena) y trabajador autónomo (por cuenta propia) y conocer las obligaciones del régimen RETA y Hacienda.",
++  "summary": "Working for yourself in Spain: the autónomo's registration, monthly payment and taxes, and cooperatives owned by their workers.",
+   "characters": [],
+   "location": "España",
+   "grammar": [
+-    "contraste-cuenta-propia-cuenta-ajena"
++    "contrast-concession-connectors"
+   ],
+   "vocabularyTopics": [
+     "Mercado Laboral y Seguridad Social",
+-    "Trabajadores autónomos, emprendimiento y cooperativas"
++    "Working for yourself: the self-employed and cooperatives"
+   ],
+   "paragraphs": [
+     {
+       "type": "narration",
+-      "text": "El artículo 38 de la Constitución Española reconoce la libertad de empresa en el marco de la economía de mercado. En España existen más de tres millones de personas que desarrollan su actividad económica o profesional de manera independiente sin depender del contrato laboral de un jefe: son los «trabajadores autónomos» o trabajadores por cuenta propia."
++      "text": "La mayoría de las personas en España trabaja por cuenta ajena: tienen un contrato con una empresa y reciben una nómina cada mes. Sin embargo, muchas personas trabajan por cuenta propia. Son los autónomos. Un taxista, el dueño de una tienda pequeña o una profesora de idiomas sin empresa pueden ser autónomos."
+     },
+     {
+       "type": "narration",
+-      "text": "Son trabajadores autónomos desde el propietario de un pequeño comercio de barrio, un taxista, un fontanero o un hostelero hasta los profesionales liberales como abogados, arquitectos, diseñadores gráficos, traductores o médicos con consulta propia. Para empezar a trabajar como autónomo en España es obligatorio realizar dos trámites simultáneos y gratuitos: darse de alta en el Censo de Empresarios y Profesionales de la Agencia Tributaria (Hacienda) y darse de alta en el Régimen Especial de Trabajadores Autónomos (RETA) de la Seguridad Social."
++      "text": "Un autónomo no tiene jefe y decide su horario. No obstante, también tiene más trabajo con los papeles. Antes de empezar, tiene que darse de alta en Hacienda y en la Seguridad Social. En la Seguridad Social, los autónomos están en el RETA, la parte del sistema para los trabajadores por cuenta propia."
+     },
+     {
+       "type": "narration",
+-      "text": "A diferencia de los asalariados, el trabajador autónomo abona mensualmente su propia cuota de cotización a la Seguridad Social —calculada en función de sus ingresos o rendimientos netos reales y con una «tarifa plana» reducida durante el primer año para nuevos emprendedores— y emite facturas a sus clientes aplicando el Impuesto sobre el Valor Añadido (IVA), que luego declara trimestralmente ante Hacienda junto con sus pagos fraccionados de IRPF."
++      "text": "Cada mes, el autónomo paga una cuota a la Seguridad Social. Desde 2023, la cuota depende de sus ingresos: quien gana más paga una cuota más alta. Además, el autónomo hace facturas a sus clientes y presenta sus impuestos a Hacienda, sobre todo el IRPF y el IVA."
+     },
+     {
+       "type": "narration",
+-      "text": "Quienes desean constituir una empresa con personalidad jurídica propia suelen optar por crear una Sociedad de Responsabilidad Limitada (S. L.) o una Sociedad Anónima (S. A.), inscribiéndola en el Registro Mercantil mediante escritura ante notario. Para agilizar estos trámites existen los Puntos de Atención al Emprendedor (PAE), que permiten constituir empresas por vía telemática en pocos días."
++      "text": "Aunque trabaja solo, el autónomo también está protegido. Con sus cuotas puede cobrar una pensión cuando se jubila y puede tener una baja por enfermedad. Sin embargo, si un mes no tiene clientes, tiene que pagar la cuota igual."
+     },
+     {
+       "type": "narration",
+-      "text": "Asimismo, España cuenta con una fuerte tradición de economía social a través de las sociedades cooperativas (industriales, agrarias o de consumo), donde los propios trabajadores son socios copropietarios y gestionan democráticamente la empresa."
++      "text": "Otra forma de trabajar es la cooperativa. Una cooperativa es una empresa de sus propios trabajadores. Los trabajadores son los socios, y todos juntos toman las decisiones importantes. En España hay cooperativas en el campo, en la industria y en las tiendas. Según muchos expertos, el grupo Mondragón, en el País Vasco, es uno de los grupos de cooperativas más conocidos del mundo."
+     }
+   ],
+   "narration": {
+-    "durationSeconds": 124.3,
++    "durationSeconds": 105.5,
+     "pacing": {
+       "speedMultiplier": 1.0,
+       "rate_str": "+0%",
+@@ -57,7 +57,7 @@
+       {
+         "paraIndex": 0,
+         "startTime": 0.0,
+-        "endTime": 23.5,
++        "endTime": 21.5,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -65,8 +65,8 @@
+       },
+       {
+         "paraIndex": 1,
+-        "startTime": 23.5,
+-        "endTime": 57.5,
++        "startTime": 21.5,
++        "endTime": 43.4,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -74,8 +74,8 @@
+       },
+       {
+         "paraIndex": 2,
+-        "startTime": 57.5,
+-        "endTime": 86.5,
++        "startTime": 43.4,
++        "endTime": 63.3,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -83,8 +83,8 @@
+       },
+       {
+         "paraIndex": 3,
+-        "startTime": 86.5,
+-        "endTime": 110.4,
++        "startTime": 63.3,
++        "endTime": 79.4,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -92,8 +92,8 @@
+       },
+       {
+         "paraIndex": 4,
+-        "startTime": 110.4,
+-        "endTime": 124.3,
++        "startTime": 79.4,
++        "endTime": 105.5,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -103,57 +103,57 @@
+     "pedagogical": {
+       "keyVocabulary": [
+         {
+-          "lemma": "el trabajador autónomo",
+-          "pos": "noun",
++          "lemma": "por cuenta ajena",
++          "pos": "expression",
+           "cefr": "B1",
+-          "gloss": "self-employed worker / freelancer"
++          "gloss": "for an employer (as an employee)"
+         },
+         {
+           "lemma": "por cuenta propia",
+-          "pos": "adverb",
++          "pos": "expression",
+           "cefr": "B1",
+-          "gloss": "self-employed / on one's own account"
++          "gloss": "for oneself (self-employed)"
+         },
+         {
+-          "lemma": "el RETA",
++          "lemma": "la cuota",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "Special Scheme for Self-Employed Workers (Social Security)"
++          "gloss": "monthly payment, fee"
+         }
+       ],
+       "targetGrammar": [
+-        "contraste-cuenta-propia-cuenta-ajena"
++        "contrast-concession-connectors"
+       ],
+       "comprehensionQuestions": [
+         {
+-          "question": "¿Cómo se llama en España a la persona que realiza una actividad económica o profesional de forma habitual, personal y directa por cuenta propia, sin estar sujeta a un contrato de trabajo con un jefe?",
++          "question": "Where must a self-employed worker register before starting, according to the text?",
+           "options": [
+-            "Pensionista pasivo",
+-            "Trabajador por cuenta ajena",
+-            "Funcionario interino",
+-            "Trabajador autónomo (o por cuenta propia)"
++            "En Hacienda y en la Seguridad Social.",
++            "En el ayuntamiento y en una cooperativa.",
++            "En una empresa y en el SEPE."
+           ],
+-          "correctIndex": 3
++          "correctIndex": 0,
++          "explanation": "The second paragraph says they must register with Hacienda and with the Social Security."
+         },
+         {
+-          "question": "¿En qué dos organismos públicos debe darse de alta obligatoriamente una persona para empezar a trabajar como autónomo en España?",
++          "question": "What does the autónomo's monthly payment depend on since 2023, according to the text?",
+           "options": [
+-            "Únicamente en el club deportivo de su barrio",
+-            "En la Agencia Tributaria (Hacienda) y en el Régimen Especial de Trabajadores Autónomos (RETA) de la Seguridad Social",
+-            "En el Museo del Prado y en el Senado",
+-            "En la Dirección General de Tráfico y en AENA"
++            "De sus ingresos.",
++            "De su edad.",
++            "De sus horas de trabajo."
+           ],
+-          "correctIndex": 1
++          "correctIndex": 0,
++          "explanation": "The third paragraph says the payment has depended on income since 2023."
+         },
+         {
+-          "question": "¿Qué significan las siglas mercantiles «S. L.» que acompañan al nombre de muchas pequeñas y medianas empresas españolas?",
++          "question": "Who owns a cooperative, according to the text?",
+           "options": [
+-            "Sociedad Limitada (o Sociedad de Responsabilidad Limitada)",
+-            "Servicio Local",
+-            "Sindicato Libre",
+-            "Sector Laboral"
++            "Sus propios trabajadores.",
++            "Un solo dueño.",
++            "El Gobierno."
+           ],
+-          "correctIndex": 0
++          "correctIndex": 0,
++          "explanation": "The last paragraph says a cooperative belongs to its own workers, who are its members."
+         }
+       ]
+     }
+diff --git a/content/es-es/stories/world/b1/b1-empleo-04-condicionalesrequisitocontributivosepe.json b/content/es-es/stories/world/b1/b1-empleo-04-condicionalesrequisitocontributivosepe.json
+index 92101307..32810eed 100644
+--- a/content/es-es/stories/world/b1/b1-empleo-04-condicionalesrequisitocontributivosepe.json
++++ b/content/es-es/stories/world/b1/b1-empleo-04-condicionalesrequisitocontributivosepe.json
+@@ -1,45 +1,45 @@
+ {
+   "id": "story.b1.empleo.04",
+-  "title": "Protección ante el desempleo, la maternidad y la vejez",
++  "title": "El paro y las pensiones",
+   "level": "B1",
+   "lesson": 4,
+   "order": 4,
+   "type": "world",
+   "estimatedMinutes": 5,
+-  "summary": "Conocer el funcionamiento del Servicio Público de Empleo Estatal (SEPE), la prestación por desempleo, los permisos de nacimiento y la pensión de jubilación (INSS).",
++  "summary": "Unemployment benefit and courses from the SEPE, retirement pensions from the INSS and the retirement age, and equal birth leave for both parents.",
+   "characters": [],
+   "location": "España",
+   "grammar": [
+-    "condicionales-requisito-contributivo-sepe"
++    "si-clauses"
+   ],
+   "vocabularyTopics": [
+     "Mercado Laboral y Seguridad Social",
+-    "El SEPE, la prestación por desempleo (el paro) y las pensiones de jubilación"
++    "Unemployment benefit and pensions"
+   ],
+   "paragraphs": [
+     {
+       "type": "narration",
+-      "text": "Cuando un trabajador pierde su empleo de forma involuntaria (por despido o finalización de su contrato temporal), el Estado español lo protege económica y formativamente a través del Servicio Público de Empleo Estatal (SEPE) —antiguamente llamado INEM— en colaboración con los servicios públicos de empleo de las diecisiete comunidades autónomas."
++      "text": "Si una persona se queda sin trabajo en España, puede pedir ayuda al SEPE, el Servicio Público de Empleo Estatal. Si ha cotizado por lo menos 360 días en los seis años anteriores, puede cobrar la prestación por desempleo. Casi todo el mundo la llama el paro."
+     },
+     {
+       "type": "narration",
+-      "text": "Si el trabajador ha cotizado a la Seguridad Social un mínimo de 360 días dentro de los seis años anteriores a la pérdida del empleo, tiene derecho a cobrar la prestación contributiva por desempleo, conocida popularmente en toda España como «el paro». Su duración depende del tiempo cotizado (desde cuatro meses hasta un máximo de dos años). Para quienes han agotado la prestación contributiva o no alcanzan el año cotizado y carecen de rentas, existen los subsidios por desempleo y el Ingreso Mínimo Vital (IMV)."
++      "text": "El SEPE no solo paga el paro. También ofrece cursos para aprender un trabajo nuevo o para mejorar en el trabajo de siempre. Además, ayuda a las personas a buscar un empleo. Las comunidades autónomas tienen también sus propios servicios de empleo."
+     },
+     {
+       "type": "narration",
+-      "text": "Por su parte, el Instituto Nacional de la Seguridad Social (INSS) reconoce y abona las prestaciones económicas por incapacidad temporal (baja médica por enfermedad o accidente), incapacidad permanente, viudedad, orfandad y nacimiento y cuidado de menor."
++      "text": "Al final de la vida laboral, las personas se jubilan y cobran una pensión de jubilación. El INSS, el Instituto Nacional de la Seguridad Social, paga estas pensiones. La edad de jubilación no es la misma para todos. En 2026, la edad normal es de 66 años y 10 meses. Si una persona ha cotizado 38 años y 3 meses o más, puede jubilarse a los 65 años."
+     },
+     {
+       "type": "narration",
+-      "text": "En España, tras la equiparación total entre hombres y mujeres para fomentar la corresponsabilidad familiar, el permiso por nacimiento y cuidado de menor (antiguas bajas de maternidad y paternidad) tiene una duración igual e intransferible de dieciséis semanas (16 semanas) remuneradas al cien por cien de la base reguladora para cada uno de los dos progenitores."
++      "text": "La edad de jubilación sube poco a poco. Desde 2027, la edad normal será de 67 años. Si una persona ha cotizado 38 años y 6 meses o más, podrá jubilarse a los 65 años."
+     },
+     {
+       "type": "narration",
+-      "text": "Al final de la vida activa, el trabajador accede a la pensión pública de jubilación. En España, la edad ordinaria de jubilación se sitúa entre los sesenta y cinco años (65 años, para quienes cuentan con largas carreras de cotización de más de 38 años) y los sesenta y siete años (67 años), requiriéndose un mínimo de quince años cotizados para acceder a la pensión contributiva."
++      "text": "La Seguridad Social también paga el permiso por nacimiento. Cuando nace un hijo, los dos padres tienen un permiso igual, y cada uno cobra durante su permiso. El permiso es de cada uno: si uno de los padres no lo usa, no puede dárselo al otro. Según el Gobierno, así los dos padres cuidan juntos a sus hijos."
+     }
+   ],
+   "narration": {
+-    "durationSeconds": 123.0,
++    "durationSeconds": 103.4,
+     "pacing": {
+       "speedMultiplier": 1.0,
+       "rate_str": "+0%",
+@@ -57,7 +57,7 @@
+       {
+         "paraIndex": 0,
+         "startTime": 0.0,
+-        "endTime": 21.0,
++        "endTime": 19.4,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -65,8 +65,8 @@
+       },
+       {
+         "paraIndex": 1,
+-        "startTime": 21.0,
+-        "endTime": 56.7,
++        "startTime": 19.4,
++        "endTime": 36.8,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -74,8 +74,8 @@
+       },
+       {
+         "paraIndex": 2,
+-        "startTime": 56.7,
+-        "endTime": 71.8,
++        "startTime": 36.8,
++        "endTime": 64.9,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -83,8 +83,8 @@
+       },
+       {
+         "paraIndex": 3,
+-        "startTime": 71.8,
+-        "endTime": 95.3,
++        "startTime": 64.9,
++        "endTime": 79.4,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -92,8 +92,8 @@
+       },
+       {
+         "paraIndex": 4,
+-        "startTime": 95.3,
+-        "endTime": 123.0,
++        "startTime": 79.4,
++        "endTime": 103.4,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -103,57 +103,57 @@
+     "pedagogical": {
+       "keyVocabulary": [
+         {
+-          "lemma": "el SEPE",
+-          "pos": "noun",
++          "lemma": "quedarse sin trabajo",
++          "pos": "expression",
+           "cefr": "B1",
+-          "gloss": "Public State Employment Service (Servicio Público de Empleo Estatal)"
++          "gloss": "to lose one's job"
+         },
+         {
+-          "lemma": "el paro",
+-          "pos": "noun",
++          "lemma": "anterior",
++          "pos": "adjective",
+           "cefr": "B1",
+-          "gloss": "unemployment / unemployment benefit (colloquial and standard)"
++          "gloss": "previous"
+         },
+         {
+-          "lemma": "la prestación por desempleo",
+-          "pos": "noun",
++          "lemma": "jubilarse",
++          "pos": "verb",
+           "cefr": "B1",
+-          "gloss": "unemployment benefit"
++          "gloss": "to retire"
+         }
+       ],
+       "targetGrammar": [
+-        "condicionales-requisito-contributivo-sepe"
++        "si-clauses"
+       ],
+       "comprehensionQuestions": [
+         {
+-          "question": "¿Qué organismo público gestiona en España las prestaciones por desempleo (el «paro») y la orientación laboral a nivel estatal?",
++          "question": "How many days of contributions does a person need to receive unemployment benefit, according to the text?",
+           "options": [
+-            "El Instituto Geográfico Nacional (IGN)",
+-            "La Dirección General de Tráfico (DGT)",
+-            "La Agencia Estatal de Meteorología (AEMET)",
+-            "El Servicio Público de Empleo Estatal (SEPE)"
++            "Por lo menos 360 días en los seis años anteriores.",
++            "Por lo menos 360 días en los dos años anteriores.",
++            "Por lo menos 30 días en los seis años anteriores."
+           ],
+-          "correctIndex": 3
++          "correctIndex": 0,
++          "explanation": "The first paragraph gives at least 360 days in the previous six years."
+         },
+         {
+-          "question": "¿Cuántas semanas de permiso retribuido al cien por cien corresponden por ley en España a cada progenitor (tanto a la madre como al otro progenitor) por el nacimiento o adopción de un hijo?",
++          "question": "Who pays retirement pensions, according to the text?",
+           "options": [
+-            "52 semanas solo para el abuelo",
+-            "16 semanas para cada progenitor",
+-            "2 semanas para el padre y 8 para la madre",
+-            "1 sola semana sin sueldo"
++            "El INSS.",
++            "El SEPE.",
++            "Hacienda."
+           ],
+-          "correctIndex": 1
++          "correctIndex": 0,
++          "explanation": "The third paragraph says the INSS pays retirement pensions."
+         },
+         {
+-          "question": "¿En torno a qué edades se sitúa la edad legal ordinaria de jubilación en España según los años cotizados?",
++          "question": "What is the normal retirement age from 2027, according to the text?",
+           "options": [
+-            "A los 45 años para todos los sectores",
+-            "A los 50 años exactamente",
+-            "A los 80 años obligatoriamente",
+-            "Entre los 65 y los 67 años"
++            "67 años.",
++            "66 años y 10 meses.",
++            "65 años."
+           ],
+-          "correctIndex": 3
++          "correctIndex": 0,
++          "explanation": "The fourth paragraph says the normal age will be 67 from 2027."
+         }
+       ]
+     }
+diff --git a/content/es-es/stories/world/b1/b1-empleo-05-obligacionempresarialprevencionriesgos.json b/content/es-es/stories/world/b1/b1-empleo-05-obligacionempresarialprevencionriesgos.json
+index 6381d36b..bb643043 100644
+--- a/content/es-es/stories/world/b1/b1-empleo-05-obligacionempresarialprevencionriesgos.json
++++ b/content/es-es/stories/world/b1/b1-empleo-05-obligacionempresarialprevencionriesgos.json
+@@ -1,45 +1,45 @@
+ {
+   "id": "story.b1.empleo.05",
+-  "title": "Salud en el trabajo y diálogo social",
++  "title": "La seguridad en el trabajo y los representantes",
+   "level": "B1",
+   "lesson": 5,
+   "order": 5,
+   "type": "world",
+   "estimatedMinutes": 5,
+-  "summary": "Conocer la Ley de Prevención de Riesgos Laborales, los representantes de los trabajadores (comités de empresa) y la función de la Inspección de Trabajo.",
++  "summary": "The 1995 law on risks at work, what companies must do, how workers elect representatives, and the Labour Inspectorate.",
+   "characters": [],
+   "location": "España",
+   "grammar": [
+-    "obligacion-empresarial-prevencion-riesgos"
++    "subjunctive-influence"
+   ],
+   "vocabularyTopics": [
+     "Mercado Laboral y Seguridad Social",
+-    "Prevención de riesgos laborales, representación sindical e Inspección de Trabajo"
++    "Safety at work and workers' representatives"
+   ],
+   "paragraphs": [
+     {
+       "type": "narration",
+-      "text": "El artículo 40.2 de la Constitución Española ordena a los poderes públicos velar por la seguridad e higiene en el trabajo. Este mandato se desarrolla en la Ley de Prevención de Riesgos Laborales de 1995, que establece que todo empresario tiene el deber legal de proteger la salud física y mental de sus trabajadores frente a los riesgos derivados de su actividad."
++      "text": "La salud y la seguridad en el trabajo también tienen su ley: la Ley de Prevención de Riesgos Laborales, de 1995. Esta ley exige que las empresas protejan la salud y la seguridad de sus trabajadores. Es una obligación de todas las empresas, grandes y pequeñas."
+     },
+     {
+       "type": "narration",
+-      "text": "En virtud de esta ley, la empresa está obligada a evaluar los riesgos de cada puesto, impartir formación preventiva gratuita dentro de la jornada laboral, ofrecer reconocimientos médicos periódicos y suministrar sin coste alguno para el empleado los Equipos de Protección Individual (EPI) necesarios, como cascos, guantes, calzado de seguridad, arneses o gafas protectoras."
++      "text": "Primero, la empresa tiene que estudiar los riesgos de cada puesto de trabajo. Por ejemplo, en una obra hay riesgo de caídas, y en una oficina puede haber problemas de espalda. Después, la ley pide que la empresa dé formación a los trabajadores sobre estos riesgos. La empresa también tiene que dar gratis el equipo de protección necesario: cascos, guantes o gafas."
+     },
+     {
+       "type": "narration",
+-      "text": "Dentro de las empresas, los trabajadores participan democráticamente en la defensa de sus derechos laborales y salariales mediante sus representantes elegidos cada cuatro años en las elecciones sindicales: en los centros de entre 6 y 49 trabajadores eligen a los «delegados de personal», y en las empresas de 50 o más trabajadores eligen un órgano colegiado llamado «Comité de Empresa»."
++      "text": "Los trabajadores eligen a sus representantes. En las empresas pequeñas eligen a uno o más delegados de personal. En las empresas con 50 trabajadores o más eligen un comité de empresa. Los representantes hablan con la empresa sobre los sueldos, los horarios y la seguridad. Muchas veces piden que la empresa mejore las condiciones de trabajo."
+     },
+     {
+       "type": "narration",
+-      "text": "A nivel nacional, el diálogo social tripartito reúne al Gobierno de España, a los sindicatos más representativos —como Comisiones Obreras (CC. OO.) y la Unión General de Trabajadores (UGT)— y a las organizaciones empresariales —la Confederación Española de Organizaciones Empresariales (CEOE) y la Confederación Española de la Pequeña y Mediana Empresa (CEPYME)— para acordar subidas salariales, reformas de pensiones y planes de empleo."
++      "text": "La Inspección de Trabajo y Seguridad Social comprueba que las empresas cumplen la ley. Visita las empresas y estudia los contratos, los horarios y la seguridad. Si una empresa no cumple la ley, la Inspección le puede poner una multa."
+     },
+     {
+       "type": "narration",
+-      "text": "Finalmente, para vigilar el cumplimiento estricto de las leyes laborales, perseguir el empleo sumergido o sin contrato y sancionar los abusos o accidentes por falta de medidas de seguridad, existe un cuerpo público especializado dependiente del Ministerio de Trabajo y Economía Social: la Inspección de Trabajo y Seguridad Social, ante la cual cualquier ciudadano puede presentar una denuncia confidencial."
++      "text": "Cualquier trabajador puede avisar a la Inspección de Trabajo si ve un problema en su empresa. Por ejemplo, si la empresa no da de alta a un trabajador o no da el equipo de protección. Así, la ley no se queda solo en el papel."
+     }
+   ],
+   "narration": {
+-    "durationSeconds": 125.2,
++    "durationSeconds": 103.1,
+     "pacing": {
+       "speedMultiplier": 1.0,
+       "rate_str": "+0%",
+@@ -57,7 +57,7 @@
+       {
+         "paraIndex": 0,
+         "startTime": 0.0,
+-        "endTime": 26.0,
++        "endTime": 19.0,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -65,8 +65,8 @@
+       },
+       {
+         "paraIndex": 1,
+-        "startTime": 26.0,
+-        "endTime": 48.7,
++        "startTime": 19.0,
++        "endTime": 44.7,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -74,8 +74,8 @@
+       },
+       {
+         "paraIndex": 2,
+-        "startTime": 48.7,
+-        "endTime": 73.9,
++        "startTime": 44.7,
++        "endTime": 67.9,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -83,8 +83,8 @@
+       },
+       {
+         "paraIndex": 3,
+-        "startTime": 73.9,
+-        "endTime": 100.4,
++        "startTime": 67.9,
++        "endTime": 84.5,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -92,8 +92,8 @@
+       },
+       {
+         "paraIndex": 4,
+-        "startTime": 100.4,
+-        "endTime": 125.2,
++        "startTime": 84.5,
++        "endTime": 103.1,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -103,57 +103,57 @@
+     "pedagogical": {
+       "keyVocabulary": [
+         {
+-          "lemma": "la prevención de riesgos laborales",
++          "lemma": "la Ley de Prevención de Riesgos Laborales",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "occupational risk prevention / workplace health and safety"
++          "gloss": "Occupational Risk Prevention Act (1995)"
+         },
+         {
+-          "lemma": "el Equipo de Protección Individual",
++          "lemma": "la formación",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "Personal Protective Equipment (PPE / EPI)"
++          "gloss": "training"
+         },
+         {
+-          "lemma": "el Comité de Empresa",
++          "lemma": "el equipo de protección",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "Works Council (in companies with 50+ employees)"
++          "gloss": "protective equipment"
+         }
+       ],
+       "targetGrammar": [
+-        "obligacion-empresarial-prevencion-riesgos"
++        "subjunctive-influence"
+       ],
+       "comprehensionQuestions": [
+         {
+-          "question": "¿Quién tiene la obligación legal de proporcionar gratuitamente a los trabajadores los Equipos de Protección Individual (casco, guantes, botas de seguridad) necesarios para su trabajo?",
++          "question": "What must a company do first, according to the text?",
+           "options": [
+-            "La empresa o el empresario que los contrata",
+-            "El propio trabajador pagándolo de su sueldo neto",
+-            "La Cruz Roja Española",
+-            "El ayuntamiento de la localidad"
++            "Estudiar los riesgos de cada puesto de trabajo.",
++            "Elegir a los delegados de personal.",
++            "Visitar la Inspección de Trabajo."
+           ],
+-          "correctIndex": 0
++          "correctIndex": 0,
++          "explanation": "The second paragraph says the company must first look at the risks of each job."
+         },
+         {
+-          "question": "¿Cómo se llama el órgano representativo elegido por los trabajadores en las empresas españolas que tienen 50 o más empleados?",
++          "question": "When do workers elect a works council, according to the text?",
+           "options": [
+-            "La Junta de Propietarios",
+-            "El Consejo Escolar",
+-            "El Senado Provincial",
+-            "El Comité de Empresa"
++            "En las empresas con 50 trabajadores o más.",
++            "En las empresas con menos de 50 trabajadores.",
++            "En todas las empresas, grandes y pequeñas."
+           ],
+-          "correctIndex": 3
++          "correctIndex": 0,
++          "explanation": "The third paragraph says a works council is elected in companies with 50 or more workers."
+         },
+         {
+-          "question": "¿Qué organismo público vigila que las empresas cumplan las leyes laborales, den de alta a sus empleados en la Seguridad Social y respeten la seguridad en el trabajo?",
++          "question": "What can the Labour Inspectorate do if a company does not comply with the law, according to the text?",
+           "options": [
+-            "El Instituto Cervantes",
+-            "La Sociedad Estatal de Loterías",
+-            "La Inspección de Trabajo y Seguridad Social",
+-            "Patrimonio Nacional"
++            "Le puede poner una multa.",
++            "Le puede cambiar el comité de empresa.",
++            "Le puede dar el equipo de protección."
+           ],
+-          "correctIndex": 2
++          "correctIndex": 0,
++          "explanation": "The fourth paragraph says the Inspectorate can fine the company."
+         }
+       ]
+     }
+diff --git a/content/es-es/vocabulary/b1/b1-empleo-01-voc.json b/content/es-es/vocabulary/b1/b1-empleo-01-voc.json
+index 2d90ed38..629a26c0 100644
+--- a/content/es-es/vocabulary/b1/b1-empleo-01-voc.json
++++ b/content/es-es/vocabulary/b1/b1-empleo-01-voc.json
+@@ -1,48 +1,58 @@
+ {
+   "id": "vocab.b1.empleo.01",
+   "lesson": "b1-empleo-01",
+-  "title": "El Estatuto de los Trabajadores, los contratos y la jornada laboral",
++  "title": "Labour law and the employment contract",
+   "theme": "Mercado Laboral y Seguridad Social",
+   "words": [
+     {
+       "lemma": "el Estatuto de los Trabajadores",
+       "pos": "noun",
+-      "translation": "Workers' Statute (Spanish labor law)"
++      "translation": "Workers' Statute (Spain's main labour law)"
+     },
+     {
+-      "lemma": "el contrato indefinido",
++      "lemma": "el trabajador",
+       "pos": "noun",
+-      "translation": "permanent employment contract"
++      "translation": "worker"
+     },
+     {
+-      "lemma": "el Salario Mínimo Interprofesional",
++      "lemma": "el contrato indefinido",
+       "pos": "noun",
+-      "translation": "National Minimum Wage (SMI)"
++      "translation": "permanent contract"
+     },
+     {
+-      "lemma": "la jornada laboral",
++      "lemma": "el contrato temporal",
+       "pos": "noun",
+-      "translation": "working hours / workday"
++      "translation": "temporary contract"
+     },
+     {
+-      "lemma": "las vacaciones retribuidas",
+-      "pos": "noun",
+-      "translation": "paid holidays / paid annual leave"
++      "lemma": "fijo discontinuo",
++      "pos": "adjective",
++      "translation": "permanent but seasonal (of a worker or contract)"
+     },
+     {
+-      "lemma": "la paga extraordinaria",
++      "lemma": "la temporada",
+       "pos": "noun",
+-      "translation": "bonus / extra salary payment (summer and Christmas)"
++      "translation": "season"
+     },
+     {
+-      "lemma": "el convenio colectivo",
++      "lemma": "la reforma laboral",
+       "pos": "noun",
+-      "translation": "collective bargaining agreement"
++      "translation": "labour reform"
+     },
+     {
+-      "lemma": "el trabajador por cuenta ajena",
++      "lemma": "la jornada laboral",
+       "pos": "noun",
+-      "translation": "salaried employee (working for an employer)"
++      "translation": "working hours, working week"
++    },
++    {
++      "lemma": "como máximo",
++      "pos": "expression",
++      "translation": "at most"
++    },
++    {
++      "lemma": "sustituir",
++      "pos": "verb",
++      "translation": "to replace, to stand in for"
+     }
+   ]
+ }
+diff --git a/content/es-es/vocabulary/b1/b1-empleo-02-voc.json b/content/es-es/vocabulary/b1/b1-empleo-02-voc.json
+index e8ef8970..5af9d547 100644
+--- a/content/es-es/vocabulary/b1/b1-empleo-02-voc.json
++++ b/content/es-es/vocabulary/b1/b1-empleo-02-voc.json
+@@ -1,48 +1,53 @@
+ {
+   "id": "vocab.b1.empleo.02",
+   "lesson": "b1-empleo-02",
+-  "title": "La Seguridad Social, las cotizaciones y la nómina",
++  "title": "Social Security and the payslip",
+   "theme": "Mercado Laboral y Seguridad Social",
+   "words": [
+     {
+-      "lemma": "la Seguridad Social",
++      "lemma": "la nómina",
+       "pos": "noun",
+-      "translation": "Social Security system"
++      "translation": "payslip"
+     },
+     {
+-      "lemma": "la nómina",
+-      "pos": "noun",
+-      "translation": "payslip / monthly payroll statement"
++      "lemma": "dar de alta",
++      "pos": "expression",
++      "translation": "to register (a worker) with the Social Security"
+     },
+     {
+-      "lemma": "la cotización",
+-      "pos": "noun",
+-      "translation": "Social Security contribution"
++      "lemma": "contratar",
++      "pos": "verb",
++      "translation": "to hire, to take on"
+     },
+     {
+-      "lemma": "el salario bruto",
+-      "pos": "noun",
+-      "translation": "gross salary (before taxes and contributions)"
++      "lemma": "bruto",
++      "pos": "adjective",
++      "translation": "gross (before deductions)"
+     },
+     {
+-      "lemma": "el salario neto",
+-      "pos": "noun",
+-      "translation": "net salary / take-home pay"
++      "lemma": "neto",
++      "pos": "adjective",
++      "translation": "net (after deductions)"
+     },
+     {
+-      "lemma": "la vida laboral",
+-      "pos": "noun",
+-      "translation": "official employment history report (Informe de Vida Laboral)"
++      "lemma": "descontar",
++      "pos": "verb",
++      "translation": "to deduct"
++    },
++    {
++      "lemma": "retener",
++      "pos": "verb",
++      "translation": "to withhold"
+     },
+     {
+-      "lemma": "el alta en la Seguridad Social",
++      "lemma": "la baja por enfermedad",
+       "pos": "noun",
+-      "translation": "registration as an active contributor in Social Security"
++      "translation": "sick leave"
+     },
+     {
+-      "lemma": "la Tesorería General de la Seguridad Social",
++      "lemma": "la cantidad",
+       "pos": "noun",
+-      "translation": "General Treasury of Social Security (TGSS)"
++      "translation": "amount"
+     }
+   ]
+ }
+diff --git a/content/es-es/vocabulary/b1/b1-empleo-03-voc.json b/content/es-es/vocabulary/b1/b1-empleo-03-voc.json
+index 7d6b4d79..426bf9ab 100644
+--- a/content/es-es/vocabulary/b1/b1-empleo-03-voc.json
++++ b/content/es-es/vocabulary/b1/b1-empleo-03-voc.json
+@@ -1,48 +1,53 @@
+ {
+   "id": "vocab.b1.empleo.03",
+   "lesson": "b1-empleo-03",
+-  "title": "Trabajadores autónomos, emprendimiento y cooperativas",
++  "title": "Working for yourself: the self-employed and cooperatives",
+   "theme": "Mercado Laboral y Seguridad Social",
+   "words": [
+     {
+-      "lemma": "el trabajador autónomo",
+-      "pos": "noun",
+-      "translation": "self-employed worker / freelancer"
++      "lemma": "por cuenta ajena",
++      "pos": "expression",
++      "translation": "for an employer (as an employee)"
+     },
+     {
+       "lemma": "por cuenta propia",
+-      "pos": "adverb",
+-      "translation": "self-employed / on one's own account"
++      "pos": "expression",
++      "translation": "for oneself (self-employed)"
+     },
+     {
+-      "lemma": "el RETA",
++      "lemma": "la cuota",
+       "pos": "noun",
+-      "translation": "Special Scheme for Self-Employed Workers (Social Security)"
++      "translation": "monthly payment, fee"
+     },
+     {
+-      "lemma": "la factura",
++      "lemma": "los ingresos",
+       "pos": "noun",
+-      "translation": "invoice"
++      "translation": "income"
+     },
+     {
+-      "lemma": "la Sociedad Limitada",
++      "lemma": "la cooperativa",
+       "pos": "noun",
+-      "translation": "Limited Liability Company (S.L.)"
++      "translation": "cooperative"
+     },
+     {
+-      "lemma": "la pyme",
++      "lemma": "el socio",
+       "pos": "noun",
+-      "translation": "small and medium-sized enterprise (SME)"
++      "translation": "member, partner"
+     },
+     {
+-      "lemma": "la cooperativa",
++      "lemma": "el dueño",
+       "pos": "noun",
+-      "translation": "cooperative society"
++      "translation": "owner"
+     },
+     {
+-      "lemma": "el emprendedor",
++      "lemma": "el horario",
+       "pos": "noun",
+-      "translation": "entrepreneur"
++      "translation": "working hours, timetable"
++    },
++    {
++      "lemma": "depender de",
++      "pos": "verb",
++      "translation": "to depend on"
+     }
+   ]
+ }
+diff --git a/content/es-es/vocabulary/b1/b1-empleo-04-voc.json b/content/es-es/vocabulary/b1/b1-empleo-04-voc.json
+index 489c269c..c56cf6ea 100644
+--- a/content/es-es/vocabulary/b1/b1-empleo-04-voc.json
++++ b/content/es-es/vocabulary/b1/b1-empleo-04-voc.json
+@@ -1,48 +1,48 @@
+ {
+   "id": "vocab.b1.empleo.04",
+   "lesson": "b1-empleo-04",
+-  "title": "El SEPE, la prestación por desempleo (el paro) y las pensiones de jubilación",
++  "title": "Unemployment benefit and pensions",
+   "theme": "Mercado Laboral y Seguridad Social",
+   "words": [
+     {
+-      "lemma": "el SEPE",
+-      "pos": "noun",
+-      "translation": "Public State Employment Service (Servicio Público de Empleo Estatal)"
++      "lemma": "quedarse sin trabajo",
++      "pos": "expression",
++      "translation": "to lose one's job"
+     },
+     {
+-      "lemma": "el paro",
+-      "pos": "noun",
+-      "translation": "unemployment / unemployment benefit (colloquial and standard)"
++      "lemma": "anterior",
++      "pos": "adjective",
++      "translation": "previous"
+     },
+     {
+-      "lemma": "la prestación por desempleo",
+-      "pos": "noun",
+-      "translation": "unemployment benefit"
++      "lemma": "jubilarse",
++      "pos": "verb",
++      "translation": "to retire"
+     },
+     {
+-      "lemma": "la pensión de jubilación",
++      "lemma": "la jubilación",
+       "pos": "noun",
+-      "translation": "retirement pension"
++      "translation": "retirement"
+     },
+     {
+-      "lemma": "la baja médica",
++      "lemma": "la pensión de jubilación",
+       "pos": "noun",
+-      "translation": "sick leave (incapacidad temporal)"
++      "translation": "retirement pension"
+     },
+     {
+       "lemma": "el permiso por nacimiento",
+       "pos": "noun",
+-      "translation": "maternity / paternity parental leave (16 weeks each)"
++      "translation": "birth leave (for each parent)"
+     },
+     {
+-      "lemma": "el Ingreso Mínimo Vital",
+-      "pos": "noun",
+-      "translation": "Minimum Vital Income (IMV anti-poverty benefit)"
++      "lemma": "nacer",
++      "pos": "verb",
++      "translation": "to be born"
+     },
+     {
+-      "lemma": "el INSS",
+-      "pos": "noun",
+-      "translation": "National Institute of Social Security"
++      "lemma": "ofrecer",
++      "pos": "verb",
++      "translation": "to offer"
+     }
+   ]
+ }
+diff --git a/content/es-es/vocabulary/b1/b1-empleo-05-voc.json b/content/es-es/vocabulary/b1/b1-empleo-05-voc.json
+index c01db8b3..afc529ce 100644
+--- a/content/es-es/vocabulary/b1/b1-empleo-05-voc.json
++++ b/content/es-es/vocabulary/b1/b1-empleo-05-voc.json
+@@ -1,48 +1,53 @@
+ {
+   "id": "vocab.b1.empleo.05",
+   "lesson": "b1-empleo-05",
+-  "title": "Prevención de riesgos laborales, representación sindical e Inspección de Trabajo",
++  "title": "Safety at work and workers' representatives",
+   "theme": "Mercado Laboral y Seguridad Social",
+   "words": [
+     {
+-      "lemma": "la prevención de riesgos laborales",
++      "lemma": "la Ley de Prevención de Riesgos Laborales",
+       "pos": "noun",
+-      "translation": "occupational risk prevention / workplace health and safety"
++      "translation": "Occupational Risk Prevention Act (1995)"
+     },
+     {
+-      "lemma": "el Equipo de Protección Individual",
++      "lemma": "la formación",
+       "pos": "noun",
+-      "translation": "Personal Protective Equipment (PPE / EPI)"
++      "translation": "training"
+     },
+     {
+-      "lemma": "el Comité de Empresa",
++      "lemma": "el equipo de protección",
+       "pos": "noun",
+-      "translation": "Works Council (in companies with 50+ employees)"
++      "translation": "protective equipment"
+     },
+     {
+-      "lemma": "el delegado de personal",
++      "lemma": "las gafas",
+       "pos": "noun",
+-      "translation": "staff representative (in companies with 6–49 employees)"
++      "translation": "glasses, goggles"
+     },
+     {
+-      "lemma": "la Inspección de Trabajo",
++      "lemma": "el delegado de personal",
+       "pos": "noun",
+-      "translation": "Labor and Social Security Inspectorate"
++      "translation": "staff representative"
+     },
+     {
+-      "lemma": "el diálogo social",
++      "lemma": "el comité de empresa",
+       "pos": "noun",
+-      "translation": "social dialogue (government, unions, employers)"
++      "translation": "works council"
+     },
+     {
+-      "lemma": "la patronal",
++      "lemma": "la Inspección de Trabajo",
+       "pos": "noun",
+-      "translation": "employers' association (CEOE / CEPYME)"
++      "translation": "Labour Inspectorate"
+     },
+     {
+-      "lemma": "el accidente laboral",
+-      "pos": "noun",
+-      "translation": "workplace / occupational accident"
++      "lemma": "cumplir",
++      "pos": "verb",
++      "translation": "to comply with, to obey (a law)"
++    },
++    {
++      "lemma": "estudiar",
++      "pos": "verb",
++      "translation": "to study, to look at closely"
+     }
+   ]
+ }

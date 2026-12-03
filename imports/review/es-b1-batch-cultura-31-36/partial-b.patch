@@ -1,0 +1,3267 @@
+diff --git a/content/es-es/exercises/b1/b1-transporte-01-ex.json b/content/es-es/exercises/b1/b1-transporte-01-ex.json
+index 0fa39450..7981546d 100644
+--- a/content/es-es/exercises/b1/b1-transporte-01-ex.json
++++ b/content/es-es/exercises/b1/b1-transporte-01-ex.json
+@@ -4,86 +4,80 @@
+     {
+       "id": "b1-transporte-01.ex01",
+       "type": "multiple-choice",
+-      "category": "vocabulary",
+-      "question": "¿Cómo se llaman los trenes de alta velocidad de RENFE en España, cuya red es la más extensa de Europa?",
++      "category": "reading",
++      "question": "Who operates the trains, according to the text?",
+       "options": [
+-        "AVE",
+-        "TGV francés",
+-        "ITV",
+-        "BOE"
++        "Renfe, una empresa pública.",
++        "ADIF, una empresa pública.",
++        "Ouigo, una empresa pública."
+       ],
+-      "correct": 0,
+-      "teaches": [
+-        "b1-transport-emergencies-vocab"
+-      ]
++      "correct": 0
+     },
+     {
+       "id": "b1-transporte-01.ex02",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Cuál es la compañía pública española tradicional encargada de operar los trenes de pasajeros (Cercanías, Media Distancia y AVE)?",
++      "question": "What changed in 2021, according to the text?",
+       "options": [
+-        "RENFE",
+-        "AENA",
+-        "AEMET",
+-        "SEPE"
++        "Renfe empezó a ofrecer viajes de alta velocidad.",
++        "Otras empresas empezaron a ofrecer viajes de alta velocidad.",
++        "ADIF empezó a ofrecer viajes de alta velocidad."
+       ],
+-      "correct": 0
++      "correct": 1
+     },
+     {
+       "id": "b1-transporte-01.ex03",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Qué organismo público español construye, mantiene y gestiona las vías del tren y las estaciones ferroviarias?",
++      "question": "Why do the people who use the *Cercanías* take them, according to the text?",
+       "options": [
+-        "ADIF (Administrador de Infraestructuras Ferroviarias)",
+-        "La Dirección General de Tráfico",
+-        "El Instituto Cervantes",
+-        "Patrimonio Nacional"
++        "Para ir de Madrid a Sevilla.",
++        "Para ir al aeropuerto.",
++        "Para ir al trabajo o a clase."
+       ],
+-      "correct": 0
++      "correct": 2
+     },
+     {
+       "id": "b1-transporte-01.ex04",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿En qué año se inauguró la primera línea del tren de alta velocidad (AVE) en España, uniendo las ciudades de Madrid y Sevilla?",
++      "category": "grammar",
++      "question": "Which sentence says \"According to ADIF, it is the longest high-speed network in Europe\"?",
+       "options": [
+-        "En 1992",
+-        "En 1812",
+-        "En 1936",
+-        "En 2020"
++        "Según ADIF, es la red de alta velocidad más larga que Europa.",
++        "Según ADIF, es la red de alta velocidad más larga de Europa.",
++        "Según ADIF, es la red de alta velocidad menos larga de Europa."
+       ],
+-      "correct": 0
++      "correct": 1,
++      "teaches": [
++        "superlatives"
++      ]
+     },
+     {
+       "id": "b1-transporte-01.ex05",
+       "type": "multiple-choice",
+-      "category": "vocabulary",
+-      "question": "¿Cómo se llaman los trenes que conectan diariamente el centro de una gran ciudad española con los pueblos y ciudades de su área metropolitana?",
++      "category": "grammar",
++      "question": "Which sentence says \"Many travellers think the train is the best way to travel\"?",
+       "options": [
+-        "Trenes de Cercanías",
+-        "Transatlánticos",
+-        "Teleféricos alpinos",
+-        "Tranvías de vapor"
++        "Muchos viajeros creen que el tren es la mejor forma de viajar.",
++        "Muchos viajeros creen que el tren es la más buena forma de viajar.",
++        "Muchos viajeros creen que el tren es la buenísima forma de viajar."
+       ],
+       "correct": 0,
+       "teaches": [
+-        "b1-transport-emergencies-vocab"
++        "superlatives"
+       ]
+     },
+     {
+       "id": "b1-transporte-01.ex06",
+       "type": "multiple-choice",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «el AVE»?",
++      "question": "What does *las Cercanías* mean?",
+       "options": [
+-        "Spanish High-Speed Train (Alta Velocidad Española)",
+-        "National Network of Spanish Railways (state train operator)",
+-        "Railway Infrastructure Administrator (tracks and stations)",
+-        "RENFE senior/disability discount card (for ages 60+)"
++        "high-speed trains",
++        "suburban trains",
++        "railway tracks"
+       ],
+-      "correct": 0,
++      "correct": 1,
+       "teaches": [
+         "b1-transport-emergencies-vocab"
+       ]
+@@ -92,14 +86,13 @@
+       "id": "b1-transporte-01.ex07",
+       "type": "multiple-choice",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «el tren de Cercanías»?",
++      "question": "Which word means \"railway track\"?",
+       "options": [
+-        "commuter train (Rodalies in Catalonia)",
+-        "RENFE senior/disability discount card (for ages 60+)",
+-        "high-speed rail",
+-        "sustainable mobility"
++        "la red",
++        "la vía",
++        "la línea"
+       ],
+-      "correct": 0,
++      "correct": 1,
+       "teaches": [
+         "b1-transport-emergencies-vocab"
+       ]
+@@ -107,21 +100,21 @@
+     {
+       "id": "b1-transporte-01.ex08",
+       "type": "fill-blank",
+-      "category": "vocabulary",
+-      "sentence": "La compañía pública española que opera los trenes de viajeros y de alta velocidad se llama ___.",
+-      "answer": "RENFE",
+-      "english": "The Spanish public company that operates passenger and high-speed trains is called [acronym].",
++      "category": "grammar",
++      "sentence": "Para muchos viajeros, el AVE es la forma ___ rápida de ir de Madrid a Sevilla.",
++      "answer": "más",
++      "english": "For many travellers, the AVE is the fastest way to get from Madrid to Seville.",
+       "teaches": [
+-        "b1-transport-emergencies-vocab"
++        "superlatives"
+       ]
+     },
+     {
+       "id": "b1-transporte-01.ex09",
+       "type": "fill-blank",
+       "category": "vocabulary",
+-      "sentence": "Las siglas ___ significan Alta Velocidad Española y designan a los trenes más rápidos del país.",
+-      "answer": "AVE",
+-      "english": "The acronym [acronym] stands for Spanish High Speed and designates the fastest trains in the country.",
++      "sentence": "ADIF ___ la red: construye y cuida las vías y las estaciones.",
++      "answer": "gestiona",
++      "english": "ADIF manages the network: it builds and looks after the tracks and the stations.",
+       "teaches": [
+         "b1-transport-emergencies-vocab"
+       ]
+@@ -131,32 +124,32 @@
+       "type": "sentence-builder",
+       "category": "grammar",
+       "tiles": [
+-        "España",
+-        "tiene",
++        "Según",
++        "ADIF,",
+         "la",
+         "red",
+-        "de",
+-        "alta",
+-        "velocidad",
++        "española",
++        "es",
++        "la",
+         "más",
+-        "extensa",
++        "larga",
+         "de",
+         "Europa."
+       ],
+       "solution": [
+-        "España",
+-        "tiene",
++        "Según",
++        "ADIF,",
+         "la",
+         "red",
+-        "de",
+-        "alta",
+-        "velocidad",
++        "española",
++        "es",
++        "la",
+         "más",
+-        "extensa",
++        "larga",
+         "de",
+         "Europa."
+       ],
+-      "english": "Spain has the largest high-speed rail network in Europe.",
++      "english": "According to ADIF, the Spanish network is the longest in Europe.",
+       "teaches": [
+         "superlatives"
+       ]
+@@ -165,8 +158,8 @@
+       "id": "b1-transporte-01.ex11",
+       "type": "dictation",
+       "category": "listening",
+-      "sentence": "RENFE opera los trenes de Cercanías y de Alta Velocidad Española en todo el país.",
+-      "english": "RENFE operates commuter trains and Spanish High-Speed trains throughout the country.",
++      "sentence": "La primera línea de alta velocidad unió Madrid y Sevilla.",
++      "english": "The first high-speed line joined Madrid and Seville.",
+       "teaches": [
+         "b1-transport-emergencies-vocab"
+       ]
+diff --git a/content/es-es/exercises/b1/b1-transporte-02-ex.json b/content/es-es/exercises/b1/b1-transporte-02-ex.json
+index 9753f0d9..883e3f58 100644
+--- a/content/es-es/exercises/b1/b1-transporte-02-ex.json
++++ b/content/es-es/exercises/b1/b1-transporte-02-ex.json
+@@ -5,25 +5,23 @@
+       "id": "b1-transporte-02.ex01",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Qué empresa de mayoría pública gestiona la red de aeropuertos de interés general en España?",
++      "question": "Who manages most of Spain's public airports, according to the text?",
+       "options": [
+-        "AENA",
+-        "RENFE",
+-        "ADIF",
+-        "ONCE"
++        "Puertos del Estado.",
++        "AENA.",
++        "ADIF."
+       ],
+-      "correct": 0
++      "correct": 1
+     },
+     {
+       "id": "b1-transporte-02.ex02",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Cuál es el aeropuerto con mayor tráfico de pasajeros de España y cómo se llama oficialmente?",
++      "question": "Who was Adolfo Suárez, according to the text?",
+       "options": [
+-        "El Aeropuerto Adolfo Suárez Madrid-Barajas",
+-        "El Aeropuerto de Salamanca",
+-        "El Aeropuerto de Burgos",
+-        "El Aeropuerto de Huesca"
++        "Un presidente del Gobierno de la Transición.",
++        "Un presidente de la Generalitat de la Transición.",
++        "Un director de AENA de la Transición."
+       ],
+       "correct": 0
+     },
+@@ -31,51 +29,53 @@
+       "id": "b1-transporte-02.ex03",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Qué porcentaje de descuento estatal en los billetes de avión y barco hacia el resto de España tienen por ley los residentes en Canarias, Baleares, Ceuta y Melilla?",
++      "question": "Which are among the biggest ports, according to the text?",
+       "options": [
+-        "Un descuento del 75 %",
+-        "Un descuento del 5 %",
+-        "Ningún descuento",
+-        "Solo un 1 % en invierno"
++        "Bilbao, Valencia y Barcelona.",
++        "Algeciras, Valencia y Barcelona.",
++        "Algeciras, Bilbao y Barcelona."
+       ],
+-      "correct": 0
++      "correct": 1
+     },
+     {
+       "id": "b1-transporte-02.ex04",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Qué aeropuerto ocupa el segundo lugar de España en volumen de tráfico, después del Aeropuerto Adolfo Suárez Madrid-Barajas?",
++      "category": "grammar",
++      "question": "Which sentence says \"The public airports are managed by AENA\"?",
+       "options": [
+-        "El Aeropuerto Josep Tarradellas Barcelona-El Prat",
+-        "El Aeropuerto de Salamanca",
+-        "El Aeropuerto de Burgos",
+-        "El Aeropuerto de Huesca"
++        "Los aeropuertos públicos se gestiona desde AENA.",
++        "Los aeropuertos públicos gestionan desde AENA.",
++        "Los aeropuertos públicos se gestionan desde AENA."
+       ],
+-      "correct": 0
++      "correct": 2,
++      "teaches": [
++        "pasiva-refleja"
++      ]
+     },
+     {
+       "id": "b1-transporte-02.ex05",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Cuál de estos puertos españoles es uno de los mayores puertos de mercancías y contenedores de todo el mar Mediterráneo?",
++      "category": "grammar",
++      "question": "Which sentence says \"In Algeciras a huge number of containers are loaded\"?",
+       "options": [
+-        "El Puerto de Bahía de Algeciras",
+-        "El puerto fluvial de Aranjuez",
+-        "El puerto deportivo de Navacerrada",
+-        "El embalse de Sanabria"
++        "En Algeciras se cargan muchísimos contenedores.",
++        "En Algeciras se carga muchísimos contenedores.",
++        "En Algeciras cargan se muchísimos contenedores."
+       ],
+-      "correct": 0
++      "correct": 0,
++      "teaches": [
++        "pasiva-refleja"
++      ]
+     },
+     {
+       "id": "b1-transporte-02.ex06",
+       "type": "multiple-choice",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «AENA»?",
++      "question": "What does *el equipaje* mean?",
+       "options": [
+-        "Spanish Airports and Air Navigation (airport operator)",
+-        "State Ports agency (Ministry of Transport)",
+-        "resident travel discount (75% for islands, Ceuta, and Melilla)",
+-        "air traffic"
++        "luggage",
++        "shipping container",
++        "goods, freight"
+       ],
+       "correct": 0,
+       "teaches": [
+@@ -86,14 +86,13 @@
+       "id": "b1-transporte-02.ex07",
+       "type": "multiple-choice",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «la tarjeta de embarque»?",
++      "question": "Which word means \"to unload\"?",
+       "options": [
+-        "boarding pass",
+-        "air traffic",
+-        "heliport",
+-        "cruise ship"
++        "cargar",
++        "descargar",
++        "revisar"
+       ],
+-      "correct": 0,
++      "correct": 1,
+       "teaches": [
+         "b1-transport-emergencies-vocab"
+       ]
+@@ -101,21 +100,21 @@
+     {
+       "id": "b1-transporte-02.ex08",
+       "type": "fill-blank",
+-      "category": "vocabulary",
+-      "sentence": "La entidad encargada de gestionar los aeropuertos públicos españoles se conoce por las siglas ___.",
+-      "answer": "AENA",
+-      "english": "The entity responsible for managing Spanish public airports is known by the acronym [acronym].",
++      "category": "grammar",
++      "sentence": "Antes de subir al avión, ___ revisa el equipaje de mano.",
++      "answer": "se",
++      "english": "Before boarding the plane, hand luggage is checked.",
+       "teaches": [
+-        "b1-transport-emergencies-vocab"
++        "pasiva-refleja"
+       ]
+     },
+     {
+       "id": "b1-transporte-02.ex09",
+       "type": "fill-blank",
+       "category": "vocabulary",
+-      "sentence": "El aeropuerto con mayor número de viajeros de España es el Aeropuerto Adolfo Suárez ___-Barajas.",
+-      "answer": "Madrid",
+-      "english": "The airport with the highest number of passengers in Spain is Adolfo Suárez [city]-Barajas Airport.",
++      "sentence": "Puertos del Estado ___ los puertos públicos.",
++      "answer": "coordina",
++      "english": "Puertos del Estado coordinates the public ports.",
+       "teaches": [
+         "b1-transport-emergencies-vocab"
+       ]
+@@ -123,40 +122,36 @@
+     {
+       "id": "b1-transporte-02.ex10",
+       "type": "sentence-builder",
+-      "category": "vocabulary",
++      "category": "grammar",
+       "tiles": [
+-        "AENA",
+-        "gestiona",
+-        "la",
+-        "red",
+-        "de",
+-        "aeropuertos",
+-        "públicos",
+-        "de",
+-        "España."
++        "Por",
++        "los",
++        "puertos",
++        "se",
++        "transportan",
++        "muchas",
++        "mercancías."
+       ],
+       "solution": [
+-        "AENA",
+-        "gestiona",
+-        "la",
+-        "red",
+-        "de",
+-        "aeropuertos",
+-        "públicos",
+-        "de",
+-        "España."
++        "Por",
++        "los",
++        "puertos",
++        "se",
++        "transportan",
++        "muchas",
++        "mercancías."
+       ],
+-      "english": "AENA manages the network of public airports in Spain.",
++      "english": "A lot of goods are transported through the ports.",
+       "teaches": [
+-        "b1-transport-emergencies-vocab"
++        "pasiva-refleja"
+       ]
+     },
+     {
+       "id": "b1-transporte-02.ex11",
+       "type": "dictation",
+       "category": "listening",
+-      "sentence": "Los residentes en Canarias, Baleares, Ceuta y Melilla tienen descuento en el transporte aéreo y marítimo.",
+-      "english": "Residents of the Canary Islands, Balearic Islands, Ceuta, and Melilla receive a discount on air and sea transport.",
++      "sentence": "A las islas la gente viaja en avión o en barco.",
++      "english": "People travel to the islands by plane or by boat.",
+       "teaches": [
+         "b1-transport-emergencies-vocab"
+       ]
+diff --git a/content/es-es/exercises/b1/b1-transporte-03-ex.json b/content/es-es/exercises/b1/b1-transporte-03-ex.json
+index 60cee553..772495c4 100644
+--- a/content/es-es/exercises/b1/b1-transporte-03-ex.json
++++ b/content/es-es/exercises/b1/b1-transporte-03-ex.json
+@@ -5,12 +5,11 @@
+       "id": "b1-transporte-03.ex01",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿En qué plaza de Madrid se encuentra la famosa placa del «Kilómetro Cero», punto de origen de las seis grandes carreteras radiales de España?",
++      "question": "Where is kilometre zero, according to the text?",
+       "options": [
+-        "En la Puerta del Sol",
+-        "En la Plaza de Oriente",
+-        "En la Plaza de Castilla",
+-        "En la Glorieta de Atocha"
++        "En la Puerta del Sol de Madrid.",
++        "En la estación de tren de Madrid.",
++        "En el aeropuerto de Madrid."
+       ],
+       "correct": 0
+     },
+@@ -18,69 +17,67 @@
+       "id": "b1-transporte-03.ex02",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Cuál es el límite máximo general de velocidad permitido en España para coches turismos y motocicletas cuando circulan por autovías y autopistas?",
++      "question": "Where does the A-6 go, according to the text?",
+       "options": [
+-        "120 kilómetros por hora (120 km/h)",
+-        "160 kilómetros por hora",
+-        "80 kilómetros por hora",
+-        "No existe límite de velocidad"
++        "Hacia Irún.",
++        "Hacia Cádiz.",
++        "Hacia A Coruña."
+       ],
+-      "correct": 0
++      "correct": 2
+     },
+     {
+       "id": "b1-transporte-03.ex03",
+       "type": "multiple-choice",
+-      "category": "vocabulary",
+-      "question": "¿Qué diferencia existe en España entre una «autovía» (A-) y una «autopista de peaje» (AP-)?",
++      "category": "reading",
++      "question": "What is the difference between an *autopista* and an *autovía*, according to the text?",
+       "options": [
+-        "Las autovías son gratuitas y las autopistas tienen peaje",
+-        "Por las autovías solo pueden circular bicicletas",
+-        "Las autopistas son caminos de tierra sin asfaltar",
+-        "No hay ninguna carretera gratuita en España"
++        "Las autovías pueden tener peaje y las autopistas son gratuitas.",
++        "Las autopistas pueden tener peaje y las autovías son gratuitas.",
++        "Las autopistas y las autovías pueden tener peaje."
+       ],
+-      "correct": 0,
+-      "teaches": [
+-        "b1-transport-emergencies-vocab"
+-      ]
++      "correct": 1
+     },
+     {
+       "id": "b1-transporte-03.ex04",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿En qué asientos de un coche es obligatorio llevar abrochado el cinturón de seguridad en España?",
++      "category": "grammar",
++      "question": "Which sentence says \"The abono is a card with which you can travel all month\"?",
+       "options": [
+-        "En todos los asientos",
+-        "Solo en el asiento del conductor",
+-        "En los asientos traseros es voluntario",
+-        "Solo cuando llueve"
++        "El abono es una tarjeta con el que se puede viajar todo el mes.",
++        "El abono es una tarjeta la que se puede viajar todo el mes.",
++        "El abono es una tarjeta con la que se puede viajar todo el mes."
+       ],
+-      "correct": 0
++      "correct": 2,
++      "teaches": [
++        "relativas-preposicion-el-que"
++      ]
+     },
+     {
+       "id": "b1-transporte-03.ex05",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Cuál es la velocidad máxima permitida dentro de las ciudades españolas en las calles que tienen un único carril por sentido de circulación?",
++      "category": "grammar",
++      "question": "Which sentence says \"Kilometre zero is the point from which the roads are measured\"?",
+       "options": [
+-        "30 km/h",
+-        "100 km/h",
+-        "120 km/h",
+-        "70 km/h"
++        "Es el punto desde el que se miden las carreteras.",
++        "Es el punto desde la que se miden las carreteras.",
++        "Es el punto el que desde se miden las carreteras."
+       ],
+-      "correct": 0
++      "correct": 0,
++      "teaches": [
++        "relativas-preposicion-el-que"
++      ]
+     },
+     {
+       "id": "b1-transporte-03.ex06",
+       "type": "multiple-choice",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «el Kilómetro Cero»?",
++      "question": "What does *el abono* mean?",
+       "options": [
+-        "Kilometer Zero (origin milestone of Spain's radial roads in Puerta del Sol)",
+-        "free dual-carriageway highway (A-1, A-2, etc.)",
+-        "toll motorway (AP-)",
+-        "public transport travel pass (monthly/annual)"
++        "speed limit",
++        "monthly travel pass",
++        "lane"
+       ],
+-      "correct": 0,
++      "correct": 1,
+       "teaches": [
+         "b1-transport-emergencies-vocab"
+       ]
+@@ -89,12 +86,11 @@
+       "id": "b1-transporte-03.ex07",
+       "type": "multiple-choice",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «el límite de velocidad»?",
++      "question": "Which word means \"tram\"?",
+       "options": [
+-        "speed limit (120 km/h on highways, 90 km/h on conventional roads, 30/50 in town)",
+-        "public transport travel pass (monthly/annual)",
+-        "seatbelt (mandatory in all seats)",
+-        "DGT environmental vehicle sticker (Cero, Eco, C, B)"
++        "el tranvía",
++        "el metro",
++        "el carril"
+       ],
+       "correct": 0,
+       "teaches": [
+@@ -104,21 +100,21 @@
+     {
+       "id": "b1-transporte-03.ex08",
+       "type": "fill-blank",
+-      "category": "vocabulary",
+-      "sentence": "El origen de las seis carreteras radiales de España (el Kilómetro Cero) se encuentra en la Puerta del ___ de Madrid.",
+-      "answer": "Sol",
+-      "english": "The origin of Spain's six radial roads (Kilometer Zero) is located in the Puerta del [name] in Madrid.",
++      "category": "grammar",
++      "sentence": "Hay zonas en las ___ los coches que más contaminan no pueden entrar.",
++      "answer": "que",
++      "english": "There are zones which the cars that pollute most cannot enter.",
+       "teaches": [
+-        "b1-transport-emergencies-vocab"
++        "relativas-preposicion-el-que"
+       ]
+     },
+     {
+       "id": "b1-transporte-03.ex09",
+       "type": "fill-blank",
+       "category": "vocabulary",
+-      "sentence": "La velocidad máxima permitida para un coche turismo en las autovías y autopistas de España es de ___ km/h.",
+-      "answer": "120",
+-      "english": "The maximum speed allowed for a passenger car on dual carriageways and motorways in Spain is [number] km/h.",
++      "sentence": "En las autovías, el ___ de velocidad es de 120 kilómetros por hora.",
++      "answer": "límite",
++      "english": "On dual carriageways the speed limit is 120 kilometres per hour.",
+       "teaches": [
+         "b1-transport-emergencies-vocab"
+       ]
+@@ -126,42 +122,46 @@
+     {
+       "id": "b1-transporte-03.ex10",
+       "type": "sentence-builder",
+-      "category": "vocabulary",
++      "category": "grammar",
+       "tiles": [
+-        "El",
+-        "Kilómetro",
+-        "Cero",
+-        "se",
+-        "encuentra",
+-        "en",
++        "La",
++        "A-1",
++        "es",
+         "la",
+-        "Puerta",
+-        "del",
+-        "Sol."
++        "autovía",
++        "por",
++        "la",
++        "que",
++        "se",
++        "va",
++        "a",
++        "Irún."
+       ],
+       "solution": [
+-        "El",
+-        "Kilómetro",
+-        "Cero",
+-        "se",
+-        "encuentra",
+-        "en",
++        "La",
++        "A-1",
++        "es",
+         "la",
+-        "Puerta",
+-        "del",
+-        "Sol."
++        "autovía",
++        "por",
++        "la",
++        "que",
++        "se",
++        "va",
++        "a",
++        "Irún."
+       ],
+-      "english": "Kilometer Zero is located in the Puerta del Sol.",
++      "english": "The A-1 is the motorway you take to go to Irún.",
+       "teaches": [
+-        "b1-transport-emergencies-vocab"
++        "relativas-preposicion-el-que"
+       ]
+     },
+     {
+       "id": "b1-transporte-03.ex11",
+       "type": "dictation",
+       "category": "listening",
+-      "sentence": "En las autovías y autopistas españolas la velocidad máxima es de ciento veinte kilómetros por hora.",
+-      "english": "On Spanish dual carriageways and motorways the maximum speed is one hundred and twenty kilometers per hour.",
++      "sentence": "Las autovías son gratuitas, pero algunas autopistas tienen peaje.",
++      "english": "Dual carriageways are free, but some motorways have a toll.",
+       "teaches": [
+         "b1-transport-emergencies-vocab"
+       ]
+diff --git a/content/es-es/exercises/b1/b1-transporte-04-ex.json b/content/es-es/exercises/b1/b1-transporte-04-ex.json
+index dcd20fa4..3df0ceb4 100644
+--- a/content/es-es/exercises/b1/b1-transporte-04-ex.json
++++ b/content/es-es/exercises/b1/b1-transporte-04-ex.json
+@@ -5,25 +5,23 @@
+       "id": "b1-transporte-04.ex01",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿De cuántos números consta el código postal en España y qué indican sus dos primeras cifras?",
++      "question": "What is Correos, according to the text?",
+       "options": [
+-        "Consta de 5 números (cinco dígitos) y sus dos primeras cifras indican la provincia (del 01 al 52)",
+-        "Consta de 2 letras y 1 número",
+-        "Consta de 10 números elegidos al azar por cada vecino",
+-        "En España no existen códigos postales"
++        "Una empresa privada de teléfonos.",
++        "El servicio postal público de España.",
++        "Una empresa privada de paquetes."
+       ],
+-      "correct": 0
++      "correct": 1
+     },
+     {
+       "id": "b1-transporte-04.ex02",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Cuál es el prefijo telefónico internacional que hay que marcar para llamar por teléfono a España desde cualquier otro país?",
++      "question": "What do the first two digits of a postcode show, according to the text?",
+       "options": [
+-        "+34 (o 0034)",
+-        "+44",
+-        "+1",
+-        "+55"
++        "Dicen la provincia.",
++        "Dicen la calle.",
++        "Dicen el número de la casa."
+       ],
+       "correct": 0
+     },
+@@ -31,53 +29,55 @@
+       "id": "b1-transporte-04.ex03",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Dónde se solicita y envía gratuitamente el voto por correo cuando un ciudadano no puede acudir en persona al colegio electoral el día de las elecciones?",
++      "question": "How do landline numbers start, according to the text?",
+       "options": [
+-        "En cualquier oficina de Correos",
+-        "En las farmacias de guardia",
+-        "En los talleres mecánicos",
+-        "En las taquillas del cine"
++        "Los teléfonos fijos empiezan casi siempre por 6.",
++        "Los teléfonos fijos empiezan casi siempre por 7.",
++        "Los teléfonos fijos empiezan casi siempre por 9."
+       ],
+-      "correct": 0
++      "correct": 2
+     },
+     {
+       "id": "b1-transporte-04.ex04",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "Si un número de teléfono de atención al cliente en España empieza por el prefijo 900 (o 800), ¿qué coste tiene la llamada para el ciudadano?",
++      "category": "grammar",
++      "question": "Which sentence says \"The postman is the person who brings the letters to people's homes\"?",
+       "options": [
+-        "Es una llamada totalmente gratuita",
+-        "Cuesta cinco euros por minuto",
+-        "Es un número internacional fuera de Europa",
+-        "Solo funciona por fax"
++        "El cartero es que lleva las cartas a las casas.",
++        "El cartero es quien lleva las cartas a las casas.",
++        "El cartero es cuyo lleva las cartas a las casas."
+       ],
+-      "correct": 0
++      "correct": 1,
++      "teaches": [
++        "relative-clauses"
++      ]
+     },
+     {
+       "id": "b1-transporte-04.ex05",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Por qué números empiezan los códigos postales de la provincia de Madrid y de la provincia de Barcelona?",
++      "category": "grammar",
++      "question": "Which sentence says \"Correos is the public service that carries letters and parcels\"?",
+       "options": [
+-        "Los de Madrid empiezan por 28 y los de Barcelona por 08",
+-        "Todos los códigos postales de España empiezan por 99",
+-        "Madrid empieza por 00 y Barcelona por 77",
+-        "Empiezan por letras romanas"
++        "Correos es el servicio público que lleva cartas y paquetes.",
++        "Correos es el servicio público quien lleva cartas y paquetes.",
++        "Correos es el servicio público cuyo lleva cartas y paquetes."
+       ],
+-      "correct": 0
++      "correct": 0,
++      "teaches": [
++        "relative-clauses"
++      ]
+     },
+     {
+       "id": "b1-transporte-04.ex06",
+       "type": "multiple-choice",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «Correos»?",
++      "question": "What does *el prefijo* mean?",
+       "options": [
+-        "Spanish State Postal Service (Sociedad Estatal Correos y Telégrafos)",
+-        "postal / ZIP code (5 digits in Spain; first 2 = province)",
+-        "international telephone dialing code (+34 for Spain)",
+-        "postbox / mailbox (yellow on Spanish streets)"
++        "postcode",
++        "postage stamp",
++        "dialling code"
+       ],
+-      "correct": 0,
++      "correct": 2,
+       "teaches": [
+         "b1-transport-emergencies-vocab"
+       ]
+@@ -86,12 +86,11 @@
+       "id": "b1-transporte-04.ex07",
+       "type": "multiple-choice",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «la carta certificada»?",
++      "question": "Which word means \"postbox\"?",
+       "options": [
+-        "registered letter (with official proof of delivery)",
+-        "postbox / mailbox (yellow on Spanish streets)",
+-        "landline telephone (9 digits starting with 9 or 8)",
+-        "fiber-optic internet"
++        "el buzón",
++        "el sello",
++        "el cartero"
+       ],
+       "correct": 0,
+       "teaches": [
+@@ -101,21 +100,21 @@
+     {
+       "id": "b1-transporte-04.ex08",
+       "type": "fill-blank",
+-      "category": "vocabulary",
+-      "sentence": "El código postal en España está formado por ___ dígitos y los dos primeros identifican la provincia.",
+-      "answer": "cinco",
+-      "english": "The postal code in Spain is made up of [number] digits and the first two identify the province.",
++      "category": "grammar",
++      "sentence": "___ llama desde otro país marca el +34.",
++      "answer": "Quien",
++      "english": "Anyone who calls from another country dials +34.",
+       "teaches": [
+-        "b1-transport-emergencies-vocab"
++        "relative-clauses"
+       ]
+     },
+     {
+       "id": "b1-transporte-04.ex09",
+       "type": "fill-blank",
+       "category": "vocabulary",
+-      "sentence": "El prefijo telefónico internacional para llamar a España desde otro país es el +___.",
+-      "answer": "34",
+-      "english": "The international telephone prefix to call Spain from another country is +[number].",
++      "sentence": "Los códigos postales tienen cinco ___.",
++      "answer": "cifras",
++      "english": "Postcodes have five digits.",
+       "teaches": [
+         "b1-transport-emergencies-vocab"
+       ]
+@@ -123,40 +122,46 @@
+     {
+       "id": "b1-transporte-04.ex10",
+       "type": "sentence-builder",
+-      "category": "vocabulary",
++      "category": "grammar",
+       "tiles": [
+-        "El",
+-        "código",
+-        "postal",
+-        "español",
+-        "está",
+-        "formado",
++        "Los",
++        "números",
++        "que",
++        "empiezan",
++        "por",
++        "6",
++        "o",
+         "por",
+-        "cinco",
+-        "cifras."
++        "7",
++        "son",
++        "de",
++        "móvil."
+       ],
+       "solution": [
+-        "El",
+-        "código",
+-        "postal",
+-        "español",
+-        "está",
+-        "formado",
++        "Los",
++        "números",
++        "que",
++        "empiezan",
+         "por",
+-        "cinco",
+-        "cifras."
++        "6",
++        "o",
++        "por",
++        "7",
++        "son",
++        "de",
++        "móvil."
+       ],
+-      "english": "The Spanish postal code is made up of five digits.",
++      "english": "Numbers that start with 6 or 7 are mobile numbers.",
+       "teaches": [
+-        "b1-transport-emergencies-vocab"
++        "relative-clauses"
+       ]
+     },
+     {
+       "id": "b1-transporte-04.ex11",
+       "type": "dictation",
+       "category": "listening",
+-      "sentence": "El voto por correo se solicita y se envía gratuitamente desde cualquier oficina de Correos.",
+-      "english": "Postal voting is requested and sent free of charge from any Post Office.",
++      "sentence": "Quien envía una carta escribe bien el código postal.",
++      "english": "Anyone who sends a letter writes the postcode correctly.",
+       "teaches": [
+         "b1-transport-emergencies-vocab"
+       ]
+diff --git a/content/es-es/exercises/b1/b1-transporte-05-ex.json b/content/es-es/exercises/b1/b1-transporte-05-ex.json
+index 8312ec7a..5e2eb2ea 100644
+--- a/content/es-es/exercises/b1/b1-transporte-05-ex.json
++++ b/content/es-es/exercises/b1/b1-transporte-05-ex.json
+@@ -5,25 +5,23 @@
+       "id": "b1-transporte-05.ex01",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Cuál es el teléfono público y gratuito en España que ofrece información y ayuda las 24 horas a las víctimas de violencia de género sin dejar rastro en la factura telefónica?",
++      "question": "What colours are AEMET's warnings, according to the text?",
+       "options": [
+-        "El 016",
+-        "El 060",
+-        "El 011",
+-        "El 1004"
++        "Verde, amarillo y rojo.",
++        "Amarillo, naranja y rojo.",
++        "Azul, naranja y rojo."
+       ],
+-      "correct": 0
++      "correct": 1
+     },
+     {
+       "id": "b1-transporte-05.ex02",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Qué número de teléfono debe marcar un ciudadano para obtener información general sobre trámites y servicios de la Administración General del Estado (ministerios, DNI, DGT)?",
++      "question": "What does ES-Alert do, according to the text?",
+       "options": [
+-        "El 060",
+-        "El 112",
+-        "El 091",
+-        "El 062"
++        "Envía un mensaje a los móviles de una zona.",
++        "Envía un mensaje a los teléfonos fijos de una zona.",
++        "Envía una carta a las casas de una zona."
+       ],
+       "correct": 0
+     },
+@@ -31,51 +29,59 @@
+       "id": "b1-transporte-05.ex03",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Qué agencia estatal elabora la predicción oficial del tiempo en España y emite los avisos amarillos, naranjas y rojos por fenómenos meteorológicos adversos?",
++      "question": "Who does the 024 help, according to the text?",
+       "options": [
+-        "La Agencia Estatal de Meteorología (AEMET)",
+-        "La Agencia Tributaria (AEAT)",
+-        "La Agencia Española de Protección de Datos (AEPD)",
+-        "El Instituto Nacional de las Artes Escénicas"
++        "A las víctimas de la violencia de género.",
++        "A las personas que necesitan información del Estado.",
++        "A las personas que piensan en el suicidio."
+       ],
+-      "correct": 0
++      "correct": 2
+     },
+     {
+       "id": "b1-transporte-05.ex04",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Qué color utiliza la Agencia Estatal de Meteorología (AEMET) para indicar el nivel de «riesgo extremo» ante un fenómeno meteorológico muy peligroso?",
++      "category": "grammar",
++      "question": "Which sentence says \"If AEMET gives a red warning, it is better not to travel\"?",
+       "options": [
+-        "El color rojo (nivel rojo)",
+-        "El color verde claro",
+-        "El color blanco",
+-        "El color rosa"
++        "Si la AEMET da un aviso rojo, es mejor no viajar.",
++        "Si la AEMET dará un aviso rojo, es mejor no viajar.",
++        "Si la AEMET dé un aviso rojo, es mejor no viajar."
+       ],
+-      "correct": 0
++      "correct": 0,
++      "teaches": [
++        "si-clauses"
++      ],
++      "distractor_skills": {
++        "1": "futuro-simple"
++      }
+     },
+     {
+       "id": "b1-transporte-05.ex05",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Qué números directos corresponden específicamente a la Policía Nacional y a la Guardia Civil en España (además del número general 112)?",
++      "category": "grammar",
++      "question": "Which sentence says \"If there is a yellow warning, you have to be careful\"?",
+       "options": [
+-        "El 091 y el 062",
+-        "El 010 y el 060",
+-        "El 900 y el 800",
+-        "El 001 y el 002"
++        "Si habrá un aviso amarillo, hay que tener cuidado.",
++        "Si haya un aviso amarillo, hay que tener cuidado.",
++        "Si hay un aviso amarillo, hay que tener cuidado."
+       ],
+-      "correct": 0
++      "correct": 2,
++      "teaches": [
++        "si-clauses"
++      ],
++      "distractor_skills": {
++        "0": "futuro-simple"
++      }
+     },
+     {
+       "id": "b1-transporte-05.ex06",
+       "type": "multiple-choice",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «el 112»?",
++      "question": "What does *el aviso* mean?",
+       "options": [
+-        "112 single European emergency number (medical, fire, police)",
+-        "016 helpline for victims of gender-based violence (leaves no trace on bill)",
+-        "060 General State Administration information telephone number",
+-        "Civil Protection emergency system"
++        "warning",
++        "danger",
++        "flood"
+       ],
+       "correct": 0,
+       "teaches": [
+@@ -86,14 +92,13 @@
+       "id": "b1-transporte-05.ex07",
+       "type": "multiple-choice",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «la AEMET»?",
++      "question": "Which word means \"fire\" (a large one)?",
+       "options": [
+-        "State Meteorological Agency (Agencia Estatal de Meteorología)",
+-        "Civil Protection emergency system",
+-        "Military Emergencies Unit (UME)",
+-        "010 municipal citizen information telephone number (town halls)"
++        "la inundación",
++        "el incendio",
++        "el peligro"
+       ],
+-      "correct": 0,
++      "correct": 1,
+       "teaches": [
+         "b1-transport-emergencies-vocab"
+       ]
+@@ -101,21 +106,21 @@
+     {
+       "id": "b1-transporte-05.ex08",
+       "type": "fill-blank",
+-      "category": "vocabulary",
+-      "sentence": "El número de teléfono de atención a las víctimas de violencia de género, gratuito y que no deja rastro en la factura, es el ___.",
+-      "answer": "016",
+-      "english": "The telephone number for assistance to victims of gender violence, free and leaving no trace on the bill, is [number].",
++      "category": "grammar",
++      "sentence": "Si ___ un mensaje de ES-Alert, lee las instrucciones.",
++      "answer": "recibes",
++      "english": "If you get an ES-Alert message, read the instructions.",
+       "teaches": [
+-        "b1-transport-emergencies-vocab"
++        "si-clauses"
+       ]
+     },
+     {
+       "id": "b1-transporte-05.ex09",
+       "type": "fill-blank",
+       "category": "vocabulary",
+-      "sentence": "El teléfono de información general de la Administración General del Estado es el ___.",
+-      "answer": "060",
+-      "english": "The general information telephone number for the General State Administration is [number].",
++      "sentence": "El 016 ___ a las víctimas de la violencia de género.",
++      "answer": "atiende",
++      "english": "The 016 helps victims of gender violence.",
+       "teaches": [
+         "b1-transport-emergencies-vocab"
+       ]
+@@ -123,46 +128,38 @@
+     {
+       "id": "b1-transporte-05.ex10",
+       "type": "sentence-builder",
+-      "category": "vocabulary",
++      "category": "grammar",
+       "tiles": [
+-        "El",
+-        "teléfono",
+-        "cero",
+-        "dieciséis",
+-        "atiende",
+-        "a",
+-        "las",
+-        "víctimas",
+-        "de",
+-        "violencia",
+-        "de",
+-        "género."
++        "Si",
++        "alguien",
++        "está",
++        "en",
++        "peligro,",
++        "llama",
++        "al",
++        "112."
+       ],
+       "solution": [
+-        "El",
+-        "teléfono",
+-        "cero",
+-        "dieciséis",
+-        "atiende",
+-        "a",
+-        "las",
+-        "víctimas",
+-        "de",
+-        "violencia",
+-        "de",
+-        "género."
++        "Si",
++        "alguien",
++        "está",
++        "en",
++        "peligro,",
++        "llama",
++        "al",
++        "112."
+       ],
+-      "english": "The 016 telephone number assists victims of gender violence.",
++      "english": "If someone is in danger, call 112.",
+       "teaches": [
+-        "b1-transport-emergencies-vocab"
++        "si-clauses"
+       ]
+     },
+     {
+       "id": "b1-transporte-05.ex11",
+       "type": "dictation",
+       "category": "listening",
+-      "sentence": "La Agencia Estatal de Meteorología elabora la predicción oficial del tiempo en toda España.",
+-      "english": "The State Meteorological Agency prepares the official weather forecast throughout Spain.",
++      "sentence": "El 112 es el número de emergencias en toda la Unión Europea.",
++      "english": "The 112 is the emergency number throughout the European Union.",
+       "teaches": [
+         "b1-transport-emergencies-vocab"
+       ]
+diff --git a/content/es-es/exercises/b1/b1-transporte-consolidation-ex.json b/content/es-es/exercises/b1/b1-transporte-consolidation-ex.json
+index d64b1bf0..b18acdd1 100644
+--- a/content/es-es/exercises/b1/b1-transporte-consolidation-ex.json
++++ b/content/es-es/exercises/b1/b1-transporte-consolidation-ex.json
+@@ -4,78 +4,88 @@
+     {
+       "id": "b1-transporte-consolidation.ex01",
+       "type": "multiple-choice",
+-      "category": "vocabulary",
+-      "question": "¿Cómo se llaman los trenes de alta velocidad de RENFE en España, cuya red es la más extensa de Europa?",
++      "category": "grammar",
++      "question": "Which sentence says \"Algeciras is one of the biggest ports in Spain\"?",
+       "options": [
+-        "AVE",
+-        "TGV francés",
+-        "ITV",
+-        "BOE"
++        "Algeciras es uno de los puertos más grandes que España.",
++        "Algeciras es uno de los puertos más grandes de España.",
++        "Algeciras es uno de los puertos menos grandes de España."
+       ],
+-      "correct": 0,
++      "correct": 1,
+       "teaches": [
+-        "b1-transport-emergencies-vocab"
++        "superlatives"
+       ]
+     },
+     {
+       "id": "b1-transporte-consolidation.ex02",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Qué empresa de mayoría pública gestiona la red de aeropuertos de interés general en España?",
++      "category": "grammar",
++      "question": "Which sentence says \"Stamps are bought at Correos offices\"?",
+       "options": [
+-        "AENA",
+-        "RENFE",
+-        "ADIF",
+-        "ONCE"
++        "En las oficinas de Correos se compran sellos.",
++        "En las oficinas de Correos se compra sellos.",
++        "En las oficinas de Correos compran se sellos."
+       ],
+-      "correct": 0
++      "correct": 0,
++      "teaches": [
++        "pasiva-refleja"
++      ]
+     },
+     {
+       "id": "b1-transporte-consolidation.ex03",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿En qué plaza de Madrid se encuentra la famosa placa del «Kilómetro Cero», punto de origen de las seis grandes carreteras radiales de España?",
++      "category": "grammar",
++      "question": "Which sentence says \"The A-4 is the motorway you take to go to Cádiz\"?",
+       "options": [
+-        "En la Puerta del Sol",
+-        "En la Plaza de Oriente",
+-        "En la Plaza de Castilla",
+-        "En la Glorieta de Atocha"
++        "La A-4 es la autovía por el que se va a Cádiz.",
++        "La A-4 es la autovía la que por se va a Cádiz.",
++        "La A-4 es la autovía por la que se va a Cádiz."
+       ],
+-      "correct": 0
++      "correct": 2,
++      "teaches": [
++        "relativas-preposicion-el-que"
++      ]
+     },
+     {
+       "id": "b1-transporte-consolidation.ex04",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿De cuántos números consta el código postal en España y qué indican sus dos primeras cifras?",
++      "category": "grammar",
++      "question": "Which sentence says \"ADIF is the company that looks after the tracks\"?",
+       "options": [
+-        "Consta de 5 números (cinco dígitos) y sus dos primeras cifras indican la provincia (del 01 al 52)",
+-        "Consta de 2 letras y 1 número",
+-        "Consta de 10 números elegidos al azar por cada vecino",
+-        "En España no existen códigos postales"
++        "ADIF es la empresa quien cuida las vías.",
++        "ADIF es la empresa que cuida las vías.",
++        "ADIF es la empresa cuya cuida las vías."
+       ],
+-      "correct": 0
++      "correct": 1,
++      "teaches": [
++        "relative-clauses"
++      ]
+     },
+     {
+       "id": "b1-transporte-consolidation.ex05",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Cuál es el teléfono público y gratuito en España que ofrece información y ayuda las 24 horas a las víctimas de violencia de género sin dejar rastro en la factura telefónica?",
++      "category": "grammar",
++      "question": "Which sentence says \"If there is an orange warning, the danger is greater\"?",
+       "options": [
+-        "El 016",
+-        "El 060",
+-        "El 011",
+-        "El 1004"
++        "Si hay un aviso naranja, el peligro es mayor.",
++        "Si habrá un aviso naranja, el peligro es mayor.",
++        "Si haya un aviso naranja, el peligro es mayor."
++      ],
++      "correct": 0,
++      "teaches": [
++        "si-clauses"
+       ],
+-      "correct": 0
++      "distractor_skills": {
++        "1": "futuro-simple"
++      }
+     },
+     {
+       "id": "b1-transporte-consolidation.ex06",
+       "type": "fill-blank",
+       "category": "vocabulary",
+-      "sentence": "La compañía pública española que opera los trenes de viajeros y de alta velocidad se llama ___.",
+-      "answer": "RENFE",
+-      "english": "The Spanish public company that operates passenger and high-speed trains is called [acronym].",
++      "sentence": "Las autopistas pueden tener ___, pero las autovías son gratuitas.",
++      "answer": "peaje",
++      "english": "Motorways may have a toll, but dual carriageways are free.",
+       "teaches": [
+         "b1-transport-emergencies-vocab"
+       ]
+@@ -85,28 +95,24 @@
+       "type": "sentence-builder",
+       "category": "vocabulary",
+       "tiles": [
+-        "AENA",
+-        "gestiona",
+-        "la",
+-        "red",
+-        "de",
+-        "aeropuertos",
+-        "públicos",
+-        "de",
+-        "España."
++        "Puertos",
++        "del",
++        "Estado",
++        "coordina",
++        "los",
++        "puertos",
++        "públicos."
+       ],
+       "solution": [
+-        "AENA",
+-        "gestiona",
+-        "la",
+-        "red",
+-        "de",
+-        "aeropuertos",
+-        "públicos",
+-        "de",
+-        "España."
++        "Puertos",
++        "del",
++        "Estado",
++        "coordina",
++        "los",
++        "puertos",
++        "públicos."
+       ],
+-      "english": "AENA manages the network of public airports in Spain.",
++      "english": "Puertos del Estado coordinates the public ports.",
+       "teaches": [
+         "b1-transport-emergencies-vocab"
+       ]
+@@ -115,8 +121,8 @@
+       "id": "b1-transporte-consolidation.ex08",
+       "type": "dictation",
+       "category": "listening",
+-      "sentence": "En las autovías y autopistas españolas la velocidad máxima es de ciento veinte kilómetros por hora.",
+-      "english": "On Spanish dual carriageways and motorways the maximum speed is one hundred and twenty kilometers per hour.",
++      "sentence": "La primera línea del AVE unió Madrid y Sevilla en 1992.",
++      "english": "The first AVE line joined Madrid and Seville in 1992.",
+       "teaches": [
+         "b1-transport-emergencies-vocab"
+       ]
+diff --git a/content/es-es/grammar/b1/b1-transporte-01-superlativos-infraestructura-ferroviaria-ave-gr.json b/content/es-es/grammar/b1/b1-transporte-01-superlativos-infraestructura-ferroviaria-ave-gr.json
+index 708dcf91..5ca948d4 100644
+--- a/content/es-es/grammar/b1/b1-transporte-01-superlativos-infraestructura-ferroviaria-ave-gr.json
++++ b/content/es-es/grammar/b1/b1-transporte-01-superlativos-infraestructura-ferroviaria-ave-gr.json
+@@ -1,31 +1,36 @@
+ {
+   "id": "grammar.b1.transporte.01.superlativos-infraestructura-ferroviaria-ave",
+-  "title": "Superlativos de infraestructura y red («la red de alta velocidad más extensa de Europa»)",
++  "title": "Superlatives: the longest network, the best way",
+   "sections": [
+     {
+       "type": "text",
+-      "content": "Para describir la red de transporte público en el examen CCSE se emplean **construcciones superlativas** y verbos de conexión espacial (**unir, conectar, enlazar**):\n\n- *España posee **la red de trenes de alta velocidad (AVE) más extensa de la Unión Europea** y la segunda del mundo.*\n- ***ADIF** construye y mantiene las vías y estaciones, mientras que **RENFE** opera los trenes de viajeros y mercancías.*"
++      "title": "What you already know",
++      "content": "You know superlatives from B1 Unit 7: *el*, *la*, *los* or *las* + noun + *más* + adjective + *de* (*la red más larga de Europa*), and *-ísimo* for 'very, very' (*muchísima gente*). Records like these need a source, so texts often say who makes the claim: *según ADIF* (according to ADIF)."
+     },
+     {
+       "type": "examples",
+       "items": [
+         {
+-          "spanish": "El AVE conecta Madrid y Barcelona en apenas dos horas y media.",
+-          "english": "Spanish High-Speed Train (Alta Velocidad Española)"
++          "spanish": "Según ADIF, es la red de alta velocidad más larga de Europa.",
++          "english": "According to ADIF, it is the longest high-speed network in Europe."
+         },
+         {
+-          "spanish": "RENFE opera los trenes de Cercanías, Media Distancia, Alvia y AVE.",
+-          "english": "National Network of Spanish Railways (state train operator)"
++          "spanish": "Para muchos viajeros, el AVE es la forma más rápida de ir de Madrid a Sevilla.",
++          "english": "For many travellers, the AVE is the fastest way to get from Madrid to Seville."
+         },
+         {
+-          "spanish": "Las grandes estaciones de tren españolas están gestionadas por ADIF.",
+-          "english": "Railway Infrastructure Administrator (tracks and stations)"
++          "spanish": "Muchos viajeros creen que el tren es la mejor forma de viajar.",
++          "english": "Many travellers think the train is the best way to travel."
++        },
++        {
++          "spanish": "Muchísima gente usa las Cercanías cada día.",
++          "english": "A huge number of people use the suburban trains every day."
+         }
+       ]
+     },
+     {
+       "type": "tip",
+-      "content": "Dato clave CCSE: Conocer la organización del transporte ferroviario en España (RENFE y ADIF) y el liderazgo mundial y europeo de la red de Alta Velocidad Española (AVE)."
++      "content": "After a superlative, 'in' is *de*: *la más larga de Europa*, *la estación más grande de la ciudad*. *Bueno* and *malo* have their own forms: *el mejor*, *el peor* (not *el más bueno*)."
+     }
+   ]
+ }
+diff --git a/content/es-es/grammar/b1/b1-transporte-02-apositivas-denominaciones-aeropuertos-aena-gr.json b/content/es-es/grammar/b1/b1-transporte-02-apositivas-denominaciones-aeropuertos-aena-gr.json
+index 1b43aae1..b8eec6c6 100644
+--- a/content/es-es/grammar/b1/b1-transporte-02-apositivas-denominaciones-aeropuertos-aena-gr.json
++++ b/content/es-es/grammar/b1/b1-transporte-02-apositivas-denominaciones-aeropuertos-aena-gr.json
+@@ -1,31 +1,36 @@
+ {
+   "id": "grammar.b1.transporte.02.apositivas-denominaciones-aeropuertos-aena",
+-  "title": "Construcciones apositivas para denominaciones oficiales de infraestructuras",
++  "title": "Se with a verb: how airports and ports are run",
+   "sections": [
+     {
+       "type": "text",
+-      "content": "Los grandes aeropuertos y puertos españoles llevan a menudo una **aposición con el nombre de figuras históricas o culturales**:\n\n- *El **Aeropuerto Adolfo Suárez Madrid-Barajas** es el de mayor tráfico aéreo de España.*\n- *El **Aeropuerto Josep Tarradellas Barcelona-El Prat** ocupa el segundo lugar nacional.*\n- *La sociedad **AENA** gestiona cuarenta y seis aeropuertos y dos helipuertos de interés general en España.*"
++      "title": "What you already know",
++      "content": "You know the passive *se* from B1 Unit 6: *se* + a third-person verb that agrees with the thing (*se gestiona el aeropuerto*, *se gestionan los aeropuertos*). Texts about airports and ports use it a lot, because what matters is what is done (managed, checked, loaded), not who does it."
+     },
+     {
+       "type": "examples",
+       "items": [
+         {
+-          "spanish": "AENA gestiona cuarenta y seis aeropuertos públicos y dos helipuertos en España.",
+-          "english": "Spanish Airports and Air Navigation (airport operator)"
++          "spanish": "Los aeropuertos públicos se gestionan desde AENA.",
++          "english": "The public airports are managed by AENA."
+         },
+         {
+-          "spanish": "Puertos del Estado coordina los grandes puertos comerciales y de pasajeros.",
+-          "english": "State Ports agency (Ministry of Transport)"
++          "spanish": "Antes de subir al avión, se revisa el equipaje de mano.",
++          "english": "Before boarding the plane, hand luggage is checked."
+         },
+         {
+-          "spanish": "Con el certificado de empadronamiento se aplica el descuento de residente del setenta y cinco por ciento.",
+-          "english": "resident travel discount (75% for islands, Ceuta, and Melilla)"
++          "spanish": "Por los puertos se transportan muchas mercancías.",
++          "english": "A lot of goods are transported through the ports."
++        },
++        {
++          "spanish": "En Algeciras se cargan y se descargan muchísimos contenedores.",
++          "english": "In Algeciras a huge number of containers are loaded and unloaded."
+         }
+       ]
+     },
+     {
+       "type": "tip",
+-      "content": "Dato clave CCSE: Identificar a AENA como gestora de la red de aeropuertos españoles, conocer los principales aeropuertos (Madrid-Barajas y Barcelona-El Prat) y la red de Puertos del Estado."
++      "content": "The verb is singular for one thing and plural for several: *se revisa el equipaje*, *se revisan las maletas*. Look at the thing after the verb, not at *se*."
+     }
+   ]
+ }
+diff --git a/content/es-es/grammar/b1/b1-transporte-03-nomenclatura-vial-limites-velocidad-autovias-gr.json b/content/es-es/grammar/b1/b1-transporte-03-nomenclatura-vial-limites-velocidad-autovias-gr.json
+index 5036e74a..9f41a440 100644
+--- a/content/es-es/grammar/b1/b1-transporte-03-nomenclatura-vial-limites-velocidad-autovias-gr.json
++++ b/content/es-es/grammar/b1/b1-transporte-03-nomenclatura-vial-limites-velocidad-autovias-gr.json
+@@ -1,31 +1,36 @@
+ {
+   "id": "grammar.b1.transporte.03.nomenclatura-vial-limites-velocidad-autovias",
+-  "title": "Nomenclatura alfanumérica vial y límites normativos («autovías gratuitas A-», «autopistas de peaje AP-», «120 km/h»)",
++  "title": "Desde el que, con la que, en las que: places and things on the road",
+   "sections": [
+     {
+       "type": "text",
+-      "content": "Para responder a las preguntas del CCSE sobre carreteras y circulación es preciso conocer las siglas viales y los límites generales de velocidad de la DGT:\n\n- **Autovías (A-1 a A-6)**: vías de doble calzada de uso público y **gratuitas**, con origen radial en el **Kilómetro Cero de la Puerta del Sol de Madrid**.\n- **Autopistas (AP-)**: vías de alta capacidad (algunas con **peaje**).\n- **Límites generales de velocidad para turismos**: **120 km/h** en autovías y autopistas; **90 km/h** en carreteras convencionales; y **30 km/h o 50 km/h** en vías urbanas según el número de carriles."
++      "title": "What you already know",
++      "content": "You know relative clauses with a preposition from B1 Unit 20: the preposition goes first, then *el que*, *la que*, *los que* or *las que*, agreeing with the noun before it (*el punto desde el que se miden las carreteras*). You also know kilometre zero from B1 Cultura Unit 20; here it is the point from which Spain's main roads are measured."
+     },
+     {
+       "type": "examples",
+       "items": [
+         {
+-          "spanish": "La placa del Kilómetro Cero en la Puerta del Sol marca el inicio de las carreteras radiales.",
+-          "english": "Kilometer Zero (origin milestone of Spain's radial roads in Puerta del Sol)"
++          "spanish": "El kilómetro cero es el punto desde el que se miden las carreteras.",
++          "english": "Kilometre zero is the point from which the roads are measured."
+         },
+         {
+-          "spanish": "Las autovías españolas cuentan con al menos dos carriles por sentido y son gratuitas.",
+-          "english": "free dual-carriageway highway (A-1, A-2, etc.)"
++          "spanish": "El abono es una tarjeta con la que se puede viajar todo el mes.",
++          "english": "The abono is a card with which you can travel all month."
+         },
+         {
+-          "spanish": "En las autopistas de peaje el conductor abona un importe por el uso de la vía.",
+-          "english": "toll motorway (AP-)"
++          "spanish": "Hay zonas en las que los coches que más contaminan no pueden entrar.",
++          "english": "There are zones which the cars that pollute most cannot enter."
++        },
++        {
++          "spanish": "La A-1 es la autovía por la que se va a Irún.",
++          "english": "The A-1 is the motorway you take to go to Irún."
+         }
+       ]
+     },
+     {
+       "type": "tip",
+-      "content": "Dato clave CCSE: Conocer la estructura radial de las carreteras del Estado (Kilómetro Cero en la Puerta del Sol y autovías A-1 a A-6), los límites de velocidad y el transporte metropolitano."
++      "content": "The article agrees with the noun, not with what comes after: *el punto desde el que*, *la tarjeta con la que*, *las zonas en las que*. In English the preposition often goes to the end (*the card you travel with*); in Spanish it never does."
+     }
+   ]
+ }
+diff --git a/content/es-es/grammar/b1/b1-transporte-04-codificacion-numerica-postal-telefonica-gr.json b/content/es-es/grammar/b1/b1-transporte-04-codificacion-numerica-postal-telefonica-gr.json
+index 5516d9cf..8ac259e7 100644
+--- a/content/es-es/grammar/b1/b1-transporte-04-codificacion-numerica-postal-telefonica-gr.json
++++ b/content/es-es/grammar/b1/b1-transporte-04-codificacion-numerica-postal-telefonica-gr.json
+@@ -1,31 +1,36 @@
+ {
+   "id": "grammar.b1.transporte.04.codificacion-numerica-postal-telefonica",
+-  "title": "Expresiones de codificación numérica territorial («cinco dígitos», «prefijo internacional más treinta y cuatro»)",
++  "title": "Que and quien: the service that…, the person who…",
+   "sections": [
+     {
+       "type": "text",
+-      "content": "En las preguntas prácticas de comunicaciones del examen CCSE destacan tres datos numéricos esenciales:\n\n- **El código postal español**: consta de **cinco dígitos (5 cifras)**. Los **dos primeros dígitos (del 01 al 52)** identifican la **provincia** (por orden alfabético histórico, p. ej. 28 Madrid, 08 Barcelona, 41 Sevilla, 51 Ceuta, 52 Melilla).\n- **El prefijo telefónico internacional de España**: es el **+34** (o 0034).\n- **Los números de teléfono en España**: tienen **nueve cifras (9 dígitos)**; los fijos comienzan por **9 u 8** y los móviles por **6 o 7**."
++      "title": "What you already know",
++      "content": "You know relative clauses from B1 Unit 5: *que* joins a description to a thing or a person (*el servicio que lleva las cartas*), and *quien* means 'the person who' or 'anyone who' (*quien llama desde otro país…*). They are useful for explaining what a service or a number is for."
+     },
+     {
+       "type": "examples",
+       "items": [
+         {
+-          "spanish": "En las oficinas de Correos se puede tramitar gratuitamente el voto por correo.",
+-          "english": "Spanish State Postal Service (Sociedad Estatal Correos y Telégrafos)"
++          "spanish": "Correos es el servicio público que lleva cartas y paquetes.",
++          "english": "Correos is the public service that carries letters and parcels."
+         },
+         {
+-          "spanish": "El código postal español tiene cinco cifras y las dos primeras indican la provincia.",
+-          "english": "postal / ZIP code (5 digits in Spain; first 2 = province)"
++          "spanish": "El cartero es quien lleva las cartas a las casas.",
++          "english": "The postman is the person who brings the letters to people's homes."
+         },
+         {
+-          "spanish": "El prefijo internacional de España para llamadas desde el exterior es el más treinta y cuatro.",
+-          "english": "international telephone dialing code (+34 for Spain)"
++          "spanish": "Quien llama desde otro país marca el +34.",
++          "english": "Anyone who calls from another country dials +34."
++        },
++        {
++          "spanish": "Los números que empiezan por 6 o por 7 son de móvil.",
++          "english": "Numbers that start with 6 or 7 are mobile numbers."
+         }
+       ]
+     },
+     {
+       "type": "tip",
+-      "content": "Dato clave CCSE: Conocer el funcionamiento de la Sociedad Estatal Correos y Telégrafos, la estructura de cinco dígitos del código postal español (01 a 52) y el prefijo telefónico internacional (+34)."
++      "content": "Use *que* for things and for people: *el número que marcas*, *la persona que llama*. *Quien* is only for people, and at the start of a sentence it means 'anyone who': *Quien envía una carta necesita un sello*."
+     }
+   ]
+ }
+diff --git a/content/es-es/grammar/b1/b1-transporte-05-numeros-abreviados-servicio-publico-emergencias-gr.json b/content/es-es/grammar/b1/b1-transporte-05-numeros-abreviados-servicio-publico-emergencias-gr.json
+index 25b4c8c7..7431f081 100644
+--- a/content/es-es/grammar/b1/b1-transporte-05-numeros-abreviados-servicio-publico-emergencias-gr.json
++++ b/content/es-es/grammar/b1/b1-transporte-05-numeros-abreviados-servicio-publico-emergencias-gr.json
+@@ -1,31 +1,36 @@
+ {
+   "id": "grammar.b1.transporte.05.numeros-abreviados-servicio-publico-emergencias",
+-  "title": "Relación funcional de números abreviados de servicio público («el 112 para emergencias», «el 016 contra la violencia de género»)",
++  "title": "Si + present: what to do if there is a warning",
+   "sections": [
+     {
+       "type": "text",
+-      "content": "El examen CCSE pregunta con frecuencia por los **teléfonos públicos cortos y gratuitos** de atención e intervención en España:\n\n- **112**: Teléfono único europeo de **emergencias** (sanitarias, bomberos, policía, salvamento).\n- **091**: Policía Nacional | **062**: Guardia Civil | **092**: Policía Local.\n- **016**: Información y atención a víctimas de **violencia de género** (gratuito, 24 h y **no deja rastro en la factura telefónica**).\n- **060**: Información de la **Administración General del Estado** | **010**: Información municipal de los ayuntamientos.\n- **024**: Línea de atención a la conducta suicida y salud mental."
++      "title": "What you already know",
++      "content": "You know sentences with *si* from B1 Unit 8: *si* + present for a real condition, then the present, the future or a command (*si llueve mucho, no viajes*). You also know the 112 and Protección Civil from B1 Cultura Unit 8. Warnings and emergency advice are full of these sentences."
+     },
+     {
+       "type": "examples",
+       "items": [
+         {
+-          "spanish": "El teléfono 112 coordina todas las emergencias sanitarias, de bomberos y policiales.",
+-          "english": "112 single European emergency number (medical, fire, police)"
++          "spanish": "Si la AEMET da un aviso rojo, es mejor no viajar.",
++          "english": "If AEMET gives a red warning, it is better not to travel."
+         },
+         {
+-          "spanish": "El teléfono 016 atiende a las víctimas de violencia de género y no deja rastro en la factura.",
+-          "english": "016 helpline for victims of gender-based violence (leaves no trace on bill)"
++          "spanish": "Si recibes un mensaje de ES-Alert, lee las instrucciones.",
++          "english": "If you get an ES-Alert message, read the instructions."
+         },
+         {
+-          "spanish": "El teléfono 060 informa sobre trámites con los ministerios de la Administración General del Estado.",
+-          "english": "060 General State Administration information telephone number"
++          "spanish": "Si alguien está en peligro, llama al 112.",
++          "english": "If someone is in danger, call 112."
++        },
++        {
++          "spanish": "Si hay un aviso amarillo, hay que tener cuidado.",
++          "english": "If there is a yellow warning, you have to be careful."
+         }
+       ]
+     },
+     {
+       "type": "tip",
+-      "content": "Dato clave CCSE: Conocer el sistema de Protección Civil, los avisos meteorológicos de la AEMET y los principales teléfonos públicos gratuitos de emergencia y atención ciudadana en España (112, 016, 060, 011, 024)."
++      "content": "After *si* in a real condition, use the present, never the future or the present subjunctive: *si la AEMET da un aviso* (not *si dará*, not *si dé*). The other half can be a command: *si hay peligro, llama al 112*."
+     }
+   ]
+ }
+diff --git a/content/es-es/lessons/b1/b1-transporte-01.json b/content/es-es/lessons/b1/b1-transporte-01.json
+index d0e7085d..4296bb0e 100644
+--- a/content/es-es/lessons/b1/b1-transporte-01.json
++++ b/content/es-es/lessons/b1/b1-transporte-01.json
+@@ -1,16 +1,17 @@
+ {
+   "id": "lesson.b1.transporte.01",
+-  "title": "El ferrocarril en España: RENFE, la alta velocidad (AVE) y ADIF",
++  "title": "Trains in Spain: Renfe, ADIF and high-speed rail",
+   "level": "B1",
+-  "goal": "Conocer la organización del transporte ferroviario en España (RENFE y ADIF) y el liderazgo mundial y europeo de la red de Alta Velocidad Española (AVE).",
+-  "grammar": "Superlativos de infraestructura y red («la red de alta velocidad más extensa de Europa»)",
++  "goal": "I can say who runs Spain's railways and what the AVE is, using superlatives such as *la más larga de Europa*.",
++  "grammar": "relative and absolute superlatives (B1 Unit 7)",
+   "sections": [
+     {
+       "type": "goal",
+       "items": [
+-        "Conocer la organización del transporte ferroviario en España (RENFE y ADIF) y el liderazgo mundial y europeo de la red de Alta Velocidad Española (AVE).",
+-        "Master 8 key CCSE vocabulary terms related to El ferrocarril en España: RENFE, la alta velocidad (AVE) y ADIF",
+-        "Apply 'Superlativos de infraestructura y red («la red de alta velocidad más extensa de Europa»)' in civic and constitutional contexts"
++        "I can say who runs Spain's railways and what the AVE is, using superlatives such as *la más larga de Europa*.",
++        "I can say what ADIF does and what Renfe does.",
++        "I can say when and where the first high-speed line opened and what changed in 2021.",
++        "I can say what the *Cercanías* are and who uses them."
+       ]
+     },
+     {
+@@ -53,9 +54,10 @@
+     {
+       "type": "checklist",
+       "items": [
+-        "I can conocer la organización del transporte ferroviario en España (RENFE y ADIF) y el liderazgo mundial y europeo de la red de Alta Velocidad Española (AVE).",
+-        "I can master 8 key CCSE vocabulary terms related to El ferrocarril en España: RENFE, la alta velocidad (AVE) y ADIF",
+-        "I can apply 'Superlativos de infraestructura y red («la red de alta velocidad más extensa de Europa»)' in civic and constitutional contexts"
++        "I can say who runs Spain's railways and what the AVE is, using superlatives such as *la más larga de Europa*.",
++        "I can say what ADIF does and what Renfe does.",
++        "I can say when and where the first high-speed line opened and what changed in 2021.",
++        "I can say what the *Cercanías* are and who uses them."
+       ]
+     }
+   ]
+diff --git a/content/es-es/lessons/b1/b1-transporte-02.json b/content/es-es/lessons/b1/b1-transporte-02.json
+index 33738bb5..e641964e 100644
+--- a/content/es-es/lessons/b1/b1-transporte-02.json
++++ b/content/es-es/lessons/b1/b1-transporte-02.json
+@@ -1,16 +1,17 @@
+ {
+   "id": "lesson.b1.transporte.02",
+-  "title": "Aeropuertos (AENA) y Puertos del Estado",
++  "title": "Airports and ports: AENA and Puertos del Estado",
+   "level": "B1",
+-  "goal": "Identificar a AENA como gestora de la red de aeropuertos españoles, conocer los principales aeropuertos (Madrid-Barajas y Barcelona-El Prat) y la red de Puertos del Estado.",
+-  "grammar": "Construcciones apositivas para denominaciones oficiales de infraestructuras",
++  "goal": "I can say who runs Spain's airports and ports, using *se* with a verb (*se gestionan desde AENA*).",
++  "grammar": "the passive se construction (B1 Unit 6)",
+   "sections": [
+     {
+       "type": "goal",
+       "items": [
+-        "Identificar a AENA como gestora de la red de aeropuertos españoles, conocer los principales aeropuertos (Madrid-Barajas y Barcelona-El Prat) y la red de Puertos del Estado.",
+-        "Master 8 key CCSE vocabulary terms related to Aeropuertos (AENA) y Puertos del Estado",
+-        "Apply 'Construcciones apositivas para denominaciones oficiales de infraestructuras' in civic and constitutional contexts"
++        "I can say who runs Spain's airports and ports, using *se* with a verb (*se gestionan desde AENA*).",
++        "I can name Spain's two biggest airports and say who they are named after.",
++        "I can say what Puertos del Estado does and name some of the biggest ports.",
++        "I can say how people travel to the islands and to Ceuta and Melilla."
+       ]
+     },
+     {
+@@ -53,9 +54,10 @@
+     {
+       "type": "checklist",
+       "items": [
+-        "I can identificar a AENA como gestora de la red de aeropuertos españoles, conocer los principales aeropuertos (Madrid-Barajas y Barcelona-El Prat) y la red de Puertos del Estado.",
+-        "I can master 8 key CCSE vocabulary terms related to Aeropuertos (AENA) y Puertos del Estado",
+-        "I can apply 'Construcciones apositivas para denominaciones oficiales de infraestructuras' in civic and constitutional contexts"
++        "I can say who runs Spain's airports and ports, using *se* with a verb (*se gestionan desde AENA*).",
++        "I can name Spain's two biggest airports and say who they are named after.",
++        "I can say what Puertos del Estado does and name some of the biggest ports.",
++        "I can say how people travel to the islands and to Ceuta and Melilla."
+       ]
+     }
+   ]
+diff --git a/content/es-es/lessons/b1/b1-transporte-03.json b/content/es-es/lessons/b1/b1-transporte-03.json
+index 6c57188a..5aacf1fd 100644
+--- a/content/es-es/lessons/b1/b1-transporte-03.json
++++ b/content/es-es/lessons/b1/b1-transporte-03.json
+@@ -1,16 +1,17 @@
+ {
+   "id": "lesson.b1.transporte.03",
+-  "title": "La red de carreteras (autovías A-1 a A-6) y el transporte público urbano",
++  "title": "Roads and public transport: motorways, speed limits and the travel pass",
+   "level": "B1",
+-  "goal": "Conocer la estructura radial de las carreteras del Estado (Kilómetro Cero en la Puerta del Sol y autovías A-1 a A-6), los límites de velocidad y el transporte metropolitano.",
+-  "grammar": "Nomenclatura alfanumérica vial y límites normativos («autovías gratuitas A-», «autopistas de peaje AP-», «120 km/h»)",
++  "goal": "I can describe Spain's roads and city transport, using *el que* after a preposition (*el punto desde el que…*).",
++  "grammar": "relative clauses with a preposition and el que (B1 Unit 20)",
+   "sections": [
+     {
+       "type": "goal",
+       "items": [
+-        "Conocer la estructura radial de las carreteras del Estado (Kilómetro Cero en la Puerta del Sol y autovías A-1 a A-6), los límites de velocidad y el transporte metropolitano.",
+-        "Master 8 key CCSE vocabulary terms related to La red de carreteras (autovías A-1 a A-6) y el transporte público urbano",
+-        "Apply 'Nomenclatura alfanumérica vial y límites normativos («autovías gratuitas A-», «autopistas de peaje AP-», «120 km/h»)' in civic and constitutional contexts"
++        "I can describe Spain's roads and city transport, using *el que* after a preposition (*el punto desde el que…*).",
++        "I can say where the six main motorways from Madrid go.",
++        "I can explain the difference between an *autopista* and an *autovía* and give the speed limits.",
++        "I can say what an *abono* is and what a low-emission zone is."
+       ]
+     },
+     {
+@@ -53,9 +54,10 @@
+     {
+       "type": "checklist",
+       "items": [
+-        "I can conocer la estructura radial de las carreteras del Estado (Kilómetro Cero en la Puerta del Sol y autovías A-1 a A-6), los límites de velocidad y el transporte metropolitano.",
+-        "I can master 8 key CCSE vocabulary terms related to La red de carreteras (autovías A-1 a A-6) y el transporte público urbano",
+-        "I can apply 'Nomenclatura alfanumérica vial y límites normativos («autovías gratuitas A-», «autopistas de peaje AP-», «120 km/h»)' in civic and constitutional contexts"
++        "I can describe Spain's roads and city transport, using *el que* after a preposition (*el punto desde el que…*).",
++        "I can say where the six main motorways from Madrid go.",
++        "I can explain the difference between an *autopista* and an *autovía* and give the speed limits.",
++        "I can say what an *abono* is and what a low-emission zone is."
+       ]
+     }
+   ]
+diff --git a/content/es-es/lessons/b1/b1-transporte-04.json b/content/es-es/lessons/b1/b1-transporte-04.json
+index fe1c22a0..2114c037 100644
+--- a/content/es-es/lessons/b1/b1-transporte-04.json
++++ b/content/es-es/lessons/b1/b1-transporte-04.json
+@@ -1,16 +1,17 @@
+ {
+   "id": "lesson.b1.transporte.04",
+-  "title": "Correos, códigos postales y telecomunicaciones en España",
++  "title": "The post and the phone: Correos, postcodes and dialling codes",
+   "level": "B1",
+-  "goal": "Conocer el funcionamiento de la Sociedad Estatal Correos y Telégrafos, la estructura de cinco dígitos del código postal español (01 a 52) y el prefijo telefónico internacional (+34).",
+-  "grammar": "Expresiones de codificación numérica territorial («cinco dígitos», «prefijo internacional más treinta y cuatro»)",
++  "goal": "I can explain how Spanish postcodes and phone numbers work, using relative clauses with *que* and *quien*.",
++  "grammar": "relative clauses with que and quien (B1 Unit 5)",
+   "sections": [
+     {
+       "type": "goal",
+       "items": [
+-        "Conocer el funcionamiento de la Sociedad Estatal Correos y Telégrafos, la estructura de cinco dígitos del código postal español (01 a 52) y el prefijo telefónico internacional (+34).",
+-        "Master 8 key CCSE vocabulary terms related to Correos, códigos postales y telecomunicaciones en España",
+-        "Apply 'Expresiones de codificación numérica territorial («cinco dígitos», «prefijo internacional más treinta y cuatro»)' in civic and constitutional contexts"
++        "I can explain how Spanish postcodes and phone numbers work, using relative clauses with *que* and *quien*.",
++        "I can say what Correos is and what people do at a post office.",
++        "I can say what the first two digits of a postcode show.",
++        "I can give Spain's international dialling code and say how mobile numbers start."
+       ]
+     },
+     {
+@@ -53,9 +54,10 @@
+     {
+       "type": "checklist",
+       "items": [
+-        "I can conocer el funcionamiento de la Sociedad Estatal Correos y Telégrafos, la estructura de cinco dígitos del código postal español (01 a 52) y el prefijo telefónico internacional (+34).",
+-        "I can master 8 key CCSE vocabulary terms related to Correos, códigos postales y telecomunicaciones en España",
+-        "I can apply 'Expresiones de codificación numérica territorial («cinco dígitos», «prefijo internacional más treinta y cuatro»)' in civic and constitutional contexts"
++        "I can explain how Spanish postcodes and phone numbers work, using relative clauses with *que* and *quien*.",
++        "I can say what Correos is and what people do at a post office.",
++        "I can say what the first two digits of a postcode show.",
++        "I can give Spain's international dialling code and say how mobile numbers start."
+       ]
+     }
+   ]
+diff --git a/content/es-es/lessons/b1/b1-transporte-05.json b/content/es-es/lessons/b1/b1-transporte-05.json
+index a2fb4809..40fcf66c 100644
+--- a/content/es-es/lessons/b1/b1-transporte-05.json
++++ b/content/es-es/lessons/b1/b1-transporte-05.json
+@@ -1,16 +1,17 @@
+ {
+   "id": "lesson.b1.transporte.05",
+-  "title": "Protección Civil, AEMET y los teléfonos de atención ciudadana (112, 016, 060)",
++  "title": "Warnings and help lines: Protección Civil, AEMET and public phone numbers",
+   "level": "B1",
+-  "goal": "Conocer el sistema de Protección Civil, los avisos meteorológicos de la AEMET y los principales teléfonos públicos gratuitos de emergencia y atención ciudadana en España (112, 016, 060, 011, 024).",
+-  "grammar": "Relación funcional de números abreviados de servicio público («el 112 para emergencias», «el 016 contra la violencia de género»)",
++  "goal": "I can say what to do in an emergency in Spain, using *si* + present (*si la AEMET da un aviso rojo, …*).",
++  "grammar": "conditional sentences with si (B1 Unit 8)",
+   "sections": [
+     {
+       "type": "goal",
+       "items": [
+-        "Conocer el sistema de Protección Civil, los avisos meteorológicos de la AEMET y los principales teléfonos públicos gratuitos de emergencia y atención ciudadana en España (112, 016, 060, 011, 024).",
+-        "Master 8 key CCSE vocabulary terms related to Protección Civil, AEMET y los teléfonos de atención ciudadana (112, 016, 060)",
+-        "Apply 'Relación funcional de números abreviados de servicio público («el 112 para emergencias», «el 016 contra la violencia de género»)' in civic and constitutional contexts"
++        "I can say what to do in an emergency in Spain, using *si* + present (*si la AEMET da un aviso rojo, …*).",
++        "I can explain AEMET's yellow, orange and red warnings.",
++        "I can say what ES-Alert does.",
++        "I can say what the 112, 016, 024 and 060 are for and which of them are free."
+       ]
+     },
+     {
+@@ -53,9 +54,10 @@
+     {
+       "type": "checklist",
+       "items": [
+-        "I can conocer el sistema de Protección Civil, los avisos meteorológicos de la AEMET y los principales teléfonos públicos gratuitos de emergencia y atención ciudadana en España (112, 016, 060, 011, 024).",
+-        "I can master 8 key CCSE vocabulary terms related to Protección Civil, AEMET y los teléfonos de atención ciudadana (112, 016, 060)",
+-        "I can apply 'Relación funcional de números abreviados de servicio público («el 112 para emergencias», «el 016 contra la violencia de género»)' in civic and constitutional contexts"
++        "I can say what to do in an emergency in Spain, using *si* + present (*si la AEMET da un aviso rojo, …*).",
++        "I can explain AEMET's yellow, orange and red warnings.",
++        "I can say what ES-Alert does.",
++        "I can say what the 112, 016, 024 and 060 are for and which of them are free."
+       ]
+     }
+   ]
+diff --git a/content/es-es/lessons/b1/b1-transporte-consolidation.json b/content/es-es/lessons/b1/b1-transporte-consolidation.json
+index 514026b9..8e01746a 100644
+--- a/content/es-es/lessons/b1/b1-transporte-consolidation.json
++++ b/content/es-es/lessons/b1/b1-transporte-consolidation.json
+@@ -1,15 +1,15 @@
+ {
+   "id": "lesson.b1.transporte.consolidation",
+-  "title": "Consolidación: Transporte, Comunicaciones y Emergencias 112",
++  "title": "Review: transport, the post and emergencies",
+   "level": "B1",
+-  "goal": "Consolidate your knowledge of Transporte, Comunicaciones y Emergencias 112 for the CCSE citizenship exam.",
+-  "grammar": "Review of grammatical structures from Transporte, Comunicaciones y Emergencias 112",
++  "goal": "I can explain how people travel and keep safe in Spain: trains, airports and ports, roads and city transport, the post and the phone, warnings and help lines.",
++  "grammar": "Review of the unit's grammar: superlatives, passive se, el que after a preposition, que and quien, si + present",
+   "sections": [
+     {
+       "type": "goal",
+       "items": [
+-        "Review all 5 lessons of Transporte, Comunicaciones y Emergencias 112 for the CCSE citizenship exam",
+-        "Consolidate 40 civic vocabulary terms and 5 B1 grammatical structures"
++        "I can explain how people travel and keep safe in Spain: trains, airports and ports, roads and city transport, the post and the phone, warnings and help lines.",
++        "I can use superlatives, the passive *se*, *el que* after a preposition, *que* and *quien*, and *si* + present to talk about transport and emergencies."
+       ]
+     },
+     {
+@@ -34,8 +34,8 @@
+     {
+       "type": "checklist",
+       "items": [
+-        "I can review all 5 lessons of Transporte, Comunicaciones y Emergencias 112 for the CCSE citizenship exam",
+-        "I can consolidate 40 civic vocabulary terms and 5 B1 grammatical structures"
++        "I can explain how people travel and keep safe in Spain: trains, airports and ports, roads and city transport, the post and the phone, warnings and help lines.",
++        "I can use superlatives, the passive *se*, *el que* after a preposition, *que* and *quien*, and *si* + present to talk about transport and emergencies."
+       ]
+     }
+   ]
+diff --git a/content/es-es/stories/world/b1/b1-transporte-01-superlativosinfraestructuraferroviariaave.json b/content/es-es/stories/world/b1/b1-transporte-01-superlativosinfraestructuraferroviariaave.json
+index 5838fe6e..aa77762c 100644
+--- a/content/es-es/stories/world/b1/b1-transporte-01-superlativosinfraestructuraferroviariaave.json
++++ b/content/es-es/stories/world/b1/b1-transporte-01-superlativosinfraestructuraferroviariaave.json
+@@ -1,45 +1,44 @@
+ {
+   "id": "story.b1.transporte.01",
+-  "title": "A trescientos kilómetros por hora por la península",
++  "title": "El tren y la alta velocidad",
+   "level": "B1",
+   "lesson": 1,
+   "order": 1,
+   "type": "world",
+   "estimatedMinutes": 5,
+-  "summary": "Conocer la organización del transporte ferroviario en España (RENFE y ADIF) y el liderazgo mundial y europeo de la red de Alta Velocidad Española (AVE).",
++  "summary": "I can say who runs Spain's railways and what the AVE is, using superlatives such as *la más larga de Europa*.",
+   "characters": [],
+   "location": "España",
+   "grammar": [
+-    "superlativos-infraestructura-ferroviaria-ave"
++    "superlatives"
+   ],
+   "vocabularyTopics": [
+-    "Transporte, Comunicaciones y Emergencias 112",
+-    "El ferrocarril en España: RENFE, la alta velocidad (AVE) y ADIF"
++    "Trains in Spain: Renfe, ADIF and high-speed rail"
+   ],
+   "paragraphs": [
+     {
+       "type": "narration",
+-      "text": "El ferrocarril constituye uno de los grandes emblemas de la modernización de las infraestructuras en España. Desde la inauguración en 1992 de la primera línea de Alta Velocidad Española (AVE) entre Madrid y Sevilla con motivo de la Exposición Universal, España ha construido más de cuatro mil kilómetros de vías de alta velocidad, convirtiéndose en el país con la red de alta velocidad más extensa de toda Europa y el segundo del mundo después de China."
++      "text": "En España, mucha gente viaja en tren. Dos empresas públicas se ocupan del ferrocarril, y cada una tiene un trabajo diferente. ADIF gestiona la red: construye y cuida las vías y las estaciones. Renfe es la empresa pública que opera los trenes. Sus trenes llevan a los viajeros de una ciudad a otra y también llevan mercancías."
+     },
+     {
+       "type": "narration",
+-      "text": "En el sector público ferroviario español, dependiente del Ministerio de Transportes y Movilidad Sostenible, existen dos grandes entidades públicas empresariales con funciones complementarias: por un lado, ADIF (Administrador de Infraestructuras Ferroviarias), que es el organismo encargado de construir, mantener y gestionar las vías férreas, la electrificación y las estaciones de tren; y por otro lado, RENFE (Red Nacional de los Ferrocarriles Españoles), que es la compañía pública que opera los trenes de pasajeros y mercancías."
++      "text": "La primera línea de alta velocidad unió Madrid y Sevilla en 1992. Ese año Sevilla celebró la Exposición Universal, y el nuevo tren, el AVE, llevó a muchos visitantes a la ciudad. Después llegaron otras líneas. Hoy el AVE une Madrid con muchas ciudades, como Barcelona, Valencia, Málaga o Valladolid. Según ADIF, la red española de alta velocidad es la más larga de Europa."
+     },
+     {
+       "type": "narration",
+-      "text": "Los trenes de alta velocidad de RENFE (AVE y Avlo, junto con otros operadores como Ouigo e Iryo tras la liberalización ferroviaria) circulan a velocidades comerciales de hasta trescientos diez kilómetros por hora (310 km/h), conectando Madrid con Barcelona, Valencia, Alicante, Sevilla, Málaga, Córdoba, Zaragoza, Valladolid, León, Ourense, Oviedo, Murcia o Granada en pocas horas."
++      "text": "Durante muchos años, Renfe fue la única empresa con trenes de alta velocidad. Desde 2021, otras empresas también ofrecen estos viajes, como Ouigo e Iryo. Ahora los viajeros pueden elegir entre varias empresas en algunas líneas. Todas usan las mismas vías, porque la red es de ADIF y no de las empresas."
+     },
+     {
+       "type": "narration",
+-      "text": "Para los desplazamientos diarios de millones de trabajadores y estudiantes entre las grandes capitales y los municipios de su área metropolitana, el servicio más utilizado es la red de trenes de «Cercanías» (llamada «Rodalies» en Cataluña), complementada por los trenes regionales de Media Distancia y los ferrocarriles de vía estrecha del norte peninsular."
++      "text": "Para muchos viajeros, el AVE es la forma más rápida de ir de Madrid a Sevilla o a Barcelona. No tienen que ir al aeropuerto, y las estaciones están en el centro de las ciudades. Por eso muchos viajeros creen que el tren es la mejor forma de viajar entre estas ciudades."
+     },
+     {
+       "type": "narration",
+-      "text": "Además, el Gobierno de España y las comunidades autónomas impulsan abonos de transporte recurrentes y descuentos para jóvenes, familias numerosas y personas mayores de sesenta años (a través de la «Tarjeta Dorada» de RENFE) con el fin de fomentar una movilidad sostenible y reducir las emisiones contaminantes."
++      "text": "Las Cercanías son otro tipo de tren. Unen una gran ciudad con los pueblos y las ciudades de alrededor. Muchísima gente usa las Cercanías cada día para ir al trabajo o a clase. Hay Cercanías en Madrid, en Barcelona, en Valencia y en otras ciudades grandes. Los viajeros compran el billete en la estación, por internet o en el móvil."
+     }
+   ],
+   "narration": {
+-    "durationSeconds": 128.5,
++    "durationSeconds": 117.9,
+     "pacing": {
+       "speedMultiplier": 1.0,
+       "rate_str": "+0%",
+@@ -57,7 +56,7 @@
+       {
+         "paraIndex": 0,
+         "startTime": 0.0,
+-        "endTime": 31.9,
++        "endTime": 23.6,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -65,8 +64,8 @@
+       },
+       {
+         "paraIndex": 1,
+-        "startTime": 31.9,
+-        "endTime": 63.4,
++        "startTime": 23.6,
++        "endTime": 50.1,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -74,8 +73,8 @@
+       },
+       {
+         "paraIndex": 2,
+-        "startTime": 63.4,
+-        "endTime": 86.5,
++        "startTime": 50.1,
++        "endTime": 71.6,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -83,8 +82,8 @@
+       },
+       {
+         "paraIndex": 3,
+-        "startTime": 86.5,
+-        "endTime": 108.8,
++        "startTime": 71.6,
++        "endTime": 93.1,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -92,8 +91,8 @@
+       },
+       {
+         "paraIndex": 4,
+-        "startTime": 108.8,
+-        "endTime": 128.5,
++        "startTime": 93.1,
++        "endTime": 117.9,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -103,57 +102,57 @@
+     "pedagogical": {
+       "keyVocabulary": [
+         {
+-          "lemma": "el AVE",
++          "lemma": "el tren",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "Spanish High-Speed Train (Alta Velocidad Española)"
++          "gloss": "train"
+         },
+         {
+-          "lemma": "RENFE",
++          "lemma": "la vía",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "National Network of Spanish Railways (state train operator)"
++          "gloss": "railway track"
+         },
+         {
+-          "lemma": "ADIF",
++          "lemma": "la red",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "Railway Infrastructure Administrator (tracks and stations)"
++          "gloss": "network"
+         }
+       ],
+       "targetGrammar": [
+-        "superlativos-infraestructura-ferroviaria-ave"
++        "superlatives"
+       ],
+       "comprehensionQuestions": [
+         {
+-          "question": "¿Cómo se llaman los trenes de alta velocidad de RENFE en España, cuya red es la más extensa de Europa?",
++          "question": "What does ADIF do, according to the text?",
+           "options": [
+-            "AVE (Alta Velocidad Española)",
+-            "ITV",
+-            "BOE",
+-            "TGV francés"
++            "Construye y cuida las vías y las estaciones.",
++            "Opera los trenes de los viajeros.",
++            "Vende los billetes de los viajeros."
+           ],
+-          "correctIndex": 0
++          "correctIndex": 0,
++          "explanation": "The first paragraph says ADIF manages the network: it builds and looks after the tracks and the stations."
+         },
+         {
+-          "question": "¿Cuál es la compañía pública española tradicional encargada de operar los trenes de pasajeros (Cercanías, Media Distancia y AVE)?",
++          "question": "When did the first high-speed line open, according to the text?",
+           "options": [
+-            "SEPE",
+-            "AEMET",
+-            "AENA",
+-            "RENFE"
++            "En 1992, entre Madrid y Barcelona.",
++            "En 1992, entre Madrid y Sevilla.",
++            "En 2021, entre Madrid y Sevilla."
+           ],
+-          "correctIndex": 3
++          "correctIndex": 1,
++          "explanation": "The second paragraph says the first high-speed line joined Madrid and Seville in 1992."
+         },
+         {
+-          "question": "¿Qué organismo público español construye, mantiene y gestiona las vías del tren y las estaciones ferroviarias?",
++          "question": "Why can all the companies use the same tracks, according to the text?",
+           "options": [
+-            "ADIF (Administrador de Infraestructuras Ferroviarias)",
+-            "La Dirección General de Tráfico",
+-            "Patrimonio Nacional",
+-            "El Instituto Cervantes"
++            "Porque las vías son de Renfe.",
++            "Porque las vías son de cada empresa.",
++            "Porque la red es de ADIF."
+           ],
+-          "correctIndex": 0
++          "correctIndex": 2,
++          "explanation": "The third paragraph says they all use the same tracks because the network belongs to ADIF."
+         }
+       ]
+     }
+diff --git a/content/es-es/stories/world/b1/b1-transporte-02-apositivasdenominacionesaeropuertosaena.json b/content/es-es/stories/world/b1/b1-transporte-02-apositivasdenominacionesaeropuertosaena.json
+index 12e2c939..53767e5e 100644
+--- a/content/es-es/stories/world/b1/b1-transporte-02-apositivasdenominacionesaeropuertosaena.json
++++ b/content/es-es/stories/world/b1/b1-transporte-02-apositivasdenominacionesaeropuertosaena.json
+@@ -1,45 +1,40 @@
+ {
+   "id": "story.b1.transporte.02",
+-  "title": "Puertas aéreas y marítimas entre tres continentes",
++  "title": "Aeropuertos y puertos",
+   "level": "B1",
+   "lesson": 2,
+   "order": 2,
+   "type": "world",
+   "estimatedMinutes": 5,
+-  "summary": "Identificar a AENA como gestora de la red de aeropuertos españoles, conocer los principales aeropuertos (Madrid-Barajas y Barcelona-El Prat) y la red de Puertos del Estado.",
++  "summary": "I can say who runs Spain's airports and ports, using *se* with a verb (*se gestionan desde AENA*).",
+   "characters": [],
+   "location": "España",
+   "grammar": [
+-    "apositivas-denominaciones-aeropuertos-aena"
++    "pasiva-refleja"
+   ],
+   "vocabularyTopics": [
+-    "Transporte, Comunicaciones y Emergencias 112",
+-    "Aeropuertos (AENA) y Puertos del Estado"
++    "Airports and ports: AENA and Puertos del Estado"
+   ],
+   "paragraphs": [
+     {
+       "type": "narration",
+-      "text": "Por su situación geográfica estratégica entre Europa, África y América, así como por su condición de potencia turística mundial y contar con dos archipiélagos (Baleares y Canarias), el transporte aéreo y marítimo desempeña un papel vital en la cohesión territorial y económica de España."
++      "text": "Muchos turistas llegan a España en avión, y muchos españoles también viajan en avión dentro del país. La mayoría de los aeropuertos públicos se gestionan desde AENA. AENA es una empresa, y el Estado tiene más de la mitad de la empresa. AENA cuida las pistas y los edificios de los aeropuertos y organiza los servicios para los viajeros."
+     },
+     {
+       "type": "narration",
+-      "text": "La entidad encargada de gestionar los cuarenta y seis aeropuertos públicos y los dos helipuertos de interés general en España es AENA (Aeropuertos Españoles y Navegación Aérea), el primer operador aeroportuario del mundo por volumen de pasajeros, mientras que la entidad pública ENAIRE se encarga del control del tráfico y la navegación aérea."
++      "text": "Los dos aeropuertos más grandes son Adolfo Suárez Madrid-Barajas y Josep Tarradellas Barcelona-El Prat. Llevan el nombre de dos políticos de la Transición. Adolfo Suárez fue el primer presidente del Gobierno elegido por los ciudadanos después de Franco. Josep Tarradellas fue presidente de la Generalitat de Cataluña cuando Cataluña recuperó su gobierno, en 1977. En todos los aeropuertos, antes de subir al avión, se revisa el equipaje de mano."
+     },
+     {
+       "type": "narration",
+-      "text": "El aeropuerto con mayor número de pasajeros y vuelos internacionales del país es el Aeropuerto Adolfo Suárez Madrid-Barajas, principal centro de conexión aérea entre Europa e Iberoamérica. Le siguen en volumen de tráfico el Aeropuerto Josep Tarradellas Barcelona-El Prat, el Aeropuerto de Palma de Mallorca, el Aeropuerto de Málaga-Costa del Sol, el Aeropuerto de Alicante-Elche Miguel Hernández y los grandes aeropuertos canarios de Gran Canaria y Tenerife Sur."
++      "text": "España tiene mucha costa y muchos puertos. Puertos del Estado coordina los puertos públicos, y cada puerto grande tiene su propia autoridad. Por los puertos se transportan muchas mercancías, como coches, comida o ropa. Entre los puertos más grandes están Algeciras, Valencia y Barcelona. En Algeciras, muy cerca de África, se cargan y se descargan muchísimos contenedores."
+     },
+     {
+       "type": "narration",
+-      "text": "Para garantizar la igualdad de todos los españoles en el derecho a la movilidad, el Estado subvenciona con un descuento del setenta y cinco por ciento (75 %) el precio de los billetes de avión y de barco de los ciudadanos residentes en las Islas Canarias, las Islas Baleares, Ceuta y Melilla en sus viajes con el resto del territorio nacional."
+-    },
+-    {
+-      "type": "narration",
+-      "text": "En el ámbito marítimo, el organismo público Puertos del Estado coordina las veintiocho Autoridades Portuarias que administran cuarenta y seis puertos de interés general. Entre ellos destacan el Puerto de Bahía de Algeciras (Cádiz), el Puerto de Valencia y el Puerto de Barcelona —líderes del Mediterráneo en tráfico de contenedores y cruceros—, junto con los puertos de Bilbao, Las Palmas y Santa Cruz de Tenerife."
++      "text": "Los puertos y los aeropuertos son muy importantes para las islas. A las Baleares y a Canarias la gente viaja en avión o en barco. También hay barcos entre la península y Ceuta y Melilla, las dos ciudades españolas del norte de África. Para la gente de las islas, el barco y el avión son como el tren o el autobús para la gente de la península."
+     }
+   ],
+   "narration": {
+-    "durationSeconds": 122.3,
++    "durationSeconds": 104.3,
+     "pacing": {
+       "speedMultiplier": 1.0,
+       "rate_str": "+0%",
+@@ -57,7 +52,7 @@
+       {
+         "paraIndex": 0,
+         "startTime": 0.0,
+-        "endTime": 18.5,
++        "endTime": 24.4,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -65,8 +60,8 @@
+       },
+       {
+         "paraIndex": 1,
+-        "startTime": 18.5,
+-        "endTime": 40.8,
++        "startTime": 24.4,
++        "endTime": 53.0,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -74,8 +69,8 @@
+       },
+       {
+         "paraIndex": 2,
+-        "startTime": 40.8,
+-        "endTime": 69.4,
++        "startTime": 53.0,
++        "endTime": 76.6,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -83,17 +78,8 @@
+       },
+       {
+         "paraIndex": 3,
+-        "startTime": 69.4,
+-        "endTime": 95.0,
+-        "speaker": "Narrator",
+-        "lang": "es",
+-        "cues": [],
+-        "pronunciations": []
+-      },
+-      {
+-        "paraIndex": 4,
+-        "startTime": 95.0,
+-        "endTime": 122.3,
++        "startTime": 76.6,
++        "endTime": 104.3,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -103,57 +89,57 @@
+     "pedagogical": {
+       "keyVocabulary": [
+         {
+-          "lemma": "AENA",
++          "lemma": "el aeropuerto",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "Spanish Airports and Air Navigation (airport operator)"
++          "gloss": "airport"
+         },
+         {
+-          "lemma": "Puertos del Estado",
++          "lemma": "el puerto",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "State Ports agency (Ministry of Transport)"
++          "gloss": "port, harbour"
+         },
+         {
+-          "lemma": "el descuento de residente",
++          "lemma": "el avión",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "resident travel discount (75% for islands, Ceuta, and Melilla)"
++          "gloss": "aeroplane"
+         }
+       ],
+       "targetGrammar": [
+-        "apositivas-denominaciones-aeropuertos-aena"
++        "pasiva-refleja"
+       ],
+       "comprehensionQuestions": [
+         {
+-          "question": "¿Qué empresa de mayoría pública gestiona la red de aeropuertos de interés general en España?",
++          "question": "What does the State own of AENA, according to the text?",
+           "options": [
+-            "ONCE",
+-            "AENA (Aeropuertos Españoles y Navegación Aérea)",
+-            "RENFE",
+-            "ADIF"
++            "Menos de la mitad de la empresa.",
++            "Más de la mitad de la empresa.",
++            "Toda la empresa."
+           ],
+-          "correctIndex": 1
++          "correctIndex": 1,
++          "explanation": "The first paragraph says the State has more than half of the company."
+         },
+         {
+-          "question": "¿Cuál es el aeropuerto con mayor tráfico de pasajeros de España y cómo se llama oficialmente?",
++          "question": "Who was Josep Tarradellas, according to the text?",
+           "options": [
+-            "El Aeropuerto Adolfo Suárez Madrid-Barajas",
+-            "El Aeropuerto de Huesca",
+-            "El Aeropuerto de Salamanca",
+-            "El Aeropuerto de Burgos"
++            "El primer presidente del Gobierno después de Franco.",
++            "El director de AENA en Barcelona.",
++            "Presidente de la Generalitat de Cataluña."
+           ],
+-          "correctIndex": 0
++          "correctIndex": 2,
++          "explanation": "The second paragraph says he was president of the Generalitat of Catalonia when Catalonia got its government back in 1977."
+         },
+         {
+-          "question": "¿Qué porcentaje de descuento estatal en los billetes de avión y barco hacia el resto de España tienen por ley los residentes en Canarias, Baleares, Ceuta y Melilla?",
++          "question": "How do people travel to the Balearic and Canary Islands, according to the text?",
+           "options": [
+-            "Un descuento del 75 %",
+-            "Solo un 1 % en invierno",
+-            "Ningún descuento",
+-            "Un descuento del 5 %"
++            "En avión o en barco.",
++            "En barco o en tren.",
++            "Solo en avión."
+           ],
+-          "correctIndex": 0
++          "correctIndex": 0,
++          "explanation": "The last paragraph says people travel there by plane or by boat."
+         }
+       ]
+     }
+diff --git a/content/es-es/stories/world/b1/b1-transporte-03-nomenclaturaviallimitesvelocidadautovias.json b/content/es-es/stories/world/b1/b1-transporte-03-nomenclaturaviallimitesvelocidadautovias.json
+index 7f2dcc44..ba83e8be 100644
+--- a/content/es-es/stories/world/b1/b1-transporte-03-nomenclaturaviallimitesvelocidadautovias.json
++++ b/content/es-es/stories/world/b1/b1-transporte-03-nomenclaturaviallimitesvelocidadautovias.json
+@@ -1,45 +1,44 @@
+ {
+   "id": "story.b1.transporte.03",
+-  "title": "Del Kilómetro Cero de la Puerta del Sol a todos los rincones",
++  "title": "Carreteras y transporte público",
+   "level": "B1",
+   "lesson": 3,
+   "order": 3,
+   "type": "world",
+   "estimatedMinutes": 5,
+-  "summary": "Conocer la estructura radial de las carreteras del Estado (Kilómetro Cero en la Puerta del Sol y autovías A-1 a A-6), los límites de velocidad y el transporte metropolitano.",
++  "summary": "I can describe Spain's roads and city transport, using *el que* after a preposition (*el punto desde el que…*).",
+   "characters": [],
+   "location": "España",
+   "grammar": [
+-    "nomenclatura-vial-limites-velocidad-autovias"
++    "relativas-preposicion-el-que"
+   ],
+   "vocabularyTopics": [
+-    "Transporte, Comunicaciones y Emergencias 112",
+-    "La red de carreteras (autovías A-1 a A-6) y el transporte público urbano"
++    "Roads and public transport: motorways, speed limits and the travel pass"
+   ],
+   "paragraphs": [
+     {
+       "type": "narration",
+-      "text": "La Red de Carreteras del Estado en España se caracteriza históricamente por una estructura radial cuyo punto de partida simbólico y geográfico se encuentra en el centro de Madrid: la placa del «Kilómetro Cero» situada en la acera de la Puerta del Sol, frente a la Real Casa de Correos."
++      "text": "Las carreteras principales del Estado salen de Madrid hacia la costa y las fronteras, como los radios de una rueda. En la Puerta del Sol, en el centro de Madrid, hay una placa en el suelo. Es el kilómetro cero, el punto desde el que se miden las carreteras. Por eso los números de los kilómetros suben cuando un coche sale de Madrid."
+     },
+     {
+       "type": "narration",
+-      "text": "Desde Madrid parten las seis grandes autovías radiales nacionales numeradas en el sentido de las agujas del reloj de la A-1 a la A-6: la A-1 (Autovía del Norte, hacia Burgos, Vitoria y San Sebastián), la A-2 (Autovía del Nordeste, hacia Zaragoza y Barcelona), la A-3 (Autovía del Este, hacia Valencia), la A-4 (Autovía del Sur o de Andalucía, hacia Córdoba, Sevilla y Cádiz), la A-5 (Autovía del Suroeste, hacia Extremadura y Lisboa) y la A-6 (Autovía del Noroeste, hacia Valladolid, Lugo y A Coruña)."
++      "text": "Las seis autovías principales se llaman A-1, A-2, A-3, A-4, A-5 y A-6. La A-1 va hacia Irún, en la frontera con Francia. La A-2 va hacia Barcelona, la A-3 hacia Valencia y la A-4 hacia Cádiz. La A-5 va hacia Badajoz, cerca de Portugal, y la A-6 hacia A Coruña, en Galicia."
+     },
+     {
+       "type": "narration",
+-      "text": "A esta red radial se suman grandes ejes transversales como la Autovía del Mediterráneo (A-7, desde Algeciras hasta la frontera francesa por toda la costa levantina y catalana), la Autovía del Cantábrico (A-8, por el norte) y la Autovía Ruta de la Plata (A-66, de Gijón a Sevilla). En España, las «autovías» (identificadas con la letra A-) son siempre gratuitas, mientras que algunas «autopistas» (identificadas con las letras AP-) pueden requerir el pago de un peaje."
++      "text": "En España hay autopistas y autovías. Las autopistas pueden tener peaje: es el dinero que se paga por usarlas. Las autovías son gratuitas. El límite de velocidad es de 120 kilómetros por hora en autopistas y autovías, y de 90 en las otras carreteras fuera de las ciudades. En las ciudades, el límite general es de 50. Desde 2021, es de 30 en las calles con un solo carril para cada sentido."
+     },
+     {
+       "type": "narration",
+-      "text": "De acuerdo con el Reglamento General de Circulación de la DGT, el límite máximo general de velocidad para automóviles turismos y motocicletas en autovías y autopistas es de ciento veinte kilómetros por hora (120 km/h); en carreteras convencionales fuera de poblado es de noventa kilómetros por hora (90 km/h); y dentro de las ciudades es de treinta kilómetros por hora (30 km/h) en calles de un solo carril por sentido y de cincuenta kilómetros por hora (50 km/h) en avenidas de dos o más carriles."
++      "text": "En las ciudades hay mucho transporte público. Madrid, Barcelona, Valencia, Bilbao y otras ciudades tienen metro, y muchas tienen también tranvía. Todas tienen autobuses. Mucha gente compra el abono, una tarjeta con la que se puede viajar todo el mes en el transporte público."
+     },
+     {
+       "type": "narration",
+-      "text": "Dentro de las grandes ciudades españolas, los ciudadanos disponen de modernas redes de transporte público colectivo integradas mediante tarjetas recargables y abonos mensuales: redes de Metro (subterráneo en Madrid, Barcelona, Valencia, Bilbao, Sevilla, Málaga, Palma y Granada), tranvías, autobuses urbanos de bajas emisiones y sistemas públicos municipales de alquiler de bicicletas eléctricas como BiciMAD en Madrid o Bicing en Barcelona."
++      "text": "Las ciudades grandes tienen ahora zonas de bajas emisiones. Son zonas en las que los coches que más contaminan no pueden entrar o solo pueden entrar con límites. Así las ciudades quieren tener un aire más limpio. Cada ciudad decide sus propias reglas, y por eso conviene mirarlas antes de viajar en coche."
+     }
+   ],
+   "narration": {
+-    "durationSeconds": 149.5,
++    "durationSeconds": 117.9,
+     "pacing": {
+       "speedMultiplier": 1.0,
+       "rate_str": "+0%",
+@@ -57,7 +56,7 @@
+       {
+         "paraIndex": 0,
+         "startTime": 0.0,
+-        "endTime": 21.0,
++        "endTime": 26.1,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -65,8 +64,8 @@
+       },
+       {
+         "paraIndex": 1,
+-        "startTime": 21.0,
+-        "endTime": 56.7,
++        "startTime": 26.1,
++        "endTime": 48.0,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -74,8 +73,8 @@
+       },
+       {
+         "paraIndex": 2,
+-        "startTime": 56.7,
+-        "endTime": 88.6,
++        "startTime": 48.0,
++        "endTime": 77.8,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -83,8 +82,8 @@
+       },
+       {
+         "paraIndex": 3,
+-        "startTime": 88.6,
+-        "endTime": 124.3,
++        "startTime": 77.8,
++        "endTime": 96.0,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -92,8 +91,8 @@
+       },
+       {
+         "paraIndex": 4,
+-        "startTime": 124.3,
+-        "endTime": 149.5,
++        "startTime": 96.0,
++        "endTime": 117.9,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -103,57 +102,57 @@
+     "pedagogical": {
+       "keyVocabulary": [
+         {
+-          "lemma": "el Kilómetro Cero",
++          "lemma": "la carretera",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "Kilometer Zero (origin milestone of Spain's radial roads in Puerta del Sol)"
++          "gloss": "road"
+         },
+         {
+-          "lemma": "la autovía",
++          "lemma": "la autopista",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "free dual-carriageway highway (A-1, A-2, etc.)"
++          "gloss": "motorway (it may have a toll)"
+         },
+         {
+-          "lemma": "la autopista de peaje",
++          "lemma": "la autovía",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "toll motorway (AP-)"
++          "gloss": "dual carriageway, free motorway"
+         }
+       ],
+       "targetGrammar": [
+-        "nomenclatura-vial-limites-velocidad-autovias"
++        "relativas-preposicion-el-que"
+       ],
+       "comprehensionQuestions": [
+         {
+-          "question": "¿En qué plaza de Madrid se encuentra la famosa placa del «Kilómetro Cero», punto de origen de las seis grandes carreteras radiales de España?",
++          "question": "What is kilometre zero, according to the text?",
+           "options": [
+-            "En la Puerta del Sol",
+-            "En la Plaza de Oriente",
+-            "En la Glorieta de Atocha",
+-            "En la Plaza de Castilla"
++            "El punto desde el que se miden las carreteras.",
++            "El punto desde el que sale el metro de Madrid.",
++            "El punto desde el que empiezan las autopistas de peaje."
+           ],
+-          "correctIndex": 0
++          "correctIndex": 0,
++          "explanation": "The first paragraph says kilometre zero, in the Puerta del Sol, is the point from which the roads are measured."
+         },
+         {
+-          "question": "¿Cuál es el límite máximo general de velocidad permitido en España para coches turismos y motocicletas cuando circulan por autovías y autopistas?",
++          "question": "Where does the A-3 go, according to the text?",
+           "options": [
+-            "120 kilómetros por hora (120 km/h)",
+-            "No existe límite de velocidad",
+-            "160 kilómetros por hora",
+-            "80 kilómetros por hora"
++            "Hacia Cádiz.",
++            "Hacia Valencia.",
++            "Hacia Badajoz."
+           ],
+-          "correctIndex": 0
++          "correctIndex": 1,
++          "explanation": "The second paragraph says the A-3 goes towards Valencia."
+         },
+         {
+-          "question": "¿Qué diferencia existe en España entre una «autovía» (A-) y una «autopista de peaje» (AP-)?",
++          "question": "What is the speed limit in towns as a general rule, according to the text?",
+           "options": [
+-            "Por las autovías solo pueden circular bicicletas",
+-            "Las autopistas son caminos de tierra sin asfaltar",
+-            "No hay ninguna carretera gratuita en España",
+-            "Las autovías son de uso público gratuito y en las autopistas de peaje hay que abonar una tarifa por circular"
++            "90 kilómetros por hora.",
++            "120 kilómetros por hora.",
++            "50 kilómetros por hora."
+           ],
+-          "correctIndex": 3
++          "correctIndex": 2,
++          "explanation": "The third paragraph says the general limit in towns is 50 km/h."
+         }
+       ]
+     }
+diff --git a/content/es-es/stories/world/b1/b1-transporte-04-codificacionnumericapostaltelefonica.json b/content/es-es/stories/world/b1/b1-transporte-04-codificacionnumericapostaltelefonica.json
+index c4a52c6b..6c446535 100644
+--- a/content/es-es/stories/world/b1/b1-transporte-04-codificacionnumericapostaltelefonica.json
++++ b/content/es-es/stories/world/b1/b1-transporte-04-codificacionnumericapostaltelefonica.json
+@@ -1,45 +1,44 @@
+ {
+   "id": "story.b1.transporte.04",
+-  "title": "Cinco cifras para cada destino y una red que llega a todas partes",
++  "title": "Correos y los teléfonos",
+   "level": "B1",
+   "lesson": 4,
+   "order": 4,
+   "type": "world",
+   "estimatedMinutes": 5,
+-  "summary": "Conocer el funcionamiento de la Sociedad Estatal Correos y Telégrafos, la estructura de cinco dígitos del código postal español (01 a 52) y el prefijo telefónico internacional (+34).",
++  "summary": "I can explain how Spanish postcodes and phone numbers work, using relative clauses with *que* and *quien*.",
+   "characters": [],
+   "location": "España",
+   "grammar": [
+-    "codificacion-numerica-postal-telefonica"
++    "relative-clauses"
+   ],
+   "vocabularyTopics": [
+-    "Transporte, Comunicaciones y Emergencias 112",
+-    "Correos, códigos postales y telecomunicaciones en España"
++    "The post and the phone: Correos, postcodes and dialling codes"
+   ],
+   "paragraphs": [
+     {
+       "type": "narration",
+-      "text": "El servicio postal universal en todo el territorio nacional —incluidas las aldeas rurales más pequeñas y las islas— está garantizado por la Sociedad Estatal Correos y Telégrafos, conocida por todos los ciudadanos como «Correos», una empresa cien por cien pública fundada hace más de trescientos años y fácilmente identificable por el color amarillo de sus buzones y su logotipo con la cornamusa coronada."
++      "text": "Correos es el servicio postal público de España. Su nombre completo es Sociedad Estatal Correos y Telégrafos. Correos lleva cartas y paquetes a todo el país. En sus oficinas la gente compra sellos y envía cartas y paquetes. En la calle hay buzones amarillos, que son de Correos. El cartero es quien lleva las cartas a las casas."
+     },
+     {
+       "type": "narration",
+-      "text": "En las oficinas de Correos no solo se envían y reciben cartas ordinarias, cartas certificadas, paquetes y giros postales, sino que también se realiza un trámite fundamental para la democracia española: la solicitud y el envío gratuito del «voto por correo» en todas las elecciones generales, autonómicas, municipales y europeas, además de funcionar como registro administrativo oficial para enviar documentos a cualquier ministerio o ayuntamiento (mediante el sistema ORVE)."
++      "text": "Todas las direcciones tienen un código postal de cinco cifras. Las dos primeras cifras dicen la provincia. Van del 01 al 52, en el orden alfabético de los nombres antiguos de las provincias. Por ejemplo, el 01 es Álava, el 08 es Barcelona y el 28 es Madrid. Al final están Ceuta, con el 51, y Melilla, con el 52. Las otras tres cifras dicen la zona de la ciudad o el pueblo."
+     },
+     {
+       "type": "narration",
+-      "text": "Para clasificar la correspondencia, España utiliza desde 1984 un «código postal» formado por cinco dígitos numéricos (5 cifras). Los dos primeros dígitos (del 01 al 52) identifican siempre la provincia española o ciudad autónoma a la que pertenece la dirección: por ejemplo, todos los códigos postales de la provincia de Madrid empiezan por 28 (como 28001), los de Barcelona por 08, los de Valencia por 46, los de Sevilla por 41, los de Ceuta por 51 y los de Melilla por 52."
++      "text": "Quien envía una carta debe escribir bien el código postal, porque así la carta llega antes. Muchas personas que compran por internet reciben los paquetes en casa, pero también pueden recogerlos en una oficina de Correos."
+     },
+     {
+       "type": "narration",
+-      "text": "En el ámbito de las telecomunicaciones, España es el país de la Unión Europea con mayor cobertura de fibra óptica hasta el hogar (FTTH) y redes móviles 5G. Para llamar a España desde el extranjero es necesario marcar el prefijo telefónico internacional español: el +34 (o 0034)."
++      "text": "El prefijo internacional de España es el +34. Quien llama desde otro país marca primero el +34 y después el número. Los números españoles tienen nueve cifras. Los números que empiezan por 6 o por 7 son de móvil. Los números de teléfono fijo empiezan casi siempre por 9."
+     },
+     {
+       "type": "narration",
+-      "text": "Dentro de España, todos los números de teléfono ordinarios constan de nueve cifras (9 dígitos): los teléfonos fijos geográficos comienzan siempre por el número 9 o el 8 (seguidos del código de cada provincia, como 91 en Madrid o 93 en Barcelona), los teléfonos móviles comienzan por el 6 o por el 7, y los números que comienzan por 900 u 800 son siempre de llamada totalmente gratuita para el ciudadano."
++      "text": "Hoy mucha gente usa más el móvil que el teléfono fijo, y escribe más mensajes que cartas. Pero Correos sigue llevando cartas de la Administración, paquetes y muchos documentos importantes a todas las casas del país."
+     }
+   ],
+   "narration": {
+-    "durationSeconds": 139.4,
++    "durationSeconds": 104.3,
+     "pacing": {
+       "speedMultiplier": 1.0,
+       "rate_str": "+0%",
+@@ -57,7 +56,7 @@
+       {
+         "paraIndex": 0,
+         "startTime": 0.0,
+-        "endTime": 26.5,
++        "endTime": 24.0,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -65,8 +64,8 @@
+       },
+       {
+         "paraIndex": 1,
+-        "startTime": 26.5,
+-        "endTime": 55.5,
++        "startTime": 24.0,
++        "endTime": 54.2,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -74,8 +73,8 @@
+       },
+       {
+         "paraIndex": 2,
+-        "startTime": 55.5,
+-        "endTime": 89.9,
++        "startTime": 54.2,
++        "endTime": 69.1,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -83,8 +82,8 @@
+       },
+       {
+         "paraIndex": 3,
+-        "startTime": 89.9,
+-        "endTime": 109.6,
++        "startTime": 69.1,
++        "endTime": 89.4,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -92,8 +91,8 @@
+       },
+       {
+         "paraIndex": 4,
+-        "startTime": 109.6,
+-        "endTime": 139.4,
++        "startTime": 89.4,
++        "endTime": 104.3,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -106,54 +105,54 @@
+           "lemma": "Correos",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "Spanish State Postal Service (Sociedad Estatal Correos y Telégrafos)"
++          "gloss": "the Spanish postal service, the post office"
+         },
+         {
+-          "lemma": "el código postal",
++          "lemma": "la carta",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "postal / ZIP code (5 digits in Spain; first 2 = province)"
++          "gloss": "letter"
+         },
+         {
+-          "lemma": "el prefijo internacional",
++          "lemma": "el sello",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "international telephone dialing code (+34 for Spain)"
++          "gloss": "stamp"
+         }
+       ],
+       "targetGrammar": [
+-        "codificacion-numerica-postal-telefonica"
++        "relative-clauses"
+       ],
+       "comprehensionQuestions": [
+         {
+-          "question": "¿De cuántos números consta el código postal en España y qué indican sus dos primeras cifras?",
++          "question": "What colour are the postboxes, according to the text?",
+           "options": [
+-            "En España no existen códigos postales",
+-            "Consta de 10 números elegidos al azar por cada vecino",
+-            "Consta de 2 letras y 1 número",
+-            "Consta de 5 números (cinco dígitos) y sus dos primeras cifras indican la provincia (del 01 al 52)"
++            "Rojos.",
++            "Amarillos.",
++            "Verdes."
+           ],
+-          "correctIndex": 3
++          "correctIndex": 1,
++          "explanation": "The first paragraph says the postboxes in the street are yellow and belong to Correos."
+         },
+         {
+-          "question": "¿Cuál es el prefijo telefónico internacional que hay que marcar para llamar por teléfono a España desde cualquier otro país?",
++          "question": "Which number is Madrid's in the postcode, according to the text?",
+           "options": [
+-            "+1",
+-            "+55",
+-            "+34 (o 0034)",
+-            "+44"
++            "El 01.",
++            "El 52.",
++            "El 28."
+           ],
+-          "correctIndex": 2
++          "correctIndex": 2,
++          "explanation": "The second paragraph says 28 is Madrid."
+         },
+         {
+-          "question": "¿Dónde se solicita y envía gratuitamente el voto por correo cuando un ciudadano no puede acudir en persona al colegio electoral el día de las elecciones?",
++          "question": "How many digits do Spanish phone numbers have, according to the text?",
+           "options": [
+-            "En los talleres mecánicos",
+-            "En las taquillas del cine",
+-            "En cualquier oficina de Correos",
+-            "En las farmacias de guardia"
++            "Nueve cifras.",
++            "Cinco cifras.",
++            "Siete cifras."
+           ],
+-          "correctIndex": 2
++          "correctIndex": 0,
++          "explanation": "The fourth paragraph says Spanish numbers have nine digits."
+         }
+       ]
+     }
+diff --git a/content/es-es/stories/world/b1/b1-transporte-05-numerosabreviadosserviciopublicoemergencias.json b/content/es-es/stories/world/b1/b1-transporte-05-numerosabreviadosserviciopublicoemergencias.json
+index 51efffb3..23883a8f 100644
+--- a/content/es-es/stories/world/b1/b1-transporte-05-numerosabreviadosserviciopublicoemergencias.json
++++ b/content/es-es/stories/world/b1/b1-transporte-05-numerosabreviadosserviciopublicoemergencias.json
+@@ -1,45 +1,44 @@
+ {
+   "id": "story.b1.transporte.05",
+-  "title": "Una red permanente de alerta, información y auxilio ciudadano",
++  "title": "Avisos y teléfonos de ayuda",
+   "level": "B1",
+   "lesson": 5,
+   "order": 5,
+   "type": "world",
+   "estimatedMinutes": 5,
+-  "summary": "Conocer el sistema de Protección Civil, los avisos meteorológicos de la AEMET y los principales teléfonos públicos gratuitos de emergencia y atención ciudadana en España (112, 016, 060, 011, 024).",
++  "summary": "I can say what to do in an emergency in Spain, using *si* + present (*si la AEMET da un aviso rojo, …*).",
+   "characters": [],
+   "location": "España",
+   "grammar": [
+-    "numeros-abreviados-servicio-publico-emergencias"
++    "si-clauses"
+   ],
+   "vocabularyTopics": [
+-    "Transporte, Comunicaciones y Emergencias 112",
+-    "Protección Civil, AEMET y los teléfonos de atención ciudadana (112, 016, 060)"
++    "Warnings and help lines: Protección Civil, AEMET and public phone numbers"
+   ],
+   "paragraphs": [
+     {
+       "type": "narration",
+-      "text": "Para proteger la vida de las personas y los bienes frente a catástrofes naturales —como inundaciones, incendios forestales, nevadas intensas o erupciones volcánicas—, España cuenta con el Sistema Nacional de Protección Civil, coordinado por el Ministerio del Interior junto con las comunidades autónomas, los ayuntamientos, los cuerpos de bomberos y la Unidad Militar de Emergencias (UME) de las Fuerzas Armadas."
++      "text": "Cuando hay una emergencia grande, como una inundación o un incendio, Protección Civil organiza la ayuda. Trabaja con los bomberos, la policía, los médicos y los ayuntamientos. El número de emergencias es el 112. Es gratuito y funciona en España y en toda la Unión Europea. Si alguien está en peligro, llama al 112."
+     },
+     {
+       "type": "narration",
+-      "text": "Un organismo científico fundamental para anticiparse a los riesgos climáticos es la Agencia Estatal de Meteorología (AEMET), adscrita al Ministerio para la Transición Ecológica. La AEMET elabora diariamente la predicción del tiempo para todos los municipios españoles y emite avisos meteorológicos oficiales clasificados en tres niveles de riesgo por colores: nivel amarillo (riesgo moderado), nivel naranja (riesgo importante) y nivel rojo (riesgo extremo)."
++      "text": "La AEMET, la Agencia Estatal de Meteorología, estudia el tiempo y da avisos cuando el tiempo puede ser peligroso: mucha lluvia, mucho viento, nieve o mucho calor. Los avisos tienen tres colores: amarillo, naranja y rojo. Si hay un aviso amarillo, hay que tener cuidado. Si la AEMET da un aviso naranja, el peligro es mayor. Si da un aviso rojo, el peligro es muy grande, y es mejor no viajar."
+     },
+     {
+       "type": "narration",
+-      "text": "Ante cualquier emergencia real que requiera la intervención inmediata de una ambulancia, de los bomberos, de Salvamento Marítimo o de las fuerzas de seguridad, el ciudadano debe marcar el número único de emergencias 112, gratuito incluso desde teléfonos móviles sin saldo o bloqueados. Además, existen teléfonos directos específicos para la Policía Nacional (091), la Guardia Civil (062) y la Policía Local o Municipal (092)."
++      "text": "En una emergencia grave, las autoridades pueden usar ES-Alert. Es un sistema que envía un mensaje a todos los móviles de una zona. El mensaje explica qué pasa y qué hay que hacer. Si recibes un mensaje de ES-Alert, lee las instrucciones y síguelas."
+     },
+     {
+       "type": "narration",
+-      "text": "Dentro de los teléfonos sociales de protección de los derechos fundamentales destaca el 016, servicio público telefónico de información, asesoramiento jurídico y atención psicosocial inmediata para víctimas de violencia de género. El teléfono 016 es totalmente gratuito, funciona las 24 horas en más de cincuenta idiomas, es accesible para personas con discapacidad auditiva y tiene una característica vital de seguridad: las llamadas al 016 no dejan rastro en la factura telefónica."
++      "text": "Hay otros teléfonos públicos de ayuda. El 016 atiende a las víctimas de la violencia de género. Es gratuito y no aparece en la factura del teléfono. Desde 2022, el 024 atiende a las personas que piensan en el suicidio y a sus familias. También es gratuito y funciona las veinticuatro horas del día."
+     },
+     {
+       "type": "narration",
+-      "text": "Por último, para realizar consultas administrativas sin tratarse de una emergencia, los ciudadanos disponen del teléfono 060 para cualquier gestión con la Administración General del Estado (ministerios, DGT, DNI, becas), del teléfono 010 para información municipal de su ayuntamiento y del 011 para información sobre el estado del tráfico en las carreteras."
++      "text": "El 060 es diferente. Da información sobre los servicios de la Administración General del Estado, pero no es gratuito. No es un número para emergencias: si hay una emergencia, el número es siempre el 112."
+     }
+   ],
+   "narration": {
+-    "durationSeconds": 130.2,
++    "durationSeconds": 106.7,
+     "pacing": {
+       "speedMultiplier": 1.0,
+       "rate_str": "+0%",
+@@ -57,7 +56,7 @@
+       {
+         "paraIndex": 0,
+         "startTime": 0.0,
+-        "endTime": 25.2,
++        "endTime": 22.3,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -65,7 +64,7 @@
+       },
+       {
+         "paraIndex": 1,
+-        "startTime": 25.2,
++        "startTime": 22.3,
+         "endTime": 51.7,
+         "speaker": "Narrator",
+         "lang": "es",
+@@ -75,7 +74,7 @@
+       {
+         "paraIndex": 2,
+         "startTime": 51.7,
+-        "endTime": 78.6,
++        "endTime": 69.9,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -83,8 +82,8 @@
+       },
+       {
+         "paraIndex": 3,
+-        "startTime": 78.6,
+-        "endTime": 108.4,
++        "startTime": 69.9,
++        "endTime": 92.2,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -92,8 +91,8 @@
+       },
+       {
+         "paraIndex": 4,
+-        "startTime": 108.4,
+-        "endTime": 130.2,
++        "startTime": 92.2,
++        "endTime": 106.7,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -103,57 +102,57 @@
+     "pedagogical": {
+       "keyVocabulary": [
+         {
+-          "lemma": "el 112",
++          "lemma": "la AEMET",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "112 single European emergency number (medical, fire, police)"
++          "gloss": "AEMET, Spain's State Meteorological Agency"
+         },
+         {
+-          "lemma": "el 016",
++          "lemma": "el aviso",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "016 helpline for victims of gender-based violence (leaves no trace on bill)"
++          "gloss": "warning"
+         },
+         {
+-          "lemma": "el 060",
++          "lemma": "el peligro",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "060 General State Administration information telephone number"
++          "gloss": "danger"
+         }
+       ],
+       "targetGrammar": [
+-        "numeros-abreviados-servicio-publico-emergencias"
++        "si-clauses"
+       ],
+       "comprehensionQuestions": [
+         {
+-          "question": "¿Cuál es el teléfono público y gratuito en España que ofrece información y ayuda las 24 horas a las víctimas de violencia de género sin dejar rastro en la factura telefónica?",
++          "question": "When does AEMET give warnings, according to the text?",
+           "options": [
+-            "El 1004",
+-            "El 060",
+-            "El 011",
+-            "El 016"
++            "Cuando hay mucho tráfico en las carreteras.",
++            "Cuando el tiempo puede ser peligroso.",
++            "Cuando hay elecciones en el país."
+           ],
+-          "correctIndex": 3
++          "correctIndex": 1,
++          "explanation": "The second paragraph says AEMET gives warnings when the weather may be dangerous."
+         },
+         {
+-          "question": "¿Qué número de teléfono debe marcar un ciudadano para obtener información general sobre trámites y servicios de la Administración General del Estado (ministerios, DNI, DGT)?",
++          "question": "Which phone line is not free, according to the text?",
+           "options": [
+-            "El 062",
+-            "El 091",
+-            "El 060",
+-            "El 112"
++            "El 060.",
++            "El 016.",
++            "El 024."
+           ],
+-          "correctIndex": 2
++          "correctIndex": 0,
++          "explanation": "The last paragraph says the 060 gives information about State services but is not free."
+         },
+         {
+-          "question": "¿Qué agencia estatal elabora la predicción oficial del tiempo en España y emite los avisos amarillos, naranjas y rojos por fenómenos meteorológicos adversos?",
++          "question": "What does an ES-Alert message explain, according to the text?",
+           "options": [
+-            "La Agencia Tributaria (AEAT)",
+-            "La Agencia Española de Protección de Datos (AEPD)",
+-            "La Agencia Estatal de Meteorología (AEMET)",
+-            "El Instituto Nacional de las Artes Escénicas"
++            "Qué tiempo hace mañana en toda España.",
++            "Qué número hay que marcar para pedir información.",
++            "Qué pasa y qué hay que hacer."
+           ],
+-          "correctIndex": 2
++          "correctIndex": 2,
++          "explanation": "The third paragraph says the message explains what is happening and what to do."
+         }
+       ]
+     }
+diff --git a/content/es-es/vocabulary/b1/b1-transporte-01-voc.json b/content/es-es/vocabulary/b1/b1-transporte-01-voc.json
+index 5c10365a..4d07c5c6 100644
+--- a/content/es-es/vocabulary/b1/b1-transporte-01-voc.json
++++ b/content/es-es/vocabulary/b1/b1-transporte-01-voc.json
+@@ -1,48 +1,68 @@
+ {
+   "id": "vocab.b1.transporte.01",
+   "lesson": "b1-transporte-01",
+-  "title": "El ferrocarril en España: RENFE, la alta velocidad (AVE) y ADIF",
++  "title": "Trains in Spain: Renfe, ADIF and high-speed rail",
+   "theme": "Transporte, Comunicaciones y Emergencias 112",
+   "words": [
+     {
+-      "lemma": "el AVE",
++      "lemma": "el tren",
+       "pos": "noun",
+-      "translation": "Spanish High-Speed Train (Alta Velocidad Española)"
++      "translation": "train"
+     },
+     {
+-      "lemma": "RENFE",
++      "lemma": "la vía",
+       "pos": "noun",
+-      "translation": "National Network of Spanish Railways (state train operator)"
++      "translation": "railway track"
+     },
+     {
+-      "lemma": "ADIF",
++      "lemma": "la red",
+       "pos": "noun",
+-      "translation": "Railway Infrastructure Administrator (tracks and stations)"
++      "translation": "network"
+     },
+     {
+-      "lemma": "el tren de Cercanías",
++      "lemma": "la alta velocidad",
+       "pos": "noun",
+-      "translation": "commuter / suburban train (Rodalies in Catalonia)"
++      "translation": "high-speed rail"
+     },
+     {
+-      "lemma": "la Tarjeta Dorada",
++      "lemma": "el AVE",
+       "pos": "noun",
+-      "translation": "RENFE senior/disability discount card (for ages 60+)"
++      "translation": "the AVE, Spain's high-speed train"
+     },
+     {
+-      "lemma": "la alta velocidad",
++      "lemma": "las Cercanías",
+       "pos": "noun",
+-      "translation": "high-speed rail"
++      "translation": "suburban trains (around a big city)"
+     },
+     {
+-      "lemma": "el andén",
++      "lemma": "el viajero",
+       "pos": "noun",
+-      "translation": "station platform"
++      "translation": "traveller, passenger"
+     },
+     {
+-      "lemma": "la movilidad sostenible",
++      "lemma": "la empresa",
+       "pos": "noun",
+-      "translation": "sustainable mobility"
++      "translation": "company, firm"
++    },
++    {
++      "lemma": "gestionar",
++      "pos": "verb",
++      "translation": "to manage, to run"
++    },
++    {
++      "lemma": "ofrecer",
++      "pos": "verb",
++      "translation": "to offer"
++    },
++    {
++      "lemma": "la línea",
++      "pos": "noun",
++      "translation": "(railway) line"
++    },
++    {
++      "lemma": "unir",
++      "pos": "verb",
++      "translation": "to join, to link"
+     }
+   ]
+ }
+diff --git a/content/es-es/vocabulary/b1/b1-transporte-02-voc.json b/content/es-es/vocabulary/b1/b1-transporte-02-voc.json
+index 98b9610d..288dc9c4 100644
+--- a/content/es-es/vocabulary/b1/b1-transporte-02-voc.json
++++ b/content/es-es/vocabulary/b1/b1-transporte-02-voc.json
+@@ -1,48 +1,68 @@
+ {
+   "id": "vocab.b1.transporte.02",
+   "lesson": "b1-transporte-02",
+-  "title": "Aeropuertos (AENA) y Puertos del Estado",
++  "title": "Airports and ports: AENA and Puertos del Estado",
+   "theme": "Transporte, Comunicaciones y Emergencias 112",
+   "words": [
+     {
+-      "lemma": "AENA",
++      "lemma": "el aeropuerto",
+       "pos": "noun",
+-      "translation": "Spanish Airports and Air Navigation (airport operator)"
++      "translation": "airport"
+     },
+     {
+-      "lemma": "Puertos del Estado",
++      "lemma": "el puerto",
+       "pos": "noun",
+-      "translation": "State Ports agency (Ministry of Transport)"
++      "translation": "port, harbour"
+     },
+     {
+-      "lemma": "el descuento de residente",
++      "lemma": "el avión",
+       "pos": "noun",
+-      "translation": "resident travel discount (75% for islands, Ceuta, and Melilla)"
++      "translation": "aeroplane"
+     },
+     {
+-      "lemma": "la tarjeta de embarque",
++      "lemma": "el barco",
+       "pos": "noun",
+-      "translation": "boarding pass"
++      "translation": "ship, boat"
+     },
+     {
+-      "lemma": "el tráfico aéreo",
++      "lemma": "las mercancías",
+       "pos": "noun",
+-      "translation": "air traffic"
++      "translation": "goods, freight"
+     },
+     {
+-      "lemma": "el helipuerto",
++      "lemma": "el contenedor",
+       "pos": "noun",
+-      "translation": "heliport"
++      "translation": "shipping container"
+     },
+     {
+-      "lemma": "el ferri",
++      "lemma": "el equipaje",
+       "pos": "noun",
+-      "translation": "ferry / passenger ship"
++      "translation": "luggage"
+     },
+     {
+-      "lemma": "el crucero",
++      "lemma": "revisar",
++      "pos": "verb",
++      "translation": "to check, to inspect"
++    },
++    {
++      "lemma": "coordinar",
++      "pos": "verb",
++      "translation": "to coordinate"
++    },
++    {
++      "lemma": "cargar",
++      "pos": "verb",
++      "translation": "to load"
++    },
++    {
++      "lemma": "descargar",
++      "pos": "verb",
++      "translation": "to unload"
++    },
++    {
++      "lemma": "la isla",
+       "pos": "noun",
+-      "translation": "cruise ship"
++      "translation": "island"
+     }
+   ]
+ }
+diff --git a/content/es-es/vocabulary/b1/b1-transporte-03-voc.json b/content/es-es/vocabulary/b1/b1-transporte-03-voc.json
+index cfb010bb..971899f4 100644
+--- a/content/es-es/vocabulary/b1/b1-transporte-03-voc.json
++++ b/content/es-es/vocabulary/b1/b1-transporte-03-voc.json
+@@ -1,48 +1,68 @@
+ {
+   "id": "vocab.b1.transporte.03",
+   "lesson": "b1-transporte-03",
+-  "title": "La red de carreteras (autovías A-1 a A-6) y el transporte público urbano",
++  "title": "Roads and public transport: motorways, speed limits and the travel pass",
+   "theme": "Transporte, Comunicaciones y Emergencias 112",
+   "words": [
+     {
+-      "lemma": "el Kilómetro Cero",
++      "lemma": "la carretera",
+       "pos": "noun",
+-      "translation": "Kilometer Zero (origin milestone of Spain's radial roads in Puerta del Sol)"
++      "translation": "road"
++    },
++    {
++      "lemma": "la autopista",
++      "pos": "noun",
++      "translation": "motorway (it may have a toll)"
+     },
+     {
+       "lemma": "la autovía",
+       "pos": "noun",
+-      "translation": "free dual-carriageway highway (A-1, A-2, etc.)"
++      "translation": "dual carriageway, free motorway"
+     },
+     {
+-      "lemma": "la autopista de peaje",
++      "lemma": "el peaje",
+       "pos": "noun",
+-      "translation": "toll motorway (AP-)"
++      "translation": "toll"
++    },
++    {
++      "lemma": "gratuito",
++      "pos": "adjective",
++      "translation": "free of charge"
+     },
+     {
+       "lemma": "el límite de velocidad",
+       "pos": "noun",
+-      "translation": "speed limit (120 km/h on highways, 90 km/h on conventional roads, 30/50 in town)"
++      "translation": "speed limit"
+     },
+     {
+-      "lemma": "el abono transporte",
++      "lemma": "el carril",
+       "pos": "noun",
+-      "translation": "public transport travel pass (monthly/annual)"
++      "translation": "lane"
+     },
+     {
+-      "lemma": "el cinturón de seguridad",
++      "lemma": "el metro",
+       "pos": "noun",
+-      "translation": "seatbelt (mandatory in all seats)"
++      "translation": "underground, metro"
+     },
+     {
+-      "lemma": "la Zona de Bajas Emisiones",
++      "lemma": "el tranvía",
+       "pos": "noun",
+-      "translation": "Low Emission Zone (ZBE in cities over 50,000 inhabitants)"
++      "translation": "tram"
+     },
+     {
+-      "lemma": "el distintivo ambiental",
++      "lemma": "el abono",
+       "pos": "noun",
+-      "translation": "DGT environmental vehicle sticker (Cero, Eco, C, B)"
++      "translation": "monthly travel pass"
++    },
++    {
++      "lemma": "medir",
++      "pos": "verb",
++      "translation": "to measure"
++    },
++    {
++      "lemma": "contaminar",
++      "pos": "verb",
++      "translation": "to pollute"
+     }
+   ]
+ }
+diff --git a/content/es-es/vocabulary/b1/b1-transporte-04-voc.json b/content/es-es/vocabulary/b1/b1-transporte-04-voc.json
+index 09b59dfa..b1c91c96 100644
+--- a/content/es-es/vocabulary/b1/b1-transporte-04-voc.json
++++ b/content/es-es/vocabulary/b1/b1-transporte-04-voc.json
+@@ -1,48 +1,63 @@
+ {
+   "id": "vocab.b1.transporte.04",
+   "lesson": "b1-transporte-04",
+-  "title": "Correos, códigos postales y telecomunicaciones en España",
++  "title": "The post and the phone: Correos, postcodes and dialling codes",
+   "theme": "Transporte, Comunicaciones y Emergencias 112",
+   "words": [
+     {
+       "lemma": "Correos",
+       "pos": "noun",
+-      "translation": "Spanish State Postal Service (Sociedad Estatal Correos y Telégrafos)"
++      "translation": "the Spanish postal service, the post office"
+     },
+     {
+-      "lemma": "el código postal",
++      "lemma": "la carta",
+       "pos": "noun",
+-      "translation": "postal / ZIP code (5 digits in Spain; first 2 = province)"
++      "translation": "letter"
+     },
+     {
+-      "lemma": "el prefijo internacional",
++      "lemma": "el sello",
+       "pos": "noun",
+-      "translation": "international telephone dialing code (+34 for Spain)"
++      "translation": "stamp"
+     },
+     {
+-      "lemma": "la carta certificada",
++      "lemma": "el buzón",
+       "pos": "noun",
+-      "translation": "registered letter (with official proof of delivery)"
++      "translation": "postbox"
+     },
+     {
+-      "lemma": "el buzón",
++      "lemma": "el cartero",
+       "pos": "noun",
+-      "translation": "postbox / mailbox (yellow on Spanish streets)"
++      "translation": "postman, postwoman"
+     },
+     {
+-      "lemma": "el teléfono fijo",
++      "lemma": "el código postal",
+       "pos": "noun",
+-      "translation": "landline telephone (9 digits starting with 9 or 8)"
++      "translation": "postcode"
+     },
+     {
+-      "lemma": "el teléfono móvil",
++      "lemma": "la cifra",
+       "pos": "noun",
+-      "translation": "mobile / cell phone (9 digits starting with 6 or 7)"
++      "translation": "digit, figure"
+     },
+     {
+-      "lemma": "la fibra óptica",
++      "lemma": "el prefijo",
+       "pos": "noun",
+-      "translation": "fiber-optic internet"
++      "translation": "dialling code"
++    },
++    {
++      "lemma": "marcar",
++      "pos": "verb",
++      "translation": "to dial"
++    },
++    {
++      "lemma": "el teléfono fijo",
++      "pos": "noun",
++      "translation": "landline"
++    },
++    {
++      "lemma": "enviar",
++      "pos": "verb",
++      "translation": "to send"
+     }
+   ]
+ }
+diff --git a/content/es-es/vocabulary/b1/b1-transporte-05-voc.json b/content/es-es/vocabulary/b1/b1-transporte-05-voc.json
+index 44787599..4e23b00f 100644
+--- a/content/es-es/vocabulary/b1/b1-transporte-05-voc.json
++++ b/content/es-es/vocabulary/b1/b1-transporte-05-voc.json
+@@ -1,48 +1,58 @@
+ {
+   "id": "vocab.b1.transporte.05",
+   "lesson": "b1-transporte-05",
+-  "title": "Protección Civil, AEMET y los teléfonos de atención ciudadana (112, 016, 060)",
++  "title": "Warnings and help lines: Protección Civil, AEMET and public phone numbers",
+   "theme": "Transporte, Comunicaciones y Emergencias 112",
+   "words": [
+     {
+-      "lemma": "el 112",
++      "lemma": "la AEMET",
+       "pos": "noun",
+-      "translation": "112 single European emergency number (medical, fire, police)"
++      "translation": "AEMET, Spain's State Meteorological Agency"
+     },
+     {
+-      "lemma": "el 016",
++      "lemma": "el aviso",
+       "pos": "noun",
+-      "translation": "016 helpline for victims of gender-based violence (leaves no trace on bill)"
++      "translation": "warning"
+     },
+     {
+-      "lemma": "el 060",
++      "lemma": "el peligro",
+       "pos": "noun",
+-      "translation": "060 General State Administration information telephone number"
++      "translation": "danger"
+     },
+     {
+-      "lemma": "la AEMET",
++      "lemma": "la emergencia",
+       "pos": "noun",
+-      "translation": "State Meteorological Agency (Agencia Estatal de Meteorología)"
++      "translation": "emergency"
+     },
+     {
+-      "lemma": "Protección Civil",
++      "lemma": "el incendio",
+       "pos": "noun",
+-      "translation": "Civil Protection emergency system"
++      "translation": "fire (a large one)"
+     },
+     {
+-      "lemma": "la Unidad Militar de Emergencias",
++      "lemma": "la inundación",
+       "pos": "noun",
+-      "translation": "Military Emergencies Unit (UME)"
++      "translation": "flood"
+     },
+     {
+-      "lemma": "el aviso meteorológico",
+-      "pos": "noun",
+-      "translation": "weather warning (yellow, orange, or red alert)"
++      "lemma": "naranja",
++      "pos": "adjective",
++      "translation": "orange"
+     },
+     {
+-      "lemma": "el 010",
++      "lemma": "las instrucciones",
+       "pos": "noun",
+-      "translation": "010 municipal citizen information telephone number (town halls)"
++      "translation": "instructions"
++    },
++    {
++      "lemma": "recibir",
++      "pos": "verb",
++      "translation": "to receive, to get"
++    },
++    {
++      "lemma": "atender",
++      "pos": "verb",
++      "translation": "to attend to, to help"
+     }
+   ]
+ }
