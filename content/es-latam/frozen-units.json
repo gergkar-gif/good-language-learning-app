@@ -2293,8 +2293,8 @@
    "accepted": []
   },
   "c1/cities-housing": {
-   "frozen": "2026-11-19",
-   "reason": "written by Antigravity, self-read, norm-checked, read, walked, 2026-11-19",
+   "frozen": "2026-12-03",
+   "reason": "written by Antigravity, self-read, norm-checked, read, walked, 2026-11-19; refrozen 2026-12-03: fill-blank hint in c1-16-consolidation.ex04 and c1-16-02.ex02 lost its own parentheses (renderer already wraps hints), text otherwise unchanged",
    "accepted": []
   },
   "c1/concession-evaluation": {
@@ -3502,6 +3502,11 @@
    "unit": "b1/democratization",
    "date": "2026-12-01",
    "reason": "volver a + infinitive is B2 (level checklist)"
+  },
+  {
+   "unit": "c1/cities-housing",
+   "date": "2026-12-03",
+   "reason": "fix doubled-parens fill-blank hint (c1-16-consolidation.ex04, c1-16-02.ex02), hint text only; user OK'd unfreeze, issue #238"
   }
  ]
 }
