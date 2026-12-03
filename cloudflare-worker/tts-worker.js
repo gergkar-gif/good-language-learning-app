@@ -25,6 +25,12 @@ const ALLOWED_ORIGINS = [
 
 const MAX_TEXT_CHARS = 3000;
 const DEFAULT_DAILY_CHAR_CAP = 30000;
+// Per-visitor share of the global cap above, so one client (a script faking
+// the Origin header, or a runaway loop) can't spend the whole day's budget
+// and leave every other learner without new audio. Only cache misses count:
+// lesson text is fixed, so a learner walking existing content barely touches
+// it. Override with the TTS_PER_IP_DAILY_CHAR_CAP variable.
+const DEFAULT_PER_IP_DAILY_CHAR_CAP = 8000;
 
 function isAllowedOrigin(origin) {
     if (!origin) return false;
@@ -117,6 +123,34 @@ async function cacheKey(languageCode, voiceName, speakingRate, pitch, text) {
     return `${languageCode}/${voiceName}/${hex}.mp3`;
 }
 
+// Daily per-connection counters live under _meta/ip/<day>/ and hold a hash
+// of the IP salted with the day, never the address itself, so the bucket
+// stores no personal data and yesterday's keys can't be linked to today's.
+async function ipCounterKey(ip, day) {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(day + '::' + ip));
+    const hex = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    return `_meta/ip/${day}/${hex.slice(0, 32)}.json`;
+}
+
+async function readCounter(r2, key) {
+    try {
+        const obj = await r2.get(key);
+        if (!obj) return 0;
+        const parsed = JSON.parse(await obj.text());
+        return Number(parsed && parsed.chars) || 0;
+    } catch {
+        return 0;
+    }
+}
+
+async function writeCounter(r2, key, chars) {
+    try {
+        await r2.put(key, JSON.stringify({ chars }), {
+            httpMetadata: { contentType: 'application/json' }
+        });
+    } catch {}
+}
+
 function bytesToBase64(bytes) {
     let binary = '';
     const chunkSize = 0x8000;
@@ -151,7 +185,8 @@ export default {
                 service: 'parlour-google-tts-proxy',
                 hasApiKey: Boolean(env && env.GOOGLE_TTS_API_KEY),
                 hasR2Cache: Boolean(env && env.TTS_CACHE),
-                dailyCharCap: parseInt(env && env.TTS_DAILY_CHAR_CAP, 10) || DEFAULT_DAILY_CHAR_CAP
+                dailyCharCap: parseInt(env && env.TTS_DAILY_CHAR_CAP, 10) || DEFAULT_DAILY_CHAR_CAP,
+                perIpDailyCharCap: parseInt(env && env.TTS_PER_IP_DAILY_CHAR_CAP, 10) || DEFAULT_PER_IP_DAILY_CHAR_CAP
             }, 200, cors);
         }
 
@@ -285,18 +320,21 @@ export default {
                 }
             }
 
-            // shortcut: non-atomic R2 counter allows tiny burst overshoot under concurrency; upgrade to Durable Object only if traffic warrants
+            // shortcut: non-atomic R2 counters allow tiny burst overshoot under concurrency; upgrade to Durable Object only if traffic warrants
+            const day = new Date().toISOString().slice(0, 10);
             const cap = parseInt(env && env.TTS_DAILY_CHAR_CAP, 10) || DEFAULT_DAILY_CHAR_CAP;
-            const capKey = '_meta/daily-cap-' + new Date().toISOString().slice(0, 10) + '.json';
-            let used = 0;
-            try {
-                const capObj = await r2.get(capKey);
-                if (capObj) {
-                    const parsed = JSON.parse(await capObj.text());
-                    used = Number(parsed && parsed.chars) || 0;
-                }
-            } catch {}
+            const ipCap = parseInt(env && env.TTS_PER_IP_DAILY_CHAR_CAP, 10) || DEFAULT_PER_IP_DAILY_CHAR_CAP;
+            const capKey = '_meta/daily-cap-' + day + '.json';
+            const ipKey = await ipCounterKey(request.headers.get('CF-Connecting-IP') || 'unknown', day);
+            const used = await readCounter(r2, capKey);
+            const ipUsed = await readCounter(r2, ipKey);
 
+            if (ipUsed + text.length > ipCap) {
+                return json({
+                    error: 'Daily cloud TTS synthesis limit reached for this connection',
+                    code: 'IP_DAILY_CAP'
+                }, 429, cors);
+            }
             if (used + text.length > cap) {
                 return json({
                     error: 'Daily cloud TTS synthesis limit reached',
@@ -304,11 +342,8 @@ export default {
                 }, 429, cors);
             }
 
-            try {
-                await r2.put(capKey, JSON.stringify({ chars: used + text.length }), {
-                    httpMetadata: { contentType: 'application/json' }
-                });
-            } catch {}
+            await writeCounter(r2, capKey, used + text.length);
+            await writeCounter(r2, ipKey, ipUsed + text.length);
         }
 
         const googlePayload = {
