@@ -4,75 +4,99 @@
     {
       "id": "b1-simulacro-consolidation.ex01",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿De cuántas preguntas consta el examen oficial CCSE del Instituto Cervantes y de cuánto tiempo disponen los candidatos para responderlas?",
+      "category": "grammar",
+      "question": "You don't need the DELE as long as you come from a country where Spanish is an official language. Which sentence says this?",
       "options": [
-        "Consta de 25 preguntas y el tiempo máximo es de 45 minutos",
-        "Consta de 100 preguntas en 3 horas",
-        "Consta de 10 preguntas en 10 minutos",
-        "Es un examen oral de dos días"
+        "No necesitas el DELE siempre que vengas de un país donde el español es lengua oficial.",
+        "No necesitas el DELE siempre que vienes de un país donde el español es lengua oficial.",
+        "No necesitas el DELE siempre que vendrás de un país donde el español es lengua oficial."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "conditional-conjunctions"
+      ],
+      "distractor_skills": {
+        "2": "futuro-simple"
+      }
     },
     {
       "id": "b1-simulacro-consolidation.ex02",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "Según la Constitución Española de 1978, ¿cuál es la forma política del Estado español y en quién reside la soberanía nacional?",
-      "options": [
-        "La forma política es la Monarquía parlamentaria y la soberanía nacional reside en el pueblo español",
-        "Es una República federal y la soberanía reside en el Senado",
-        "Es una Monarquía absoluta y la soberanía reside en el Gobierno",
-        "Es un Principado y la soberanía reside en el Tribunal Supremo"
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Quién aprobó la primera Constitución de España?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
       ],
-      "correct": 0
+      "options": [
+        "Fue aprobada por las Cortes de Cádiz en 1812.",
+        "Fue aprobado por las Cortes de Cádiz en 1812.",
+        "Fue aprobada para las Cortes de Cádiz en 1812."
+      ],
+      "correct": 0,
+      "teaches": [
+        "ser-passive"
+      ],
+      "distractor_skills": {
+        "2": "por-vs-para"
+      }
     },
     {
       "id": "b1-simulacro-consolidation.ex03",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "En la Tarea 2 del examen CCSE (Verdadero o Falso), ¿es VERDADERO o FALSO el enunciado: «La Constitución Española garantiza la libertad religiosa de los individuos y las comunidades, y en España ninguna confesión tiene carácter estatal»?",
+      "category": "grammar",
+      "question": "According to the Constitution, the home is inviolable. Which sentence says this?",
       "options": [
-        "Verdadero",
-        "Falso",
-        "Solo en algunas provincias",
-        "Solo para extranjeros"
+        "Según la Constitución, el domicilio es inviolable.",
+        "Según a la Constitución, el domicilio es inviolable.",
+        "Según de la Constitución, el domicilio es inviolable."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "estilo-indirecto-informacion"
+      ]
     },
     {
       "id": "b1-simulacro-consolidation.ex04",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es la montaña más alta de toda España y cuál es el pico más alto de la Península Ibérica?",
-      "options": [
-        "El Teide en Canarias y el Mulhacén en la Península",
-        "El Aneto en Madrid y el Moncayo en Sevilla",
-        "Los Picos de Europa en Mallorca",
-        "La Sierra de Guadarrama en Cádiz"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "El Teide es el pico más alto ___ España.",
+      "answer": "de",
+      "english": "The Teide is the highest peak in Spain.",
+      "teaches": [
+        "superlatives"
+      ]
     },
     {
       "id": "b1-simulacro-consolidation.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué museo de Madrid se conserva el cuadro «Las meninas» de Diego Velázquez y en cuál se exhibe el «Guernica» de Pablo Picasso?",
+      "category": "grammar",
+      "question": "If you had travelled to Spain in 1985, you would not have paid in euros. Which sentence says this?",
       "options": [
-        "«Las meninas» en el Prado y el «Guernica» en el Reina Sofía",
-        "Ambos cuadros están en el Museo Guggenheim de Bilbao",
-        "Están en el Teatro Romano de Mérida",
-        "Están en la Sagrada Familia de Barcelona"
+        "Si hubieras viajado a España en 1985, no habrías pagado en euros.",
+        "Si habrías viajado a España en 1985, no habrías pagado en euros.",
+        "Si hubieras viajado a España en 1985, no pagarías en euros."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "pluscuamperfecto-subjuntivo-si"
+      ],
+      "distractor_skills": {
+        "2": "condicional-regular"
+      }
     },
     {
       "id": "b1-simulacro-consolidation.ex06",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El examen CCSE consta de 25 preguntas y para obtener la calificación de APTO hay que acertar al menos ___ preguntas.",
-      "answer": "15",
-      "english": "The CCSE exam consists of 25 questions and to obtain a PASS grade you must get at least [number] questions right.",
+      "sentence": "El manual tiene 300 preguntas en cinco ___.",
+      "answer": "tareas",
+      "english": "The manual has 300 questions in five tasks.",
       "teaches": [
         "b1-ccse-mock-exam-vocab"
       ]
@@ -82,26 +106,28 @@
       "type": "sentence-builder",
       "category": "vocabulary",
       "tiles": [
-        "La",
-        "soberanía",
-        "nacional",
-        "reside",
-        "en",
-        "el",
-        "pueblo",
-        "español."
+        "Las",
+        "islas",
+        "Canarias",
+        "son",
+        "un",
+        "archipiélago",
+        "del",
+        "océano",
+        "Atlántico."
       ],
       "solution": [
-        "La",
-        "soberanía",
-        "nacional",
-        "reside",
-        "en",
-        "el",
-        "pueblo",
-        "español."
+        "Las",
+        "islas",
+        "Canarias",
+        "son",
+        "un",
+        "archipiélago",
+        "del",
+        "océano",
+        "Atlántico."
       ],
-      "english": "National sovereignty resides in the Spanish people.",
+      "english": "The Canary Islands are an archipelago in the Atlantic Ocean.",
       "teaches": [
         "b1-ccse-mock-exam-vocab"
       ]
@@ -110,8 +136,8 @@
       "id": "b1-simulacro-consolidation.ex08",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Todos los ciudadanos contribuirán al sostenimiento de los gastos públicos de acuerdo con su capacidad económica.",
-      "english": "All citizens shall contribute to sustaining public expenditure in accordance with their economic capacity.",
+      "sentence": "Para aprobar hay que acertar quince preguntas de veinticinco.",
+      "english": "To pass, you have to get fifteen questions out of twenty-five right.",
       "teaches": [
         "b1-ccse-mock-exam-vocab"
       ]

@@ -5,12 +5,11 @@
       "id": "b1-simulacro-01.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿De cuántas preguntas consta el examen oficial CCSE del Instituto Cervantes y de cuánto tiempo disponen los candidatos para responderlas?",
+      "question": "How long does the test last, according to the text?",
       "options": [
-        "Consta de 25 preguntas y el tiempo máximo es de 45 minutos",
-        "Consta de 100 preguntas en 3 horas",
-        "Consta de 10 preguntas en 10 minutos",
-        "Es un examen oral de dos días"
+        "Cuarenta y cinco minutos.",
+        "Veinticinco minutos.",
+        "Sesenta minutos."
       ],
       "correct": 0
     },
@@ -18,66 +17,91 @@
       "id": "b1-simulacro-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuántas respuestas correctas como mínimo (sobre el total de 25 preguntas) son necesarias para aprobar el examen CCSE y obtener la calificación de APTO?",
+      "question": "Who prepares the CCSE test, according to the text?",
       "options": [
-        "15 respuestas correctas (el 60 %)",
-        "25 respuestas correctas obligatorias (el 100 %)",
-        "5 respuestas correctas (el 20 %)",
-        "22 respuestas correctas"
+        "El Instituto Cervantes.",
+        "El Gobierno de España.",
+        "Las Cortes Generales."
       ],
       "correct": 0
     },
     {
       "id": "b1-simulacro-01.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué validez temporal tiene el certificado electrónico de haber resultado APTO en la prueba CCSE para presentar el expediente de nacionalidad española?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "En clase hablamos de la prueba CCSE. ¿Quién tiene que aprobarla?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Tiene una validez de 4 años",
-        "Caduca a las 24 horas del examen",
-        "Solo vale durante 15 días",
-        "Vale únicamente durante el mes de enero"
+        "Las personas que piden la nacionalidad española por residencia.",
+        "Todas las personas que viven y trabajan en España.",
+        "Las personas que quieren estudiar en una universidad española."
       ],
       "correct": 0
     },
     {
       "id": "b1-simulacro-01.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "Si un candidato falla una pregunta en el examen CCSE, ¿le quitan puntos de las preguntas que ya ha acertado?",
+      "category": "grammar",
+      "question": "A candidate passes as long as he gets fifteen questions right. Which sentence says this?",
       "options": [
-        "No, las respuestas incorrectas no restan puntos",
-        "Sí, cada fallo resta tres puntos",
-        "Sí, queda eliminado automáticamente al primer error",
-        "Le restan medio punto por cada pregunta en blanco"
+        "Un candidato aprueba siempre que acierte quince preguntas.",
+        "Un candidato aprueba siempre que acierta quince preguntas.",
+        "Un candidato aprueba siempre que acertará quince preguntas."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "conditional-conjunctions"
+      ],
+      "distractor_skills": {
+        "2": "futuro-simple"
+      }
     },
     {
       "id": "b1-simulacro-01.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué dos meses del año NO se celebran exámenes de la prueba CCSE?",
-      "options": [
-        "En agosto y en diciembre",
-        "En mayo y en junio",
-        "En marzo y en abril",
-        "En septiembre y en octubre"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Es difícil aprobar a menos que la persona ___ el manual con tiempo.",
+      "answer": "estudie",
+      "hint": "estudiar",
+      "english": "It is hard to pass unless the person studies the manual in good time.",
+      "teaches": [
+        "conditional-conjunctions"
+      ]
     },
     {
       "id": "b1-simulacro-01.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la prueba CCSE»?",
-      "options": [
-        "Constitutional and Sociocultural Knowledge of Spain exam",
-        "PASS grade (minimum 15 correct answers out of 25)",
-        "official exam session (held every month except August and December)",
-        "multiple-choice question (3 options: A, B, C)"
+      "pairs": [
+        [
+          "la convocatoria",
+          "sitting (of an exam)"
+        ],
+        [
+          "el requisito",
+          "requirement"
+        ],
+        [
+          "la tarea",
+          "task"
+        ],
+        [
+          "verdadero",
+          "true"
+        ],
+        [
+          "la aplicación",
+          "app"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-ccse-mock-exam-vocab"
       ]
@@ -86,12 +110,11 @@
       "id": "b1-simulacro-01.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el centro de examen acreditado»?",
+      "question": "There is a sitting every month, except in August and December. Which sentence says this?",
       "options": [
-        "accredited examination center (authorized by Instituto Cervantes)",
-        "multiple-choice question (3 options: A, B, C)",
-        "true or false question (Task 2 of the CCSE exam)",
-        "official exemption / waiver from taking the exams (e.g. for ESO graduates in Spain or disabilities)"
+        "Hay una convocatoria cada mes, salvo en agosto y en diciembre.",
+        "Hay una tarea cada mes, salvo en agosto y en diciembre.",
+        "Hay un requisito cada mes, salvo en agosto y en diciembre."
       ],
       "correct": 0,
       "teaches": [
@@ -102,63 +125,81 @@
       "id": "b1-simulacro-01.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El examen CCSE consta de 25 preguntas y para obtener la calificación de APTO hay que acertar al menos ___ preguntas.",
-      "answer": "15",
-      "english": "The CCSE exam consists of 25 questions and to obtain a PASS grade you must get at least [number] questions right.",
+      "sentence": "Algunas preguntas de la prueba son de verdadero o ___.",
+      "answer": "falso",
+      "english": "Some questions in the test are true or false.",
       "teaches": [
         "b1-ccse-mock-exam-vocab"
       ]
     },
     {
       "id": "b1-simulacro-01.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El tiempo máximo para realizar la prueba oficial CCSE del Instituto Cervantes es de ___ minutos.",
-      "answer": "45",
-      "english": "The maximum time to complete the official CCSE test of the Instituto Cervantes is [number] minutes.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Estudiante",
+          "text": "¿Hay convocatoria en diciembre?"
+        },
+        {
+          "speaker": "Profesora",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "No. Hay convocatoria cada mes, a menos que sea agosto o diciembre.",
+        "No. Hay convocatoria cada mes, a menos que es agosto o diciembre.",
+        "No. Hay convocatoria cada mes, a menos que será agosto o diciembre."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-ccse-mock-exam-vocab"
-      ]
+        "conditional-conjunctions"
+      ],
+      "distractor_skills": {
+        "2": "futuro-simple"
+      }
     },
     {
       "id": "b1-simulacro-01.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Para",
+        "Puedes",
         "aprobar",
+        "con",
+        "tal",
+        "de",
+        "que",
+        "estudies",
         "el",
-        "examen",
-        "CCSE",
-        "es",
-        "necesario",
-        "acertar",
-        "quince",
-        "preguntas."
+        "manual",
+        "con",
+        "tiempo."
       ],
       "solution": [
-        "Para",
+        "Puedes",
         "aprobar",
+        "con",
+        "tal",
+        "de",
+        "que",
+        "estudies",
         "el",
-        "examen",
-        "CCSE",
-        "es",
-        "necesario",
-        "acertar",
-        "quince",
-        "preguntas."
+        "manual",
+        "con",
+        "tiempo."
       ],
-      "english": "To pass the CCSE exam it is necessary to answer fifteen questions correctly.",
+      "english": "You can pass provided that you study the manual in good time.",
       "teaches": [
-        "b1-ccse-mock-exam-vocab"
+        "conditional-conjunctions"
       ]
     },
     {
       "id": "b1-simulacro-01.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "La prueba del Instituto Cervantes consta de veinticinco preguntas y dura cuarenta y cinco minutos.",
-      "english": "The Instituto Cervantes test consists of twenty-five questions and lasts forty-five minutes.",
+      "sentence": "Cuando una persona aprueba, su resultado es apto y vale cuatro años.",
+      "english": "When a person passes, the result is a pass and it is valid for four years.",
       "teaches": [
         "b1-ccse-mock-exam-vocab"
       ]

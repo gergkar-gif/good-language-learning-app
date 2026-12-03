@@ -5,12 +5,11 @@
       "id": "b1-simulacro-04.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es la montaña más alta de toda España y cuál es el pico más alto de la Península Ibérica?",
+      "question": "How many provinces does Spain have, according to the text?",
       "options": [
-        "El Teide en Canarias y el Mulhacén en la Península",
-        "El Aneto en Madrid y el Moncayo en Sevilla",
-        "Los Picos de Europa en Mallorca",
-        "La Sierra de Guadarrama en Cádiz"
+        "Cincuenta.",
+        "Diecisiete.",
+        "Diecinueve."
       ],
       "correct": 0
     },
@@ -18,66 +17,87 @@
       "id": "b1-simulacro-04.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuáles son las capitales autonómicas de Galicia, de Extremadura y del País Vasco?",
+      "question": "Which river has more water than the Tajo, according to the text?",
       "options": [
-        "Santiago, Mérida y Vitoria",
-        "Vigo, Badajoz y Bilbao",
-        "Lugo, Cáceres y San Sebastián",
-        "Oviedo, Toledo y Santander"
+        "El Ebro.",
+        "El Duero.",
+        "El Guadalquivir."
       ],
       "correct": 0
     },
     {
       "id": "b1-simulacro-04.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿En qué mar u océano desemboca el río Ebro (que pasa por Logroño y Zaragoza) y en cuál desembocan el Tajo, el Duero y el Guadalquivir?",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "Mira el mapa. ¿Dónde están las islas Canarias?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "El Ebro en el Mediterráneo y los otros en el Atlántico",
-        "Todos desembocan en el mar Cantábrico",
-        "El Ebro desemboca en el Atlántico y el Tajo en el Mediterráneo",
-        "Ninguno llega al mar"
+        "En el océano Atlántico, muy cerca de África.",
+        "En el mar Mediterráneo, muy cerca de África.",
+        "En el mar Cantábrico, muy cerca de Francia."
       ],
       "correct": 0
     },
     {
       "id": "b1-simulacro-04.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuántas provincias componen la comunidad autónoma de Andalucía y cuántas componen la de Castilla y León?",
+      "category": "grammar",
+      "question": "The Teide is the highest peak in Spain. Which sentence says this?",
       "options": [
-        "Andalucía tiene 8 y Castilla y León tiene 9",
-        "Andalucía tiene 2 y Castilla y León tiene 3",
-        "Ambas son comunidades uniprovinciales",
-        "Tienen 15 provincias cada una"
+        "El Teide es el pico más alto de España.",
+        "El Teide es el pico el más alto de España.",
+        "El Teide es el pico más alto que España."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "superlatives"
+      ]
     },
     {
       "id": "b1-simulacro-04.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué comunidad autónoma se encuentra el Parque Nacional de Doñana y en cuál se encuentra el Parque Nacional de Timanfaya?",
-      "options": [
-        "Doñana en Andalucía y Timanfaya en Canarias",
-        "Doñana está en Galicia y Timanfaya en Asturias",
-        "Ambos están en la Comunidad de Madrid",
-        "Están en los Pirineos de Huesca"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "El Tajo es el río ___ largo de la península.",
+      "answer": "más",
+      "english": "The Tajo is the longest river on the peninsula.",
+      "teaches": [
+        "superlatives"
+      ]
     },
     {
       "id": "b1-simulacro-04.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el pico del Teide»?",
-      "options": [
-        "Mount Teide (3,718 m volcano in Tenerife; highest peak in Spain)",
-        "Mount Mulhacén (3,479 m in Sierra Nevada, Granada; highest peak on the mainland)",
-        "Tagus River (longest river on the Iberian Peninsula; flows through Toledo into the Atlantic)",
-        "the Pyrenees mountain range (natural border with France and Andorra)"
+      "pairs": [
+        [
+          "la frontera",
+          "border"
+        ],
+        [
+          "el archipiélago",
+          "archipelago"
+        ],
+        [
+          "el pico",
+          "peak"
+        ],
+        [
+          "el volcán",
+          "volcano"
+        ],
+        [
+          "desembocar",
+          "to flow into"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-ccse-mock-exam-vocab"
       ]
@@ -86,12 +106,11 @@
       "id": "b1-simulacro-04.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el río Ebro»?",
+      "question": "The Balearic Islands are an archipelago in the Mediterranean. Which sentence says this?",
       "options": [
-        "Ebro River (highest-flow river in Spain; flows into the Mediterranean in Tarragona)",
-        "the Pyrenees mountain range (natural border with France and Andorra)",
-        "the Central Plateau (divided by the Sistema Central into Submeseta Norte and Sur)",
-        "National Park (16 in Spain, such as Doñana, Picos de Europa, Teide, Timanfaya, Ordesa)"
+        "Las islas Baleares son un archipiélago del Mediterráneo.",
+        "Las islas Baleares son un volcán del Mediterráneo.",
+        "Las islas Baleares son una meseta del Mediterráneo."
       ],
       "correct": 0,
       "teaches": [
@@ -102,61 +121,74 @@
       "id": "b1-simulacro-04.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El río más largo de la Península Ibérica, que pasa por la ciudad de Toledo y desemboca en el Atlántico, es el río ___.",
-      "answer": "Tajo",
-      "english": "The longest river on the Iberian Peninsula, which flows through the city of Toledo and empties into the Atlantic, is the [name of the river] River.",
+      "sentence": "El Ebro pasa por Zaragoza y ___ en el Mediterráneo.",
+      "answer": "desemboca",
+      "english": "The Ebro passes through Zaragoza and flows into the Mediterranean.",
       "teaches": [
         "b1-ccse-mock-exam-vocab"
       ]
     },
     {
       "id": "b1-simulacro-04.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La capital de la comunidad autónoma de Extremadura es ___ y la de Galicia es Santiago de Compostela.",
-      "answer": "Mérida",
-      "english": "The capital of the autonomous community of Extremadura is [city] and that of Galicia is Santiago de Compostela.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Cuál es el pico más alto de la península?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "El Mulhacén, en Sierra Nevada. Es el más alto de la península.",
+        "El Mulhacén, en Sierra Nevada. Es más alto de la península.",
+        "El Mulhacén, en Sierra Nevada. Es el más alto que la península."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-ccse-mock-exam-vocab"
+        "superlatives"
       ]
     },
     {
       "id": "b1-simulacro-04.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
         "El",
-        "Teide",
+        "municipio",
         "es",
         "la",
-        "montaña",
+        "unidad",
         "más",
-        "alta",
-        "de",
-        "España."
+        "pequeña",
+        "del",
+        "territorio."
       ],
       "solution": [
         "El",
-        "Teide",
+        "municipio",
         "es",
         "la",
-        "montaña",
+        "unidad",
         "más",
-        "alta",
-        "de",
-        "España."
+        "pequeña",
+        "del",
+        "territorio."
       ],
-      "english": "Mount Teide is the highest mountain in Spain.",
+      "english": "The municipality is the smallest unit of the territory.",
       "teaches": [
-        "b1-ccse-mock-exam-vocab"
+        "superlatives"
       ]
     },
     {
       "id": "b1-simulacro-04.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "España está organizada en diecisiete comunidades autónomas, dos ciudades autónomas y cincuenta provincias.",
-      "english": "Spain is organized into seventeen autonomous communities, two autonomous cities, and fifty provinces.",
+      "sentence": "España tiene diecisiete comunidades autónomas y dos ciudades autónomas.",
+      "english": "Spain has seventeen autonomous communities and two autonomous cities.",
       "teaches": [
         "b1-ccse-mock-exam-vocab"
       ]

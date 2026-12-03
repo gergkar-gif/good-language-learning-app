@@ -5,12 +5,11 @@
       "id": "b1-simulacro-03.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "En la Tarea 2 del examen CCSE (Verdadero o Falso), ¿es VERDADERO o FALSO el enunciado: «La Constitución Española garantiza la libertad religiosa de los individuos y las comunidades, y en España ninguna confesión tiene carácter estatal»?",
+      "question": "Between what ages is basic education compulsory, according to the text?",
       "options": [
-        "Verdadero",
-        "Falso",
-        "Solo en algunas provincias",
-        "Solo para extranjeros"
+        "De los 6 a los 16 años.",
+        "De los 3 a los 16 años.",
+        "De los 6 a los 18 años."
       ],
       "correct": 0
     },
@@ -18,66 +17,87 @@
       "id": "b1-simulacro-03.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Es VERDADERO o FALSO el enunciado: «En España, una persona detenida por la policía puede permanecer en comisaría durante un mes entero sin pasar a disposición de un juez»?",
+      "question": "Why can each person have a religion or none, according to the text?",
       "options": [
-        "Falso",
-        "Verdadero",
-        "Verdadero en verano",
-        "Depende del alcalde"
+        "Porque España es un Estado aconfesional.",
+        "Porque España es una monarquía parlamentaria.",
+        "Porque España tiene diecisiete comunidades autónomas."
       ],
       "correct": 0
     },
     {
       "id": "b1-simulacro-03.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Es VERDADERO o FALSO el enunciado: «En España el domicilio es inviolable: ninguna entrada o registro podrá hacerse en él sin consentimiento del titular o resolución judicial, salvo en caso de flagrante delito»?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "En el libro dicen que el domicilio es inviolable. ¿Qué quiere decir?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Verdadero (artículo 18 de la Constitución Española)",
-        "Falso",
-        "Solo es verdadero para viviendas de compra",
-        "Falso en los bloques de pisos"
+        "La policía no puede entrar en una casa sin permiso o sin una orden judicial.",
+        "La policía puede entrar en una casa sin permiso, pero solo durante el día.",
+        "Una persona no puede vender su casa sin una orden judicial."
       ],
       "correct": 0
     },
     {
       "id": "b1-simulacro-03.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Existe actualmente en España el servicio militar obligatorio para los jóvenes al cumplir los 18 años?",
+      "category": "grammar",
+      "question": "According to the Constitution, all Spaniards are equal before the law. Which sentence says this?",
       "options": [
-        "No, no existe el servicio militar obligatorio",
-        "Sí, es obligatorio durante dos años",
-        "Sí, durante seis meses en la marina",
-        "Solo para los nacidos en años pares"
+        "Según la Constitución, todos los españoles son iguales ante la ley.",
+        "Según de la Constitución, todos los españoles son iguales ante la ley.",
+        "Según que la Constitución, todos los españoles son iguales ante la ley."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "estilo-indirecto-informacion"
+      ]
     },
     {
       "id": "b1-simulacro-03.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Se necesita pedir permiso previo al Gobierno para celebrar una reunión pacífica y sin armas en un local cerrado en España?",
-      "options": [
-        "No, las reuniones pacíficas no necesitan autorización previa",
-        "Sí, hay que pedir autorización al Rey con seis meses de antelación",
-        "Están prohibidas todas las reuniones",
-        "Solo pueden reunirse los diputados"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "___ la ley, los españoles son mayores de edad a los 18 años.",
+      "answer": "Según",
+      "english": "According to the law, Spaniards come of age at 18.",
+      "teaches": [
+        "estilo-indirecto-informacion"
+      ]
     },
     {
       "id": "b1-simulacro-03.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la inviolabilidad del domicilio»?",
-      "options": [
-        "inviolability of the home (Art. 18.2 CE; requires consent or judicial warrant)",
-        "secrecy of communications (post, telephone, internet; Art. 18.3 CE)",
-        "preventive police detention (maximum 72 hours before going before a judge)",
-        "non-denominational / secular state (no state religion, Art. 16.3 CE)"
+      "pairs": [
+        [
+          "el deber",
+          "duty"
+        ],
+        [
+          "la tortura",
+          "torture"
+        ],
+        [
+          "la censura",
+          "censorship"
+        ],
+        [
+          "la huelga",
+          "strike"
+        ],
+        [
+          "empadronarse",
+          "to register at the town hall"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-ccse-mock-exam-vocab"
       ]
@@ -86,12 +106,11 @@
       "id": "b1-simulacro-03.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la abolición de la pena de muerte»?",
+      "question": "Spain is a state with no official religion. Which sentence says this?",
       "options": [
-        "abolition of the death penalty (Art. 15 CE)",
-        "non-denominational / secular state (no state religion, Art. 16.3 CE)",
-        "right of peaceful assembly without weapons (Art. 21 CE)",
-        "economic capacity (basis of Spain's progressive tax system, Art. 31 CE)"
+        "España es un Estado aconfesional.",
+        "España es un Estado inviolable.",
+        "España es un Estado abolido."
       ],
       "correct": 0,
       "teaches": [
@@ -102,59 +121,70 @@
       "id": "b1-simulacro-03.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "En España, el plazo máximo legal que un detenido puede permanecer en comisaría antes de ser puesto en libertad o pasar ante el juez es de ___ horas.",
-      "answer": "72",
-      "english": "In Spain, the maximum legal period a detainee may remain at a police station before being released or brought before a judge is [number] hours.",
+      "sentence": "Toda persona que vive en España tiene que ___ en su municipio.",
+      "answer": "empadronarse",
+      "english": "Everyone who lives in Spain has to register as a resident in their municipality.",
       "teaches": [
         "b1-ccse-mock-exam-vocab"
       ]
     },
     {
       "id": "b1-simulacro-03.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Según el artículo 15 de la Constitución Española, todos tienen derecho a la vida y queda abolida la ___ de muerte.",
-      "answer": "pena",
-      "english": "According to Article 15 of the Spanish Constitution, everyone has the right to life and the [punishment] of death is abolished.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Qué dice la Constitución sobre la educación?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Dice que todas las personas tienen derecho a la educación.",
+        "Dice a que todas las personas tienen derecho a la educación.",
+        "Dice de que todas las personas tienen derecho a la educación."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-ccse-mock-exam-vocab"
+        "estilo-indirecto-informacion"
       ]
     },
     {
       "id": "b1-simulacro-03.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "En",
-        "España",
-        "ninguna",
-        "confesión",
-        "religiosa",
-        "tiene",
-        "carácter",
-        "estatal."
+        "Según",
+        "la",
+        "Constitución,",
+        "nadie",
+        "puede",
+        "sufrir",
+        "tortura."
       ],
       "solution": [
-        "En",
-        "España",
-        "ninguna",
-        "confesión",
-        "religiosa",
-        "tiene",
-        "carácter",
-        "estatal."
+        "Según",
+        "la",
+        "Constitución,",
+        "nadie",
+        "puede",
+        "sufrir",
+        "tortura."
       ],
-      "english": "In Spain no religious denomination has state character.",
+      "english": "According to the Constitution, nobody may be tortured.",
       "teaches": [
-        "b1-ccse-mock-exam-vocab"
+        "estilo-indirecto-informacion"
       ]
     },
     {
       "id": "b1-simulacro-03.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Todos los ciudadanos contribuirán al sostenimiento de los gastos públicos de acuerdo con su capacidad económica.",
-      "english": "All citizens shall contribute to sustaining public expenditure in accordance with their economic capacity.",
+      "sentence": "Todas las personas deben cumplir las leyes y pagar impuestos.",
+      "english": "Everyone must obey the laws and pay taxes.",
       "teaches": [
         "b1-ccse-mock-exam-vocab"
       ]

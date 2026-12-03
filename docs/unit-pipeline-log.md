@@ -2527,3 +2527,14 @@ drafted by Antigravity from `notes/README.md`; read those notes as part of the u
   refused command runs none of its other steps (the freezes were lost once this way).
 - Unit 36 waits for the user (the official CCSE pages could not be fetched).
 
+### 2026-12-03: ES B1 cultura Unit 36 and the end of the track
+
+- **Track done: 36/36 frozen** (es-es B1 76/76 with core). Six batches; Sonnet for Units 1–18, Opus at low
+  effort for Units 19–36 (the user's choice after the comparison in
+  `imports/review/es-b1-cultura/model-comparison.md`).
+- examenes.cervantes.es redirects to cervantes.org: allow both hosts to read the CCSE pages and manual.
+- A review unit can be told to take every fact from the frozen texts of the track and name the source unit;
+  the agent did, and no fact in it needed correcting.
+- After the commit-gate started refusing git writes in the session's checkout, the walk must serve the worktree:
+  `python scripts/dev-server.py 8132` from the worktree and `walk_lessons.js --base http://127.0.0.1:8132`.
+

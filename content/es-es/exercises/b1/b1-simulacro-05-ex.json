@@ -5,12 +5,11 @@
       "id": "b1-simulacro-05.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué museo de Madrid se conserva el cuadro «Las meninas» de Diego Velázquez y en cuál se exhibe el «Guernica» de Pablo Picasso?",
+      "question": "When did the Romans arrive in the peninsula, according to the text?",
       "options": [
-        "«Las meninas» en el Prado y el «Guernica» en el Reina Sofía",
-        "Ambos cuadros están en el Museo Guggenheim de Bilbao",
-        "Están en el Teatro Romano de Mérida",
-        "Están en la Sagrada Familia de Barcelona"
+        "En el año 218 antes de Cristo.",
+        "En el año 711 después de Cristo.",
+        "En el año 1492 después de Cristo."
       ],
       "correct": 0
     },
@@ -18,66 +17,94 @@
       "id": "b1-simulacro-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué ciudad se entregan los Premios Princesa de Asturias y en qué ciudad se entrega el Premio Cervantes cada 23 de abril?",
+      "question": "When did Spain join the European Community, according to the text?",
       "options": [
-        "En Oviedo y en Alcalá de Henares",
-        "Ambos premios se entregan en Cádiz",
-        "En Vigo y en Badajoz",
-        "En Bruselas y en Estrasburgo"
+        "En 1986.",
+        "En 2002.",
+        "En 1978."
       ],
       "correct": 0
     },
     {
       "id": "b1-simulacro-05.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "Repaso global de edades legales en España para el examen CCSE: ¿a qué edad es obligatorio el DNI, entre qué edades es obligatoria la enseñanza básica (Primaria y ESO), a qué edad se puede empezar a trabajar y a qué edad se alcanza la mayoría de edad (para votar, conducir coches y comprar tabaco o alcohol)?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "Mañana es 23 de abril. ¿Qué se celebra en España?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "DNI obligatorio: 14 años; enseñanza obligatoria: de 6 a 16 años; edad mínima laboral: 16 años; mayoría de edad: 18 años",
-        "DNI obligatorio: 21 años; enseñanza obligatoria: de 10 a 21 años; edad laboral: 21 años; mayoría: 21 años",
-        "DNI obligatorio: 12 años; enseñanza obligatoria: de 6 a 12 años; edad laboral: 12 años; mayoría: 12 años",
-        "DNI obligatorio: 18 años; enseñanza obligatoria: de 8 a 14 años; edad laboral: 14 años; mayoría: 14 años"
+        "El Día del Libro.",
+        "La Fiesta Nacional.",
+        "El Día de la Constitución."
       ],
       "correct": 0
     },
     {
       "id": "b1-simulacro-05.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Quiénes fueron los dos grandes científicos españoles galardonados con el Premio Nobel de Fisiología o Medicina en el siglo XX?",
+      "category": "grammar",
+      "question": "If a woman had wanted to vote in 1930, she could not have. Which sentence says this?",
       "options": [
-        "Santiago Ramón y Cajal (1906) y Severo Ochoa (1959)",
-        "Camilo José Cela y Vicente Aleixandre",
-        "Isaac Albéniz y Manuel de Falla",
-        "Pau Gasol y Fernando Alonso"
+        "Si una mujer hubiera querido votar en 1930, no habría podido.",
+        "Si una mujer habría querido votar en 1930, no habría podido.",
+        "Si una mujer hubiera querido votar en 1930, no podría."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "pluscuamperfecto-subjuntivo-si"
+      ],
+      "distractor_skills": {
+        "2": "condicional-irregular"
+      }
     },
     {
       "id": "b1-simulacro-05.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál de las siguientes relaciones entre fiesta tradicional española y ciudad en la que se celebra es totalmente correcta para el examen CCSE?",
-      "options": [
-        "Fallas en Valencia, Sanfermines en Pamplona y Feria en Sevilla",
-        "Las Fallas en Bilbao y los Sanfermines en Málaga",
-        "La Tomatina en Santiago de Compostela",
-        "El Carnaval de Cádiz en el mes de agosto"
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Si una pareja ___ querido divorciarse en 1975, no habría podido.",
+      "answers": [
+        "hubiera",
+        "hubiese"
       ],
-      "correct": 0
+      "hint": "haber",
+      "english": "If a couple had wanted to get divorced in 1975, they could not have.",
+      "teaches": [
+        "pluscuamperfecto-subjuntivo-si"
+      ]
     },
     {
       "id": "b1-simulacro-05.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Premio Cervantes»?",
-      "options": [
-        "Cervantes Prize (highest award in Spanish-language literature, presented on April 23)",
-        "Princess of Asturias Awards (presented annually in Oviedo)",
-        "Prado National Museum (Madrid; houses Velázquez and Goya)",
-        "Goya Awards (annual awards of the Spanish Film Academy)"
+      "pairs": [
+        [
+          "la Guerra Civil",
+          "the Civil War"
+        ],
+        [
+          "el dictador",
+          "dictator"
+        ],
+        [
+          "el divorcio",
+          "divorce"
+        ],
+        [
+          "el matrimonio",
+          "marriage"
+        ],
+        [
+          "la tarjeta sanitaria",
+          "health card"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-ccse-mock-exam-vocab"
       ]
@@ -86,12 +113,11 @@
       "id": "b1-simulacro-05.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Museo Reina Sofía»?",
+      "question": "In an emergency you must call 112. Which sentence says this?",
       "options": [
-        "Reina Sofía National Art Center Museum (Madrid; houses Picasso's Guernica)",
-        "Goya Awards (annual awards of the Spanish Film Academy)",
-        "UNESCO World Heritage (Spain has over 50 World Heritage sites)",
-        "Spanish citizenship"
+        "En una emergencia hay que llamar al 112.",
+        "En una novela hay que llamar al 112.",
+        "En un matrimonio hay que llamar al 112."
       ],
       "correct": 0,
       "teaches": [
@@ -102,67 +128,77 @@
       "id": "b1-simulacro-05.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El cuadro «Las meninas» de Diego Velázquez se encuentra en el Museo del ___, y el «Guernica» de Pablo Picasso en el Museo Reina Sofía.",
-      "answer": "Prado",
-      "english": "The painting 'Las Meninas' by Diego Velázquez is in the [name of the museum] Museum, and 'Guernica' by Pablo Picasso is in the Reina Sofía Museum.",
+      "sentence": "Muchos críticos consideran el Quijote la primera ___ moderna.",
+      "answer": "novela",
+      "english": "Many critics consider Don Quixote the first modern novel.",
       "teaches": [
         "b1-ccse-mock-exam-vocab"
       ]
     },
     {
       "id": "b1-simulacro-05.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "En España, el DNI es obligatorio a los 14 años, la enseñanza básica dura hasta los ___ años y la mayoría de edad se alcanza a los 18 años.",
-      "answer": "16",
-      "english": "In Spain, the DNI is mandatory at age 14, compulsory basic education lasts until age [number], and the age of majority is reached at age 18.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Desde cuándo usa España el euro?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Desde 2002. Si hubieras viajado a España en 2003, habrías pagado en euros.",
+        "Desde 2002. Si habrías viajado a España en 2003, habrías pagado en euros.",
+        "Desde 2002. Si hubieras viajado a España en 2003, habías pagado en euros."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-ccse-mock-exam-vocab"
-      ]
+        "pluscuamperfecto-subjuntivo-si"
+      ],
+      "distractor_skills": {
+        "2": "pluscuamperfecto"
+      }
     },
     {
       "id": "b1-simulacro-05.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Has",
-        "completado",
-        "con",
-        "éxito",
-        "la",
-        "preparación",
-        "para",
+        "Si",
+        "hubieras",
+        "estudiado",
         "el",
-        "examen",
-        "de",
-        "nacionalidad",
-        "española."
+        "manual,",
+        "habrías",
+        "acertado",
+        "más",
+        "preguntas."
       ],
       "solution": [
-        "Has",
-        "completado",
-        "con",
-        "éxito",
-        "la",
-        "preparación",
-        "para",
+        "Si",
+        "hubieras",
+        "estudiado",
         "el",
-        "examen",
-        "de",
-        "nacionalidad",
-        "española."
+        "manual,",
+        "habrías",
+        "acertado",
+        "más",
+        "preguntas."
       ],
-      "english": "You have successfully completed the preparation for the Spanish nationality exam.",
+      "english": "If you had studied the manual, you would have got more questions right.",
       "teaches": [
-        "b1-ccse-mock-exam-vocab"
+        "pluscuamperfecto-subjuntivo-si"
       ]
     },
     {
       "id": "b1-simulacro-05.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El conocimiento de la Constitución y de la cultura española abre las puertas a la plena ciudadanía.",
-      "english": "Knowledge of the Constitution and Spanish culture opens the doors to full citizenship.",
+      "sentence": "La Guerra Civil empezó en 1936 y terminó en 1939.",
+      "english": "The Civil War began in 1936 and ended in 1939.",
       "teaches": [
         "b1-ccse-mock-exam-vocab"
       ]

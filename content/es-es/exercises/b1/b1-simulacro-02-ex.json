@@ -5,12 +5,11 @@
       "id": "b1-simulacro-02.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "Según la Constitución Española de 1978, ¿cuál es la forma política del Estado español y en quién reside la soberanía nacional?",
+      "question": "How many Task 1 questions are there in each test, according to the text?",
       "options": [
-        "La forma política es la Monarquía parlamentaria y la soberanía nacional reside en el pueblo español",
-        "Es una República federal y la soberanía reside en el Senado",
-        "Es una Monarquía absoluta y la soberanía reside en el Gobierno",
-        "Es un Principado y la soberanía reside en el Tribunal Supremo"
+        "Diez preguntas.",
+        "Tres preguntas.",
+        "Veinticinco preguntas."
       ],
       "correct": 0
     },
@@ -18,66 +17,95 @@
       "id": "b1-simulacro-02.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Quién compone las Cortes Generales que ejercen el poder legislativo del Estado en España?",
+      "question": "What does the May 2026 reform of the Constitution do, according to the text?",
       "options": [
-        "El Congreso de los Diputados y el Senado",
-        "El Gobierno y el Consejo de Estado",
-        "Los alcaldes y las diputaciones provinciales",
-        "El Tribunal Constitucional y el Defensor del Pueblo"
+        "Da a la isla de Formentera su propio senador.",
+        "Da a la isla de Formentera su propio diputado.",
+        "Da a la isla de Formentera su propio parlamento."
       ],
       "correct": 0
     },
     {
       "id": "b1-simulacro-02.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿En qué fecha entró España a formar parte como Estado miembro de la Unión Europea (entonces Comunidad Económica Europea)?",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "Leí que el Rey es el jefe del Estado. ¿También gobierna?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "El 1 de enero de 1986",
-        "El 6 de diciembre de 1978",
-        "El 12 de octubre de 1992",
-        "El 2 de mayo de 1808"
+        "No. Representa a España, pero no gobierna y no hace las leyes.",
+        "Sí. Gobierna con los ministros, pero no hace las leyes.",
+        "Sí. Gobierna con los ministros y también hace las leyes."
       ],
       "correct": 0
     },
     {
       "id": "b1-simulacro-02.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué institución del Estado elige al Presidente del Gobierno de España mediante la votación de investidura?",
+      "category": "grammar",
+      "question": "The Constitution was approved by the Spanish people in 1978. Which sentence says this?",
       "options": [
-        "El Congreso de los Diputados (a propuesta del Rey)",
-        "El Senado exclusivamente",
-        "El Consejo General del Poder Judicial",
-        "Los alcaldes de las capitales de provincia"
+        "La Constitución fue aprobada por los españoles en 1978.",
+        "La Constitución fue aprobado por los españoles en 1978.",
+        "La Constitución era aprobada por los españoles en 1978."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "ser-passive"
+      ],
+      "distractor_skills": {
+        "2": "preterite-vs-imperfect"
+      }
     },
     {
       "id": "b1-simulacro-02.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué tribunal es el intérprete supremo de la Constitución?",
-      "options": [
-        "El Tribunal Constitucional",
-        "El Defensor del Pueblo",
-        "El Senado",
-        "El Palacio de la Zarzuela"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "El candidato a presidente del Gobierno es ___ por el Rey.",
+      "answer": "nombrado",
+      "hint": "nombrar",
+      "english": "The candidate for president of the Government is appointed by the King.",
+      "teaches": [
+        "ser-passive"
+      ]
     },
     {
       "id": "b1-simulacro-02.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Monarquía parlamentaria»?",
-      "options": [
-        "Parliamentary Monarchy (political form of the Spanish State, Art. 1.3 CE)",
-        "national sovereignty (resides in the Spanish people, Art. 1.2 CE)",
-        "General Courts / Spanish Parliament (Congress of Deputies + Senate)",
-        "Zarzuela Palace (residence of the King and Royal Family in Madrid)"
+      "pairs": [
+        [
+          "la monarquía parlamentaria",
+          "parliamentary monarchy"
+        ],
+        [
+          "la cámara",
+          "chamber (of parliament)"
+        ],
+        [
+          "sancionar",
+          "to give royal assent to"
+        ],
+        [
+          "la heredera",
+          "heir (a woman)"
+        ],
+        [
+          "la firma",
+          "signature"
+        ],
+        [
+          "la iniciativa legislativa popular",
+          "citizens' legislative initiative"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-ccse-mock-exam-vocab"
       ]
@@ -86,12 +114,11 @@
       "id": "b1-simulacro-02.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Palacio de la Moncloa»?",
+      "question": "According to the Constitution, sovereignty lies with the Spanish people. Which sentence says this?",
       "options": [
-        "Moncloa Palace (official residence and office of the Prime Minister)",
-        "Zarzuela Palace (residence of the King and Royal Family in Madrid)",
-        "Ombudsman (High Commissioner of the Cortes Generales defending citizens' rights)",
-        "Official State Gazette (BOE, where laws enter into force)"
+        "Según la Constitución, la soberanía está en el pueblo español.",
+        "Según la Constitución, la cámara está en el pueblo español.",
+        "Según la Constitución, la firma está en el pueblo español."
       ],
       "correct": 0,
       "teaches": [
@@ -102,59 +129,73 @@
       "id": "b1-simulacro-02.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "La forma política del Estado español según el artículo 1 de la Constitución es la ___ parlamentaria.",
-      "answer": "Monarquía",
-      "english": "The political form of the Spanish State according to Article 1 of the Constitution is the Parliamentary [form of state with a king].",
+      "sentence": "Cuando las Cortes aprueban una ley, el Rey la ___.",
+      "answer": "sanciona",
+      "english": "When the Cortes pass a law, the King gives it royal assent.",
       "teaches": [
         "b1-ccse-mock-exam-vocab"
       ]
     },
     {
       "id": "b1-simulacro-02.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Las leyes entran en vigor en España tras ser publicadas en el Boletín Oficial del ___ (BOE).",
-      "answer": "Estado",
-      "english": "Laws enter into force in Spain after being published in the Official Gazette of the [word: nation-state] (BOE).",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Quién vota al candidato a presidente del Gobierno?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "El candidato es votado por el Congreso.",
+        "El candidato es votada por el Congreso.",
+        "El candidato es votado para el Congreso."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-ccse-mock-exam-vocab"
-      ]
+        "ser-passive"
+      ],
+      "distractor_skills": {
+        "2": "por-vs-para"
+      }
     },
     {
       "id": "b1-simulacro-02.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "La",
-        "soberanía",
-        "nacional",
-        "reside",
-        "en",
+        "Las",
+        "leyes",
+        "son",
+        "sancionadas",
+        "por",
         "el",
-        "pueblo",
-        "español."
+        "Rey."
       ],
       "solution": [
-        "La",
-        "soberanía",
-        "nacional",
-        "reside",
-        "en",
+        "Las",
+        "leyes",
+        "son",
+        "sancionadas",
+        "por",
         "el",
-        "pueblo",
-        "español."
+        "Rey."
       ],
-      "english": "National sovereignty resides in the Spanish people.",
+      "english": "Laws are given royal assent by the King.",
       "teaches": [
-        "b1-ccse-mock-exam-vocab"
+        "ser-passive"
       ]
     },
     {
       "id": "b1-simulacro-02.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Las Cortes Generales están formadas por el Congreso de los Diputados y el Senado.",
-      "english": "The Cortes Generales are made up of the Congress of Deputies and the Senate.",
+      "sentence": "Las Cortes Generales tienen dos cámaras: el Congreso y el Senado.",
+      "english": "The Cortes Generales have two chambers: the Congress and the Senate.",
       "teaches": [
         "b1-ccse-mock-exam-vocab"
       ]

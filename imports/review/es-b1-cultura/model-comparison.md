@@ -67,3 +67,10 @@ units, B 216k for two). Own reviewer edits: A 5 (padrón/census, agency claim, *
 Over the track, the Opus agents needed fewer edits than Sonnet's and caught several errors in my notes;
 every Opus batch hit the 5-hour limit at least once.
 
+
+
+## Unit 36 (Opus low)
+
+One agent, one unit, a full run: 265,777 tokens in 10 minutes (it read all 35 earlier units' texts to take its
+review facts from them); 1 reviewer edit (an ambiguous wrong option).
+

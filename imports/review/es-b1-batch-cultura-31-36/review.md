@@ -33,9 +33,14 @@ render 30/30 with no `!!`; walk 30/30. **Five units frozen** (cultura 35/36).
   `/home/user/parlour-claude`; the refused command had carried the freezes and these records, which were
   redone there.
 
-## Unit 36 (CCSE mock exam)
+## Unit 36 (CCSE mock exam): done 2026-12-03
 
-Not started. The user decided (2026-12-02) that its exam rules are checked against the Instituto Cervantes
-pages; examenes.cervantes.es was added to the environment's allowed hosts, but the session's permission
-check then refused the fetch. Waiting for the user: allow the fetch, or write Unit 36 from the points the
-third-party guides agree on (reviewer-facts.md).
+The user allowed the fetch and dropped the fee. examenes.cervantes.es now redirects to cervantes.org (added to the
+environment); the official CCSE page and the 2027 manual (PDF) were read: monthly sessions on a Thursday except
+August and December, five tasks, 300 questions (120 / 36 / 24 / 36 / 84), answers a/b/c and true/false, a free app,
+results in a personal space. The exam format (25 questions, 45 minutes, 15 to pass, valid four years) is not on the
+official pages read; the guides' 10/3/2/3/7 split is exactly 1/12 of the manual, so it is stated plainly
+(reviewer-facts.md). One Opus agent at effort low: 265,777 tokens, 10 minutes, a full run (it read Units 1–35's
+texts and took every review fact from them, naming the unit). check-content 8 / 25 → 0 / 0; unmet 53 → 0; render
+and walk 6/6. Reviewer edit: one wrong option "Dice si …" (readable as a reported question) → "Dice a que …".
+Texts run 295–327 words (above the 220–300 guide; kept: a review unit). **Frozen: cultura 36/36.**

@@ -1,0 +1,3399 @@
+diff --git a/content/es-es/exercises/b1/b1-simulacro-01-ex.json b/content/es-es/exercises/b1/b1-simulacro-01-ex.json
+index 6cf03aae..f6b02418 100644
+--- a/content/es-es/exercises/b1/b1-simulacro-01-ex.json
++++ b/content/es-es/exercises/b1/b1-simulacro-01-ex.json
+@@ -5,12 +5,11 @@
+       "id": "b1-simulacro-01.ex01",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿De cuántas preguntas consta el examen oficial CCSE del Instituto Cervantes y de cuánto tiempo disponen los candidatos para responderlas?",
++      "question": "How long does the test last, according to the text?",
+       "options": [
+-        "Consta de 25 preguntas y el tiempo máximo es de 45 minutos",
+-        "Consta de 100 preguntas en 3 horas",
+-        "Consta de 10 preguntas en 10 minutos",
+-        "Es un examen oral de dos días"
++        "Cuarenta y cinco minutos.",
++        "Veinticinco minutos.",
++        "Sesenta minutos."
+       ],
+       "correct": 0
+     },
+@@ -18,66 +17,91 @@
+       "id": "b1-simulacro-01.ex02",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Cuántas respuestas correctas como mínimo (sobre el total de 25 preguntas) son necesarias para aprobar el examen CCSE y obtener la calificación de APTO?",
++      "question": "Who prepares the CCSE test, according to the text?",
+       "options": [
+-        "15 respuestas correctas (el 60 %)",
+-        "25 respuestas correctas obligatorias (el 100 %)",
+-        "5 respuestas correctas (el 20 %)",
+-        "22 respuestas correctas"
++        "El Instituto Cervantes.",
++        "El Gobierno de España.",
++        "Las Cortes Generales."
+       ],
+       "correct": 0
+     },
+     {
+       "id": "b1-simulacro-01.ex03",
+-      "type": "multiple-choice",
++      "type": "dialogue-complete",
+       "category": "reading",
+-      "question": "¿Qué validez temporal tiene el certificado electrónico de haber resultado APTO en la prueba CCSE para presentar el expediente de nacionalidad española?",
++      "prompt": [
++        {
++          "speaker": "Meg",
++          "text": "En clase hablamos de la prueba CCSE. ¿Quién tiene que aprobarla?"
++        },
++        {
++          "speaker": "Carlos",
++          "text": "_____"
++        }
++      ],
+       "options": [
+-        "Tiene una validez de 4 años",
+-        "Caduca a las 24 horas del examen",
+-        "Solo vale durante 15 días",
+-        "Vale únicamente durante el mes de enero"
++        "Las personas que piden la nacionalidad española por residencia.",
++        "Todas las personas que viven y trabajan en España.",
++        "Las personas que quieren estudiar en una universidad española."
+       ],
+       "correct": 0
+     },
+     {
+       "id": "b1-simulacro-01.ex04",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "Si un candidato falla una pregunta en el examen CCSE, ¿le quitan puntos de las preguntas que ya ha acertado?",
++      "category": "grammar",
++      "question": "A candidate passes as long as he gets fifteen questions right. Which sentence says this?",
+       "options": [
+-        "No, las respuestas incorrectas no restan puntos",
+-        "Sí, cada fallo resta tres puntos",
+-        "Sí, queda eliminado automáticamente al primer error",
+-        "Le restan medio punto por cada pregunta en blanco"
++        "Un candidato aprueba siempre que acierte quince preguntas.",
++        "Un candidato aprueba siempre que acierta quince preguntas.",
++        "Un candidato aprueba siempre que acertará quince preguntas."
+       ],
+-      "correct": 0
++      "correct": 0,
++      "teaches": [
++        "conditional-conjunctions"
++      ],
++      "distractor_skills": {
++        "2": "futuro-simple"
++      }
+     },
+     {
+       "id": "b1-simulacro-01.ex05",
+-      "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿En qué dos meses del año NO se celebran exámenes de la prueba CCSE?",
+-      "options": [
+-        "En agosto y en diciembre",
+-        "En mayo y en junio",
+-        "En marzo y en abril",
+-        "En septiembre y en octubre"
+-      ],
+-      "correct": 0
++      "type": "fill-blank",
++      "category": "grammar",
++      "sentence": "Es difícil aprobar a menos que la persona ___ el manual con tiempo.",
++      "answer": "estudie",
++      "hint": "estudiar",
++      "english": "It is hard to pass unless the person studies the manual in good time.",
++      "teaches": [
++        "conditional-conjunctions"
++      ]
+     },
+     {
+       "id": "b1-simulacro-01.ex06",
+-      "type": "multiple-choice",
++      "type": "matching",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «la prueba CCSE»?",
+-      "options": [
+-        "Constitutional and Sociocultural Knowledge of Spain exam",
+-        "PASS grade (minimum 15 correct answers out of 25)",
+-        "official exam session (held every month except August and December)",
+-        "multiple-choice question (3 options: A, B, C)"
++      "pairs": [
++        [
++          "la convocatoria",
++          "sitting (of an exam)"
++        ],
++        [
++          "el requisito",
++          "requirement"
++        ],
++        [
++          "la tarea",
++          "task"
++        ],
++        [
++          "verdadero",
++          "true"
++        ],
++        [
++          "la aplicación",
++          "app"
++        ]
+       ],
+-      "correct": 0,
+       "teaches": [
+         "b1-ccse-mock-exam-vocab"
+       ]
+@@ -86,12 +110,11 @@
+       "id": "b1-simulacro-01.ex07",
+       "type": "multiple-choice",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «el centro de examen acreditado»?",
++      "question": "There is a sitting every month, except in August and December. Which sentence says this?",
+       "options": [
+-        "accredited examination center (authorized by Instituto Cervantes)",
+-        "multiple-choice question (3 options: A, B, C)",
+-        "true or false question (Task 2 of the CCSE exam)",
+-        "official exemption / waiver from taking the exams (e.g. for ESO graduates in Spain or disabilities)"
++        "Hay una convocatoria cada mes, salvo en agosto y en diciembre.",
++        "Hay una tarea cada mes, salvo en agosto y en diciembre.",
++        "Hay un requisito cada mes, salvo en agosto y en diciembre."
+       ],
+       "correct": 0,
+       "teaches": [
+@@ -102,63 +125,81 @@
+       "id": "b1-simulacro-01.ex08",
+       "type": "fill-blank",
+       "category": "vocabulary",
+-      "sentence": "El examen CCSE consta de 25 preguntas y para obtener la calificación de APTO hay que acertar al menos ___ preguntas.",
+-      "answer": "15",
+-      "english": "The CCSE exam consists of 25 questions and to obtain a PASS grade you must get at least [number] questions right.",
++      "sentence": "Algunas preguntas de la prueba son de verdadero o ___.",
++      "answer": "falso",
++      "english": "Some questions in the test are true or false.",
+       "teaches": [
+         "b1-ccse-mock-exam-vocab"
+       ]
+     },
+     {
+       "id": "b1-simulacro-01.ex09",
+-      "type": "fill-blank",
+-      "category": "vocabulary",
+-      "sentence": "El tiempo máximo para realizar la prueba oficial CCSE del Instituto Cervantes es de ___ minutos.",
+-      "answer": "45",
+-      "english": "The maximum time to complete the official CCSE test of the Instituto Cervantes is [number] minutes.",
++      "type": "dialogue-complete",
++      "category": "grammar",
++      "prompt": [
++        {
++          "speaker": "Estudiante",
++          "text": "¿Hay convocatoria en diciembre?"
++        },
++        {
++          "speaker": "Profesora",
++          "text": "_____"
++        }
++      ],
++      "options": [
++        "No. Hay convocatoria cada mes, a menos que sea agosto o diciembre.",
++        "No. Hay convocatoria cada mes, a menos que es agosto o diciembre.",
++        "No. Hay convocatoria cada mes, a menos que será agosto o diciembre."
++      ],
++      "correct": 0,
+       "teaches": [
+-        "b1-ccse-mock-exam-vocab"
+-      ]
++        "conditional-conjunctions"
++      ],
++      "distractor_skills": {
++        "2": "futuro-simple"
++      }
+     },
+     {
+       "id": "b1-simulacro-01.ex10",
+       "type": "sentence-builder",
+-      "category": "vocabulary",
++      "category": "grammar",
+       "tiles": [
+-        "Para",
++        "Puedes",
+         "aprobar",
++        "con",
++        "tal",
++        "de",
++        "que",
++        "estudies",
+         "el",
+-        "examen",
+-        "CCSE",
+-        "es",
+-        "necesario",
+-        "acertar",
+-        "quince",
+-        "preguntas."
++        "manual",
++        "con",
++        "tiempo."
+       ],
+       "solution": [
+-        "Para",
++        "Puedes",
+         "aprobar",
++        "con",
++        "tal",
++        "de",
++        "que",
++        "estudies",
+         "el",
+-        "examen",
+-        "CCSE",
+-        "es",
+-        "necesario",
+-        "acertar",
+-        "quince",
+-        "preguntas."
++        "manual",
++        "con",
++        "tiempo."
+       ],
+-      "english": "To pass the CCSE exam it is necessary to answer fifteen questions correctly.",
++      "english": "You can pass provided that you study the manual in good time.",
+       "teaches": [
+-        "b1-ccse-mock-exam-vocab"
++        "conditional-conjunctions"
+       ]
+     },
+     {
+       "id": "b1-simulacro-01.ex11",
+       "type": "dictation",
+       "category": "listening",
+-      "sentence": "La prueba del Instituto Cervantes consta de veinticinco preguntas y dura cuarenta y cinco minutos.",
+-      "english": "The Instituto Cervantes test consists of twenty-five questions and lasts forty-five minutes.",
++      "sentence": "Cuando una persona aprueba, su resultado es apto y vale cuatro años.",
++      "english": "When a person passes, the result is a pass and it is valid for four years.",
+       "teaches": [
+         "b1-ccse-mock-exam-vocab"
+       ]
+diff --git a/content/es-es/exercises/b1/b1-simulacro-02-ex.json b/content/es-es/exercises/b1/b1-simulacro-02-ex.json
+index 5d402c28..97cfa53e 100644
+--- a/content/es-es/exercises/b1/b1-simulacro-02-ex.json
++++ b/content/es-es/exercises/b1/b1-simulacro-02-ex.json
+@@ -5,12 +5,11 @@
+       "id": "b1-simulacro-02.ex01",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "Según la Constitución Española de 1978, ¿cuál es la forma política del Estado español y en quién reside la soberanía nacional?",
++      "question": "How many Task 1 questions are there in each test, according to the text?",
+       "options": [
+-        "La forma política es la Monarquía parlamentaria y la soberanía nacional reside en el pueblo español",
+-        "Es una República federal y la soberanía reside en el Senado",
+-        "Es una Monarquía absoluta y la soberanía reside en el Gobierno",
+-        "Es un Principado y la soberanía reside en el Tribunal Supremo"
++        "Diez preguntas.",
++        "Tres preguntas.",
++        "Veinticinco preguntas."
+       ],
+       "correct": 0
+     },
+@@ -18,66 +17,95 @@
+       "id": "b1-simulacro-02.ex02",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Quién compone las Cortes Generales que ejercen el poder legislativo del Estado en España?",
++      "question": "What does the May 2026 reform of the Constitution do, according to the text?",
+       "options": [
+-        "El Congreso de los Diputados y el Senado",
+-        "El Gobierno y el Consejo de Estado",
+-        "Los alcaldes y las diputaciones provinciales",
+-        "El Tribunal Constitucional y el Defensor del Pueblo"
++        "Da a la isla de Formentera su propio senador.",
++        "Da a la isla de Formentera su propio diputado.",
++        "Da a la isla de Formentera su propio parlamento."
+       ],
+       "correct": 0
+     },
+     {
+       "id": "b1-simulacro-02.ex03",
+-      "type": "multiple-choice",
++      "type": "dialogue-complete",
+       "category": "reading",
+-      "question": "¿En qué fecha entró España a formar parte como Estado miembro de la Unión Europea (entonces Comunidad Económica Europea)?",
++      "prompt": [
++        {
++          "speaker": "Carlos",
++          "text": "Leí que el Rey es el jefe del Estado. ¿También gobierna?"
++        },
++        {
++          "speaker": "Meg",
++          "text": "_____"
++        }
++      ],
+       "options": [
+-        "El 1 de enero de 1986",
+-        "El 6 de diciembre de 1978",
+-        "El 12 de octubre de 1992",
+-        "El 2 de mayo de 1808"
++        "No. Representa a España, pero no gobierna y no hace las leyes.",
++        "Sí. Gobierna con los ministros, pero no hace las leyes.",
++        "Sí. Gobierna con los ministros y también hace las leyes."
+       ],
+       "correct": 0
+     },
+     {
+       "id": "b1-simulacro-02.ex04",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Qué institución del Estado elige al Presidente del Gobierno de España mediante la votación de investidura?",
++      "category": "grammar",
++      "question": "The Constitution was approved by the Spanish people in 1978. Which sentence says this?",
+       "options": [
+-        "El Congreso de los Diputados (a propuesta del Rey)",
+-        "El Senado exclusivamente",
+-        "El Consejo General del Poder Judicial",
+-        "Los alcaldes de las capitales de provincia"
++        "La Constitución fue aprobada por los españoles en 1978.",
++        "La Constitución fue aprobado por los españoles en 1978.",
++        "La Constitución era aprobada por los españoles en 1978."
+       ],
+-      "correct": 0
++      "correct": 0,
++      "teaches": [
++        "ser-passive"
++      ],
++      "distractor_skills": {
++        "2": "preterite-vs-imperfect"
++      }
+     },
+     {
+       "id": "b1-simulacro-02.ex05",
+-      "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Qué tribunal es el intérprete supremo de la Constitución?",
+-      "options": [
+-        "El Tribunal Constitucional",
+-        "El Defensor del Pueblo",
+-        "El Senado",
+-        "El Palacio de la Zarzuela"
+-      ],
+-      "correct": 0
++      "type": "fill-blank",
++      "category": "grammar",
++      "sentence": "El candidato a presidente del Gobierno es ___ por el Rey.",
++      "answer": "nombrado",
++      "hint": "nombrar",
++      "english": "The candidate for president of the Government is appointed by the King.",
++      "teaches": [
++        "ser-passive"
++      ]
+     },
+     {
+       "id": "b1-simulacro-02.ex06",
+-      "type": "multiple-choice",
++      "type": "matching",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «la Monarquía parlamentaria»?",
+-      "options": [
+-        "Parliamentary Monarchy (political form of the Spanish State, Art. 1.3 CE)",
+-        "national sovereignty (resides in the Spanish people, Art. 1.2 CE)",
+-        "General Courts / Spanish Parliament (Congress of Deputies + Senate)",
+-        "Zarzuela Palace (residence of the King and Royal Family in Madrid)"
++      "pairs": [
++        [
++          "la monarquía parlamentaria",
++          "parliamentary monarchy"
++        ],
++        [
++          "la cámara",
++          "chamber (of parliament)"
++        ],
++        [
++          "sancionar",
++          "to give royal assent to"
++        ],
++        [
++          "la heredera",
++          "heir (a woman)"
++        ],
++        [
++          "la firma",
++          "signature"
++        ],
++        [
++          "la iniciativa legislativa popular",
++          "citizens' legislative initiative"
++        ]
+       ],
+-      "correct": 0,
+       "teaches": [
+         "b1-ccse-mock-exam-vocab"
+       ]
+@@ -86,12 +114,11 @@
+       "id": "b1-simulacro-02.ex07",
+       "type": "multiple-choice",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «el Palacio de la Moncloa»?",
++      "question": "According to the Constitution, sovereignty lies with the Spanish people. Which sentence says this?",
+       "options": [
+-        "Moncloa Palace (official residence and office of the Prime Minister)",
+-        "Zarzuela Palace (residence of the King and Royal Family in Madrid)",
+-        "Ombudsman (High Commissioner of the Cortes Generales defending citizens' rights)",
+-        "Official State Gazette (BOE, where laws enter into force)"
++        "Según la Constitución, la soberanía está en el pueblo español.",
++        "Según la Constitución, la cámara está en el pueblo español.",
++        "Según la Constitución, la firma está en el pueblo español."
+       ],
+       "correct": 0,
+       "teaches": [
+@@ -102,59 +129,73 @@
+       "id": "b1-simulacro-02.ex08",
+       "type": "fill-blank",
+       "category": "vocabulary",
+-      "sentence": "La forma política del Estado español según el artículo 1 de la Constitución es la ___ parlamentaria.",
+-      "answer": "Monarquía",
+-      "english": "The political form of the Spanish State according to Article 1 of the Constitution is the Parliamentary [form of state with a king].",
++      "sentence": "Cuando las Cortes aprueban una ley, el Rey la ___.",
++      "answer": "sanciona",
++      "english": "When the Cortes pass a law, the King gives it royal assent.",
+       "teaches": [
+         "b1-ccse-mock-exam-vocab"
+       ]
+     },
+     {
+       "id": "b1-simulacro-02.ex09",
+-      "type": "fill-blank",
+-      "category": "vocabulary",
+-      "sentence": "Las leyes entran en vigor en España tras ser publicadas en el Boletín Oficial del ___ (BOE).",
+-      "answer": "Estado",
+-      "english": "Laws enter into force in Spain after being published in the Official Gazette of the [word: nation-state] (BOE).",
++      "type": "dialogue-complete",
++      "category": "grammar",
++      "prompt": [
++        {
++          "speaker": "Meg",
++          "text": "¿Quién vota al candidato a presidente del Gobierno?"
++        },
++        {
++          "speaker": "Carlos",
++          "text": "_____"
++        }
++      ],
++      "options": [
++        "El candidato es votado por el Congreso.",
++        "El candidato es votada por el Congreso.",
++        "El candidato es votado para el Congreso."
++      ],
++      "correct": 0,
+       "teaches": [
+-        "b1-ccse-mock-exam-vocab"
+-      ]
++        "ser-passive"
++      ],
++      "distractor_skills": {
++        "2": "por-vs-para"
++      }
+     },
+     {
+       "id": "b1-simulacro-02.ex10",
+       "type": "sentence-builder",
+-      "category": "vocabulary",
++      "category": "grammar",
+       "tiles": [
+-        "La",
+-        "soberanía",
+-        "nacional",
+-        "reside",
+-        "en",
++        "Las",
++        "leyes",
++        "son",
++        "sancionadas",
++        "por",
+         "el",
+-        "pueblo",
+-        "español."
++        "Rey."
+       ],
+       "solution": [
+-        "La",
+-        "soberanía",
+-        "nacional",
+-        "reside",
+-        "en",
++        "Las",
++        "leyes",
++        "son",
++        "sancionadas",
++        "por",
+         "el",
+-        "pueblo",
+-        "español."
++        "Rey."
+       ],
+-      "english": "National sovereignty resides in the Spanish people.",
++      "english": "Laws are given royal assent by the King.",
+       "teaches": [
+-        "b1-ccse-mock-exam-vocab"
++        "ser-passive"
+       ]
+     },
+     {
+       "id": "b1-simulacro-02.ex11",
+       "type": "dictation",
+       "category": "listening",
+-      "sentence": "Las Cortes Generales están formadas por el Congreso de los Diputados y el Senado.",
+-      "english": "The Cortes Generales are made up of the Congress of Deputies and the Senate.",
++      "sentence": "Las Cortes Generales tienen dos cámaras: el Congreso y el Senado.",
++      "english": "The Cortes Generales have two chambers: the Congress and the Senate.",
+       "teaches": [
+         "b1-ccse-mock-exam-vocab"
+       ]
+diff --git a/content/es-es/exercises/b1/b1-simulacro-03-ex.json b/content/es-es/exercises/b1/b1-simulacro-03-ex.json
+index e2f2ce20..33162a80 100644
+--- a/content/es-es/exercises/b1/b1-simulacro-03-ex.json
++++ b/content/es-es/exercises/b1/b1-simulacro-03-ex.json
+@@ -5,12 +5,11 @@
+       "id": "b1-simulacro-03.ex01",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "En la Tarea 2 del examen CCSE (Verdadero o Falso), ¿es VERDADERO o FALSO el enunciado: «La Constitución Española garantiza la libertad religiosa de los individuos y las comunidades, y en España ninguna confesión tiene carácter estatal»?",
++      "question": "Between what ages is basic education compulsory, according to the text?",
+       "options": [
+-        "Verdadero",
+-        "Falso",
+-        "Solo en algunas provincias",
+-        "Solo para extranjeros"
++        "De los 6 a los 16 años.",
++        "De los 3 a los 16 años.",
++        "De los 6 a los 18 años."
+       ],
+       "correct": 0
+     },
+@@ -18,66 +17,87 @@
+       "id": "b1-simulacro-03.ex02",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Es VERDADERO o FALSO el enunciado: «En España, una persona detenida por la policía puede permanecer en comisaría durante un mes entero sin pasar a disposición de un juez»?",
++      "question": "Why can each person have a religion or none, according to the text?",
+       "options": [
+-        "Falso",
+-        "Verdadero",
+-        "Verdadero en verano",
+-        "Depende del alcalde"
++        "Porque España es un Estado aconfesional.",
++        "Porque España es una monarquía parlamentaria.",
++        "Porque España tiene diecisiete comunidades autónomas."
+       ],
+       "correct": 0
+     },
+     {
+       "id": "b1-simulacro-03.ex03",
+-      "type": "multiple-choice",
++      "type": "dialogue-complete",
+       "category": "reading",
+-      "question": "¿Es VERDADERO o FALSO el enunciado: «En España el domicilio es inviolable: ninguna entrada o registro podrá hacerse en él sin consentimiento del titular o resolución judicial, salvo en caso de flagrante delito»?",
++      "prompt": [
++        {
++          "speaker": "Meg",
++          "text": "En el libro dicen que el domicilio es inviolable. ¿Qué quiere decir?"
++        },
++        {
++          "speaker": "Carlos",
++          "text": "_____"
++        }
++      ],
+       "options": [
+-        "Verdadero (artículo 18 de la Constitución Española)",
+-        "Falso",
+-        "Solo es verdadero para viviendas de compra",
+-        "Falso en los bloques de pisos"
++        "La policía no puede entrar en una casa sin permiso o sin una orden judicial.",
++        "La policía puede entrar en una casa sin permiso, pero solo durante el día.",
++        "Una persona no puede vender su casa sin una orden judicial."
+       ],
+       "correct": 0
+     },
+     {
+       "id": "b1-simulacro-03.ex04",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Existe actualmente en España el servicio militar obligatorio para los jóvenes al cumplir los 18 años?",
++      "category": "grammar",
++      "question": "According to the Constitution, all Spaniards are equal before the law. Which sentence says this?",
+       "options": [
+-        "No, no existe el servicio militar obligatorio",
+-        "Sí, es obligatorio durante dos años",
+-        "Sí, durante seis meses en la marina",
+-        "Solo para los nacidos en años pares"
++        "Según la Constitución, todos los españoles son iguales ante la ley.",
++        "Según de la Constitución, todos los españoles son iguales ante la ley.",
++        "Según que la Constitución, todos los españoles son iguales ante la ley."
+       ],
+-      "correct": 0
++      "correct": 0,
++      "teaches": [
++        "estilo-indirecto-informacion"
++      ]
+     },
+     {
+       "id": "b1-simulacro-03.ex05",
+-      "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Se necesita pedir permiso previo al Gobierno para celebrar una reunión pacífica y sin armas en un local cerrado en España?",
+-      "options": [
+-        "No, las reuniones pacíficas no necesitan autorización previa",
+-        "Sí, hay que pedir autorización al Rey con seis meses de antelación",
+-        "Están prohibidas todas las reuniones",
+-        "Solo pueden reunirse los diputados"
+-      ],
+-      "correct": 0
++      "type": "fill-blank",
++      "category": "grammar",
++      "sentence": "___ la ley, los españoles son mayores de edad a los 18 años.",
++      "answer": "Según",
++      "english": "According to the law, Spaniards come of age at 18.",
++      "teaches": [
++        "estilo-indirecto-informacion"
++      ]
+     },
+     {
+       "id": "b1-simulacro-03.ex06",
+-      "type": "multiple-choice",
++      "type": "matching",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «la inviolabilidad del domicilio»?",
+-      "options": [
+-        "inviolability of the home (Art. 18.2 CE; requires consent or judicial warrant)",
+-        "secrecy of communications (post, telephone, internet; Art. 18.3 CE)",
+-        "preventive police detention (maximum 72 hours before going before a judge)",
+-        "non-denominational / secular state (no state religion, Art. 16.3 CE)"
++      "pairs": [
++        [
++          "el deber",
++          "duty"
++        ],
++        [
++          "la tortura",
++          "torture"
++        ],
++        [
++          "la censura",
++          "censorship"
++        ],
++        [
++          "la huelga",
++          "strike"
++        ],
++        [
++          "empadronarse",
++          "to register at the town hall"
++        ]
+       ],
+-      "correct": 0,
+       "teaches": [
+         "b1-ccse-mock-exam-vocab"
+       ]
+@@ -86,12 +106,11 @@
+       "id": "b1-simulacro-03.ex07",
+       "type": "multiple-choice",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «la abolición de la pena de muerte»?",
++      "question": "Spain is a state with no official religion. Which sentence says this?",
+       "options": [
+-        "abolition of the death penalty (Art. 15 CE)",
+-        "non-denominational / secular state (no state religion, Art. 16.3 CE)",
+-        "right of peaceful assembly without weapons (Art. 21 CE)",
+-        "economic capacity (basis of Spain's progressive tax system, Art. 31 CE)"
++        "España es un Estado aconfesional.",
++        "España es un Estado inviolable.",
++        "España es un Estado abolido."
+       ],
+       "correct": 0,
+       "teaches": [
+@@ -102,59 +121,70 @@
+       "id": "b1-simulacro-03.ex08",
+       "type": "fill-blank",
+       "category": "vocabulary",
+-      "sentence": "En España, el plazo máximo legal que un detenido puede permanecer en comisaría antes de ser puesto en libertad o pasar ante el juez es de ___ horas.",
+-      "answer": "72",
+-      "english": "In Spain, the maximum legal period a detainee may remain at a police station before being released or brought before a judge is [number] hours.",
++      "sentence": "Toda persona que vive en España tiene que ___ en su municipio.",
++      "answer": "empadronarse",
++      "english": "Everyone who lives in Spain has to register as a resident in their municipality.",
+       "teaches": [
+         "b1-ccse-mock-exam-vocab"
+       ]
+     },
+     {
+       "id": "b1-simulacro-03.ex09",
+-      "type": "fill-blank",
+-      "category": "vocabulary",
+-      "sentence": "Según el artículo 15 de la Constitución Española, todos tienen derecho a la vida y queda abolida la ___ de muerte.",
+-      "answer": "pena",
+-      "english": "According to Article 15 of the Spanish Constitution, everyone has the right to life and the [punishment] of death is abolished.",
++      "type": "dialogue-complete",
++      "category": "grammar",
++      "prompt": [
++        {
++          "speaker": "Carlos",
++          "text": "¿Qué dice la Constitución sobre la educación?"
++        },
++        {
++          "speaker": "Meg",
++          "text": "_____"
++        }
++      ],
++      "options": [
++        "Dice que todas las personas tienen derecho a la educación.",
++        "Dice si todas las personas tienen derecho a la educación.",
++        "Dice de que todas las personas tienen derecho a la educación."
++      ],
++      "correct": 0,
+       "teaches": [
+-        "b1-ccse-mock-exam-vocab"
++        "estilo-indirecto-informacion"
+       ]
+     },
+     {
+       "id": "b1-simulacro-03.ex10",
+       "type": "sentence-builder",
+-      "category": "vocabulary",
++      "category": "grammar",
+       "tiles": [
+-        "En",
+-        "España",
+-        "ninguna",
+-        "confesión",
+-        "religiosa",
+-        "tiene",
+-        "carácter",
+-        "estatal."
++        "Según",
++        "la",
++        "Constitución,",
++        "nadie",
++        "puede",
++        "sufrir",
++        "tortura."
+       ],
+       "solution": [
+-        "En",
+-        "España",
+-        "ninguna",
+-        "confesión",
+-        "religiosa",
+-        "tiene",
+-        "carácter",
+-        "estatal."
++        "Según",
++        "la",
++        "Constitución,",
++        "nadie",
++        "puede",
++        "sufrir",
++        "tortura."
+       ],
+-      "english": "In Spain no religious denomination has state character.",
++      "english": "According to the Constitution, nobody may be tortured.",
+       "teaches": [
+-        "b1-ccse-mock-exam-vocab"
++        "estilo-indirecto-informacion"
+       ]
+     },
+     {
+       "id": "b1-simulacro-03.ex11",
+       "type": "dictation",
+       "category": "listening",
+-      "sentence": "Todos los ciudadanos contribuirán al sostenimiento de los gastos públicos de acuerdo con su capacidad económica.",
+-      "english": "All citizens shall contribute to sustaining public expenditure in accordance with their economic capacity.",
++      "sentence": "Todas las personas deben cumplir las leyes y pagar impuestos.",
++      "english": "Everyone must obey the laws and pay taxes.",
+       "teaches": [
+         "b1-ccse-mock-exam-vocab"
+       ]
+diff --git a/content/es-es/exercises/b1/b1-simulacro-04-ex.json b/content/es-es/exercises/b1/b1-simulacro-04-ex.json
+index c54630f4..62d73b6a 100644
+--- a/content/es-es/exercises/b1/b1-simulacro-04-ex.json
++++ b/content/es-es/exercises/b1/b1-simulacro-04-ex.json
+@@ -5,12 +5,11 @@
+       "id": "b1-simulacro-04.ex01",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Cuál es la montaña más alta de toda España y cuál es el pico más alto de la Península Ibérica?",
++      "question": "How many provinces does Spain have, according to the text?",
+       "options": [
+-        "El Teide en Canarias y el Mulhacén en la Península",
+-        "El Aneto en Madrid y el Moncayo en Sevilla",
+-        "Los Picos de Europa en Mallorca",
+-        "La Sierra de Guadarrama en Cádiz"
++        "Cincuenta.",
++        "Diecisiete.",
++        "Diecinueve."
+       ],
+       "correct": 0
+     },
+@@ -18,66 +17,87 @@
+       "id": "b1-simulacro-04.ex02",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿Cuáles son las capitales autonómicas de Galicia, de Extremadura y del País Vasco?",
++      "question": "Which river has more water than the Tajo, according to the text?",
+       "options": [
+-        "Santiago, Mérida y Vitoria",
+-        "Vigo, Badajoz y Bilbao",
+-        "Lugo, Cáceres y San Sebastián",
+-        "Oviedo, Toledo y Santander"
++        "El Ebro.",
++        "El Duero.",
++        "El Guadalquivir."
+       ],
+       "correct": 0
+     },
+     {
+       "id": "b1-simulacro-04.ex03",
+-      "type": "multiple-choice",
++      "type": "dialogue-complete",
+       "category": "reading",
+-      "question": "¿En qué mar u océano desemboca el río Ebro (que pasa por Logroño y Zaragoza) y en cuál desembocan el Tajo, el Duero y el Guadalquivir?",
++      "prompt": [
++        {
++          "speaker": "Carlos",
++          "text": "Mira el mapa. ¿Dónde están las islas Canarias?"
++        },
++        {
++          "speaker": "Meg",
++          "text": "_____"
++        }
++      ],
+       "options": [
+-        "El Ebro en el Mediterráneo y los otros en el Atlántico",
+-        "Todos desembocan en el mar Cantábrico",
+-        "El Ebro desemboca en el Atlántico y el Tajo en el Mediterráneo",
+-        "Ninguno llega al mar"
++        "En el océano Atlántico, muy cerca de África.",
++        "En el mar Mediterráneo, muy cerca de África.",
++        "En el mar Cantábrico, muy cerca de Francia."
+       ],
+       "correct": 0
+     },
+     {
+       "id": "b1-simulacro-04.ex04",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Cuántas provincias componen la comunidad autónoma de Andalucía y cuántas componen la de Castilla y León?",
++      "category": "grammar",
++      "question": "The Teide is the highest peak in Spain. Which sentence says this?",
+       "options": [
+-        "Andalucía tiene 8 y Castilla y León tiene 9",
+-        "Andalucía tiene 2 y Castilla y León tiene 3",
+-        "Ambas son comunidades uniprovinciales",
+-        "Tienen 15 provincias cada una"
++        "El Teide es el pico más alto de España.",
++        "El Teide es el pico el más alto de España.",
++        "El Teide es el pico más alto que España."
+       ],
+-      "correct": 0
++      "correct": 0,
++      "teaches": [
++        "superlatives"
++      ]
+     },
+     {
+       "id": "b1-simulacro-04.ex05",
+-      "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿En qué comunidad autónoma se encuentra el Parque Nacional de Doñana y en cuál se encuentra el Parque Nacional de Timanfaya?",
+-      "options": [
+-        "Doñana en Andalucía y Timanfaya en Canarias",
+-        "Doñana está en Galicia y Timanfaya en Asturias",
+-        "Ambos están en la Comunidad de Madrid",
+-        "Están en los Pirineos de Huesca"
+-      ],
+-      "correct": 0
++      "type": "fill-blank",
++      "category": "grammar",
++      "sentence": "El Tajo es el río ___ largo de la península.",
++      "answer": "más",
++      "english": "The Tajo is the longest river on the peninsula.",
++      "teaches": [
++        "superlatives"
++      ]
+     },
+     {
+       "id": "b1-simulacro-04.ex06",
+-      "type": "multiple-choice",
++      "type": "matching",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «el pico del Teide»?",
+-      "options": [
+-        "Mount Teide (3,718 m volcano in Tenerife; highest peak in Spain)",
+-        "Mount Mulhacén (3,479 m in Sierra Nevada, Granada; highest peak on the mainland)",
+-        "Tagus River (longest river on the Iberian Peninsula; flows through Toledo into the Atlantic)",
+-        "the Pyrenees mountain range (natural border with France and Andorra)"
++      "pairs": [
++        [
++          "la frontera",
++          "border"
++        ],
++        [
++          "el archipiélago",
++          "archipelago"
++        ],
++        [
++          "el pico",
++          "peak"
++        ],
++        [
++          "el volcán",
++          "volcano"
++        ],
++        [
++          "desembocar",
++          "to flow into"
++        ]
+       ],
+-      "correct": 0,
+       "teaches": [
+         "b1-ccse-mock-exam-vocab"
+       ]
+@@ -86,12 +106,11 @@
+       "id": "b1-simulacro-04.ex07",
+       "type": "multiple-choice",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «el río Ebro»?",
++      "question": "The Balearic Islands are an archipelago in the Mediterranean. Which sentence says this?",
+       "options": [
+-        "Ebro River (highest-flow river in Spain; flows into the Mediterranean in Tarragona)",
+-        "the Pyrenees mountain range (natural border with France and Andorra)",
+-        "the Central Plateau (divided by the Sistema Central into Submeseta Norte and Sur)",
+-        "National Park (16 in Spain, such as Doñana, Picos de Europa, Teide, Timanfaya, Ordesa)"
++        "Las islas Baleares son un archipiélago del Mediterráneo.",
++        "Las islas Baleares son un volcán del Mediterráneo.",
++        "Las islas Baleares son una meseta del Mediterráneo."
+       ],
+       "correct": 0,
+       "teaches": [
+@@ -102,61 +121,74 @@
+       "id": "b1-simulacro-04.ex08",
+       "type": "fill-blank",
+       "category": "vocabulary",
+-      "sentence": "El río más largo de la Península Ibérica, que pasa por la ciudad de Toledo y desemboca en el Atlántico, es el río ___.",
+-      "answer": "Tajo",
+-      "english": "The longest river on the Iberian Peninsula, which flows through the city of Toledo and empties into the Atlantic, is the [name of the river] River.",
++      "sentence": "El Ebro pasa por Zaragoza y ___ en el Mediterráneo.",
++      "answer": "desemboca",
++      "english": "The Ebro passes through Zaragoza and flows into the Mediterranean.",
+       "teaches": [
+         "b1-ccse-mock-exam-vocab"
+       ]
+     },
+     {
+       "id": "b1-simulacro-04.ex09",
+-      "type": "fill-blank",
+-      "category": "vocabulary",
+-      "sentence": "La capital de la comunidad autónoma de Extremadura es ___ y la de Galicia es Santiago de Compostela.",
+-      "answer": "Mérida",
+-      "english": "The capital of the autonomous community of Extremadura is [city] and that of Galicia is Santiago de Compostela.",
++      "type": "dialogue-complete",
++      "category": "grammar",
++      "prompt": [
++        {
++          "speaker": "Meg",
++          "text": "¿Cuál es el pico más alto de la península?"
++        },
++        {
++          "speaker": "Carlos",
++          "text": "_____"
++        }
++      ],
++      "options": [
++        "El Mulhacén, en Sierra Nevada. Es el más alto de la península.",
++        "El Mulhacén, en Sierra Nevada. Es más alto de la península.",
++        "El Mulhacén, en Sierra Nevada. Es el más alto que la península."
++      ],
++      "correct": 0,
+       "teaches": [
+-        "b1-ccse-mock-exam-vocab"
++        "superlatives"
+       ]
+     },
+     {
+       "id": "b1-simulacro-04.ex10",
+       "type": "sentence-builder",
+-      "category": "vocabulary",
++      "category": "grammar",
+       "tiles": [
+         "El",
+-        "Teide",
++        "municipio",
+         "es",
+         "la",
+-        "montaña",
++        "unidad",
+         "más",
+-        "alta",
+-        "de",
+-        "España."
++        "pequeña",
++        "del",
++        "territorio."
+       ],
+       "solution": [
+         "El",
+-        "Teide",
++        "municipio",
+         "es",
+         "la",
+-        "montaña",
++        "unidad",
+         "más",
+-        "alta",
+-        "de",
+-        "España."
++        "pequeña",
++        "del",
++        "territorio."
+       ],
+-      "english": "Mount Teide is the highest mountain in Spain.",
++      "english": "The municipality is the smallest unit of the territory.",
+       "teaches": [
+-        "b1-ccse-mock-exam-vocab"
++        "superlatives"
+       ]
+     },
+     {
+       "id": "b1-simulacro-04.ex11",
+       "type": "dictation",
+       "category": "listening",
+-      "sentence": "España está organizada en diecisiete comunidades autónomas, dos ciudades autónomas y cincuenta provincias.",
+-      "english": "Spain is organized into seventeen autonomous communities, two autonomous cities, and fifty provinces.",
++      "sentence": "España tiene diecisiete comunidades autónomas y dos ciudades autónomas.",
++      "english": "Spain has seventeen autonomous communities and two autonomous cities.",
+       "teaches": [
+         "b1-ccse-mock-exam-vocab"
+       ]
+diff --git a/content/es-es/exercises/b1/b1-simulacro-05-ex.json b/content/es-es/exercises/b1/b1-simulacro-05-ex.json
+index c5702501..77a908ff 100644
+--- a/content/es-es/exercises/b1/b1-simulacro-05-ex.json
++++ b/content/es-es/exercises/b1/b1-simulacro-05-ex.json
+@@ -5,12 +5,11 @@
+       "id": "b1-simulacro-05.ex01",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿En qué museo de Madrid se conserva el cuadro «Las meninas» de Diego Velázquez y en cuál se exhibe el «Guernica» de Pablo Picasso?",
++      "question": "When did the Romans arrive in the peninsula, according to the text?",
+       "options": [
+-        "«Las meninas» en el Prado y el «Guernica» en el Reina Sofía",
+-        "Ambos cuadros están en el Museo Guggenheim de Bilbao",
+-        "Están en el Teatro Romano de Mérida",
+-        "Están en la Sagrada Familia de Barcelona"
++        "En el año 218 antes de Cristo.",
++        "En el año 711 después de Cristo.",
++        "En el año 1492 después de Cristo."
+       ],
+       "correct": 0
+     },
+@@ -18,66 +17,94 @@
+       "id": "b1-simulacro-05.ex02",
+       "type": "multiple-choice",
+       "category": "reading",
+-      "question": "¿En qué ciudad se entregan los Premios Princesa de Asturias y en qué ciudad se entrega el Premio Cervantes cada 23 de abril?",
++      "question": "When did Spain join the European Community, according to the text?",
+       "options": [
+-        "En Oviedo y en Alcalá de Henares",
+-        "Ambos premios se entregan en Cádiz",
+-        "En Vigo y en Badajoz",
+-        "En Bruselas y en Estrasburgo"
++        "En 1986.",
++        "En 2002.",
++        "En 1978."
+       ],
+       "correct": 0
+     },
+     {
+       "id": "b1-simulacro-05.ex03",
+-      "type": "multiple-choice",
++      "type": "dialogue-complete",
+       "category": "reading",
+-      "question": "Repaso global de edades legales en España para el examen CCSE: ¿a qué edad es obligatorio el DNI, entre qué edades es obligatoria la enseñanza básica (Primaria y ESO), a qué edad se puede empezar a trabajar y a qué edad se alcanza la mayoría de edad (para votar, conducir coches y comprar tabaco o alcohol)?",
++      "prompt": [
++        {
++          "speaker": "Meg",
++          "text": "Mañana es 23 de abril. ¿Qué se celebra en España?"
++        },
++        {
++          "speaker": "Carlos",
++          "text": "_____"
++        }
++      ],
+       "options": [
+-        "DNI obligatorio: 14 años; enseñanza obligatoria: de 6 a 16 años; edad mínima laboral: 16 años; mayoría de edad: 18 años",
+-        "DNI obligatorio: 21 años; enseñanza obligatoria: de 10 a 21 años; edad laboral: 21 años; mayoría: 21 años",
+-        "DNI obligatorio: 12 años; enseñanza obligatoria: de 6 a 12 años; edad laboral: 12 años; mayoría: 12 años",
+-        "DNI obligatorio: 18 años; enseñanza obligatoria: de 8 a 14 años; edad laboral: 14 años; mayoría: 14 años"
++        "El Día del Libro.",
++        "La Fiesta Nacional.",
++        "El Día de la Constitución."
+       ],
+       "correct": 0
+     },
+     {
+       "id": "b1-simulacro-05.ex04",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Quiénes fueron los dos grandes científicos españoles galardonados con el Premio Nobel de Fisiología o Medicina en el siglo XX?",
++      "category": "grammar",
++      "question": "If a woman had wanted to vote in 1930, she could not have. Which sentence says this?",
+       "options": [
+-        "Santiago Ramón y Cajal (1906) y Severo Ochoa (1959)",
+-        "Camilo José Cela y Vicente Aleixandre",
+-        "Isaac Albéniz y Manuel de Falla",
+-        "Pau Gasol y Fernando Alonso"
++        "Si una mujer hubiera querido votar en 1930, no habría podido.",
++        "Si una mujer habría querido votar en 1930, no habría podido.",
++        "Si una mujer hubiera querido votar en 1930, no podría."
+       ],
+-      "correct": 0
++      "correct": 0,
++      "teaches": [
++        "pluscuamperfecto-subjuntivo-si"
++      ],
++      "distractor_skills": {
++        "2": "condicional-irregular"
++      }
+     },
+     {
+       "id": "b1-simulacro-05.ex05",
+-      "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Cuál de las siguientes relaciones entre fiesta tradicional española y ciudad en la que se celebra es totalmente correcta para el examen CCSE?",
+-      "options": [
+-        "Fallas en Valencia, Sanfermines en Pamplona y Feria en Sevilla",
+-        "Las Fallas en Bilbao y los Sanfermines en Málaga",
+-        "La Tomatina en Santiago de Compostela",
+-        "El Carnaval de Cádiz en el mes de agosto"
++      "type": "fill-blank",
++      "category": "grammar",
++      "sentence": "Si una pareja ___ querido divorciarse en 1975, no habría podido.",
++      "answers": [
++        "hubiera",
++        "hubiese"
+       ],
+-      "correct": 0
++      "hint": "haber",
++      "english": "If a couple had wanted to get divorced in 1975, they could not have.",
++      "teaches": [
++        "pluscuamperfecto-subjuntivo-si"
++      ]
+     },
+     {
+       "id": "b1-simulacro-05.ex06",
+-      "type": "multiple-choice",
++      "type": "matching",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «el Premio Cervantes»?",
+-      "options": [
+-        "Cervantes Prize (highest award in Spanish-language literature, presented on April 23)",
+-        "Princess of Asturias Awards (presented annually in Oviedo)",
+-        "Prado National Museum (Madrid; houses Velázquez and Goya)",
+-        "Goya Awards (annual awards of the Spanish Film Academy)"
++      "pairs": [
++        [
++          "la Guerra Civil",
++          "the Civil War"
++        ],
++        [
++          "el dictador",
++          "dictator"
++        ],
++        [
++          "el divorcio",
++          "divorce"
++        ],
++        [
++          "el matrimonio",
++          "marriage"
++        ],
++        [
++          "la tarjeta sanitaria",
++          "health card"
++        ]
+       ],
+-      "correct": 0,
+       "teaches": [
+         "b1-ccse-mock-exam-vocab"
+       ]
+@@ -86,12 +113,11 @@
+       "id": "b1-simulacro-05.ex07",
+       "type": "multiple-choice",
+       "category": "vocabulary",
+-      "question": "¿Qué significa en inglés el término «el Museo Reina Sofía»?",
++      "question": "In an emergency you must call 112. Which sentence says this?",
+       "options": [
+-        "Reina Sofía National Art Center Museum (Madrid; houses Picasso's Guernica)",
+-        "Goya Awards (annual awards of the Spanish Film Academy)",
+-        "UNESCO World Heritage (Spain has over 50 World Heritage sites)",
+-        "Spanish citizenship"
++        "En una emergencia hay que llamar al 112.",
++        "En una novela hay que llamar al 112.",
++        "En un matrimonio hay que llamar al 112."
+       ],
+       "correct": 0,
+       "teaches": [
+@@ -102,67 +128,77 @@
+       "id": "b1-simulacro-05.ex08",
+       "type": "fill-blank",
+       "category": "vocabulary",
+-      "sentence": "El cuadro «Las meninas» de Diego Velázquez se encuentra en el Museo del ___, y el «Guernica» de Pablo Picasso en el Museo Reina Sofía.",
+-      "answer": "Prado",
+-      "english": "The painting 'Las Meninas' by Diego Velázquez is in the [name of the museum] Museum, and 'Guernica' by Pablo Picasso is in the Reina Sofía Museum.",
++      "sentence": "Muchos críticos consideran el Quijote la primera ___ moderna.",
++      "answer": "novela",
++      "english": "Many critics consider Don Quixote the first modern novel.",
+       "teaches": [
+         "b1-ccse-mock-exam-vocab"
+       ]
+     },
+     {
+       "id": "b1-simulacro-05.ex09",
+-      "type": "fill-blank",
+-      "category": "vocabulary",
+-      "sentence": "En España, el DNI es obligatorio a los 14 años, la enseñanza básica dura hasta los ___ años y la mayoría de edad se alcanza a los 18 años.",
+-      "answer": "16",
+-      "english": "In Spain, the DNI is mandatory at age 14, compulsory basic education lasts until age [number], and the age of majority is reached at age 18.",
++      "type": "dialogue-complete",
++      "category": "grammar",
++      "prompt": [
++        {
++          "speaker": "Carlos",
++          "text": "¿Desde cuándo usa España el euro?"
++        },
++        {
++          "speaker": "Meg",
++          "text": "_____"
++        }
++      ],
++      "options": [
++        "Desde 2002. Si hubieras viajado a España en 2003, habrías pagado en euros.",
++        "Desde 2002. Si habrías viajado a España en 2003, habrías pagado en euros.",
++        "Desde 2002. Si hubieras viajado a España en 2003, habías pagado en euros."
++      ],
++      "correct": 0,
+       "teaches": [
+-        "b1-ccse-mock-exam-vocab"
+-      ]
++        "pluscuamperfecto-subjuntivo-si"
++      ],
++      "distractor_skills": {
++        "2": "pluscuamperfecto"
++      }
+     },
+     {
+       "id": "b1-simulacro-05.ex10",
+       "type": "sentence-builder",
+-      "category": "vocabulary",
++      "category": "grammar",
+       "tiles": [
+-        "Has",
+-        "completado",
+-        "con",
+-        "éxito",
+-        "la",
+-        "preparación",
+-        "para",
++        "Si",
++        "hubieras",
++        "estudiado",
+         "el",
+-        "examen",
+-        "de",
+-        "nacionalidad",
+-        "española."
++        "manual,",
++        "habrías",
++        "acertado",
++        "más",
++        "preguntas."
+       ],
+       "solution": [
+-        "Has",
+-        "completado",
+-        "con",
+-        "éxito",
+-        "la",
+-        "preparación",
+-        "para",
++        "Si",
++        "hubieras",
++        "estudiado",
+         "el",
+-        "examen",
+-        "de",
+-        "nacionalidad",
+-        "española."
++        "manual,",
++        "habrías",
++        "acertado",
++        "más",
++        "preguntas."
+       ],
+-      "english": "You have successfully completed the preparation for the Spanish nationality exam.",
++      "english": "If you had studied the manual, you would have got more questions right.",
+       "teaches": [
+-        "b1-ccse-mock-exam-vocab"
++        "pluscuamperfecto-subjuntivo-si"
+       ]
+     },
+     {
+       "id": "b1-simulacro-05.ex11",
+       "type": "dictation",
+       "category": "listening",
+-      "sentence": "El conocimiento de la Constitución y de la cultura española abre las puertas a la plena ciudadanía.",
+-      "english": "Knowledge of the Constitution and Spanish culture opens the doors to full citizenship.",
++      "sentence": "La Guerra Civil empezó en 1936 y terminó en 1939.",
++      "english": "The Civil War began in 1936 and ended in 1939.",
+       "teaches": [
+         "b1-ccse-mock-exam-vocab"
+       ]
+diff --git a/content/es-es/exercises/b1/b1-simulacro-consolidation-ex.json b/content/es-es/exercises/b1/b1-simulacro-consolidation-ex.json
+index 050e24c7..33595e47 100644
+--- a/content/es-es/exercises/b1/b1-simulacro-consolidation-ex.json
++++ b/content/es-es/exercises/b1/b1-simulacro-consolidation-ex.json
+@@ -4,75 +4,99 @@
+     {
+       "id": "b1-simulacro-consolidation.ex01",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿De cuántas preguntas consta el examen oficial CCSE del Instituto Cervantes y de cuánto tiempo disponen los candidatos para responderlas?",
++      "category": "grammar",
++      "question": "You don't need the DELE as long as you come from a country where Spanish is an official language. Which sentence says this?",
+       "options": [
+-        "Consta de 25 preguntas y el tiempo máximo es de 45 minutos",
+-        "Consta de 100 preguntas en 3 horas",
+-        "Consta de 10 preguntas en 10 minutos",
+-        "Es un examen oral de dos días"
++        "No necesitas el DELE siempre que vengas de un país donde el español es lengua oficial.",
++        "No necesitas el DELE siempre que vienes de un país donde el español es lengua oficial.",
++        "No necesitas el DELE siempre que vendrás de un país donde el español es lengua oficial."
+       ],
+-      "correct": 0
++      "correct": 0,
++      "teaches": [
++        "conditional-conjunctions"
++      ],
++      "distractor_skills": {
++        "2": "futuro-simple"
++      }
+     },
+     {
+       "id": "b1-simulacro-consolidation.ex02",
+-      "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "Según la Constitución Española de 1978, ¿cuál es la forma política del Estado español y en quién reside la soberanía nacional?",
++      "type": "dialogue-complete",
++      "category": "grammar",
++      "prompt": [
++        {
++          "speaker": "Meg",
++          "text": "¿Quién aprobó la primera Constitución de España?"
++        },
++        {
++          "speaker": "Carlos",
++          "text": "_____"
++        }
++      ],
+       "options": [
+-        "La forma política es la Monarquía parlamentaria y la soberanía nacional reside en el pueblo español",
+-        "Es una República federal y la soberanía reside en el Senado",
+-        "Es una Monarquía absoluta y la soberanía reside en el Gobierno",
+-        "Es un Principado y la soberanía reside en el Tribunal Supremo"
++        "Fue aprobada por las Cortes de Cádiz en 1812.",
++        "Fue aprobado por las Cortes de Cádiz en 1812.",
++        "Fue aprobada para las Cortes de Cádiz en 1812."
+       ],
+-      "correct": 0
++      "correct": 0,
++      "teaches": [
++        "ser-passive"
++      ],
++      "distractor_skills": {
++        "2": "por-vs-para"
++      }
+     },
+     {
+       "id": "b1-simulacro-consolidation.ex03",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "En la Tarea 2 del examen CCSE (Verdadero o Falso), ¿es VERDADERO o FALSO el enunciado: «La Constitución Española garantiza la libertad religiosa de los individuos y las comunidades, y en España ninguna confesión tiene carácter estatal»?",
++      "category": "grammar",
++      "question": "According to the Constitution, the home is inviolable. Which sentence says this?",
+       "options": [
+-        "Verdadero",
+-        "Falso",
+-        "Solo en algunas provincias",
+-        "Solo para extranjeros"
++        "Según la Constitución, el domicilio es inviolable.",
++        "Según a la Constitución, el domicilio es inviolable.",
++        "Según de la Constitución, el domicilio es inviolable."
+       ],
+-      "correct": 0
++      "correct": 0,
++      "teaches": [
++        "estilo-indirecto-informacion"
++      ]
+     },
+     {
+       "id": "b1-simulacro-consolidation.ex04",
+-      "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿Cuál es la montaña más alta de toda España y cuál es el pico más alto de la Península Ibérica?",
+-      "options": [
+-        "El Teide en Canarias y el Mulhacén en la Península",
+-        "El Aneto en Madrid y el Moncayo en Sevilla",
+-        "Los Picos de Europa en Mallorca",
+-        "La Sierra de Guadarrama en Cádiz"
+-      ],
+-      "correct": 0
++      "type": "fill-blank",
++      "category": "grammar",
++      "sentence": "El Teide es el pico más alto ___ España.",
++      "answer": "de",
++      "english": "The Teide is the highest peak in Spain.",
++      "teaches": [
++        "superlatives"
++      ]
+     },
+     {
+       "id": "b1-simulacro-consolidation.ex05",
+       "type": "multiple-choice",
+-      "category": "reading",
+-      "question": "¿En qué museo de Madrid se conserva el cuadro «Las meninas» de Diego Velázquez y en cuál se exhibe el «Guernica» de Pablo Picasso?",
++      "category": "grammar",
++      "question": "If you had travelled to Spain in 1985, you would not have paid in euros. Which sentence says this?",
+       "options": [
+-        "«Las meninas» en el Prado y el «Guernica» en el Reina Sofía",
+-        "Ambos cuadros están en el Museo Guggenheim de Bilbao",
+-        "Están en el Teatro Romano de Mérida",
+-        "Están en la Sagrada Familia de Barcelona"
++        "Si hubieras viajado a España en 1985, no habrías pagado en euros.",
++        "Si habrías viajado a España en 1985, no habrías pagado en euros.",
++        "Si hubieras viajado a España en 1985, no pagarías en euros."
++      ],
++      "correct": 0,
++      "teaches": [
++        "pluscuamperfecto-subjuntivo-si"
+       ],
+-      "correct": 0
++      "distractor_skills": {
++        "2": "condicional-regular"
++      }
+     },
+     {
+       "id": "b1-simulacro-consolidation.ex06",
+       "type": "fill-blank",
+       "category": "vocabulary",
+-      "sentence": "El examen CCSE consta de 25 preguntas y para obtener la calificación de APTO hay que acertar al menos ___ preguntas.",
+-      "answer": "15",
+-      "english": "The CCSE exam consists of 25 questions and to obtain a PASS grade you must get at least [number] questions right.",
++      "sentence": "El manual tiene 300 preguntas en cinco ___.",
++      "answer": "tareas",
++      "english": "The manual has 300 questions in five tasks.",
+       "teaches": [
+         "b1-ccse-mock-exam-vocab"
+       ]
+@@ -82,26 +106,28 @@
+       "type": "sentence-builder",
+       "category": "vocabulary",
+       "tiles": [
+-        "La",
+-        "soberanía",
+-        "nacional",
+-        "reside",
+-        "en",
+-        "el",
+-        "pueblo",
+-        "español."
++        "Las",
++        "islas",
++        "Canarias",
++        "son",
++        "un",
++        "archipiélago",
++        "del",
++        "océano",
++        "Atlántico."
+       ],
+       "solution": [
+-        "La",
+-        "soberanía",
+-        "nacional",
+-        "reside",
+-        "en",
+-        "el",
+-        "pueblo",
+-        "español."
++        "Las",
++        "islas",
++        "Canarias",
++        "son",
++        "un",
++        "archipiélago",
++        "del",
++        "océano",
++        "Atlántico."
+       ],
+-      "english": "National sovereignty resides in the Spanish people.",
++      "english": "The Canary Islands are an archipelago in the Atlantic Ocean.",
+       "teaches": [
+         "b1-ccse-mock-exam-vocab"
+       ]
+@@ -110,8 +136,8 @@
+       "id": "b1-simulacro-consolidation.ex08",
+       "type": "dictation",
+       "category": "listening",
+-      "sentence": "Todos los ciudadanos contribuirán al sostenimiento de los gastos públicos de acuerdo con su capacidad económica.",
+-      "english": "All citizens shall contribute to sustaining public expenditure in accordance with their economic capacity.",
++      "sentence": "Para aprobar hay que acertar quince preguntas de veinticinco.",
++      "english": "To pass, you have to get fifteen questions out of twenty-five right.",
+       "teaches": [
+         "b1-ccse-mock-exam-vocab"
+       ]
+diff --git a/content/es-es/grammar/b1/b1-simulacro-01-proporcion-requisito-superacion-examen-nacionalidad-gr.json b/content/es-es/grammar/b1/b1-simulacro-01-proporcion-requisito-superacion-examen-nacionalidad-gr.json
+index 18d5e7ef..8ff3c958 100644
+--- a/content/es-es/grammar/b1/b1-simulacro-01-proporcion-requisito-superacion-examen-nacionalidad-gr.json
++++ b/content/es-es/grammar/b1/b1-simulacro-01-proporcion-requisito-superacion-examen-nacionalidad-gr.json
+@@ -1,31 +1,36 @@
+ {
+   "id": "grammar.b1.simulacro.01.proporcion-requisito-superacion-examen-nacionalidad",
+-  "title": "Expresiones de proporción y requisito de superación («quince respuestas correctas sobre veinticinco», «calificación de APTO»)",
++  "title": "Siempre que and a menos que: the rules of the CCSE test",
+   "sections": [
+     {
+       "type": "text",
+-      "content": "Para afrontar con total seguridad el día de la prueba oficial, conviene recordar las cifras clave del **examen CCSE administrado por el Instituto Cervantes**:\n\n- **Total de preguntas**: **25 preguntas** cerradas (20 de selección múltiple con 3 opciones A/B/C y 5 de Verdadero/Falso) elegidas entre las 300 preguntas del manual anual.\n- **Duración máxima**: **45 minutos**.\n- **Distribución por bloques**: **60 % (15 preguntas)** sobre Gobierno, legislación y participación ciudadana (Tareas 1, 2 y 3) y **40 % (10 preguntas)** sobre Cultura, historia y sociedad española (Tareas 4 y 5).\n- **Criterio de superación (APTO)**: responder correctamente al menos a **15 de las 25 preguntas (el 60 %)**. Las respuestas erróneas o en blanco **no restan puntos**."
++      "title": "What you already know",
++      "content": "You know *siempre que*, *a menos que* and *con tal de que* from B1 Unit 21. They set a condition, and the verb after them is in the present subjunctive. *Siempre que* and *con tal de que* mean \"as long as\" or \"provided that\": *siempre que acierte quince preguntas*. *A menos que* means \"unless\": *a menos que estudie el manual*. The rules of a test are full of conditions like these."
+     },
+     {
+       "type": "examples",
+       "items": [
+         {
+-          "spanish": "La prueba CCSE del Instituto Cervantes consta de veinticinco preguntas cerradas.",
+-          "english": "Constitutional and Sociocultural Knowledge of Spain exam"
++          "spanish": "Un candidato aprueba siempre que acierte quince preguntas.",
++          "english": "A candidate passes as long as he gets fifteen questions right."
+         },
+         {
+-          "spanish": "Con quince respuestas correctas sobre veinticinco se obtiene la calificación de APTO.",
+-          "english": "PASS grade (minimum 15 correct answers out of 25)"
++          "spanish": "Es difícil aprobar a menos que la persona estudie el manual.",
++          "english": "It is hard to pass unless the person studies the manual."
+         },
+         {
+-          "spanish": "El pago de la inscripción da derecho a presentarse hasta en dos convocatorias.",
+-          "english": "official exam session (held every month except August and December)"
++          "spanish": "Hay convocatoria cada mes, a menos que sea agosto o diciembre.",
++          "english": "There is a sitting every month, unless it is August or December."
++        },
++        {
++          "spanish": "No necesitas el DELE, con tal de que vengas de un país donde el español es lengua oficial.",
++          "english": "You don't need the DELE, provided that you come from a country where Spanish is an official language."
+         }
+       ]
+     },
+     {
+       "type": "tip",
+-      "content": "Dato clave CCSE: Conocer al detalle las normas oficiales del examen CCSE del Instituto Cervantes: número de preguntas (25), tiempo (45 minutos), porcentaje de cada bloque (60 % Gobierno/Leyes y 40 % Cultura/Sociedad), aciertos para aprobar (15 de 25 = 60 %) y validez del certificado (4 años)."
++      "content": "After these three, always use the subjunctive, even when the condition is a real one: *siempre que acierte*, not *siempre que acierta*. *A menos que* already means \"if not\", so the verb after it has no *no*: *a menos que estudie*."
+     }
+   ]
+ }
+diff --git a/content/es-es/grammar/b1/b1-simulacro-02-precision-institucional-atribuciones-tarea-uno-gr.json b/content/es-es/grammar/b1/b1-simulacro-02-precision-institucional-atribuciones-tarea-uno-gr.json
+index 577378a5..ee182fa9 100644
+--- a/content/es-es/grammar/b1/b1-simulacro-02-precision-institucional-atribuciones-tarea-uno-gr.json
++++ b/content/es-es/grammar/b1/b1-simulacro-02-precision-institucional-atribuciones-tarea-uno-gr.json
+@@ -1,31 +1,36 @@
+ {
+   "id": "grammar.b1.simulacro.02.precision-institucional-atribuciones-tarea-uno",
+-  "title": "Precisión institucional en las atribuciones constitucionales («corresponde al Rey», «reside en el pueblo»)",
++  "title": "Fue aprobada por…: the passive with ser",
+   "sections": [
+     {
+       "type": "text",
+-      "content": "En la **Tarea 1 del examen CCSE** (que aporta **10 de las 25 preguntas**, el 40 % de toda la prueba), la clave para no dudar entre las tres opciones (A, B, C) es asociar cada institución con su función constitucional exacta:\n\n- **Soberanía nacional**: reside en el **pueblo español** (art. 1.2 CE).\n- **Forma política del Estado**: **Monarquía parlamentaria** (art. 1.3 CE).\n- **Jefe del Estado**: el **Rey (Felipe VI)**; arbitra y modera las instituciones, pero **no gobierna ni legisla**.\n- **Poder Legislativo**: las **Cortes Generales** (Congreso de los Diputados y Senado).\n- **Poder Ejecutivo**: el **Gobierno** (Presidente del Gobierno y ministros).\n- **Poder Judicial**: jueces y magistrados, gobernados por el **CGPJ**, con el **Tribunal Supremo** en la cúspide jurisdiccional y el **Tribunal Constitucional** como intérprete supremo de la Constitución."
++      "title": "What you already know",
++      "content": "You know the passive with *ser* + past participle from B1 Unit 18. It puts the thing that is done first and names the doer after *por*: *La Constitución fue aprobada por los españoles*. The participle agrees with the subject like an adjective: *aprobada* (*la Constitución*), *votado* (*el candidato*), *sancionadas* (*las leyes*). Texts about institutions use it often, because they say who does what."
+     },
+     {
+       "type": "examples",
+       "items": [
+         {
+-          "spanish": "La forma política del Estado español es la Monarquía parlamentaria.",
+-          "english": "Parliamentary Monarchy (political form of the Spanish State, Art. 1.3 CE)"
++          "spanish": "La Constitución fue aprobada por los españoles en 1978.",
++          "english": "The Constitution was approved by the Spanish people in 1978."
+         },
+         {
+-          "spanish": "La soberanía nacional reside en el pueblo español, del que emanan los poderes del Estado.",
+-          "english": "national sovereignty (resides in the Spanish people, Art. 1.2 CE)"
++          "spanish": "El candidato a presidente es votado por el Congreso.",
++          "english": "The candidate for president is voted on by the Congress."
+         },
+         {
+-          "spanish": "Las Cortes Generales representan al pueblo español y aprueban las leyes del Estado.",
+-          "english": "General Courts / Spanish Parliament (Congress of Deputies + Senate)"
++          "spanish": "El presidente del Gobierno es nombrado por el Rey.",
++          "english": "The president of the Government is appointed by the King."
++        },
++        {
++          "spanish": "Las leyes son sancionadas por el Rey.",
++          "english": "Laws are given royal assent by the King."
+         }
+       ]
+     },
+     {
+       "type": "tip",
+-      "content": "Dato clave CCSE: Resolver con éxito las preguntas clave de la Tarea 1 del examen CCSE (10 preguntas de opción múltiple sobre la Constitución de 1978, la Corona, las Cortes Generales, el Gobierno, el Poder Judicial, las autonomías y la Unión Europea)."
++      "content": "Use the preterite *fue* for one event in the past (*fue aprobada en 1978*) and the present *es* for what always happens (*es nombrado por el Rey*). In everyday speech, an active sentence is often more natural: *las Cortes aprueban las leyes*."
+     }
+   ]
+ }
+diff --git a/content/es-es/grammar/b1/b1-simulacro-03-afirmaciones-prohibiciones-verdadero-falso-tarea-dos-gr.json b/content/es-es/grammar/b1/b1-simulacro-03-afirmaciones-prohibiciones-verdadero-falso-tarea-dos-gr.json
+index 7be079d2..2d6f7816 100644
+--- a/content/es-es/grammar/b1/b1-simulacro-03-afirmaciones-prohibiciones-verdadero-falso-tarea-dos-gr.json
++++ b/content/es-es/grammar/b1/b1-simulacro-03-afirmaciones-prohibiciones-verdadero-falso-tarea-dos-gr.json
+@@ -1,31 +1,36 @@
+ {
+   "id": "grammar.b1.simulacro.03.afirmaciones-prohibiciones-verdadero-falso-tarea-dos",
+-  "title": "Afirmaciones universales y prohibiciones absolutas en ítems de Verdadero o Falso («queda abolida la pena de muerte», «nadie puede ser discriminado»)",
++  "title": "Según la Constitución: saying where a rule comes from",
+   "sections": [
+     {
+       "type": "text",
+-      "content": "La **Tarea 2 del examen CCSE** consta de **5 enunciados (preguntas 11 a 15)** en los que el candidato debe marcar **A) Verdadero** o **B) Falso**. Para acertar las cinco preguntas, ten presentes estas reglas constitucionales invariables:\n\n- **SON VERDADEROS**: La mayoría de edad es a los **18 años**; la enseñanza básica (6-16 años) es **obligatoria y gratuita**; queda abolida la **pena de muerte** (art. 15 CE); la policía solo puede detener preventivamente un máximo de **72 horas** antes de pasar a disposición judicial; **ninguna confesión religiosa tiene carácter estatal** (art. 16 CE); todos deben contribuir a los gastos públicos mediante **impuestos según su capacidad económica** (art. 31 CE).\n- **SON FALSOS**: Los enunciados que dicen que se puede abrir la correspondencia ajena sin orden judicial, que se puede entrar en un domicilio sin permiso ni orden judicial (salvo flagrante delito), o que es obligatorio declarar la propia ideología o religión."
++      "title": "What you already know",
++      "content": "You know *según* and reported statements from B1 Unit 13. *Según* + a source says where a fact comes from: *Según la Constitución, todos los españoles son iguales ante la ley.* With a verb such as *decir*, the fact comes after *que*: *La Constitución dice que la enseñanza básica es obligatoria.* A rule that is still in force stays in the present: *dice que el domicilio es inviolable*."
+     },
+     {
+       "type": "examples",
+       "items": [
+         {
+-          "spanish": "La inviolabilidad del domicilio impide entrar en una vivienda sin permiso o autorización judicial.",
+-          "english": "inviolability of the home (Art. 18.2 CE; requires consent or judicial warrant)"
++          "spanish": "Según la Constitución, nadie puede sufrir tortura.",
++          "english": "According to the Constitution, nobody may be tortured."
+         },
+         {
+-          "spanish": "La Constitución garantiza el secreto de las comunicaciones postales y telefónicas.",
+-          "english": "secrecy of communications (post, telephone, internet; Art. 18.3 CE)"
++          "spanish": "La Constitución dice que el domicilio es inviolable.",
++          "english": "The Constitution says that the home is inviolable."
+         },
+         {
+-          "spanish": "La detención preventiva no puede superar el plazo máximo de setenta y dos horas.",
+-          "english": "preventive police detention (maximum 72 hours before going before a judge)"
++          "spanish": "Según la ley, los españoles son mayores de edad a los 18 años.",
++          "english": "According to the law, Spaniards come of age at 18."
++        },
++        {
++          "spanish": "La Constitución dice que todas las personas deben cumplir las leyes.",
++          "english": "The Constitution says that everyone must obey the laws."
+         }
+       ]
+     },
+     {
+       "type": "tip",
+-      "content": "Dato clave CCSE: Dominar la lógica de las 5 preguntas de Verdadero o Falso de la Tarea 2 del examen CCSE sobre derechos fundamentales, libertades públicas, edades legales y deberes constitucionales."
++      "content": "*Según* goes straight before its source, with no *de* and no *que*: *según la ley*, not *según de la ley*. After *dice*, use *que* alone, not *de que*: *dice que es gratuita*."
+     }
+   ]
+ }
+diff --git a/content/es-es/grammar/b1/b1-simulacro-04-relaciones-geograficas-capitalidad-tarea-tres-gr.json b/content/es-es/grammar/b1/b1-simulacro-04-relaciones-geograficas-capitalidad-tarea-tres-gr.json
+index 25a00309..91b538be 100644
+--- a/content/es-es/grammar/b1/b1-simulacro-04-relaciones-geograficas-capitalidad-tarea-tres-gr.json
++++ b/content/es-es/grammar/b1/b1-simulacro-04-relaciones-geograficas-capitalidad-tarea-tres-gr.json
+@@ -1,31 +1,36 @@
+ {
+   "id": "grammar.b1.simulacro.04.relaciones-geograficas-capitalidad-tarea-tres",
+-  "title": "Relaciones geográficas de pertenencia y capitalidad («la capital de... es...», «desemboca en...»)",
++  "title": "El más alto de…: superlatives on the map",
+   "sections": [
+     {
+       "type": "text",
+-      "content": "La **Tarea 3 del examen CCSE** consta de **2 preguntas de selección múltiple (preguntas 16 y 17)** sobre geografía física y política de España. Los puntos más preguntados son:\n\n- **17 comunidades autónomas y 2 ciudades autónomas (Ceuta y Melilla)**, divididas en **50 provincias**.\n- **Comunidades autónomas uniprovinciales (7)**: Asturias (capital Oviedo), Cantabria (Santander), La Rioja (Logroño), Navarra (Pamplona), Comunidad de Madrid (Madrid), Región de Murcia (Murcia) e Islas Baleares (Palma).\n- **Capitales autonómicas que no son homónimas**: Galicia -> **Santiago de Compostela**; Extremadura -> **Mérida**; Andalucía -> **Sevilla**; Castilla y León -> **Valladolid** (sede de las instituciones); Castilla-La Mancha -> **Toledo**; País Vasco -> **Vitoria-Gasteiz**; Canarias -> **Santa Cruz de Tenerife y Las Palmas de Gran Canaria** (capitalidad compartida).\n- **Pico más alto**: el **Teide** (Tenerife, 3.718 m) de España; el **Mulhacén** (Sierra Nevada, Granada, 3.479 m) de la Península. **Río más largo**: el **Tajo**; **río más caudaloso**: el **Ebro**."
++      "title": "What you already know",
++      "content": "You know superlatives with *el/la/los/las más/menos* from B1 Unit 7. To say that something is the most of a group, use the article + noun + *más* + adjective + *de* + the group: *el pico más alto de España*. The article agrees with the noun: *el río más largo*, *la unidad más pequeña*. Geography is full of records like these: the highest peak, the longest river."
+     },
+     {
+       "type": "examples",
+       "items": [
+         {
+-          "spanish": "El pico del Teide, en la isla de Tenerife, es la montaña más alta de España.",
+-          "english": "Mount Teide (3,718 m volcano in Tenerife; highest peak in Spain)"
++          "spanish": "El Teide es el pico más alto de España.",
++          "english": "The Teide is the highest peak in Spain."
+         },
+         {
+-          "spanish": "El Mulhacén se encuentra en Sierra Nevada y es la cumbre más alta de la Península Ibérica.",
+-          "english": "Mount Mulhacén (3,479 m in Sierra Nevada, Granada; highest peak on the mainland)"
++          "spanish": "El Mulhacén es el pico más alto de la península.",
++          "english": "The Mulhacén is the highest peak on the peninsula."
+         },
+         {
+-          "spanish": "El río Tajo pasa por Aranjuez, Toledo y Talavera de la Reina y es el más largo de la península.",
+-          "english": "Tagus River (longest river on the Iberian Peninsula; flows through Toledo into the Atlantic)"
++          "spanish": "El Tajo es el río más largo de la península.",
++          "english": "The Tajo is the longest river on the peninsula."
++        },
++        {
++          "spanish": "El municipio es la unidad más pequeña del territorio.",
++          "english": "The municipality is the smallest unit of the territory."
+         }
+       ]
+     },
+     {
+       "type": "tip",
+-      "content": "Dato clave CCSE: Asegurar los 2 puntos de la Tarea 3 del examen CCSE repasando el mapa autonómico (17 comunidades, 2 ciudades autónomas, 50 provincias y sus capitales) y los grandes accidentes geográficos de España."
++      "content": "The group comes after *de*, where English often says \"in\": *el pico más alto de España*. Don't repeat the article before *más*: *el pico más alto*, not *el pico el más alto*."
+     }
+   ]
+ }
+diff --git a/content/es-es/grammar/b1/b1-simulacro-05-sintesis-integradora-cultura-sociedad-espanola-gr.json b/content/es-es/grammar/b1/b1-simulacro-05-sintesis-integradora-cultura-sociedad-espanola-gr.json
+index d7bd6b88..893d348b 100644
+--- a/content/es-es/grammar/b1/b1-simulacro-05-sintesis-integradora-cultura-sociedad-espanola-gr.json
++++ b/content/es-es/grammar/b1/b1-simulacro-05-sintesis-integradora-cultura-sociedad-espanola-gr.json
+@@ -1,31 +1,36 @@
+ {
+   "id": "grammar.b1.simulacro.05.sintesis-integradora-cultura-sociedad-espanola",
+-  "title": "Síntesis integradora de referentes culturales y cívicos para el pleno en el examen CCSE",
++  "title": "Si hubiera…, habría…: what could not have happened",
+   "sections": [
+     {
+       "type": "text",
+-      "content": "Las últimas ocho preguntas del examen CCSE (**Tarea 4: preguntas 18 a 20**, y **Tarea 5: preguntas 21 a 25**) cierran la prueba con un recorrido por el patrimonio histórico-artístico y los trámites de la vida diaria en España:\n\n- **Tarea 4 (3 preguntas)**: Cervantes y *El Quijote*, García Lorca, los Premios Cervantes y Princesa de Asturias (en Oviedo), Velázquez (*Las meninas*), Goya, Picasso (*Guernica* en el Museo Reina Sofía), Dalí, Gaudí (Sagrada Familia en Barcelona), el flamenco, los Premios Goya de cine y las grandes fiestas (Fallas de Valencia, San Fermín en Pamplona, Feria de Abril en Sevilla) y gastronomía (dieta mediterránea, aceite de oliva, paella, gazpacho).\n- **Tarea 5 (5 preguntas)**: DNI obligatorio a los **14 años** (Policía Nacional), mayoría de edad y carné de conducir a los **18 años**, edad mínima para trabajar a los **16 años**, enseñanza obligatoria de **6 a 16 años** (Primaria y ESO), tarjeta sanitaria y médico de familia, emergencias **112**, violencia de género **016**, empadronamiento en el **Ayuntamiento**, garantía de **3 años** y Hojas de Reclamaciones."
++      "title": "What you already know",
++      "content": "You know *si* + pluperfect subjunctive from B1 Unit 35. It talks about a past that did not happen: *si* + *hubiera* + past participle for the condition, and *habría* + past participle for the result. History gives clear cases. Women first voted in a general election in 1933, so *si una mujer hubiera querido votar en 1930, no habría podido*."
+     },
+     {
+       "type": "examples",
+       "items": [
+         {
+-          "spanish": "El Premio Cervantes es el máximo galardón de las letras en lengua española.",
+-          "english": "Cervantes Prize (highest award in Spanish-language literature, presented on April 23)"
++          "spanish": "Si una mujer hubiera querido votar en 1930, no habría podido.",
++          "english": "If a woman had wanted to vote in 1930, she could not have."
+         },
+         {
+-          "spanish": "Los Premios Princesa de Asturias reconocen la labor científica, cultural y humanitaria internacional.",
+-          "english": "Princess of Asturias Awards (presented annually in Oviedo)"
++          "spanish": "Si una pareja hubiera querido divorciarse en 1975, no habría podido.",
++          "english": "If a couple had wanted to get divorced in 1975, they could not have."
+         },
+         {
+-          "spanish": "El Museo Nacional del Prado conserva las grandes obras de Velázquez, el Greco y Goya.",
+-          "english": "Prado National Museum (Madrid; houses Velázquez and Goya)"
++          "spanish": "Si hubieras viajado a España en 2003, habrías pagado en euros.",
++          "english": "If you had travelled to Spain in 2003, you would have paid in euros."
++        },
++        {
++          "spanish": "Si hubieras estudiado el manual, habrías acertado más preguntas.",
++          "english": "If you had studied the manual, you would have got more questions right."
+         }
+       ]
+     },
+     {
+       "type": "tip",
+-      "content": "Dato clave CCSE: Completar con éxito el Simulacro General CCSE repasando las 3 preguntas de Cultura e Historia (Tarea 4, preguntas 18-20) y las 5 preguntas de Sociedad y Vida Cotidiana (Tarea 5, preguntas 21-25)."
++      "content": "Both halves are about the past. After *si*, use *hubiera* + participle, never *habría*: *si hubiera estudiado*, not *si habría estudiado*. The result takes *habría* + participle: *habría acertado*."
+     }
+   ]
+ }
+diff --git a/content/es-es/lessons/b1/b1-simulacro-01.json b/content/es-es/lessons/b1/b1-simulacro-01.json
+index f9172682..e831f83c 100644
+--- a/content/es-es/lessons/b1/b1-simulacro-01.json
++++ b/content/es-es/lessons/b1/b1-simulacro-01.json
+@@ -1,16 +1,16 @@
+ {
+   "id": "lesson.b1.simulacro.01",
+-  "title": "Estructura oficial del examen CCSE: 25 preguntas, 45 minutos y calificación APTO",
++  "title": "The CCSE test: who needs it and how to pass",
+   "level": "B1",
+-  "goal": "Conocer al detalle las normas oficiales del examen CCSE del Instituto Cervantes: número de preguntas (25), tiempo (45 minutos), porcentaje de cada bloque (60 % Gobierno/Leyes y 40 % Cultura/Sociedad), aciertos para aprobar (15 de 25 = 60 %) y validez del certificado (4 años).",
+-  "grammar": "Expresiones de proporción y requisito de superación («quince respuestas correctas sobre veinticinco», «calificación de APTO»)",
++  "goal": "I can explain what the CCSE test is and who needs it.",
++  "grammar": "conditional conjunctions: siempre que, a menos que, con tal de que (B1 Unit 21)",
+   "sections": [
+     {
+       "type": "goal",
+       "items": [
+-        "Conocer al detalle las normas oficiales del examen CCSE del Instituto Cervantes: número de preguntas (25), tiempo (45 minutos), porcentaje de cada bloque (60 % Gobierno/Leyes y 40 % Cultura/Sociedad), aciertos para aprobar (15 de 25 = 60 %) y validez del certificado (4 años).",
+-        "Master 8 key CCSE vocabulary terms related to Estructura oficial del examen CCSE: 25 preguntas, 45 minutos y calificación APTO",
+-        "Apply 'Expresiones de proporción y requisito de superación («quince respuestas correctas sobre veinticinco», «calificación de APTO»)' in civic and constitutional contexts"
++        "I can explain what the CCSE test is and who needs it.",
++        "I can say how the test works: the questions, the time, the sittings and the manual.",
++        "I can say what a candidate needs to pass with siempre que, a menos que and con tal de que."
+       ]
+     },
+     {
+@@ -53,9 +53,9 @@
+     {
+       "type": "checklist",
+       "items": [
+-        "I can conocer al detalle las normas oficiales del examen CCSE del Instituto Cervantes: número de preguntas (25), tiempo (45 minutos), porcentaje de cada bloque (60 % Gobierno/Leyes y 40 % Cultura/Sociedad), aciertos para aprobar (15 de 25 = 60 %) y validez del certificado (4 años).",
+-        "I can master 8 key CCSE vocabulary terms related to Estructura oficial del examen CCSE: 25 preguntas, 45 minutos y calificación APTO",
+-        "I can apply 'Expresiones de proporción y requisito de superación («quince respuestas correctas sobre veinticinco», «calificación de APTO»)' in civic and constitutional contexts"
++        "I can explain what the CCSE test is and who needs it.",
++        "I can say how the test works: the questions, the time, the sittings and the manual.",
++        "I can say what a candidate needs to pass with siempre que, a menos que and con tal de que."
+       ]
+     }
+   ]
+diff --git a/content/es-es/lessons/b1/b1-simulacro-02.json b/content/es-es/lessons/b1/b1-simulacro-02.json
+index 74669314..a5fab0ad 100644
+--- a/content/es-es/lessons/b1/b1-simulacro-02.json
++++ b/content/es-es/lessons/b1/b1-simulacro-02.json
+@@ -1,16 +1,16 @@
+ {
+   "id": "lesson.b1.simulacro.02",
+-  "title": "Simulacro Tarea 1: Gobierno, legislación y participación ciudadana (10 preguntas del examen)",
++  "title": "Task 1: the Constitution, the Crown, the Cortes and the vote",
+   "level": "B1",
+-  "goal": "Resolver con éxito las preguntas clave de la Tarea 1 del examen CCSE (10 preguntas de opción múltiple sobre la Constitución de 1978, la Corona, las Cortes Generales, el Gobierno, el Poder Judicial, las autonomías y la Unión Europea).",
+-  "grammar": "Precisión institucional en las atribuciones constitucionales («corresponde al Rey», «reside en el pueblo»)",
++  "goal": "I can say what the Constitution, the King, the Cortes and the Government do.",
++  "grammar": "the passive with ser + past participle (B1 Unit 18)",
+   "sections": [
+     {
+       "type": "goal",
+       "items": [
+-        "Resolver con éxito las preguntas clave de la Tarea 1 del examen CCSE (10 preguntas de opción múltiple sobre la Constitución de 1978, la Corona, las Cortes Generales, el Gobierno, el Poder Judicial, las autonomías y la Unión Europea).",
+-        "Master 8 key CCSE vocabulary terms related to Simulacro Tarea 1: Gobierno, legislación y participación ciudadana (10 preguntas del examen)",
+-        "Apply 'Precisión institucional en las atribuciones constitucionales («corresponde al Rey», «reside en el pueblo»)' in civic and constitutional contexts"
++        "I can say what the Constitution, the King, the Cortes and the Government do.",
++        "I can explain how citizens take part: the vote and the citizens' legislative initiative.",
++        "I can say who did something with the passive with ser: fue aprobada por los españoles."
+       ]
+     },
+     {
+@@ -53,9 +53,9 @@
+     {
+       "type": "checklist",
+       "items": [
+-        "I can resolver con éxito las preguntas clave de la Tarea 1 del examen CCSE (10 preguntas de opción múltiple sobre la Constitución de 1978, la Corona, las Cortes Generales, el Gobierno, el Poder Judicial, las autonomías y la Unión Europea).",
+-        "I can master 8 key CCSE vocabulary terms related to Simulacro Tarea 1: Gobierno, legislación y participación ciudadana (10 preguntas del examen)",
+-        "I can apply 'Precisión institucional en las atribuciones constitucionales («corresponde al Rey», «reside en el pueblo»)' in civic and constitutional contexts"
++        "I can say what the Constitution, the King, the Cortes and the Government do.",
++        "I can explain how citizens take part: the vote and the citizens' legislative initiative.",
++        "I can say who did something with the passive with ser: fue aprobada por los españoles."
+       ]
+     }
+   ]
+diff --git a/content/es-es/lessons/b1/b1-simulacro-03.json b/content/es-es/lessons/b1/b1-simulacro-03.json
+index 7200bd27..39e8518e 100644
+--- a/content/es-es/lessons/b1/b1-simulacro-03.json
++++ b/content/es-es/lessons/b1/b1-simulacro-03.json
+@@ -1,16 +1,16 @@
+ {
+   "id": "lesson.b1.simulacro.03",
+-  "title": "Simulacro Tarea 2: Derechos y deberes fundamentales (5 preguntas de Verdadero / Falso)",
++  "title": "Task 2: rights and duties",
+   "level": "B1",
+-  "goal": "Dominar la lógica de las 5 preguntas de Verdadero o Falso de la Tarea 2 del examen CCSE sobre derechos fundamentales, libertades públicas, edades legales y deberes constitucionales.",
+-  "grammar": "Afirmaciones universales y prohibiciones absolutas en ítems de Verdadero o Falso («queda abolida la pena de muerte», «nadie puede ser discriminado»)",
++  "goal": "I can name the main rights that the Constitution protects.",
++  "grammar": "reported statements and citing sources with según (B1 Unit 13)",
+   "sections": [
+     {
+       "type": "goal",
+       "items": [
+-        "Dominar la lógica de las 5 preguntas de Verdadero o Falso de la Tarea 2 del examen CCSE sobre derechos fundamentales, libertades públicas, edades legales y deberes constitucionales.",
+-        "Master 8 key CCSE vocabulary terms related to Simulacro Tarea 2: Derechos y deberes fundamentales (5 preguntas de Verdadero / Falso)",
+-        "Apply 'Afirmaciones universales y prohibiciones absolutas en ítems de Verdadero o Falso («queda abolida la pena de muerte», «nadie puede ser discriminado»)' in civic and constitutional contexts"
++        "I can name the main rights that the Constitution protects.",
++        "I can name the duties of citizens, from paying taxes to having a DNI.",
++        "I can report what the Constitution says with según and dice que."
+       ]
+     },
+     {
+@@ -53,9 +53,9 @@
+     {
+       "type": "checklist",
+       "items": [
+-        "I can dominar la lógica de las 5 preguntas de Verdadero o Falso de la Tarea 2 del examen CCSE sobre derechos fundamentales, libertades públicas, edades legales y deberes constitucionales.",
+-        "I can master 8 key CCSE vocabulary terms related to Simulacro Tarea 2: Derechos y deberes fundamentales (5 preguntas de Verdadero / Falso)",
+-        "I can apply 'Afirmaciones universales y prohibiciones absolutas en ítems de Verdadero o Falso («queda abolida la pena de muerte», «nadie puede ser discriminado»)' in civic and constitutional contexts"
++        "I can name the main rights that the Constitution protects.",
++        "I can name the duties of citizens, from paying taxes to having a DNI.",
++        "I can report what the Constitution says with según and dice que."
+       ]
+     }
+   ]
+diff --git a/content/es-es/lessons/b1/b1-simulacro-04.json b/content/es-es/lessons/b1/b1-simulacro-04.json
+index a52ea837..673435a1 100644
+--- a/content/es-es/lessons/b1/b1-simulacro-04.json
++++ b/content/es-es/lessons/b1/b1-simulacro-04.json
+@@ -1,16 +1,16 @@
+ {
+   "id": "lesson.b1.simulacro.04",
+-  "title": "Simulacro Tarea 3: Organización territorial y geografía física y política (2 preguntas)",
++  "title": "Task 3: regions, mountains and rivers",
+   "level": "B1",
+-  "goal": "Asegurar los 2 puntos de la Tarea 3 del examen CCSE repasando el mapa autonómico (17 comunidades, 2 ciudades autónomas, 50 provincias y sus capitales) y los grandes accidentes geográficos de España.",
+-  "grammar": "Relaciones geográficas de pertenencia y capitalidad («la capital de... es...», «desemboca en...»)",
++  "goal": "I can describe how Spain is organised: regions, provinces and municipalities.",
++  "grammar": "relative and absolute superlatives (B1 Unit 7)",
+   "sections": [
+     {
+       "type": "goal",
+       "items": [
+-        "Asegurar los 2 puntos de la Tarea 3 del examen CCSE repasando el mapa autonómico (17 comunidades, 2 ciudades autónomas, 50 provincias y sus capitales) y los grandes accidentes geográficos de España.",
+-        "Master 8 key CCSE vocabulary terms related to Simulacro Tarea 3: Organización territorial y geografía física y política (2 preguntas)",
+-        "Apply 'Relaciones geográficas de pertenencia y capitalidad («la capital de... es...», «desemboca en...»)' in civic and constitutional contexts"
++        "I can describe how Spain is organised: regions, provinces and municipalities.",
++        "I can name Spain's seas and islands, its highest peaks and its longest river.",
++        "I can compare places with superlatives: el pico más alto de España."
+       ]
+     },
+     {
+@@ -53,9 +53,9 @@
+     {
+       "type": "checklist",
+       "items": [
+-        "I can asegurar los 2 puntos de la Tarea 3 del examen CCSE repasando el mapa autonómico (17 comunidades, 2 ciudades autónomas, 50 provincias y sus capitales) y los grandes accidentes geográficos de España.",
+-        "I can master 8 key CCSE vocabulary terms related to Simulacro Tarea 3: Organización territorial y geografía física y política (2 preguntas)",
+-        "I can apply 'Relaciones geográficas de pertenencia y capitalidad («la capital de... es...», «desemboca en...»)' in civic and constitutional contexts"
++        "I can describe how Spain is organised: regions, provinces and municipalities.",
++        "I can name Spain's seas and islands, its highest peaks and its longest river.",
++        "I can compare places with superlatives: el pico más alto de España."
+       ]
+     }
+   ]
+diff --git a/content/es-es/lessons/b1/b1-simulacro-05.json b/content/es-es/lessons/b1/b1-simulacro-05.json
+index 6b363e67..e8dee692 100644
+--- a/content/es-es/lessons/b1/b1-simulacro-05.json
++++ b/content/es-es/lessons/b1/b1-simulacro-05.json
+@@ -1,16 +1,16 @@
+ {
+   "id": "lesson.b1.simulacro.05",
+-  "title": "Simulacro Tareas 4 y 5: Cultura, historia y vida cotidiana en España (8 preguntas finales)",
++  "title": "Tasks 4 and 5: history, culture and society",
+   "level": "B1",
+-  "goal": "Completar con éxito el Simulacro General CCSE repasando las 3 preguntas de Cultura e Historia (Tarea 4, preguntas 18-20) y las 5 preguntas de Sociedad y Vida Cotidiana (Tarea 5, preguntas 21-25).",
+-  "grammar": "Síntesis integradora de referentes culturales y cívicos para el pleno en el examen CCSE",
++  "goal": "I can give key dates of Spanish history, from Hispania to the Constitution of 1978.",
++  "grammar": "counterfactual past conditions with si + pluperfect subjunctive (B1 Unit 35)",
+   "sections": [
+     {
+       "type": "goal",
+       "items": [
+-        "Completar con éxito el Simulacro General CCSE repasando las 3 preguntas de Cultura e Historia (Tarea 4, preguntas 18-20) y las 5 preguntas de Sociedad y Vida Cotidiana (Tarea 5, preguntas 21-25).",
+-        "Master 8 key CCSE vocabulary terms related to Simulacro Tareas 4 y 5: Cultura, historia y vida cotidiana en España (8 preguntas finales)",
+-        "Apply 'Síntesis integradora de referentes culturales y cívicos para el pleno en el examen CCSE' in civic and constitutional contexts"
++        "I can give key dates of Spanish history, from Hispania to the Constitution of 1978.",
++        "I can talk about Cervantes, the Día del Libro and changes in Spanish society.",
++        "I can say what would have happened with si hubiera… habría…"
+       ]
+     },
+     {
+@@ -53,9 +53,9 @@
+     {
+       "type": "checklist",
+       "items": [
+-        "I can completar con éxito el Simulacro General CCSE repasando las 3 preguntas de Cultura e Historia (Tarea 4, preguntas 18-20) y las 5 preguntas de Sociedad y Vida Cotidiana (Tarea 5, preguntas 21-25).",
+-        "I can master 8 key CCSE vocabulary terms related to Simulacro Tareas 4 y 5: Cultura, historia y vida cotidiana en España (8 preguntas finales)",
+-        "I can apply 'Síntesis integradora de referentes culturales y cívicos para el pleno en el examen CCSE' in civic and constitutional contexts"
++        "I can give key dates of Spanish history, from Hispania to the Constitution of 1978.",
++        "I can talk about Cervantes, the Día del Libro and changes in Spanish society.",
++        "I can say what would have happened with si hubiera… habría…"
+       ]
+     }
+   ]
+diff --git a/content/es-es/lessons/b1/b1-simulacro-consolidation.json b/content/es-es/lessons/b1/b1-simulacro-consolidation.json
+index d7e7151c..0d75add7 100644
+--- a/content/es-es/lessons/b1/b1-simulacro-consolidation.json
++++ b/content/es-es/lessons/b1/b1-simulacro-consolidation.json
+@@ -1,15 +1,16 @@
+ {
+   "id": "lesson.b1.simulacro.consolidation",
+-  "title": "Consolidación: Simulacro General de Examen CCSE",
++  "title": "Review: the CCSE test and its five tasks",
+   "level": "B1",
+-  "goal": "Consolidate your knowledge of Simulacro General de Examen CCSE for the CCSE citizenship exam.",
+-  "grammar": "Review of grammatical structures from Simulacro General de Examen CCSE",
++  "goal": "I can explain how the CCSE test works and what each of its five tasks covers.",
++  "grammar": "Review of the unit's five skills",
+   "sections": [
+     {
+       "type": "goal",
+       "items": [
+-        "Review all 5 lessons of Simulacro General de Examen CCSE for the CCSE citizenship exam",
+-        "Consolidate 40 civic vocabulary terms and 5 B1 grammatical structures"
++        "I can explain how the CCSE test works and what each of its five tasks covers.",
++        "I can give key facts about Spain's institutions, rights, geography, history and society.",
++        "I can use siempre que, the passive with ser, según, superlatives and si hubiera… habría… to talk about Spain."
+       ]
+     },
+     {
+@@ -34,8 +35,9 @@
+     {
+       "type": "checklist",
+       "items": [
+-        "I can review all 5 lessons of Simulacro General de Examen CCSE for the CCSE citizenship exam",
+-        "I can consolidate 40 civic vocabulary terms and 5 B1 grammatical structures"
++        "I can explain how the CCSE test works and what each of its five tasks covers.",
++        "I can give key facts about Spain's institutions, rights, geography, history and society.",
++        "I can use siempre que, the passive with ser, según, superlatives and si hubiera… habría… to talk about Spain."
+       ]
+     }
+   ]
+diff --git a/content/es-es/stories/world/b1/b1-simulacro-01-proporcionrequisitosuperacionexamennacionalidad.json b/content/es-es/stories/world/b1/b1-simulacro-01-proporcionrequisitosuperacionexamennacionalidad.json
+index 7427a29f..7e7221be 100644
+--- a/content/es-es/stories/world/b1/b1-simulacro-01-proporcionrequisitosuperacionexamennacionalidad.json
++++ b/content/es-es/stories/world/b1/b1-simulacro-01-proporcionrequisitosuperacionexamennacionalidad.json
+@@ -1,45 +1,45 @@
+ {
+   "id": "story.b1.simulacro.01",
+-  "title": "El día de la prueba ante el Instituto Cervantes",
++  "title": "La prueba CCSE",
+   "level": "B1",
+   "lesson": 1,
+   "order": 1,
+   "type": "world",
+   "estimatedMinutes": 5,
+-  "summary": "Conocer al detalle las normas oficiales del examen CCSE del Instituto Cervantes: número de preguntas (25), tiempo (45 minutos), porcentaje de cada bloque (60 % Gobierno/Leyes y 40 % Cultura/Sociedad), aciertos para aprobar (15 de 25 = 60 %) y validez del certificado (4 años).",
++  "summary": "The CCSE test: who needs it, how it works, the manual and what you need to pass.",
+   "characters": [],
+   "location": "España",
+   "grammar": [
+-    "proporcion-requisito-superacion-examen-nacionalidad"
++    "conditional-conjunctions"
+   ],
+   "vocabularyTopics": [
+-    "Simulacro General de Examen CCSE",
+-    "Estructura oficial del examen CCSE: 25 preguntas, 45 minutos y calificación APTO"
++    "The CCSE test: a review",
++    "The CCSE test"
+   ],
+   "paragraphs": [
+     {
+       "type": "narration",
+-      "text": "La prueba de Conocimientos Constitucionales y Socioculturales de España (CCSE) es el examen oficial diseñado y administrado desde el año 2015 por el Instituto Cervantes —organismo público adscrito al Ministerio de Asuntos Exteriores— cuya superación es requisito obligatorio para los mayores de dieciocho años que solicitan la nacionalidad española por residencia o por origen sefardí."
++      "text": "La prueba CCSE es un examen sobre España. CCSE quiere decir Conocimientos Constitucionales y Socioculturales de España. La prepara el Instituto Cervantes. La prueba pregunta por la Constitución y las instituciones del Estado, y también por la sociedad y la cultura del país."
+     },
+     {
+       "type": "narration",
+-      "text": "El examen CCSE se convoca diez veces al año (el último jueves de cada mes, excepto en los meses de agosto y diciembre, en los que no hay convocatoria) en cientos de centros de examen acreditados por el Instituto Cervantes tanto dentro de España como en el extranjero. En el momento de realizar la inscripción en línea en el portal oficial del Instituto Cervantes, cada candidato tiene derecho a hasta dos oportunidades (dos convocatorias de examen) por el pago de una única tasa de inscripción, en caso de que no supere la primera o no pueda presentarse."
++      "text": "¿Quién necesita esta prueba? Las personas que piden la nacionalidad española por residencia tienen que aprobarla: es uno de los requisitos de la ley. Si una persona no viene de un país de habla hispana, también necesita el diploma DELE A2. Una persona de un país donde el español es lengua oficial no tiene que presentar el DELE, pero tiene que aprobar la CCSE."
+     },
+     {
+       "type": "narration",
+-      "text": "La estructura de la prueba es idéntica en todas las convocatorias: consta de veinticinco preguntas (25 preguntas) de respuesta cerrada que deben contestarse en un tiempo máximo de cuarenta y cinco minutos (45 minutos). Todas las preguntas proceden íntegramente de las trescientas preguntas oficiales publicadas cada año de forma abierta y gratuita en el Manual de preparación del Instituto Cervantes."
++      "text": "Hay una convocatoria cada mes, siempre un jueves, salvo en agosto y en diciembre. La prueba se hace en centros de España y de otros países. Los candidatos se inscriben por internet, en la página del Instituto Cervantes. Allí, en un espacio personal, cada candidato ve también su resultado después de la prueba. Las personas sordas pueden hacer la prueba en lengua de signos."
+     },
+     {
+       "type": "narration",
+-      "text": "Las 25 preguntas se dividen en dos grandes bloques temáticos: el sesenta por ciento de la prueba (60 %, es decir, 15 preguntas) evalúa conocimientos sobre el Gobierno, la legislación y la participación ciudadana en España (Tareas 1, 2 y 3); mientras que el cuarenta por ciento restante (40 %, es decir, 10 preguntas) evalúa conocimientos sobre la cultura, la historia y la sociedad española (Tareas 4 y 5)."
++      "text": "La prueba tiene 25 preguntas, y hay 45 minutos para contestarlas. En cada pregunta hay tres respuestas, a, b o c, y algunas preguntas son de verdadero o falso. Todas las preguntas salen de un manual gratuito. El Instituto Cervantes lo publica cada año, y el manual de 2027 sirve para todas las pruebas desde enero de 2027. Tiene 300 preguntas en cinco tareas: el gobierno y las leyes, los derechos y los deberes, el territorio y la geografía, la cultura y la historia, y la sociedad española. También hay una aplicación oficial gratuita para practicar."
+     },
+     {
+       "type": "narration",
+-      "text": "Cada respuesta acertada suma un punto (1 punto) y las respuestas incorrectas o dejadas en blanco no descuentan puntuación (0 puntos). Para obtener la calificación oficial de «APTO» es necesario acertar un mínimo de quince preguntas sobre las veinticinco (15 de 25, equivalente al 60 % de la prueba). Una vez obtenido, el certificado electrónico de haber resultado APTO en el examen CCSE tiene una validez de cuatro años (4 años) para presentar la solicitud de nacionalidad española ante el Ministerio de Justicia."
++      "text": "Para aprobar, no hace falta acertar todas las preguntas. Un candidato aprueba siempre que acierte quince preguntas de veinticinco. Entonces su resultado es «APTO», y este resultado vale cuatro años. Sin embargo, es difícil aprobar a menos que la persona estudie el manual con tiempo."
+     }
+   ],
+   "narration": {
+-    "durationSeconds": 152.9,
++    "durationSeconds": 129.1,
+     "pacing": {
+       "speedMultiplier": 1.0,
+       "rate_str": "+0%",
+@@ -57,7 +57,7 @@
+       {
+         "paraIndex": 0,
+         "startTime": 0.0,
+-        "endTime": 23.1,
++        "endTime": 17.8,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -65,8 +65,8 @@
+       },
+       {
+         "paraIndex": 1,
+-        "startTime": 23.1,
+-        "endTime": 63.8,
++        "startTime": 17.8,
++        "endTime": 44.3,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -74,8 +74,8 @@
+       },
+       {
+         "paraIndex": 2,
+-        "startTime": 63.8,
+-        "endTime": 89.0,
++        "startTime": 44.3,
++        "endTime": 70.8,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -83,8 +83,8 @@
+       },
+       {
+         "paraIndex": 3,
+-        "startTime": 89.0,
+-        "endTime": 118.0,
++        "startTime": 70.8,
++        "endTime": 110.5,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -92,8 +92,8 @@
+       },
+       {
+         "paraIndex": 4,
+-        "startTime": 118.0,
+-        "endTime": 152.9,
++        "startTime": 110.5,
++        "endTime": 129.1,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -103,57 +103,57 @@
+     "pedagogical": {
+       "keyVocabulary": [
+         {
+-          "lemma": "la prueba CCSE",
++          "lemma": "la convocatoria",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "Constitutional and Sociocultural Knowledge of Spain exam"
++          "gloss": "sitting (of an exam)"
+         },
+         {
+-          "lemma": "la calificación de APTO",
+-          "pos": "noun",
++          "lemma": "apto",
++          "pos": "adjective",
+           "cefr": "B1",
+-          "gloss": "PASS grade (minimum 15 correct answers out of 25)"
++          "gloss": "pass (as a result); fit"
+         },
+         {
+-          "lemma": "la convocatoria",
++          "lemma": "la tarea",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "official exam session (held every month except August and December)"
++          "gloss": "task"
+         }
+       ],
+       "targetGrammar": [
+-        "proporcion-requisito-superacion-examen-nacionalidad"
++        "conditional-conjunctions"
+       ],
+       "comprehensionQuestions": [
+         {
+-          "question": "¿De cuántas preguntas consta el examen oficial CCSE del Instituto Cervantes y de cuánto tiempo disponen los candidatos para responderlas?",
++          "question": "How many questions must a candidate get right to pass, according to the text?",
+           "options": [
+-            "Es un examen oral de dos días",
+-            "Consta de 25 preguntas y el tiempo máximo es de 45 minutos",
+-            "Consta de 10 preguntas en 10 minutos",
+-            "Consta de 100 preguntas en 3 horas"
++            "Quince preguntas de veinticinco.",
++            "Veinte preguntas de veinticinco.",
++            "Diez preguntas de veinticinco."
+           ],
+-          "correctIndex": 1
++          "correctIndex": 0,
++          "explanation": "The last paragraph says a candidate passes as long as they get fifteen of the twenty-five questions right."
+         },
+         {
+-          "question": "¿Cuántas respuestas correctas como mínimo (sobre el total de 25 preguntas) son necesarias para aprobar el examen CCSE y obtener la calificación de APTO?",
++          "question": "When is there no sitting of the test, according to the text?",
+           "options": [
+-            "22 respuestas correctas",
+-            "5 respuestas correctas (el 20 %)",
+-            "25 respuestas correctas obligatorias (el 100 %)",
+-            "15 respuestas correctas (el 60 %)"
++            "En agosto y en diciembre.",
++            "En julio y en agosto.",
++            "En diciembre y en enero."
+           ],
+-          "correctIndex": 3
++          "correctIndex": 0,
++          "explanation": "The third paragraph says there is a sitting every month except in August and December."
+         },
+         {
+-          "question": "¿Qué validez temporal tiene el certificado electrónico de haber resultado APTO en la prueba CCSE para presentar el expediente de nacionalidad española?",
++          "question": "How many questions does the manual have, according to the text?",
+           "options": [
+-            "Vale únicamente durante el mes de enero",
+-            "Caduca a las 24 horas del examen",
+-            "Solo vale durante 15 días",
+-            "Tiene una validez de 4 años"
++            "Trescientas preguntas en cinco tareas.",
++            "Veinticinco preguntas en cinco tareas.",
++            "Trescientas preguntas en tres tareas."
+           ],
+-          "correctIndex": 3
++          "correctIndex": 0,
++          "explanation": "The fourth paragraph says the manual has 300 questions in five tasks."
+         }
+       ]
+     }
+diff --git a/content/es-es/stories/world/b1/b1-simulacro-02-precisioninstitucionalatribucionestareauno.json b/content/es-es/stories/world/b1/b1-simulacro-02-precisioninstitucionalatribucionestareauno.json
+index e6e50949..faeb2ebd 100644
+--- a/content/es-es/stories/world/b1/b1-simulacro-02-precisioninstitucionalatribucionestareauno.json
++++ b/content/es-es/stories/world/b1/b1-simulacro-02-precisioninstitucionalatribucionestareauno.json
+@@ -1,45 +1,45 @@
+ {
+   "id": "story.b1.simulacro.02",
+-  "title": "Repaso maestro de las diez preguntas de Gobierno y Leyes",
++  "title": "Tarea 1: el gobierno y las leyes",
+   "level": "B1",
+   "lesson": 2,
+   "order": 2,
+   "type": "world",
+   "estimatedMinutes": 5,
+-  "summary": "Resolver con éxito las preguntas clave de la Tarea 1 del examen CCSE (10 preguntas de opción múltiple sobre la Constitución de 1978, la Corona, las Cortes Generales, el Gobierno, el Poder Judicial, las autonomías y la Unión Europea).",
++  "summary": "Task 1: the Constitution, the King, the three powers, the Cortes and the Government, and how citizens take part.",
+   "characters": [],
+   "location": "España",
+   "grammar": [
+-    "precision-institucional-atribuciones-tarea-uno"
++    "ser-passive"
+   ],
+   "vocabularyTopics": [
+-    "Simulacro General de Examen CCSE",
+-    "Simulacro Tarea 1: Gobierno, legislación y participación ciudadana (10 preguntas del examen)"
++    "The CCSE test: a review",
++    "Task 1"
+   ],
+   "paragraphs": [
+     {
+       "type": "narration",
+-      "text": "La Tarea 1 es el bloque de mayor peso en el examen CCSE: incluye diez preguntas de selección múltiple (preguntas 1 a 10 del cuadernillo) con tres opciones de respuesta (A, B y C), de las cuales solo una es verdadera. Dominar esta tarea garantiza prácticamente dos tercios de los aciertos necesarios para aprobar la prueba."
++      "text": "La tarea 1 es la parte del manual con más preguntas: tiene 120, y en cada prueba hay diez preguntas de esta tarea. Trata de la Constitución, de las instituciones del Estado y de la participación de los ciudadanos."
+     },
+     {
+       "type": "narration",
+-      "text": "Todo parte de la Constitución Española, aprobada en referéndum por los españoles el 6 de diciembre de 1978 y sancionada el 27 de diciembre. Su artículo 1 define a España como un Estado social y democrático de Derecho que propugna como valores superiores la libertad, la justicia, la igualdad y el pluralismo político; afirma que la soberanía nacional reside en el pueblo español y establece que la forma política del Estado es la Monarquía parlamentaria."
++      "text": "La Constitución es la ley principal de España. Fue aprobada por los españoles en un referéndum el 6 de diciembre de 1978, y por eso el 6 de diciembre es el Día de la Constitución. Dice que España es una monarquía parlamentaria y que la soberanía está en el pueblo español. Las Cortes la han reformado cuatro veces. La última reforma, de mayo de 2026, da a la isla de Formentera su propio senador."
+     },
+     {
+       "type": "narration",
+-      "text": "En cuanto a los símbolos e idiomas oficiales, la bandera de España consta de tres franjas horizontales (roja, amarilla y roja, siendo la amarilla de doble anchura que cada una de las rojas), el himno nacional es la Marcha Real (que no tiene letra oficial) y el castellano es la lengua española oficial del Estado, junto con las lenguas cooficiales en sus respectivas comunidades autónomas: catalán, valenciano, gallego, euskera o vasco y aranés."
++      "text": "El jefe del Estado es el Rey, Felipe VI. Representa a España y es un símbolo de su unidad, pero no gobierna y no hace las leyes. Su heredera es la Princesa de Asturias, Leonor. La Constitución reparte el poder en tres partes: las Cortes hacen las leyes, el Gobierno gobierna y los jueces aplican las leyes. Los jueces son independientes y no obedecen al Gobierno."
+     },
+     {
+       "type": "narration",
+-      "text": "Respecto a la división de poderes, el Rey (Felipe VI) es el Jefe del Estado y mando supremo de las Fuerzas Armadas (su heredera es la Princesa de Asturias, Leonor); el poder legislativo reside en las Cortes Generales bicamerales (Congreso de los Diputados con 350 diputados y Senado como cámara de representación territorial), que aprueban las leyes y los Presupuestos Generales del Estado; el poder ejecutivo lo ejerce el Gobierno dirigido por el Presidente del Gobierno (con residencia oficial en el Palacio de la Moncloa, mientras que el Rey reside en el Palacio de la Zarzuela); y el poder judicial corresponde a jueces y magistrados independientes."
++      "text": "Las Cortes Generales tienen dos cámaras: el Congreso de los Diputados, con 350 diputados, y el Senado. El Congreso hace las leyes con el Senado y controla al Gobierno. Después de unas elecciones generales, el candidato a presidente del Gobierno es votado por el Congreso y después es nombrado por el Rey. Cuando las Cortes aprueban una ley, el Rey la sanciona y el BOE la publica."
+     },
+     {
+       "type": "narration",
+-      "text": "Finalmente, la Tarea 1 incluye la organización territorial en 17 comunidades autónomas, 2 ciudades autónomas (Ceuta y Melilla), 50 provincias y más de 8.100 municipios gobernados por Ayuntamientos (alcalde y concejales), así como la pertenencia de España a la Unión Europea desde el 1 de enero de 1986, a la OTAN (1982) y a la ONU (1955)."
++      "text": "Los ciudadanos participan sobre todo con su voto. Pueden votar todos los españoles desde los 18 años, y el voto es libre, igual, directo y secreto. Votar es un derecho, pero no es una obligación. Las elecciones generales son como máximo cada cuatro años, y las últimas fueron el 29 de noviembre de 2026. Además, los ciudadanos pueden proponer una ley a las Cortes con al menos 500.000 firmas: es la iniciativa legislativa popular."
+     }
+   ],
+   "narration": {
+-    "durationSeconds": 154.1,
++    "durationSeconds": 132.3,
+     "pacing": {
+       "speedMultiplier": 1.0,
+       "rate_str": "+0%",
+@@ -57,7 +57,7 @@
+       {
+         "paraIndex": 0,
+         "startTime": 0.0,
+-        "endTime": 23.5,
++        "endTime": 16.1,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -65,8 +65,8 @@
+       },
+       {
+         "paraIndex": 1,
+-        "startTime": 23.5,
+-        "endTime": 55.0,
++        "startTime": 16.1,
++        "endTime": 46.7,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -74,8 +74,8 @@
+       },
+       {
+         "paraIndex": 2,
+-        "startTime": 55.0,
+-        "endTime": 85.7,
++        "startTime": 46.7,
++        "endTime": 74.0,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -83,8 +83,8 @@
+       },
+       {
+         "paraIndex": 3,
+-        "startTime": 85.7,
+-        "endTime": 130.2,
++        "startTime": 74.0,
++        "endTime": 101.7,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -92,8 +92,8 @@
+       },
+       {
+         "paraIndex": 4,
+-        "startTime": 130.2,
+-        "endTime": 154.1,
++        "startTime": 101.7,
++        "endTime": 132.3,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -103,57 +103,57 @@
+     "pedagogical": {
+       "keyVocabulary": [
+         {
+-          "lemma": "la Monarquía parlamentaria",
++          "lemma": "la monarquía parlamentaria",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "Parliamentary Monarchy (political form of the Spanish State, Art. 1.3 CE)"
++          "gloss": "parliamentary monarchy"
+         },
+         {
+-          "lemma": "la soberanía nacional",
++          "lemma": "la cámara",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "national sovereignty (resides in the Spanish people, Art. 1.2 CE)"
++          "gloss": "chamber (of parliament)"
+         },
+         {
+-          "lemma": "las Cortes Generales",
++          "lemma": "la iniciativa legislativa popular",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "General Courts / Spanish Parliament (Congress of Deputies + Senate)"
++          "gloss": "citizens' legislative initiative"
+         }
+       ],
+       "targetGrammar": [
+-        "precision-institucional-atribuciones-tarea-uno"
++        "ser-passive"
+       ],
+       "comprehensionQuestions": [
+         {
+-          "question": "Según la Constitución Española de 1978, ¿cuál es la forma política del Estado español y en quién reside la soberanía nacional?",
++          "question": "When did the Spanish people approve the Constitution, according to the text?",
+           "options": [
+-            "Es una Monarquía absoluta y la soberanía reside en el Gobierno",
+-            "Es un Principado y la soberanía reside en el Tribunal Supremo",
+-            "La forma política es la Monarquía parlamentaria y la soberanía nacional reside en el pueblo español",
+-            "Es una República federal y la soberanía reside en el Senado"
++            "El 6 de diciembre de 1978.",
++            "El 6 de diciembre de 1975.",
++            "El 29 de noviembre de 1978."
+           ],
+-          "correctIndex": 2
++          "correctIndex": 0,
++          "explanation": "The second paragraph says it was approved in a referendum on 6 December 1978."
+         },
+         {
+-          "question": "¿Quién compone las Cortes Generales que ejercen el poder legislativo del Estado en España?",
++          "question": "Who votes for the candidate for president of the Government, according to the text?",
+           "options": [
+-            "El Gobierno y el Consejo de Estado",
+-            "El Tribunal Constitucional y el Defensor del Pueblo",
+-            "El Congreso de los Diputados y el Senado",
+-            "Los alcaldes y las diputaciones provinciales"
++            "El Congreso de los Diputados.",
++            "El Senado.",
++            "El Rey."
+           ],
+-          "correctIndex": 2
++          "correctIndex": 0,
++          "explanation": "The fourth paragraph says the candidate is voted on by the Congress and then appointed by the King."
+         },
+         {
+-          "question": "¿En qué fecha entró España a formar parte como Estado miembro de la Unión Europea (entonces Comunidad Económica Europea)?",
++          "question": "How many signatures do citizens need to propose a law, according to the text?",
+           "options": [
+-            "El 6 de diciembre de 1978",
+-            "El 1 de enero de 1986",
+-            "El 2 de mayo de 1808",
+-            "El 12 de octubre de 1992"
++            "Al menos 500.000 firmas.",
++            "Al menos 350 firmas.",
++            "Al menos 50.000 firmas."
+           ],
+-          "correctIndex": 1
++          "correctIndex": 0,
++          "explanation": "The last paragraph says the citizens’ legislative initiative needs at least 500,000 signatures."
+         }
+       ]
+     }
+diff --git a/content/es-es/stories/world/b1/b1-simulacro-03-afirmacionesprohibicionesverdaderofalsotareados.json b/content/es-es/stories/world/b1/b1-simulacro-03-afirmacionesprohibicionesverdaderofalsotareados.json
+index 8b103693..11e522e6 100644
+--- a/content/es-es/stories/world/b1/b1-simulacro-03-afirmacionesprohibicionesverdaderofalsotareados.json
++++ b/content/es-es/stories/world/b1/b1-simulacro-03-afirmacionesprohibicionesverdaderofalsotareados.json
+@@ -1,45 +1,45 @@
+ {
+   "id": "story.b1.simulacro.03",
+-  "title": "Las cinco preguntas de Verdadero o Falso bajo la lupa",
++  "title": "Tarea 2: derechos y deberes",
+   "level": "B1",
+   "lesson": 3,
+   "order": 3,
+   "type": "world",
+   "estimatedMinutes": 5,
+-  "summary": "Dominar la lógica de las 5 preguntas de Verdadero o Falso de la Tarea 2 del examen CCSE sobre derechos fundamentales, libertades públicas, edades legales y deberes constitucionales.",
++  "summary": "Task 2: equality, life and liberty, private life, freedoms, education and the duties of citizens.",
+   "characters": [],
+   "location": "España",
+   "grammar": [
+-    "afirmaciones-prohibiciones-verdadero-falso-tarea-dos"
++    "estilo-indirecto-informacion"
+   ],
+   "vocabularyTopics": [
+-    "Simulacro General de Examen CCSE",
+-    "Simulacro Tarea 2: Derechos y deberes fundamentales (5 preguntas de Verdadero / Falso)"
++    "The CCSE test: a review",
++    "Task 2"
+   ],
+   "paragraphs": [
+     {
+       "type": "narration",
+-      "text": "Las preguntas 11 a 15 del examen oficial CCSE constituyen la Tarea 2 y evalúan el conocimiento de los derechos y deberes fundamentales recogidos en el Título I de la Constitución Española. A diferencia del resto del examen, estas cinco preguntas solo tienen dos opciones posibles de respuesta: Opción A (Verdadero) u Opción B (Falso)."
++      "text": "La tarea 2 del manual tiene 36 preguntas, y en cada prueba hay tres. Trata de los derechos y los deberes fundamentales. Según la Constitución, todos los españoles son iguales ante la ley: nadie puede tener menos derechos por su nacimiento, su sexo, su religión o su opinión."
+     },
+     {
+       "type": "narration",
+-      "text": "Entre los enunciados que son siempre VERDADEROS en el manual oficial del Instituto Cervantes destacan las grandes conquistas de derechos humanos: en España todos los ciudadanos son iguales ante la ley sin que pueda prevalecer discriminación por nacimiento, raza, sexo, religión u opinión (artículo 14); todos tienen derecho a la vida y queda abolida la pena de muerte (artículo 15); se garantiza la libertad ideológica y religiosa, y ninguna confesión tendrá carácter estatal (artículo 16)."
++      "text": "Todas las personas tienen derecho a la vida. Según la Constitución, nadie puede sufrir tortura, y la pena de muerte está abolida. Desde 1995 no existe en ninguna situación. La libertad también tiene protección: la policía puede detener a una persona, pero como máximo durante 72 horas. Después tiene que ponerla en libertad o llevarla ante un juez."
+     },
+     {
+       "type": "narration",
+-      "text": "También son VERDADEROS los enunciados que afirman que en España la mayoría de edad se alcanza a los dieciocho años (18 años); que la detención preventiva policial no puede durar más del tiempo estrictamente necesario y, en todo caso, en el plazo máximo de setenta y dos horas (72 horas) el detenido deberá ser puesto en libertad o a disposición de la autoridad judicial (artículo 17); y que los ciudadanos tienen derecho a asociarse libremente, a sindicarse, a la huelga y a reunirse pacíficamente y sin armas (no necesitando autorización previa las reuniones pacíficas, sino únicamente comunicación previa a la autoridad cuando se celebren en lugares de tránsito público)."
++      "text": "La vida privada también tiene protección. El domicilio es inviolable: la policía no puede entrar en una casa sin permiso o sin una orden judicial, salvo en caso de flagrante delito. Cada persona es libre de tener una religión o de no tener ninguna, porque España es un Estado aconfesional. Además, hay libertad de expresión y no existe la censura previa. Las personas pueden reunirse en paz, fundar asociaciones y hacer huelga."
+     },
+     {
+       "type": "narration",
+-      "text": "En cuanto a los deberes constitucionales, son VERDADEROS los enunciados que señalan que todos los españoles tienen el derecho y el deber de defender a España (artículo 30, aunque desde el año 2001 el servicio militar obligatorio, la antigua «mili», está suprimido y las Fuerzas Armadas son totalmente profesionales) y que todos contribuirán al sostenimiento de los gastos públicos mediante un sistema tributario justo y progresivo (artículo 31)."
++      "text": "La Constitución dice también que todas las personas tienen derecho a la educación. La enseñanza básica es obligatoria y gratuita, y en España va de los 6 a los 16 años. Según la ley, los españoles son mayores de edad a los 18 años. Desde esa edad pueden votar y firmar contratos."
+     },
+     {
+       "type": "narration",
+-      "text": "Por el contrario, recuerda marcar FALSO ante cualquier enunciado que afirme que un jefe o un propietario puede entrar en el domicilio de una persona sin su consentimiento y sin orden judicial (pues el domicilio es inviolable, art. 18), que se pueden leer las cartas o mensajes privados de otra persona (pues se garantiza el secreto de las comunicaciones) o que la enseñanza obligatoria dura hasta los 18 o 21 años (pues termina a los 16 años)."
++      "text": "Los ciudadanos también tienen deberes. Todas las personas deben cumplir las leyes y pagar impuestos según su capacidad económica: quien gana más, paga más. Los españoles tienen el derecho y el deber de defender a España, pero el servicio militar no es obligatorio desde 2001. En la vida cotidiana hay deberes más pequeños. Un español de catorce años o más debe tener el DNI, y toda persona que vive en España tiene que empadronarse en su municipio."
+     }
+   ],
+   "narration": {
+-    "durationSeconds": 161.3,
++    "durationSeconds": 127.1,
+     "pacing": {
+       "speedMultiplier": 1.0,
+       "rate_str": "+0%",
+@@ -57,7 +57,7 @@
+       {
+         "paraIndex": 0,
+         "startTime": 0.0,
+-        "endTime": 23.1,
++        "endTime": 19.9,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -65,8 +65,8 @@
+       },
+       {
+         "paraIndex": 1,
+-        "startTime": 23.1,
+-        "endTime": 54.6,
++        "startTime": 19.9,
++        "endTime": 43.9,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -74,8 +74,8 @@
+       },
+       {
+         "paraIndex": 2,
+-        "startTime": 54.6,
+-        "endTime": 100.4,
++        "startTime": 43.9,
++        "endTime": 73.7,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -83,8 +83,8 @@
+       },
+       {
+         "paraIndex": 3,
+-        "startTime": 100.4,
+-        "endTime": 129.0,
++        "startTime": 73.7,
++        "endTime": 95.2,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -92,8 +92,8 @@
+       },
+       {
+         "paraIndex": 4,
+-        "startTime": 129.0,
+-        "endTime": 161.3,
++        "startTime": 95.2,
++        "endTime": 127.1,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -103,57 +103,57 @@
+     "pedagogical": {
+       "keyVocabulary": [
+         {
+-          "lemma": "la inviolabilidad del domicilio",
++          "lemma": "el deber",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "inviolability of the home (Art. 18.2 CE; requires consent or judicial warrant)"
++          "gloss": "duty"
+         },
+         {
+-          "lemma": "el secreto de las comunicaciones",
+-          "pos": "noun",
++          "lemma": "inviolable",
++          "pos": "adjective",
+           "cefr": "B1",
+-          "gloss": "secrecy of communications (post, telephone, internet; Art. 18.3 CE)"
++          "gloss": "inviolable"
+         },
+         {
+-          "lemma": "la detención preventiva",
+-          "pos": "noun",
++          "lemma": "aconfesional",
++          "pos": "adjective",
+           "cefr": "B1",
+-          "gloss": "preventive police detention (maximum 72 hours before going before a judge)"
++          "gloss": "with no official religion"
+         }
+       ],
+       "targetGrammar": [
+-        "afirmaciones-prohibiciones-verdadero-falso-tarea-dos"
++        "estilo-indirecto-informacion"
+       ],
+       "comprehensionQuestions": [
+         {
+-          "question": "En la Tarea 2 del examen CCSE (Verdadero o Falso), ¿es VERDADERO o FALSO el enunciado: «La Constitución Española garantiza la libertad religiosa de los individuos y las comunidades, y en España ninguna confesión tiene carácter estatal»?",
++          "question": "How long can the police keep a person in detention at most, according to the text?",
+           "options": [
+-            "Solo para extranjeros",
+-            "Falso",
+-            "Solo en algunas provincias",
+-            "Verdadero"
++            "Setenta y dos horas.",
++            "Veinticuatro horas.",
++            "Cuarenta y ocho horas."
+           ],
+-          "correctIndex": 3
++          "correctIndex": 0,
++          "explanation": "The second paragraph says the police can detain a person for 72 hours at most."
+         },
+         {
+-          "question": "¿Es VERDADERO o FALSO el enunciado: «En España, una persona detenida por la policía puede permanecer en comisaría durante un mes entero sin pasar a disposición de un juez»?",
++          "question": "From what age must a Spaniard have a DNI, according to the text?",
+           "options": [
+-            "Verdadero",
+-            "Depende del alcalde",
+-            "Verdadero en verano",
+-            "Falso (el plazo máximo constitucional de detención preventiva es de 72 horas)"
++            "Desde los catorce años.",
++            "Desde los dieciséis años.",
++            "Desde los dieciocho años."
+           ],
+-          "correctIndex": 3
++          "correctIndex": 0,
++          "explanation": "The last paragraph says a Spaniard aged fourteen or more must have a DNI."
+         },
+         {
+-          "question": "¿Es VERDADERO o FALSO el enunciado: «En España el domicilio es inviolable: ninguna entrada o registro podrá hacerse en él sin consentimiento del titular o resolución judicial, salvo en caso de flagrante delito»?",
++          "question": "Since when has military service not been compulsory, according to the text?",
+           "options": [
+-            "Falso en los bloques de pisos",
+-            "Falso",
+-            "Verdadero (artículo 18 de la Constitución Española)",
+-            "Solo es verdadero para viviendas de compra"
++            "Desde 2001.",
++            "Desde 1995.",
++            "Desde 1978."
+           ],
+-          "correctIndex": 2
++          "correctIndex": 0,
++          "explanation": "The last paragraph says military service has not been compulsory since 2001."
+         }
+       ]
+     }
+diff --git a/content/es-es/stories/world/b1/b1-simulacro-04-relacionesgeograficascapitalidadtareatres.json b/content/es-es/stories/world/b1/b1-simulacro-04-relacionesgeograficascapitalidadtareatres.json
+index a74e7f22..354e73df 100644
+--- a/content/es-es/stories/world/b1/b1-simulacro-04-relacionesgeograficascapitalidadtareatres.json
++++ b/content/es-es/stories/world/b1/b1-simulacro-04-relacionesgeograficascapitalidadtareatres.json
+@@ -1,45 +1,45 @@
+ {
+   "id": "story.b1.simulacro.04",
+-  "title": "Un mapa mental infalible de las diecisiete autonomías y sus paisajes",
++  "title": "Tarea 3: el territorio y la geografía",
+   "level": "B1",
+   "lesson": 4,
+   "order": 4,
+   "type": "world",
+   "estimatedMinutes": 5,
+-  "summary": "Asegurar los 2 puntos de la Tarea 3 del examen CCSE repasando el mapa autonómico (17 comunidades, 2 ciudades autónomas, 50 provincias y sus capitales) y los grandes accidentes geográficos de España.",
++  "summary": "Task 3: the regions, provinces and municipalities, the coasts and islands, the highest mountains and the longest rivers.",
+   "characters": [],
+   "location": "España",
+   "grammar": [
+-    "relaciones-geograficas-capitalidad-tarea-tres"
++    "superlatives"
+   ],
+   "vocabularyTopics": [
+-    "Simulacro General de Examen CCSE",
+-    "Simulacro Tarea 3: Organización territorial y geografía física y política (2 preguntas)"
++    "The CCSE test: a review",
++    "Task 3"
+   ],
+   "paragraphs": [
+     {
+       "type": "narration",
+-      "text": "Las preguntas 16 y 17 del cuadernillo CCSE corresponden a la Tarea 3 y evalúan el conocimiento de la organización territorial, las capitales autonómicas, las provincias y el relieve, ríos y costas de España. Aunque son dos preguntas, resultan muy sencillas de asegurar si se dominan las asociaciones geográficas fundamentales."
++      "text": "La tarea 3 del manual tiene 24 preguntas, y en cada prueba hay dos. Trata de la organización del territorio y de la geografía de España. España tiene unos 506.000 kilómetros cuadrados, y su capital es Madrid. Tiene fronteras con Francia, Andorra, Portugal y Marruecos."
+     },
+     {
+       "type": "narration",
+-      "text": "En el mapa político, España se organiza en diecisiete comunidades autónomas, dos ciudades autónomas en el norte de África (Ceuta y Melilla) y cincuenta provincias (50 provincias). Siete comunidades autónomas son uniprovinciales (formadas por una sola provincia): el Principado de Asturias (capital Oviedo), Cantabria (capital Santander), La Rioja (capital Logroño), la Comunidad Foral de Navarra (capital Pamplona), la Comunidad de Madrid, la Región de Murcia y las Islas Baleares (capital Palma en la isla de Mallorca, junto con las islas de Menorca, Ibiza, Formentera y Cabrera)."
++      "text": "España tiene diecisiete comunidades autónomas y dos ciudades autónomas, Ceuta y Melilla, en el norte de África. Cada comunidad tiene su estatuto de autonomía, su parlamento y su gobierno. El país tiene también cincuenta provincias y más de 8.000 municipios. El municipio es la unidad más pequeña del territorio, y lo gobierna el ayuntamiento."
+     },
+     {
+       "type": "narration",
+-      "text": "Entre las comunidades pluriprovinciales es esencial recordar el número de provincias y su capital: Andalucía tiene 8 provincias (Almería, Cádiz, Córdoba, Granada, Huelva, Jaén, Málaga y su capital, Sevilla); Castilla y León es la más extensa de España y tiene 9 provincias (Ávila, Burgos, León, Palencia, Salamanca, Segovia, Soria, Valladolid y Zamora); Castilla-La Mancha tiene 5 provincias (Albacete, Ciudad Real, Cuenca, Guadalajara y su capital, Toledo); Galicia tiene 4 provincias (A Coruña, Lugo, Ourense y Pontevedra, con capital autonómica en Santiago de Compostela); Cataluña tiene 4 (Barcelona, Girona, Lleida y Tarragona); la Comunidad Valenciana tiene 3 (Alicante, Castellón y Valencia); Aragón tiene 3 (Huesca, Teruel y Zaragoza); el País Vasco tiene 3 territorios históricos (Álava con la capital Vitoria-Gasteiz, Guipúzcoa con San Sebastián y Vizcaya con Bilbao); Extremadura tiene 2 (Badajoz y Cáceres, con capital en Mérida); y Canarias tiene 2 provincias (Las Palmas y Santa Cruz de Tenerife) y 8 islas habitadas (Tenerife, Gran Canaria, Lanzarote, Fuerteventura, La Palma, La Gomera, El Hierro y La Graciosa)."
++      "text": "España tiene costa en el mar Cantábrico, en el mar Mediterráneo y en el océano Atlántico. Tiene también dos archipiélagos: las islas Baleares, en el Mediterráneo, y las islas Canarias, en el Atlántico, muy cerca de África. En el centro de la península está la Meseta Central, una zona alta y plana."
+     },
+     {
+       "type": "narration",
+-      "text": "En el mapa físico, la Península Ibérica está rodeada por el mar Cantábrico al norte, el océano Atlántico al oeste y suroeste y el mar Mediterráneo al este y sureste, y limita por tierra con Francia y Andorra (en la cordillera de los Pirineos), con Portugal al oeste, con el Reino Unido en Gibraltar y con Marruecos en Ceuta y Melilla."
++      "text": "En el norte están la Cordillera Cantábrica y los Pirineos, entre España y Francia. En el sur está Sierra Nevada, con el Mulhacén, el pico más alto de la península: tiene 3.479 metros. Pero el pico más alto de España no está en la península. Es el Teide, un volcán de la isla de Tenerife, con más de 3.700 metros."
+     },
+     {
+       "type": "narration",
+-      "text": "La cumbre más alta de toda España es el volcán del Teide (3.718 m), en la isla de Tenerife (Canarias), mientras que la montaña más alta de la Península Ibérica es el pico Mulhacén (3.479 m), en Sierra Nevada (Granada). En cuanto a los grandes ríos peninsulares, el Miño, el Duero, el Tajo (el río más largo de la península), el Guadiana y el Guadalquivir desembocan en el océano Atlántico, mientras que el Ebro (el río más caudaloso y largo íntegramente español), el Júcar y el Segura desembocan en el mar Mediterráneo."
++      "text": "El río más largo de la península es el Tajo, con unos 1.000 kilómetros. Pasa por Toledo y llega al océano Atlántico en Lisboa. El Ebro es más corto, pero tiene más agua: pasa por Zaragoza y desemboca en el Mediterráneo. Otros ríos importantes son el Duero, el Guadiana y el Guadalquivir, que pasa por Sevilla. España tiene también varios climas: en el norte el clima es oceánico, y en la costa del este y del sur es mediterráneo, con veranos calurosos y secos."
+     }
+   ],
+   "narration": {
+-    "durationSeconds": 191.4,
++    "durationSeconds": 122.0,
+     "pacing": {
+       "speedMultiplier": 1.0,
+       "rate_str": "+0%",
+@@ -57,7 +57,7 @@
+       {
+         "paraIndex": 0,
+         "startTime": 0.0,
+-        "endTime": 21.0,
++        "endTime": 18.6,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -65,8 +65,8 @@
+       },
+       {
+         "paraIndex": 1,
+-        "startTime": 21.0,
+-        "endTime": 57.1,
++        "startTime": 18.6,
++        "endTime": 40.9,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -74,8 +74,8 @@
+       },
+       {
+         "paraIndex": 2,
+-        "startTime": 57.1,
+-        "endTime": 127.2,
++        "startTime": 40.9,
++        "endTime": 62.4,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -83,8 +83,8 @@
+       },
+       {
+         "paraIndex": 3,
+-        "startTime": 127.2,
+-        "endTime": 152.8,
++        "startTime": 62.4,
++        "endTime": 87.2,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -92,8 +92,8 @@
+       },
+       {
+         "paraIndex": 4,
+-        "startTime": 152.8,
+-        "endTime": 191.4,
++        "startTime": 87.2,
++        "endTime": 122.0,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -103,57 +103,57 @@
+     "pedagogical": {
+       "keyVocabulary": [
+         {
+-          "lemma": "el pico del Teide",
++          "lemma": "el archipiélago",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "Mount Teide (3,718 m volcano in Tenerife; highest peak in Spain)"
++          "gloss": "archipelago, group of islands"
+         },
+         {
+-          "lemma": "el Mulhacén",
++          "lemma": "el pico",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "Mount Mulhacén (3,479 m in Sierra Nevada, Granada; highest peak on the mainland)"
++          "gloss": "peak"
+         },
+         {
+-          "lemma": "el río Tajo",
+-          "pos": "noun",
++          "lemma": "desembocar",
++          "pos": "verb",
+           "cefr": "B1",
+-          "gloss": "Tagus River (longest river on the Iberian Peninsula; flows through Toledo into the Atlantic)"
++          "gloss": "to flow into (the sea)"
+         }
+       ],
+       "targetGrammar": [
+-        "relaciones-geograficas-capitalidad-tarea-tres"
++        "superlatives"
+       ],
+       "comprehensionQuestions": [
+         {
+-          "question": "¿Cuál es la montaña más alta de toda España y cuál es el pico más alto de la Península Ibérica?",
++          "question": "What is the highest peak in Spain, according to the text?",
+           "options": [
+-            "Los Picos de Europa en Mallorca",
+-            "El Aneto en Madrid y el Moncayo en Sevilla",
+-            "La Sierra de Guadarrama en Cádiz",
+-            "El Teide (en Tenerife, Canarias) es el más alto de toda España y el Mulhacén (en Sierra Nevada, Granada) es el más alto de la Península"
++            "El Teide, en Tenerife.",
++            "El Mulhacén, en Sierra Nevada.",
++            "El Aneto, en los Pirineos."
+           ],
+-          "correctIndex": 3
++          "correctIndex": 0,
++          "explanation": "The fourth paragraph says the highest peak in Spain is the Teide, a volcano on Tenerife."
+         },
+         {
+-          "question": "¿Cuáles son las capitales autonómicas de Galicia, de Extremadura y del País Vasco?",
++          "question": "Which is the longest river of the peninsula, according to the text?",
+           "options": [
+-            "Santiago de Compostela (Galicia), Mérida (Extremadura) y Vitoria-Gasteiz (País Vasco)",
+-            "Vigo, Badajoz y Bilbao",
+-            "Oviedo, Toledo y Santander",
+-            "Lugo, Cáceres y San Sebastián"
++            "El Tajo.",
++            "El Ebro.",
++            "El Guadalquivir."
+           ],
+-          "correctIndex": 0
++          "correctIndex": 0,
++          "explanation": "The last paragraph says the Tajo is the longest river of the peninsula, at about 1,000 kilometres."
+         },
+         {
+-          "question": "¿En qué mar u océano desemboca el río Ebro (que pasa por Logroño y Zaragoza) y en cuál desembocan el Tajo, el Duero y el Guadalquivir?",
++          "question": "How many autonomous communities does Spain have, according to the text?",
+           "options": [
+-            "El Ebro desemboca en el mar Mediterráneo (en Tarragona), mientras que el Tajo, el Duero y el Guadalquivir desembocan en el océano Atlántico",
+-            "Todos desembocan en el mar Cantábrico",
+-            "Ninguno llega al mar",
+-            "El Ebro desemboca en el Atlántico y el Tajo en el Mediterráneo"
++            "Diecisiete.",
++            "Diecinueve.",
++            "Cincuenta."
+           ],
+-          "correctIndex": 0
++          "correctIndex": 0,
++          "explanation": "The second paragraph says Spain has seventeen autonomous communities and two autonomous cities."
+         }
+       ]
+     }
+diff --git a/content/es-es/stories/world/b1/b1-simulacro-05-sintesisintegradoraculturasociedadespanola.json b/content/es-es/stories/world/b1/b1-simulacro-05-sintesisintegradoraculturasociedadespanola.json
+index c07158e1..b0b9ee46 100644
+--- a/content/es-es/stories/world/b1/b1-simulacro-05-sintesisintegradoraculturasociedadespanola.json
++++ b/content/es-es/stories/world/b1/b1-simulacro-05-sintesisintegradoraculturasociedadespanola.json
+@@ -1,45 +1,45 @@
+ {
+   "id": "story.b1.simulacro.05",
+-  "title": "Las ocho preguntas finales hacia la ciudadanía española",
++  "title": "Tareas 4 y 5: la cultura, la historia y la sociedad",
+   "level": "B1",
+   "lesson": 5,
+   "order": 5,
+   "type": "world",
+   "estimatedMinutes": 5,
+-  "summary": "Completar con éxito el Simulacro General CCSE repasando las 3 preguntas de Cultura e Historia (Tarea 4, preguntas 18-20) y las 5 preguntas de Sociedad y Vida Cotidiana (Tarea 5, preguntas 21-25).",
++  "summary": "Tasks 4 and 5: key dates of Spanish history, Cervantes and the Día del Libro, and changes in society and public services.",
+   "characters": [],
+   "location": "España",
+   "grammar": [
+-    "sintesis-integradora-cultura-sociedad-espanola"
++    "pluscuamperfecto-subjuntivo-si"
+   ],
+   "vocabularyTopics": [
+-    "Simulacro General de Examen CCSE",
+-    "Simulacro Tareas 4 y 5: Cultura, historia y vida cotidiana en España (8 preguntas finales)"
++    "The CCSE test: a review",
++    "Tasks 4 and 5"
+   ],
+   "paragraphs": [
+     {
+       "type": "narration",
+-      "text": "El tramo final del examen oficial CCSE está formado por las tres preguntas de la Tarea 4 (preguntas 18, 19 y 20), dedicadas a la cultura y la historia de España, y por las cinco preguntas de la Tarea 5 (preguntas 21, 22, 23, 24 y 25), dedicadas a la sociedad, la administración y la vida cotidiana."
++      "text": "Las tareas 4 y 5 tratan de la cultura, de la historia y de la sociedad española. En el manual, la tarea 4 tiene 36 preguntas y la tarea 5 tiene 84. En cada prueba hay tres preguntas de la tarea 4 y siete de la tarea 5."
+     },
+     {
+       "type": "narration",
+-      "text": "En la Tarea 4 brillan los grandes hitos de la historia y la creación artística española: la huella romana en el Acueducto de Segovia y el Teatro de Mérida; el legado de Al-Ándalus en la Mezquita de Córdoba y la Alhambra de Granada; el año 1492; la Constitución de Cádiz de 1812 («La Pepa») y la Transición democrática coronada por la Constitución de 1978. Junto a ellos, el Siglo de Oro de Miguel de Cervantes (*Don Quijote de la Mancha*, que da nombre al Premio Cervantes entregado cada 23 de abril en Alcalá de Henares) y de Diego Velázquez (*Las meninas*, en el Museo del Prado), la pintura de Francisco de Goya, el *Guernica* de Pablo Picasso (en el Museo Reina Sofía), el surrealismo de Salvador Dalí y la arquitectura modernista de Antoni Gaudí en Barcelona."
++      "text": "La historia de España es muy larga. Los romanos llegaron a la península en el año 218 antes de Cristo y la llamaron Hispania. En el año 711 llegaron los musulmanes, y su territorio en la península se llamó al-Ándalus. En 1492, Isabel y Fernando tomaron Granada, y el 12 de octubre Cristóbal Colón llegó a una isla de América. Hoy el 12 de octubre es la Fiesta Nacional de España."
+     },
+     {
+       "type": "narration",
+-      "text": "También forman parte esencial de la Tarea 4 los Premios Princesa de Asturias (entregados en el Teatro Campoamor de Oviedo), el flamenco (con maestros como Paco de Lucía y Camarón de la Isla), el cine español premiado con los Goya y los Óscar (Luis Buñuel, José Luis Garci, Pedro Almodóvar, Alejandro Amenábar, Penélope Cruz y Javier Bardem), los premios Nobel científicos Santiago Ramón y Cajal y Severo Ochoa, y las fiestas populares como las Fallas de Valencia en marzo, los Sanfermines de Pamplona en julio o las doce uvas de Nochevieja."
++      "text": "En 1812, las Cortes de Cádiz aprobaron la primera Constitución de España, «la Pepa». En 1931 empezó la Segunda República, y su Constitución dio el voto a las mujeres. Las mujeres votaron por primera vez en unas elecciones generales en 1933. Si una mujer hubiera querido votar en 1930, no habría podido. La Guerra Civil empezó en 1936 y terminó en 1939. Después, el general Franco gobernó como dictador hasta su muerte, en 1975."
+     },
+     {
+       "type": "narration",
+-      "text": "Por último, las cinco preguntas de la Tarea 5 comprueban que el futuro ciudadano conoce perfectamente cómo desenvolverse en España: sabe que al llegar a un municipio debe empadronarse en el Ayuntamiento; que el DNI es obligatorio desde los 14 años y lo expide la Policía Nacional; que la sanidad pública se recibe con la Tarjeta Sanitaria en el centro de salud y las farmacias tienen una cruz verde; que la enseñanza obligatoria y gratuita comprende Primaria y la ESO desde los 6 hasta los 16 años; y que la edad mínima para trabajar es de 16 años."
++      "text": "Al final de la Transición, los españoles aprobaron la Constitución en 1978. En 1986 España entró en la Comunidad Europea, hoy la Unión Europea, y desde 2002 usa el euro. La sociedad también ha cambiado mucho. El divorcio es legal desde 1981, y el matrimonio entre personas del mismo sexo, desde 2005. Si una pareja hubiera querido divorciarse en 1975, no habría podido."
+     },
+     {
+       "type": "narration",
+-      "text": "Con el dominio de estas treinta y seis unidades, el candidato no solo cuenta con todas las herramientas para superar con holgura las 25 preguntas del examen CCSE del Instituto Cervantes y obtener su calificación de APTO, sino también con un conocimiento profundo, humano y vivo de la España democrática que hoy es su hogar."
++      "text": "En la cultura, Miguel de Cervantes publicó la primera parte del Quijote en 1605, y muchos críticos lo consideran la primera novela moderna. Cada 23 de abril se celebra el Día del Libro, una fecha relacionada con la muerte de Cervantes. En la vida diaria, la sanidad pública es universal. Para usarla, cada persona necesita la tarjeta sanitaria. En una emergencia hay que llamar al 112, y la llamada es gratis."
+     }
+   ],
+   "narration": {
+-    "durationSeconds": 183.5,
++    "durationSeconds": 135.4,
+     "pacing": {
+       "speedMultiplier": 1.0,
+       "rate_str": "+0%",
+@@ -57,7 +57,7 @@
+       {
+         "paraIndex": 0,
+         "startTime": 0.0,
+-        "endTime": 23.9,
++        "endTime": 19.9,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -65,8 +65,8 @@
+       },
+       {
+         "paraIndex": 1,
+-        "startTime": 23.9,
+-        "endTime": 81.0,
++        "startTime": 19.9,
++        "endTime": 49.3,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -74,8 +74,8 @@
+       },
+       {
+         "paraIndex": 2,
+-        "startTime": 81.0,
+-        "endTime": 119.2,
++        "startTime": 49.3,
++        "endTime": 79.9,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -83,8 +83,8 @@
+       },
+       {
+         "paraIndex": 3,
+-        "startTime": 119.2,
+-        "endTime": 160.4,
++        "startTime": 79.9,
++        "endTime": 106.0,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -92,8 +92,8 @@
+       },
+       {
+         "paraIndex": 4,
+-        "startTime": 160.4,
+-        "endTime": 183.5,
++        "startTime": 106.0,
++        "endTime": 135.4,
+         "speaker": "Narrator",
+         "lang": "es",
+         "cues": [],
+@@ -103,57 +103,57 @@
+     "pedagogical": {
+       "keyVocabulary": [
+         {
+-          "lemma": "el Premio Cervantes",
++          "lemma": "la Guerra Civil",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "Cervantes Prize (highest award in Spanish-language literature, presented on April 23)"
++          "gloss": "the (Spanish) Civil War"
+         },
+         {
+-          "lemma": "los Premios Princesa de Asturias",
++          "lemma": "el divorcio",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "Princess of Asturias Awards (presented annually in Oviedo)"
++          "gloss": "divorce"
+         },
+         {
+-          "lemma": "el Museo Nacional del Prado",
++          "lemma": "la tarjeta sanitaria",
+           "pos": "noun",
+           "cefr": "B1",
+-          "gloss": "Prado National Museum (Madrid; houses Velázquez and Goya)"
++          "gloss": "health card"
+         }
+       ],
+       "targetGrammar": [
+-        "sintesis-integradora-cultura-sociedad-espanola"
++        "pluscuamperfecto-subjuntivo-si"
+       ],
+       "comprehensionQuestions": [
+         {
+-          "question": "¿En qué museo de Madrid se conserva el cuadro «Las meninas» de Diego Velázquez y en cuál se exhibe el «Guernica» de Pablo Picasso?",
++          "question": "When did women first vote in a general election, according to the text?",
+           "options": [
+-            "Ambos cuadros están en el Museo Guggenheim de Bilbao",
+-            "Están en la Sagrada Familia de Barcelona",
+-            "Están en el Teatro Romano de Mérida",
+-            "«Las meninas» de Velázquez está en el Museo Nacional del Prado y el «Guernica» de Picasso está en el Museo Reina Sofía"
++            "En 1933.",
++            "En 1931.",
++            "En 1936."
+           ],
+-          "correctIndex": 3
++          "correctIndex": 0,
++          "explanation": "The third paragraph says women voted for the first time in a general election in 1933."
+         },
+         {
+-          "question": "¿En qué ciudad se entregan cada otoño los prestigiosos Premios Princesa de Asturias y en qué universidad se entrega el Premio Cervantes cada 23 de abril?",
++          "question": "What is celebrated on 12 October, according to the text?",
+           "options": [
+-            "En Bruselas y en Estrasburgo",
+-            "En Vigo y en Badajoz",
+-            "Ambos premios se entregan en Cádiz",
+-            "Los Premios Princesa de Asturias se entregan en Oviedo (Teatro Campoamor) y el Premio Cervantes en la Universidad de Alcalá de Henares"
++            "La Fiesta Nacional de España.",
++            "El Día de la Constitución.",
++            "El Día del Libro."
+           ],
+-          "correctIndex": 3
++          "correctIndex": 0,
++          "explanation": "The second paragraph says 12 October is the National Day of Spain."
+         },
+         {
+-          "question": "Repaso global de edades legales en España para el examen CCSE: ¿a qué edad es obligatorio el DNI, entre qué edades es obligatoria la enseñanza básica (Primaria y ESO), a qué edad se puede empezar a trabajar y a qué edad se alcanza la mayoría de edad (para votar, conducir coches y comprar tabaco o alcohol)?",
++          "question": "Since when has divorce been legal in Spain, according to the text?",
+           "options": [
+-            "DNI a los 18 y mayoría de edad a los 14",
+-            "DNI obligatorio: 14 años; enseñanza obligatoria: de 6 a 16 años; edad mínima laboral: 16 años; mayoría de edad: 18 años",
+-            "Todo a los 21 años",
+-            "Todo a los 12 años"
++            "Desde 1981.",
++            "Desde 1975.",
++            "Desde 2005."
+           ],
+-          "correctIndex": 1
++          "correctIndex": 0,
++          "explanation": "The fourth paragraph says divorce has been legal since 1981."
+         }
+       ]
+     }
+diff --git a/content/es-es/vocabulary/b1/b1-simulacro-01-voc.json b/content/es-es/vocabulary/b1/b1-simulacro-01-voc.json
+index a232a2b3..aba18f76 100644
+--- a/content/es-es/vocabulary/b1/b1-simulacro-01-voc.json
++++ b/content/es-es/vocabulary/b1/b1-simulacro-01-voc.json
+@@ -1,48 +1,48 @@
+ {
+   "id": "vocab.b1.simulacro.01",
+   "lesson": "b1-simulacro-01",
+-  "title": "Estructura oficial del examen CCSE: 25 preguntas, 45 minutos y calificación APTO",
+-  "theme": "Simulacro General de Examen CCSE",
++  "title": "The CCSE test: who needs it and how to pass",
++  "theme": "The CCSE test: a review",
+   "words": [
+     {
+-      "lemma": "la prueba CCSE",
++      "lemma": "la convocatoria",
+       "pos": "noun",
+-      "translation": "Constitutional and Sociocultural Knowledge of Spain exam"
++      "translation": "sitting (of an exam)"
+     },
+     {
+-      "lemma": "la calificación de APTO",
++      "lemma": "el requisito",
+       "pos": "noun",
+-      "translation": "PASS grade (minimum 15 correct answers out of 25)"
++      "translation": "requirement"
+     },
+     {
+-      "lemma": "la convocatoria",
++      "lemma": "la tarea",
+       "pos": "noun",
+-      "translation": "official exam session (held every month except August and December)"
++      "translation": "task"
+     },
+     {
+-      "lemma": "el centro de examen acreditado",
+-      "pos": "noun",
+-      "translation": "accredited examination center (authorized by Instituto Cervantes)"
++      "lemma": "verdadero",
++      "pos": "adjective",
++      "translation": "true"
+     },
+     {
+-      "lemma": "la pregunta de selección múltiple",
+-      "pos": "noun",
+-      "translation": "multiple-choice question (3 options: A, B, C)"
++      "lemma": "falso",
++      "pos": "adjective",
++      "translation": "false"
+     },
+     {
+-      "lemma": "verdadero o falso",
+-      "pos": "noun",
+-      "translation": "true or false question (Task 2 of the CCSE exam)"
++      "lemma": "apto",
++      "pos": "adjective",
++      "translation": "pass (as a test result)"
+     },
+     {
+-      "lemma": "el manual de preparación",
+-      "pos": "noun",
+-      "translation": "official preparation manual (300 published questions)"
++      "lemma": "salvo",
++      "pos": "preposition",
++      "translation": "except"
+     },
+     {
+-      "lemma": "la dispensa de las pruebas",
++      "lemma": "la aplicación",
+       "pos": "noun",
+-      "translation": "official exemption / waiver from taking the exams (e.g. for ESO graduates in Spain or disabilities)"
++      "translation": "app"
+     }
+   ]
+ }
+diff --git a/content/es-es/vocabulary/b1/b1-simulacro-02-voc.json b/content/es-es/vocabulary/b1/b1-simulacro-02-voc.json
+index c463faca..fbb424ca 100644
+--- a/content/es-es/vocabulary/b1/b1-simulacro-02-voc.json
++++ b/content/es-es/vocabulary/b1/b1-simulacro-02-voc.json
+@@ -1,48 +1,43 @@
+ {
+   "id": "vocab.b1.simulacro.02",
+   "lesson": "b1-simulacro-02",
+-  "title": "Simulacro Tarea 1: Gobierno, legislación y participación ciudadana (10 preguntas del examen)",
+-  "theme": "Simulacro General de Examen CCSE",
++  "title": "Task 1: the Constitution, the Crown, the Cortes and the vote",
++  "theme": "The CCSE test: a review",
+   "words": [
+     {
+-      "lemma": "la Monarquía parlamentaria",
++      "lemma": "la monarquía parlamentaria",
+       "pos": "noun",
+-      "translation": "Parliamentary Monarchy (political form of the Spanish State, Art. 1.3 CE)"
++      "translation": "parliamentary monarchy"
+     },
+     {
+-      "lemma": "la soberanía nacional",
++      "lemma": "la soberanía",
+       "pos": "noun",
+-      "translation": "national sovereignty (resides in the Spanish people, Art. 1.2 CE)"
++      "translation": "sovereignty"
+     },
+     {
+-      "lemma": "las Cortes Generales",
++      "lemma": "la cámara",
+       "pos": "noun",
+-      "translation": "General Courts / Spanish Parliament (Congress of Deputies + Senate)"
++      "translation": "chamber (of parliament)"
+     },
+     {
+-      "lemma": "el Palacio de la Moncloa",
+-      "pos": "noun",
+-      "translation": "Moncloa Palace (official residence and office of the Prime Minister)"
+-    },
+-    {
+-      "lemma": "el Palacio de la Zarzuela",
+-      "pos": "noun",
+-      "translation": "Zarzuela Palace (residence of the King and Royal Family in Madrid)"
++      "lemma": "sancionar",
++      "pos": "verb",
++      "translation": "to give royal assent to (a law)"
+     },
+     {
+-      "lemma": "el Defensor del Pueblo",
++      "lemma": "la heredera",
+       "pos": "noun",
+-      "translation": "Ombudsman (High Commissioner of the Cortes Generales defending citizens' rights)"
++      "translation": "heir (a woman)"
+     },
+     {
+-      "lemma": "el Tribunal Constitucional",
++      "lemma": "la firma",
+       "pos": "noun",
+-      "translation": "Constitutional Court (12 members; supreme interpreter of the Constitution)"
++      "translation": "signature"
+     },
+     {
+-      "lemma": "el Boletín Oficial del Estado",
++      "lemma": "la iniciativa legislativa popular",
+       "pos": "noun",
+-      "translation": "Official State Gazette (BOE, where laws enter into force)"
++      "translation": "citizens' legislative initiative"
+     }
+   ]
+ }
+diff --git a/content/es-es/vocabulary/b1/b1-simulacro-03-voc.json b/content/es-es/vocabulary/b1/b1-simulacro-03-voc.json
+index ee313995..da47015c 100644
+--- a/content/es-es/vocabulary/b1/b1-simulacro-03-voc.json
++++ b/content/es-es/vocabulary/b1/b1-simulacro-03-voc.json
+@@ -1,48 +1,48 @@
+ {
+   "id": "vocab.b1.simulacro.03",
+   "lesson": "b1-simulacro-03",
+-  "title": "Simulacro Tarea 2: Derechos y deberes fundamentales (5 preguntas de Verdadero / Falso)",
+-  "theme": "Simulacro General de Examen CCSE",
++  "title": "Task 2: rights and duties",
++  "theme": "The CCSE test: a review",
+   "words": [
+     {
+-      "lemma": "la inviolabilidad del domicilio",
++      "lemma": "el deber",
+       "pos": "noun",
+-      "translation": "inviolability of the home (Art. 18.2 CE; requires consent or judicial warrant)"
++      "translation": "duty"
+     },
+     {
+-      "lemma": "el secreto de las comunicaciones",
++      "lemma": "la tortura",
+       "pos": "noun",
+-      "translation": "secrecy of communications (post, telephone, internet; Art. 18.3 CE)"
++      "translation": "torture"
+     },
+     {
+-      "lemma": "la detención preventiva",
+-      "pos": "noun",
+-      "translation": "preventive police detention (maximum 72 hours before going before a judge)"
++      "lemma": "abolido",
++      "pos": "adjective",
++      "translation": "abolished"
+     },
+     {
+-      "lemma": "la abolición de la pena de muerte",
+-      "pos": "noun",
+-      "translation": "abolition of the death penalty (Art. 15 CE)"
++      "lemma": "inviolable",
++      "pos": "adjective",
++      "translation": "inviolable"
+     },
+     {
+-      "lemma": "el Estado aconfesional",
+-      "pos": "noun",
+-      "translation": "non-denominational / secular state (no state religion, Art. 16.3 CE)"
++      "lemma": "aconfesional",
++      "pos": "adjective",
++      "translation": "with no official religion"
+     },
+     {
+-      "lemma": "el derecho de reunión",
++      "lemma": "la censura",
+       "pos": "noun",
+-      "translation": "right of peaceful assembly without weapons (Art. 21 CE)"
++      "translation": "censorship"
+     },
+     {
+-      "lemma": "el derecho a la huelga",
++      "lemma": "la huelga",
+       "pos": "noun",
+-      "translation": "right to strike for the defense of workers' interests (Art. 28.2 CE)"
++      "translation": "strike"
+     },
+     {
+-      "lemma": "la capacidad económica",
+-      "pos": "noun",
+-      "translation": "economic capacity (basis of Spain's progressive tax system, Art. 31 CE)"
++      "lemma": "empadronarse",
++      "pos": "verb",
++      "translation": "to register as a resident at the town hall"
+     }
+   ]
+ }
+diff --git a/content/es-es/vocabulary/b1/b1-simulacro-04-voc.json b/content/es-es/vocabulary/b1/b1-simulacro-04-voc.json
+index d1e0cee2..3dcc99b4 100644
+--- a/content/es-es/vocabulary/b1/b1-simulacro-04-voc.json
++++ b/content/es-es/vocabulary/b1/b1-simulacro-04-voc.json
+@@ -1,48 +1,38 @@
+ {
+   "id": "vocab.b1.simulacro.04",
+   "lesson": "b1-simulacro-04",
+-  "title": "Simulacro Tarea 3: Organización territorial y geografía física y política (2 preguntas)",
+-  "theme": "Simulacro General de Examen CCSE",
++  "title": "Task 3: regions, mountains and rivers",
++  "theme": "The CCSE test: a review",
+   "words": [
+     {
+-      "lemma": "el pico del Teide",
++      "lemma": "la frontera",
+       "pos": "noun",
+-      "translation": "Mount Teide (3,718 m volcano in Tenerife; highest peak in Spain)"
++      "translation": "border"
+     },
+     {
+-      "lemma": "el Mulhacén",
++      "lemma": "el archipiélago",
+       "pos": "noun",
+-      "translation": "Mount Mulhacén (3,479 m in Sierra Nevada, Granada; highest peak on the mainland)"
++      "translation": "archipelago, group of islands"
+     },
+     {
+-      "lemma": "el río Tajo",
++      "lemma": "la meseta",
+       "pos": "noun",
+-      "translation": "Tagus River (longest river on the Iberian Peninsula; flows through Toledo into the Atlantic)"
++      "translation": "plateau"
+     },
+     {
+-      "lemma": "el río Ebro",
++      "lemma": "el pico",
+       "pos": "noun",
+-      "translation": "Ebro River (highest-flow river in Spain; flows into the Mediterranean in Tarragona)"
++      "translation": "peak"
+     },
+     {
+-      "lemma": "los Pirineos",
++      "lemma": "el volcán",
+       "pos": "noun",
+-      "translation": "the Pyrenees mountain range (natural border with France and Andorra)"
++      "translation": "volcano"
+     },
+     {
+-      "lemma": "la Meseta Central",
+-      "pos": "noun",
+-      "translation": "the Central Plateau (divided by the Sistema Central into Submeseta Norte and Sur)"
+-    },
+-    {
+-      "lemma": "la comunidad uniprovincial",
+-      "pos": "noun",
+-      "translation": "single-province autonomous community (Asturias, Cantabria, La Rioja, Navarra, Madrid, Murcia, Baleares)"
+-    },
+-    {
+-      "lemma": "el Parque Nacional",
+-      "pos": "noun",
+-      "translation": "National Park (16 in Spain, such as Doñana, Picos de Europa, Teide, Timanfaya, Ordesa)"
++      "lemma": "desembocar",
++      "pos": "verb",
++      "translation": "to flow into (the sea)"
+     }
+   ]
+ }
+diff --git a/content/es-es/vocabulary/b1/b1-simulacro-05-voc.json b/content/es-es/vocabulary/b1/b1-simulacro-05-voc.json
+index 04736610..250e61bf 100644
+--- a/content/es-es/vocabulary/b1/b1-simulacro-05-voc.json
++++ b/content/es-es/vocabulary/b1/b1-simulacro-05-voc.json
+@@ -1,48 +1,48 @@
+ {
+   "id": "vocab.b1.simulacro.05",
+   "lesson": "b1-simulacro-05",
+-  "title": "Simulacro Tareas 4 y 5: Cultura, historia y vida cotidiana en España (8 preguntas finales)",
+-  "theme": "Simulacro General de Examen CCSE",
++  "title": "Tasks 4 and 5: history, culture and society",
++  "theme": "The CCSE test: a review",
+   "words": [
+     {
+-      "lemma": "el Premio Cervantes",
++      "lemma": "la Guerra Civil",
+       "pos": "noun",
+-      "translation": "Cervantes Prize (highest award in Spanish-language literature, presented on April 23)"
++      "translation": "the (Spanish) Civil War"
+     },
+     {
+-      "lemma": "los Premios Princesa de Asturias",
++      "lemma": "el dictador",
+       "pos": "noun",
+-      "translation": "Princess of Asturias Awards (presented annually in Oviedo)"
++      "translation": "dictator"
+     },
+     {
+-      "lemma": "el Museo Nacional del Prado",
++      "lemma": "el divorcio",
+       "pos": "noun",
+-      "translation": "Prado National Museum (Madrid; houses Velázquez and Goya)"
++      "translation": "divorce"
+     },
+     {
+-      "lemma": "el Museo Reina Sofía",
++      "lemma": "el matrimonio",
+       "pos": "noun",
+-      "translation": "Reina Sofía National Art Center Museum (Madrid; houses Picasso's Guernica)"
++      "translation": "marriage"
+     },
+     {
+-      "lemma": "los Premios Goya",
++      "lemma": "la novela",
+       "pos": "noun",
+-      "translation": "Goya Awards (annual awards of the Spanish Film Academy)"
++      "translation": "novel"
+     },
+     {
+-      "lemma": "Patrimonio de la Humanidad",
+-      "pos": "noun",
+-      "translation": "UNESCO World Heritage (Spain has over 50 World Heritage sites)"
++      "lemma": "moderno",
++      "pos": "adjective",
++      "translation": "modern"
+     },
+     {
+-      "lemma": "la integración sociocultural",
++      "lemma": "la emergencia",
+       "pos": "noun",
+-      "translation": "sociocultural integration (accredited via the CCSE exam)"
++      "translation": "emergency"
+     },
+     {
+-      "lemma": "la ciudadanía española",
++      "lemma": "la tarjeta sanitaria",
+       "pos": "noun",
+-      "translation": "Spanish citizenship"
++      "translation": "health card"
+     }
+   ]
+ }
