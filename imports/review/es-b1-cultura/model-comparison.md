@@ -59,3 +59,11 @@ token than Sonnet (both Opus agents ran into the 5-hour limit, as Sonnet agents 
 
 Both full Opus runs so far: ~93–97k a unit. Both agents caught an error in my notes (steel vs iron; PAU).
 
+## Batch 31–35 (Opus low)
+
+Both agents stopped at the usage limit, so their token counts are resumed runs only (A 243k for three
+units, B 216k for two). Own reviewer edits: A 5 (padrón/census, agency claim, *aunque*, two passives), B 3
+(Suárez, Iryo date, complaint copies), plus 4 unmet words seen only after merging the two agents' units.
+Over the track, the Opus agents needed fewer edits than Sonnet's and caught several errors in my notes;
+every Opus batch hit the 5-hour limit at least once.
+

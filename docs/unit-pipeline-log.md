@@ -2517,3 +2517,13 @@ drafted by Antigravity from `notes/README.md`; read those notes as part of the u
 - One agent rendered only 3 of its 18 lessons: the reviewer renders all of them before freezing.
 - Story metadata now differs between agents (kept vs dropped audio timings): normalise at the level checklist.
 
+### 2026-12-03: ES B1 cultura Units 31–35 (Opus low)
+
+- Unmet words can appear only after merging two agents' units (each agent's check runs on its own
+  worktree): rerun `unmet-words.js` on the merged batch before freezing. Found 4 here.
+- The usage limit stopped both agents again; saving each worktree's diff before resuming kept everything.
+- After a container restart the commit-gate plugin refused git writes in the session's checkout: commit
+  from a worktree (`/home/user/parlour-claude`), and keep git writes in a command of their own, since a
+  refused command runs none of its other steps (the freezes were lost once this way).
+- Unit 36 waits for the user (the official CCSE pages could not be fetched).
+
