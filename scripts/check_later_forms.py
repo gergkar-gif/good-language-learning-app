@@ -29,8 +29,8 @@ SKIP = ("english", "id", "teaches", "category", "type", "ref", "distractor_skill
 # skill -> surface patterns (lower-case text). Imperfect subjunctive form for "si" exclusion.
 IMPF = r"(?:\w+(?:aras?|aran|ieras?|ieran|ases?|asen|ieses?|iesen)|fuera|fueran|hubiera|hubieran)"
 PATTERNS = {
-    "si-clauses": [r"\bsi\b(?!\s+(?:\w+\s+){0,2}" + IMPF + r"\b)"],
-    "hypothetical-structures": [r"\bsi\s+(?:\w+\s+){0,2}" + IMPF + r"\b"],
+    "si-clauses": [r"\bsi\b(?!\s+(?:\w+\s+){0,3}" + IMPF + r"\b)(?!\s*\+)"],
+    "hypothetical-structures": [r"\bsi\s+(?:\w+\s+){0,3}" + IMPF + r"\b"],
     "dejar-de-infinitivo": [r"\bdej\w*\s+de\s+\w+(?:ar|er|ir)\b"],
     "relative-clauses": [r"(?<!¿)\bquien(?:es)?\b"],
     "relativo-posesivo-cuyo": [r"\bcuy[oa]s?\b"],

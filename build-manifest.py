@@ -190,8 +190,8 @@ def load_unit_table(lang, level_id):
 HIDDEN_TRACKS = {
     # ES C1 core was hidden while it was written (2026-11-18) and shown once the
     # level checklist and the C1 level test were done (2026-11-24).
-    "es-es": {"b1": {"cultura"}},
-    "es-latam": {"b1": {"latam"}, "b2": {"latam"}},
+    # The culture tracks (es-es `cultura` B1, es-latam `latam` B1 and B2) were hidden until all three
+    # were read; all three are done and were shown on 2026-12-03 (user).
 }
 
 

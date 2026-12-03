@@ -2538,3 +2538,13 @@ drafted by Antigravity from `notes/README.md`; read those notes as part of the u
 - After the commit-gate started refusing git writes in the session's checkout, the walk must serve the worktree:
   `python scripts/dev-server.py 8132` from the worktree and `walk_lessons.js --base http://127.0.0.1:8132`.
 
+### 2026-12-03: ES B1 cultura level checklist; the culture tracks shown
+
+- **A track-wide unmet run found about 30 words the batch runs had passed** (each first listed in a
+  later unit). Run `unmet-words.js --with-hidden` over every stem of the track at the checklist, not only
+  per batch; the reason the batch runs missed them is not established.
+- Lesson stories on a rewritten track: keep only `id`, `title`, `paragraphs`, `level` and
+  `narration.pedagogical` (the latam shape); agents otherwise leave stale audio timings and summaries.
+  Rebuild the combined readings' `summary` from the lesson titles after a rewrite.
+- `HIDDEN_TRACKS` is empty since 2026-12-03 (user): all culture tracks read and shown.
+
