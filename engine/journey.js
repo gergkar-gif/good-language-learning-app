@@ -493,10 +493,11 @@ const Journey = (function () {
             ${googleSection}
             <div class="jr-account-login">
                 <input type="email" id="jr-account-email-input" class="dk-editor-input"
-                    placeholder="you@example.com" value="${esc(rememberedEmail)}" maxlength="254">
+                    placeholder="you@example.com" value="${esc(rememberedEmail)}" maxlength="254" aria-label="Email address" autocomplete="email">
                 <button class="dk-secondary" data-sync-request-link="1">Send me a login link</button>
             </div>
-            <p class="jr-account-status" id="jr-account-status"></p>
+            <p class="jr-account-status" id="jr-account-status" role="status"></p>
+            <p class="jr-account-legal">Accounts are for ages 16 and over. Signing in means you accept the <a href="terms.html">Terms</a> and the <a href="privacy.html">Privacy Policy</a>.</p>
         `;
         return card('Account', loggedIn ? 'Synced across devices' : 'Not signed in', body);
     }
@@ -925,7 +926,7 @@ const Journey = (function () {
                 'Friends and weekly board',
                 'Optional · Friends only',
                 `${inviteHint}
-                 <p class="soc-note">Choose a display name to get a private friend code, compare weekly consistency (capped at 120 XP/day), and share weekly Friend Quests. Your email is never shown.</p>
+                 <p class="soc-note">Choose a display name to get a private friend code, compare weekly consistency (capped at 120 XP/day), and share weekly Friend Quests. Your email is never shown. For ages 16 and over.</p>
                  <div class="soc-inline-row">
                      <input type="text" id="soc-optin-name-input" class="dk-editor-input"
                          value="${esc(defaultName)}" placeholder="Your display name" maxlength="24" aria-label="Display name">

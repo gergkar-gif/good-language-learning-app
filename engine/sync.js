@@ -210,10 +210,11 @@ const Sync = (function () {
                     ${googleSection}
                     <div class="jr-account-login">
                         <input type="email" id="sync-prompt-email-input" class="dk-editor-input"
-                            placeholder="you@example.com" maxlength="254">
+                            placeholder="you@example.com" maxlength="254" aria-label="Email address" autocomplete="email">
                         <button class="dk-secondary" data-sync-prompt-send="1">Send me a link</button>
                     </div>
-                    <p class="jr-account-status" id="sync-prompt-status"></p>
+                    <p class="jr-account-status" id="sync-prompt-status" role="status"></p>
+                    <p class="jr-account-legal">Accounts are for ages 16 and over. Signing in means you accept the <a href="terms.html">Terms</a> and the <a href="privacy.html">Privacy Policy</a>.</p>
                     <button class="jr-account-logout" data-sync-prompt-close="1">${esc(cancelLabel)}</button>
                 </div>
             </div>

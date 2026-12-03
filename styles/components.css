@@ -3660,6 +3660,13 @@
 .jr-milestones.hidden { display: none; }
 
 /* ---- Journey: Account (step 7, cloud backup/restore) ---- */
+.jr-account-legal {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+.jr-account-legal a { color: inherit; text-decoration: underline; }
+
 .jr-account-blurb {
   font-size: 14px;
   color: var(--muted);
