@@ -36,10 +36,15 @@
 <body>
     <a class="back-link" href="index.html">&larr; Back to Parlour</a>
     <h1>Privacy Policy</h1>
-    <p>Parlour is a personal language-learning app. This page explains what
-    data it collects and why. It's a small, independently run project, not
-    a company — so this policy is short and factual rather than legal
-    boilerplate.</p>
+    <p>Parlour is a language-learning app run by one person, not a company.
+    This page explains what data it collects, why, how long it is kept and
+    what you can ask for. It is meant to be short and factual rather than
+    legal boilerplate.</p>
+
+    <h2>Who is responsible for your data</h2>
+    <p>The person who runs Parlour is the data controller for everything
+    described here. You can reach them at
+    <a href="mailto:gergkar@gmail.com">gergkar@gmail.com</a>.</p>
 
     <h2>Account and cloud sync (optional)</h2>
     <p>Signing in is optional and only needed if you want to back up your
@@ -65,9 +70,9 @@
     stored locally in your browser.</p>
 
     <h2>Bot protection (Cloudflare Turnstile)</h2>
-    <p>Requesting an email login link is protected by
+    <p>Requesting an email login link and sending a bug report are protected by
     <a href="https://www.cloudflare.com/products/turnstile/" target="_blank" rel="noopener">Cloudflare Turnstile</a>,
-    loaded only when you open sign-in, to prevent automated abuse. Turnstile
+    loaded only when you sign in or send a report, to prevent automated abuse. Turnstile
     runs in your browser and shares certain signals (such as your IP address
     and browser characteristics) with Cloudflare to assess whether a request is
     coming from a bot. See Cloudflare's
@@ -78,9 +83,13 @@
     <p>Spoken audio for lessons, stories, and exercises is generated using
     <a href="https://cloud.google.com/text-to-speech" target="_blank" rel="noopener">Google Cloud Text-to-Speech</a>,
     called via our own Cloudflare Worker. The text sent for synthesis is app
-    content (words, sentences, story text) — never your email address or
+    content (words, sentences, story text), never your email address or
     personal information. Generated audio is cached locally in your browser so
     the same text isn't re-synthesized every time.</p>
+    <p>To stop any one visitor using up the day's audio budget, the Worker
+    counts how much new audio each connection asks for per day. The count is
+    stored under a one-way, salted hash of your IP address and the date, never
+    the address itself, and is deleted after two days.</p>
 
     <h2>AI feedback, transcription, and word lookup</h2>
     <p>Three optional study features use
@@ -116,6 +125,57 @@
     does not sell or share your data with anyone beyond the service
     providers named above, which exist solely to run those features.</p>
 
+    <h2>Why we use your data</h2>
+    <ul>
+        <li><strong>Account, sync, My Texts and account deletion:</strong> to
+        provide the service you asked for when you signed in.</li>
+        <li><strong>Friends and weekly board:</strong> because you turned it on;
+        you can turn it off at any time.</li>
+        <li><strong>AI feedback, transcription and word lookup:</strong> to
+        provide the feature you are using at that moment.</li>
+        <li><strong>Bug reports:</strong> because you chose to send one.</li>
+        <li><strong>Bot protection, sign-in limits and the audio budget:</strong>
+        our legitimate interest in keeping a free service from being abused and
+        its running costs under control.</li>
+    </ul>
+
+    <h2>How long we keep it</h2>
+    <ul>
+        <li><strong>Your account</strong> (email address, synced progress,
+        My Texts books, social profile, friends, weekly stats, Friend Quests):
+        until you delete your account.</li>
+        <li><strong>Login link records</strong> (a hash of the link and the email
+        it was sent to): about one day, then deleted automatically.</li>
+        <li><strong>Your sign-in on a device:</strong> up to a year, or until you
+        sign out.</li>
+        <li><strong>Audio budget counters:</strong> two days.</li>
+        <li><strong>Bug reports:</strong> public on GitHub until removed. Email us
+        to have one removed.</li>
+    </ul>
+    <p>Data stored only in your browser stays there until you clear the site's
+    data.</p>
+
+    <h2>Where it is processed</h2>
+    <p>Cloudflare, Google, Resend and GitHub are based in the United States, so
+    data sent to them may be processed outside the UK and the EEA. They process
+    it under their own data processing terms, which cover international
+    transfers.</p>
+
+    <h2>Your rights</h2>
+    <p>You can ask for a copy of the data held about you, ask for it to be
+    corrected or deleted, ask for its use to be restricted, or object to its
+    use. Email <a href="mailto:gergkar@gmail.com">gergkar@gmail.com</a> from
+    your account's email address; you will get an answer within one month.
+    You can delete your account yourself at any time (below). If you are
+    unhappy with how your data is handled, you can complain to the UK
+    Information Commissioner's Office
+    (<a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">ico.org.uk</a>)
+    or, in the EU, to your country's data protection authority.</p>
+
+    <h2>Children</h2>
+    <p>Parlour is made for adult learners. If you are under 13, please don't
+    create an account.</p>
+
     <h2 id="delete-account">Deleting your account and data</h2>
     <p>You can delete your cloud account and all server-stored data at any time:</p>
     <ul>
@@ -127,6 +187,6 @@
     <p>If you have questions about this policy or want your data deleted,
     contact <a href="mailto:gergkar@gmail.com">gergkar@gmail.com</a>.</p>
 
-    <footer>Last updated 2026-11-26.</footer>
+    <footer>Last updated 2026-12-03. See also the <a href="terms.html">Terms of use</a>.</footer>
 </body>
 </html>

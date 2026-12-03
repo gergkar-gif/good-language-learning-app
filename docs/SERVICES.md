@@ -299,7 +299,7 @@ listen back. Requests are origin-gated (`403` on unknown origins) and capped at 
 **Guardrails.**
 - Rejects `POST` requests from disallowed `Origin` headers (`403`).
 - Rejects texts longer than 3,000 characters (`400`, `TEXT_TOO_LONG`).
-- Enforces an R2-backed daily cap on uncached synthesis (`TTS_DAILY_CHAR_CAP`, default `30000` chars/day; `429`, `DAILY_CAP`). Each connection also gets its own daily share of uncached synthesis (`TTS_PER_IP_DAILY_CHAR_CAP`, default `8000` chars/day; `429`, `IP_DAILY_CAP`), so one client can't spend the whole day's budget; the counter key is a hash of the IP salted with the day (`_meta/ip/<day>/`), never the address. R2 cache hits remain unlimited. The client falls back to the device voice on either `429`.
+- Enforces an R2-backed daily cap on uncached synthesis (`TTS_DAILY_CHAR_CAP`, default `30000` chars/day; `429`, `DAILY_CAP`). Each connection also gets its own daily share of uncached synthesis (`TTS_PER_IP_DAILY_CHAR_CAP`, default `8000` chars/day; `429`, `IP_DAILY_CAP`), so one client can't spend the whole day's budget; the counter key is a hash of the IP, the day and the secret `TTS_IP_SALT` (`_meta/ip/<day>/`), never the address. **Before going public:** set `TTS_IP_SALT` (any long random string, encrypted) and add an R2 lifecycle rule on the bucket that deletes objects with prefix `_meta/ip/` after 2 days; `privacy.html` promises both. R2 cache hits remain unlimited. The client falls back to the device voice on either `429`.
 - `GET /health` reports `hasApiKey`, `hasR2Cache`, and `dailyCharCap`.
 
 ---

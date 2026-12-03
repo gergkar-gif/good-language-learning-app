@@ -217,6 +217,13 @@ async function handleRequestLink(request, env, cors) {
         return json({ error: 'Too many requests — try again later' }, 429, cors);
     }
 
+    // Retention: a login link's row (with the email it was sent to) is only
+    // needed for the hourly and daily caps above, so rows past that window
+    // are dropped here. Without this, the email of anyone who asked for a
+    // link but never signed in stayed in D1 for good (privacy.html).
+    await env.DB.prepare('DELETE FROM magic_links WHERE expires_at < ?')
+        .bind(Date.now() - 24 * 60 * 60 * 1000).run();
+
     const rawToken = randomToken();
     const tokenHash = await sha256Hex(rawToken);
     const expiresAt = Date.now() + TOKEN_TTL_MS;

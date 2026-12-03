@@ -76,6 +76,14 @@ Completed work is archived out to `ACHIEVED.md`.
     - **Engine**: the diagnostic and the level tests share `readingScores[level]` (a 2/2 here blocks a later 7/8; nothing reads the key yet); "Quit" discards answers without asking; a retake sends the `diag:` evidence again.
     - **Checks**: `tests/drills/test-diagnostic-test.js` still tests a copy of the placement logic; `validate-content.py` skips `diagnostic-test.json`; the diagnostic tests are not run in CI.
 
+157. **Public launch for strangers, then Google Play, then the App Store (order set by the user 2026-12-03).** Every unit of every course-level is frozen; what stands between that and strangers is below. Done so far (per-IP TTS cap, Turnstile on bug reports, login-link pruning, privacy policy gaps, terms page): ACHIEVED.md 157. Earlier Play prep (icons, Back navigation, account deletion, placeholder `assetlinks.json`): ACHIEVED.md "Google Play prep". Open, in order:
+    - **Deploy (user, outside git):** re-paste `tts-worker.js`, `bug-report-proxy.js` and `sync-worker.js` in the Cloudflare dashboard; on the TTS worker set the secret `TTS_IP_SALT` and add an R2 lifecycle rule deleting `_meta/ip/` after 2 days (`privacy.html` promises both); add `TURNSTILE_SECRET_KEY` (the sign-in widget's secret) to the bug-report worker. `GET /health` on each shows the new flags (`perIpDailyCharCap`, `turnstileEnabled`).
+    - **Policy decisions (user):** whether to name the data controller in `privacy.html` (it now says "the person who runs Parlour"); a project contact address instead of the personal Gmail on both pages; the under-13 line; check that Cloudflare, Google, Resend and GitHub's data processing terms cover transfers as the policy says (not verified by Claude); no governing-law clause was written because the jurisdiction isn't recorded.
+    - **Content:** native spot-check and live audio check of Spanish B1, B2 and C1 (done for gate 1 and HU B1–C1, item 153).
+    - **Decisions:** an accessibility standard (`PRODUCT.md` says none); a monthly running-cost ceiling (Google TTS, Workers AI quota shared by grading and mobile transcription, Resend); item 155's engine leftovers.
+    - **Google Play:** TWA signing and the real `.well-known/assetlinks.json`; the Data safety form; new personal developer accounts need a closed test (about 12 testers for 14 days, from memory: support.google.com was unreachable from the session, check it).
+    - **App Store (last):** guideline 4.2 rejects a "repackaged website", so plan a Capacitor-style build with bundled content and some native behaviour; check whether Sign in with Google triggers 4.8 (Sign in with Apple or an equivalent); magic links need universal links to open the app; browser speech recognition in WKWebView needs checking (the cloud transcription path may have to cover iOS); a Mac or cloud build and the yearly developer fee.
+
 ---
 
 ## 2. Future Feature Ideas

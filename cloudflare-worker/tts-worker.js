@@ -124,10 +124,13 @@ async function cacheKey(languageCode, voiceName, speakingRate, pitch, text) {
 }
 
 // Daily per-connection counters live under _meta/ip/<day>/ and hold a hash
-// of the IP salted with the day, never the address itself, so the bucket
-// stores no personal data and yesterday's keys can't be linked to today's.
-async function ipCounterKey(ip, day) {
-    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(day + '::' + ip));
+// of the IP mixed with the day, never the address itself, so yesterday's
+// keys can't be linked to today's. IPv4 is small enough to brute-force a
+// plain hash, so set the secret TTS_IP_SALT to make it one-way in practice,
+// and give the bucket a lifecycle rule deleting _meta/ip/ after 2 days
+// (docs/SERVICES.md); the privacy policy describes both.
+async function ipCounterKey(ip, day, salt) {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(day + '::' + (salt || '') + '::' + ip));
     const hex = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
     return `_meta/ip/${day}/${hex.slice(0, 32)}.json`;
 }
@@ -325,7 +328,7 @@ export default {
             const cap = parseInt(env && env.TTS_DAILY_CHAR_CAP, 10) || DEFAULT_DAILY_CHAR_CAP;
             const ipCap = parseInt(env && env.TTS_PER_IP_DAILY_CHAR_CAP, 10) || DEFAULT_PER_IP_DAILY_CHAR_CAP;
             const capKey = '_meta/daily-cap-' + day + '.json';
-            const ipKey = await ipCounterKey(request.headers.get('CF-Connecting-IP') || 'unknown', day);
+            const ipKey = await ipCounterKey(request.headers.get('CF-Connecting-IP') || 'unknown', day, env && env.TTS_IP_SALT);
             const used = await readCounter(r2, capKey);
             const ipUsed = await readCounter(r2, ipKey);
 

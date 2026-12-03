@@ -117,7 +117,21 @@ function makeMockR2() {
     assert.strictEqual(ttsCachedHit.status, 200);
     assert.strictEqual((await ttsCachedHit.json()).cached, true);
     assert.strictEqual(googleTtsCalls, 1);
-    console.log('[PASS] TTS worker origin, length, and R2 daily cap verified.');
+
+    // Per-connection share: one IP can't spend the global budget.
+    const ipEnv = { GOOGLE_TTS_API_KEY: 'test-key', TTS_CACHE: makeMockR2(), TTS_DAILY_CHAR_CAP: '1000', TTS_PER_IP_DAILY_CHAR_CAP: '30', TTS_IP_SALT: 'salt' };
+    const ipReq = (text, ip) => ttsWorker.fetch(makeReq('POST', 'https://tts.test/synthesize', {
+        headers: { 'cf-connecting-ip': ip }, body: { text, lang: 'es' }
+    }), ipEnv);
+    assert.strictEqual((await ipReq('Primera frase larga.', '198.51.100.1')).status, 200);
+    const ipBlocked = await ipReq('Segunda frase larga.', '198.51.100.1');
+    assert.strictEqual(ipBlocked.status, 429);
+    assert.strictEqual((await ipBlocked.json()).code, 'IP_DAILY_CAP');
+    assert.strictEqual((await ipReq('Segunda frase larga.', '198.51.100.2')).status, 200);
+    const ipKeys = [...ipEnv.TTS_CACHE.store.keys()].filter(k => k.startsWith('_meta/ip/'));
+    assert.strictEqual(ipKeys.length, 2);
+    assert(ipKeys.every(k => !k.includes('198.51.100')), 'IP counter keys must not contain the address');
+    console.log('[PASS] TTS worker origin, length, R2 daily cap and per-IP cap verified.');
 
     console.log('--- 2. Grader Worker Hardening ---');
     const graderAiCalls = [];
@@ -189,7 +203,29 @@ function makeMockR2() {
     }), bugEnv);
     assert.strictEqual(bugRateLimited.status, 429);
     assert.strictEqual(ghCalls, 5);
-    console.log('[PASS] Bug report worker health, origin, and rate limit verified.');
+
+    // Turnstile: required once TURNSTILE_SECRET_KEY is set.
+    let siteverifyCalls = 0;
+    const tsWorker = loadWorker('cloudflare-worker/bug-report-proxy.js', {
+        fetch: async (url, opts) => {
+            if (String(url).includes('siteverify')) {
+                siteverifyCalls++;
+                return { ok: true, json: async () => ({ success: opts.body.includes('response=good') }) };
+            }
+            ghCalls++;
+            return { ok: true, status: 201, text: async () => '' };
+        }
+    });
+    const tsEnv = { GITHUB_TOKEN: 'ghp_test', TURNSTILE_SECRET_KEY: 'secret' };
+    const tsReq = (token, ip) => tsWorker.fetch(makeReq('POST', 'https://bug.test/', {
+        headers: { 'cf-connecting-ip': ip }, body: { title: 'T', body: 'B', turnstileToken: token }
+    }), tsEnv);
+    assert.strictEqual((await tsReq(null, '203.0.113.20')).status, 403);
+    assert.strictEqual((await tsReq('bad', '203.0.113.21')).status, 403);
+    assert.strictEqual((await tsReq('good', '203.0.113.22')).status, 200);
+    assert.strictEqual(siteverifyCalls, 2);
+    assert.strictEqual(ghCalls, 6);
+    console.log('[PASS] Bug report worker health, origin, rate limit and Turnstile verified.');
 
     console.log('--- 4. Sync Worker Hardening ---');
     const syncSqlCalls = [];
