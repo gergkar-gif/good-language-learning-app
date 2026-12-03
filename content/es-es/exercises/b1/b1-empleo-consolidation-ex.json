@@ -5,113 +5,124 @@
       "id": "b1-empleo-consolidation.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es la edad mínima legal para poder trabajar en España (con autorización de los padres o tutores si aún no se es mayor de edad)?",
+      "question": "Which public body pays unemployment benefit, according to the unit's texts?",
       "options": [
-        "16 años",
-        "12 años",
-        "14 años",
-        "21 años"
+        "El SEPE.",
+        "El INSS.",
+        "La Inspección de Trabajo."
       ],
       "correct": 0
     },
     {
       "id": "b1-empleo-consolidation.ex02",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama el recibo mensual oficial donde se detallan el sueldo bruto, las cotizaciones a la Seguridad Social, las retenciones de IRPF y el sueldo neto de un trabajador?",
+      "category": "grammar",
+      "question": "Seasonal work is the work in which the worker only works part of the year. Which sentence says this?",
       "options": [
-        "La nómina",
-        "La factura de la luz",
-        "El certificado de empadronamiento",
-        "La letra del tesoro"
+        "Es un trabajo en el que solo trabajas una parte del año.",
+        "Es un trabajo en la que solo trabajas una parte del año.",
+        "Es un trabajo el que solo trabajas una parte del año."
       ],
       "correct": 0,
       "teaches": [
-        "b1-labour-market-social-security-vocab"
+        "relativas-preposicion-el-que"
       ]
     },
     {
       "id": "b1-empleo-consolidation.ex03",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama en España a la persona que realiza una actividad económica o profesional de forma habitual, personal y directa por cuenta propia, sin estar sujeta a un contrato de trabajo con un jefe?",
-      "options": [
-        "Trabajador autónomo (o por cuenta propia)",
-        "Funcionario interino",
-        "Pensionista pasivo",
-        "Trabajador por cuenta ajena"
-      ],
-      "correct": 0,
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "En la nómina se ___ el IRPF del salario bruto.",
+      "answer": "descuenta",
+      "english": "On the payslip, income tax is deducted from the gross salary.",
+      "hint": "descontar",
       "teaches": [
-        "b1-labour-market-social-security-vocab"
+        "pasiva-refleja"
       ]
     },
     {
       "id": "b1-empleo-consolidation.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué organismo público gestiona en España las prestaciones por desempleo (el «paro») y la orientación laboral a nivel estatal?",
+      "category": "grammar",
+      "question": "Although she works for herself, she pays a monthly fee to the Social Security. Which sentence says this?",
       "options": [
-        "El Servicio Público de Empleo Estatal (SEPE)",
-        "La Dirección General de Tráfico (DGT)",
-        "El Instituto Geográfico Nacional (IGN)",
-        "La Agencia Estatal de Meteorología (AEMET)"
+        "Aunque trabaja por cuenta propia, paga una cuota a la Seguridad Social.",
+        "Por eso trabaja por cuenta propia, paga una cuota a la Seguridad Social.",
+        "Además trabaja por cuenta propia, paga una cuota a la Seguridad Social."
       ],
-      "correct": 0
-    },
-    {
-      "id": "b1-empleo-consolidation.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Quién tiene la obligación legal de proporcionar gratuitamente a los trabajadores los Equipos de Protección Individual (casco, guantes, botas de seguridad) necesarios para su trabajo?",
-      "options": [
-        "La empresa o el empresario que los contrata",
-        "El propio trabajador pagándolo de su sueldo neto",
-        "El ayuntamiento de la localidad",
-        "La Cruz Roja Española"
-      ],
-      "correct": 0
-    },
-    {
-      "id": "b1-empleo-consolidation.ex06",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La edad mínima legal para trabajar en España es de ___ años.",
-      "answer": "16",
-      "english": "The minimum legal age to work in Spain is [number] years.",
+      "correct": 0,
       "teaches": [
-        "b1-labour-market-social-security-vocab"
+        "contrast-concession-connectors"
       ]
     },
     {
+      "id": "b1-empleo-consolidation.ex05",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué pasa si una persona ha cotizado 38 años y 6 meses?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Desde 2027, si ha cotizado tanto, podrá jubilarse a los 65.",
+        "Desde 2027, si habrá cotizado tanto, podrá jubilarse a los 65.",
+        "Desde 2027, si habría cotizado tanto, podrá jubilarse a los 65."
+      ],
+      "correct": 0,
+      "teaches": [
+        "si-clauses"
+      ]
+    },
+    {
+      "id": "b1-empleo-consolidation.ex06",
+      "type": "multiple-choice",
+      "category": "grammar",
+      "question": "The representatives ask the company to improve safety. Which sentence says this?",
+      "options": [
+        "Los representantes piden que la empresa mejore la seguridad.",
+        "Los representantes piden que la empresa mejora la seguridad.",
+        "Los representantes piden que la empresa mejorar la seguridad."
+      ],
+      "correct": 0,
+      "teaches": [
+        "subjunctive-influence"
+      ],
+      "distractor_skills": {
+        "1": "present-tense"
+      }
+    },
+    {
       "id": "b1-empleo-consolidation.ex07",
-      "type": "sentence-builder",
+      "type": "matching",
       "category": "vocabulary",
-      "tiles": [
-        "La",
-        "empresa",
-        "y",
-        "el",
-        "trabajador",
-        "cotizan",
-        "a",
-        "la",
-        "Seguridad",
-        "Social."
+      "pairs": [
+        [
+          "el contrato indefinido",
+          "permanent contract"
+        ],
+        [
+          "la nómina",
+          "payslip"
+        ],
+        [
+          "por cuenta propia",
+          "self-employed"
+        ],
+        [
+          "jubilarse",
+          "to retire"
+        ],
+        [
+          "la formación",
+          "training"
+        ]
       ],
-      "solution": [
-        "La",
-        "empresa",
-        "y",
-        "el",
-        "trabajador",
-        "cotizan",
-        "a",
-        "la",
-        "Seguridad",
-        "Social."
-      ],
-      "english": "The company and the worker contribute to Social Security.",
       "teaches": [
         "b1-labour-market-social-security-vocab"
       ]
@@ -120,8 +131,8 @@
       "id": "b1-empleo-consolidation.ex08",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Las pequeñas y medianas empresas y los autónomos crean la mayor parte del empleo en España.",
-      "english": "Small and medium-sized enterprises and self-employed workers create most of the jobs in Spain.",
+      "sentence": "El autónomo paga una cuota que depende de sus ingresos.",
+      "english": "The self-employed worker pays a monthly fee that depends on their income.",
       "teaches": [
         "b1-labour-market-social-security-vocab"
       ]

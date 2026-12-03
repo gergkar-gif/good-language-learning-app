@@ -5,12 +5,11 @@
       "id": "b1-documentacion-03.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿De qué ministerio del Gobierno de España depende el Registro Civil?",
+      "question": "How much does it cost to register in the Registro Civil, according to the text?",
       "options": [
-        "Del Ministerio de Justicia",
-        "Del Ministerio de Agricultura, Pesca y Alimentación",
-        "Del Ministerio de Industria y Turismo",
-        "Del Ministerio de Vivienda"
+        "Es gratuito.",
+        "Cuesta lo mismo que el DNI.",
+        "Depende de los ingresos."
       ],
       "correct": 0
     },
@@ -18,66 +17,88 @@
       "id": "b1-documentacion-03.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué institución pública deben inscribirse obligatoriamente los nacimientos, los matrimonios, las adquisiciones de nacionalidad y las defunciones en España?",
+      "question": "What was in the paper libro de familia, according to the text?",
       "options": [
-        "En el Registro Civil",
-        "En el Registro de la Propiedad Inmobiliaria",
-        "En el Catastro Municipal",
-        "En el Banco de España"
+        "Los padres, el matrimonio y los hijos.",
+        "Los padres, la vivienda y los hijos.",
+        "Los padres, los trabajos y los hijos."
       ],
       "correct": 0
     },
     {
       "id": "b1-documentacion-03.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Cuántos apellidos tienen legalmente los ciudadanos españoles inscritos en el Registro Civil?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Todavía hay libros de familia en España?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Dos apellidos, uno de cada progenitor",
-        "Un solo apellido obligatorio del abuelo",
-        "Cuatro apellidos en un solo bloque",
-        "Ningún apellido hasta cumplir los 18 años"
+        "Desde 2021 ya no se expiden.",
+        "Sí, los expide la Policía Nacional.",
+        "Sí, pero solo para las familias con hijos."
       ],
       "correct": 0
     },
     {
       "id": "b1-documentacion-03.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es el coste de solicitar un certificado literal de nacimiento o de matrimonio en el Registro Civil español?",
+      "category": "grammar",
+      "question": "Births are recorded in the Civil Registry. Which sentence says this?",
       "options": [
-        "Es totalmente gratuito",
-        "Cuesta 150 euros",
-        "Cuesta el 10 % del sueldo mensual",
-        "Solo es gratuito los años bisiestos"
+        "Los nacimientos son inscritos en el Registro Civil.",
+        "Los nacimientos son inscrito en el Registro Civil.",
+        "Los nacimientos son inscriben en el Registro Civil."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "ser-passive"
+      ]
     },
     {
       "id": "b1-documentacion-03.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué plazo es obligatorio inscribir el nacimiento de un bebé en el Registro Civil?",
-      "options": [
-        "Entre las 24 horas y los 8 días siguientes al parto",
-        "Entre los diez y los veinte años de edad",
-        "Solo antes de cumplir los catorce años",
-        "No es obligatorio inscribirlo"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Desde 2021, el libro de familia ya no es ___.",
+      "answer": "expedido",
+      "english": "Since 2021, the family book is no longer issued.",
+      "hint": "expedir",
+      "teaches": [
+        "ser-passive"
+      ]
     },
     {
       "id": "b1-documentacion-03.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Registro Civil»?",
-      "options": [
-        "Civil Registry (births, marriages, deaths, nationality)",
-        "marital / civil status (soltero, casado, divorciado, viudo)",
-        "birth registration",
-        "death (formal / legal)"
+      "pairs": [
+        [
+          "inscribir",
+          "to register, to record"
+        ],
+        [
+          "el matrimonio",
+          "marriage"
+        ],
+        [
+          "la defunción",
+          "death"
+        ],
+        [
+          "gratuito",
+          "free of charge"
+        ],
+        [
+          "el libro de familia",
+          "family book"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-identity-documents-vocab"
       ]
@@ -86,12 +107,11 @@
       "id": "b1-documentacion-03.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el matrimonio civil»?",
+      "question": "Which ministry runs the Registro Civil?",
       "options": [
-        "civil marriage",
-        "death (formal / legal)",
-        "legal parentage / filiation",
-        "surnames (two surnames in Spain)"
+        "el Ministerio de Justicia",
+        "el Ministerio de Trabajo",
+        "el Ministerio de Sanidad"
       ],
       "correct": 0,
       "teaches": [
@@ -102,36 +122,47 @@
       "id": "b1-documentacion-03.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Los nacimientos, matrimonios, defunciones y la nacionalidad española se inscriben en el ___ Civil.",
-      "answer": "Registro",
-      "english": "Births, marriages, deaths, and Spanish nationality are registered in the Civil [institution].",
+      "sentence": "Ahora cada persona tiene un registro ___ y digital.",
+      "answer": "individual",
+      "english": "Now each person has an individual digital record.",
       "teaches": [
         "b1-identity-documents-vocab"
       ]
     },
     {
       "id": "b1-documentacion-03.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El Registro Civil depende del Ministerio de ___ y todos sus certificados son gratuitos.",
-      "answer": "Justicia",
-      "english": "The Civil Registry reports to the Ministry of [department] and all its certificates are free.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Estudiante",
+          "text": "¿Y la nacionalidad?"
+        },
+        {
+          "speaker": "Profesora",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "También es inscrita en el Registro Civil.",
+        "También es inscrito en el Registro Civil.",
+        "También son inscritas en el Registro Civil."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-identity-documents-vocab"
+        "ser-passive"
       ]
     },
     {
       "id": "b1-documentacion-03.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
         "Los",
-        "nacimientos",
-        "y",
-        "los",
         "matrimonios",
-        "se",
-        "inscriben",
+        "también",
+        "son",
+        "inscritos",
         "en",
         "el",
         "Registro",
@@ -139,28 +170,26 @@
       ],
       "solution": [
         "Los",
-        "nacimientos",
-        "y",
-        "los",
         "matrimonios",
-        "se",
-        "inscriben",
+        "también",
+        "son",
+        "inscritos",
         "en",
         "el",
         "Registro",
         "Civil."
       ],
-      "english": "Births and marriages are registered in the Civil Registry.",
+      "english": "Marriages are also recorded in the Civil Registry.",
       "teaches": [
-        "b1-identity-documents-vocab"
+        "ser-passive"
       ]
     },
     {
       "id": "b1-documentacion-03.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "En España todas las personas tienen dos apellidos, uno de cada progenitor.",
-      "english": "In Spain everyone has two surnames, one from each parent.",
+      "sentence": "El Registro Civil depende del Ministerio de Justicia.",
+      "english": "The Civil Registry depends on the Ministry of Justice.",
       "teaches": [
         "b1-identity-documents-vocab"
       ]

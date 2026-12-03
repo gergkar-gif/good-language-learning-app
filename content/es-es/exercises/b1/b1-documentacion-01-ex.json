@@ -5,12 +5,11 @@
       "id": "b1-documentacion-01.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿A partir de qué edad es obligatorio tener el Documento Nacional de Identidad (DNI) para todos los ciudadanos españoles residentes en España?",
+      "question": "How long is a DNI valid for a person of 40, according to the text?",
       "options": [
-        "A partir de los 14 años",
-        "A partir de los 18 años",
-        "A partir de los 6 años",
-        "A partir de los 21 años"
+        "Diez años.",
+        "Cinco años.",
+        "Quince años."
       ],
       "correct": 0
     },
@@ -18,66 +17,87 @@
       "id": "b1-documentacion-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué cuerpo de seguridad del Estado expide el DNI y el Pasaporte en España?",
+      "question": "What happens to the DNI from the age of 70, according to the text?",
       "options": [
-        "La Policía Nacional",
-        "La Guardia Urbana municipal",
-        "El Ejército del Aire",
-        "Los agentes forestales"
+        "Ya no hay que renovarlo.",
+        "Hay que renovarlo cada cinco años.",
+        "Hay que cambiarlo por el pasaporte."
       ],
       "correct": 0
     },
     {
       "id": "b1-documentacion-01.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué certificado oficial del Registro Civil debe presentarse obligatoriamente cuando se solicita el DNI español por primera vez?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Todavía existe la tarjeta del DNI?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "El certificado literal de nacimiento expedido para la obtención del DNI",
-        "El certificado de notas del colegio",
-        "El contrato de la compañía eléctrica",
-        "El recibo del impuesto del coche"
+        "Sí, los dos documentos existen a la vez.",
+        "No, desde 2026 solo existe el DNI digital.",
+        "No, solo existe para las personas de más de 70 años."
       ],
       "correct": 0
     },
     {
       "id": "b1-documentacion-01.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Pueden los españoles menores de 14 años obtener el DNI aunque aún no sea obligatorio para ellos?",
+      "category": "grammar",
+      "question": "The DNI has had a chip since 2006. Which sentence says this?",
       "options": [
-        "Sí, pueden obtenerlo de forma voluntaria (acompañados por sus padres o tutores)",
-        "No, está totalmente prohibido antes de cumplir los 14 años",
-        "Solo si tienen carné de conducir",
-        "Solo si viven fuera de Europa"
+        "El DNI tiene un chip desde 2006.",
+        "El DNI tiene un chip desde hace 2006.",
+        "El DNI tiene un chip hace desde 2006."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "desde-desde-hace"
+      ]
     },
     {
       "id": "b1-documentacion-01.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿De cuántos números y cuántas letras consta el código identificador del DNI español (por ejemplo, 12345678Z)?",
-      "options": [
-        "De ocho números y una letra final de control",
-        "De tres letras y dos números",
-        "De veinte números sin ninguna letra",
-        "De cinco letras únicamente"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "El DNI tiene un chip desde ___ muchos años.",
+      "answer": "hace",
+      "english": "The DNI has had a chip for many years.",
+      "teaches": [
+        "desde-desde-hace"
+      ]
     },
     {
       "id": "b1-documentacion-01.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Documento Nacional de Identidad»?",
-      "options": [
-        "National Identity Document (DNI, mandatory from age 14)",
-        "passport",
-        "National Police Corps",
-        "electronic / digital signature"
+      "pairs": [
+        [
+          "expedir",
+          "to issue"
+        ],
+        [
+          "obligatorio",
+          "compulsory"
+        ],
+        [
+          "caducar",
+          "to expire"
+        ],
+        [
+          "la aplicación",
+          "app"
+        ],
+        [
+          "el pasaporte",
+          "passport"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-identity-documents-vocab"
       ]
@@ -86,12 +106,11 @@
       "id": "b1-documentacion-01.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el DNI electrónico»?",
+      "question": "Which word means \"valid\"?",
       "options": [
-        "electronic ID card (DNIe with cryptographic chip)",
-        "electronic / digital signature",
-        "renewal (of an official document)",
-        "non-transferable (strictly personal)"
+        "válido",
+        "obligatorio",
+        "electrónico"
       ],
       "correct": 0,
       "teaches": [
@@ -102,67 +121,80 @@
       "id": "b1-documentacion-01.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El Documento Nacional de Identidad (DNI) es obligatorio para todos los españoles a partir de los ___ años.",
-      "answer": "14",
-      "english": "The National Identity Document (DNI) is mandatory for all Spaniards from [number] years of age.",
+      "sentence": "El DNI no es válido para siempre, y hay que ___.",
+      "answer": "renovarlo",
+      "english": "The DNI is not valid for ever, and you have to renew it.",
       "teaches": [
         "b1-identity-documents-vocab"
       ]
     },
     {
       "id": "b1-documentacion-01.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "En España, el DNI y el pasaporte son expedidos por el Cuerpo Nacional de ___.",
-      "answer": "Policía",
-      "english": "In Spain, the DNI and passport are issued by the National [body] Corps.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Desde cuándo es válido el DNI digital?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Desde abril de 2026.",
+        "Desde hace abril de 2026.",
+        "Hace desde abril de 2026."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-identity-documents-vocab"
+        "desde-desde-hace"
       ]
     },
     {
       "id": "b1-documentacion-01.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "El",
-        "DNI",
-        "es",
-        "obligatorio",
-        "en",
-        "España",
-        "a",
-        "partir",
+        "Desde",
+        "abril",
         "de",
-        "los",
-        "catorce",
-        "años."
+        "2026,",
+        "el",
+        "DNI",
+        "también",
+        "puede",
+        "estar",
+        "en",
+        "el",
+        "móvil."
       ],
       "solution": [
-        "El",
-        "DNI",
-        "es",
-        "obligatorio",
-        "en",
-        "España",
-        "a",
-        "partir",
+        "Desde",
+        "abril",
         "de",
-        "los",
-        "catorce",
-        "años."
+        "2026,",
+        "el",
+        "DNI",
+        "también",
+        "puede",
+        "estar",
+        "en",
+        "el",
+        "móvil."
       ],
-      "english": "The DNI is mandatory in Spain from the age of fourteen.",
+      "english": "Since April 2026, the DNI can also be on your mobile.",
       "teaches": [
-        "b1-identity-documents-vocab"
+        "desde-desde-hace"
       ]
     },
     {
       "id": "b1-documentacion-01.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "La Policía Nacional expide el Documento Nacional de Identidad y el pasaporte español.",
-      "english": "The National Police issues the National Identity Document and the Spanish passport.",
+      "sentence": "Con el chip, una persona puede identificarse por internet.",
+      "english": "With the chip, a person can identify themselves online.",
       "teaches": [
         "b1-identity-documents-vocab"
       ]

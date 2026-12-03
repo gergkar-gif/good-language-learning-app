@@ -4,89 +4,103 @@
     {
       "id": "b1-empleo-03.ex01",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama en España a la persona que realiza una actividad económica o profesional de forma habitual, personal y directa por cuenta propia, sin estar sujeta a un contrato de trabajo con un jefe?",
+      "category": "reading",
+      "question": "Which taxes does a self-employed worker file with Hacienda, according to the text?",
       "options": [
-        "Trabajador autónomo (o por cuenta propia)",
-        "Funcionario interino",
-        "Pensionista pasivo",
-        "Trabajador por cuenta ajena"
+        "Sobre todo el IRPF y el IVA.",
+        "Sobre todo el IBI y el IVA.",
+        "Sobre todo el IRPF y el IBI."
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-labour-market-social-security-vocab"
-      ]
+      "correct": 0
     },
     {
       "id": "b1-empleo-03.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué dos organismos públicos debe darse de alta obligatoriamente una persona para empezar a trabajar como autónomo en España?",
+      "question": "What happens if a self-employed worker has no clients one month, according to the text?",
       "options": [
-        "En la Agencia Tributaria y en la Seguridad Social",
-        "En el Museo del Prado y en el Senado",
-        "En la Dirección General de Tráfico y en AENA",
-        "Únicamente en el club deportivo de su barrio"
+        "Tiene que pagar la cuota igual.",
+        "No tiene que pagar la cuota.",
+        "La Seguridad Social le paga la cuota."
       ],
       "correct": 0
     },
     {
       "id": "b1-empleo-03.ex03",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significan las siglas mercantiles «S. L.» que acompañan al nombre de muchas pequeñas y medianas empresas españolas?",
-      "options": [
-        "Sociedad Limitada",
-        "Sindicato Libre",
-        "Servicio Local",
-        "Sector Laboral"
-      ],
-      "correct": 0,
-      "teaches": [
-        "b1-labour-market-social-security-vocab"
-      ]
-    },
-    {
-      "id": "b1-empleo-03.ex04",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significan las siglas españolas «pyme», muy utilizadas en la economía y las noticias laborales?",
-      "options": [
-        "Pequeña y mediana empresa",
-        "Plan y método educativo",
-        "Partido y movimiento electoral",
-        "Puerto y marina española"
-      ],
-      "correct": 0,
-      "teaches": [
-        "b1-labour-market-social-security-vocab"
-      ]
-    },
-    {
-      "id": "b1-empleo-03.ex05",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Cómo declara habitualmente un trabajador autónomo el IVA de sus facturas ante la Agencia Tributaria?",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "En el libro hablan de Mondragón. ¿Qué es?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Mediante declaraciones trimestrales ante Hacienda",
-        "Una sola vez cada diez años",
-        "Pagándolo en efectivo al alcalde de su pueblo",
-        "Los autónomos nunca cobran ni declaran IVA"
+        "Es un grupo de cooperativas del País Vasco.",
+        "Es un grupo de autónomos de Andalucía.",
+        "Es una empresa con un solo dueño."
       ],
       "correct": 0
     },
     {
-      "id": "b1-empleo-03.ex06",
+      "id": "b1-empleo-03.ex04",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el trabajador autónomo»?",
+      "category": "grammar",
+      "question": "A self-employed worker has no boss. However, they have to find clients. Which sentence says this?",
       "options": [
-        "self-employed worker / freelancer",
-        "self-employed / on one's own account",
-        "Special Scheme for Self-Employed Workers (Social Security)",
-        "Limited Liability Company (S.L.)"
+        "No tiene jefe. Sin embargo, tiene que buscar clientes.",
+        "No tiene jefe. Por eso, tiene que buscar clientes.",
+        "No tiene jefe. Además, tiene que buscar clientes."
       ],
       "correct": 0,
+      "teaches": [
+        "contrast-concession-connectors"
+      ],
+      "distractor_skills": {
+        "2": "ordering-markers"
+      }
+    },
+    {
+      "id": "b1-empleo-03.ex05",
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "___ trabaja solo, el autónomo también cotiza a la Seguridad Social.",
+      "answer": "Aunque",
+      "english": "Although he works alone, the self-employed worker also pays contributions to the Social Security.",
+      "teaches": [
+        "contrast-concession-connectors"
+      ]
+    },
+    {
+      "id": "b1-empleo-03.ex06",
+      "type": "matching",
+      "category": "vocabulary",
+      "pairs": [
+        [
+          "por cuenta propia",
+          "for oneself (self-employed)"
+        ],
+        [
+          "por cuenta ajena",
+          "for an employer"
+        ],
+        [
+          "la cuota",
+          "monthly payment, fee"
+        ],
+        [
+          "los ingresos",
+          "income"
+        ],
+        [
+          "el dueño",
+          "owner"
+        ]
+      ],
       "teaches": [
         "b1-labour-market-social-security-vocab"
       ]
@@ -95,12 +109,11 @@
       "id": "b1-empleo-03.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la factura»?",
+      "question": "In a cooperative, the workers are the owners. Which word names them?",
       "options": [
-        "invoice",
-        "Limited Liability Company (S.L.)",
-        "small and medium-sized enterprise (SME)",
-        "entrepreneur"
+        "los socios",
+        "los clientes",
+        "los jefes"
       ],
       "correct": 0,
       "teaches": [
@@ -111,64 +124,74 @@
       "id": "b1-empleo-03.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Quien trabaja de forma independiente sin jefe ni empresa empleadora es un trabajador ___ o por cuenta propia.",
-      "answer": "autónomo",
-      "english": "Someone who works independently without a boss or employing company is a self-employed worker.",
+      "sentence": "Desde 2023, la cuota del autónomo ___ de sus ingresos.",
+      "answer": "depende",
+      "english": "Since 2023, the self-employed worker's payment has depended on their income.",
       "teaches": [
         "b1-labour-market-social-security-vocab"
       ]
     },
     {
       "id": "b1-empleo-03.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Las pequeñas y medianas empresas se conocen en España con la palabra formada por sus siglas: ___.",
-      "answers": [
-        "pymes",
-        "pyme"
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Profesora",
+          "text": "¿Es fácil ser autónomo?"
+        },
+        {
+          "speaker": "Estudiante",
+          "text": "_____"
+        }
       ],
-      "english": "Small and medium-sized enterprises are known in Spain by the word formed from their acronym.",
+      "options": [
+        "Decides tu horario. No obstante, tienes muchos papeles.",
+        "Decides tu horario. Por eso, tienes muchos papeles.",
+        "Decides tu horario. Además, tienes muchos papeles."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-labour-market-social-security-vocab"
+        "contrast-concession-connectors"
       ]
     },
     {
       "id": "b1-empleo-03.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "El",
-        "trabajador",
-        "autónomo",
-        "realiza",
-        "su",
-        "actividad",
+        "Aunque",
+        "trabaja",
         "por",
         "cuenta",
-        "propia."
+        "propia,",
+        "también",
+        "tiene",
+        "una",
+        "pensión."
       ],
       "solution": [
-        "El",
-        "trabajador",
-        "autónomo",
-        "realiza",
-        "su",
-        "actividad",
+        "Aunque",
+        "trabaja",
         "por",
         "cuenta",
-        "propia."
+        "propia,",
+        "también",
+        "tiene",
+        "una",
+        "pensión."
       ],
-      "english": "The self-employed worker carries out their activity on their own account.",
+      "english": "Although he works for himself, he also has a pension.",
       "teaches": [
-        "b1-labour-market-social-security-vocab"
+        "contrast-concession-connectors"
       ]
     },
     {
       "id": "b1-empleo-03.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Las pequeñas y medianas empresas y los autónomos crean la mayor parte del empleo en España.",
-      "english": "Small and medium-sized enterprises and self-employed workers create most of the jobs in Spain.",
+      "sentence": "En una cooperativa, los socios toman juntos las decisiones importantes.",
+      "english": "In a cooperative, the members take the important decisions together.",
       "teaches": [
         "b1-labour-market-social-security-vocab"
       ]

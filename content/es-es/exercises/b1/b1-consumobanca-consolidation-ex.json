@@ -4,81 +4,92 @@
     {
       "id": "b1-consumobanca-consolidation.ex01",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es la moneda oficial de España y en qué año empezaron a circular físicamente sus billetes y monedas sustituyendo a la peseta?",
+      "category": "grammar",
+      "question": "Which sentence says \"If I had used Bizum, I would have paid faster\"?",
       "options": [
-        "El euro, desde el año 2002",
-        "El dólar europeo, desde 1978",
-        "El real de vellón, desde 1992",
-        "La corona ibérica, desde 2010"
+        "Si hubiera usado Bizum, habría pagado más rápido.",
+        "Si habría usado Bizum, habría pagado más rápido.",
+        "Si había usado Bizum, habría pagado más rápido."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "pluscuamperfecto-subjuntivo-si"
+      ],
+      "distractor_skills": {
+        "2": "pluscuamperfecto"
+      }
     },
     {
       "id": "b1-consumobanca-consolidation.ex02",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "Si en Madrid, Barcelona, Palma de Mallorca o Ceuta son las 12:00 del mediodía, ¿qué hora oficial es en ese mismo instante en las Islas Canarias?",
+      "category": "grammar",
+      "question": "Which sentence says \"Department stores usually open all day\"?",
       "options": [
-        "Las 11:00 de la mañana (una hora menos)",
-        "Las 13:00 de la tarde (una hora más)",
-        "Las 12:00 exactamente igual",
-        "Las 06:00 de la mañana"
+        "Los grandes almacenes suelen abren todo el día.",
+        "Los grandes almacenes suelen abrir todo el día.",
+        "Los grandes almacenes suele abrir todo el día."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "habitos-soler"
+      ]
     },
     {
       "id": "b1-consumobanca-consolidation.ex03",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿De cuántos años es la garantía legal obligatoria para todos los productos nuevos duraderos (como un electrodoméstico o un ordenador) comprados en España?",
+      "category": "grammar",
+      "question": "Which sentence says \"You can return the online purchase as long as you don't misuse it\"?",
       "options": [
-        "De 3 años",
-        "De 3 meses únicamente",
-        "De 15 días",
-        "En España no existe garantía obligatoria"
+        "Puedes devolver la compra con tal de que no la usas mal.",
+        "Puedes devolver la compra con tal de que no la usarás mal.",
+        "Puedes devolver la compra con tal de que no la uses mal."
       ],
-      "correct": 0
+      "correct": 2,
+      "teaches": [
+        "conditional-conjunctions"
+      ],
+      "distractor_skills": {
+        "0": "present-tense",
+        "1": "futuro-simple"
+      }
     },
     {
       "id": "b1-consumobanca-consolidation.ex04",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama la corporación pública estatal que gestiona los canales públicos nacionales de televisión (La 1, La 2, Canal 24 Horas) y Radio Nacional de España (RNE)?",
+      "category": "grammar",
+      "question": "Which sentence says \"In the Canary Islands the tax is lower than on the mainland\"?",
       "options": [
-        "RTVE",
-        "AENA",
-        "RENFE",
-        "SEPE"
+        "En Canarias el impuesto es más bajo que en la península.",
+        "En Canarias el impuesto es más bajo como en la península.",
+        "En Canarias el impuesto es más bajo de en la península."
       ],
       "correct": 0,
       "teaches": [
-        "b1-consumer-banking-services-vocab"
+        "comparatives"
       ]
     },
     {
       "id": "b1-consumobanca-consolidation.ex05",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué es la ONCE en España y cuál es su misión principal?",
+      "category": "grammar",
+      "question": "Which sentence says \"Cáritas is an organisation whose volunteers help poor families\"?",
       "options": [
-        "Una organización de apoyo a personas ciegas",
-        "Un equipo de fútbol de once jugadores",
-        "El canal público de televisión deportiva",
-        "Un impuesto sobre las viviendas vacías"
+        "Cáritas es una organización cuyas voluntarios ayudan a familias pobres.",
+        "Cáritas es una organización cuyos voluntarios ayudan a familias pobres.",
+        "Cáritas es una organización cuyo voluntarios ayudan a familias pobres."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b1-consumer-banking-services-vocab"
+        "relativo-posesivo-cuyo"
       ]
     },
     {
       "id": "b1-consumobanca-consolidation.ex06",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "La moneda oficial de España es el ___, cuyos billetes y monedas circulan desde el año 2002.",
-      "answer": "euro",
-      "english": "Spain's official currency is the [single European currency], whose banknotes and coins have been in circulation since 2002.",
+      "sentence": "Los productos nuevos tienen una ___ legal de tres años.",
+      "answer": "garantía",
+      "english": "New products have a three-year legal guarantee.",
       "teaches": [
         "b1-consumer-banking-services-vocab"
       ]
@@ -88,28 +99,22 @@
       "type": "sentence-builder",
       "category": "vocabulary",
       "tiles": [
-        "En",
-        "las",
-        "Islas",
-        "Canarias",
-        "siempre",
-        "es",
-        "una",
-        "hora",
-        "menos."
+        "Los",
+        "IBAN",
+        "españoles",
+        "empiezan",
+        "por",
+        "ES."
       ],
       "solution": [
-        "En",
-        "las",
-        "Islas",
-        "Canarias",
-        "siempre",
-        "es",
-        "una",
-        "hora",
-        "menos."
+        "Los",
+        "IBAN",
+        "españoles",
+        "empiezan",
+        "por",
+        "ES."
       ],
-      "english": "In the Canary Islands it is always one hour earlier.",
+      "english": "Spanish IBANs start with ES.",
       "teaches": [
         "b1-consumer-banking-services-vocab"
       ]
@@ -118,8 +123,8 @@
       "id": "b1-consumobanca-consolidation.ex08",
       "type": "dictation",
       "category": "listening",
-      "sentence": "En España los productos nuevos tienen una garantía legal obligatoria de tres años.",
-      "english": "In Spain new products have a mandatory legal warranty of three years.",
+      "sentence": "Las rebajas suelen empezar en enero y en julio.",
+      "english": "The sales usually start in January and in July.",
       "teaches": [
         "b1-consumer-banking-services-vocab"
       ]

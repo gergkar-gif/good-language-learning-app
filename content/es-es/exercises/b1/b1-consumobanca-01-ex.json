@@ -5,12 +5,11 @@
       "id": "b1-consumobanca-01.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es la moneda oficial de España y en qué año empezaron a circular físicamente sus billetes y monedas sustituyendo a la peseta?",
+      "question": "What is the Banco de España part of, according to the text?",
       "options": [
-        "El euro, desde el año 2002",
-        "El dólar europeo, desde 1978",
-        "El real de vellón, desde 1992",
-        "La corona ibérica, desde 2010"
+        "Del Eurosistema, con el Banco Central Europeo.",
+        "Del Gobierno, con el Ministerio de Hacienda.",
+        "De los bancos privados, con Bizum."
       ],
       "correct": 0
     },
@@ -18,27 +17,25 @@
       "id": "b1-consumobanca-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Por qué dos letras comienza siempre el código internacional IBAN de todas las cuentas bancarias abiertas en España?",
+      "question": "What happens with a direct debit, according to the text?",
       "options": [
-        "Por las letras ES",
-        "Por las letras SP",
-        "Por las letras EU",
-        "Por las letras MA"
+        "Los recibos se pagan en el banco cada mes.",
+        "Los recibos se pagan directamente desde la cuenta.",
+        "Los recibos se pagan con Bizum cada mes."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-consumobanca-01.ex03",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en España la expresión cotidiana «domiciliar un recibo» (como el de la luz o el agua)?",
+      "question": "Which word means \"direct debit\"?",
       "options": [
-        "Dar orden al banco para que pague automáticamente esa factura cargándola en nuestra cuenta bancaria",
-        "Recibir la factura en un sobre de papel dentro del buzón de casa",
-        "Pagar en monedas en la puerta del edificio",
-        "Pedir que nos perdonen el pago de la factura"
+        "la transferencia",
+        "la domiciliación",
+        "el depósito"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "b1-consumer-banking-services-vocab"
       ]
@@ -46,47 +43,50 @@
     {
       "id": "b1-consumobanca-01.ex04",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llamaba la moneda oficial de España antes de la implantación del euro en el año 2002?",
+      "category": "grammar",
+      "question": "Which sentence says \"If you had set up a direct debit for the bill, you wouldn't have had to pay it at the bank\"?",
       "options": [
-        "La peseta",
-        "El escudo",
-        "El marco",
-        "El franco"
+        "Si habías domiciliado el recibo, no habrías tenido que pagarlo en el banco.",
+        "Si hubieras domiciliado el recibo, no habrías tenido que pagarlo en el banco.",
+        "Si habrías domiciliado el recibo, no habrías tenido que pagarlo en el banco."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b1-consumer-banking-services-vocab"
-      ]
+        "pluscuamperfecto-subjuntivo-si"
+      ],
+      "distractor_skills": {
+        "0": "pluscuamperfecto"
+      }
     },
     {
       "id": "b1-consumobanca-01.ex05",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cuál es la institución bancaria central de España cuya sede principal se encuentra frente a la fuente de Cibeles en Madrid?",
+      "category": "grammar",
+      "question": "Which sentence says \"If we had used Bizum, we would have paid in a minute\"?",
       "options": [
-        "El Banco de España",
-        "El Tribunal de Cuentas",
-        "La Bolsa de Comercio de Bilbao",
-        "La Tesorería Municipal"
+        "Si hubiéramos usado Bizum, habríamos pagado en un minuto.",
+        "Si hubiéramos usado Bizum, habíamos pagado en un minuto.",
+        "Si hubiéramos usado Bizum, hubimos pagado en un minuto."
       ],
       "correct": 0,
       "teaches": [
-        "b1-consumer-banking-services-vocab"
-      ]
+        "pluscuamperfecto-subjuntivo-si"
+      ],
+      "distractor_skills": {
+        "1": "pluscuamperfecto"
+      }
     },
     {
       "id": "b1-consumobanca-01.ex06",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el euro»?",
+      "question": "Which word means \"to supervise\"?",
       "options": [
-        "the euro (€, Spain's official currency since 2002)",
-        "the peseta (Spain's former currency from 1868 to 2002)",
-        "Bank of Spain (national central bank, integrated into the Eurosystem)",
-        "direct debit (automatic payment of bills from a bank account)"
+        "proteger",
+        "domiciliar",
+        "supervisar"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "b1-consumer-banking-services-vocab"
       ]
@@ -95,12 +95,11 @@
       "id": "b1-consumobanca-01.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el código IBAN»?",
+      "question": "What does *el depósito* mean?",
       "options": [
-        "International Bank Account Number (24 characters starting with ES in Spain)",
-        "direct debit (automatic payment of bills from a bank account)",
-        "ATM / cash machine",
-        "bank statement"
+        "money kept in a bank",
+        "a bank account number",
+        "a bill paid every month"
       ],
       "correct": 0,
       "teaches": [
@@ -110,21 +109,21 @@
     {
       "id": "b1-consumobanca-01.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La moneda oficial de España es el ___, cuyos billetes y monedas circulan desde el año 2002.",
-      "answer": "euro",
-      "english": "Spain's official currency is the [single European currency], whose banknotes and coins have been in circulation since 2002.",
+      "category": "grammar",
+      "sentence": "Si el cliente ___ escrito bien el IBAN, la transferencia habría llegado.",
+      "answer": "hubiera",
+      "english": "If the customer had written the IBAN correctly, the transfer would have arrived.",
       "teaches": [
-        "b1-consumer-banking-services-vocab"
+        "pluscuamperfecto-subjuntivo-si"
       ]
     },
     {
       "id": "b1-consumobanca-01.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El código IBAN de cualquier cuenta bancaria española comienza siempre por las dos letras ___.",
-      "answer": "ES",
-      "english": "The IBAN code of any Spanish bank account always starts with the two letters [country code].",
+      "sentence": "Los IBAN españoles tienen 24 ___.",
+      "answer": "caracteres",
+      "english": "Spanish IBANs have twenty-four characters.",
       "teaches": [
         "b1-consumer-banking-services-vocab"
       ]
@@ -132,46 +131,42 @@
     {
       "id": "b1-consumobanca-01.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "El",
-        "euro",
-        "es",
-        "la",
-        "moneda",
-        "oficial",
-        "de",
-        "España",
-        "desde",
-        "dos",
-        "mil",
-        "dos."
+        "Si",
+        "hubieras",
+        "domiciliado",
+        "el",
+        "recibo,",
+        "no",
+        "habrías",
+        "ido",
+        "al",
+        "banco."
       ],
       "solution": [
-        "El",
-        "euro",
-        "es",
-        "la",
-        "moneda",
-        "oficial",
-        "de",
-        "España",
-        "desde",
-        "dos",
-        "mil",
-        "dos."
+        "Si",
+        "hubieras",
+        "domiciliado",
+        "el",
+        "recibo,",
+        "no",
+        "habrías",
+        "ido",
+        "al",
+        "banco."
       ],
-      "english": "The euro has been the official currency of Spain since two thousand and two.",
+      "english": "If you had set up a direct debit for the bill, you wouldn't have gone to the bank.",
       "teaches": [
-        "b1-consumer-banking-services-vocab"
+        "pluscuamperfecto-subjuntivo-si"
       ]
     },
     {
       "id": "b1-consumobanca-01.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "La domiciliación bancaria permite pagar automáticamente los recibos de luz, agua y teléfono.",
-      "english": "Direct debit allows electricity, water, and telephone bills to be paid automatically.",
+      "sentence": "El Fondo de Garantía de Depósitos protege el dinero de la cuenta bancaria.",
+      "english": "The Deposit Guarantee Fund protects the money in the bank account.",
       "teaches": [
         "b1-consumer-banking-services-vocab"
       ]

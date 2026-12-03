@@ -4,89 +4,104 @@
     {
       "id": "b1-empleo-02.ex01",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama el recibo mensual oficial donde se detallan el sueldo bruto, las cotizaciones a la Seguridad Social, las retenciones de IRPF y el sueldo neto de un trabajador?",
+      "category": "reading",
+      "question": "What is the NUSS, according to the text?",
       "options": [
-        "La nómina",
-        "La factura de la luz",
-        "El certificado de empadronamiento",
-        "La letra del tesoro"
+        "El número de la Seguridad Social del trabajador.",
+        "El documento con las cuentas del sueldo.",
+        "El impuesto sobre la renta del trabajador."
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-labour-market-social-security-vocab"
-      ]
+      "correct": 0
     },
     {
       "id": "b1-empleo-02.ex02",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué es el salario neto (o líquido a percibir) de una nómina?",
+      "category": "reading",
+      "question": "What happens to the IRPF the company withholds, according to the text?",
       "options": [
-        "La cantidad final que recibe el trabajador tras los descuentos",
-        "El sueldo antes de aplicar ningún descuento legal",
-        "El impuesto que paga el ayuntamiento por las basuras",
-        "La multa por llegar tarde al trabajo"
+        "La empresa lo paga a Hacienda.",
+        "La empresa lo paga a la Seguridad Social.",
+        "La empresa lo devuelve al trabajador."
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-labour-market-social-security-vocab"
-      ]
+      "correct": 0
     },
     {
       "id": "b1-empleo-02.ex03",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué documento oficial expedido por la Seguridad Social recoge de forma cronológica todas las empresas y el total de días en los que una persona ha trabajado y cotizado en España?",
-      "options": [
-        "El Informe de Vida Laboral",
-        "El libro de familia",
-        "El carné por puntos",
-        "La partida de bautismo"
+      "type": "dialogue-complete",
+      "category": "reading",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué es el salario bruto?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-labour-market-social-security-vocab"
-      ]
+      "options": [
+        "Es el sueldo antes de pagar nada.",
+        "Es el dinero que recibes en el banco.",
+        "Es la cotización que paga la empresa."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-empleo-02.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué dos conceptos principales se descuentan del salario bruto en la nómina mensual de un trabajador en España?",
+      "category": "grammar",
+      "question": "The worker's contributions are deducted on the payslip. Which sentence says this?",
       "options": [
-        "Las cotizaciones a la Seguridad Social y la retención del IRPF (impuesto sobre la renta)",
-        "El abono transporte y el recibo del agua",
-        "El seguro del coche y el IBI municipal",
-        "El pago de la hipoteca y la comunidad de vecinos"
+        "En la nómina se descuentan las cotizaciones.",
+        "En la nómina se descuenta las cotizaciones.",
+        "En la nómina se descontaron las cotizaciones."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "pasiva-refleja"
+      ],
+      "distractor_skills": {
+        "2": "preterito-indefinido"
+      }
     },
     {
       "id": "b1-empleo-02.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Quién tiene la obligación de dar de alta en la Seguridad Social a un trabajador contratado por una empresa?",
-      "options": [
-        "La empresa que lo contrata, antes de empezar",
-        "El vecino del piso superior",
-        "El colegio donde estudió la Primaria",
-        "Nadie, el alta es opcional"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Al final se ___ el salario neto.",
+      "answer": "calcula",
+      "english": "At the end, the net salary is worked out.",
+      "hint": "calcular",
+      "teaches": [
+        "pasiva-refleja"
+      ]
     },
     {
       "id": "b1-empleo-02.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Seguridad Social»?",
-      "options": [
-        "Social Security system",
-        "payslip / monthly payroll statement",
-        "Social Security contribution",
-        "net salary / take-home pay"
+      "pairs": [
+        [
+          "la nómina",
+          "payslip"
+        ],
+        [
+          "bruto",
+          "gross"
+        ],
+        [
+          "neto",
+          "net"
+        ],
+        [
+          "descontar",
+          "to deduct"
+        ],
+        [
+          "la cantidad",
+          "amount"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-labour-market-social-security-vocab"
       ]
@@ -95,12 +110,11 @@
       "id": "b1-empleo-02.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el salario bruto»?",
+      "question": "Which word means \"to withhold\"?",
       "options": [
-        "gross salary (before taxes and contributions)",
-        "net salary / take-home pay",
-        "official employment history report (Informe de Vida Laboral)",
-        "General Treasury of Social Security (TGSS)"
+        "retener",
+        "contratar",
+        "descontar"
       ],
       "correct": 0,
       "teaches": [
@@ -111,63 +125,72 @@
       "id": "b1-empleo-02.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El documento mensual que recibe el trabajador con el desglose de su sueldo y descuentos se llama ___.",
-      "answer": "nómina",
-      "english": "The monthly document received by the worker with the breakdown of their salary and deductions is called a payslip.",
+      "sentence": "Cuando una empresa contrata a una persona, tiene que darla de ___ en la Seguridad Social.",
+      "answer": "alta",
+      "english": "When a company hires a person, it has to register them with the Social Security.",
       "teaches": [
         "b1-labour-market-social-security-vocab"
       ]
     },
     {
       "id": "b1-empleo-02.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El informe de ___ laboral recoge todos los periodos en los que un ciudadano ha cotizado a la Seguridad Social.",
-      "answer": "vida",
-      "english": "The employment history report records all periods in which a citizen has contributed to Social Security.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Estudiante",
+          "text": "¿Qué pasa con la cotización de la empresa?"
+        },
+        {
+          "speaker": "Profesora",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "La empresa la paga, pero no se descuenta del sueldo.",
+        "La empresa la paga, pero no se descuentan del sueldo.",
+        "La empresa la paga, pero no se descontar del sueldo."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-labour-market-social-security-vocab"
+        "pasiva-refleja"
       ]
     },
     {
       "id": "b1-empleo-02.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "La",
-        "empresa",
-        "y",
+        "Del",
+        "salario",
+        "bruto",
+        "se",
+        "descuenta",
+        "también",
         "el",
-        "trabajador",
-        "cotizan",
-        "a",
-        "la",
-        "Seguridad",
-        "Social."
+        "IRPF."
       ],
       "solution": [
-        "La",
-        "empresa",
-        "y",
+        "Del",
+        "salario",
+        "bruto",
+        "se",
+        "descuenta",
+        "también",
         "el",
-        "trabajador",
-        "cotizan",
-        "a",
-        "la",
-        "Seguridad",
-        "Social."
+        "IRPF."
       ],
-      "english": "The company and the worker contribute to Social Security.",
+      "english": "Income tax is also deducted from the gross salary.",
       "teaches": [
-        "b1-labour-market-social-security-vocab"
+        "pasiva-refleja"
       ]
     },
     {
       "id": "b1-empleo-02.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "En la nómina mensual se descuentan la cotización a la Seguridad Social y la retención del IRPF.",
-      "english": "On the monthly payslip, the Social Security contribution and the IRPF withholding are deducted.",
+      "sentence": "La Seguridad Social paga las pensiones y la baja por enfermedad.",
+      "english": "The Social Security pays pensions and sick leave.",
       "teaches": [
         "b1-labour-market-social-security-vocab"
       ]

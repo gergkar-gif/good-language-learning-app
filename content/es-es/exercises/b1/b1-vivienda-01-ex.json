@@ -5,12 +5,11 @@
       "id": "b1-vivienda-01.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Ante qué funcionario público del Estado se firma la escritura pública de compraventa de una vivienda y de un préstamo hipotecario en España?",
+      "question": "What usually happens if the buyer changes their mind after the deposit contract, according to the text?",
       "options": [
-        "Ante un notario",
-        "Ante un médico de cabecera",
-        "Ante un inspector de tráfico",
-        "Ante un director de instituto"
+        "Pierde el dinero de la señal.",
+        "Recibe el doble de la señal.",
+        "Paga el IBI al ayuntamiento."
       ],
       "correct": 0
     },
@@ -18,72 +17,87 @@
       "id": "b1-vivienda-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué institución pública se inscriben las escrituras de compra de una vivienda para acreditar legalmente quién es su propietario y si tiene cargas o hipotecas?",
+      "question": "Why do most buyers ask a bank for a mortgage, according to the text?",
       "options": [
-        "En el Registro de la Propiedad",
-        "En el Registro Civil de nacimientos",
-        "En el Padrón de vehículos",
-        "En el Boletín Oficial del Estado"
+        "Porque no tienen todo el dinero.",
+        "Porque el notario lo pide.",
+        "Porque la vivienda es nueva."
       ],
       "correct": 0
     },
     {
       "id": "b1-vivienda-01.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué impuesto municipal anual debe pagar todo propietario de un piso o una casa al ayuntamiento donde se ubica el inmueble?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Para qué sirve el Registro de la Propiedad?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "El Impuesto sobre Bienes Inmuebles (IBI)",
-        "El impuesto de matriculación de barcos",
-        "La tasa de pasaporte",
-        "El recargo de selectividad"
+        "Para saber quién es el propietario de cada vivienda.",
+        "Para saber cuánto cuesta cada vivienda nueva.",
+        "Para saber qué banco presta el dinero."
       ],
       "correct": 0
     },
     {
       "id": "b1-vivienda-01.ex04",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama el préstamo bancario a largo plazo en el que la propia vivienda sirve como garantía de pago para poder comprarla?",
+      "category": "grammar",
+      "question": "Put the steps in order. Which sentence comes last?",
       "options": [
-        "Préstamo hipotecario (o hipoteca)",
-        "Beca de comedor",
-        "Subsidio de desempleo",
-        "Fianza de alquiler"
+        "Al final, la compra se inscribe en el Registro de la Propiedad.",
+        "Primero, la compra se inscribe en el Registro de la Propiedad.",
+        "Después, la compra se inscribe en el Registro de la Propiedad."
       ],
       "correct": 0,
       "teaches": [
-        "b1-housing-registration-vocab"
+        "secuencia-narrativa"
       ]
     },
     {
       "id": "b1-vivienda-01.ex05",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué documento del Registro de la Propiedad solicita un comprador para comprobar si una vivienda tiene deudas o embargos antes de comprarla?",
-      "options": [
-        "Una nota simple",
-        "Un volante de empadronamiento",
-        "Una receta electrónica",
-        "Un informe de vida laboral"
-      ],
-      "correct": 0,
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "___, el comprador y el vendedor firman un contrato de arras.",
+      "answer": "Primero",
+      "english": "First, the buyer and the seller sign a deposit contract.",
       "teaches": [
-        "b1-housing-registration-vocab"
+        "secuencia-narrativa"
       ]
     },
     {
       "id": "b1-vivienda-01.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la escritura pública»?",
-      "options": [
-        "public deed (signed before a notary)",
-        "notary public",
-        "mortgage / mortgage loan",
-        "Land Registry summary extract (showing ownership and liens)"
+      "pairs": [
+        [
+          "el comprador",
+          "buyer"
+        ],
+        [
+          "el vendedor",
+          "seller"
+        ],
+        [
+          "la hipoteca",
+          "mortgage"
+        ],
+        [
+          "el notario",
+          "notary"
+        ],
+        [
+          "de segunda mano",
+          "second-hand"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-housing-registration-vocab"
       ]
@@ -92,12 +106,11 @@
       "id": "b1-vivienda-01.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Registro de la Propiedad»?",
+      "question": "Which word means \"title deed\"?",
       "options": [
-        "Land Registry (Property Register)",
-        "Land Registry summary extract (showing ownership and liens)",
-        "Cadastre (official geographic and tax inventory of real estate)",
-        "earnest-money deposit agreement prior to purchase"
+        "la escritura",
+        "la hipoteca",
+        "la vivienda"
       ],
       "correct": 0,
       "teaches": [
@@ -108,61 +121,74 @@
       "id": "b1-vivienda-01.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "La escritura pública de compraventa de una casa se firma ante un ___.",
-      "answer": "notario",
-      "english": "The public deed of sale for a house is signed before a notary.",
+      "sentence": "Desde ese día, el comprador es el nuevo ___.",
+      "answer": "propietario",
+      "english": "From that day, the buyer is the new owner.",
       "teaches": [
         "b1-housing-registration-vocab"
       ]
     },
     {
       "id": "b1-vivienda-01.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Para proteger los derechos del nuevo dueño, la escritura de la vivienda se inscribe en el ___ de la Propiedad.",
-      "answer": "Registro",
-      "english": "To protect the rights of the new owner, the deed of the home is registered in the Land Registry.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Estudiante",
+          "text": "¿Qué hace el comprador después del contrato de arras?"
+        },
+        {
+          "speaker": "Profesora",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Después, pide una hipoteca al banco.",
+        "Al final, pide una hipoteca al banco.",
+        "Primero, pide una hipoteca al banco."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-housing-registration-vocab"
+        "secuencia-narrativa"
       ]
     },
     {
       "id": "b1-vivienda-01.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "La",
-        "escritura",
-        "de",
+        "Luego,",
+        "los",
+        "dos",
+        "firman",
         "la",
-        "vivienda",
-        "se",
-        "firma",
+        "escritura",
         "ante",
+        "el",
         "notario."
       ],
       "solution": [
-        "La",
-        "escritura",
-        "de",
+        "Luego,",
+        "los",
+        "dos",
+        "firman",
         "la",
-        "vivienda",
-        "se",
-        "firma",
+        "escritura",
         "ante",
+        "el",
         "notario."
       ],
-      "english": "The deed of the home is signed before a notary.",
+      "english": "Next, both of them sign the deed before the notary.",
       "teaches": [
-        "b1-housing-registration-vocab"
+        "secuencia-narrativa"
       ]
     },
     {
       "id": "b1-vivienda-01.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El propietario de una vivienda debe pagar anualmente el Impuesto sobre Bienes Inmuebles al ayuntamiento.",
-      "english": "The owner of a home must pay the Property Tax annually to the city council.",
+      "sentence": "Si la vivienda es nueva, el comprador paga el IVA.",
+      "english": "If the home is new, the buyer pays VAT.",
       "teaches": [
         "b1-housing-registration-vocab"
       ]

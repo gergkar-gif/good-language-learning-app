@@ -5,12 +5,11 @@
       "id": "b1-vivienda-04.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué contenedor de reciclaje de color específico deben depositarse en España las botellas de plástico, las latas metálicas y los envases tipo brik?",
+      "question": "Who usually provides the water, according to the text?",
       "options": [
-        "En el contenedor amarillo",
-        "En el contenedor azul",
-        "En el iglú verde",
-        "En el buzón de Correos"
+        "El ayuntamiento o una empresa del municipio.",
+        "Una de las compañías de electricidad y de gas.",
+        "La comunidad de propietarios del edificio."
       ],
       "correct": 0
     },
@@ -18,66 +17,87 @@
       "id": "b1-vivienda-04.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué se deposita exclusivamente en el contenedor de reciclaje de color azul en las calles españolas?",
+      "question": "Which bin is for organic waste in many towns, according to the text?",
       "options": [
-        "El papel y el cartón",
-        "Las botellas de vidrio",
-        "Las pilas y baterías de coche",
-        "Los medicamentos caducados"
+        "El contenedor marrón.",
+        "El contenedor azul.",
+        "El contenedor amarillo."
       ],
       "correct": 0
     },
     {
       "id": "b1-vivienda-04.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿A qué instalación municipal gratuita deben llevarse los electrodomésticos viejos, muebles rotos, pinturas o aceites usados que no pueden tirarse en los contenedores normales de la calle?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué significa la letra A en la etiqueta de un electrodoméstico?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Al Punto Limpio municipal",
-        "Al centro de salud",
-        "Al juzgado de guardia",
-        "A la estación de tren"
+        "Que el electrodoméstico consume poca energía.",
+        "Que el electrodoméstico consume mucha energía.",
+        "Que el electrodoméstico es muy barato."
       ],
       "correct": 0
     },
     {
       "id": "b1-vivienda-04.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué contenedor se reciclan en España las botellas y los tarros de vidrio?",
+      "category": "grammar",
+      "question": "A class A fridge uses less than a class D one. Which sentence says this?",
       "options": [
-        "En el contenedor verde (iglú)",
-        "En el contenedor amarillo",
-        "En el contenedor azul",
-        "En el Punto SIGRE de las librerías"
+        "Un frigorífico de clase A consume menos que uno de clase D.",
+        "Un frigorífico de clase A consume menos como uno de clase D.",
+        "Un frigorífico de clase A consume tan menos que uno de clase D."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "comparatives"
+      ]
     },
     {
       "id": "b1-vivienda-04.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué letra identifica a las viviendas con menor consumo energético y mayor respeto medioambiental en el Certificado de Eficiencia Energética?",
-      "options": [
-        "La letra A",
-        "La letra G",
-        "La letra Z",
-        "La letra Ñ"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Con muchas tarifas, la luz es más barata por la noche ___ durante el día.",
+      "answer": "que",
+      "english": "With many tariffs, electricity is cheaper at night than during the day.",
+      "teaches": [
+        "comparatives"
+      ]
     },
     {
       "id": "b1-vivienda-04.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el contenedor amarillo»?",
-      "options": [
-        "yellow recycling bin (plastic packaging, cans, cartons)",
-        "blue recycling bin (paper and cardboard)",
-        "green igloo recycling bin (glass bottles and jars)",
-        "Social Electricity Bonus (discount for vulnerable households)"
+      "pairs": [
+        [
+          "la electricidad",
+          "electricity"
+        ],
+        [
+          "la potencia",
+          "power (contracted)"
+        ],
+        [
+          "ahorrar",
+          "to save"
+        ],
+        [
+          "el descuento",
+          "discount"
+        ],
+        [
+          "la etiqueta",
+          "label"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-housing-registration-vocab"
       ]
@@ -86,12 +106,11 @@
       "id": "b1-vivienda-04.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Punto Limpio»?",
+      "question": "Which word means \"household appliance\"?",
       "options": [
-        "municipal waste recycling center (for bulky or hazardous items)",
-        "Social Electricity Bonus (discount for vulnerable households)",
-        "Energy Performance Certificate (rated A to G)",
-        "separate waste collection / recycling"
+        "el electrodoméstico",
+        "la electricidad",
+        "la potencia"
       ],
       "correct": 0,
       "teaches": [
@@ -102,65 +121,70 @@
       "id": "b1-vivienda-04.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "En España, el papel y el cartón se depositan para su reciclaje en el contenedor de color ___.",
-      "answer": "azul",
-      "english": "In Spain, paper and cardboard are placed for recycling in the blue bin.",
+      "sentence": "El bono social es un descuento para los consumidores ___.",
+      "answer": "vulnerables",
+      "english": "The social bonus is a discount for vulnerable consumers.",
       "teaches": [
         "b1-housing-registration-vocab"
       ]
     },
     {
       "id": "b1-vivienda-04.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Los muebles viejos, electrodomésticos y aceites usados deben llevarse al ___ Limpio municipal.",
-      "answer": "Punto",
-      "english": "Old furniture, appliances, and used oils must be taken to the municipal recycling center.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Es la compañía nueva más cara?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "No, es tan cara como la otra.",
+        "No, es tan cara que la otra.",
+        "No, es tan más cara como la otra."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-housing-registration-vocab"
+        "comparatives"
       ]
     },
     {
       "id": "b1-vivienda-04.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "El",
-        "papel",
-        "y",
-        "el",
-        "cartón",
-        "se",
-        "depositan",
-        "en",
-        "el",
-        "contenedor",
-        "azul."
+        "Una",
+        "potencia",
+        "más",
+        "alta",
+        "es",
+        "más",
+        "cara."
       ],
       "solution": [
-        "El",
-        "papel",
-        "y",
-        "el",
-        "cartón",
-        "se",
-        "depositan",
-        "en",
-        "el",
-        "contenedor",
-        "azul."
+        "Una",
+        "potencia",
+        "más",
+        "alta",
+        "es",
+        "más",
+        "cara."
       ],
-      "english": "Paper and cardboard are placed in the blue bin.",
+      "english": "Higher power costs more.",
       "teaches": [
-        "b1-housing-registration-vocab"
+        "comparatives"
       ]
     },
     {
       "id": "b1-vivienda-04.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Los envases de plástico, las latas y los briks se reciclan en el contenedor amarillo.",
-      "english": "Plastic containers, cans, and cartons are recycled in the yellow bin.",
+      "sentence": "En muchos pueblos, la basura orgánica va al contenedor marrón.",
+      "english": "In many towns, organic waste goes in the brown bin.",
       "teaches": [
         "b1-housing-registration-vocab"
       ]

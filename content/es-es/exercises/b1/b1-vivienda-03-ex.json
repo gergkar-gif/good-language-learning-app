@@ -5,82 +5,99 @@
       "id": "b1-vivienda-03.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Quién puede ser elegido Presidente de una Comunidad de Propietarios en un edificio de viviendas en España?",
+      "question": "Which law has the rules for communities of owners, according to the text?",
       "options": [
-        "Únicamente uno de los propietarios de pisos o locales del propio edificio",
-        "Cualquier vecino que viva de alquiler sin ser propietario",
-        "El cartero del barrio",
-        "Un funcionario designado por el Ministerio del Interior"
+        "La Ley de Propiedad Horizontal.",
+        "La Ley de Arrendamientos Urbanos.",
+        "La Ley por el Derecho a la Vivienda."
       ],
       "correct": 0
     },
     {
       "id": "b1-vivienda-03.ex02",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama la cuota extraordinaria que aprueban los vecinos de una comunidad de propietarios para pagar una obra importante en el edificio, como arreglar el tejado o instalar un ascensor?",
+      "category": "reading",
+      "question": "What can neighbours do if someone makes a lot of noise, according to the text?",
       "options": [
-        "Una derrama",
-        "Una beca",
-        "Una hipoteca",
-        "Una propina"
+        "Hablar con el presidente o llamar a la policía local.",
+        "Hablar con el administrador o llamar al notario.",
+        "Hablar con el casero o llamar a la agencia."
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-housing-registration-vocab"
-      ]
+      "correct": 0
     },
     {
       "id": "b1-vivienda-03.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Cuántas veces al año como mínimo debe reunirse la Junta de Propietarios de un edificio para aprobar los presupuestos y las cuentas?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Quién es el presidente de la comunidad?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Al menos una vez al año",
-        "Una vez cada diez años",
-        "Una vez al mes",
-        "Nunca es necesario reunirse"
+        "Es uno de los propietarios del edificio.",
+        "Es una persona del ayuntamiento.",
+        "Es el administrador de la comunidad."
       ],
       "correct": 0
     },
     {
       "id": "b1-vivienda-03.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué ley española regula los derechos y obligaciones de los vecinos en un bloque de pisos?",
+      "category": "grammar",
+      "question": "At the meeting, the neighbours usually talk about the repairs. Which sentence says this?",
       "options": [
-        "La Ley de Propiedad Horizontal",
-        "El Estatuto de los Trabajadores",
-        "La Ley General de Sanidad",
-        "La Ley Electoral"
+        "En la junta, los vecinos suelen hablar de las reparaciones.",
+        "En la junta, los vecinos suelen hablan de las reparaciones.",
+        "En la junta, los vecinos solen hablar de las reparaciones."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "habitos-soler"
+      ]
     },
     {
       "id": "b1-vivienda-03.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Durante qué horas prohíben las ordenanzas municipales y los estatutos de la comunidad los ruidos molestos, las fiestas y las mudanzas?",
-      "options": [
-        "Durante las horas de descanso nocturno, hasta las 08:00 de la mañana",
-        "Solo durante la hora de la comida, de 14:00 a 16:00",
-        "Solo los domingos por la tarde",
-        "Nunca: en España no hay normas sobre el ruido"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "El administrador ___ ser un profesional de fuera.",
+      "answer": "suele",
+      "english": "The property manager is usually a professional from outside.",
+      "teaches": [
+        "habitos-soler"
+      ]
     },
     {
       "id": "b1-vivienda-03.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la comunidad de propietarios»?",
-      "options": [
-        "homeowners' association / building residents' association",
-        "general meeting of property owners",
-        "president of the homeowners' association",
-        "special assessment / extraordinary community levy for building works"
+      "pairs": [
+        [
+          "el portal",
+          "entrance hall"
+        ],
+        [
+          "la escalera",
+          "staircase"
+        ],
+        [
+          "la reparación",
+          "repair"
+        ],
+        [
+          "el sorteo",
+          "draw (by lot)"
+        ],
+        [
+          "el ruido",
+          "noise"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-housing-registration-vocab"
       ]
@@ -89,12 +106,11 @@
       "id": "b1-vivienda-03.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el administrador de fincas»?",
+      "question": "Who keeps the accounts and prepares the meeting in many communities?",
       "options": [
-        "property manager (licensed professional)",
-        "special assessment / extraordinary community levy for building works",
-        "common areas of a building (lobby, stairs, roof, elevator)",
-        "nighttime quiet hours (typically 22:00 to 08:00)"
+        "el administrador",
+        "el propietario",
+        "el comprador"
       ],
       "correct": 0,
       "teaches": [
@@ -105,67 +121,78 @@
       "id": "b1-vivienda-03.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El presidente de una comunidad de vecinos debe ser obligatoriamente uno de los ___ del edificio.",
-      "answer": "propietarios",
-      "english": "The president of a residents' association must mandatorily be one of the owners in the building.",
+      "sentence": "Cada propietario paga los gastos de ___.",
+      "answer": "comunidad",
+      "english": "Each owner pays the community charges.",
       "teaches": [
         "b1-housing-registration-vocab"
       ]
     },
     {
       "id": "b1-vivienda-03.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La cuota extraordinaria que pagan los vecinos para financiar una obra importante en las zonas comunes se llama ___.",
-      "answer": "derrama",
-      "english": "The special assessment paid by neighbors to finance major works in common areas is called a special levy.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Cuándo pagan los gastos de comunidad los propietarios?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Suelen pagar una cantidad cada mes o cada tres meses.",
+        "Suelen pagan una cantidad cada mes o cada tres meses.",
+        "Suele pagar una cantidad cada mes o cada tres meses."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-housing-registration-vocab"
+        "habitos-soler"
       ]
     },
     {
       "id": "b1-vivienda-03.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
         "La",
-        "Junta",
+        "junta",
         "de",
-        "Propietarios",
-        "se",
-        "reúne",
-        "al",
-        "menos",
-        "una",
-        "vez",
-        "al",
-        "año."
+        "propietarios",
+        "suele",
+        "hablar",
+        "de",
+        "las",
+        "cuentas",
+        "del",
+        "edificio."
       ],
       "solution": [
         "La",
-        "Junta",
+        "junta",
         "de",
-        "Propietarios",
-        "se",
-        "reúne",
-        "al",
-        "menos",
-        "una",
-        "vez",
-        "al",
-        "año."
+        "propietarios",
+        "suele",
+        "hablar",
+        "de",
+        "las",
+        "cuentas",
+        "del",
+        "edificio."
       ],
-      "english": "The Homeowners' Board meets at least once a year.",
+      "english": "The owners' meeting usually talks about the building's accounts.",
       "teaches": [
-        "b1-housing-registration-vocab"
+        "habitos-soler"
       ]
     },
     {
       "id": "b1-vivienda-03.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Todos los propietarios del edificio deben contribuir a los gastos de mantenimiento de las zonas comunes.",
-      "english": "All owners in the building must contribute to the maintenance costs of the common areas.",
+      "sentence": "El presidente se elige por votación, por turno o por sorteo.",
+      "english": "The president is chosen by vote, by turns or by lot.",
       "teaches": [
         "b1-housing-registration-vocab"
       ]

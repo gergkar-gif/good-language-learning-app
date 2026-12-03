@@ -4,86 +4,100 @@
     {
       "id": "b1-vivienda-05.ex01",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama el registro administrativo del ayuntamiento donde deben inscribirse todas las personas que viven habitualmente en un municipio español?",
+      "category": "reading",
+      "question": "Who keeps the padrón, according to the text?",
       "options": [
-        "El Padrón Municipal de Habitantes",
-        "El Registro Mercantil Central",
-        "El Catálogo de Bienes Culturales",
-        "El Boletín de Tráfico"
+        "El ayuntamiento.",
+        "La comunidad autónoma.",
+        "La Policía Nacional."
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-housing-registration-vocab"
-      ]
+      "correct": 0
     },
     {
       "id": "b1-vivienda-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué institución pública se realiza el trámite del empadronamiento cuando una persona llega a vivir a una ciudad o cambia de domicilio?",
+      "question": "Which document can a person show as proof of address, according to the text?",
       "options": [
-        "En el Ayuntamiento del municipio donde reside",
-        "En el Congreso de los Diputados",
-        "En el Museo Nacional del Prado",
-        "En las oficinas de RENFE"
+        "Una autorización del propietario.",
+        "Una factura de la luz.",
+        "El certificado de empadronamiento."
       ],
       "correct": 0
     },
     {
       "id": "b1-vivienda-05.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Para cuál de los siguientes trámites cotidianos es imprescindible presentar el volante o certificado de empadronamiento?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Para qué sirve el volante de empadronamiento?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Para la Tarjeta Sanitaria o escolarizar a los hijos",
-        "Para comprar un billete de autobús urbano sencillo",
-        "Para tomar un café en un bar",
-        "Para entrar en una playa pública"
+        "Es un documento sencillo, solo informativo.",
+        "Es un documento oficial para los trámites formales.",
+        "Es el contrato de alquiler de la vivienda."
       ],
       "correct": 0
     },
     {
       "id": "b1-vivienda-05.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "Si un ciudadano vive seis meses al año en Madrid y cuatro meses en una casa de vacaciones en Alicante, ¿en qué municipio debe estar empadronado según la ley?",
+      "category": "grammar",
+      "question": "To register, you have to bring an identity document. Which sentence says this?",
       "options": [
-        "En el municipio en el que habite más tiempo al año",
-        "En los dos ayuntamientos simultáneamente",
-        "En ninguno de los dos",
-        "En Bruselas"
-      ],
-      "correct": 0
-    },
-    {
-      "id": "b1-vivienda-05.ex05",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué diferencia existe entre el volante y el certificado de empadronamiento?",
-      "options": [
-        "El volante es para trámites comunes y el certificado para trámites oficiales",
-        "El volante solo sirve para conducir coches y el certificado para pilotar aviones",
-        "El volante lo da el médico y el certificado lo da el banco",
-        "No existe el certificado de empadronamiento en España"
+        "Para empadronarse, hay que llevar un documento de identidad.",
+        "Para empadronarse, hay que lleva un documento de identidad.",
+        "Para empadronarse, hay que de llevar un documento de identidad."
       ],
       "correct": 0,
       "teaches": [
-        "b1-housing-registration-vocab"
+        "hay-que"
+      ]
+    },
+    {
+      "id": "b1-vivienda-05.ex05",
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Si una persona se muda a otro municipio, hay que ___ en el nuevo.",
+      "answer": "empadronarse",
+      "english": "If a person moves to another municipality, they have to register in the new one.",
+      "teaches": [
+        "hay-que"
       ]
     },
     {
       "id": "b1-vivienda-05.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Padrón Municipal»?",
-      "options": [
-        "Municipal Register of Inhabitants",
-        "to register one's address at the local town hall",
-        "official certificate of municipal residence",
-        "habitual residence / home address"
+      "pairs": [
+        [
+          "el domicilio",
+          "address"
+        ],
+        [
+          "la autorización",
+          "written permission"
+        ],
+        [
+          "informativo",
+          "for information"
+        ],
+        [
+          "firmado",
+          "signed"
+        ],
+        [
+          "el trámite",
+          "official procedure"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-housing-registration-vocab"
       ]
@@ -92,12 +106,11 @@
       "id": "b1-vivienda-05.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el volante de empadronamiento»?",
+      "question": "Which document do you ask for for formal procedures?",
       "options": [
-        "informational proof-of-address slip",
-        "habitual residence / home address",
-        "registered municipal resident / neighbor",
-        "Electoral Roll (based on the Municipal Register)"
+        "el certificado de empadronamiento",
+        "el volante de empadronamiento",
+        "la autorización del propietario"
       ],
       "correct": 0,
       "teaches": [
@@ -108,65 +121,76 @@
       "id": "b1-vivienda-05.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El trámite de inscribirse como vecino en el registro del ayuntamiento donde uno vive se llama ___.",
-      "answer": "empadronamiento",
-      "english": "The procedure of registering as a resident in the register of the town hall where one lives is called [term].",
+      "sentence": "Los extranjeros sin residencia ___ tienen que renovar la inscripción cada dos años.",
+      "answer": "permanente",
+      "english": "Foreigners without permanent residence have to renew their registration every two years.",
       "teaches": [
         "b1-housing-registration-vocab"
       ]
     },
     {
       "id": "b1-vivienda-05.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El ___ Municipal de Habitantes es gestionado por cada uno de los ayuntamientos de España.",
-      "answer": "Padrón",
-      "english": "The Municipal Register of Inhabitants is managed by each of Spain's town halls.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Estudiante",
+          "text": "¿Qué documentos hay que llevar al ayuntamiento?"
+        },
+        {
+          "speaker": "Profesora",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Hay que llevar un documento de identidad y el contrato de alquiler.",
+        "Hay que llevas un documento de identidad y el contrato de alquiler.",
+        "Hay que llevado un documento de identidad y el contrato de alquiler."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-housing-registration-vocab"
+        "hay-que"
       ]
     },
     {
       "id": "b1-vivienda-05.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Toda",
-        "persona",
+        "Hay",
         "que",
-        "vive",
-        "en",
-        "España",
-        "debe",
         "empadronarse",
         "en",
-        "su",
-        "ayuntamiento."
+        "el",
+        "municipio",
+        "en",
+        "el",
+        "que",
+        "vives."
       ],
       "solution": [
-        "Toda",
-        "persona",
+        "Hay",
         "que",
-        "vive",
-        "en",
-        "España",
-        "debe",
         "empadronarse",
         "en",
-        "su",
-        "ayuntamiento."
+        "el",
+        "municipio",
+        "en",
+        "el",
+        "que",
+        "vives."
       ],
-      "english": "Every person living in Spain must register their address at their town hall.",
+      "english": "You have to register in the municipality where you live.",
       "teaches": [
-        "b1-housing-registration-vocab"
+        "hay-que"
       ]
     },
     {
       "id": "b1-vivienda-05.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El certificado de empadronamiento acredita el domicilio habitual de un ciudadano en su municipio.",
-      "english": "The certificate of registration certifies the habitual address of a citizen in their municipality.",
+      "sentence": "El certificado de empadronamiento es oficial y va firmado.",
+      "english": "The padrón certificate is official and signed.",
       "teaches": [
         "b1-housing-registration-vocab"
       ]

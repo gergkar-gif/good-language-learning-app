@@ -4,78 +4,88 @@
     {
       "id": "b1-transporte-consolidation.ex01",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llaman los trenes de alta velocidad de RENFE en España, cuya red es la más extensa de Europa?",
+      "category": "grammar",
+      "question": "Which sentence says \"Algeciras is one of the biggest ports in Spain\"?",
       "options": [
-        "AVE",
-        "TGV francés",
-        "ITV",
-        "BOE"
+        "Algeciras es uno de los puertos más grandes que España.",
+        "Algeciras es uno de los puertos más grandes de España.",
+        "Algeciras es uno de los puertos menos grandes de España."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b1-transport-emergencies-vocab"
+        "superlatives"
       ]
     },
     {
       "id": "b1-transporte-consolidation.ex02",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué empresa de mayoría pública gestiona la red de aeropuertos de interés general en España?",
+      "category": "grammar",
+      "question": "Which sentence says \"Stamps are bought at Correos offices\"?",
       "options": [
-        "AENA",
-        "RENFE",
-        "ADIF",
-        "ONCE"
+        "En las oficinas de Correos se compran sellos.",
+        "En las oficinas de Correos se compra sellos.",
+        "En las oficinas de Correos compran se sellos."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "pasiva-refleja"
+      ]
     },
     {
       "id": "b1-transporte-consolidation.ex03",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué plaza de Madrid se encuentra la famosa placa del «Kilómetro Cero», punto de origen de las seis grandes carreteras radiales de España?",
+      "category": "grammar",
+      "question": "Which sentence says \"The A-4 is the motorway you take to go to Cádiz\"?",
       "options": [
-        "En la Puerta del Sol",
-        "En la Plaza de Oriente",
-        "En la Plaza de Castilla",
-        "En la Glorieta de Atocha"
+        "La A-4 es la autovía por el que se va a Cádiz.",
+        "La A-4 es la autovía la que por se va a Cádiz.",
+        "La A-4 es la autovía por la que se va a Cádiz."
       ],
-      "correct": 0
+      "correct": 2,
+      "teaches": [
+        "relativas-preposicion-el-que"
+      ]
     },
     {
       "id": "b1-transporte-consolidation.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿De cuántos números consta el código postal en España y qué indican sus dos primeras cifras?",
+      "category": "grammar",
+      "question": "Which sentence says \"ADIF is the company that looks after the tracks\"?",
       "options": [
-        "Consta de 5 números (cinco dígitos) y sus dos primeras cifras indican la provincia (del 01 al 52)",
-        "Consta de 2 letras y 1 número",
-        "Consta de 10 números elegidos al azar por cada vecino",
-        "En España no existen códigos postales"
+        "ADIF es la empresa quien cuida las vías.",
+        "ADIF es la empresa que cuida las vías.",
+        "ADIF es la empresa cuya cuida las vías."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "relative-clauses"
+      ]
     },
     {
       "id": "b1-transporte-consolidation.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál es el teléfono público y gratuito en España que ofrece información y ayuda las 24 horas a las víctimas de violencia de género sin dejar rastro en la factura telefónica?",
+      "category": "grammar",
+      "question": "Which sentence says \"If there is an orange warning, the danger is greater\"?",
       "options": [
-        "El 016",
-        "El 060",
-        "El 011",
-        "El 1004"
+        "Si hay un aviso naranja, el peligro es mayor.",
+        "Si habrá un aviso naranja, el peligro es mayor.",
+        "Si haya un aviso naranja, el peligro es mayor."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "si-clauses"
+      ],
+      "distractor_skills": {
+        "1": "futuro-simple"
+      }
     },
     {
       "id": "b1-transporte-consolidation.ex06",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "La compañía pública española que opera los trenes de viajeros y de alta velocidad se llama ___.",
-      "answer": "RENFE",
-      "english": "The Spanish public company that operates passenger and high-speed trains is called [acronym].",
+      "sentence": "Las autopistas pueden tener ___, pero las autovías son gratuitas.",
+      "answer": "peaje",
+      "english": "Motorways may have a toll, but dual carriageways are free.",
       "teaches": [
         "b1-transport-emergencies-vocab"
       ]
@@ -85,28 +95,24 @@
       "type": "sentence-builder",
       "category": "vocabulary",
       "tiles": [
-        "AENA",
-        "gestiona",
-        "la",
-        "red",
-        "de",
-        "aeropuertos",
-        "públicos",
-        "de",
-        "España."
+        "Puertos",
+        "del",
+        "Estado",
+        "coordina",
+        "los",
+        "puertos",
+        "públicos."
       ],
       "solution": [
-        "AENA",
-        "gestiona",
-        "la",
-        "red",
-        "de",
-        "aeropuertos",
-        "públicos",
-        "de",
-        "España."
+        "Puertos",
+        "del",
+        "Estado",
+        "coordina",
+        "los",
+        "puertos",
+        "públicos."
       ],
-      "english": "AENA manages the network of public airports in Spain.",
+      "english": "Puertos del Estado coordinates the public ports.",
       "teaches": [
         "b1-transport-emergencies-vocab"
       ]
@@ -115,8 +121,8 @@
       "id": "b1-transporte-consolidation.ex08",
       "type": "dictation",
       "category": "listening",
-      "sentence": "En las autovías y autopistas españolas la velocidad máxima es de ciento veinte kilómetros por hora.",
-      "english": "On Spanish dual carriageways and motorways the maximum speed is one hundred and twenty kilometers per hour.",
+      "sentence": "La primera línea del AVE unió Madrid y Sevilla en 1992.",
+      "english": "The first AVE line joined Madrid and Seville in 1992.",
       "teaches": [
         "b1-transport-emergencies-vocab"
       ]

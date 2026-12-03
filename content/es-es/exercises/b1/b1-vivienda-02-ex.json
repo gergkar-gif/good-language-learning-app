@@ -4,86 +4,100 @@
     {
       "id": "b1-vivienda-02.ex01",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama comúnmente en España a la persona que alquila una vivienda para vivir en ella pagando una renta mensual (el arrendatario)?",
+      "category": "reading",
+      "question": "What are the two laws on renting, according to the text?",
       "options": [
-        "El inquilino",
-        "El notario",
-        "El registrador",
-        "El conserje"
+        "La Ley de Arrendamientos Urbanos y la Ley por el Derecho a la Vivienda.",
+        "La Ley de Arrendamientos Urbanos y la Ley de Propiedad Horizontal.",
+        "La Ley por el Derecho a la Vivienda y la Ley de Propiedad Horizontal."
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-housing-registration-vocab"
-      ]
+      "correct": 0
     },
     {
       "id": "b1-vivienda-02.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿A cuántas mensualidades de renta equivale la fianza legal obligatoria que debe entregarse al firmar un contrato de alquiler de vivienda habitual en España?",
+      "question": "How long does the landlord have to return the deposit, according to the text?",
       "options": [
-        "A una mensualidad de renta (1 mes)",
-        "A doce mensualidades de renta (1 año entero)",
-        "A diez años de sueldo",
-        "En España está prohibido pedir fianza"
+        "Un mes.",
+        "Un año.",
+        "Cinco años."
       ],
       "correct": 0
     },
     {
       "id": "b1-vivienda-02.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué sucede con la fianza cuando termina el contrato de alquiler y el inquilino entrega las llaves dejando la vivienda en buen estado y al corriente de pagos?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "En el libro hablan del arrendatario. ¿Quién es?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Se le devuelve íntegramente al inquilino",
-        "Pasa a ser propiedad definitiva del alcalde",
-        "Se entrega al presidente de la escalera",
-        "Nunca se devuelve en ningún caso"
+        "Es el inquilino, la persona que paga el alquiler.",
+        "Es el casero, la persona que alquila su vivienda.",
+        "Es la persona de la agencia."
       ],
       "correct": 0
     },
     {
       "id": "b1-vivienda-02.ex04",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama en el lenguaje jurídico del contrato de alquiler al propietario («el casero») y al inquilino?",
+      "category": "grammar",
+      "question": "Although the contract is for one year, the tenant can stay five years. Which sentence says this?",
       "options": [
-        "Arrendador y arrendatario",
-        "Demandante y demandado",
-        "Senador y diputado",
-        "Emisor y cartero"
+        "A pesar de que el contrato es de un año, el inquilino puede quedarse cinco años.",
+        "A pesar de el contrato es de un año, el inquilino puede quedarse cinco años.",
+        "A pesar que el contrato es de un año, el inquilino puede quedarse cinco años."
       ],
       "correct": 0,
       "teaches": [
-        "b1-housing-registration-vocab"
+        "a-pesar-de"
       ]
     },
     {
       "id": "b1-vivienda-02.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "Si el propietario de un piso en alquiler es una persona física, ¿hasta cuántos años tiene derecho el inquilino a prorrogar anualmente su contrato de vivienda habitual según la LAU?",
-      "options": [
-        "Hasta 5 años (y hasta 7 años si el propietario es una empresa)",
-        "Solo 15 días",
-        "Exactamente 50 años obligatorios",
-        "Solo 3 meses en verano"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "___ a esta regla, a veces el casero no devuelve toda la fianza.",
+      "answer": "Pese",
+      "english": "Despite this rule, sometimes the landlord does not return the whole deposit.",
+      "teaches": [
+        "a-pesar-de"
+      ]
     },
     {
       "id": "b1-vivienda-02.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el alquiler»?",
-      "options": [
-        "rent / rental",
-        "tenant / lessee (arrendatario)",
-        "landlord / property owner (arrendador)",
-        "Urban Leases Act (LAU)"
+      "pairs": [
+        [
+          "el casero",
+          "landlord"
+        ],
+        [
+          "el inquilino",
+          "tenant"
+        ],
+        [
+          "la fianza",
+          "deposit"
+        ],
+        [
+          "renovar",
+          "to renew"
+        ],
+        [
+          "romper",
+          "to break"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-housing-registration-vocab"
       ]
@@ -92,12 +106,11 @@
       "id": "b1-vivienda-02.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la fianza»?",
+      "question": "Where must the landlord lodge the deposit in many regions, according to the text?",
       "options": [
-        "security deposit",
-        "Urban Leases Act (LAU)",
-        "monthly rent payment",
-        "eviction"
+        "En una oficina pública.",
+        "En una agencia.",
+        "En el Registro de la Propiedad."
       ],
       "correct": 0,
       "teaches": [
@@ -108,63 +121,78 @@
       "id": "b1-vivienda-02.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "En un contrato de alquiler de vivienda habitual, la ___ obligatoria equivale a un mes de renta.",
-      "answer": "fianza",
-      "english": "In a residential lease contract, the mandatory security deposit equals one month's rent.",
+      "sentence": "Cada año, el contrato se ___ si el inquilino quiere.",
+      "answer": "renueva",
+      "english": "Every year, the contract is renewed if the tenant wants.",
       "teaches": [
         "b1-housing-registration-vocab"
       ]
     },
     {
       "id": "b1-vivienda-02.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La persona que vive de alquiler en un piso pagando una renta mensual al casero se llama ___ o arrendatario.",
-      "answer": "inquilino",
-      "english": "The person who lives renting an apartment paying a monthly rent to the landlord is called a tenant or lessee.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿El inquilino paga la agencia?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "No. A pesar de que el inquilino también usa la agencia, la paga el casero.",
+        "No. A pesar de el inquilino también usa la agencia, la paga el casero.",
+        "No. Pese a que el inquilino también usa la agencia, la pagan el casero."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-housing-registration-vocab"
+        "a-pesar-de"
       ]
     },
     {
       "id": "b1-vivienda-02.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "La",
-        "fianza",
-        "se",
-        "devuelve",
-        "al",
+        "A",
+        "pesar",
+        "de",
+        "los",
+        "problemas,",
+        "el",
         "inquilino",
-        "al",
-        "finalizar",
+        "quiere",
+        "renovar",
         "el",
         "contrato."
       ],
       "solution": [
-        "La",
-        "fianza",
-        "se",
-        "devuelve",
-        "al",
+        "A",
+        "pesar",
+        "de",
+        "los",
+        "problemas,",
+        "el",
         "inquilino",
-        "al",
-        "finalizar",
+        "quiere",
+        "renovar",
         "el",
         "contrato."
       ],
-      "english": "The security deposit is returned to the tenant at the end of the contract.",
+      "english": "Despite the problems, the tenant wants to renew the contract.",
       "teaches": [
-        "b1-housing-registration-vocab"
+        "a-pesar-de"
       ]
     },
     {
       "id": "b1-vivienda-02.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "En el alquiler de vivienda habitual la fianza legal obligatoria es de un mes de renta.",
-      "english": "In residential rentals the mandatory legal security deposit is one month's rent.",
+      "sentence": "Cuando el contrato termina, el inquilino devuelve las llaves.",
+      "english": "When the contract ends, the tenant returns the keys.",
       "teaches": [
         "b1-housing-registration-vocab"
       ]

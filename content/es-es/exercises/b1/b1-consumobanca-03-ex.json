@@ -5,25 +5,23 @@
       "id": "b1-consumobanca-03.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿De cuántos años es la garantía legal obligatoria para todos los productos nuevos duraderos (como un electrodoméstico o un ordenador) comprados en España?",
+      "question": "How long do you have to return an online purchase, according to the text?",
       "options": [
-        "De 3 años",
-        "De 3 meses únicamente",
-        "De 15 días",
-        "En España no existe garantía obligatoria"
+        "Tres años.",
+        "Catorce días.",
+        "Treinta días."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-consumobanca-03.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué documento oficial están obligados a tener y entregar gratuitamente todos los comercios, bares y empresas de servicios en España si un cliente desea presentar una queja formal ante la administración de consumo?",
+      "question": "What must a shop do if a product has a defect, according to the text?",
       "options": [
-        "La Hoja de Reclamaciones oficial",
-        "El testamento notarial",
-        "La papeleta del Senado",
-        "El libro de familia"
+        "Repararlo o cambiarlo.",
+        "Enviarlo a la OMIC.",
+        "Venderlo más barato."
       ],
       "correct": 0
     },
@@ -31,25 +29,23 @@
       "id": "b1-consumobanca-03.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "Cuando se realiza una compra por internet o a distancia en España, ¿de cuántos días naturales dispone como mínimo el consumidor para ejercer su derecho legal de desistimiento y devolver el producto sin dar explicaciones?",
+      "question": "Which statement is true, according to the text?",
       "options": [
-        "De 14 días naturales",
-        "De 2 horas solamente",
-        "De 10 años",
-        "En internet está prohibido devolver productos"
+        "La OMIC y la OCU son asociaciones de consumidores.",
+        "La OMIC y FACUA son asociaciones de consumidores.",
+        "La OCU y FACUA son asociaciones de consumidores."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-consumobanca-03.ex04",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significan las siglas municipales OMIC, presentes en los ayuntamientos españoles para defender a los compradores?",
+      "question": "What does *el tique* mean?",
       "options": [
-        "Oficina Municipal de Información al Consumidor",
-        "Organización Marítima Internacional de Cruceros",
-        "Oficina Meteorológica de las Islas Canarias",
-        "Ordenanza de Museos de Interés Cultural"
+        "receipt",
+        "complaint form",
+        "guarantee"
       ],
       "correct": 0,
       "teaches": [
@@ -59,44 +55,52 @@
     {
       "id": "b1-consumobanca-03.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Para qué es imprescindible conservar el ticket de compra o la factura después de comprar un producto?",
+      "category": "grammar",
+      "question": "Which sentence says \"You can return it as long as you have the receipt\"?",
       "options": [
-        "Para poder cambiar el artículo o hacer valer la garantía",
-        "Para pagar menos IVA en la próxima compra",
-        "Para abrir una cuenta corriente en el banco",
-        "Para votar en las elecciones municipales"
+        "Puedes devolverlo con tal de que tienes el tique.",
+        "Puedes devolverlo con tal de que tengas el tique.",
+        "Puedes devolverlo con tal de que tendrás el tique."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "conditional-conjunctions"
+      ],
+      "distractor_skills": {
+        "0": "present-tense",
+        "2": "futuro-simple"
+      }
     },
     {
       "id": "b1-consumobanca-03.ex06",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Hoja de Reclamaciones»?",
+      "category": "grammar",
+      "question": "Which sentence says \"You won't be able to complain later unless you keep the receipt\"?",
       "options": [
-        "official Consumer Complaint Form (mandatory in all shops and bars)",
-        "statutory warranty (3 years for new durable goods in Spain)",
-        "purchase receipt / sales slip",
-        "Municipal Consumer Information Office (Oficina Municipal de Información al Consumidor)"
+        "No podrás reclamar después a menos que guardas el tique.",
+        "No podrás reclamar después a menos que guardarás el tique.",
+        "No podrás reclamar después a menos que guardes el tique."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b1-consumer-banking-services-vocab"
-      ]
+        "conditional-conjunctions"
+      ],
+      "distractor_skills": {
+        "0": "present-tense",
+        "1": "futuro-simple"
+      }
     },
     {
       "id": "b1-consumobanca-03.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el derecho de desistimiento»?",
+      "question": "Which word means \"defect, fault\"?",
       "options": [
-        "right of withdrawal (14 calendar days for online/distance purchases)",
-        "Municipal Consumer Information Office (Oficina Municipal de Información al Consumidor)",
-        "consumer",
-        "consumer arbitration (free extrajudicial dispute resolution)"
+        "la compra",
+        "el defecto",
+        "la garantía"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "b1-consumer-banking-services-vocab"
       ]
@@ -104,21 +108,21 @@
     {
       "id": "b1-consumobanca-03.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Si un cliente quiere presentar una queja oficial en un comercio o restaurante, tiene derecho a pedir la ___ de Reclamaciones.",
-      "answer": "Hoja",
-      "english": "If a customer wants to file an official complaint in a shop or restaurant, they have the right to ask for the Complaint [sheet of paper].",
+      "category": "grammar",
+      "sentence": "La tienda no te devuelve el dinero a ___ que el producto tenga un defecto.",
+      "answer": "menos",
+      "english": "The shop doesn't give you your money back unless the product is faulty.",
       "teaches": [
-        "b1-consumer-banking-services-vocab"
+        "conditional-conjunctions"
       ]
     },
     {
       "id": "b1-consumobanca-03.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "En España, todos los productos nuevos duraderos cuentan con una ___ legal de tres años.",
-      "answer": "garantía",
-      "english": "In Spain, all new durable goods come with a statutory three-year [assurance against defects].",
+      "sentence": "Todas las tiendas deben tener hojas de ___.",
+      "answer": "reclamaciones",
+      "english": "All shops must have complaint forms.",
       "teaches": [
         "b1-consumer-banking-services-vocab"
       ]
@@ -126,46 +130,42 @@
     {
       "id": "b1-consumobanca-03.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Todos",
-        "los",
-        "comercios",
-        "deben",
-        "tener",
-        "Hojas",
+        "Puedes",
+        "devolverlo",
+        "con",
+        "tal",
         "de",
-        "Reclamaciones",
-        "a",
-        "disposición",
-        "del",
-        "público."
+        "que",
+        "no",
+        "lo",
+        "uses",
+        "mal."
       ],
       "solution": [
-        "Todos",
-        "los",
-        "comercios",
-        "deben",
-        "tener",
-        "Hojas",
+        "Puedes",
+        "devolverlo",
+        "con",
+        "tal",
         "de",
-        "Reclamaciones",
-        "a",
-        "disposición",
-        "del",
-        "público."
+        "que",
+        "no",
+        "lo",
+        "uses",
+        "mal."
       ],
-      "english": "All shops must have Complaint Forms available to the public.",
+      "english": "You can return it as long as you don't misuse it.",
       "teaches": [
-        "b1-consumer-banking-services-vocab"
+        "conditional-conjunctions"
       ]
     },
     {
       "id": "b1-consumobanca-03.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "En España los productos nuevos tienen una garantía legal obligatoria de tres años.",
-      "english": "In Spain new products have a mandatory legal warranty of three years.",
+      "sentence": "En la OMIC le ayudan al consumidor a reclamar.",
+      "english": "At the OMIC they help the consumer to make a complaint.",
       "teaches": [
         "b1-consumer-banking-services-vocab"
       ]

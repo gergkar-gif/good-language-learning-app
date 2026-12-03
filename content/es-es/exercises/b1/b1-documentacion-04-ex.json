@@ -5,12 +5,11 @@
       "id": "b1-documentacion-04.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es el plazo general de residencia legal y continuada en España exigido para solicitar la nacionalidad española, y a cuántos años se reduce para los ciudadanos de países iberoamericanos, Andorra, Filipinas, Guinea Ecuatorial, Portugal o sefardíes?",
+      "question": "How many years do refugees need, according to the text?",
       "options": [
-        "10 años general y 2 años para iberoamericanos",
-        "20 años general y 15 años para iberoamericanos",
-        "6 meses general y 1 mes para iberoamericanos",
-        "50 años para todos sin excepción"
+        "Cinco años.",
+        "Diez años.",
+        "Un año."
       ],
       "correct": 0
     },
@@ -18,66 +17,92 @@
       "id": "b1-documentacion-04.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuántos años de residencia legal y continuada necesita una persona extranjera que lleva un año casada con un ciudadano o ciudadana español (y no está separada) para poder solicitar la nacionalidad española?",
+      "question": "What is the CCSE test about, according to the text?",
       "options": [
-        "1 año de residencia legal",
-        "10 años de residencia legal",
-        "5 años de residencia legal",
-        "8 años de residencia legal"
+        "La Constitución, la cultura y la sociedad de España.",
+        "La gramática y el vocabulario del español.",
+        "La historia y el arte de Europa."
       ],
       "correct": 0
     },
     {
       "id": "b1-documentacion-04.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué se jura o promete obligatoriamente ante el Registro Civil o el notario en el acto final para adquirir la nacionalidad española por residencia?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué promete una persona en la jura?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Fidelidad al Rey y obediencia a la Constitución y a las leyes",
-        "No viajar nunca fuera de España",
-        "Aprender de memoria todas las carreteras nacionales",
-        "Comprar una vivienda en Madrid"
+        "Lealtad al Rey y obediencia a la Constitución y a las leyes.",
+        "Lealtad al Gobierno y obediencia al Ministerio de Justicia.",
+        "Lealtad a su país y obediencia a la Constitución."
       ],
       "correct": 0
     },
     {
       "id": "b1-documentacion-04.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué ministerio del Gobierno de España es el encargado de conceder la nacionalidad española por residencia?",
+      "category": "grammar",
+      "question": "A person can apply as long as they live in Spain legally. Which sentence says this?",
       "options": [
-        "El Ministerio de Justicia",
-        "El Ministerio de Transportes",
-        "El Ministerio de Cultura",
-        "El Ministerio de Sanidad"
+        "Puede pedirla siempre que viva en España de forma legal.",
+        "Puede pedirla siempre que vive en España de forma legal.",
+        "Puede pedirla siempre que vivirá en España de forma legal."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "conditional-conjunctions"
+      ],
+      "distractor_skills": {
+        "1": "present-tense",
+        "2": "futuro-simple"
+      }
     },
     {
       "id": "b1-documentacion-04.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Están obligados los ciudadanos nacionales de países hispanohablantes de Iberoamérica a realizar el examen de idioma DELE A2 para solicitar la nacionalidad española?",
-      "options": [
-        "No, están exentos del DELE por su idioma oficial",
-        "Sí, deben hacer el examen DELE C2 obligatorio",
-        "Sí, y además un examen de francés",
-        "Sí, deben hacer solo el examen DELE A2"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "El solicitante hace el DELE A2, a menos que ___ de un país de habla española.",
+      "answer": "sea",
+      "english": "The applicant takes the DELE A2, unless they are from a Spanish-speaking country.",
+      "hint": "ser",
+      "teaches": [
+        "conditional-conjunctions"
+      ]
     },
     {
       "id": "b1-documentacion-04.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la nacionalidad por residencia»?",
-      "options": [
-        "Spanish nationality by residence",
-        "Constitutional and Sociocultural Knowledge of Spain test",
-        "good civic conduct (no criminal record)",
-        "dual nationality / dual citizenship"
+      "pairs": [
+        [
+          "el solicitante",
+          "applicant"
+        ],
+        [
+          "el refugiado",
+          "refugee"
+        ],
+        [
+          "jurar",
+          "to swear"
+        ],
+        [
+          "la lealtad",
+          "loyalty"
+        ],
+        [
+          "renunciar a",
+          "to give up"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-identity-documents-vocab"
       ]
@@ -86,12 +111,11 @@
       "id": "b1-documentacion-04.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la jura de nacionalidad»?",
+      "question": "Which word means \"test, exam\"?",
       "options": [
-        "oath or affirmation of allegiance for nationality",
-        "dual nationality / dual citizenship",
-        "Sephardic (descendant of Spanish Jews)",
-        "obedience to the Constitution and the laws"
+        "la prueba",
+        "la lealtad",
+        "la promesa"
       ],
       "correct": 0,
       "teaches": [
@@ -102,63 +126,86 @@
       "id": "b1-documentacion-04.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Los ciudadanos de origen de países iberoamericanos, Portugal, Filipinas o Andorra pueden solicitar la nacionalidad española tras ___ años de residencia legal.",
-      "answer": "2",
-      "english": "Citizens of origin from Ibero-American countries, Portugal, the Philippines, or Andorra can apply for Spanish nationality after [number] years of legal residence.",
+      "sentence": "Se puede jurar o ___ lealtad al Rey.",
+      "answer": "prometer",
+      "english": "You can swear or promise loyalty to the King.",
       "teaches": [
         "b1-identity-documents-vocab"
       ]
     },
     {
       "id": "b1-documentacion-04.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Para adquirir la nacionalidad española es obligatorio jurar o prometer fidelidad al Rey y obediencia a la ___ y a las leyes.",
-      "answer": "Constitución",
-      "english": "To acquire Spanish nationality it is mandatory to swear or affirm allegiance to the King and obedience to the [founding law] and the laws.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Carlos",
+          "text": "¿Hacen falta diez años para todos?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "No, dos años con tal de que la persona sea de algunos países.",
+        "No, dos años con tal de que la persona es de algunos países.",
+        "No, dos años con tal de que la persona será de algunos países."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-identity-documents-vocab"
-      ]
+        "conditional-conjunctions"
+      ],
+      "distractor_skills": {
+        "1": "present-tense",
+        "2": "futuro-simple"
+      }
     },
     {
       "id": "b1-documentacion-04.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "El",
-        "Ministerio",
+        "Tiene",
+        "que",
+        "renunciar",
+        "a",
+        "su",
+        "nacionalidad,",
+        "a",
+        "menos",
+        "que",
+        "sea",
         "de",
-        "Justicia",
-        "concede",
-        "la",
-        "nacionalidad",
-        "española",
-        "por",
-        "residencia."
+        "algunos",
+        "países."
       ],
       "solution": [
-        "El",
-        "Ministerio",
+        "Tiene",
+        "que",
+        "renunciar",
+        "a",
+        "su",
+        "nacionalidad,",
+        "a",
+        "menos",
+        "que",
+        "sea",
         "de",
-        "Justicia",
-        "concede",
-        "la",
-        "nacionalidad",
-        "española",
-        "por",
-        "residencia."
+        "algunos",
+        "países."
       ],
-      "english": "The Ministry of Justice grants Spanish nationality by residence.",
+      "english": "They have to give up their nationality, unless they are from certain countries.",
       "teaches": [
-        "b1-identity-documents-vocab"
+        "conditional-conjunctions"
       ]
     },
     {
       "id": "b1-documentacion-04.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Al adquirir la nacionalidad se jura o promete fidelidad al Rey y obediencia a la Constitución.",
-      "english": "Upon acquiring nationality, one swears or affirms allegiance to the King and obedience to the Constitution.",
+      "sentence": "Para la nacionalidad por residencia, hacen falta en general diez años.",
+      "english": "For nationality by residence, ten years are needed in general.",
       "teaches": [
         "b1-identity-documents-vocab"
       ]

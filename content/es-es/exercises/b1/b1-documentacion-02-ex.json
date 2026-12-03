@@ -4,86 +4,100 @@
     {
       "id": "b1-documentacion-02.ex01",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significan las siglas NIE en la documentación oficial española?",
+      "category": "reading",
+      "question": "What is the NIE needed for, according to the text?",
       "options": [
-        "Número de Identidad de Extranjero",
-        "Normativa Interna de Educación",
-        "Núcleo Industrial Español",
-        "Notificación de Impuestos Especiales"
+        "Para pagar impuestos, trabajar o firmar un contrato.",
+        "Para votar en las elecciones generales de España.",
+        "Para viajar fuera de la Unión Europea sin pasaporte."
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-identity-documents-vocab"
-      ]
+      "correct": 0
     },
     {
       "id": "b1-documentacion-02.ex02",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama la tarjeta física con fotografía y huella dactilar que acredita la residencia legal en España de los extranjeros no comunitarios por más de seis meses?",
+      "category": "reading",
+      "question": "Which document does the student from France have, according to the text?",
       "options": [
-        "La Tarjeta de Identidad de Extranjero (TIE)",
-        "El Documento Nacional de Identidad (DNI)",
-        "El carné de familia numerosa",
-        "El pasaporte diplomático"
+        "El certificado de registro.",
+        "La Tarjeta de Identidad de Extranjero.",
+        "El Documento Nacional de Identidad."
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-identity-documents-vocab"
-      ]
+      "correct": 0
     },
     {
       "id": "b1-documentacion-02.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué trámite deben realizar los ciudadanos de otro país de la Unión Europea si van a residir en España durante más de tres meses?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿El NIE cambia si un extranjero se va y vuelve años después?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Inscribirse en el Registro Central de Extranjeros",
-        "Pedir un visado turístico de quince días en la frontera",
-        "Solicitar asilo político obligatorio",
-        "Renunciar a su nacionalidad europea"
+        "No, el número es el mismo para toda la vida.",
+        "Sí, cada vez recibe un número nuevo.",
+        "Sí, si vuelve después de tres meses."
       ],
       "correct": 0
     },
     {
       "id": "b1-documentacion-02.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué plazo debe solicitar personalmente la TIE un ciudadano extracomunitario que ha obtenido una autorización para residir en España más de seis meses?",
+      "category": "grammar",
+      "question": "The TIE is the card that non-EU foreigners receive. Which sentence says this?",
       "options": [
-        "En el plazo de un mes desde su entrada o concesión",
-        "Solo después de cinco años de residencia continuada",
-        "Nunca: la TIE no se solicita personalmente",
-        "En el plazo de veinticuatro horas"
+        "La TIE es la tarjeta que reciben los extranjeros de fuera de la Unión.",
+        "La TIE es la tarjeta quien reciben los extranjeros de fuera de la Unión.",
+        "La TIE es la tarjeta cuya reciben los extranjeros de fuera de la Unión."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "relative-clauses"
+      ]
     },
     {
       "id": "b1-documentacion-02.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cambia el número de NIE de un residente extranjero cada vez que renueva su tarjeta TIE o cambia de domicilio en España?",
-      "options": [
-        "No, el NIE es personal, único e invariable",
-        "Sí, cambia todos los meses de enero",
-        "Sí, cambia cada vez que se muda de barrio",
-        "Sí, cambia al cambiar de empresa"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "El NIE es un número ___ tiene cada extranjero en España.",
+      "answer": "que",
+      "english": "The NIE is a number that every foreigner in Spain has.",
+      "teaches": [
+        "relative-clauses"
+      ]
     },
     {
       "id": "b1-documentacion-02.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el NIE»?",
-      "options": [
-        "Foreigner Identity Number (Número de Identidad de Extranjero)",
-        "Foreigner Identity Card (Tarjeta de Identidad de Extranjero)",
-        "Immigration Office (Subdelegación del Gobierno)",
-        "long-term residence permit (after 5 years of legal residence)"
+      "pairs": [
+        [
+          "el extranjero",
+          "foreigner"
+        ],
+        [
+          "el ciudadano",
+          "citizen"
+        ],
+        [
+          "la tarjeta",
+          "card"
+        ],
+        [
+          "mostrar",
+          "to show"
+        ],
+        [
+          "el permiso de residencia",
+          "residence permit"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-identity-documents-vocab"
       ]
@@ -92,12 +106,11 @@
       "id": "b1-documentacion-02.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el ciudadano de la Unión Europea»?",
+      "question": "Which document shows the NIE of an EU citizen who lives in Spain?",
       "options": [
-        "European Union citizen",
-        "long-term residence permit (after 5 years of legal residence)",
-        "family reunification",
-        "visa"
+        "el certificado de registro",
+        "el permiso de residencia",
+        "el pasaporte español"
       ],
       "correct": 0,
       "teaches": [
@@ -108,40 +121,51 @@
       "id": "b1-documentacion-02.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El código alfanumérico personal que identifica a los residentes extranjeros en España es el ___.",
-      "hint": "Número de Identidad de Extranjero",
-      "answer": "NIE",
-      "english": "The personal alphanumeric code that identifies foreign residents in Spain is the [acronym] (Foreigner Identity Number).",
+      "sentence": "Los extranjeros de fuera de la Unión Europea necesitan un permiso de ___.",
+      "answer": "residencia",
+      "english": "Foreigners from outside the European Union need a residence permit.",
       "teaches": [
         "b1-identity-documents-vocab"
       ]
     },
     {
       "id": "b1-documentacion-02.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La tarjeta física con fotografía que acredita la residencia legal de ciudadanos extracomunitarios es la ___.",
-      "hint": "Tarjeta de Identidad de Extranjero",
-      "answer": "TIE",
-      "english": "The physical card with a photograph that certifies the legal residence of non-EU citizens is the [acronym] (Foreigner Identity Card).",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Estudiante",
+          "text": "¿Quiénes reciben el certificado de registro?"
+        },
+        {
+          "speaker": "Profesora",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Los ciudadanos de la Unión que viven aquí más de tres meses.",
+        "Los ciudadanos de la Unión quien viven aquí más de tres meses.",
+        "Los ciudadanos de la Unión cuyos viven aquí más de tres meses."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-identity-documents-vocab"
+        "relative-clauses"
       ]
     },
     {
       "id": "b1-documentacion-02.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
         "El",
         "NIE",
         "es",
-        "el",
-        "Número",
-        "de",
-        "Identidad",
-        "de",
-        "Extranjero",
+        "un",
+        "número",
+        "que",
+        "tiene",
+        "cada",
+        "extranjero",
         "en",
         "España."
       ],
@@ -149,26 +173,26 @@
         "El",
         "NIE",
         "es",
-        "el",
-        "Número",
-        "de",
-        "Identidad",
-        "de",
-        "Extranjero",
+        "un",
+        "número",
+        "que",
+        "tiene",
+        "cada",
+        "extranjero",
         "en",
         "España."
       ],
-      "english": "The NIE is the Foreigner Identity Number in Spain.",
+      "english": "The NIE is a number that every foreigner in Spain has.",
       "teaches": [
-        "b1-identity-documents-vocab"
+        "relative-clauses"
       ]
     },
     {
       "id": "b1-documentacion-02.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "La Tarjeta de Identidad de Extranjero acredita la residencia legal en España de ciudadanos extracomunitarios.",
-      "english": "The Foreigner Identity Card certifies the legal residence in Spain of non-EU citizens.",
+      "sentence": "En la TIE están la foto de la persona y su NIE.",
+      "english": "The person's photo and their NIE are on the TIE.",
       "teaches": [
         "b1-identity-documents-vocab"
       ]

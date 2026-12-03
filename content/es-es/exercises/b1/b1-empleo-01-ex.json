@@ -5,88 +5,99 @@
       "id": "b1-empleo-01.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es la edad mínima legal para poder trabajar en España (con autorización de los padres o tutores si aún no se es mayor de edad)?",
+      "question": "What does a young person of 16 or 17 need to work, according to the text?",
       "options": [
-        "16 años",
-        "12 años",
-        "14 años",
-        "21 años"
+        "El permiso de sus padres.",
+        "El permiso del Gobierno.",
+        "Un contrato temporal."
       ],
       "correct": 0
     },
     {
       "id": "b1-empleo-01.ex02",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama la ley principal que regula los derechos y deberes de los trabajadores asalariados y las empresas en España?",
+      "category": "reading",
+      "question": "Since when has the permanent contract been the normal contract, according to the text?",
       "options": [
-        "El Estatuto de los Trabajadores",
-        "El Código de la Circulación",
-        "La Ley de Propiedad Horizontal",
-        "La Ley de Costas"
+        "Desde la reforma laboral de 2021.",
+        "Desde el Estatuto de los Trabajadores de 1980.",
+        "Desde la reforma laboral de 2026."
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-labour-market-social-security-vocab"
-      ]
+      "correct": 0
     },
     {
       "id": "b1-empleo-01.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Cuántos días naturales de vacaciones pagadas al año corresponden como mínimo por ley a un trabajador en España?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué es un contrato fijo discontinuo?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "30 días naturales al año",
-        "7 días naturales al año",
-        "10 días naturales cada dos años",
-        "Ninguno si tiene contrato indefinido"
+        "Es un contrato para los trabajos de una temporada.",
+        "Es un contrato para sustituir a un trabajador enfermo.",
+        "Es un contrato para los jóvenes de 16 y 17 años."
       ],
       "correct": 0
     },
     {
       "id": "b1-empleo-01.ex04",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significan las siglas laborales SMI en España?",
+      "category": "grammar",
+      "question": "The contract is the document in which the conditions of the job are set out. Which sentence says this?",
       "options": [
-        "Salario Mínimo Interprofesional",
-        "Servicio Médico Infantil",
-        "Sistema Monetario Internacional",
-        "Sindicato de Maestros Independientes"
+        "El contrato es el documento en el que están las condiciones.",
+        "El contrato es el documento en la que están las condiciones.",
+        "El contrato es el documento el que están las condiciones."
       ],
       "correct": 0,
       "teaches": [
-        "b1-labour-market-social-security-vocab"
+        "relativas-preposicion-el-que"
       ]
     },
     {
       "id": "b1-empleo-01.ex05",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama el acuerdo negociado entre los sindicatos de trabajadores y los representantes de los empresarios para regular los sueldos y horarios de un sector concreto?",
-      "options": [
-        "El convenio colectivo",
-        "El testamento vital",
-        "La escritura hipotecaria",
-        "El padrón municipal"
-      ],
-      "correct": 0,
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "El verano es la temporada en ___ que los hoteles necesitan más trabajadores.",
+      "answer": "la",
+      "english": "Summer is the season in which hotels need more workers.",
       "teaches": [
-        "b1-labour-market-social-security-vocab"
+        "relativas-preposicion-el-que"
       ]
     },
     {
       "id": "b1-empleo-01.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Estatuto de los Trabajadores»?",
-      "options": [
-        "Workers' Statute (Spanish labor law)",
-        "permanent employment contract",
-        "National Minimum Wage (SMI)",
-        "paid holidays / paid annual leave"
+      "pairs": [
+        [
+          "el trabajador",
+          "worker"
+        ],
+        [
+          "la temporada",
+          "season"
+        ],
+        [
+          "sustituir",
+          "to replace, to stand in for"
+        ],
+        [
+          "como máximo",
+          "at most"
+        ],
+        [
+          "la reforma laboral",
+          "labour reform"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-labour-market-social-security-vocab"
       ]
@@ -95,12 +106,11 @@
       "id": "b1-empleo-01.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la jornada laboral»?",
+      "question": "Which phrase means \"temporary contract\"?",
       "options": [
-        "working hours / workday",
-        "paid holidays / paid annual leave",
-        "bonus / extra salary payment (summer and Christmas)",
-        "salaried employee (working for an employer)"
+        "el contrato temporal",
+        "el contrato indefinido",
+        "la jornada laboral"
       ],
       "correct": 0,
       "teaches": [
@@ -111,65 +121,78 @@
       "id": "b1-empleo-01.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "La edad mínima legal para trabajar en España es de ___ años.",
-      "answer": "16",
-      "english": "The minimum legal age to work in Spain is [number] years.",
+      "sentence": "Desde 2022, el contrato normal es el contrato ___.",
+      "answer": "indefinido",
+      "english": "Since 2022, the normal contract has been the permanent contract.",
       "teaches": [
         "b1-labour-market-social-security-vocab"
       ]
     },
     {
       "id": "b1-empleo-01.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La ley fundamental que protege los derechos laborales en España es el ___ de los Trabajadores.",
-      "answer": "Estatuto",
-      "english": "The fundamental law protecting labor rights in Spain is the Workers' Statute.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Profesora",
+          "text": "¿Qué es el Estatuto de los Trabajadores?"
+        },
+        {
+          "speaker": "Estudiante",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Es la ley en la que están los derechos de los trabajadores.",
+        "Es la ley en el que están los derechos de los trabajadores.",
+        "Es la ley la que están los derechos de los trabajadores."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-labour-market-social-security-vocab"
+        "relativas-preposicion-el-que"
       ]
     },
     {
       "id": "b1-empleo-01.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
         "La",
-        "edad",
-        "mínima",
+        "empresa",
         "para",
-        "trabajar",
+        "la",
+        "que",
+        "trabaja",
+        "mi",
+        "hermano",
+        "está",
         "en",
-        "España",
-        "es",
-        "de",
-        "dieciséis",
-        "años."
+        "Madrid."
       ],
       "solution": [
         "La",
-        "edad",
-        "mínima",
+        "empresa",
         "para",
-        "trabajar",
+        "la",
+        "que",
+        "trabaja",
+        "mi",
+        "hermano",
+        "está",
         "en",
-        "España",
-        "es",
-        "de",
-        "dieciséis",
-        "años."
+        "Madrid."
       ],
-      "english": "The minimum age to work in Spain is sixteen years.",
+      "english": "The company my brother works for is in Madrid.",
       "teaches": [
-        "b1-labour-market-social-security-vocab"
+        "relativas-preposicion-el-que"
       ]
     },
     {
       "id": "b1-empleo-01.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El Estatuto de los Trabajadores garantiza treinta días naturales de vacaciones pagadas al año.",
-      "english": "The Workers' Statute guarantees thirty calendar days of paid vacation per year.",
+      "sentence": "La jornada laboral es de cuarenta horas a la semana como máximo.",
+      "english": "The working week is forty hours at most.",
       "teaches": [
         "b1-labour-market-social-security-vocab"
       ]

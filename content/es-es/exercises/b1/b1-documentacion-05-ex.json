@@ -5,12 +5,11 @@
       "id": "b1-documentacion-05.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué organismo dependiente del Ministerio del Interior expide los permisos de conducir y regula la seguridad vial en España?",
+      "question": "What must a person do if there is no agreement with their country, according to the text?",
       "options": [
-        "La Dirección General de Tráfico (DGT)",
-        "La Sociedad Estatal de Correos",
-        "El Instituto Nacional de Estadística (INE)",
-        "El Museo Reina Sofía"
+        "Hacer el examen de conducir en España.",
+        "Hacer el canje en los primeros seis meses.",
+        "Pedir la apostilla de su permiso."
       ],
       "correct": 0
     },
@@ -18,69 +17,91 @@
       "id": "b1-documentacion-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es la edad mínima legal en España para obtener el permiso de conducir de coches turismos (permiso de la clase B)?",
+      "question": "Who issues the certificado digital, according to the text?",
       "options": [
-        "18 años",
-        "14 años",
-        "16 años sin examen",
-        "21 años"
+        "La FNMT.",
+        "La DGT.",
+        "El Ministerio de Justicia."
       ],
       "correct": 0
     },
     {
       "id": "b1-documentacion-05.ex03",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama la revisión técnica obligatoria que deben pasar periódicamente los automóviles en España para comprobar que sus frenos, luces y emisiones son seguros para circular?",
-      "options": [
-        "La Inspección Técnica de Vehículos (ITV)",
-        "La Prueba de Acceso a la Universidad (PAU)",
-        "La Declaración de la Renta (IRPF)",
-        "El Censo Electoral"
+      "type": "dialogue-complete",
+      "category": "reading",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Qué necesita un documento de un país que no está en el convenio?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-identity-documents-vocab"
-      ]
+      "options": [
+        "Necesita la legalización.",
+        "Necesita la apostilla.",
+        "Necesita el certificado digital."
+      ],
+      "correct": 0
     },
     {
       "id": "b1-documentacion-05.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Con cuántos puntos iniciales comienza un conductor novel al obtener su primer carné de conducir en España y hasta qué máximo puede llegar si no comete infracciones?",
+      "category": "grammar",
+      "question": "The DGT tells you: make an appointment. Which instruction says this?",
       "options": [
-        "Comienza con 8 puntos (pasa luego a 12) y puede llegar hasta un máximo de 15 puntos",
-        "Comienza con 100 puntos y llega a 500",
-        "Comienza con 1 punto y nunca sube",
-        "El carné de conducir español no tiene puntos"
+        "Pida cita.",
+        "Pide cita.",
+        "Pidas cita."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "imperativo-formal-usted"
+      ],
+      "distractor_skills": {
+        "1": "imperativo-afirmativo-irregular"
+      }
     },
     {
       "id": "b1-documentacion-05.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué seguro es obligatorio por ley para que cualquier coche o motocicleta pueda circular por las calles y carreteras de España?",
-      "options": [
-        "El seguro obligatorio de responsabilidad civil del vehículo",
-        "Un seguro privado de viajes aéreos",
-        "Un seguro de incendios forestales",
-        "Ningún seguro es obligatorio"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "___ el documento original y una copia.",
+      "answer": "Lleve",
+      "english": "Bring the original document and a copy (usted).",
+      "hint": "llevar, usted",
+      "teaches": [
+        "imperativo-formal-usted"
+      ]
     },
     {
       "id": "b1-documentacion-05.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Dirección General de Tráfico»?",
-      "options": [
-        "Directorate-General for Traffic (DGT)",
-        "points-based driving license",
-        "Technical Vehicle Inspection / MOT (Inspección Técnica de Vehículos)",
-        "Hague Apostille (international document authentication stamp)"
+      "pairs": [
+        [
+          "el canje",
+          "exchange (of a licence)"
+        ],
+        [
+          "el acuerdo",
+          "agreement"
+        ],
+        [
+          "la apostilla",
+          "apostille"
+        ],
+        [
+          "la legalización",
+          "legalisation"
+        ],
+        [
+          "pedir cita",
+          "to make an appointment"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-identity-documents-vocab"
       ]
@@ -89,12 +110,11 @@
       "id": "b1-documentacion-05.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el canje del permiso de conducir»?",
+      "question": "Which phrase means \"driving licence\"?",
       "options": [
-        "exchange of a foreign driving license for a Spanish one",
-        "Hague Apostille (international document authentication stamp)",
-        "sworn / certified translator",
-        "criminal record certificate"
+        "el permiso de conducir",
+        "el permiso de residencia",
+        "el certificado digital"
       ],
       "correct": 0,
       "teaches": [
@@ -105,64 +125,77 @@
       "id": "b1-documentacion-05.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El organismo público encargado de expedir el carné de conducir en España es la Dirección General de ___ (DGT).",
-      "answer": "Tráfico",
-      "english": "The public body responsible for issuing driving licenses in Spain is the Directorate-General for [topic] (DGT).",
+      "sentence": "Si no hay acuerdo, la persona tiene que hacer el ___ de conducir en España.",
+      "answer": "examen",
+      "english": "If there is no agreement, the person has to take the driving test in Spain.",
       "teaches": [
         "b1-identity-documents-vocab"
       ]
     },
     {
       "id": "b1-documentacion-05.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La revisión obligatoria del estado mecánico y de seguridad de los automóviles se conoce por las siglas ___.",
-      "hint": "Inspección Técnica de Vehículos",
-      "answer": "ITV",
-      "english": "The mandatory inspection of the mechanical and safety condition of cars is known by the acronym [acronym] (Technical Vehicle Inspection).",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Estudiante",
+          "text": "Tengo un certificado de nacimiento de otro país."
+        },
+        {
+          "speaker": "Funcionaria",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Presente el documento con la apostilla, por favor.",
+        "Presenta el documento con la apostilla, por favor.",
+        "Presentes el documento con la apostilla, por favor."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-identity-documents-vocab"
-      ]
+        "imperativo-formal-usted"
+      ],
+      "distractor_skills": {
+        "1": "imperativo-afirmativo-irregular"
+      }
     },
     {
       "id": "b1-documentacion-05.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "La",
-        "Dirección",
-        "General",
-        "de",
-        "Tráfico",
-        "expide",
+        "Haga",
         "el",
-        "permiso",
-        "de",
-        "conducir."
+        "trámite",
+        "por",
+        "internet",
+        "con",
+        "su",
+        "certificado",
+        "digital."
       ],
       "solution": [
-        "La",
-        "Dirección",
-        "General",
-        "de",
-        "Tráfico",
-        "expide",
+        "Haga",
         "el",
-        "permiso",
-        "de",
-        "conducir."
+        "trámite",
+        "por",
+        "internet",
+        "con",
+        "su",
+        "certificado",
+        "digital."
       ],
-      "english": "The Directorate-General for Traffic issues the driving license.",
+      "english": "Do the procedure online with your digital certificate.",
       "teaches": [
-        "b1-identity-documents-vocab"
+        "imperativo-formal-usted"
       ]
     },
     {
       "id": "b1-documentacion-05.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Para conducir un automóvil en España es obligatorio tener dieciocho años y el permiso de conducir.",
-      "english": "To drive a car in Spain it is mandatory to be eighteen years old and hold a driving license.",
+      "sentence": "Los permisos de la Unión Europea son válidos en España.",
+      "english": "Licences from the European Union are valid in Spain.",
       "teaches": [
         "b1-identity-documents-vocab"
       ]

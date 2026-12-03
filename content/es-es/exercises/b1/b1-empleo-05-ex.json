@@ -5,85 +5,104 @@
       "id": "b1-empleo-05.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Quién tiene la obligación legal de proporcionar gratuitamente a los trabajadores los Equipos de Protección Individual (casco, guantes, botas de seguridad) necesarios para su trabajo?",
+      "question": "What protective equipment does the text name?",
       "options": [
-        "La empresa o el empresario que los contrata",
-        "El propio trabajador pagándolo de su sueldo neto",
-        "El ayuntamiento de la localidad",
-        "La Cruz Roja Española"
+        "Cascos, guantes y gafas.",
+        "Cascos, zapatos y gafas.",
+        "Guantes, zapatos y cascos."
       ],
       "correct": 0
     },
     {
       "id": "b1-empleo-05.ex02",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama el órgano representativo elegido por los trabajadores en las empresas españolas que tienen 50 o más empleados?",
+      "category": "reading",
+      "question": "What do the workers' representatives talk about with the company, according to the text?",
       "options": [
-        "El Comité de Empresa",
-        "El Senado Provincial",
-        "La Junta de Propietarios",
-        "El Consejo Escolar"
+        "Los sueldos, los horarios y la seguridad.",
+        "Los impuestos, los horarios y la seguridad.",
+        "Los sueldos, los impuestos y las multas."
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-labour-market-social-security-vocab"
-      ]
+      "correct": 0
     },
     {
       "id": "b1-empleo-05.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿Qué organismo público vigila que las empresas cumplan las leyes laborales, den de alta a sus empleados en la Seguridad Social y respeten la seguridad en el trabajo?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "En las noticias, un trabajador avisa a la Inspección de Trabajo. ¿Puede hacerlo?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "La Inspección de Trabajo y Seguridad Social",
-        "El Instituto Cervantes",
-        "Patrimonio Nacional",
-        "La Sociedad Estatal de Loterías"
+        "Sí, todos los trabajadores pueden avisar a la Inspección.",
+        "No, solo el comité de empresa puede avisar a la Inspección.",
+        "No, solo los delegados de personal pueden avisar a la Inspección."
       ],
       "correct": 0
     },
     {
       "id": "b1-empleo-05.ex04",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué son la CEOE y la CEPYME en el ámbito económico y laboral español?",
+      "category": "grammar",
+      "question": "The law requires companies to protect their workers. Which sentence says this?",
       "options": [
-        "Organizaciones empresariales que representan a la patronal",
-        "Dos sindicatos de estudiantes de Bachillerato",
-        "Dos cuerpos de policía autonómica",
-        "Dos impuestos municipales sobre vehículos"
+        "La ley exige que las empresas protejan a sus trabajadores.",
+        "La ley exige que las empresas protegen a sus trabajadores.",
+        "La ley exige que las empresas protegerán a sus trabajadores."
       ],
       "correct": 0,
       "teaches": [
-        "b1-labour-market-social-security-vocab"
-      ]
+        "subjunctive-influence"
+      ],
+      "distractor_skills": {
+        "1": "present-tense",
+        "2": "futuro-simple"
+      }
     },
     {
       "id": "b1-empleo-05.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuáles son los dos sindicatos de trabajadores más representativos a nivel estatal en España?",
-      "options": [
-        "Comisiones Obreras y UGT",
-        "RENFE y ADIF",
-        "AENA y Puertos del Estado",
-        "ONCE y Cruz Roja"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "La ley pide que la empresa ___ formación a los trabajadores.",
+      "answer": "dé",
+      "english": "The law asks the company to give the workers training.",
+      "hint": "dar",
+      "teaches": [
+        "subjunctive-influence"
+      ]
     },
     {
       "id": "b1-empleo-05.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la prevención de riesgos laborales»?",
-      "options": [
-        "occupational risk prevention / workplace health and safety",
-        "Personal Protective Equipment (PPE / EPI)",
-        "Works Council (in companies with 50+ employees)",
-        "Labor and Social Security Inspectorate"
+      "pairs": [
+        [
+          "la formación",
+          "training"
+        ],
+        [
+          "el equipo de protección",
+          "protective equipment"
+        ],
+        [
+          "el delegado de personal",
+          "staff representative"
+        ],
+        [
+          "el comité de empresa",
+          "works council"
+        ],
+        [
+          "cumplir",
+          "to comply with"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-labour-market-social-security-vocab"
       ]
@@ -92,12 +111,11 @@
       "id": "b1-empleo-05.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el delegado de personal»?",
+      "question": "Which body checks that companies comply with labour law?",
       "options": [
-        "staff representative (in companies with 6–49 employees)",
-        "Labor and Social Security Inspectorate",
-        "social dialogue (government, unions, employers)",
-        "workplace / occupational accident"
+        "la Inspección de Trabajo",
+        "el comité de empresa",
+        "el delegado de personal"
       ],
       "correct": 0,
       "teaches": [
@@ -108,65 +126,82 @@
       "id": "b1-empleo-05.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "En las empresas de 50 o más trabajadores, el órgano que representa a los empleados se llama ___ de Empresa.",
-      "answer": "Comité",
-      "english": "In companies with 50 or more workers, the body that represents employees is called the Works Council.",
+      "sentence": "Si una empresa no ___ la ley, la Inspección le puede poner una multa.",
+      "answer": "cumple",
+      "english": "If a company does not comply with the law, the Inspectorate can fine it.",
       "teaches": [
         "b1-labour-market-social-security-vocab"
       ]
     },
     {
       "id": "b1-empleo-05.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La ___ de Trabajo y Seguridad Social vigila que las empresas cumplan las normas laborales.",
-      "answer": "Inspección",
-      "english": "The Labor and Social Security Inspectorate ensures that companies comply with labor rules.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Profesora",
+          "text": "¿Qué piden muchas veces los representantes?"
+        },
+        {
+          "speaker": "Estudiante",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Piden que la empresa mejore las condiciones de trabajo.",
+        "Piden que la empresa mejora las condiciones de trabajo.",
+        "Piden que la empresa mejorará las condiciones de trabajo."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-labour-market-social-security-vocab"
-      ]
+        "subjunctive-influence"
+      ],
+      "distractor_skills": {
+        "1": "present-tense",
+        "2": "futuro-simple"
+      }
     },
     {
       "id": "b1-empleo-05.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "Las",
-        "empresas",
-        "deben",
-        "garantizar",
-        "la",
-        "seguridad",
-        "y",
-        "salud",
+        "La",
+        "Inspección",
         "de",
-        "los",
-        "trabajadores."
+        "Trabajo",
+        "exige",
+        "que",
+        "las",
+        "empresas",
+        "cumplan",
+        "la",
+        "ley."
       ],
       "solution": [
-        "Las",
-        "empresas",
-        "deben",
-        "garantizar",
-        "la",
-        "seguridad",
-        "y",
-        "salud",
+        "La",
+        "Inspección",
         "de",
-        "los",
-        "trabajadores."
+        "Trabajo",
+        "exige",
+        "que",
+        "las",
+        "empresas",
+        "cumplan",
+        "la",
+        "ley."
       ],
-      "english": "Companies must guarantee the safety and health of workers.",
+      "english": "The Labour Inspectorate requires companies to comply with the law.",
       "teaches": [
-        "b1-labour-market-social-security-vocab"
+        "subjunctive-influence"
       ]
     },
     {
       "id": "b1-empleo-05.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El Comité de Empresa y los delegados de personal representan a los trabajadores en las empresas.",
-      "english": "The Works Council and staff representatives represent workers in companies.",
+      "sentence": "La Ley de Prevención de Riesgos Laborales protege la salud de los trabajadores.",
+      "english": "The Occupational Risk Prevention Act protects workers' health.",
       "teaches": [
         "b1-labour-market-social-security-vocab"
       ]

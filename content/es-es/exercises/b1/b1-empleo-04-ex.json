@@ -5,12 +5,11 @@
       "id": "b1-empleo-04.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué organismo público gestiona en España las prestaciones por desempleo (el «paro») y la orientación laboral a nivel estatal?",
+      "question": "What does the SEPE offer besides unemployment benefit, according to the text?",
       "options": [
-        "El Servicio Público de Empleo Estatal (SEPE)",
-        "La Dirección General de Tráfico (DGT)",
-        "El Instituto Geográfico Nacional (IGN)",
-        "La Agencia Estatal de Meteorología (AEMET)"
+        "Cursos y ayuda para buscar un empleo.",
+        "Pensiones y ayuda para buscar un empleo.",
+        "Cursos y el permiso por nacimiento."
       ],
       "correct": 0
     },
@@ -18,69 +17,87 @@
       "id": "b1-empleo-04.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuántas semanas de permiso retribuido al cien por cien corresponden por ley en España a cada progenitor (tanto a la madre como al otro progenitor) por el nacimiento o adopción de un hijo?",
+      "question": "What is the normal retirement age in 2026, according to the text?",
       "options": [
-        "16 semanas para cada progenitor",
-        "2 semanas para el padre y 8 para la madre",
-        "1 sola semana sin sueldo",
-        "52 semanas solo para el abuelo"
+        "66 años y 10 meses.",
+        "67 años y 10 meses.",
+        "65 años y 3 meses."
       ],
       "correct": 0
     },
     {
       "id": "b1-empleo-04.ex03",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "reading",
-      "question": "¿En torno a qué edades se sitúa la edad legal ordinaria de jubilación en España según los años cotizados?",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "¿Puede un padre dar su permiso por nacimiento a la madre?"
+        },
+        {
+          "speaker": "Carlos",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Entre los 65 y los 67 años",
-        "A los 50 años exactamente",
-        "A los 45 años para todos los sectores",
-        "A los 80 años obligatoriamente"
+        "No, el permiso es de cada uno.",
+        "Sí, si la madre lo pide al INSS.",
+        "Sí, pero solo durante el primer mes."
       ],
       "correct": 0
     },
     {
       "id": "b1-empleo-04.ex04",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se conoce popularmente en España tanto a la situación de desempleo como a la prestación económica que recibe quien pierde su trabajo?",
+      "category": "grammar",
+      "question": "If you lose your job, the SEPE helps you. Which sentence says this?",
       "options": [
-        "El paro",
-        "El censo",
-        "El vado",
-        "El fuero"
+        "Si pierdes el trabajo, el SEPE te ayuda.",
+        "Si perderás el trabajo, el SEPE te ayuda.",
+        "Si perderías el trabajo, el SEPE te ayuda."
       ],
       "correct": 0,
       "teaches": [
-        "b1-labour-market-social-security-vocab"
+        "si-clauses"
       ]
     },
     {
       "id": "b1-empleo-04.ex05",
-      "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué organismo reconoce y abona las prestaciones económicas por incapacidad temporal (la «baja médica» por enfermedad o accidente)?",
-      "options": [
-        "El Instituto Nacional de la Seguridad Social (INSS)",
-        "La Dirección General de Tráfico (DGT)",
-        "El Instituto Cervantes",
-        "La Agencia Estatal de Meteorología (AEMET)"
-      ],
-      "correct": 0
+      "type": "fill-blank",
+      "category": "grammar",
+      "sentence": "Si una persona ha cotizado 38 años y 3 meses, ___ jubilarse a los 65.",
+      "answer": "puede",
+      "english": "If a person has paid contributions for 38 years and 3 months, they can retire at 65.",
+      "teaches": [
+        "si-clauses"
+      ]
     },
     {
       "id": "b1-empleo-04.ex06",
-      "type": "multiple-choice",
+      "type": "matching",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el SEPE»?",
-      "options": [
-        "Public State Employment Service (Servicio Público de Empleo Estatal)",
-        "unemployment / unemployment benefit (colloquial and standard)",
-        "unemployment benefit",
-        "sick leave (incapacidad temporal)"
+      "pairs": [
+        [
+          "jubilarse",
+          "to retire"
+        ],
+        [
+          "la jubilación",
+          "retirement"
+        ],
+        [
+          "anterior",
+          "previous"
+        ],
+        [
+          "nacer",
+          "to be born"
+        ],
+        [
+          "ofrecer",
+          "to offer"
+        ]
       ],
-      "correct": 0,
       "teaches": [
         "b1-labour-market-social-security-vocab"
       ]
@@ -89,12 +106,11 @@
       "id": "b1-empleo-04.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la pensión de jubilación»?",
+      "question": "Which phrase means \"to lose one's job\"?",
       "options": [
-        "retirement pension",
-        "sick leave (incapacidad temporal)",
-        "maternity / paternity parental leave (16 weeks each)",
-        "National Institute of Social Security"
+        "quedarse sin trabajo",
+        "buscar un trabajo",
+        "jubilarse"
       ],
       "correct": 0,
       "teaches": [
@@ -105,62 +121,78 @@
       "id": "b1-empleo-04.ex08",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El organismo estatal encargado de pagar la prestación por desempleo es el ___.",
-      "hint": "Servicio Público de Empleo Estatal",
-      "answer": "SEPE",
-      "english": "The state agency in charge of paying unemployment benefits is the [acronym].",
+      "sentence": "El INSS paga la pensión de ___.",
+      "answer": "jubilación",
+      "english": "The INSS pays the retirement pension.",
       "teaches": [
         "b1-labour-market-social-security-vocab"
       ]
     },
     {
       "id": "b1-empleo-04.ex09",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "En España, la edad ordinaria de ___ se sitúa entre los 65 y los 67 años.",
-      "answer": "jubilación",
-      "english": "In Spain, the ordinary retirement age is between 65 and 67 years old.",
+      "type": "dialogue-complete",
+      "category": "grammar",
+      "prompt": [
+        {
+          "speaker": "Profesora",
+          "text": "¿Qué harías si te quedaras sin trabajo?"
+        },
+        {
+          "speaker": "Estudiante",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Si me quedara sin trabajo, haría un curso del SEPE.",
+        "Si me quedaría sin trabajo, haría un curso del SEPE.",
+        "Si me quedo sin trabajo, haría un curso del SEPE."
+      ],
+      "correct": 0,
       "teaches": [
-        "b1-labour-market-social-security-vocab"
+        "si-clauses"
       ]
     },
     {
       "id": "b1-empleo-04.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "El",
+        "Si",
+        "quieres",
+        "aprender",
+        "un",
+        "trabajo",
+        "nuevo,",
+        "el",
         "SEPE",
-        "gestiona",
-        "las",
-        "prestaciones",
-        "por",
-        "desempleo",
-        "en",
-        "España."
+        "te",
+        "ofrece",
+        "cursos."
       ],
       "solution": [
-        "El",
+        "Si",
+        "quieres",
+        "aprender",
+        "un",
+        "trabajo",
+        "nuevo,",
+        "el",
         "SEPE",
-        "gestiona",
-        "las",
-        "prestaciones",
-        "por",
-        "desempleo",
-        "en",
-        "España."
+        "te",
+        "ofrece",
+        "cursos."
       ],
-      "english": "SEPE manages unemployment benefits in Spain.",
+      "english": "If you want to learn a new job, the SEPE offers you courses.",
       "teaches": [
-        "b1-labour-market-social-security-vocab"
+        "si-clauses"
       ]
     },
     {
       "id": "b1-empleo-04.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El permiso por nacimiento y cuidado de menor es de dieciséis semanas para cada progenitor.",
-      "english": "Parental leave for birth and childcare is sixteen weeks for each parent.",
+      "sentence": "Cuando nace un hijo, los dos padres tienen un permiso igual.",
+      "english": "When a child is born, both parents have equal leave.",
       "teaches": [
         "b1-labour-market-social-security-vocab"
       ]
