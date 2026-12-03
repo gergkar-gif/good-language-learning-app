@@ -49,3 +49,13 @@ output needed 2 small edits.
 What this does not show: cost. Tokens are not price, and Opus uses up the plan's usage limit faster per
 token than Sonnet (both Opus agents ran into the 5-hour limit, as Sonnet agents did in batches 1–6 and
 13–18). One batch of six units is a small sample, and the two models did different units.
+
+## Batch 25–30 (Opus low, chosen by the user after the comparison)
+
+| Agent | Units | tokens (per unit) | minutes | errors / suspects on return | later forms | reviewer edits (own) |
+|---|---|---|---|---|---|---|
+| A Opus low | 25–27 | unknown (container restart; resumed run 265,759) | unknown | 0/0, 0/1 (name), 0/0 | 0 | 2 (a broken sentence; an attributed but weak line); rendered only 3 of 18 lessons |
+| B Opus low | 28–30 | 279,074 (~93k, full redo after the restart) | 11 | 0/1 (inflection), 0/0, 0/0 | 0 | 1 (health-card overclaim) |
+
+Both full Opus runs so far: ~93–97k a unit. Both agents caught an error in my notes (steel vs iron; PAU).
+

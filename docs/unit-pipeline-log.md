@@ -2510,3 +2510,10 @@ drafted by Antigravity from `notes/README.md`; read those notes as part of the u
 - `git add -N` in a worktree plus a later `git reset` is needed between batches; a `sed` over a folder also
   hits saved `.patch` records: target content files only.
 
+### 2026-12-03: ES B1 cultura Units 25–30 (Opus low)
+
+- Second Opus batch: ~93k a unit on the one full run, 3 own reviewer edits in six units; both agents
+  flagged a wrong fact in my notes (Chillida's steel; the PAU vs the final mark) instead of copying it.
+- One agent rendered only 3 of its 18 lessons: the reviewer renders all of them before freezing.
+- Story metadata now differs between agents (kept vs dropped audio timings): normalise at the level checklist.
+

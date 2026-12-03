@@ -1,16 +1,16 @@
 {
   "id": "story.b1.educacion.01",
-  "title": "Diez años de escuela común para todos",
+  "title": "Infantil, Primaria y ESO",
   "level": "B1",
   "lesson": 1,
   "order": 1,
   "type": "world",
   "estimatedMinutes": 5,
-  "summary": "Conocer las etapas del sistema educativo español y comprender que la enseñanza básica (de 6 a 16 años: Primaria y ESO) es obligatoria y gratuita (art. 27 CE).",
+  "summary": "I can describe the stages of Spanish schooling in order, using *primero*, *después* and *por último*.",
   "characters": [],
   "location": "España",
   "grammar": [
-    "intervalo-edad-obligatoriedad-educacion"
+    "ordering-markers"
   ],
   "vocabularyTopics": [
     "El Sistema Educativo Español",
@@ -19,23 +19,23 @@
   "paragraphs": [
     {
       "type": "narration",
-      "text": "El artículo 27 de la Constitución Española reconoce el derecho fundamental de todas las personas a la educación y establece que «la enseñanza básica es obligatoria y gratuita». Al igual que ocurre con la sanidad, el Ministerio de Educación, Formación Profesional y Deportes fija las enseñanzas mínimas comunes para todo el Estado, mientras que las comunidades autónomas gestionan los colegios e institutos de su territorio."
+      "text": "El sistema educativo español tiene varias etapas. Primero está la Educación Infantil, de cero a seis años. Tiene dos ciclos: el primero va de cero a tres años, y el segundo, de tres a seis. El segundo ciclo es gratuito en los colegios públicos, pero no es obligatorio. Aun así, casi todos los niños van al colegio desde los tres años."
     },
     {
       "type": "narration",
-      "text": "La primera etapa del sistema educativo es la Educación Infantil, que atiende a los niños desde el nacimiento hasta los seis años (0 a 6 años) dividida en dos ciclos (de 0 a 3 años en escuelas infantiles o guarderías, y de 3 a 6 años en los colegios). Aunque la Educación Infantil tiene carácter voluntario, el segundo ciclo (3 a 6 años) es gratuito en todos los centros sostenidos con fondos públicos y escolariza a la práctica totalidad de los niños en España."
+      "text": "Después viene la Educación Primaria, de seis a doce años. Tiene seis cursos. En Primaria, los niños aprenden a leer, a escribir y a calcular, y estudian lengua, matemáticas, ciencias, inglés y otras asignaturas. En algunas comunidades autónomas estudian también la lengua cooficial, como el catalán, el gallego o el euskera."
     },
     {
       "type": "narration",
-      "text": "La enseñanza obligatoria y gratuita comienza a los seis años y se extiende hasta los dieciséis años de edad (de 6 a 16 años), abarcando diez cursos académicos divididos en dos etapas: la Educación Primaria y la Educación Secundaria Obligatoria (ESO)."
+      "text": "Por último, la Educación Secundaria Obligatoria, la ESO, va de los doce a los dieciséis años y tiene cuatro cursos. Primaria y ESO forman la educación básica. La educación básica es obligatoria y gratuita para todos los niños de seis a dieciséis años."
     },
     {
       "type": "narration",
-      "text": "La Educación Primaria comprende seis cursos académicos, desde los seis hasta los doce años (6 a 12 años), y se imparte en los Colegios de Educación Infantil y Primaria (CEIP). Su objetivo es proporcionar a los alumnos una formación común en expresión y comprensión oral y escrita, lectura, cálculo, ciencias de la naturaleza, ciencias sociales, educación artística, educación física y lengua extranjera."
+      "text": "La ley de educación actual es la LOMLOE, aprobada en 2020. En España las leyes de educación cambian a menudo, y los partidos suelen debatir mucho sobre ellas. El Estado pone las reglas comunes y decide los títulos oficiales. Las comunidades autónomas se ocupan de la mayor parte del sistema: los colegios, los profesores y una parte de las asignaturas."
     },
     {
       "type": "narration",
-      "text": "Al cumplir los doce años, los alumnos pasan al Instituto de Educación Secundaria (IES) para cursar la Educación Secundaria Obligatoria (ESO), que consta de cuatro cursos académicos desde los doce hasta los dieciséis años (12 a 16 años). Quienes superan los cuatro cursos obtienen el título de Graduado en Educación Secundaria Obligatoria."
+      "text": "Al final de la ESO, los alumnos que aprueban reciben el título de Graduado en Educación Secundaria Obligatoria. Con este título pueden seguir estudiando o empezar a trabajar."
     }
   ],
   "narration": {
@@ -103,57 +103,57 @@
     "pedagogical": {
       "keyVocabulary": [
         {
-          "lemma": "la enseñanza obligatoria",
+          "lemma": "la etapa",
           "pos": "noun",
           "cefr": "B1",
-          "gloss": "compulsory education"
+          "gloss": "stage"
+        },
+        {
+          "lemma": "la Educación Infantil",
+          "pos": "noun",
+          "cefr": "B1",
+          "gloss": "early childhood education (0–6)"
         },
         {
           "lemma": "la Educación Primaria",
           "pos": "noun",
           "cefr": "B1",
-          "gloss": "Primary Education (ages 6–12)"
-        },
-        {
-          "lemma": "la ESO",
-          "pos": "noun",
-          "cefr": "B1",
-          "gloss": "Compulsory Secondary Education (ages 12–16)"
+          "gloss": "primary education (6–12)"
         }
       ],
       "targetGrammar": [
-        "intervalo-edad-obligatoriedad-educacion"
+        "ordering-markers"
       ],
       "comprehensionQuestions": [
         {
-          "question": "¿Entre qué edades es obligatoria y gratuita la enseñanza básica en España?",
+          "question": "Which ages does Primary education cover, according to the text?",
           "options": [
-            "Desde los 6 hasta los 16 años",
-            "Desde los 0 hasta los 12 años",
-            "Desde los 3 hasta los 18 años",
-            "Desde los 10 hasta los 21 años"
+            "De seis a doce años.",
+            "De tres a seis años.",
+            "De doce a dieciséis años."
           ],
-          "correctIndex": 0
+          "correctIndex": 0,
+          "explanation": "The second paragraph says Primary goes from six to twelve."
         },
         {
-          "question": "¿Qué dos etapas educativas forman la enseñanza básica obligatoria en España?",
+          "question": "Is the second cycle of Infantil compulsory, according to the text?",
           "options": [
-            "El Bachillerato y el Doctorado",
-            "Las Escuelas Oficiales de Idiomas y los Másteres",
-            "La Educación Primaria (6-12 años) y la Educación Secundaria Obligatoria, ESO (12-16 años)",
-            "La Educación Infantil y la Universidad"
+            "Sí, es obligatorio y gratuito.",
+            "No, es gratuito en los colegios públicos, pero no es obligatorio.",
+            "No, y además no es gratuito."
           ],
-          "correctIndex": 2
+          "correctIndex": 1,
+          "explanation": "The first paragraph says it is free in state schools but not compulsory."
         },
         {
-          "question": "¿Qué carácter tiene la Educación Infantil (de 0 a 6 años) en España?",
+          "question": "What do the autonomous communities deal with, according to the text?",
           "options": [
-            "Es obligatoria desde los seis meses de vida",
-            "Es exclusiva para mayores de doce años",
-            "Solo existe en universidades",
-            "Es de carácter voluntario (no obligatoria)"
+            "Con los títulos oficiales.",
+            "Con las reglas comunes para toda España.",
+            "Con la mayor parte del sistema: los colegios, los profesores y una parte de las asignaturas."
           ],
-          "correctIndex": 3
+          "correctIndex": 2,
+          "explanation": "The fourth paragraph says the communities deal with most of the system."
         }
       ]
     }

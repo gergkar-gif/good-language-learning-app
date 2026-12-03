@@ -4,84 +4,84 @@
     {
       "id": "b1-educacion-03.ex01",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama la universidad pública española de ámbito nacional que imparte enseñanza superior a distancia y por internet?",
+      "category": "reading",
+      "question": "How is the final entrance mark calculated, according to the text?",
       "options": [
-        "La UNED",
-        "La ESO",
-        "La RENFE",
-        "La ONT"
+        "Un sesenta por ciento es la nota del Bachillerato y un cuarenta por ciento es la PAU.",
+        "Un cuarenta por ciento es la nota del Bachillerato y un sesenta por ciento es la PAU.",
+        "Un cincuenta por ciento es la nota del Bachillerato y un cincuenta por ciento es la PAU."
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-education-system-vocab"
-      ]
+      "correct": 0
     },
     {
       "id": "b1-educacion-03.ex02",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama la prueba oficial que deben superar los alumnos de Bachillerato para entrar en la universidad española?",
+      "category": "reading",
+      "question": "What is the UNED, according to the text?",
       "options": [
-        "Prueba de Acceso a la Universidad",
-        "Examen CCSE del Instituto Cervantes",
-        "Inspección Técnica de Vehículos",
-        "Oposición a notarías"
+        "La universidad más antigua de España.",
+        "La universidad pública a distancia.",
+        "La universidad privada de Salamanca."
       ],
-      "correct": 0,
-      "teaches": [
-        "b1-education-system-vocab"
-      ]
+      "correct": 1
     },
     {
       "id": "b1-educacion-03.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuáles son los tres niveles o ciclos de los estudios universitarios oficiales en España?",
+      "question": "What are the three levels of university studies, according to the text?",
       "options": [
-        "Grado, Máster y Doctorado",
-        "Primaria, Secundaria y Bachillerato",
-        "Infantil, Básico y Medio",
-        "Iniciación, Intermedio y Avanzado"
+        "Bachillerato, Grado y Máster.",
+        "Grado medio, grado superior y Máster.",
+        "Grado, Máster y Doctorado."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-educacion-03.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué universidad española fue fundada en el año 1218, una de las más antiguas de Europa?",
+      "category": "grammar",
+      "question": "Which sentence says \"You can get into university as long as your final mark reaches five\"?",
       "options": [
-        "La Universidad de Salamanca",
-        "La Universidad de La Laguna",
-        "La Universidad Politécnica de Cartagena",
-        "La Universidad Rey Juan Carlos"
+        "Se puede entrar en la universidad siempre que la nota final llega a cinco.",
+        "Se puede entrar en la universidad siempre que la nota final llegue a cinco.",
+        "Se puede entrar en la universidad siempre que la nota final llegar a cinco."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "conditional-conjunctions"
+      ],
+      "distractor_skills": {
+        "0": "present-tense"
+      }
     },
     {
       "id": "b1-educacion-03.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Existen en España pruebas especiales de acceso a la universidad para personas adultas que no tienen el Bachillerato?",
+      "category": "grammar",
+      "question": "Which sentence says \"They are accepted, provided that they pass a special test\"?",
       "options": [
-        "Sí, existen pruebas específicas para mayores de 25, 40 y 45 años",
-        "No, después de los 20 años está prohibido entrar en la universidad",
-        "Solo para deportistas olímpicos",
-        "Solo en universidades extranjeras"
+        "Los aceptan, con tal de que aprueben una prueba especial.",
+        "Los aceptan, con tal de que aprueban una prueba especial.",
+        "Los aceptan, con tal de que aprobar una prueba especial."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "conditional-conjunctions"
+      ],
+      "distractor_skills": {
+        "1": "present-tense"
+      }
     },
     {
       "id": "b1-educacion-03.ex06",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la Prueba de Acceso a la Universidad»?",
+      "question": "What does *la nota media* mean?",
       "options": [
-        "University Entrance Exam",
-        "Bachelor's degree (4-year university degree)",
-        "Master's degree",
-        "National Distance Education University"
+        "average mark",
+        "entrance exam",
+        "master's degree"
       ],
       "correct": 0,
       "teaches": [
@@ -92,14 +92,13 @@
       "id": "b1-educacion-03.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Doctorado»?",
+      "question": "Which word means \"doctorate, PhD\"?",
       "options": [
-        "Doctorate / PhD",
-        "National Distance Education University",
-        "University Rector / President",
-        "tuition / enrollment fee"
+        "el Grado",
+        "el Máster",
+        "el Doctorado"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "b1-education-system-vocab"
       ]
@@ -107,21 +106,21 @@
     {
       "id": "b1-educacion-03.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "La ___ es la Universidad Nacional de Educación a Distancia de España.",
-      "answer": "UNED",
-      "english": "[The acronym] is Spain's National Distance Education University.",
+      "category": "grammar",
+      "sentence": "Puedes estudiar en la UNED siempre que ___ internet en casa.",
+      "answer": "tengas",
+      "english": "You can study at the UNED as long as you have internet at home.",
       "teaches": [
-        "b1-education-system-vocab"
+        "conditional-conjunctions"
       ]
     },
     {
       "id": "b1-educacion-03.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Los tres ciclos de los estudios universitarios en España son el ___, el Máster y el Doctorado.",
-      "answer": "Grado",
-      "english": "The three cycles of university studies in Spain are the Bachelor's Degree (first cycle), Master's, and Doctorate.",
+      "sentence": "La UNED es la universidad pública a ___.",
+      "answer": "distancia",
+      "english": "The UNED is the public distance-learning university.",
       "teaches": [
         "b1-education-system-vocab"
       ]
@@ -129,42 +128,50 @@
     {
       "id": "b1-educacion-03.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "La",
-        "UNED",
-        "es",
+        "Se",
+        "puede",
+        "entrar",
+        "en",
         "la",
-        "Universidad",
-        "Nacional",
-        "de",
-        "Educación",
+        "universidad",
+        "siempre",
+        "que",
+        "la",
+        "nota",
+        "final",
+        "llegue",
         "a",
-        "Distancia."
+        "cinco."
       ],
       "solution": [
-        "La",
-        "UNED",
-        "es",
+        "Se",
+        "puede",
+        "entrar",
+        "en",
         "la",
-        "Universidad",
-        "Nacional",
-        "de",
-        "Educación",
+        "universidad",
+        "siempre",
+        "que",
+        "la",
+        "nota",
+        "final",
+        "llegue",
         "a",
-        "Distancia."
+        "cinco."
       ],
-      "english": "UNED is the National Distance Education University.",
+      "english": "You can get into university as long as the final mark reaches five.",
       "teaches": [
-        "b1-education-system-vocab"
+        "conditional-conjunctions"
       ]
     },
     {
       "id": "b1-educacion-03.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Para acceder a la universidad desde el Bachillerato es necesario superar la prueba de acceso.",
-      "english": "To enter university from the Baccalaureate it is necessary to pass the entrance exam.",
+      "sentence": "El Grado normalmente dura cuatro años.",
+      "english": "The bachelor's degree usually lasts four years.",
       "teaches": [
         "b1-education-system-vocab"
       ]

@@ -5,25 +5,23 @@
       "id": "b1-sanidad-01.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cómo se financia principalmente el Sistema Nacional de Salud (SNS) en España?",
+      "question": "Which law created the National Health System, according to the text?",
       "options": [
-        "A través de los impuestos generales de los ciudadanos",
-        "Únicamente mediante donaciones voluntarias en los hospitales",
-        "Con el pago íntegro en efectivo de cada operación quirúrgica",
-        "Con fondos exclusivos de bancos extranjeros"
+        "La Constitución española de 1978.",
+        "La Ley General de Sanidad de 1986.",
+        "Un real decreto de marzo de 2026."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-sanidad-01.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué instituciones tienen transferida la competencia de gestionar los centros de salud y hospitales públicos en España?",
+      "question": "How is the SNS paid for, according to the text?",
       "options": [
-        "Las comunidades autónomas",
-        "Los juzgados de primera instancia",
-        "Las cámaras de comercio",
-        "Las universidades privadas"
+        "Sobre todo con los impuestos.",
+        "Sobre todo con el dinero de los pacientes.",
+        "Sobre todo con el dinero de las empresas."
       ],
       "correct": 0
     },
@@ -31,51 +29,53 @@
       "id": "b1-sanidad-01.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué ministerio del Gobierno de España coordina la política sanitaria general junto con las comunidades autónomas?",
+      "question": "Who coordinates the whole system, according to the text?",
       "options": [
-        "El Ministerio de Sanidad",
-        "El Ministerio de Fomento",
-        "El Ministerio de Asuntos Exteriores",
-        "El Ministerio de Cultura"
+        "El servicio de salud de Madrid.",
+        "Los médicos de familia.",
+        "El Ministerio de Sanidad."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-sanidad-01.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué artículo de la Constitución Española reconoce el derecho a la protección de la salud?",
+      "category": "grammar",
+      "question": "Which sentence says \"Almost everyone has the right to public health care\"?",
       "options": [
-        "El artículo 43",
-        "El artículo 1",
-        "El artículo 155",
-        "El artículo 2"
+        "Casi todos tienen derecho a la atención sanitaria pública.",
+        "Casi todos tienen derecho con la atención sanitaria pública.",
+        "Casi todos tienen derecho la atención sanitaria pública."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "verbos-regimen-preposicional"
+      ]
     },
     {
       "id": "b1-sanidad-01.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Quién gestiona directamente los hospitales y centros de salud públicos en Ceuta y Melilla?",
+      "category": "grammar",
+      "question": "Which sentence says \"Public health care is run by the autonomous communities\"?",
       "options": [
-        "El INGESA",
-        "La Generalitat de Cataluña",
-        "El Banco de España",
-        "La Real Academia Española"
+        "La sanidad pública depende a las comunidades autónomas.",
+        "La sanidad pública depende de las comunidades autónomas.",
+        "La sanidad pública depende en las comunidades autónomas."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "verbos-regimen-preposicional"
+      ]
     },
     {
       "id": "b1-sanidad-01.ex06",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Sistema Nacional de Salud»?",
+      "question": "What does *el impuesto* mean?",
       "options": [
-        "National Health System (SNS)",
-        "healthcare / medical assistance",
         "tax",
-        "portfolio of covered healthcare services"
+        "patient",
+        "ministry"
       ],
       "correct": 0,
       "teaches": [
@@ -86,12 +86,11 @@
       "id": "b1-sanidad-01.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la transferencia de competencias»?",
+      "question": "What does *universal* mean in *un sistema universal*?",
       "options": [
-        "devolution / transfer of powers",
-        "portfolio of covered healthcare services",
-        "public health",
-        "welfare / well-being"
+        "for everyone",
+        "for workers only",
+        "for children only"
       ],
       "correct": 0,
       "teaches": [
@@ -101,21 +100,21 @@
     {
       "id": "b1-sanidad-01.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "En España, la gestión de la sanidad pública está transferida a las comunidades ___.",
-      "answer": "autónomas",
-      "english": "In Spain, the management of public healthcare is devolved to the autonomous communities.",
+      "category": "grammar",
+      "sentence": "Cada servicio de salud se ocupa ___ los hospitales de su comunidad.",
+      "answer": "de",
+      "english": "Each health service is in charge of the hospitals in its community.",
       "teaches": [
-        "b1-national-health-system-vocab"
+        "verbos-regimen-preposicional"
       ]
     },
     {
       "id": "b1-sanidad-01.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El Sistema Nacional de ___ se financia principalmente mediante los impuestos.",
-      "answer": "Salud",
-      "english": "The National Health System is financed mainly through taxes.",
+      "sentence": "El Ministerio de Sanidad ___ todo el sistema.",
+      "answer": "coordina",
+      "english": "The Ministry of Health coordinates the whole system.",
       "teaches": [
         "b1-national-health-system-vocab"
       ]
@@ -125,38 +124,36 @@
       "type": "sentence-builder",
       "category": "grammar",
       "tiles": [
-        "La",
-        "sanidad",
-        "pública",
-        "española",
+        "El",
+        "Ministerio",
         "se",
-        "financia",
-        "con",
-        "los",
-        "impuestos."
+        "ocupa",
+        "de",
+        "las",
+        "reglas",
+        "comunes."
       ],
       "solution": [
-        "La",
-        "sanidad",
-        "pública",
-        "española",
+        "El",
+        "Ministerio",
         "se",
-        "financia",
-        "con",
-        "los",
-        "impuestos."
+        "ocupa",
+        "de",
+        "las",
+        "reglas",
+        "comunes."
       ],
-      "english": "Spanish public healthcare is funded through taxes.",
+      "english": "The Ministry deals with the common rules.",
       "teaches": [
-        "pasiva-refleja"
+        "verbos-regimen-preposicional"
       ]
     },
     {
       "id": "b1-sanidad-01.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Las comunidades autónomas gestionan los hospitales y centros de salud de su territorio.",
-      "english": "The autonomous communities manage the hospitals and health centers in their territory.",
+      "sentence": "El paciente no paga cuando está en un hospital público.",
+      "english": "The patient does not pay when they are in a public hospital.",
       "teaches": [
         "b1-national-health-system-vocab"
       ]

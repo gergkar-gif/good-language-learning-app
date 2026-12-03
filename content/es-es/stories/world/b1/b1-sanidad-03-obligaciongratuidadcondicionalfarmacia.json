@@ -1,16 +1,16 @@
 {
   "id": "story.b1.sanidad.03",
-  "title": "Cruces verdes y respuesta inmediata ante la emergencia",
+  "title": "Hospitales, urgencias y farmacias",
   "level": "B1",
   "lesson": 3,
   "order": 3,
   "type": "world",
   "estimatedMinutes": 5,
-  "summary": "Distinguir la atención hospitalaria y el servicio de emergencias 112 del funcionamiento de las farmacias y el copago farmacéutico.",
+  "summary": "I can say where to go for urgent care and medicines in Spain, using *si* + present.",
   "characters": [],
   "location": "España",
   "grammar": [
-    "obligacion-gratuidad-condicional-farmacia"
+    "si-clauses"
   ],
   "vocabularyTopics": [
     "El Sistema Nacional de Salud y la Tarjeta Sanitaria",
@@ -19,23 +19,23 @@
   "paragraphs": [
     {
       "type": "narration",
-      "text": "Cuando una persona sufre una emergencia médica grave, un accidente de tráfico o un problema de salud repentino que pone en riesgo su vida, debe acudir a los Servicios de Urgencias de los hospitales o llamar de inmediato al número único europeo de emergencias: el 112. La llamada al 112 es gratuita, funciona las veinticuatro horas de los 365 días del año en toda España, atiende en varios idiomas y moviliza de forma coordinada ambulancias del 061 o SUMMA, bomberos y fuerzas de seguridad."
+      "text": "Los hospitales públicos ofrecen la atención especializada: operaciones, pruebas y consultas con especialistas. Además, tienen un servicio de urgencias abierto las veinticuatro horas. Si una persona tiene un problema grave de salud, puede ir directamente a urgencias, sin cita."
     },
     {
       "type": "narration",
-      "text": "En los hospitales públicos españoles se presta la Atención Especializada de alta complejidad, que incluye las intervenciones quirúrgicas, los ingresos hospitalarios, los partos, las pruebas diagnósticas avanzadas y los tratamientos oncológicos. Mientras el paciente permanece ingresado en un hospital público, toda la medicación y manutención que recibe es completamente gratuita."
+      "text": "Si la situación es una emergencia, por ejemplo un accidente o un dolor muy fuerte en el pecho, hay que llamar al 112. Es el número de emergencias de toda España y de toda la Unión Europea. La llamada es gratis."
     },
     {
       "type": "narration",
-      "text": "Fuera del hospital, los medicamentos solo pueden adquirirse legalmente en las oficinas de farmacia, fácilmente reconocibles en todas las calles y pueblos de España por una cruz de color verde luminosa en su fachada. Todas las farmacias están dirigidas por licenciados o graduados en Farmacia y se organizan mediante turnos rotatorios de «farmacias de guardia» para garantizar que siempre haya establecimientos abiertos por la noche y en días festivos."
+      "text": "Las farmacias tienen una cruz verde en la puerta. Venden medicamentos y dan consejos sobre la salud. Muchos medicamentos necesitan una receta del médico. Hoy la receta es casi siempre electrónica: el médico la guarda en el sistema, y el farmacéutico la ve con la tarjeta sanitaria del paciente."
     },
     {
       "type": "narration",
-      "text": "En España, medicamentos como los antibióticos, los ansiolíticos o los tratamientos crónicos solo se venden con receta médica. Cuando un medicamento está financiado por el Sistema Nacional de Salud y se retira con la receta electrónica de la Tarjeta Sanitaria, el ciudadano abona únicamente un porcentaje reducido del precio (aportación o copago farmacéutico) en función de su nivel de renta y de si es trabajador en activo o pensionista, estando exentos los colectivos más vulnerables."
+      "text": "Con receta, el paciente paga solo una parte del precio del medicamento. Esta parte cambia según los ingresos: si una persona gana más, paga un porcentaje más alto. Los pensionistas suelen pagar menos, y algunas personas, por ejemplo las que tienen ingresos muy bajos, no pagan nada."
     },
     {
       "type": "narration",
-      "text": "Asimismo, las farmacias españolas disponen de contenedores blancos especiales llamados «Puntos SIGRE», donde los ciudadanos depositan los envases vacíos y los medicamentos caducados para proteger el medio ambiente."
+      "text": "Por la noche y en los días de fiesta, la mayoría de las farmacias están cerradas. Si alguien necesita un medicamento a esas horas, busca la farmacia de guardia. En cada zona hay siempre una farmacia de guardia abierta, y en la puerta de las demás farmacias hay una lista con su dirección."
     }
   ],
   "narration": {
@@ -103,57 +103,57 @@
     "pedagogical": {
       "keyVocabulary": [
         {
-          "lemma": "la oficina de farmacia",
+          "lemma": "las urgencias",
           "pos": "noun",
           "cefr": "B1",
-          "gloss": "pharmacy / chemist's shop"
+          "gloss": "A&E, emergency department"
         },
         {
-          "lemma": "la farmacia de guardia",
-          "pos": "noun",
+          "lemma": "grave",
+          "pos": "adjective",
           "cefr": "B1",
-          "gloss": "on-duty / 24-hour pharmacy"
+          "gloss": "serious"
         },
         {
-          "lemma": "la cruz verde",
+          "lemma": "la emergencia",
           "pos": "noun",
           "cefr": "B1",
-          "gloss": "green cross (pharmacy sign)"
+          "gloss": "emergency"
         }
       ],
       "targetGrammar": [
-        "obligacion-gratuidad-condicional-farmacia"
+        "si-clauses"
       ],
       "comprehensionQuestions": [
         {
-          "question": "¿Qué símbolo luminoso identifica a todas las oficinas de farmacia en las calles de España?",
+          "question": "When should you call 112, according to the text?",
           "options": [
-            "Un triángulo rojo invertido",
-            "Una cruz verde",
-            "Un círculo azul con una estrella amarilla",
-            "Una bandera blanca y negra"
+            "Cuando necesitas una receta.",
+            "Cuando la situación es una emergencia.",
+            "Cuando la farmacia está cerrada."
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "The second paragraph says to call 112 in an emergency, such as an accident or a very strong chest pain."
         },
         {
-          "question": "¿A qué número de teléfono gratuito hay que llamar en España ante cualquier emergencia médica grave o accidente?",
+          "question": "What does the part a patient pays for a medicine depend on, according to the text?",
           "options": [
-            "Al 010",
-            "Al 902",
-            "Al 1004",
-            "Al 112"
+            "De los ingresos de la persona.",
+            "De la hora del día.",
+            "De la comunidad autónoma."
           ],
-          "correctIndex": 3
+          "correctIndex": 0,
+          "explanation": "The fourth paragraph says it changes with income: people who earn more pay a higher percentage."
         },
         {
-          "question": "¿Dónde se pueden comprar legalmente medicamentos con receta médica como los antibióticos en España?",
+          "question": "Where can you find the address of the duty pharmacy, according to the text?",
           "options": [
-            "En las gasolineras de carretera",
-            "Únicamente en las oficinas de farmacia",
-            "En cualquier supermercado de alimentación",
-            "En los quioscos de prensa"
+            "En la tarjeta sanitaria.",
+            "En la receta electrónica.",
+            "En una lista en la puerta de las demás farmacias."
           ],
-          "correctIndex": 1
+          "correctIndex": 2,
+          "explanation": "The last paragraph says the other pharmacies have a list on their door with its address."
         }
       ]
     }

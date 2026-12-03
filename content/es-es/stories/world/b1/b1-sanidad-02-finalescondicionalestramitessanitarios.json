@@ -1,16 +1,16 @@
 {
   "id": "story.b1.sanidad.02",
-  "title": "La puerta de entrada a la sanidad pública",
+  "title": "La tarjeta sanitaria y el centro de salud",
   "level": "B1",
   "lesson": 2,
   "order": 2,
   "type": "world",
   "estimatedMinutes": 5,
-  "summary": "Conocer los trámites para obtener la Tarjeta Sanitaria Individual (TSI) y el funcionamiento de la Atención Primaria y el médico de familia.",
+  "summary": "I can explain how to get a health card and see a family doctor, using formal commands with *usted*.",
   "characters": [],
   "location": "España",
   "grammar": [
-    "finales-condicionales-tramites-sanitarios"
+    "imperativo-formal-usted"
   ],
   "vocabularyTopics": [
     "El Sistema Nacional de Salud y la Tarjeta Sanitaria",
@@ -19,23 +19,23 @@
   "paragraphs": [
     {
       "type": "narration",
-      "text": "El documento personal e intransferible que acredita el derecho de cada ciudadano o residente a recibir atención médica en el Sistema Nacional de Salud es la Tarjeta Sanitaria Individual (TSI). La expide el servicio de salud de la comunidad autónoma donde reside el titular tras acreditar su identidad (DNI, NIE o pasaporte), su afiliación o derecho a la asistencia sanitaria en el Instituto Nacional de la Seguridad Social (INSS) y el certificado de empadronamiento en su ayuntamiento."
+      "text": "Para usar la sanidad pública, cada persona necesita la tarjeta sanitaria individual. La da el servicio de salud de cada comunidad autónoma. Para pedirla, la persona tiene que estar inscrita en el padrón de su municipio y tener derecho a la atención sanitaria."
     },
     {
       "type": "narration",
-      "text": "Gracias a la interoperabilidad del sistema digital español, la Tarjeta Sanitaria permite tanto pedir cita médica como retirar medicamentos con receta electrónica en cualquier farmacia y recibir asistencia de urgencia cuando un residente se desplaza temporalmente a otra comunidad autónoma dentro de España. Para viajar por la Unión Europea, los ciudadanos solicitan además la Tarjeta Sanitaria Europea (TSE)."
+      "text": "Con la tarjeta, cada persona tiene un centro de salud cerca de su casa. Allí está la atención primaria. El médico de familia atiende a los adultos, y el pediatra atiende a los niños, normalmente hasta los catorce años. En el centro de salud también trabajan enfermeros y enfermeras, que ponen vacunas, hacen análisis y ayudan a los pacientes con enfermedades largas."
     },
     {
       "type": "narration",
-      "text": "El sistema sanitario español se estructura en dos grandes niveles asistenciales: la Atención Primaria y la Atención Especializada. La puerta de entrada habitual para cualquier problema de salud no urgente es el centro de salud (antiguamente llamado ambulatorio) del barrio o municipio correspondiente al domicilio del paciente."
+      "text": "Para ver al médico hay que pedir cita previa. Se puede pedir por teléfono, por internet, con una aplicación del móvil o en el mostrador del centro. En muchos centros hay carteles con consejos sencillos para los pacientes: «Pida cita con tiempo», «Lleve su tarjeta sanitaria» o «Avise si no puede venir»."
     },
     {
       "type": "narration",
-      "text": "En el centro de salud cada adulto tiene asignado un médico de familia —también llamado popularmente «médico de cabecera»— y un profesional de enfermería, mientras que los menores de catorce años son atendidos por un médico pediatra. La cita previa puede solicitarse por teléfono, en el mostrador del centro o a través de la aplicación móvil del servicio autonómico de salud."
+      "text": "El médico de familia conoce bien a sus pacientes y su historia. Si un problema necesita un especialista, el médico de familia manda al paciente a la atención especializada, normalmente en un hospital. Por eso se dice que el centro de salud es la puerta de entrada al sistema."
     },
     {
       "type": "narration",
-      "text": "Si tras la exploración el médico de familia considera que la dolencia requiere pruebas complejas o valoración específica, deriva al paciente mediante un volante a la Atención Especializada (cardiólogo, traumatólogo, oftalmólogo o dermatólogo) en el hospital o centro de especialidades."
+      "text": "Todos estos servicios son gratis para el paciente. Cuando una persona se muda a otra comunidad autónoma, tiene que pedir una tarjeta nueva en su nueva comunidad."
     }
   ],
   "narration": {
@@ -106,54 +106,54 @@
           "lemma": "la tarjeta sanitaria",
           "pos": "noun",
           "cefr": "B1",
-          "gloss": "health insurance card (TSI)"
+          "gloss": "health card"
         },
         {
           "lemma": "el centro de salud",
           "pos": "noun",
           "cefr": "B1",
-          "gloss": "primary care health center"
+          "gloss": "local health centre"
         },
         {
-          "lemma": "el médico de cabecera",
+          "lemma": "el médico de familia",
           "pos": "noun",
           "cefr": "B1",
-          "gloss": "family doctor / general practitioner (GP)"
+          "gloss": "family doctor, GP"
         }
       ],
       "targetGrammar": [
-        "finales-condicionales-tramites-sanitarios"
+        "imperativo-formal-usted"
       ],
       "comprehensionQuestions": [
         {
-          "question": "¿Qué documento personal acredita el derecho de un residente a recibir asistencia en los centros de salud públicos de España?",
+          "question": "Who issues the health card, according to the text?",
           "options": [
-            "El título de Bachillerato",
-            "La Tarjeta Sanitaria Individual (TSI)",
-            "El carné de conducir tipo B",
-            "El abono de transporte mensual"
+            "El Ministerio de Sanidad.",
+            "El servicio de salud de cada comunidad.",
+            "El ayuntamiento de cada municipio."
           ],
-          "correctIndex": 1
+          "correctIndex": 1,
+          "explanation": "The first paragraph says the health service of each autonomous community issues it."
         },
         {
-          "question": "¿A dónde debe acudir en primer lugar un ciudadano cuando tiene un problema de salud común que no es una urgencia grave?",
+          "question": "Who sees children at the health centre, according to the text?",
           "options": [
-            "Directamente al quirófano de un hospital",
-            "Al centro de salud para consultar a su médico de familia (Atención Primaria)",
-            "A la comisaría de Policía Nacional",
-            "Al Ministerio de Justicia"
+            "El pediatra, normalmente hasta los catorce años.",
+            "El médico de familia, hasta los dieciocho años.",
+            "Un especialista del hospital."
           ],
-          "correctIndex": 1
+          "correctIndex": 0,
+          "explanation": "The second paragraph says the paediatrician sees children, usually up to fourteen."
         },
         {
-          "question": "¿Qué médico atiende específicamente a los niños en los centros de salud de Atención Primaria?",
+          "question": "When does the family doctor send a patient to the hospital, according to the text?",
           "options": [
-            "El notario",
-            "El farmacéutico",
-            "El geriatra",
-            "El pediatra"
+            "Cuando el paciente no tiene tarjeta.",
+            "Cuando el paciente pide cita por internet.",
+            "Cuando un problema necesita un especialista."
           ],
-          "correctIndex": 3
+          "correctIndex": 2,
+          "explanation": "The fourth paragraph says the family doctor sends the patient to specialist care when a problem needs a specialist."
         }
       ]
     }

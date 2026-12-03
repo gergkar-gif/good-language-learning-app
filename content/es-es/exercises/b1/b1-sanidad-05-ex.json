@@ -5,25 +5,23 @@
       "id": "b1-sanidad-05.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuál es la edad mínima legal para poder comprar tabaco o bebidas alcohólicas en España?",
+      "question": "What did the 2005 law ban, according to the text?",
       "options": [
-        "18 años",
-        "16 años",
-        "21 años",
-        "14 años"
+        "Fumar en las playas y en las terrazas de los bares.",
+        "Fumar en el trabajo y en los lugares públicos cerrados.",
+        "Vender alcohol y tabaco en las tiendas de barrio."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-sanidad-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En cuál de los siguientes lugares está prohibido fumar en España según la ley vigente?",
+      "question": "Is the 2026 bill on terraces and beaches a law, according to the text?",
       "options": [
-        "En el interior de bares, restaurantes, centros de trabajo, hospitales y colegios",
-        "En el balcón privado de una vivienda particular",
-        "En medio del campo abierto sin riesgo de incendio",
-        "En una calle peatonal no escolar"
+        "No, todavía no es ley.",
+        "Sí, es ley desde 2026.",
+        "Sí, es ley desde 2010."
       ],
       "correct": 0
     },
@@ -31,51 +29,60 @@
       "id": "b1-sanidad-05.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Son gratuitas las vacunas incluidas en el calendario oficial infantil del Sistema Nacional de Salud?",
+      "question": "What are the vaccines of the official calendar like, according to the text?",
       "options": [
-        "Sí, se administran gratuitamente en los centros de salud públicos",
-        "No, deben pagarse íntegramente en clínicas privadas",
-        "Solo son gratuitas en el mes de agosto",
-        "Solo para familias con más de cinco hijos"
+        "Obligatorias y gratuitas.",
+        "Obligatorias y caras.",
+        "Voluntarias y gratuitas."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-sanidad-05.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Está permitido fumar dentro de un restaurante, un bar cerrado o una oficina en España?",
+      "category": "grammar",
+      "question": "Which sentence says \"The law forbids minors to buy tobacco\"?",
       "options": [
-        "No, está prohibido en todos los espacios públicos cerrados y centros de trabajo",
-        "Sí, después de las diez de la noche",
-        "Sí, si el propietario del local da permiso verbal",
-        "Sí, en las mesas cercanas a la ventana"
+        "La ley prohíbe que los menores compran tabaco.",
+        "La ley prohíbe que los menores compren tabaco.",
+        "La ley prohíbe que los menores compraron tabaco."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "subjunctive-influence"
+      ],
+      "distractor_skills": {
+        "0": "present-tense",
+        "2": "preterito-indefinido"
+      }
     },
     {
       "id": "b1-sanidad-05.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿A partir de qué edad se puede comprar alcohol legalmente en España?",
+      "category": "grammar",
+      "question": "Which sentence says \"Doctors recommend that all children get the vaccines\"?",
       "options": [
-        "A partir de los 18 años",
-        "A partir de los 15 años",
-        "A partir de los 16 años con carné de estudiante",
-        "A partir de los 25 años"
+        "Los médicos recomiendan que todos los niños reciban las vacunas.",
+        "Los médicos recomiendan que todos los niños reciben las vacunas.",
+        "Los médicos recomiendan que todos los niños recibir las vacunas."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "subjunctive-influence"
+      ],
+      "distractor_skills": {
+        "1": "present-tense"
+      }
     },
     {
       "id": "b1-sanidad-05.ex06",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la mayoría de edad»?",
+      "question": "What does *el proyecto de ley* mean?",
       "options": [
-        "legal age of majority (18 in Spain)",
-        "enclosed public space",
-        "vaccination schedule",
-        "hospital grounds / premises"
+        "bill",
+        "public health",
+        "terrace"
       ],
       "correct": 0,
       "teaches": [
@@ -86,14 +93,13 @@
       "id": "b1-sanidad-05.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la prevención»?",
+      "question": "Which word means \"minor (person under 18)\"?",
       "options": [
-        "prevention",
-        "hospital grounds / premises",
-        "children's playground",
-        "minor (person under 18)"
+        "la vacuna",
+        "la terraza",
+        "el menor"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "b1-national-health-system-vocab"
       ]
@@ -101,24 +107,21 @@
     {
       "id": "b1-sanidad-05.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "En España está prohibida la venta de tabaco y bebidas alcohólicas a los menores de ___ años.",
-      "answers": [
-        "18",
-        "dieciocho"
-      ],
-      "english": "In Spain the sale of tobacco and alcoholic beverages to minors below the legal age of majority (give the number of years) is prohibited.",
+      "category": "grammar",
+      "sentence": "Muchos expertos piden que las familias ___ con sus hijos.",
+      "answer": "hablen",
+      "english": "Many experts ask families to talk to their children.",
       "teaches": [
-        "b1-national-health-system-vocab"
+        "subjunctive-influence"
       ]
     },
     {
       "id": "b1-sanidad-05.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "La ley española prohíbe ___ en el interior de bares, restaurantes, colegios y hospitales.",
+      "sentence": "La ley de 2005 prohibió ___ en el trabajo.",
       "answer": "fumar",
-      "english": "Spanish law prohibits [to smoke] inside bars, restaurants, schools, and hospitals.",
+      "english": "The 2005 law banned smoking at work.",
       "teaches": [
         "b1-national-health-system-vocab"
       ]
@@ -126,44 +129,40 @@
     {
       "id": "b1-sanidad-05.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "En",
-        "España",
-        "está",
-        "prohibido",
-        "vender",
-        "alcohol",
-        "a",
-        "menores",
+        "Las",
+        "campañas",
+        "piden",
+        "que",
+        "nadie",
+        "conduzca",
+        "después",
         "de",
-        "dieciocho",
-        "años."
+        "beber."
       ],
       "solution": [
-        "En",
-        "España",
-        "está",
-        "prohibido",
-        "vender",
-        "alcohol",
-        "a",
-        "menores",
+        "Las",
+        "campañas",
+        "piden",
+        "que",
+        "nadie",
+        "conduzca",
+        "después",
         "de",
-        "dieciocho",
-        "años."
+        "beber."
       ],
-      "english": "In Spain it is prohibited to sell alcohol to minors under eighteen years of age.",
+      "english": "The campaigns ask that nobody drives after drinking.",
       "teaches": [
-        "b1-national-health-system-vocab"
+        "subjunctive-influence"
       ]
     },
     {
       "id": "b1-sanidad-05.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Está prohibido fumar en todos los espacios públicos cerrados, hospitales y centros educativos.",
-      "english": "Smoking is prohibited in all enclosed public spaces, hospitals, and educational centers.",
+      "sentence": "La salud pública se ocupa de toda la población.",
+      "english": "Public health deals with the whole population.",
       "teaches": [
         "b1-national-health-system-vocab"
       ]

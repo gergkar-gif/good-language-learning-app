@@ -5,12 +5,11 @@
       "id": "b1-educacion-02.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Cuántos cursos dura el Bachillerato en España (habitualmente entre los 16 y los 18 años)?",
+      "question": "How long does the Bachillerato last, according to the text?",
       "options": [
-        "Dos cursos académicos",
-        "Seis cursos académicos",
-        "Un trimestre",
-        "Cuatro cursos obligatorios"
+        "Dura dos años.",
+        "Dura cuatro años.",
+        "Dura tres años."
       ],
       "correct": 0
     },
@@ -18,67 +17,65 @@
       "id": "b1-educacion-02.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué estudios postobligatorios preparan de forma eminentemente práctica para un oficio o profesión mediante Ciclos Formativos de Grado Medio y de Grado Superior?",
+      "question": "What are the three levels of FP, according to the text?",
       "options": [
-        "La Formación Profesional (FP)",
-        "La Educación Infantil",
-        "La Educación Primaria",
-        "El Tribunal de Cuentas"
+        "Infantil, Primaria y ESO.",
+        "Grado básico, medio y superior.",
+        "Bachillerato, FP y universidad."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-educacion-02.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Es obligatorio estudiar el Bachillerato en España?",
+      "question": "How can you get into university without the Bachillerato, according to the text?",
       "options": [
-        "No, el Bachillerato forma parte de la enseñanza secundaria postobligatoria (voluntaria)",
-        "Sí, es obligatorio hasta los veinticinco años",
-        "Sí, para poder obtener el DNI",
-        "Solo es obligatorio en las ciudades autónomas"
+        "Con el título de Graduado en ESO.",
+        "Con un título de FP de grado medio.",
+        "Con un título de FP de grado superior."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-educacion-02.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué dos opciones principales tiene un estudiante en España al terminar la ESO a los 16 años si desea seguir estudiando?",
+      "category": "grammar",
+      "question": "\"The Bachillerato is the most common path. However, it is not the only one.\" Which word completes the second sentence: \"___, no es el único.\"?",
       "options": [
-        "Cursar el Bachillerato o un Ciclo Formativo de Formación Profesional (FP) de Grado Medio",
-        "Entrar directamente a un Doctorado o jubilarse",
-        "Volver a Educación Primaria o a Infantil",
-        "Hacer el servicio militar obligatorio"
+        "Sin embargo",
+        "Por lo tanto",
+        "Además"
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "contrast-concession-connectors"
+      ]
     },
     {
       "id": "b1-educacion-02.ex05",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Qué significan las siglas FP en el sistema educativo español?",
+      "category": "grammar",
+      "question": "Which sentence says \"However, the school is still in charge of the training\"?",
       "options": [
-        "Formación Profesional",
-        "Facultad de Psicología",
-        "Fondo Público",
-        "Federación Provincial"
+        "Por eso, el centro sigue a cargo de la formación.",
+        "No obstante, el centro sigue a cargo de la formación.",
+        "Además, el centro sigue a cargo de la formación."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b1-education-system-vocab"
+        "contrast-concession-connectors"
       ]
     },
     {
       "id": "b1-educacion-02.ex06",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el Bachillerato»?",
+      "question": "What does *el oficio* mean?",
       "options": [
-        "Baccalaureate / upper secondary school (ages 16–18)",
-        "Vocational Education and Training (FP)",
-        "vocational training cycle (Grado Medio / Superior)",
-        "post-compulsory education"
+        "trade, skilled job",
+        "branch of study",
+        "company"
       ],
       "correct": 0,
       "teaches": [
@@ -89,14 +86,13 @@
       "id": "b1-educacion-02.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la FP Dual»?",
+      "question": "Which word means \"branch (of the Bachillerato)\"?",
       "options": [
-        "Dual Vocational Training (school + company)",
-        "post-compulsory education",
-        "Higher Technician diploma (from Grado Superior FP)",
-        "job placement / labor market integration"
+        "la empresa",
+        "la formación",
+        "la modalidad"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "b1-education-system-vocab"
       ]
@@ -104,21 +100,21 @@
     {
       "id": "b1-educacion-02.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "El ___ dura dos cursos académicos, generalmente desde los 16 hasta los 18 años.",
-      "answer": "Bachillerato",
-      "english": "The Baccalaureate lasts two academic years, generally from 16 to 18 years of age.",
+      "category": "grammar",
+      "sentence": "Antes muchos veían la FP como una opción de segunda. Sin ___, esta idea ha cambiado.",
+      "answer": "embargo",
+      "english": "Before, many people saw FP as a second-class option. However, this idea has changed.",
       "teaches": [
-        "b1-education-system-vocab"
+        "contrast-concession-connectors"
       ]
     },
     {
       "id": "b1-educacion-02.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "La ___ Profesional (FP) se organiza en ciclos formativos de Grado Básico, Grado Medio y Grado Superior.",
-      "answer": "Formación",
-      "english": "Vocational Training (FP) is organized into Basic, Intermediate, and Higher level training cycles.",
+      "sentence": "Después de la ESO, los jóvenes pueden ___ entre el Bachillerato y la FP.",
+      "answer": "elegir",
+      "english": "After the ESO, young people can choose between the Bachillerato and FP.",
       "teaches": [
         "b1-education-system-vocab"
       ]
@@ -126,40 +122,40 @@
     {
       "id": "b1-educacion-02.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "El",
+        "Sin",
+        "embargo,",
+        "el",
         "Bachillerato",
-        "dura",
-        "dos",
-        "cursos",
-        "y",
         "no",
         "es",
-        "obligatorio."
+        "el",
+        "único",
+        "camino."
       ],
       "solution": [
-        "El",
+        "Sin",
+        "embargo,",
+        "el",
         "Bachillerato",
-        "dura",
-        "dos",
-        "cursos",
-        "y",
         "no",
         "es",
-        "obligatorio."
+        "el",
+        "único",
+        "camino."
       ],
-      "english": "The Baccalaureate lasts two years and is not compulsory.",
+      "english": "However, the Bachillerato is not the only path.",
       "teaches": [
-        "b1-education-system-vocab"
+        "contrast-concession-connectors"
       ]
     },
     {
       "id": "b1-educacion-02.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Al terminar la ESO se puede estudiar el Bachillerato o la Formación Profesional.",
-      "english": "Upon finishing ESO, one can study the Baccalaureate or Vocational Training.",
+      "sentence": "Una parte de la Formación Profesional se hace en empresas.",
+      "english": "Part of vocational training takes place in companies.",
       "teaches": [
         "b1-education-system-vocab"
       ]

@@ -5,25 +5,23 @@
       "id": "b1-sanidad-03.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué símbolo luminoso identifica a todas las oficinas de farmacia en las calles de España?",
+      "question": "When should you call 112, according to the text?",
       "options": [
-        "Una cruz verde",
-        "Un círculo azul con una estrella amarilla",
-        "Un triángulo rojo invertido",
-        "Una bandera blanca y negra"
+        "Cuando necesitas una receta.",
+        "Cuando hay una emergencia.",
+        "Cuando la farmacia está cerrada."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-sanidad-03.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿A qué número de teléfono gratuito hay que llamar en España ante cualquier emergencia médica grave o accidente?",
+      "question": "What does the part a patient pays for a medicine depend on, according to the text?",
       "options": [
-        "Al 112",
-        "Al 010",
-        "Al 902",
-        "Al 1004"
+        "Cambia según los ingresos.",
+        "Cambia según la hora del día.",
+        "Cambia según el hospital."
       ],
       "correct": 0
     },
@@ -31,54 +29,59 @@
       "id": "b1-sanidad-03.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Dónde se pueden comprar legalmente medicamentos con receta médica como los antibióticos en España?",
+      "question": "How does the pharmacist see an electronic prescription, according to the text?",
       "options": [
-        "Únicamente en las oficinas de farmacia",
-        "En cualquier supermercado de alimentación",
-        "En los quioscos de prensa",
-        "En las gasolineras de carretera"
+        "Con el número de teléfono del médico.",
+        "Con una carta del hospital.",
+        "Con la tarjeta sanitaria del paciente."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-sanidad-03.ex04",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llaman las farmacias que permanecen abiertas fuera del horario comercial habitual, durante toda la noche y los días festivos?",
+      "category": "grammar",
+      "question": "Which sentence says \"If it is an emergency, call 112\"?",
       "options": [
-        "Farmacias de guardia",
-        "Farmacias de temporada",
-        "Farmacias de aduana",
-        "Farmacias de recreo"
+        "Si será una emergencia, llama al 112.",
+        "Si es una emergencia, llama al 112.",
+        "Si sea una emergencia, llama al 112."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b1-national-health-system-vocab"
-      ]
+        "si-clauses"
+      ],
+      "distractor_skills": {
+        "0": "futuro-simple"
+      }
     },
     {
       "id": "b1-sanidad-03.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Es necesario presentar receta médica para comprar antibióticos en una farmacia española?",
+      "category": "grammar",
+      "question": "Which sentence says \"If the pharmacy is closed, look for the duty pharmacy\"?",
       "options": [
-        "Sí, siempre es obligatoria la receta médica",
-        "No, se venden libremente sin receta",
-        "Solo los domingos por la tarde",
-        "Solo para menores de diez años"
+        "Si la farmacia está cerrada, busca la farmacia de guardia.",
+        "Si la farmacia estará cerrada, busca la farmacia de guardia.",
+        "Si la farmacia esté cerrada, busca la farmacia de guardia."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "si-clauses"
+      ],
+      "distractor_skills": {
+        "1": "futuro-simple"
+      }
     },
     {
       "id": "b1-sanidad-03.ex06",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la oficina de farmacia»?",
+      "question": "What does *el medicamento* mean?",
       "options": [
-        "pharmacy / chemist's shop",
-        "on-duty / 24-hour pharmacy",
-        "green cross (pharmacy sign)",
-        "emergency room / A&E department"
+        "medicine",
+        "pharmacist",
+        "income"
       ],
       "correct": 0,
       "teaches": [
@@ -89,14 +92,13 @@
       "id": "b1-sanidad-03.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el antibiótico»?",
+      "question": "Which word means \"A&E\"?",
       "options": [
-        "antibiotic",
-        "emergency room / A&E department",
-        "pharmaceutical co-payment",
-        "ambulance"
+        "la farmacia de guardia",
+        "el pensionista",
+        "las urgencias"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "b1-national-health-system-vocab"
       ]
@@ -104,21 +106,21 @@
     {
       "id": "b1-sanidad-03.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Las oficinas de ___ en España se identifican en la calle con una cruz verde.",
-      "answer": "farmacia",
-      "english": "Pharmacies in Spain are identified on the street by a green cross.",
+      "category": "grammar",
+      "sentence": "___ una persona gana más, paga un porcentaje más alto.",
+      "answer": "Si",
+      "english": "If a person earns more, they pay a higher percentage.",
       "teaches": [
-        "b1-national-health-system-vocab"
+        "si-clauses"
       ]
     },
     {
       "id": "b1-sanidad-03.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "El número único y gratuito de teléfono para cualquier emergencia en España y en Europa es el ___.",
-      "answer": "112",
-      "english": "The single free telephone number for any emergency in Spain and Europe is 112.",
+      "sentence": "Las farmacias tienen una ___ verde en la puerta.",
+      "answer": "cruz",
+      "english": "Pharmacies have a green cross on the door.",
       "teaches": [
         "b1-national-health-system-vocab"
       ]
@@ -128,38 +130,38 @@
       "type": "sentence-builder",
       "category": "grammar",
       "tiles": [
-        "Las",
-        "farmacias",
-        "españolas",
-        "se",
-        "identifican",
-        "con",
-        "una",
-        "cruz",
-        "verde."
+        "Si",
+        "tienes",
+        "un",
+        "problema",
+        "grave",
+        "puedes",
+        "ir",
+        "a",
+        "urgencias."
       ],
       "solution": [
-        "Las",
-        "farmacias",
-        "españolas",
-        "se",
-        "identifican",
-        "con",
-        "una",
-        "cruz",
-        "verde."
+        "Si",
+        "tienes",
+        "un",
+        "problema",
+        "grave",
+        "puedes",
+        "ir",
+        "a",
+        "urgencias."
       ],
-      "english": "Spanish pharmacies are identified with a green cross.",
+      "english": "If you have a serious problem you can go to A&E.",
       "teaches": [
-        "pasiva-refleja"
+        "si-clauses"
       ]
     },
     {
       "id": "b1-sanidad-03.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "El teléfono gratuito de emergencias ciento doce funciona las veinticuatro horas del día.",
-      "english": "The free emergency telephone number 112 operates twenty-four hours a day.",
+      "sentence": "El farmacéutico ve la receta con la tarjeta sanitaria.",
+      "english": "The pharmacist sees the prescription with the health card.",
       "teaches": [
         "b1-national-health-system-vocab"
       ]

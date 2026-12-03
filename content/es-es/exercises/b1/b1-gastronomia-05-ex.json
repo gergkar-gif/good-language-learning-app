@@ -5,79 +5,85 @@
       "id": "b1-gastronomia-05.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué chef español lideró una revolución culinaria mundial desde su famoso restaurante «elBulli» en Girona?",
+      "question": "Where was El Bulli, according to the text?",
       "options": [
-        "Ferran Adrià",
-        "Camilo José Cela",
-        "Paco de Lucía",
-        "Severo Ochoa"
+        "En San Sebastián, en el País Vasco.",
+        "En Roses, en la provincia de Girona.",
+        "En Madrid, en el centro de España."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-gastronomia-05.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué tres hermanos dirigen el prestigioso restaurante «El Celler de Can Roca» en Cataluña?",
+      "question": "When did El Bulli close as a restaurant, according to the text?",
       "options": [
-        "Los hermanos Roca",
-        "Los hermanos Gasol",
-        "Los hermanos Almodóvar",
-        "Los hermanos Machado"
+        "En 2001.",
+        "En 1991.",
+        "En 2011."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-gastronomia-05.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿En qué ciudad del País Vasco se fundó el movimiento de la Nueva Cocina Vasca con chefs como Juan Mari Arzak y tiene su sede el Basque Culinary Center?",
+      "question": "What does World Central Kitchen do, according to the text?",
       "options": [
-        "En San Sebastián (Donostia)",
-        "En Sevilla",
-        "En Mérida",
-        "En Santa Cruz de Tenerife"
+        "Lleva comida a personas afectadas por desastres y guerras.",
+        "Enseña técnicas de cocina a jóvenes en San Sebastián.",
+        "Abre restaurantes de alta cocina en Estados Unidos."
       ],
       "correct": 0
     },
     {
       "id": "b1-gastronomia-05.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Cuál de estos nombres corresponde a un célebre cocinero español de fama internacional?",
+      "category": "grammar",
+      "question": "Which sentence says \"Before, Spanish cooking was mostly traditional\"?",
       "options": [
-        "Ferran Adrià",
-        "Rafael Nadal",
-        "Santiago Ramón y Cajal",
-        "Antoni Gaudí"
+        "Antes, la cocina española ha sido sobre todo tradicional.",
+        "Antes, la cocina española era sobre todo tradicional.",
+        "Antes, la cocina española es sobre todo tradicional."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "imperfect-vs-present-perfect"
+      ],
+      "distractor_skills": {
+        "2": "present-tense"
+      }
     },
     {
       "id": "b1-gastronomia-05.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué guía española concede los prestigiosos «Soles» a los mejores restaurantes del país?",
+      "category": "grammar",
+      "question": "Which sentence says \"In recent decades, Spanish cooking has changed a lot\"?",
       "options": [
-        "La Guía Repsol",
-        "El Boletín Oficial del Estado",
-        "El Catastro Inmobiliario",
-        "El Padrón Municipal"
+        "En las últimas décadas, la cocina española ha cambiado mucho.",
+        "En las últimas décadas, la cocina española cambiaba mucho.",
+        "En las últimas décadas, la cocina española cambia mucho."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "imperfect-vs-present-perfect"
+      ],
+      "distractor_skills": {
+        "2": "present-tense"
+      }
     },
     {
       "id": "b1-gastronomia-05.ex06",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la alta cocina»?",
+      "question": "What does *la alta cocina* mean?",
       "options": [
-        "haute cuisine / fine dining",
-        "avant-garde / forefront",
-        "Michelin star",
-        "pastry chef"
+        "home cooking",
+        "haute cuisine",
+        "fast food"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "b1-spanish-gastronomy-vocab"
       ]
@@ -86,14 +92,13 @@
       "id": "b1-gastronomia-05.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el sumiller»?",
+      "question": "Which word means \"cook, chef\"?",
       "options": [
-        "sommelier / wine steward",
-        "pastry chef",
-        "culinary deconstruction",
-        "stove / hearth (plural: kitchen)"
+        "el camarero",
+        "el cliente",
+        "el cocinero"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "b1-spanish-gastronomy-vocab"
       ]
@@ -101,21 +106,21 @@
     {
       "id": "b1-gastronomia-05.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Ferran ___ revolucionó la gastronomía mundial desde su restaurante elBulli.",
-      "answer": "Adrià",
-      "english": "Ferran [surname] revolutionized world gastronomy from his restaurant elBulli.",
+      "category": "grammar",
+      "sentence": "Antes, pocos cocineros españoles ___ conocidos fuera del país.",
+      "answer": "eran",
+      "english": "Before, few Spanish chefs were known outside the country.",
       "teaches": [
-        "b1-spanish-gastronomy-vocab"
+        "imperfect-vs-present-perfect"
       ]
     },
     {
       "id": "b1-gastronomia-05.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "Juan Mari ___ y Martín Berasategui son grandes referentes de la cocina del País Vasco.",
-      "answer": "Arzak",
-      "english": "Juan Mari [surname] and Martín Berasategui are great benchmarks of Basque cuisine.",
+      "sentence": "World Central Kitchen es una ___ que lleva comida a personas afectadas por desastres.",
+      "answer": "organización",
+      "english": "World Central Kitchen is an organisation that takes food to people affected by disasters.",
       "teaches": [
         "b1-spanish-gastronomy-vocab"
       ]
@@ -123,40 +128,46 @@
     {
       "id": "b1-gastronomia-05.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "La",
-        "alta",
-        "cocina",
-        "española",
-        "tiene",
-        "un",
-        "gran",
-        "prestigio",
-        "internacional."
+        "En",
+        "los",
+        "últimos",
+        "años",
+        "muchos",
+        "turistas",
+        "han",
+        "viajado",
+        "a",
+        "España",
+        "para",
+        "comer."
       ],
       "solution": [
-        "La",
-        "alta",
-        "cocina",
-        "española",
-        "tiene",
-        "un",
-        "gran",
-        "prestigio",
-        "internacional."
+        "En",
+        "los",
+        "últimos",
+        "años",
+        "muchos",
+        "turistas",
+        "han",
+        "viajado",
+        "a",
+        "España",
+        "para",
+        "comer."
       ],
-      "english": "Spanish haute cuisine has great international prestige.",
+      "english": "In recent years many tourists have travelled to Spain to eat.",
       "teaches": [
-        "b1-spanish-gastronomy-vocab"
+        "imperfect-vs-present-perfect"
       ]
     },
     {
       "id": "b1-gastronomia-05.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Ferran Adrià, Juan Mari Arzak y los hermanos Roca son grandes referentes de la cocina española.",
-      "english": "Ferran Adrià, Juan Mari Arzak, and the Roca brothers are great benchmarks of Spanish cuisine.",
+      "sentence": "En El Bulli el equipo de Adrià creó técnicas nuevas.",
+      "english": "At El Bulli, Adrià's team created new techniques.",
       "teaches": [
         "b1-spanish-gastronomy-vocab"
       ]

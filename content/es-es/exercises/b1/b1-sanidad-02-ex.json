@@ -5,25 +5,23 @@
       "id": "b1-sanidad-02.ex01",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué documento personal acredita el derecho de un residente a recibir asistencia en los centros de salud públicos de España?",
+      "question": "Who issues the health card, according to the text?",
       "options": [
-        "La Tarjeta Sanitaria Individual (TSI)",
-        "El carné de conducir tipo B",
-        "El título de Bachillerato",
-        "El abono de transporte mensual"
+        "El Ministerio de Sanidad.",
+        "El servicio de salud de cada comunidad.",
+        "El ayuntamiento de cada municipio."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b1-sanidad-02.ex02",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿A dónde debe acudir en primer lugar un ciudadano cuando tiene un problema de salud común que no es una urgencia grave?",
+      "question": "Who sees children at the health centre, according to the text?",
       "options": [
-        "Al centro de salud para consultar a su médico de familia (Atención Primaria)",
-        "Directamente al quirófano de un hospital",
-        "Al Ministerio de Justicia",
-        "A la comisaría de Policía Nacional"
+        "El pediatra, normalmente hasta los catorce años.",
+        "El médico de familia, normalmente hasta los catorce años.",
+        "Un especialista, normalmente hasta los catorce años."
       ],
       "correct": 0
     },
@@ -31,54 +29,61 @@
       "id": "b1-sanidad-02.ex03",
       "type": "multiple-choice",
       "category": "reading",
-      "question": "¿Qué médico atiende específicamente a los niños en los centros de salud de Atención Primaria?",
+      "question": "What do you need to get a health card, according to the text?",
       "options": [
-        "El pediatra",
-        "El geriatra",
-        "El notario",
-        "El farmacéutico"
+        "Tener un médico de familia y un pediatra en el centro.",
+        "Pedir cita previa en el mostrador de un hospital.",
+        "Estar en el padrón y tener derecho a la atención."
       ],
-      "correct": 0
+      "correct": 2
     },
     {
       "id": "b1-sanidad-02.ex04",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "question": "¿Cómo se llama también al médico de familia que atiende en el centro de salud?",
+      "category": "grammar",
+      "question": "A sign at the health centre tells patients \"Bring your health card\". Which sentence says this?",
       "options": [
-        "Médico de cabecera",
-        "Procurador de los tribunales",
-        "Inspector de hacienda",
-        "Concejal de distrito"
+        "Lleva su tarjeta sanitaria.",
+        "Lleve su tarjeta sanitaria.",
+        "Llevas su tarjeta sanitaria."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b1-national-health-system-vocab"
-      ]
+        "imperativo-formal-usted"
+      ],
+      "distractor_skills": {
+        "0": "imperativo-afirmativo",
+        "2": "present-tense"
+      }
     },
     {
       "id": "b1-sanidad-02.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué tarjeta permite a los residentes en España recibir asistencia sanitaria pública durante una estancia temporal en otro país de la Unión Europea?",
+      "category": "grammar",
+      "question": "The receptionist tells a patient \"Make an appointment by phone\". Which sentence says this?",
       "options": [
-        "La Tarjeta Sanitaria Europea (TSE)",
-        "La tarjeta del club de lectura",
-        "El carné joven deportivo",
-        "La tarjeta de embarque"
+        "Pida cita previa por teléfono.",
+        "Pide cita previa por teléfono.",
+        "Pides cita previa por teléfono."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "imperativo-formal-usted"
+      ],
+      "distractor_skills": {
+        "1": "imperativo-afirmativo",
+        "2": "present-tense"
+      }
     },
     {
       "id": "b1-sanidad-02.ex06",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «la tarjeta sanitaria»?",
+      "question": "What does *el padrón* mean?",
       "options": [
-        "health insurance card (TSI)",
-        "primary care health center",
-        "family doctor / general practitioner (GP)",
-        "primary healthcare"
+        "register of residents",
+        "children's doctor",
+        "local health centre"
       ],
       "correct": 0,
       "teaches": [
@@ -89,14 +94,13 @@
       "id": "b1-sanidad-02.ex07",
       "type": "multiple-choice",
       "category": "vocabulary",
-      "question": "¿Qué significa en inglés el término «el pediatra»?",
+      "question": "Which word means \"appointment\"?",
       "options": [
-        "pediatrician",
-        "primary healthcare",
-        "prior appointment",
-        "electronic prescription"
+        "el mostrador",
+        "el especialista",
+        "la cita previa"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "b1-national-health-system-vocab"
       ]
@@ -104,21 +108,21 @@
     {
       "id": "b1-sanidad-02.ex08",
       "type": "fill-blank",
-      "category": "vocabulary",
-      "sentence": "Para ir a la consulta del médico de familia en el centro de salud hay que pedir ___ previa.",
-      "answer": "cita",
-      "english": "To go to the family doctor's office at the health center you have to book a prior appointment.",
+      "category": "grammar",
+      "sentence": "___ si no puede venir.",
+      "answer": "Avise",
+      "english": "Let us know if you can't come.",
       "teaches": [
-        "b1-national-health-system-vocab"
+        "imperativo-formal-usted"
       ]
     },
     {
       "id": "b1-sanidad-02.ex09",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "La ___ Sanitaria Individual es el documento que identifica al paciente en el sistema público de salud.",
-      "answer": "Tarjeta",
-      "english": "The Individual Health Card is the document that identifies the patient in the public health system.",
+      "sentence": "El ___ ve a los niños en el centro de salud.",
+      "answer": "pediatra",
+      "english": "The paediatrician sees children at the health centre.",
       "teaches": [
         "b1-national-health-system-vocab"
       ]
@@ -126,42 +130,38 @@
     {
       "id": "b1-sanidad-02.ex10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "tiles": [
-        "El",
-        "médico",
-        "de",
-        "cabecera",
-        "trabaja",
+        "Pida",
+        "cita",
+        "previa",
         "en",
         "el",
-        "centro",
-        "de",
-        "salud."
+        "mostrador",
+        "del",
+        "centro."
       ],
       "solution": [
-        "El",
-        "médico",
-        "de",
-        "cabecera",
-        "trabaja",
+        "Pida",
+        "cita",
+        "previa",
         "en",
         "el",
-        "centro",
-        "de",
-        "salud."
+        "mostrador",
+        "del",
+        "centro."
       ],
-      "english": "The family doctor works at the health center.",
+      "english": "Make an appointment at the health centre desk.",
       "teaches": [
-        "b1-national-health-system-vocab"
+        "imperativo-formal-usted"
       ]
     },
     {
       "id": "b1-sanidad-02.ex11",
       "type": "dictation",
       "category": "listening",
-      "sentence": "Para acudir al médico especialista es necesario pasar primero por el médico de familia.",
-      "english": "To see a medical specialist it is necessary to first visit the family doctor.",
+      "sentence": "En el centro de salud está la atención primaria.",
+      "english": "Primary care is at the health centre.",
       "teaches": [
         "b1-national-health-system-vocab"
       ]

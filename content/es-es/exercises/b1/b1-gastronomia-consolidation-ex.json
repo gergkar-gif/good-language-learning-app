@@ -4,75 +4,88 @@
     {
       "id": "b1-gastronomia-consolidation.ex01",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿De qué producto agroalimentario es España el primer productor mundial?",
+      "category": "grammar",
+      "question": "Which sentence says \"Iberian ham is one of the most famous Spanish products\"?",
       "options": [
-        "De aceite de oliva",
-        "De café en grano",
-        "De té negro",
-        "De mantequilla de vaca"
+        "El jamón ibérico es uno de los productos españoles más famoso.",
+        "El jamón ibérico es uno de los productos españoles más famosos.",
+        "El jamón ibérico es uno de los productos españoles que más famosos."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "superlatives"
+      ]
     },
     {
       "id": "b1-gastronomia-consolidation.ex02",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿De qué comunidad autónoma es originaria la paella tradicional?",
+      "category": "grammar",
+      "question": "Which sentence says \"In Andalusia two cold soups are eaten\"?",
       "options": [
-        "De la Comunidad Valenciana",
-        "De Galicia",
-        "De Asturias",
-        "Del País Vasco"
+        "En Andalucía se toman dos sopas frías.",
+        "En Andalucía se toma dos sopas frías.",
+        "En Andalucía toman se dos sopas frías."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "pasiva-refleja"
+      ]
     },
     {
       "id": "b1-gastronomia-consolidation.ex03",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿De qué comunidad autónoma es originario el famoso queso manchego elaborado con leche de oveja?",
+      "category": "grammar",
+      "question": "Which sentence says \"Products with the label are checked every year\"?",
       "options": [
-        "De Castilla-La Mancha",
-        "De Cantabria",
-        "De las Islas Baleares",
-        "De La Rioja"
+        "Los productos con sello son controlada cada año.",
+        "Los productos con sello son controlan cada año.",
+        "Los productos con sello son controlados cada año."
       ],
-      "correct": 0
+      "correct": 2,
+      "teaches": [
+        "ser-passive"
+      ]
     },
     {
       "id": "b1-gastronomia-consolidation.ex04",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿En qué franja horaria se suele realizar la comida principal de mediodía (el almuerzo) en España?",
+      "category": "grammar",
+      "question": "Which sentence says \"In Spain people usually have lunch late\"?",
       "options": [
-        "Entre las 14:00 y las 15:30 horas",
-        "Entre las 11:00 y las 12:00 horas",
-        "A las 17:00 horas en punto",
-        "Entre las 9:00 y las 10:00 horas"
+        "En España la gente suele comer tarde.",
+        "En España la gente suelen comer tarde.",
+        "En España la gente suele come tarde."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "habitos-soler"
+      ]
     },
     {
       "id": "b1-gastronomia-consolidation.ex05",
       "type": "multiple-choice",
-      "category": "reading",
-      "question": "¿Qué chef español lideró una revolución culinaria mundial desde su famoso restaurante «elBulli» en Girona?",
+      "category": "grammar",
+      "question": "Which sentence says \"Before, restaurants served the usual dishes\"?",
       "options": [
-        "Ferran Adrià",
-        "Camilo José Cela",
-        "Paco de Lucía",
-        "Severo Ochoa"
+        "Antes, los restaurantes han servido los platos de siempre.",
+        "Antes, los restaurantes servían los platos de siempre.",
+        "Antes, los restaurantes sirven los platos de siempre."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "imperfect-vs-present-perfect"
+      ],
+      "distractor_skills": {
+        "2": "present-tense"
+      }
     },
     {
       "id": "b1-gastronomia-consolidation.ex06",
       "type": "fill-blank",
       "category": "vocabulary",
-      "sentence": "España es el primer productor mundial de ___ de oliva.",
-      "answer": "aceite",
-      "english": "Spain is the world's leading producer of olive oil.",
+      "sentence": "Después de comer, muchos españoles se quedan en la mesa y hablan: es la ___.",
+      "answer": "sobremesa",
+      "english": "After eating, many Spaniards stay at the table and talk: it is the sobremesa.",
       "teaches": [
         "b1-spanish-gastronomy-vocab"
       ]
@@ -83,27 +96,23 @@
       "category": "vocabulary",
       "tiles": [
         "El",
-        "gazpacho",
-        "es",
-        "una",
-        "sopa",
-        "fría",
-        "típica",
+        "jamón",
+        "ibérico",
+        "tiene",
+        "denominación",
         "de",
-        "Andalucía."
+        "origen."
       ],
       "solution": [
         "El",
-        "gazpacho",
-        "es",
-        "una",
-        "sopa",
-        "fría",
-        "típica",
+        "jamón",
+        "ibérico",
+        "tiene",
+        "denominación",
         "de",
-        "Andalucía."
+        "origen."
       ],
-      "english": "Gazpacho is a cold soup typical of Andalusia.",
+      "english": "Iberian ham has a designation of origin.",
       "teaches": [
         "b1-spanish-gastronomy-vocab"
       ]
@@ -112,10 +121,10 @@
       "id": "b1-gastronomia-consolidation.ex08",
       "type": "dictation",
       "category": "listening",
-      "sentence": "España tiene la mayor superficie de viñedos del mundo y excelentes vinos con Denominación de Origen.",
-      "english": "Spain has the largest vineyard area in the world and excellent wines with Designation of Origin.",
+      "sentence": "España es el mayor productor de aceite de oliva del mundo.",
+      "english": "Spain is the largest producer of olive oil in the world.",
       "teaches": [
-        "b1-spanish-gastronomy-vocab"
+        "superlatives"
       ]
     }
   ]
