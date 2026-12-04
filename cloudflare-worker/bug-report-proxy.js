@@ -13,6 +13,9 @@
 
 const GITHUB_REPO = 'gergkar-gif/good-language-learning-app';
 const LABEL = 'bug-report';
+// Shown by GET /health so a dashboard paste can be checked against the repo.
+// Change it whenever this file changes.
+const WORKER_VERSION = '2026-12-04c';
 
 // Only requests from these origins are allowed through — anyone else's
 // request is refused before it ever touches the GitHub token. Add other
@@ -85,7 +88,7 @@ async function verifyTurnstile(token, ip, env) {
         try { data = await res.json(); } catch {}
         if (res.ok && data && data.success) return '';
         const codes = data && Array.isArray(data['error-codes']) ? data['error-codes'].join(',') : '';
-        return codes || (res.ok ? 'rejected' : 'siteverify-http-' + res.status);
+        return codes || (res.ok ? 'rejected' : 'siteverify-' + res.status + '-no-reason');
     } catch {
         return 'siteverify-unreachable';
     }
@@ -116,6 +119,7 @@ export default {
             return new Response(JSON.stringify({
                 status: 'ok',
                 service: 'parlour-bug-report',
+                version: WORKER_VERSION,
                 hasGithubToken: Boolean(env && env.GITHUB_TOKEN),
                 turnstileEnabled: Boolean(env && env.TURNSTILE_SECRET_KEY)
             }), {
