@@ -1184,6 +1184,14 @@ def validate_no_emojis(data, filename):
     print(f"Verified 0 emojis in {filename}")
 
 def main():
+    # The committed JSON files are the source of truth now: they carry hand
+    # edits this script lacks (HU B1-B2 scenarios and exchanges from the
+    # 2026-11-26 exam audit, the es-latam settings of ROADMAP 158(a)).
+    # Running it would overwrite them, so it refuses without --force.
+    if "--force" not in sys.argv:
+        sys.exit("Refusing: the committed {} JSON files are edited by hand and newer than this "
+                 "generator (ROADMAP 158(a), ACHIEVED 2026-11-26). Edit the JSON directly; "
+                 "--force overwrites them.".format("writing-exchanges"))
     root = Path(__file__).resolve().parent.parent
 
     # Spanish data

@@ -315,7 +315,7 @@
           "turnIndex": 3,
           "interlocutorPrompt": "Si puedes traer unas botellas de refresco o jugo, seria estupendo! Recuerdas la direccion de mi casa?",
           "interlocutorTranslation": "If you can bring a few bottles of soft drinks or juice, that would be great! Do you remember my home address?",
-          "learnerCue": "Di que compraras los refrescos y pidele que te recuerde la calle o el numero del portal.",
+          "learnerCue": "Di que compraras los refrescos y pidele que te recuerde la calle o el numero de la casa.",
           "learnerCueEn": "Say you will buy the soft drinks and ask him to remind you of the street or door number.",
           "vocabularyHints": [
             "perfecto, yo llevo los refrescos — perfect, I will bring the drinks",
@@ -574,8 +574,8 @@
       "cefrLevel": "A2",
       "title": "Llegada al apartamento Airbnb",
       "titleEn": "Airbnb Check-in Update",
-      "situation": "Has alquilado un apartamento en Sevilla para el fin de semana, pero tu vuelo ha salido con dos horas de retraso y escribes a la anfitriona.",
-      "situationEn": "You rented an apartment in Seville for the weekend, but your flight left with a two-hour delay and you text the host.",
+      "situation": "Has alquilado un departamento en Guanajuato para el fin de semana, pero tu vuelo ha salido con dos horas de retraso y escribes a la anfitriona.",
+      "situationEn": "You rented an apartment in Guanajuato for the weekend, but your flight left with a two-hour delay and you text the host.",
       "roleplay": {
         "interlocutorRole": "Elena (Anfitriona de Airbnb)",
         "interlocutorRoleEn": "Elena (Airbnb Host)",
@@ -633,7 +633,7 @@
         },
         {
           "turnIndex": 2,
-          "interlocutorPrompt": "Vaya, que pena lo del vuelo! A las nueve y media yo tengo una cena, pero puedo dejar las llaves en la caja de seguridad del portal. Te parece bien?",
+          "interlocutorPrompt": "Vaya, que pena lo del vuelo! A las nueve y media yo tengo una cena, pero puedo dejar las llaves en la caja de seguridad de la entrada. Te parece bien?",
           "interlocutorTranslation": "Oh, what a shame about the flight! At 9:30 I have a dinner, but I can leave the keys in the security lockbox by the front door. Does that sound good to you?",
           "learnerCue": "Di que te parece perfecto y preguntale cual es el codigo de la caja de llaves.",
           "learnerCueEn": "Say that sounds perfect and ask her what the code for the lockbox is.",
@@ -860,21 +860,21 @@
         },
         {
           "turnIndex": 2,
-          "interlocutorPrompt": "Tiene apenas dos anos y las ruedas son casi nuevas. Los frenos los revise en el taller el mes pasado. Pido ochenta euros.",
-          "interlocutorTranslation": "It is barely two years old and the wheels are almost new. I had the brakes serviced last month. I am asking eighty euros.",
-          "learnerCue": "Hazle una oferta: preguntale si aceptaria setenta euros si pasas a recogerla hoy.",
-          "learnerCueEn": "Make an offer: ask if he would accept seventy euros if you come pick it up today.",
+          "interlocutorPrompt": "Tiene apenas dos anos y las ruedas son casi nuevas. Los frenos los revise en el taller el mes pasado. Pido mil quinientos pesos.",
+          "interlocutorTranslation": "It is barely two years old and the wheels are almost new. I had the brakes serviced last month. I am asking fifteen hundred pesos.",
+          "learnerCue": "Hazle una oferta: preguntale si aceptaria mil trescientos pesos si pasas a recogerla hoy.",
+          "learnerCueEn": "Make an offer: ask if he would accept thirteen hundred pesos if you come pick it up today.",
           "vocabularyHints": [
-            "aceptarias setenta euros? — would you accept seventy euros?",
+            "aceptarias mil trescientos pesos? — would you accept thirteen hundred pesos?",
             "si paso a recogerla hoy mismo — if I come pick it up today",
-            "pago en efectivo o por Bizum — I can pay cash or via Bizum",
+            "pago en efectivo o por transferencia — I can pay cash or by bank transfer",
             "que te parece? — what do you think?"
           ],
           "validationCriteria": {
             "minWords": 3,
             "targetKeywords": [
               "setenta",
-              "euros",
+              "pesos",
               "aceptas",
               "aceptarias",
               "recoger",
@@ -885,15 +885,15 @@
         },
         {
           "turnIndex": 3,
-          "interlocutorPrompt": "De acuerdo, si vienes hoy la dejamos en setenta euros. Vivo cerca de la estacion de metro Tribunal. A que hora podrias pasar?",
-          "interlocutorTranslation": "Agreed, if you come today we can do seventy euros. I live near Tribunal metro station. What time could you drop by?",
-          "learnerCue": "Di que puedes pasar sobre las seis de la tarde y pidele su direccion exacta o portal.",
+          "interlocutorPrompt": "De acuerdo, si vienes hoy la dejamos en mil trescientos pesos. Vivo cerca de la estacion de metro Insurgentes. A que hora podrias pasar?",
+          "interlocutorTranslation": "Agreed, if you come today we can do thirteen hundred pesos. I live near Insurgentes metro station. What time could you drop by?",
+          "learnerCue": "Di que puedes pasar como a las seis de la tarde y pidele su direccion exacta.",
           "learnerCueEn": "Say you can drop by around 6:00 PM and ask for his exact address or door number.",
           "vocabularyHints": [
             "puedo pasar a las seis — I can drop by at six",
-            "sobre las seis de la tarde — around six in the evening",
+            "como a las seis de la tarde — around six in the evening",
             "cual es la direccion exacta? — what is the exact address?",
-            "el numero de calle o portal — the street number or door",
+            "el numero de la calle y de la casa — the street and house number",
             "gracias y hasta luego — thanks and see you later"
           ],
           "validationCriteria": {
@@ -905,7 +905,7 @@
               "pasar",
               "direccion",
               "calle",
-              "portal",
+              "casa",
               "gracias"
             ]
           }
@@ -915,9 +915,9 @@
     {
       "id": "es-b1-wx01-viaje-grupo",
       "cefrLevel": "B1",
-      "title": "Organizacion de una escapada rural",
-      "titleEn": "Planning a Rural Weekend Trip",
-      "situation": "Estas en un grupo de chat con tus amigos organizando una escapada de fin de semana a una casa rural en la sierra.",
+      "title": "Organizacion de una escapada al campo",
+      "titleEn": "Planning a Weekend in the Country",
+      "situation": "Estas en un grupo de chat con tus amigos organizando una escapada de fin de semana a una cabaña en la sierra.",
       "situationEn": "You are in a chat group with friends planning a weekend getaway to a country cottage in the mountains.",
       "roleplay": {
         "interlocutorRole": "Andres (Amigo organizador)",
@@ -948,8 +948,8 @@
       "turns": [
         {
           "turnIndex": 1,
-          "interlocutorPrompt": "Buenas a todos! He mirado dos casas rurales: una grande con piscina que sale a 60 euros por persona, y otra mas modesta cerca del pueblo por 40 euros. Cual preferis?",
-          "interlocutorTranslation": "Hi all! I looked at two cottages: a big one with a pool at 60 euros each, and a more modest one close to the village for 40. Which do you prefer?",
+          "interlocutorPrompt": "Buenas a todos! Vi dos cabañas: una grande con alberca que sale en 1200 pesos por persona, y otra mas modesta cerca del pueblo por 800 pesos. Cual prefieren?",
+          "interlocutorTranslation": "Hi all! I looked at two cabins: a big one with a pool at 1,200 pesos each, and a more modest one close to the village for 800. Which do you prefer?",
           "learnerCue": "Expresa tu preferencia por la opcion mas economica cerca del pueblo y justifica diciendo que asi podremos salir a cenar y hacer compras a pie.",
           "learnerCueEn": "Express preference for the more economical village option, justifying that this allows going out for dinner and shopping on foot.",
           "vocabularyHints": [
@@ -1006,14 +1006,14 @@
           "learnerCueEn": "Confirm you will send your share today and thank him for taking care of all the arrangements.",
           "vocabularyHints": [
             "cuenta con ello — count on it",
-            "te hago el Bizum esta misma tarde — I will send the Bizum this afternoon",
+            "te hago la transferencia esta misma tarde — I will send the transfer this afternoon",
             "muchisimas gracias por organizarlo todo — thank you very much for organizing everything",
             "va a ser un viaje genial — it is going to be a great trip"
           ],
           "validationCriteria": {
             "minWords": 5,
             "targetKeywords": [
-              "bizum",
+              "transferencia",
               "tarde",
               "envio",
               "parte",
@@ -1255,7 +1255,7 @@
       "cefrLevel": "B1",
       "title": "Mensaje entre vecinos por obras",
       "titleEn": "Message Between Neighbors About Renovation",
-      "situation": "Vas a hacer unas pequenas obras de pintura y reparacion en tu bano la proxima semana y escribes al grupo de la comunidad de vecinos.",
+      "situation": "Vas a hacer unas pequenas obras de pintura y reparacion en tu bano la proxima semana y escribes al grupo de vecinos del edificio.",
       "situationEn": "You are going to do some minor painting and repairs in your bathroom next week and message the building community chat.",
       "roleplay": {
         "interlocutorRole": "Marcos (Presidente de la comunidad)",

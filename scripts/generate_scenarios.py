@@ -2281,6 +2281,14 @@ HU_EXPANDED_SCENARIOS = [
 ]
 
 def main():
+    # The committed JSON files are the source of truth now: they carry hand
+    # edits this script lacks (HU B1-B2 scenarios and exchanges from the
+    # 2026-11-26 exam audit, the es-latam settings of ROADMAP 158(a)).
+    # Running it would overwrite them, so it refuses without --force.
+    if "--force" not in sys.argv:
+        sys.exit("Refusing: the committed {} JSON files are edited by hand and newer than this "
+                 "generator (ROADMAP 158(a), ACHIEVED 2026-11-26). Edit the JSON directly; "
+                 "--force overwrites them.".format("conversation-scenarios"))
     root = Path(".")
     es_latam_path = root / "content" / "es-latam" / "conversation-scenarios.json"
     es_es_path = root / "content" / "es-es" / "conversation-scenarios.json"
