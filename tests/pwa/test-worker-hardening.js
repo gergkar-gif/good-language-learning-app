@@ -277,6 +277,23 @@ function makeMockR2() {
     assert.strictEqual(syncHealthJson.service, 'parlour-sync');
     assert.strictEqual(syncHealthJson.turnstileEnabled, true);
     assert.strictEqual(syncHealthJson.hasGoogleClientId, false);
+    assert.ok(syncHealthJson.version, 'sync /health reports a version');
+
+    // Turnstile on request-link: missing token and a siteverify 400 both
+    // come back as 403s that name the reason.
+    const syncNoToken = await syncWorker.fetch(makeReq('POST', 'https://sync.test/auth/request-link', {
+        body: { email: 'user@example.com' }
+    }), syncEnv);
+    assert.strictEqual(syncNoToken.status, 403);
+    assert.match((await syncNoToken.json()).error, /missing-token/);
+    const syncBadSecretWorker = loadWorker('cloudflare-worker/sync-worker.js', {
+        fetch: async () => ({ ok: false, status: 400, json: async () => ({ success: false, 'error-codes': ['invalid-input-secret'] }) })
+    });
+    const syncBadSecret = await syncBadSecretWorker.fetch(makeReq('POST', 'https://sync.test/auth/request-link', {
+        body: { email: 'user@example.com', turnstileToken: 'x' }
+    }), syncEnv);
+    assert.strictEqual(syncBadSecret.status, 403);
+    assert.match((await syncBadSecret.json()).error, /invalid-input-secret/);
 
     const syncDailyCap = await syncWorker.fetch(makeReq('POST', 'https://sync.test/auth/request-link', {
         body: { email: 'user@example.com', turnstileToken: 'ok' }

@@ -15,6 +15,9 @@
 // Zero external imports on purpose, same reason bug-report-proxy.js has
 // none: the dashboard's paste-and-deploy flow has no bundler.
 
+// Shown by GET /health so a dashboard paste can be checked against the repo.
+// Change it whenever this file changes.
+const WORKER_VERSION = '2026-12-04a';
 const ALLOWED_ORIGINS = [
     'https://gergkar-gif.github.io',
     'https://parlour.me.uk',
@@ -160,18 +163,30 @@ async function sendMagicLinkEmail(email, link, env) {
 // widget exists rather than locking everyone out.
 // ----------------------------------------
 
+// Returns '' when the token passes, else a short reason: Cloudflare's own
+// error codes (invalid-input-secret = wrong secret on this worker,
+// invalid-input-response / timeout-or-duplicate = bad or reused token).
+// siteverify answers HTTP 400 for these with the codes in the body, so the
+// body is read whatever the status. The secret is trimmed: a dashboard
+// paste with a trailing newline otherwise fails as invalid-input-secret.
 async function verifyTurnstile(token, env) {
-    if (!env.TURNSTILE_SECRET_KEY) return true;
-    if (!token) return false;
-
-    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: `secret=${encodeURIComponent(env.TURNSTILE_SECRET_KEY)}&response=${encodeURIComponent(token)}`
-    });
-    if (!res.ok) return false;
-    const data = await res.json();
-    return Boolean(data.success);
+    if (!env.TURNSTILE_SECRET_KEY) return '';
+    if (!token || typeof token !== 'string') return 'missing-token';
+    try {
+        const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'secret=' + encodeURIComponent(String(env.TURNSTILE_SECRET_KEY).trim()) +
+                '&response=' + encodeURIComponent(token)
+        });
+        let data = null;
+        try { data = await res.json(); } catch {}
+        if (res.ok && data && data.success) return '';
+        const codes = data && Array.isArray(data['error-codes']) ? data['error-codes'].join(',') : '';
+        return codes || (res.ok ? 'rejected' : 'siteverify-' + res.status + '-no-reason');
+    } catch {
+        return 'siteverify-unreachable';
+    }
 }
 
 // ----------------------------------------
@@ -190,9 +205,10 @@ async function handleRequestLink(request, env, cors) {
         return json({ error: 'Invalid email' }, 400, cors);
     }
 
-    const verified = await verifyTurnstile(payload.turnstileToken, env);
-    if (!verified) {
-        return json({ error: 'Verification failed — please try again' }, 403, cors);
+    const turnstileProblem = await verifyTurnstile(payload.turnstileToken, env);
+    if (turnstileProblem) {
+        console.log('Turnstile refused: ' + turnstileProblem);
+        return json({ error: 'Verification failed (' + turnstileProblem + '), please try again' }, 403, cors);
     }
 
     // Global daily magic-link cap to protect the Resend free tier (3,000/month).
@@ -1525,6 +1541,7 @@ export default {
             return json({
                 status: 'ok',
                 service: 'parlour-sync',
+                version: WORKER_VERSION,
                 hasDb: Boolean(env && env.DB),
                 hasJwtSecret: Boolean(env && env.JWT_SECRET),
                 hasResendKey: Boolean(env && env.RESEND_API_KEY),
