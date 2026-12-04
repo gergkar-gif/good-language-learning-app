@@ -3,7 +3,7 @@
 //
 //   node scripts/walk_lessons.js <course> <level> [--base http://127.0.0.1:8131]
 //                                [--only <stem>...] [--out report.json]
-//                                [--jobs 4] [--live-tts]
+//                                [--jobs 4] [--live-tts] [--tts-log clips.jsonl]
 //
 //   python scripts/dev-server.py 8131 &        # serve the worktree first
 //   node scripts/walk_lessons.js hu a1 --out /tmp/walk-hu-a1.json
@@ -66,6 +66,7 @@ function parseArgs(argv) {
         else if (a === '--out') o.out = argv[++i];
         else if (a === '--jobs') o.jobs = Number(argv[++i]) || 1;
         else if (a === '--live-tts') o.liveTts = true;
+        else if (a === '--tts-log') o.ttsLog = argv[++i];
         else if (a === '--skip-challenges') o.skipChallenges = true;
         else if (a === '--only') { while (argv[i + 1] && !argv[i + 1].startsWith('--')) o.only.push(argv[++i]); }
         else o.pos.push(a);
@@ -149,6 +150,30 @@ function challengesOf(course) {
     return CHALLENGES[course];
 }
 
+// Preloads what each speaker button on screen would say, with the same
+// options its click handler passes (engine/tts.js data-tts-* listener; the
+// speaking step's listen button calls ParlourTTS.speak({...}) inline).
+const SWEEP_TTS = () => {
+    if (typeof ParlourTTS === 'undefined') return 0;
+    let n = 0;
+    document.querySelectorAll('#lesson-content [data-tts-text]').forEach(btn => {
+        ParlourTTS.preload({
+            text: btn.getAttribute('data-tts-text'),
+            type: btn.getAttribute('data-tts-type') || undefined,
+            language: btn.getAttribute('data-tts-lang') || undefined,
+            character: btn.getAttribute('data-tts-character') || undefined,
+            gender: btn.getAttribute('data-tts-gender') || undefined
+        });
+        n++;
+    });
+    document.querySelectorAll('#lesson-content [onclick*="ParlourTTS.speak("]').forEach(btn => {
+        const m = /ParlourTTS\.speak\((\{[\s\S]*\})\)/.exec(btn.getAttribute('onclick'));
+        if (!m) return;
+        try { ParlourTTS.preload(new Function('return ' + m[1])()); n++; } catch (e) {}
+    });
+    return n;
+};
+
 async function walkLesson(browser, opts, stem) {
     const challenges = challengesOf(opts.course);
     const res = { stem, ok: true, reasons: [], steps: 0, skipped: [], consoleErrors: [], pageErrors: [], failedRequests: [], audio: [], notes: [], tts: { requests: 0, speechSynthesis: 0 }, stuck: null };
@@ -167,6 +192,11 @@ async function walkLesson(browser, opts, stem) {
         const url = route.request().url();
         if (/\/synthesize(\?|$)/.test(url)) {
             res.tts.requests++;
+            // --tts-log (ROADMAP 159): keep the exact body the app sends, so
+            // scripts/fill_tts_cache.py can replay it into the worker's R2.
+            if (opts.ttsLog && route.request().method() === 'POST') {
+                try { (res.ttsPayloads = res.ttsPayloads || []).push(JSON.parse(route.request().postData())); } catch (e) {}
+            }
             if (opts.liveTts) {
                 try {
                     const r = await route.fetch();
@@ -228,6 +258,10 @@ async function walkLesson(browser, opts, stem) {
                 if (++finishWaits > 1) { res.stuck = { index: st.index, type: st.type, id: st.id, why: 'summary never appeared after the last step', screen: st.screen }; fail(`summary never appeared after the last step (screen: "${st.screen}")`); break; }
                 continue;
             }
+            // --tts-log: preload every speaker button on screen (a learner
+            // may tap any of them; the walk itself never does), so their
+            // synth requests are recorded too.
+            if (opts.ttsLog) await page.evaluate(SWEEP_TTS).catch(() => {});
             const plan = await page.evaluate(PLAN);
             const tok = await page.evaluateHandle(() => stepState);
             const here = `step ${st.index + 1}/${st.total} ${st.type}${st.id ? ' ' + st.id : ''}`;
@@ -410,6 +444,20 @@ async function walkLesson(browser, opts, stem) {
         r.failedRequests.forEach(x => console.log('  request: ' + x));
         r.audio.forEach(x => console.log('  audio: ' + x));
         if (r.stuck) console.log(`  stuck: step ${r.stuck.index + 1} ${r.stuck.type} ${r.stuck.id || ''} -- ${r.stuck.why} -- screen: "${r.stuck.screen}"`);
+    }
+    if (o.ttsLog) {
+        const seen = new Set();
+        const lines = [];
+        results.forEach(r => (r.ttsPayloads || []).forEach(p => {
+            const k = JSON.stringify(p);
+            if (seen.has(k)) return;
+            seen.add(k);
+            lines.push(JSON.stringify(Object.assign({ stem: r.stem }, p)));
+        }));
+        fs.writeFileSync(o.ttsLog, lines.join('\n') + (lines.length ? '\n' : ''));
+        const chars = lines.reduce((a, l) => a + (JSON.parse(l).text || '').length, 0);
+        console.log(`TTS log: ${lines.length} distinct clips, ${chars} characters -> ${o.ttsLog}`);
+        results.forEach(r => { delete r.ttsPayloads; });
     }
     if (o.out) fs.writeFileSync(o.out, JSON.stringify({ course, level, base: o.base, liveTts: o.liveTts, ok: results.length - bad.length, fail: bad.length, results }, null, 2));
     process.exit(bad.length ? 1 : 0);
