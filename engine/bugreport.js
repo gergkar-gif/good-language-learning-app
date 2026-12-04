@@ -152,8 +152,10 @@ const BugReport = (function () {
         if (typeof Sync === 'undefined' || typeof Sync.getTurnstileToken !== 'function') return null;
         try {
             return await Sync.getTurnstileToken();
-        } catch {
-            return null;
+        } catch (err) {
+            // Sending without a token would only come back as a bare 403;
+            // say what actually went wrong.
+            throw new Error((err && err.message) || 'bot check failed');
         }
     }
 

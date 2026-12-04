@@ -359,12 +359,16 @@ const Sync = (function () {
                 // that comes back can fail siteverify).
                 execution: 'execute',
                 callback: token => { if (_turnstileResolve) _turnstileResolve(token); },
-                'error-callback': () => { if (_turnstileReject) _turnstileReject(new Error('Verification failed')); }
+                'error-callback': code => { if (_turnstileReject) _turnstileReject(new Error('bot check failed' + (code ? ' (' + code + ')' : ''))); return true; }
             });
         }
         return new Promise((resolve, reject) => {
-            _turnstileResolve = resolve;
-            _turnstileReject = reject;
+            // A challenge that never calls back (blocked frame, stuck
+            // widget) would leave sign-in and bug reports on "Sending…"
+            // for good; fail visibly instead.
+            const timer = setTimeout(() => reject(new Error('bot check timed out')), 15000);
+            _turnstileResolve = token => { clearTimeout(timer); resolve(token); };
+            _turnstileReject = err => { clearTimeout(timer); reject(err); };
             // A token is single-use, and an already-solved widget has to be
             // reset before it will mint another (a second sign-in request, or
             // a bug report after signing in).
