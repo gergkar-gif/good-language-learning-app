@@ -274,14 +274,15 @@ const SpeakingDriller = (function () {
     }
 
     // Set by render() for engine- or plan-launched sessions (autoStart):
-    // only sentences from lessons the learner has reached (ROADMAP 154), and
-    // an empty skill/level filter stays empty. Manual Workshop use stays open.
+    // only sentences from lessons the learner knows (complete with 70%+
+    // first-try accuracy, LearnerPath.isLessonKnown, ROADMAP 154), and an
+    // empty skill/level filter stays empty. Manual Workshop use stays open.
     let _ready = false;
 
     function _poolFor(level, skill, track) {
         let pool = _pairs || [];
-        if (_ready && typeof LearnerPath !== 'undefined' && LearnerPath.filterReached) {
-            pool = LearnerPath.filterReached(pool);
+        if (_ready && typeof LearnerPath !== 'undefined' && LearnerPath.filterKnown) {
+            pool = LearnerPath.filterKnown(pool);
         }
         if (skill) {
             const skillFiltered = pool.filter(p => p.skillIds && p.skillIds.includes(skill));

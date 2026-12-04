@@ -2434,7 +2434,10 @@ async function finishLesson() {
         // scaling by step count rewarded lesson length rather than learning.
         let firstTime = true;
         try {
-            if (typeof markLessonComplete === 'function') firstTime = markLessonComplete(lessonId);
+            const firstTryAcc = lessonStats.total > 0
+                ? Math.round((lessonStats.correctFirstTry / lessonStats.total) * 100)
+                : null;
+            if (typeof markLessonComplete === 'function') firstTime = markLessonComplete(lessonId, firstTryAcc);
         } catch (error) {
             console.error('Marking lesson complete failed:', error);
         }

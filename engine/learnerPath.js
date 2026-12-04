@@ -75,7 +75,7 @@ const LearnerPath = (function () {
     // drills or ranks a skill reads this to stay within where the learner
     // actually is. null when the curriculum isn't loaded — callers then
     // don't gate at all.
-    function reachedExerciseRefs() {
+    function _reachedLessons() {
         const data = window._curriculumData;
         if (!data || !data.levels) return null;
         const progress = (typeof getProgress === 'function') ? getProgress() : {};
@@ -90,34 +90,75 @@ const LearnerPath = (function () {
             if (test && test.passed) reachedUpTo = lessons.length - 1;
         });
         lessons.forEach((l, i) => { if (progress[l.id] && i > reachedUpTo) reachedUpTo = i; });
+        return lessons.slice(0, reachedUpTo + 1);
+    }
 
-        // Same lesson-id -> exercises-file split as Recommend.exerciseRefFor().
-        return new Set(lessons.slice(0, reachedUpTo + 1).map(l => {
-            const parts = l.id.replace(/^lesson\./, '').split('.');
-            return `exercises/${parts[0]}/${parts[0]}-${parts.slice(1).join('-')}-ex.json`;
-        }));
+    // Same lesson-id -> exercises-file split as Recommend.exerciseRefFor().
+    function _exerciseRef(lessonId) {
+        const parts = lessonId.replace(/^lesson\./, '').split('.');
+        return `exercises/${parts[0]}/${parts[0]}-${parts.slice(1).join('-')}-ex.json`;
+    }
+
+    function reachedExerciseRefs() {
+        const lessons = _reachedLessons();
+        return lessons ? new Set(lessons.map(l => _exerciseRef(l.id))) : null;
+    }
+
+    // "Known", not just "seen" (ROADMAP 154, thresholds set by the user
+    // 2026-12-04): a lesson is known once it is complete with a first-try
+    // accuracy of KNOWN_ACCURACY or more on its latest attempt. Completions
+    // with no stored accuracy (finished before accuracy was recorded, or
+    // marked complete by a passed level test or placement) count as known.
+    const KNOWN_ACCURACY = 70;
+    function isLessonKnown(lessonId) {
+        const progress = (typeof getProgress === 'function') ? getProgress() : {};
+        const entry = progress[lessonId];
+        if (!entry) return false;
+        return typeof entry.accuracy !== 'number' || entry.accuracy >= KNOWN_ACCURACY;
+    }
+
+    // The exercises files of reached lessons that are also known. A file
+    // shared by several lessons is known only if all of them are. null when
+    // the curriculum isn't loaded, like reachedExerciseRefs().
+    function knownExerciseRefs() {
+        const lessons = _reachedLessons();
+        if (!lessons) return null;
+        const byRef = new Map();
+        lessons.forEach(l => {
+            const ref = _exerciseRef(l.id);
+            byRef.set(ref, (byRef.has(ref) ? byRef.get(ref) : true) && isLessonKnown(l.id));
+        });
+        return new Set([...byRef].filter(([, ok]) => ok).map(([ref]) => ref));
     }
 
     // The practice sentences from lessons the learner has reached. `ref` is
     // a sentence's lesson exercises file, written by
     // scripts/build_translation_index.py; backfill sentences have none and
-    // so never count as reached. ("seen"; not yet "known", ROADMAP 154.)
+    // so never count as reached. This is "seen": listening draws on it.
+    // filterKnown() is the stricter pool speaking and translation draw on.
     // Unfiltered when the curriculum isn't loaded.
     function filterReached(pairs) {
         const reached = reachedExerciseRefs();
         return reached ? pairs.filter(p => p.ref && reached.has(p.ref)) : pairs;
     }
 
+    function filterKnown(pairs) {
+        const known = knownExerciseRefs();
+        return known ? pairs.filter(p => p.ref && known.has(p.ref)) : pairs;
+    }
+
     // The sentences an engine- or plan-launched driller may draw on for a
     // level (and skill): reached, core track, no falling back to the whole
     // pool when the filter comes up empty. Callers drop the offer if too few.
+    // `known` = true narrows to known lessons (speaking, translation).
     const _pairCache = {};
-    async function readyPairs(level, skill) {
+    async function readyPairs(level, skill, known) {
         if (typeof Content === 'undefined' || typeof Lang === 'undefined') return [];
         const path = Lang.content('indexes/translation-index.json');
         if (!_pairCache[path]) _pairCache[path] = Content.json(path).then(d => d.pairs || []).catch(() => []);
         const target = level && level !== 'all' ? String(level).toUpperCase() : null;
-        return filterReached(await _pairCache[path]).filter(p =>
+        const pairs = await _pairCache[path];
+        return (known ? filterKnown(pairs) : filterReached(pairs)).filter(p =>
             (!target || (p.level && p.level.toUpperCase() === target)) &&
             (!skill || (p.skillIds && p.skillIds.includes(skill))) &&
             (!p.track || p.track === 'core'));
@@ -292,7 +333,11 @@ const LearnerPath = (function () {
         completedCount,
         reachedExerciseRefs,
         filterReached,
+        isLessonKnown,
+        knownExerciseRefs,
+        filterKnown,
         readyPairs,
+        KNOWN_ACCURACY,
         nextStep,
         currentLevel,
         touchActivity,

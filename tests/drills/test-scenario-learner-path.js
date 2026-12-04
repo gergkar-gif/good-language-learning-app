@@ -178,7 +178,8 @@ const RecommendationEngine = require('../../engine/recommendationEngine.js');
         nextStep: () => ({ kind: 'lesson', lesson: { id: 'next.lesson', title: 'Next Lesson' }, level: 'A1' }),
         completedCount: () => 15,
         currentLevel: () => 'A1',
-        isComplete: (lid) => true
+        isComplete: (lid) => true,
+        isLessonKnown: (lid) => true
     };
 
     dismissedList = [];
@@ -205,6 +206,7 @@ const RecommendationEngine = require('../../engine/recommendationEngine.js');
     console.log('\n--- Test 3b: Dynamic Vocabulary Readiness Gating (<80% held back) ---');
     // If the learner has not reached lessons teaching the necessary words
     global.LearnerPath.isComplete = (lid) => false;
+    global.LearnerPath.isLessonKnown = (lid) => false;
     const prematureNudge = await RecommendationEngine._practiceNudge();
     assert.strictEqual(prematureNudge, null, 'Premature scenario must not be recommended when learner readiness < 80%');
     console.log('✓ Scenario held back when learner has not acquired >= 80% of required vocabulary');
@@ -214,12 +216,33 @@ const RecommendationEngine = require('../../engine/recommendationEngine.js');
     assert.strictEqual(readinessLow.isReady, false, 'Readiness should be false when 0% of words are known');
     assert(readinessLow.percentage < 80, 'Percentage should be below 80');
 
-    // Restore isComplete
+    // ROADMAP 154: a finished lesson alone no longer makes its words known
     global.LearnerPath.isComplete = (lid) => true;
+    const readinessSeen = await RecommendationEngine.scenarioReadiness(cafeScenario);
+    assert.strictEqual(readinessSeen.isReady, false, 'Lessons finished below 70% must not make their words known');
+    console.log('✓ Words from lessons finished but not known (below 70%) do not count');
+
+    // Restore: lessons complete and known
+    global.LearnerPath.isLessonKnown = (lid) => true;
     const readinessHigh = await RecommendationEngine.scenarioReadiness(cafeScenario);
     assert.strictEqual(readinessHigh.isReady, true, 'Readiness should be true when all words are known');
     assert(readinessHigh.percentage >= 80, 'Percentage should be >= 80%');
     console.log('✓ RecommendationEngine.scenarioReadiness correctly calculates percentage and readiness threshold');
+
+    // ROADMAP 154: SRS evidence decides when there is any. A weak card
+    // (ease < 2.0) is not known even though its lesson is; any review used
+    // to count.
+    const lemmas = readinessHigh.readyLemmas;
+    global.srsDeck = lemmas.map(l => ({ spanish: l, reviews: 0, lapses: 2, ease: 1.7 }));
+    const readinessWeak = await RecommendationEngine.scenarioReadiness(cafeScenario);
+    assert.strictEqual(readinessWeak.readyCount, 0, 'Weak SRS cards must not count as known');
+    global.srsDeck = lemmas.map(l => ({ spanish: l, reviews: 3, lapses: 0, ease: 2.5 }));
+    global.LearnerPath.isLessonKnown = (lid) => false;
+    const readinessSrs = await RecommendationEngine.scenarioReadiness(cafeScenario);
+    assert.strictEqual(readinessSrs.isReady, true, 'Healthy SRS cards count as known without the lesson');
+    delete global.srsDeck;
+    global.LearnerPath.isLessonKnown = (lid) => true;
+    console.log('✓ SRS evidence: weak cards are not known, healthy ones are');
 
     console.log('\n--- Test 4: Mid-unit, Nothing Weak: No Practice Card, No Roleplay ---');
     // Not the last lesson (lesson 1 of cafeUnit): the unit's roleplay is

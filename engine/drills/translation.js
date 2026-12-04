@@ -121,13 +121,14 @@ const TranslationDriller = (function () {
     }
 
     // Set by render() for engine- or plan-launched sessions (autoStart):
-    // only sentences from lessons the learner has reached (ROADMAP 154).
+    // only sentences from lessons the learner knows (complete with 70%+
+    // first-try accuracy, LearnerPath.isLessonKnown, ROADMAP 154).
     // Manual Workshop use stays open.
     let _ready = false;
 
     function _poolFor(level, topic, track) {
         let pool = _byLevel(level);
-        if (_ready && typeof LearnerPath !== 'undefined' && LearnerPath.filterReached) pool = LearnerPath.filterReached(pool);
+        if (_ready && typeof LearnerPath !== 'undefined' && LearnerPath.filterKnown) pool = LearnerPath.filterKnown(pool);
         if (_secondTrack(level)) pool = _byTrack(pool, track);
         return topic === 'all' ? pool : pool.filter(p => p.topic === topic);
     }

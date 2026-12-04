@@ -24,14 +24,31 @@ function saveProgress(progress) {
 
 // Returns true only on the first completion. XP is awarded by the caller
 // (finishLesson) so that completion and reward live in one place.
-function markLessonComplete(lessonId) {
+// `accuracy` is the lesson's first-try accuracy (0-100, or null when it had
+// no graded steps). It is stored on every completion, a retake included, so
+// LearnerPath.isLessonKnown() reads the latest attempt (ROADMAP 154).
+function markLessonComplete(lessonId, accuracy) {
     const progress = getProgress();
+    const hasAcc = typeof accuracy === 'number' && isFinite(accuracy);
 
-    if (progress[lessonId]) return false;
+    const now = new Date().toISOString();
+
+    if (progress[lessonId]) {
+        if (hasAcc) {
+            progress[lessonId].accuracy = accuracy;
+            progress[lessonId].accuracyAt = now;
+            saveProgress(progress);
+        }
+        return false;
+    }
 
     progress[lessonId] = {
-        completedAt: new Date().toISOString()
+        completedAt: now
     };
+    if (hasAcc) {
+        progress[lessonId].accuracy = accuracy;
+        progress[lessonId].accuracyAt = now;
+    }
 
     saveProgress(progress);
 

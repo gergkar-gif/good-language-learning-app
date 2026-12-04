@@ -1093,6 +1093,12 @@ const Sync = (function () {
                     ? new Date(Math.min(lTime, cTime)).toISOString()
                     : (l.completedAt || c.completedAt);
                 res[id] = Object.assign({}, c, l, { completedAt: bestTime });
+                // The latest attempt's accuracy wins (ROADMAP 154: a retake
+                // on another device must not be undone by an older score).
+                if (c.accuracyAt && (!l.accuracyAt || c.accuracyAt > l.accuracyAt)) {
+                    res[id].accuracy = c.accuracy;
+                    res[id].accuracyAt = c.accuracyAt;
+                }
             } else {
                 res[id] = l || c;
             }

@@ -66,45 +66,43 @@ const RecommendationEngine = (function () {
         return tw;
     }
 
+    // A scenario or exchange word counts as known (ROADMAP 154, user
+    // 2026-12-04) when it is in knownWords, or its SRS card has review
+    // history and isn't weak, or, with no SRS history, the lesson that
+    // introduces it is known (complete with 70%+ first-try accuracy). A
+    // finished lesson alone, or any SRS review however it went, no longer
+    // makes a word known.
+    const WEAK_EASE_CEILING = 2.0; // same as LearnerModel's
+
     function _isLemmaKnown(lemma, tw) {
         if (!lemma) return false;
         const norm = lemma.trim().toLowerCase();
+        const targetOf = w => (typeof Lang !== 'undefined' && Lang.targetLemma) ? Lang.targetLemma(w) : (w.spanish || w.lemma || w.target);
 
-        // 1. TaughtWords curriculum check (introducing lesson complete)
-        if (tw && typeof tw.isReached === 'function') {
-            if (tw.isReached(norm)) return true;
-        }
-
-        // 2. knownWords (graduated or declared known)
+        // 1. knownWords (graduated or declared known)
         if (typeof isKnown === 'function' && isKnown(norm)) return true;
         if (typeof knownWords !== 'undefined' && Array.isArray(knownWords)) {
             if (knownWords.some(w => {
-                const target = (typeof Lang !== 'undefined' && Lang.targetLemma) ? Lang.targetLemma(w) : (w.spanish || w.lemma || w.target);
+                const target = targetOf(w);
                 return target && target.toLowerCase() === norm;
             })) {
                 return true;
             }
         }
 
-        // 3. SRS deck check (active review history)
+        // 2. SRS evidence decides when there is any
         if (typeof srsDeck !== 'undefined' && Array.isArray(srsDeck)) {
             const card = srsDeck.find(w => {
-                const target = (typeof Lang !== 'undefined' && Lang.targetLemma) ? Lang.targetLemma(w) : (w.spanish || w.lemma || w.target);
+                const target = targetOf(w);
                 return target && target.toLowerCase() === norm;
             });
-            if (card && (card.reviews > 0 || card.ease != null)) {
-                return true;
+            if (card && (card.reviews > 0 || card.lapses > 0)) {
+                return typeof card.ease === 'number' && card.ease >= WEAK_EASE_CEILING;
             }
         }
 
-        // 4. LearnerModel wordState check
-        if (typeof LearnerModel !== 'undefined' && typeof LearnerModel.wordState === 'function') {
-            const ws = LearnerModel.wordState(norm);
-            if (ws && (ws.state === 'mastered' || ws.state === 'strong' || ws.state === 'developing')) {
-                return true;
-            }
-        }
-
+        // 3. No SRS history: the introducing lesson must be known
+        if (tw && typeof tw.isLessonKnownFor === 'function') return tw.isLessonKnownFor(norm);
         return false;
     }
 
@@ -517,14 +515,17 @@ const RecommendationEngine = (function () {
 
     // The drillers that draw on the sentence index (translation-index.json),
     // which spans a whole level, not the learner's position (ROADMAP 154).
-    // An offer needs MIN_READY_PAIRS sentences from lessons already reached
-    // (5 per session, plus listening's decoys); fewer and it's dropped.
+    // An offer needs MIN_READY_PAIRS sentences (5 per session, plus
+    // listening's decoys); fewer and it's dropped. Listening draws on
+    // lessons reached ("seen"); speaking and translation on lessons known
+    // (70%+ first-try accuracy, LearnerPath.isLessonKnown).
     const SENTENCE_DRILLERS = ['translation', 'listening'];
+    const KNOWN_DRILLERS = ['speaking', 'translation'];
     const MIN_READY_PAIRS = 8;
 
-    async function _hasReadyPairs(level, skill) {
+    async function _hasReadyPairs(level, skill, known) {
         if (typeof LearnerPath === 'undefined' || !LearnerPath.readyPairs) return true;
-        return (await LearnerPath.readyPairs(level, skill)).length >= MIN_READY_PAIRS;
+        return (await LearnerPath.readyPairs(level, skill, !!known)).length >= MIN_READY_PAIRS;
     }
 
     const SEC_PER_REVIEW = 20;
@@ -859,8 +860,8 @@ const RecommendationEngine = (function () {
         if (canSpeak) {
             let prod = (typeof LearnerModel !== 'undefined' && LearnerModel.weakProductionSkills)
                 ? (await LearnerModel.weakProductionSkills(3, 'oral')).find(p => _isRecent(p.lastSeen)) : null;
-            if (prod && !(await _hasReadyPairs(level, prod.skillId))) prod = null;
-            if ((prod || weakDrillers.some(d => d.drillerId === 'speaking')) && await _hasReadyPairs(level)) {
+            if (prod && !(await _hasReadyPairs(level, prod.skillId, true))) prod = null;
+            if ((prod || weakDrillers.some(d => d.drillerId === 'speaking')) && await _hasReadyPairs(level, null, true)) {
                 let taken = false;
                 const spkCount = _perBlock(SEC_PER_SPEAKING_Q);
                 candidates.push({
@@ -894,7 +895,7 @@ const RecommendationEngine = (function () {
             if (candidates.some(c => c.drillerId === d.drillerId)) continue;
             const offer = DRILLER_OFFERS[d.drillerId];
             if (!offer) continue;
-            if (SENTENCE_DRILLERS.includes(d.drillerId) && !(await _hasReadyPairs(level))) continue;
+            if (SENTENCE_DRILLERS.includes(d.drillerId) && !(await _hasReadyPairs(level, null, KNOWN_DRILLERS.includes(d.drillerId)))) continue;
             let taken = false;
             let makeItem = null;
             let estMin = BLOCK_MINUTES;
@@ -1074,6 +1075,7 @@ const RecommendationEngine = (function () {
         if (includeAll && typeof LearnerModel !== 'undefined' && LearnerModel.availableDrillers) {
             const avail = LearnerModel.availableDrillers();
             const sentenceOk = await _hasReadyPairs(level);
+            const knownOk = await _hasReadyPairs(level, null, true);
             for (const d of avail) {
                 if (candidates.some(c => c.drillerId === d.drillerId)) continue;
                 let taken = false;
@@ -1086,12 +1088,12 @@ const RecommendationEngine = (function () {
                     estMin = count * SEC_PER_LISTENING_Q / 60;
                     makeItem = () => ({ kind: 'listening', count, level, estMinutes: estMin });
                 } else if (d.drillerId === 'speaking') {
-                    if (!canSpeak || !sentenceOk) continue;
+                    if (!canSpeak || !knownOk) continue;
                     const count = _perBlock(SEC_PER_SPEAKING_Q);
                     estMin = count * SEC_PER_SPEAKING_Q / 60;
                     makeItem = () => ({ kind: 'speaking', count, level, estMinutes: estMin });
                 } else if (d.drillerId === 'translation') {
-                    if (!sentenceOk) continue;
+                    if (!knownOk) continue;
                     const count = _perBlock(SEC_PER_TRANSLATION_Q);
                     estMin = count * SEC_PER_TRANSLATION_Q / 60;
                     makeItem = () => ({ kind: 'translation', count, level, estMinutes: estMin });

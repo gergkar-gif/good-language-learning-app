@@ -315,6 +315,53 @@ profile('listening going badly 8 lessons in → offered, from lessons done only'
 });
 
 
+// ---- Speaking and Translation need "known", not just "seen" (ROADMAP 154) ----
+// A lesson is known when finished with 70%+ first-try accuracy (stored on
+// its progress entry); one with no stored accuracy counts as known.
+const withAccuracy = (progress, acc) => Object.fromEntries(Object.entries(progress).map(([k, v]) => [k, Object.assign({}, v, { accuracy: acc })]));
+const knownIn = (w, level) => w.run(`LearnerPath.readyPairs('${level}', null, true)`);
+
+profile('speaking going badly 20 lessons in, every lesson scraped through at 50% → no Speaking', async () => {
+    const w = world({ progress: withAccuracy(progressThrough(allCoreLessons('A1')[19].id), 50) });
+    w.ParlourTTS = { available: () => true };
+    weakDriller(w, 'speaking');
+    assert.ok((await readyIn(w, 'a1')).length >= 8, 'premise: enough sentences seen');
+    assert.strictEqual((await knownIn(w, 'a1')).length, 0, 'premise: none known');
+    const p = await recommend(w);
+    assert.notStrictEqual(p.drillerId, 'speaking', 'offered speaking from lessons not known');
+});
+
+profile('speaking going badly 20 lessons in at 70% → Speaking, from known lessons only', async () => {
+    const prog = withAccuracy(progressThrough(allCoreLessons('A1')[19].id), 70);
+    prog[allCoreLessons('A1')[5].id].accuracy = 40;
+    const w = world({ progress: prog });
+    w.ParlourTTS = { available: () => true };
+    weakDriller(w, 'speaking');
+    const p = await recommend(w);
+    assert.strictEqual(p.drillerId, 'speaking', `got ${p.kind}: ${p.drillerId || ''}`);
+    const failedRef = w.run(`Array.from(LearnerPath.reachedExerciseRefs())`).find(r => !w.run(`LearnerPath.knownExerciseRefs()`).has(r));
+    assert.ok(failedRef, 'premise: the 40% lesson is not known');
+    (await knownIn(w, 'a1')).forEach(s => assert.notStrictEqual(s.ref, failedRef, `${s.id} is from the lesson finished at 40%`));
+});
+
+profile('translation going badly 20 lessons in at 50% → no Translation; listening still uses seen', async () => {
+    const w = world({ progress: withAccuracy(progressThrough(allCoreLessons('A1')[19].id), 50) });
+    weakDriller(w, 'translation');
+    const p = await recommend(w);
+    assert.notStrictEqual(p.drillerId, 'translation', 'offered translation from lessons not known');
+    const w2 = world({ progress: withAccuracy(progressThrough(allCoreLessons('A1')[19].id), 50) });
+    weakDriller(w2, 'listening');
+    assert.strictEqual((await recommend(w2)).drillerId, 'listening', 'listening needs only seen');
+});
+
+profile('translation going badly 20 lessons in, accuracy never stored → Translation (old completions count as known)', async () => {
+    const w = world({ progress: progressThrough(allCoreLessons('A1')[19].id) });
+    weakDriller(w, 'translation');
+    const p = await recommend(w);
+    assert.strictEqual(p.drillerId, 'translation', `got ${p.kind}: ${p.drillerId || ''}`);
+});
+
+
 // B1 progress: all of A1/A2 plus the first `n` B1 core lessons.
 const b1Progress = n => progressThrough(allCoreLessons('B1')[n - 1].id);
 

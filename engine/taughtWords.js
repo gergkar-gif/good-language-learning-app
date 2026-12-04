@@ -82,16 +82,11 @@ const TaughtWords = (function () {
         return false;
     }
 
-    function isReached(lemma) {
-        if (!lemma) return false;
-        const candidates = _variants(lemma);
-        if (!candidates.length) return false;
-        if (_inKnownOrSrs(candidates)) return true;
-        if (!_index) return false; // load() not called yet — fail closed, not open
-
-        const canCheckLesson = (typeof LearnerPath !== 'undefined' && typeof LearnerPath.isComplete === 'function');
-        if (!canCheckLesson) return false;
-
+    // The lesson ids that introduce a lemma, one per spelling variant found
+    // in the index ([] before load() or for an unindexed lemma).
+    function _lessonIds(candidates) {
+        if (!_index) return [];
+        const out = [];
         for (let i = 0; i < candidates.length; i++) {
             const cand = candidates[i];
             let lessonId = _index[cand];
@@ -102,9 +97,29 @@ const TaughtWords = (function () {
             if (!lessonId && (cand.startsWith('el ') || cand.startsWith('la '))) {
                 lessonId = _index[cand.slice(3)];
             }
-            if (lessonId && LearnerPath.isComplete(lessonId)) return true;
+            if (lessonId) out.push(lessonId);
         }
-        return false;
+        return out;
+    }
+
+    function isReached(lemma) {
+        if (!lemma) return false;
+        const candidates = _variants(lemma);
+        if (!candidates.length) return false;
+        if (_inKnownOrSrs(candidates)) return true;
+        if (!_index) return false; // load() not called yet — fail closed, not open
+
+        const canCheckLesson = (typeof LearnerPath !== 'undefined' && typeof LearnerPath.isComplete === 'function');
+        if (!canCheckLesson) return false;
+        return _lessonIds(candidates).some(id => LearnerPath.isComplete(id));
+    }
+
+    // Stricter than isReached() (ROADMAP 154): the lesson that introduces
+    // the lemma is known (complete with 70%+ first-try accuracy,
+    // LearnerPath.isLessonKnown). SRS evidence is the caller's to weigh.
+    function isLessonKnownFor(lemma) {
+        if (!lemma || typeof LearnerPath === 'undefined' || typeof LearnerPath.isLessonKnown !== 'function') return false;
+        return _lessonIds(_variants(lemma)).some(id => LearnerPath.isLessonKnown(id));
     }
 
     function reachedVerbs(pool) {
@@ -126,7 +141,7 @@ const TaughtWords = (function () {
         return out;
     }
 
-    return { load, isReached, reachedVerbs };
+    return { load, isReached, isLessonKnownFor, reachedVerbs };
 })();
 
 if (typeof window !== 'undefined') {

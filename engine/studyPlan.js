@@ -170,12 +170,14 @@ const StudyPlan = (function () {
             ? await LearnerModel.weakProductionSkills(1, 'oral')
             : [];
         // Listening, speaking and translation draw on sentences; a block
-        // needs enough from lessons already reached (ROADMAP 154).
-        const hasPairs = async skill => typeof RecommendationEngine === 'undefined' || !RecommendationEngine.hasReadyPairs
-            || RecommendationEngine.hasReadyPairs(curLevel, skill);
+        // needs enough of them: listening from lessons reached, speaking and
+        // translation from lessons known (ROADMAP 154).
+        const hasPairs = async (skill, known) => typeof RecommendationEngine === 'undefined' || !RecommendationEngine.hasReadyPairs
+            || RecommendationEngine.hasReadyPairs(curLevel, skill, known);
         const sentenceOk = await hasPairs();
+        const knownOk = await hasPairs(null, true);
         const spokenSkill = weakSpoken.length ? weakSpoken[0].skillId : null;
-        const spokenSkillOk = spokenSkill ? await hasPairs(spokenSkill) : false;
+        const spokenSkillOk = spokenSkill ? await hasPairs(spokenSkill, true) : false;
         const encounteredTenses = (typeof LearnerModel !== 'undefined' && LearnerModel.encounteredTenses)
             ? await LearnerModel.encounteredTenses()
             : [];
@@ -205,13 +207,13 @@ const StudyPlan = (function () {
                 const count = _perBlock(SEC_PER_LISTENING_Q);
                 make = () => ({ kind: 'listening', count, level: curLevel, estMinutes: count * SEC_PER_LISTENING_Q / 60 });
             } else if (id === 'speaking') {
-                if (!canSpeak || !sentenceOk) return;
+                if (!canSpeak || !knownOk) return;
                 const count = _perBlock(SEC_PER_SPEAKING_Q);
                 const skill = spokenSkillOk ? spokenSkill : null;
                 if (skill) urgency = Math.max(urgency, URGENCY.SPEAKING_WEAK);
                 make = () => Object.assign({ kind: 'speaking', count, level: curLevel, estMinutes: count * SEC_PER_SPEAKING_Q / 60 }, skill ? { skill } : {});
             } else if (id === 'translation') {
-                if (!sentenceOk) return;
+                if (!knownOk) return;
                 const count = _perBlock(SEC_PER_TRANSLATION_Q);
                 make = () => ({ kind: 'translation', count, level: curLevel, estMinutes: count * SEC_PER_TRANSLATION_Q / 60 });
             } else if (id === 'verbs') {
