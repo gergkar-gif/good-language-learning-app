@@ -107,6 +107,14 @@ Authoring files alone leaves a unit invisible to the Learn tab:
 3. Add `<level>-<id>-vocab` to `skills/<lang>.json` (`kind`, `level`, `family` from `skills/families.json`, `title`, `unit`) and `skills/frozen-<lang>.json`, then run `python scripts/build_skill_registry.py`.
 4. Run `python build-manifest.py` (or push for `sync-generated-content.yml`) to regenerate `curriculum.json`, `decks.json`, and indexes. Every level of every course uses a unit table.
 
+## Architecture principles
+
+- **Core first:** lessons, vocabulary, grammar, exercises, SRS, progress, XP, local saving and cloud sync must work on any device and connection. No large frameworks, heavy assets, animations or constant network requests as dependencies of the core; richer media and motion load only when supported (progressive enhancement).
+- **Offline first:** the app shell and visited content are precached by `sw.js` and `manifest.webmanifest`; local state updates `localStorage` at once, and background sync never blocks the UI.
+- **Design:** every new feature is checked against `DESIGN.md` before it ships (Composed Room sweep, 2026-10-08: white cards, no hover lifts or drop shadows, 2px `--radius-sm`, bottom sheets instead of centred dialogs, semantic palette tokens only).
+- **New exercise type:** one renderer in `engine/lessons.js` (`stepRenderers[part.type]`) and one branch in `content/<lang>/schemas/exercises.schema.json`; existing renderers stay untouched.
+- **Claude Code guardrail mods** (`.claude/skills/`, Claude sessions only): `content-guard` validates content JSON as it is written and blocks hand edits to generated files; `commit-gate` blocks commits that fail `validate-content.py --changed`, change `styles/`/`engine/` without a `sw.js` `CACHE_VERSION` bump, or change schemas/validator/audit scripts without a guide (`[no-guide]` skips that check); `token-saver` blocks whole-file reads over 60 KB; `antigravity-watch` checks commits and files it didn't make; `next-options` ends finished tasks with three ranked options.
+
 ## Teaching and exercise principles
 
 - **Level tests, CEFR mock exams & placement diagnostic:** Full rules live in [docs/assessment-rules.md](docs/assessment-rules.md). In level tests, writing and speaking are feedback only (never pass/jump-ahead marks); offline production runs through `engine/production-check.js` (tests: `tests/test-leveltest-production.js`, `tests/test-cefr-exam-production.js`).
