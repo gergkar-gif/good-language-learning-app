@@ -446,7 +446,7 @@ const MusicDriller = (function () {
                     <aside class="wk-music-player-col">
                         <div class="wk-music-video-wrap">
                             <iframe id="wk-music-yt-iframe"
-                                    src="https://www.youtube.com/embed/${current.youtubeId}?enablejsapi=1&rel=0&modestbranding=1"
+                                    src="https://www.youtube-nocookie.com/embed/${current.youtubeId}?enablejsapi=1&rel=0&modestbranding=1"
                                     allow="autoplay; encrypted-media"
                                     allowfullscreen></iframe>
                         </div>
@@ -674,7 +674,7 @@ const MusicDriller = (function () {
         const current = _getCurrentSong();
         const iframe = document.getElementById('wk-music-yt-iframe');
         if (iframe) {
-            iframe.src = `https://www.youtube.com/embed/${current.youtubeId}?enablejsapi=1&rel=0&modestbranding=1`;
+            iframe.src = `https://www.youtube-nocookie.com/embed/${current.youtubeId}?enablejsapi=1&rel=0&modestbranding=1`;
         }
         const ytLink = document.getElementById('wk-music-yt-link');
         if (ytLink) {

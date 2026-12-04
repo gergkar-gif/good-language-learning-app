@@ -289,7 +289,7 @@ const VideoDriller = (function () {
                     <aside class="wk-music-player-col">
                         <div class="wk-music-video-wrap">
                             <iframe id="wk-video-yt-iframe"
-                                    src="https://www.youtube.com/embed/${current.youtubeId}?enablejsapi=1&rel=0&modestbranding=1"
+                                    src="https://www.youtube-nocookie.com/embed/${current.youtubeId}?enablejsapi=1&rel=0&modestbranding=1"
                                     allow="autoplay; encrypted-media"
                                     allowfullscreen></iframe>
                         </div>
@@ -807,7 +807,7 @@ const VideoDriller = (function () {
                 const current = _getCurrentVideo();
                 const iframe = document.getElementById('wk-video-yt-iframe');
                 if (iframe) {
-                    iframe.src = `https://www.youtube.com/embed/${current.youtubeId}?enablejsapi=1&rel=0&modestbranding=1`;
+                    iframe.src = `https://www.youtube-nocookie.com/embed/${current.youtubeId}?enablejsapi=1&rel=0&modestbranding=1`;
                 }
                 const link = document.getElementById('wk-video-yt-link');
                 if (link) {
