@@ -27,6 +27,8 @@ exception.
 
 154. **Practice offers: what is left after "known" (added 2026-10-12; the known/seen split is done, ACHIEVED.md 154, 2026-12-04).** Unknown words within a sentence (≤10%, needs a lemmatiser; `word-lesson-index.json` is keyed by lemma); what to do with backfill sentences (1531 es-latam, 1208 hu, never offered by engine launches); scoring candidates instead of fixed precedence, `outcomeStats()` down-ranking, a "why this" line *(sign-off)*. Possible tightening once there is data: a lesson stops being known when one of its recycle cards turns weak.
 
+161. **Onboarding notes: new visual language (decided with the user 2026-12-04, grill session).** The live margin note is styled like the lesson TIP box (a `workshop.css` override), has no pointer and covers the next row. Replace it with the pencilled margin note specified in `docs/feature-guidance-copy.md` § "New look": a frameless italic note, an ochre disc on the target, the margin on desktop and a docked cream strip on phones, never over content. Apply the same language to the end-of-lesson invitation and the About Parlour modal (open rows instead of room cards). Prototype it in `docs/overhaul-prototype` for the user's sign-off before porting, then update DESIGN.md.
+
 ---
 
 ## 2. Next, after launch (ranked)
