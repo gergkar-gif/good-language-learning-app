@@ -68,7 +68,9 @@ function checkRateLimit(ip, now) {
 async function verifyTurnstile(token, ip, env) {
     if (!env.TURNSTILE_SECRET_KEY) return '';
     if (!token || typeof token !== 'string') return 'missing-token';
-    const form = 'secret=' + encodeURIComponent(env.TURNSTILE_SECRET_KEY) +
+    // trim(): a secret pasted into the dashboard with a trailing newline
+    // makes siteverify answer 400 invalid-input-secret.
+    const form = 'secret=' + encodeURIComponent(String(env.TURNSTILE_SECRET_KEY).trim()) +
         '&response=' + encodeURIComponent(token) +
         (ip && ip !== 'unknown' ? '&remoteip=' + encodeURIComponent(ip) : '');
     try {
@@ -77,11 +79,13 @@ async function verifyTurnstile(token, ip, env) {
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: form
         });
-        if (!res.ok) return 'siteverify-http-' + res.status;
-        const data = await res.json();
-        if (data.success) return '';
-        const codes = Array.isArray(data['error-codes']) ? data['error-codes'].join(',') : '';
-        return codes || 'rejected';
+        // siteverify answers 400 (not 200) for a bad secret or token, with
+        // the reason in the JSON body, so read the body whatever the status.
+        let data = null;
+        try { data = await res.json(); } catch {}
+        if (res.ok && data && data.success) return '';
+        const codes = data && Array.isArray(data['error-codes']) ? data['error-codes'].join(',') : '';
+        return codes || (res.ok ? 'rejected' : 'siteverify-http-' + res.status);
     } catch {
         return 'siteverify-unreachable';
     }

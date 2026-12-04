@@ -226,6 +226,15 @@ function makeMockR2() {
     assert.strictEqual((await tsReq('bad', '203.0.113.21')).status, 403);
     assert.strictEqual((await tsReq('good', '203.0.113.22')).status, 200);
     assert.strictEqual(siteverifyCalls, 2);
+    // siteverify's 400 carries the reason in its body; the 403 must show it.
+    const badSecretWorker = loadWorker('cloudflare-worker/bug-report-proxy.js', {
+        fetch: async () => ({ ok: false, status: 400, json: async () => ({ success: false, 'error-codes': ['invalid-input-secret'] }) })
+    });
+    const badSecret = await badSecretWorker.fetch(makeReq('POST', 'https://bug.test/', {
+        headers: { 'cf-connecting-ip': '203.0.113.23' }, body: { title: 'T', body: 'B', turnstileToken: 'x' }
+    }), tsEnv);
+    assert.strictEqual(badSecret.status, 403);
+    assert.match(await badSecret.text(), /invalid-input-secret/);
     assert.strictEqual(ghCalls, 6);
     console.log('[PASS] Bug report worker health, origin, rate limit and Turnstile verified.');
 
