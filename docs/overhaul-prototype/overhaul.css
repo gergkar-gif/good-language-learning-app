@@ -1,7 +1,6 @@
 :root {
   --cream: #F5F1E8; --sand: #E9DFC9; --navy: #102A47; --navy-deep: #0A1D33;
   --muted: #55677D; --vermilion: #E94B16; --vermilion-text: #B23A18; --ochre: #E3A72F; --ochre-text: #855A08;
-  --teal: #1B7A8C;
   --pine: #2F7A4D; --pine-tint: #E3EFE7; --brick: #B23A22; --brick-tint: #F6E4DF;
   --hair: rgba(16, 42, 71, .16);
   --serif: 'Source Serif 4', 'Source Serif Pro', Charter, 'Iowan Old Style', Georgia, Cambria, serif;
@@ -11,7 +10,7 @@
 }
 :root[data-theme="dark"] {
   --cream: #0C1B2B; --sand: #16304B; --navy: #F5F1E8; --navy-deep: #FFFFFF;
-  --muted: #A9B7C6; --teal: #4DB3C2; --vermilion-text: #F0784A; --ochre-text: #E3A72F; --pine: #52A374; --pine-tint: #14372A;
+  --muted: #A9B7C6; --vermilion-text: #F0784A; --ochre-text: #E3A72F; --pine: #52A374; --pine-tint: #14372A;
   --brick: #E87A63; --brick-tint: #3A2020; --hair: rgba(245, 241, 232, .18); --on-navy: #0C1B2B;
 }
 * { box-sizing: border-box; }
@@ -605,30 +604,23 @@ button.jbl:hover .jbig { text-decoration: underline; text-decoration-thickness: 
    carries a small ochre disc ("new, waiting for you"); the note never covers
    content. Docked by default; .is-margin (set by placeNotes) moves it into
    the margin beside the column it annotates. */
-.mn-at { position: relative; isolation: isolate; }
-/* The sun: big enough to catch the eye, set behind the target's top-right
-   corner so it never covers what it marks. Sized to the target. */
-.mn-at::after { content: ""; position: absolute; z-index: -1; top: -10px; right: -13px; width: 22px; height: 22px; border-radius: 50%; background: var(--ochre); pointer-events: none; animation: mnSun 420ms var(--ease) both; }
-.play.mn-at::after { top: -8px; right: -12px; width: 40px; height: 40px; }
-/* A word in running text: a smaller sun in the space past its last letter, clear of the glyphs. */
-.w.mn-at::after { top: -12px; right: -17px; width: 16px; height: 16px; }
-.mn { position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: 44px 1fr 32px; gap: 12px; align-items: center; padding: 12px 8px 12px 16px; background: var(--cream); border-top: 1px solid var(--hair); animation: mnIn 200ms var(--ease) both; }
+.mn-at { position: relative; }
+.mn-at::after { content: ""; position: absolute; top: -5px; right: -12px; width: 8px; height: 8px; border-radius: 50%; background: var(--ochre); pointer-events: none; animation: mnIn 200ms var(--ease) both; }
+.play.mn-at::after { top: 4px; right: 4px; width: 10px; height: 10px; }
+.mn { position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: 8px 1fr 32px; gap: 12px; align-items: center; padding: 12px 8px 12px 20px; background: var(--cream); border-top: 1px solid var(--hair); animation: mnIn 200ms var(--ease) both; }
 [data-layout="desktop"] .mn { padding-left: 0; }
+.page.x .mn { margin-top: 0; }
 .mn p, .inv p { font: italic 400 1.05rem/1.4 var(--serif); color: var(--muted); text-wrap: pretty; }
-.mn-g { width: 44px; height: 25px; overflow: visible; display: block; }
-.mn-sun { fill: var(--ochre); }
-.mn-ax { fill: none; stroke: var(--teal); stroke-width: 2.5; stroke-linecap: butt; }
+.mn-d { width: 8px; height: 8px; border-radius: 50%; background: var(--ochre); align-self: start; margin-top: .55em; }
 .mn-x { width: 32px; height: 32px; display: grid; place-items: center; color: var(--muted); border-radius: 2px; }
 .mn-x svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .mn-x:hover { color: var(--navy); }
-.mn.is-margin { position: absolute; bottom: auto; width: 220px; padding: 0; border: 0; background: none; grid-template-columns: 1fr 24px; grid-template-areas: "g x" "p p"; gap: 6px 4px; align-items: start; }
-.mn.is-margin .mn-g { grid-area: g; width: 56px; height: 32px; }
-.mn.is-margin p { grid-area: p; }
-.mn.is-margin .mn-x { grid-area: x; width: 24px; height: 24px; }
+.mn.is-margin { position: absolute; bottom: auto; width: 220px; padding: 0; border: 0; background: none; grid-template-columns: 1fr 24px; gap: 4px; align-items: start; }
+.mn.is-margin .mn-d { display: none; }
+.mn.is-margin .mn-x { width: 24px; height: 24px; margin-top: -2px; }
 @keyframes mnIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes mnSun { from { opacity: 0; transform: translateY(6px) scale(.7); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .mn, .mn-at::after { animation: none; } }
 
 /* End-of-lesson invitation: the same disc and italic line, inline. */
-.inv { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; margin-top: 40px; max-width: 30em; }
+.inv { display: grid; grid-template-columns: 8px 1fr; gap: 12px; margin-top: 40px; max-width: 30em; }
 .inv p { color: var(--navy); font-size: 1.15rem; }
