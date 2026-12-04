@@ -6,12 +6,12 @@
       "cefrLevel": "A1",
       "title": "Compras para la cena",
       "titleEn": "Shopping for Dinner",
-      "situation": "Tu companero de piso, Mateo, esta en el supermercado y te escribe un mensaje para saber que hace falta comprar para la cena.",
+      "situation": "Tu compañero de piso, Mateo, está en el supermercado y te escribe un mensaje para saber qué hace falta comprar para la cena.",
       "situationEn": "Your flatmate, Mateo, is at the supermarket and messages you to ask what is needed for dinner.",
       "roleplay": {
-        "interlocutorRole": "Mateo (Companero de piso)",
+        "interlocutorRole": "Mateo (Compañero de piso)",
         "interlocutorRoleEn": "Mateo (Flatmate)",
-        "learnerRole": "Tu",
+        "learnerRole": "Tú",
         "learnerRoleEn": "You"
       },
       "targetCompetency": "I can write short, simple notes and messages relating to everyday matters",
@@ -36,7 +36,7 @@
       "turns": [
         {
           "turnIndex": 1,
-          "interlocutorPrompt": "Hola! Estoy en el supermercado ahora mismo. Hace falta comprar algo para la cena de hoy?",
+          "interlocutorPrompt": "¡Hola! Estoy en el supermercado ahora mismo. ¿Hace falta comprar algo para la cena de hoy?",
           "interlocutorTranslation": "Hi! I am at the supermarket right now. Do we need to buy anything for dinner today?",
           "learnerCue": "Saluda a Mateo y dile que necesitamos comprar pan, arroz y tomates.",
           "learnerCueEn": "Greet Mateo and tell him that we need to buy bread, rice, and tomatoes.",
@@ -63,25 +63,25 @@
         },
         {
           "turnIndex": 2,
-          "interlocutorPrompt": "Listo, ya tengo el pan y el arroz en la cesta. Quieres que compre tambien algo para beber, como agua o jugo?",
+          "interlocutorPrompt": "Listo, ya tengo el pan y el arroz en la cesta. ¿Quieres que compre también algo para beber, como agua o zumo?",
           "interlocutorTranslation": "Got it, I already have bread and rice in the basket. Do you want me to also buy something to drink, like water or juice?",
-          "learnerCue": "Pide una botella de agua grande y jugo de naranja.",
+          "learnerCue": "Pide una botella de agua grande y zumo de naranja.",
           "learnerCueEn": "Ask for a large bottle of water and orange juice.",
           "vocabularyHints": [
-            "si, una botella de agua — yes, a bottle of water",
+            "sí, una botella de agua — yes, a bottle of water",
             "agua grande — large water",
-            "jugo de naranja — orange juice",
+            "zumo de naranja — orange juice",
             "gracias — thank you"
           ],
           "validationCriteria": {
             "minWords": 3,
             "targetKeywords": [
               "agua",
-              "jugo",
+              "zumo",
               "zumo",
               "naranja",
               "botella",
-              "si",
+              "sí",
               "por favor",
               "gracias"
             ]
@@ -89,12 +89,12 @@
         },
         {
           "turnIndex": 3,
-          "interlocutorPrompt": "Perfecto, ya voy a pagar en caja. Llego al piso en unos quince minutos. Puedes poner la mesa?",
+          "interlocutorPrompt": "Perfecto, ya voy a pagar en caja. Llego al piso en unos quince minutos. ¿Puedes poner la mesa?",
           "interlocutorTranslation": "Perfect, I am heading to checkout now. I will arrive at the flat in about fifteen minutes. Can you set the table?",
-          "learnerCue": "Responde que si, que tu pones la mesa y le esperas en casa.",
+          "learnerCue": "Responde que sí, que tú pones la mesa y lo esperas en casa.",
           "learnerCueEn": "Reply yes, say that you will set the table and wait for him at home.",
           "vocabularyHints": [
-            "si, claro — yes, of course",
+            "sí, claro — yes, of course",
             "yo pongo la mesa — I will set the table",
             "te espero en casa — I will wait for you at home",
             "nos vemos pronto — see you soon"
@@ -102,7 +102,7 @@
           "validationCriteria": {
             "minWords": 3,
             "targetKeywords": [
-              "si",
+              "sí",
               "claro",
               "mesa",
               "pongo",
@@ -120,12 +120,12 @@
       "cefrLevel": "A1",
       "title": "Quedar en la plaza",
       "titleEn": "Meeting at the Plaza",
-      "situation": "Has quedado con tu amiga Lucia a las cinco en la plaza, pero el autobus va con retraso y le escribes.",
+      "situation": "Has quedado con tu amiga Lucía a las cinco en la plaza, pero el autobús va con retraso y le escribes.",
       "situationEn": "You arranged to meet your friend Lucia at 5:00 at the plaza, but your bus is running late and you text her.",
       "roleplay": {
-        "interlocutorRole": "Lucia (Amiga)",
+        "interlocutorRole": "Lucía (Amiga)",
         "interlocutorRoleEn": "Lucia (Friend)",
-        "learnerRole": "Tu",
+        "learnerRole": "Tú",
         "learnerRoleEn": "You"
       },
       "targetCompetency": "I can exchange basic text messages to arrange meeting times and locations",
@@ -152,22 +152,22 @@
       "turns": [
         {
           "turnIndex": 1,
-          "interlocutorPrompt": "Hola! Ya estoy en la plaza, cerca de la estatua grande. Por donde vienes?",
+          "interlocutorPrompt": "¡Hola! Ya estoy en la plaza, cerca de la estatua grande. ¿Por dónde vienes?",
           "interlocutorTranslation": "Hi! I am already at the plaza, near the big statue. Where are you coming from?",
-          "learnerCue": "Pide disculpas y explica que estas en camino y llegas diez minutos tarde.",
+          "learnerCue": "Pide disculpas y explica que estás en camino y llegas diez minutos tarde.",
           "learnerCueEn": "Apologize and explain that you are on your way and arriving ten minutes late.",
           "vocabularyHints": [
-            "hola Lucia, lo siento — hi Lucia, I am sorry",
+            "hola Lucía, lo siento — hi Lucia, I am sorry",
             "estoy en camino — I am on my way",
             "llego diez minutos tarde — I arrive ten minutes late",
-            "perdon — sorry / excuse me"
+            "perdón — sorry / excuse me"
           ],
           "validationCriteria": {
             "minWords": 3,
             "targetKeywords": [
               "hola",
               "siento",
-              "perdon",
+              "perdón",
               "camino",
               "tarde",
               "minutos",
@@ -178,23 +178,23 @@
         },
         {
           "turnIndex": 2,
-          "interlocutorPrompt": "No te preocupes, no hay prisa! Hace un poco de fresco aqui fuera. Te parece si entro a la cafeteria del rincon?",
+          "interlocutorPrompt": "No te preocupes, ¡no hay prisa! Hace un poco de fresco aquí fuera. ¿Te parece si entro a la cafetería del rincón?",
           "interlocutorTranslation": "Don't worry, no rush! It is a bit cool out here. How about I go inside the corner cafe?",
-          "learnerCue": "Di que si, que es muy buena idea, y pidele que pida una mesa dentro.",
+          "learnerCue": "Di que sí, que es muy buena idea, y pídele que pida una mesa dentro.",
           "learnerCueEn": "Say yes, that it is a very good idea, and ask her to get a table inside.",
           "vocabularyHints": [
-            "si, buena idea — yes, good idea",
-            "entra a la cafeteria — go inside the cafe",
+            "sí, buena idea — yes, good idea",
+            "entra a la cafetería — go inside the cafe",
             "pide una mesa dentro — ask for a table inside",
             "nos vemos dentro — see you inside"
           ],
           "validationCriteria": {
             "minWords": 3,
             "targetKeywords": [
-              "si",
+              "sí",
               "buena",
               "idea",
-              "cafeteria",
+              "cafetería",
               "mesa",
               "dentro",
               "perfecto"
@@ -203,13 +203,13 @@
         },
         {
           "turnIndex": 3,
-          "interlocutorPrompt": "Genial, ya estoy sentada al lado de la ventana. Quieres que te pida un cafe o un te mientras vienes?",
+          "interlocutorPrompt": "Genial, ya estoy sentada al lado de la ventana. ¿Quieres que te pida un café o un té mientras vienes?",
           "interlocutorTranslation": "Great, I am already seated next to the window. Would you like me to order you a coffee or tea while you get here?",
-          "learnerCue": "Agradece y pide un cafe con leche caliente.",
+          "learnerCue": "Agradece y pide un café con leche caliente.",
           "learnerCueEn": "Say thank you and ask for a hot white coffee.",
           "vocabularyHints": [
             "muchas gracias — thank you very much",
-            "un cafe con leche, por favor — a white coffee, please",
+            "un café con leche, por favor — a white coffee, please",
             "caliente — hot",
             "llego enseguida — I will be right there"
           ],
@@ -217,7 +217,7 @@
             "minWords": 3,
             "targetKeywords": [
               "gracias",
-              "cafe",
+              "café",
               "leche",
               "caliente",
               "favor",
@@ -230,14 +230,14 @@
     {
       "id": "es-a1-wx03-invitacion-cumple",
       "cefrLevel": "A1",
-      "title": "Invitacion de cumpleanos",
+      "title": "Invitación de cumpleaños",
       "titleEn": "Birthday Invitation",
-      "situation": "Tu amigo Carlos te ha escrito para invitarte a su fiesta de cumpleanos este sabado.",
+      "situation": "Tu amigo Carlos te ha escrito para invitarte a su fiesta de cumpleaños este sábado.",
       "situationEn": "Your friend Carlos has messaged you to invite you to his birthday party this Saturday.",
       "roleplay": {
         "interlocutorRole": "Carlos (Amigo)",
         "interlocutorRoleEn": "Carlos (Friend)",
-        "learnerRole": "Tu",
+        "learnerRole": "Tú",
         "learnerRoleEn": "You"
       },
       "targetCompetency": "I can respond in writing to an invitation and ask basic logistical questions",
@@ -262,24 +262,24 @@
       "turns": [
         {
           "turnIndex": 1,
-          "interlocutorPrompt": "Hola! Este sabado es mi cumpleanos y voy a celebrarlo en mi casa con unos amigos a las ocho de la tarde. Puedes venir?",
+          "interlocutorPrompt": "¡Hola! Este sábado es mi cumpleaños y voy a celebrarlo en mi casa con unos amigos a las ocho de la tarde. ¿Puedes venir?",
           "interlocutorTranslation": "Hi! This Saturday is my birthday and I am going to celebrate at my place with some friends at 8:00 PM. Can you come?",
-          "learnerCue": "Felicita a Carlos y dile con entusiasmo que si puedes ir.",
+          "learnerCue": "Felicita a Carlos y dile con entusiasmo que sí puedes ir.",
           "learnerCueEn": "Congratulate Carlos and tell him enthusiastically that you can come.",
           "vocabularyHints": [
             "felicidades Carlos — happy birthday Carlos",
-            "feliz cumpleanos — happy birthday",
-            "muchas gracias por la invitacion — thank you very much for the invitation",
-            "si, claro que voy — yes, of course I am coming",
-            "alli estare — I will be there"
+            "feliz cumpleaños — happy birthday",
+            "muchas gracias por la invitación — thank you very much for the invitation",
+            "sí, claro que voy — yes, of course I am coming",
+            "allí estaré — I will be there"
           ],
           "validationCriteria": {
             "minWords": 3,
             "targetKeywords": [
               "felicidades",
-              "cumpleanos",
+              "cumpleaños",
               "gracias",
-              "si",
+              "sí",
               "puedo",
               "voy",
               "claro"
@@ -288,15 +288,15 @@
         },
         {
           "turnIndex": 2,
-          "interlocutorPrompt": "Que alegria que puedas venir! Preparare picoteo y algo de musica en la terraza.",
+          "interlocutorPrompt": "¡Qué alegría que puedas venir! Prepararé picoteo y algo de música en la terraza.",
           "interlocutorTranslation": "So happy you can make it! I will prepare snacks and some music on the terrace.",
-          "learnerCue": "Preguntale que puedes llevar tu para la fiesta (bebida, comida o postre).",
+          "learnerCue": "Pregúntale qué puedes llevar tú para la fiesta (bebida, comida o postre).",
           "learnerCueEn": "Ask him what you can bring for the party (drinks, food, or dessert).",
           "vocabularyHints": [
-            "que puedo llevar? — what can I bring?",
-            "llevo algo de beber? — shall I bring something to drink?",
+            "¿qué puedo llevar? — what can I bring?",
+            "¿llevo algo de beber? — shall I bring something to drink?",
             "un postre o tarta — dessert or cake",
-            "dime que hace falta — tell me what is needed"
+            "dime qué hace falta — tell me what is needed"
           ],
           "validationCriteria": {
             "minWords": 3,
@@ -307,21 +307,21 @@
               "comida",
               "bebida",
               "postre",
-              "que"
+              "qué"
             ]
           }
         },
         {
           "turnIndex": 3,
-          "interlocutorPrompt": "Si puedes traer unas botellas de refresco o zumo, seria estupendo! Recuerdas la direccion de mi casa?",
+          "interlocutorPrompt": "Si puedes traer unas botellas de refresco o zumo, ¡sería estupendo! ¿Recuerdas la dirección de mi casa?",
           "interlocutorTranslation": "If you can bring a few bottles of soft drinks or juice, that would be great! Do you remember my home address?",
-          "learnerCue": "Di que compraras los refrescos y pidele que te recuerde la calle o el numero del portal.",
+          "learnerCue": "Di que comprarás los refrescos y pídele que te recuerde la calle o el número del portal.",
           "learnerCueEn": "Say you will buy the soft drinks and ask him to remind you of the street or door number.",
           "vocabularyHints": [
             "perfecto, yo llevo los refrescos — perfect, I will bring the drinks",
-            "cual es la direccion? — what is the address?",
-            "me recuerdas la calle? — can you remind me of the street?",
-            "gracias y hasta el sabado — thanks and see you Saturday"
+            "¿cuál es la dirección? — what is the address?",
+            "¿me recuerdas la calle? — can you remind me of the street?",
+            "gracias y hasta el sábado — thanks and see you Saturday"
           ],
           "validationCriteria": {
             "minWords": 3,
@@ -329,10 +329,10 @@
               "refrescos",
               "compro",
               "llevo",
-              "direccion",
+              "dirección",
               "calle",
-              "numero",
-              "sabado",
+              "número",
+              "sábado",
               "gracias"
             ]
           }
@@ -344,12 +344,12 @@
       "cefrLevel": "A1",
       "title": "Los apuntes de clase",
       "titleEn": "Class Notes",
-      "situation": "Ayer no pudiste ir a la clase de espanol porque estabas enfermo y le escribes a tu companera Sara.",
+      "situation": "Ayer no pudiste ir a la clase de español porque estabas enfermo y le escribes a tu compañera Sara.",
       "situationEn": "Yesterday you could not attend Spanish class because you were sick, and you message your classmate Sara.",
       "roleplay": {
-        "interlocutorRole": "Sara (Companera de clase)",
+        "interlocutorRole": "Sara (Compañera de clase)",
         "interlocutorRoleEn": "Sara (Classmate)",
-        "learnerRole": "Tu",
+        "learnerRole": "Tú",
         "learnerRoleEn": "You"
       },
       "targetCompetency": "I can write short messages requesting information and assistance from peers",
@@ -377,7 +377,7 @@
       "turns": [
         {
           "turnIndex": 1,
-          "interlocutorPrompt": "Hola! Te eche de menos en la clase de espanol ayer por la tarde. Esta todo bien?",
+          "interlocutorPrompt": "¡Hola! Te eché de menos en la clase de español ayer por la tarde. ¿Está todo bien?",
           "interlocutorTranslation": "Hi! I missed you in Spanish class yesterday afternoon. Is everything okay?",
           "learnerCue": "Explica que estabas resfriado en cama pero hoy ya te sientes un poco mejor.",
           "learnerCueEn": "Explain that you were in bed with a cold, but today you are feeling a bit better.",
@@ -403,15 +403,15 @@
         },
         {
           "turnIndex": 2,
-          "interlocutorPrompt": "Vaya, cuidate mucho! Menos mal que ya estas mejor. Vimos el pretérito y leimos un texto corto.",
+          "interlocutorPrompt": "¡Vaya, cuídate mucho! Menos mal que ya estás mejor. Vimos el pretérito y leímos un texto corto.",
           "interlocutorTranslation": "Oh no, take good care! Good thing you are better. We covered the preterite and read a short text.",
-          "learnerCue": "Preguntale si puede enviarte una foto de los apuntes y si hay tarea para manana.",
+          "learnerCue": "Pregúntale si puede enviarte una foto de los apuntes y si hay tarea para mañana.",
           "learnerCueEn": "Ask her if she can send you a photo of the notes and if there is homework for tomorrow.",
           "vocabularyHints": [
-            "puedes enviarme una foto? — can you send me a photo?",
+            "¿puedes enviarme una foto? — can you send me a photo?",
             "los apuntes de clase — the class notes",
-            "hay deberes / tarea? — is there homework?",
-            "para manana — for tomorrow"
+            "¿hay deberes / tarea? — is there homework?",
+            "para mañana — for tomorrow"
           ],
           "validationCriteria": {
             "minWords": 3,
@@ -421,21 +421,21 @@
               "apuntes",
               "tarea",
               "deberes",
-              "manana",
+              "mañana",
               "por favor"
             ]
           }
         },
         {
           "turnIndex": 3,
-          "interlocutorPrompt": "Claro, ahora mismo te mando las fotos por aqui. De tarea solo hay los ejercicios tres y cuatro de la pagina veinte.",
+          "interlocutorPrompt": "Claro, ahora mismo te mando las fotos por aquí. De tarea solo hay los ejercicios tres y cuatro de la página veinte.",
           "interlocutorTranslation": "Sure, I am sending the photos right now here. For homework there are only exercises 3 and 4 on page 20.",
-          "learnerCue": "Agradece mucho su ayuda y dile que nos vemos manana en la escuela.",
+          "learnerCue": "Agradece mucho su ayuda y dile que nos vemos mañana en la escuela.",
           "learnerCueEn": "Thank her warmly for her help and say see you tomorrow at school.",
           "vocabularyHints": [
-            "muchisimas gracias Sara — thank you very much Sara",
+            "muchísimas gracias Sara — thank you very much Sara",
             "eres muy amable — you are very kind",
-            "nos vemos manana en clase — see you tomorrow in class",
+            "nos vemos mañana en clase — see you tomorrow in class",
             "un saludo — best regards / bye"
           ],
           "validationCriteria": {
@@ -444,7 +444,7 @@
               "gracias",
               "muchas",
               "amable",
-              "manana",
+              "mañana",
               "clase",
               "escuela",
               "vemos"
@@ -456,14 +456,14 @@
     {
       "id": "es-a2-wx01-caldera-casero",
       "cefrLevel": "A2",
-      "title": "Averia en la caldera",
+      "title": "Avería en la caldera",
       "titleEn": "Apartment Boiler Breakdown",
       "situation": "El agua caliente no funciona en tu piso de alquiler y le escribes un mensaje respetuoso a tu casero, el Sr. Navarro.",
       "situationEn": "The hot water is not working in your rented apartment, and you write a polite message to your landlord, Sr. Navarro.",
       "roleplay": {
         "interlocutorRole": "Sr. Navarro (Casero)",
         "interlocutorRoleEn": "Sr. Navarro (Landlord)",
-        "learnerRole": "Tu (Inquilino)",
+        "learnerRole": "Tú (Inquilino)",
         "learnerRoleEn": "You (Tenant)"
       },
       "targetCompetency": "I can write messages describing everyday problems and asking for repairs or assistance",
@@ -488,27 +488,27 @@
       "turns": [
         {
           "turnIndex": 1,
-          "interlocutorPrompt": "Estimado inquilino: He recibido su aviso. Podria indicarme que ocurre exactamente con la caldera?",
+          "interlocutorPrompt": "Estimado inquilino: He recibido su aviso. ¿Podría indicarme qué ocurre exactamente con la caldera?",
           "interlocutorTranslation": "Dear tenant: I received your notification. Could you indicate what exactly is happening with the boiler?",
-          "learnerCue": "Saluda educadamente y explica que desde ayer por la tarde no sale agua caliente y la calefaccion no enciende.",
+          "learnerCue": "Saluda educadamente y explica que desde ayer por la tarde no sale agua caliente y la calefacción no enciende.",
           "learnerCueEn": "Greet politely and explain that since yesterday afternoon no hot water is coming out and the heating does not turn on.",
           "vocabularyHints": [
-            "buenos dias Sr. Navarro — good morning Sr. Navarro",
+            "buenos días Sr. Navarro — good morning Sr. Navarro",
             "le escribo porque... — I am writing because...",
             "desde ayer por la tarde — since yesterday afternoon",
             "no hay agua caliente — there is no hot water",
-            "la calefaccion no enciende — the heating does not turn on"
+            "la calefacción no enciende — the heating does not turn on"
           ],
           "validationCriteria": {
             "minWords": 4,
             "targetKeywords": [
               "buenos",
-              "dias",
+              "días",
               "tarde",
               "ayer",
               "agua",
               "caliente",
-              "calefaccion",
+              "calefacción",
               "caldera",
               "enciende",
               "funciona"
@@ -517,14 +517,14 @@
         },
         {
           "turnIndex": 2,
-          "interlocutorPrompt": "Entiendo el inconveniente. Se ha fijado si la caldera muestra alguna luz roja o algun codigo de error en la pantalla?",
+          "interlocutorPrompt": "Entiendo el inconveniente. ¿Se ha fijado si la caldera muestra alguna luz roja o algún código de error en la pantalla?",
           "interlocutorTranslation": "I understand the inconvenience. Have you noticed if the boiler shows any red light or an error code on the screen?",
-          "learnerCue": "Responde que hay una luz roja parpadeando con el codigo E04 en la pequena pantalla.",
+          "learnerCue": "Responde que hay una luz roja parpadeando con el código E04 en la pequeña pantalla.",
           "learnerCueEn": "Answer that there is a flashing red light with the code E04 on the small screen.",
           "vocabularyHints": [
-            "si, hay una luz roja — yes, there is a red light",
-            "la luz esta parpadeando — the light is flashing",
-            "muestra el codigo E04 — it shows code E04",
+            "sí, hay una luz roja — yes, there is a red light",
+            "la luz está parpadeando — the light is flashing",
+            "muestra el código E04 — it shows code E04",
             "en la pantalla — on the screen"
           ],
           "validationCriteria": {
@@ -533,37 +533,37 @@
               "luz",
               "roja",
               "pantalla",
-              "codigo",
+              "código",
               "parpadeando",
               "muestra",
-              "si"
+              "sí"
             ]
           }
         },
         {
           "turnIndex": 3,
-          "interlocutorPrompt": "De acuerdo, llamare al tecnico de mantenimiento para que pase hoy entre las cuatro y las seis. Estara usted en casa?",
+          "interlocutorPrompt": "De acuerdo, llamaré al técnico de mantenimiento para que pase hoy entre las cuatro y las seis. ¿Estará usted en casa?",
           "interlocutorTranslation": "Understood, I will call the maintenance technician to stop by today between 4:00 and 6:00 PM. Will you be at home?",
-          "learnerCue": "Confirma que si estaras en casa a esa hora para abrirle la puerta y agradece su rapida atencion.",
+          "learnerCue": "Confirma que sí estarás en casa a esa hora para abrirle la puerta y agradece su rápida atención.",
           "learnerCueEn": "Confirm that you will be home at that time to open the door and thank him for his prompt attention.",
           "vocabularyHints": [
-            "si, estare en casa — yes, I will be home",
-            "puedo abrir la puerta al tecnico — I can open the door for the technician",
+            "sí, estaré en casa — yes, I will be home",
+            "puedo abrir la puerta al técnico — I can open the door for the technician",
             "muchas gracias por su ayuda — thank you very much for your help",
             "un cordial saludo — kind regards"
           ],
           "validationCriteria": {
             "minWords": 4,
             "targetKeywords": [
-              "si",
-              "estare",
+              "sí",
+              "estaré",
               "casa",
               "hora",
-              "tecnico",
+              "técnico",
               "puerta",
               "gracias",
               "saludo",
-              "atencion"
+              "atención"
             ]
           }
         }
@@ -579,7 +579,7 @@
       "roleplay": {
         "interlocutorRole": "Elena (Anfitriona de Airbnb)",
         "interlocutorRoleEn": "Elena (Airbnb Host)",
-        "learnerRole": "Tu (Huesped)",
+        "learnerRole": "Tú (Huésped)",
         "learnerRoleEn": "You (Guest)"
       },
       "targetCompetency": "I can communicate travel delays and coordinate check-in procedures in writing",
@@ -605,15 +605,15 @@
       "turns": [
         {
           "turnIndex": 1,
-          "interlocutorPrompt": "Hola! Te escribo para confirmar si sigues llegando a las siete de la tarde para entregarte las llaves del piso.",
+          "interlocutorPrompt": "¡Hola! Te escribo para confirmar si sigues llegando a las siete de la tarde para entregarte las llaves del piso.",
           "interlocutorTranslation": "Hi! I am writing to check if you are still arriving at 7:00 PM to hand over the apartment keys.",
-          "learnerCue": "Explica que tu vuelo ha tenido un retraso de dos horas y que llegaras sobre las nueve y media.",
+          "learnerCue": "Explica que tu vuelo ha tenido un retraso de dos horas y que llegarás sobre las nueve y media.",
           "learnerCueEn": "Explain that your flight had a two-hour delay and that you will arrive around 9:30.",
           "vocabularyHints": [
             "hola Elena, lamentablemente... — hi Elena, unfortunately...",
             "mi vuelo ha tenido un retraso — my flight had a delay",
             "dos horas de retraso — two hours delay",
-            "llegare sobre las nueve y media — I will arrive around nine thirty",
+            "llegaré sobre las nueve y media — I will arrive around nine thirty",
             "lo siento por la molestia — sorry for the inconvenience"
           ],
           "validationCriteria": {
@@ -623,7 +623,7 @@
               "vuelo",
               "retraso",
               "horas",
-              "llegare",
+              "llegaré",
               "nueve",
               "media",
               "siento",
@@ -633,22 +633,22 @@
         },
         {
           "turnIndex": 2,
-          "interlocutorPrompt": "Vaya, que pena lo del vuelo! A las nueve y media yo tengo una cena, pero puedo dejar las llaves en la caja de seguridad del portal. Te parece bien?",
+          "interlocutorPrompt": "¡Vaya, qué pena lo del vuelo! A las nueve y media yo tengo una cena, pero puedo dejar las llaves en la caja de seguridad del portal. ¿Te parece bien?",
           "interlocutorTranslation": "Oh, what a shame about the flight! At 9:30 I have a dinner, but I can leave the keys in the security lockbox by the front door. Does that sound good to you?",
-          "learnerCue": "Di que te parece perfecto y preguntale cual es el codigo de la caja de llaves.",
+          "learnerCue": "Di que te parece perfecto y pregúntale cuál es el código de la caja de llaves.",
           "learnerCueEn": "Say that sounds perfect and ask her what the code for the lockbox is.",
           "vocabularyHints": [
-            "me parece una solucion perfecta — that seems like a perfect solution",
+            "me parece una solución perfecta — that seems like a perfect solution",
             "muchas gracias — thank you very much",
-            "cual es el codigo de la caja? — what is the lockbox code?",
-            "como funciona la caja? — how does the lockbox work?"
+            "¿cuál es el código de la caja? — what is the lockbox code?",
+            "¿cómo funciona la caja? — how does the lockbox work?"
           ],
           "validationCriteria": {
             "minWords": 3,
             "targetKeywords": [
               "parece",
               "perfecto",
-              "codigo",
+              "código",
               "caja",
               "llaves",
               "gracias",
@@ -658,23 +658,23 @@
         },
         {
           "turnIndex": 3,
-          "interlocutorPrompt": "El codigo es 4821. Despues de abrirla, recuerde girar la rueda para bloquearla de nuevo. Buen viaje y nos escribimos si necesita cualquier cosa!",
+          "interlocutorPrompt": "El código es 4821. Después de abrirla, recuerda girar la rueda para bloquearla de nuevo. ¡Buen viaje y nos escribimos si necesitas cualquier cosa!",
           "interlocutorTranslation": "The code is 4821. After opening it, remember to spin the wheel to lock it again. Safe travels and let's message if you need anything!",
-          "learnerCue": "Confirma el codigo recibido, agradece su amabilidad y dile que le avisaras cuando entres al piso.",
+          "learnerCue": "Confirma el código recibido, agradece su amabilidad y dile que le avisarás cuando entres al piso.",
           "learnerCueEn": "Confirm the code received, thank her for her kindness, and say you will let her know once you are inside the flat.",
           "vocabularyHints": [
-            "codigo anotado, 4821 — code noted, 4821",
-            "muchisimas gracias por su amabilidad — thank you very much for your kindness",
-            "le avisare en cuanto llegue — I will let you know as soon as I arrive",
+            "código anotado, 4821 — code noted, 4821",
+            "muchísimas gracias por su amabilidad — thank you very much for your kindness",
+            "le avisaré en cuanto llegue — I will let you know as soon as I arrive",
             "hasta la noche — see you tonight"
           ],
           "validationCriteria": {
             "minWords": 4,
             "targetKeywords": [
-              "codigo",
+              "código",
               "gracias",
               "amabilidad",
-              "avisare",
+              "avisaré",
               "llegue",
               "piso",
               "noche"
@@ -688,12 +688,12 @@
       "cefrLevel": "A2",
       "title": "Aviso de ausencia en el trabajo",
       "titleEn": "Work Absence Notification",
-      "situation": "Te has levantado con fiebre y dolor de garganta y debes escribirle un mensaje a tu companera de equipo Marta para avisar.",
+      "situation": "Te has levantado con fiebre y dolor de garganta y debes escribirle un mensaje a tu compañera de equipo Marta para avisar.",
       "situationEn": "You woke up with a fever and sore throat and need to write a message to your teammate Marta to notify her.",
       "roleplay": {
-        "interlocutorRole": "Marta (Companera de equipo)",
+        "interlocutorRole": "Marta (Compañera de equipo)",
         "interlocutorRoleEn": "Marta (Teammate)",
-        "learnerRole": "Tu",
+        "learnerRole": "Tú",
         "learnerRoleEn": "You"
       },
       "targetCompetency": "I can write short workplace messages explaining unexpected absences and handovers",
@@ -719,12 +719,12 @@
       "turns": [
         {
           "turnIndex": 1,
-          "interlocutorPrompt": "Buenos dias! Recuerda que a las diez tenemos la reunion con el cliente para revisar el informe mensual.",
+          "interlocutorPrompt": "¡Buenos días! Recuerda que a las diez tenemos la reunión con el cliente para revisar el informe mensual.",
           "interlocutorTranslation": "Good morning! Remember that at 10:00 we have the client meeting to review the monthly report.",
           "learnerCue": "Explica que te has despertado con bastante fiebre y que hoy no vas a poder ir a trabajar.",
           "learnerCueEn": "Explain that you woke up with quite a fever and won't be able to come into work today.",
           "vocabularyHints": [
-            "buenos dias Marta — good morning Marta",
+            "buenos días Marta — good morning Marta",
             "lo siento mucho pero... — I am very sorry but...",
             "me he levantado con fiebre — I woke up with a fever",
             "dolor de garganta — sore throat",
@@ -734,7 +734,7 @@
             "minWords": 4,
             "targetKeywords": [
               "buenos",
-              "dias",
+              "días",
               "siento",
               "fiebre",
               "hoy",
@@ -747,20 +747,20 @@
         },
         {
           "turnIndex": 2,
-          "interlocutorPrompt": "Vaya, que mala suerte! Lo primero es recuperarte. Tienes el informe guardado en la carpeta compartida para que yo pueda presentarlo?",
+          "interlocutorPrompt": "¡Vaya, qué mala suerte! Lo primero es recuperarte. ¿Tienes el informe guardado en la carpeta compartida para que yo pueda presentarlo?",
           "interlocutorTranslation": "Oh no, what bad luck! First priority is recovering. Do you have the report saved in the shared folder so I can present it?",
-          "learnerCue": "Di que si, que el informe completo esta subido en la carpeta compartida desde ayer.",
+          "learnerCue": "Di que sí, que el informe completo está subido en la carpeta compartida desde ayer.",
           "learnerCueEn": "Say yes, that the full report has been uploaded to the shared folder since yesterday.",
           "vocabularyHints": [
-            "si, esta todo subido — yes, everything is uploaded",
+            "sí, está todo subido — yes, everything is uploaded",
             "en la carpeta compartida — in the shared folder",
-            "lo termine ayer por la tarde — I finished it yesterday afternoon",
+            "lo terminé ayer por la tarde — I finished it yesterday afternoon",
             "cualquier duda me escribes — message me if you have any questions"
           ],
           "validationCriteria": {
             "minWords": 3,
             "targetKeywords": [
-              "si",
+              "sí",
               "informe",
               "carpeta",
               "compartida",
@@ -772,24 +772,24 @@
         },
         {
           "turnIndex": 3,
-          "interlocutorPrompt": "Ya lo he encontrado, esta impecable. Descansa mucho hoy y avisanos manana si vas a necesitar otro dia de baja.",
+          "interlocutorPrompt": "Ya lo he encontrado, está impecable. Descansa mucho hoy y avísanos mañana si vas a necesitar otro día de baja.",
           "interlocutorTranslation": "I found it already, it is spotless. Rest a lot today and let us know tomorrow if you will need another sick day.",
-          "learnerCue": "Agradece su comprension y apoyo y dile que iras al medico esta manana.",
+          "learnerCue": "Agradece su comprensión y apoyo y dile que irás al médico esta mañana.",
           "learnerCueEn": "Thank her for her understanding and support and say that you will go to the doctor this morning.",
           "vocabularyHints": [
-            "muchas gracias por tu comprension — thank you very much for your understanding",
-            "voy a ir al medico ahora — I am going to the doctor now",
+            "muchas gracias por tu comprensión — thank you very much for your understanding",
+            "voy a ir al médico ahora — I am going to the doctor now",
             "te aviso con lo que me diga — I will let you know what they say",
-            "buena suerte en la reunion — good luck in the meeting"
+            "buena suerte en la reunión — good luck in the meeting"
           ],
           "validationCriteria": {
             "minWords": 4,
             "targetKeywords": [
               "gracias",
-              "comprension",
+              "comprensión",
               "apoyo",
-              "medico",
-              "manana",
+              "médico",
+              "mañana",
               "aviso",
               "descansar"
             ]
@@ -802,12 +802,12 @@
       "cefrLevel": "A2",
       "title": "Compra de segunda mano",
       "titleEn": "Marketplace Purchase",
-      "situation": "Has visto una bicicleta de segunda mano en una aplicacion y le escribes al vendedor, Javier, para preguntar detalles.",
+      "situation": "Has visto una bicicleta de segunda mano en una aplicación y le escribes al vendedor, Javier, para preguntar detalles.",
       "situationEn": "You saw a second-hand bicycle on an app and you message the seller, Javier, to ask for details.",
       "roleplay": {
         "interlocutorRole": "Javier (Vendedor)",
         "interlocutorRoleEn": "Javier (Seller)",
-        "learnerRole": "Tu (Comprador)",
+        "learnerRole": "Tú (Comprador)",
         "learnerRoleEn": "You (Buyer)"
       },
       "targetCompetency": "I can ask questions about item conditions, prices, and pickup times in informal marketplace chats",
@@ -833,15 +833,15 @@
       "turns": [
         {
           "turnIndex": 1,
-          "interlocutorPrompt": "Hola! Si, la bicicleta de montana sigue disponible. Que te gustaria saber?",
+          "interlocutorPrompt": "¡Hola! Sí, la bicicleta de montaña sigue disponible. ¿Qué te gustaría saber?",
           "interlocutorTranslation": "Hi! Yes, the mountain bike is still available. What would you like to know?",
-          "learnerCue": "Preguntale si los frenos y las ruedas estan en buen estado y cuantos anos tiene la bicicleta.",
+          "learnerCue": "Pregúntale si los frenos y las ruedas están en buen estado y cuántos años tiene la bicicleta.",
           "learnerCueEn": "Ask him if the brakes and wheels are in good condition and how old the bicycle is.",
           "vocabularyHints": [
             "hola Javier — hello Javier",
-            "en que estado estan los frenos? — what condition are the brakes in?",
-            "las ruedas estan bien? — are the wheels okay?",
-            "cuantos anos de uso tiene? — how many years of use does it have?",
+            "¿en qué estado están los frenos? — what condition are the brakes in?",
+            "¿las ruedas están bien? — are the wheels okay?",
+            "¿cuántos años de uso tiene? — how many years of use does it have?",
             "muchas gracias — thank you"
           ],
           "validationCriteria": {
@@ -850,9 +850,9 @@
               "frenos",
               "ruedas",
               "estado",
-              "anos",
+              "años",
               "bicicleta",
-              "cuantos",
+              "cuántos",
               "buen",
               "hola"
             ]
@@ -860,15 +860,15 @@
         },
         {
           "turnIndex": 2,
-          "interlocutorPrompt": "Tiene apenas dos anos y las ruedas son casi nuevas. Los frenos los revise en el taller el mes pasado. Pido ochenta euros.",
+          "interlocutorPrompt": "Tiene apenas dos años y las ruedas son casi nuevas. Los frenos los revisé en el taller el mes pasado. Pido ochenta euros.",
           "interlocutorTranslation": "It is barely two years old and the wheels are almost new. I had the brakes serviced last month. I am asking eighty euros.",
-          "learnerCue": "Hazle una oferta: preguntale si aceptaria setenta euros si pasas a recogerla hoy.",
+          "learnerCue": "Hazle una oferta: pregúntale si aceptaría setenta euros si pasas a recogerla hoy.",
           "learnerCueEn": "Make an offer: ask if he would accept seventy euros if you come pick it up today.",
           "vocabularyHints": [
-            "aceptarias setenta euros? — would you accept seventy euros?",
+            "¿aceptarías setenta euros? — would you accept seventy euros?",
             "si paso a recogerla hoy mismo — if I come pick it up today",
             "pago en efectivo o por Bizum — I can pay cash or via Bizum",
-            "que te parece? — what do you think?"
+            "¿qué te parece? — what do you think?"
           ],
           "validationCriteria": {
             "minWords": 3,
@@ -876,7 +876,7 @@
               "setenta",
               "euros",
               "aceptas",
-              "aceptarias",
+              "aceptarías",
               "recoger",
               "hoy",
               "parece"
@@ -885,15 +885,15 @@
         },
         {
           "turnIndex": 3,
-          "interlocutorPrompt": "De acuerdo, si vienes hoy la dejamos en setenta euros. Vivo cerca de la estacion de metro Tribunal. A que hora podrias pasar?",
+          "interlocutorPrompt": "De acuerdo, si vienes hoy la dejamos en setenta euros. Vivo cerca de la estación de metro Tribunal. ¿A qué hora podrías pasar?",
           "interlocutorTranslation": "Agreed, if you come today we can do seventy euros. I live near Tribunal metro station. What time could you drop by?",
-          "learnerCue": "Di que puedes pasar sobre las seis de la tarde y pidele su direccion exacta o portal.",
+          "learnerCue": "Di que puedes pasar sobre las seis de la tarde y pídele su dirección exacta o portal.",
           "learnerCueEn": "Say you can drop by around 6:00 PM and ask for his exact address or door number.",
           "vocabularyHints": [
             "puedo pasar a las seis — I can drop by at six",
             "sobre las seis de la tarde — around six in the evening",
-            "cual es la direccion exacta? — what is the exact address?",
-            "el numero de calle o portal — the street number or door",
+            "¿cuál es la dirección exacta? — what is the exact address?",
+            "el número de calle o portal — the street number or door",
             "gracias y hasta luego — thanks and see you later"
           ],
           "validationCriteria": {
@@ -903,7 +903,7 @@
               "tarde",
               "puedo",
               "pasar",
-              "direccion",
+              "dirección",
               "calle",
               "portal",
               "gracias"
@@ -915,14 +915,14 @@
     {
       "id": "es-b1-wx01-viaje-grupo",
       "cefrLevel": "B1",
-      "title": "Organizacion de una escapada rural",
+      "title": "Organización de una escapada rural",
       "titleEn": "Planning a Rural Weekend Trip",
-      "situation": "Estas en un grupo de chat con tus amigos organizando una escapada de fin de semana a una casa rural en la sierra.",
+      "situation": "Estás en un grupo de chat con tus amigos organizando una escapada de fin de semana a una casa rural en la sierra.",
       "situationEn": "You are in a chat group with friends planning a weekend getaway to a country cottage in the mountains.",
       "roleplay": {
-        "interlocutorRole": "Andres (Amigo organizador)",
+        "interlocutorRole": "Andrés (Amigo organizador)",
         "interlocutorRoleEn": "Andres (Trip Organizer)",
-        "learnerRole": "Tu",
+        "learnerRole": "Tú",
         "learnerRoleEn": "You"
       },
       "targetCompetency": "I can contribute actively to group planning discussions, expressing preferences and justifying opinions in writing",
@@ -948,13 +948,13 @@
       "turns": [
         {
           "turnIndex": 1,
-          "interlocutorPrompt": "Buenas a todos! He mirado dos casas rurales: una grande con piscina que sale a 60 euros por persona, y otra mas modesta cerca del pueblo por 40 euros. Cual preferis?",
+          "interlocutorPrompt": "¡Buenas a todos! He mirado dos casas rurales: una grande con piscina que sale a 60 euros por persona, y otra más modesta cerca del pueblo por 40 euros. ¿Cuál preferís?",
           "interlocutorTranslation": "Hi all! I looked at two cottages: a big one with a pool at 60 euros each, and a more modest one close to the village for 40. Which do you prefer?",
-          "learnerCue": "Expresa tu preferencia por la opcion mas economica cerca del pueblo y justifica diciendo que asi podremos salir a cenar y hacer compras a pie.",
+          "learnerCue": "Expresa tu preferencia por la opción más económica cerca del pueblo y justifica diciendo que así podremos salir a cenar y hacer compras a pie.",
           "learnerCueEn": "Express preference for the more economical village option, justifying that this allows going out for dinner and shopping on foot.",
           "vocabularyHints": [
-            "yo prefiero la segunda opcion — I prefer the second option",
-            "sale mas economica y conveniente — it is more economical and convenient",
+            "yo prefiero la segunda opción — I prefer the second option",
+            "sale más económica y conveniente — it is more economical and convenient",
             "podemos ir caminando al pueblo — we can walk to town",
             "ahorramos dinero para la comida — we save money for food"
           ],
@@ -962,9 +962,9 @@
             "minWords": 5,
             "targetKeywords": [
               "prefiero",
-              "opcion",
+              "opción",
               "pueblo",
-              "economica",
+              "económica",
               "cenar",
               "compras",
               "caminando",
@@ -975,7 +975,7 @@
         },
         {
           "turnIndex": 2,
-          "interlocutorPrompt": "Muy buen argumento. Ademas para la fecha que vamos no hara tanto calor para piscina. En cuanto al transporte, quien dispone de coche para compartir plazas?",
+          "interlocutorPrompt": "Muy buen argumento. Además, para la fecha que vamos no hará tanto calor para piscina. En cuanto al transporte, ¿quién dispone de coche para compartir plazas?",
           "interlocutorTranslation": "Great point. Plus for that date it won't be warm enough for a pool anyway. Regarding transport, who has a car to share seats?",
           "learnerCue": "Indica si puedes llevar tu coche (o si necesitas que te lleven) y ofrece compartir los gastos de gasolina.",
           "learnerCueEn": "Indicate whether you can drive your car (or need a ride) and offer to split fuel expenses.",
@@ -1000,14 +1000,14 @@
         },
         {
           "turnIndex": 3,
-          "interlocutorPrompt": "Perfecto, con eso ya tenemos la logistica de coches resuelta. Reservo la casa del pueblo hoy mismo. Os parece si cada uno me pasa su fianza por Bizum esta tarde?",
+          "interlocutorPrompt": "Perfecto, con eso ya tenemos la logística de coches resuelta. Reservo la casa del pueblo hoy mismo. ¿Os parece si cada uno me pasa su fianza por Bizum esta tarde?",
           "interlocutorTranslation": "Perfect, that resolves car logistics. I will book the village house today. Sounds good if everyone sends their deposit via Bizum this afternoon?",
-          "learnerCue": "Confirma que le enviaras tu parte hoy mismo y agradécele por encargarse de toda la gestion.",
+          "learnerCue": "Confirma que le enviarás tu parte hoy mismo y agradécele por encargarse de toda la gestión.",
           "learnerCueEn": "Confirm you will send your share today and thank him for taking care of all the arrangements.",
           "vocabularyHints": [
             "cuenta con ello — count on it",
             "te hago el Bizum esta misma tarde — I will send the Bizum this afternoon",
-            "muchisimas gracias por organizarlo todo — thank you very much for organizing everything",
+            "muchísimas gracias por organizarlo todo — thank you very much for organizing everything",
             "va a ser un viaje genial — it is going to be a great trip"
           ],
           "validationCriteria": {
@@ -1015,12 +1015,12 @@
             "targetKeywords": [
               "bizum",
               "tarde",
-              "envio",
+              "envío",
               "parte",
               "fianza",
               "gracias",
               "organizar",
-              "gestion"
+              "gestión"
             ]
           }
         }
@@ -1029,14 +1029,14 @@
     {
       "id": "es-b1-wx02-atencion-cliente",
       "cefrLevel": "B1",
-      "title": "Reclamacion de entrega a domicilio",
+      "title": "Reclamación de entrega a domicilio",
       "titleEn": "Customer Service Delivery Claim",
-      "situation": "Hiciste un pedido por internet con envio urgente de 24 horas hace cuatro dias y todavia no lo has recibido. Escribes al chat de atencion al cliente.",
+      "situation": "Hiciste un pedido por internet con envío urgente de 24 horas hace cuatro días y todavía no lo has recibido. Escribes al chat de atención al cliente.",
       "situationEn": "You placed an online order with 24-hour express shipping four days ago and still have not received it. You write to customer service chat.",
       "roleplay": {
         "interlocutorRole": "Agente de soporte (Tienda Online)",
         "interlocutorRoleEn": "Support Agent (Online Store)",
-        "learnerRole": "Tu (Cliente)",
+        "learnerRole": "Tú (Cliente)",
         "learnerRoleEn": "You (Customer)"
       },
       "targetCompetency": "I can write formal and assertive complaints requesting explanations and solutions",
@@ -1060,52 +1060,52 @@
       "turns": [
         {
           "turnIndex": 1,
-          "interlocutorPrompt": "Buenas tardes, bienvenido al servicio de atencion al cliente. Mi nombre es Sergio. En que puedo ayudarle hoy?",
+          "interlocutorPrompt": "Buenas tardes, bienvenido al servicio de atención al cliente. Mi nombre es Sergio. ¿En qué puedo ayudarle hoy?",
           "interlocutorTranslation": "Good afternoon, welcome to customer support. My name is Sergio. How can I help you today?",
-          "learnerCue": "Expone tu queja educadamente pero con firmeza: pagaste envio urgente de 24 horas hace cuatro dias y el paquete aun no ha llegado.",
+          "learnerCue": "Expón tu queja educadamente pero con firmeza: pagaste envío urgente de 24 horas hace cuatro días y el paquete aún no ha llegado.",
           "learnerCueEn": "State your complaint politely but firmly: you paid for 24-hour express delivery four days ago and the parcel has not arrived.",
           "vocabularyHints": [
             "buenas tardes Sergio — good afternoon Sergio",
-            "le escribo para poner una reclamacion — I am writing to submit a complaint",
-            "pague por envio urgente de 24 horas — I paid for 24-hour express shipping",
-            "hace ya cuatro dias — four days ago already",
-            "todavia no he recibido mi pedido — I still have not received my order"
+            "le escribo para poner una reclamación — I am writing to submit a complaint",
+            "pagué por envío urgente de 24 horas — I paid for 24-hour express shipping",
+            "hace ya cuatro días — four days ago already",
+            "todavía no he recibido mi pedido — I still have not received my order"
           ],
           "validationCriteria": {
             "minWords": 5,
             "targetKeywords": [
               "pedido",
               "urgente",
-              "dias",
+              "días",
               "paquete",
               "recibido",
               "cuatro",
-              "reclamacion",
-              "envio",
+              "reclamación",
+              "envío",
               "horas"
             ]
           }
         },
         {
           "turnIndex": 2,
-          "interlocutorPrompt": "Lamento mucho la demora. Podria facilitarme su numero de pedido y confirmarme la direccion de entrega para consultar el estado en el sistema?",
+          "interlocutorPrompt": "Lamento mucho la demora. ¿Podría facilitarme su número de pedido y confirmarme la dirección de entrega para consultar el estado en el sistema?",
           "interlocutorTranslation": "I am very sorry for the delay. Could you provide your order number and confirm the delivery address to check the status in the system?",
-          "learnerCue": "Facilita un numero de pedido ficticio (ej. ES-9042) y una direccion (ej. Calle Mayor 14, 2o B) y pide una solucion inmediata.",
+          "learnerCue": "Facilita un número de pedido ficticio (ej. ES-9042) y una dirección (ej. Calle Mayor 14, 2o B) y pide una solución inmediata.",
           "learnerCueEn": "Provide a mock order number (e.g. ES-9042) and an address (e.g. Calle Mayor 14, 2o B) and ask for an immediate solution.",
           "vocabularyHints": [
-            "el numero de pedido es ES-9042 — the order number is ES-9042",
-            "la direccion es Calle Mayor 14 — the address is Calle Mayor 14",
-            "necesito una solucion rapida — I need a quick solution",
+            "el número de pedido es ES-9042 — the order number is ES-9042",
+            "la dirección es Calle Mayor 14 — the address is Calle Mayor 14",
+            "necesito una solución rápida — I need a quick solution",
             "es un regalo urgente — it is an urgent gift"
           ],
           "validationCriteria": {
             "minWords": 4,
             "targetKeywords": [
               "pedido",
-              "numero",
+              "número",
               "calle",
-              "direccion",
-              "solucion",
+              "dirección",
+              "solución",
               "urgente",
               "gracias"
             ]
@@ -1113,27 +1113,27 @@
         },
         {
           "turnIndex": 3,
-          "interlocutorPrompt": "Compruebo que hubo una incidencia con la agencia de transporte. El paquete se entregara manana antes de las 14:00 y le reembolsaremos los gastos de envio urgente. Esta de acuerdo con esta solucion?",
+          "interlocutorPrompt": "Compruebo que hubo una incidencia con la agencia de transporte. El paquete se entregará mañana antes de las 14:00 y le reembolsaremos los gastos de envío urgente. ¿Está de acuerdo con esta solución?",
           "interlocutorTranslation": "I see that there was an incident with the courier company. The parcel will be delivered tomorrow before 14:00 and we will refund your express shipping fee. Do you agree with this solution?",
-          "learnerCue": "Acepta la solucion propuesta, confirma el reembolso de los gastos de envio y pide que te manden la confirmacion por correo electronico.",
+          "learnerCue": "Acepta la solución propuesta, confirma el reembolso de los gastos de envío y pide que te manden la confirmación por correo electrónico.",
           "learnerCueEn": "Accept the proposed solution, confirm the shipping refund, and request that the confirmation be sent to your email.",
           "vocabularyHints": [
-            "estoy de acuerdo con la solucion — I agree with the solution",
+            "estoy de acuerdo con la solución — I agree with the solution",
             "le agradezco el reembolso — I appreciate the refund",
-            "por favor envienme la confirmacion por email — please send me confirmation by email",
-            "muchas gracias por su atencion — thank you very much for your assistance"
+            "por favor envíenme la confirmación por email — please send me confirmation by email",
+            "muchas gracias por su atención — thank you very much for your assistance"
           ],
           "validationCriteria": {
             "minWords": 5,
             "targetKeywords": [
               "acuerdo",
               "reembolso",
-              "solucion",
+              "solución",
               "correo",
               "email",
-              "confirmacion",
+              "confirmación",
               "gracias",
-              "manana"
+              "mañana"
             ]
           }
         }
@@ -1142,14 +1142,14 @@
     {
       "id": "es-b1-wx03-modificar-reserva",
       "cefrLevel": "B1",
-      "title": "Modificacion de reserva de restaurante",
+      "title": "Modificación de reserva de restaurante",
       "titleEn": "Restaurant Reservation Adjustment",
-      "situation": "Tienes una reserva para seis personas este sabado en un restaurante popular, pero dos amigos mas se unen y uno es celiaco.",
+      "situation": "Tienes una reserva para seis personas este sábado en un restaurante popular, pero dos amigos más se unen y uno es celiaco.",
       "situationEn": "You have a reservation for six people this Saturday at a popular restaurant, but two more friends joined and one has celiac disease.",
       "roleplay": {
         "interlocutorRole": "Restaurante El Olivo (Encargado)",
         "interlocutorRoleEn": "El Olivo Restaurant (Manager)",
-        "learnerRole": "Tu",
+        "learnerRole": "Tú",
         "learnerRoleEn": "You"
       },
       "targetCompetency": "I can negotiate special accommodations, dietary requirements, and group bookings in writing",
@@ -1173,13 +1173,13 @@
       "turns": [
         {
           "turnIndex": 1,
-          "interlocutorPrompt": "Hola! Le atendemos desde el Restaurante El Olivo. Nos escribia con relacion a su reserva para este sabado a las nueve?",
+          "interlocutorPrompt": "¡Hola! Le atendemos desde el Restaurante El Olivo. ¿Nos escribía con relación a su reserva para este sábado a las nueve?",
           "interlocutorTranslation": "Hello! You have reached Restaurant El Olivo. Were you messaging us regarding your booking for this Saturday at 9:00?",
           "learnerCue": "Confirma la reserva a tu nombre y pregunta si es posible ampliar la mesa de seis a ocho comensales.",
           "learnerCueEn": "Confirm the reservation under your name and ask if it is possible to expand the table from six to eight diners.",
           "vocabularyHints": [
-            "buenas tardes, si, la reserva esta a mi nombre — good afternoon, yes, the reservation is under my name",
-            "seria posible ampliar la mesa? — would it be possible to expand the table?",
+            "buenas tardes, sí, la reserva está a mi nombre — good afternoon, yes, the reservation is under my name",
+            "¿sería posible ampliar la mesa? — would it be possible to expand the table?",
             "ahora seremos ocho personas en lugar de seis — now we will be eight people instead of six",
             "a las nueve de la noche — at nine in the evening"
           ],
@@ -1193,21 +1193,21 @@
               "personas",
               "posible",
               "ampliar",
-              "sabado"
+              "sábado"
             ]
           }
         },
         {
           "turnIndex": 2,
-          "interlocutorPrompt": "El comedor interior esta completo a esa hora, pero podriamos ofrecerles una mesa grande de ocho en la terraza acristalada y climatizada. Le vendria bien?",
+          "interlocutorPrompt": "El comedor interior está completo a esa hora, pero podríamos ofrecerles una mesa grande de ocho en la terraza acristalada y climatizada. ¿Le vendría bien?",
           "interlocutorTranslation": "The indoor dining room is fully booked at that time, but we could offer an eight-person table on our heated enclosed terrace. Would that suit you?",
           "learnerCue": "Acepta la terraza y aclara que uno de los comensales es celiaco, preguntando si disponen de opciones sin gluten.",
           "learnerCueEn": "Accept the terrace and explain that one of the diners is celiac, asking if they have gluten-free options.",
           "vocabularyHints": [
-            "la terraza nos parece fantastica — the terrace sounds fantastic to us",
+            "la terraza nos parece fantástica — the terrace sounds fantastic to us",
             "uno de nuestros amigos es celiaco — one of our friends has celiac disease",
-            "disponen de carta sin gluten? — do you have a gluten-free menu?",
-            "es importante evitar la contaminacion cruzada — it is important to avoid cross-contamination"
+            "¿disponen de carta sin gluten? — do you have a gluten-free menu?",
+            "es importante evitar la contaminación cruzada — it is important to avoid cross-contamination"
           ],
           "validationCriteria": {
             "minWords": 4,
@@ -1225,26 +1225,26 @@
         },
         {
           "turnIndex": 3,
-          "interlocutorPrompt": "Por supuesto, nuestra cocina esta certificada para celiacos y tenemos pan y cerveza sin gluten. Queda actualizada su reserva: 8 personas en terraza a las 21:00.",
+          "interlocutorPrompt": "Por supuesto, nuestra cocina está certificada para celiacos y tenemos pan y cerveza sin gluten. Queda actualizada su reserva: 8 personas en terraza a las 21:00.",
           "interlocutorTranslation": "Certainly, our kitchen is gluten-free certified and we have gluten-free bread and beer. Your booking is updated: 8 people on terrace at 21:00.",
-          "learnerCue": "Agradece la atencion y confirma que alli estaran puntuales el sabado.",
+          "learnerCue": "Agradece la atención y confirma que allí estarán puntuales el sábado.",
           "learnerCueEn": "Thank them for the attention and confirm you will be there punctually on Saturday.",
           "vocabularyHints": [
-            "muchisimas gracias por su excelente atencion — thank you very much for your excellent service",
+            "muchísimas gracias por su excelente atención — thank you very much for your excellent service",
             "nos alegramos mucho — we are very glad",
-            "estaremos alli puntuales el sabado — we will be there punctually on Saturday",
+            "estaremos allí puntuales el sábado — we will be there punctually on Saturday",
             "hasta pronto — see you soon"
           ],
           "validationCriteria": {
             "minWords": 4,
             "targetKeywords": [
               "gracias",
-              "atencion",
-              "sabado",
+              "atención",
+              "sábado",
               "puntuales",
               "excelente",
               "pronto",
-              "alli"
+              "allí"
             ]
           }
         }
@@ -1255,12 +1255,12 @@
       "cefrLevel": "B1",
       "title": "Mensaje entre vecinos por obras",
       "titleEn": "Message Between Neighbors About Renovation",
-      "situation": "Vas a hacer unas pequenas obras de pintura y reparacion en tu bano la proxima semana y escribes al grupo de la comunidad de vecinos.",
+      "situation": "Vas a hacer unas pequeñas obras de pintura y reparación en tu baño la próxima semana y escribes al grupo de la comunidad de vecinos.",
       "situationEn": "You are going to do some minor painting and repairs in your bathroom next week and message the building community chat.",
       "roleplay": {
         "interlocutorRole": "Marcos (Presidente de la comunidad)",
         "interlocutorRoleEn": "Marcos (Building President)",
-        "learnerRole": "Tu (Vecino)",
+        "learnerRole": "Tú (Vecino)",
         "learnerRoleEn": "You (Neighbor)"
       },
       "targetCompetency": "I can write diplomatic messages to neighbors explaining home repairs and respecting community rules",
@@ -1285,16 +1285,16 @@
       "turns": [
         {
           "turnIndex": 1,
-          "interlocutorPrompt": "Hola a todos los vecinos. Recordamos que para cualquier obra ruidosa es obligatorio avisar con antelacion al presidente de la comunidad.",
+          "interlocutorPrompt": "Hola a todos los vecinos. Recordamos que para cualquier obra ruidosa es obligatorio avisar con antelación al presidente de la comunidad.",
           "interlocutorTranslation": "Hello to all neighbors. A reminder that for any noisy repair work it is mandatory to notify the community president in advance.",
-          "learnerCue": "Saluda al presidente y explica que haras obras menores en el bano el proximo martes y miercoles solo en horario de diez a catorce horas.",
+          "learnerCue": "Saluda al presidente y explica que harás obras menores en el baño el próximo martes y miércoles solo en horario de diez a catorce horas.",
           "learnerCueEn": "Greet the president and explain you will do minor bathroom repairs next Tuesday and Wednesday only between 10:00 and 14:00.",
           "vocabularyHints": [
             "estimado Marcos y vecinos — dear Marcos and neighbors",
-            "les escribo para avisar de unas pequenas obras — I am writing to advise of small repairs",
-            "en el bano de mi piso — in the bathroom of my flat",
-            "el proximo martes y miercoles — next Tuesday and Wednesday",
-            "unicamente en horario de diez a dos — only between ten and two"
+            "les escribo para avisar de unas pequeñas obras — I am writing to advise of small repairs",
+            "en el baño de mi piso — in the bathroom of my flat",
+            "el próximo martes y miércoles — next Tuesday and Wednesday",
+            "únicamente en horario de diez a dos — only between ten and two"
           ],
           "validationCriteria": {
             "minWords": 5,
@@ -1302,9 +1302,9 @@
               "estimado",
               "vecinos",
               "obras",
-              "bano",
+              "baño",
               "martes",
-              "miercoles",
+              "miércoles",
               "horario",
               "diez",
               "catorce",
@@ -1315,25 +1315,25 @@
         },
         {
           "turnIndex": 2,
-          "interlocutorPrompt": "Gracias por avisar con tiempo! Ese horario respeta perfectamente los estatutos de descanso del edificio. Habra mucho polvo o escombros en las zonas comunes?",
+          "interlocutorPrompt": "¡Gracias por avisar con tiempo! Ese horario respeta perfectamente los estatutos de descanso del edificio. ¿Habrá mucho polvo o escombros en las zonas comunes?",
           "interlocutorTranslation": "Thank you for notifying us in good time! That schedule fully respects the building rest statutes. Will there be much dust or debris in common areas?",
-          "learnerCue": "Aclara que los trabajadores protegeran el rellano con plasticos y limpiaran a fondo al terminar cada jornada.",
+          "learnerCue": "Aclara que los trabajadores protegerán el rellano con plásticos y limpiarán a fondo al terminar cada jornada.",
           "learnerCueEn": "Clarify that the workers will protect the hallway with plastic sheeting and clean thoroughly at the end of each day.",
           "vocabularyHints": [
             "los operarios van a proteger el suelo — the workers will protect the floor",
-            "con plasticos en el rellano — with plastic sheets on the landing",
-            "limpiaremos a fondo al final del dia — we will clean thoroughly at the end of the day",
-            "no habra suciedad en las zonas comunes — there won't be dirt in common areas"
+            "con plásticos en el rellano — with plastic sheets on the landing",
+            "limpiaremos a fondo al final del día — we will clean thoroughly at the end of the day",
+            "no habrá suciedad en las zonas comunes — there won't be dirt in common areas"
           ],
           "validationCriteria": {
             "minWords": 4,
             "targetKeywords": [
-              "plasticos",
+              "plásticos",
               "rellano",
               "limpiar",
               "comunes",
               "trabajadores",
-              "dia",
+              "día",
               "suelo",
               "zonas"
             ]
@@ -1341,13 +1341,13 @@
         },
         {
           "turnIndex": 3,
-          "interlocutorPrompt": "Estupendo, muchas gracias por su consideracion y civismo con los demas vecinos. Queda registrado el aviso sin problemas.",
+          "interlocutorPrompt": "Estupendo, muchas gracias por su consideración y civismo con los demás vecinos. Queda registrado el aviso sin problemas.",
           "interlocutorTranslation": "Wonderful, thank you very much for your consideration and civic spirit towards other neighbors. The notice is registered without issues.",
-          "learnerCue": "Agradece su colaboracion y ofrece tu contacto directo por si surge cualquier molestia imprevista.",
+          "learnerCue": "Agradece su colaboración y ofrece tu contacto directo por si surge cualquier molestia imprevista.",
           "learnerCueEn": "Thank him for his cooperation and offer your direct contact in case any unforeseen inconvenience arises.",
           "vocabularyHints": [
-            "muchas gracias por su comprension — thank you very much for your understanding",
-            "quedo a su disposicion — I remain at your disposal",
+            "muchas gracias por su comprensión — thank you very much for your understanding",
+            "quedo a su disposición — I remain at your disposal",
             "si surge cualquier problema pueden llamarme — if any problem arises you can call me",
             "un cordial saludo — warm regards"
           ],
@@ -1355,12 +1355,12 @@
             "minWords": 4,
             "targetKeywords": [
               "gracias",
-              "comprension",
-              "disposicion",
+              "comprensión",
+              "disposición",
               "contacto",
               "problema",
               "saludo",
-              "atencion"
+              "atención"
             ]
           }
         }
