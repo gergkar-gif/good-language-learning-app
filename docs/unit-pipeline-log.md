@@ -296,6 +296,10 @@ not verified:
 - Reader library: stories the manifest lists with no unit and not hidden are
   open to learners but read by no batch (ES B1: 29, with false labels and
   wrong plots). List them with `python scripts/reader_orphans.py <course> <level>` (2026-11-25) and read them before calling the level done.
+- Unused exercises (2026-12-04): `python scripts/check_unused_exercises.py <course> --level <level>`
+  lists items in exercise files that no lesson's `exerciseRefs` names, so no
+  learner sees them and no batch reads them (found: 251 across hu A1, es A2,
+  B1 and B2). Wire each in or delete it before calling the level done.
 - Not covered by any of this: speaking steps (microphone), spoken
   challenge answers, wrong-answer paths, and a native speaker's eye (the
   user spot-checks).
