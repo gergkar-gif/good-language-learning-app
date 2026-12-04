@@ -560,10 +560,6 @@ button.jbl:hover .jbig { text-decoration: underline; text-decoration-thickness: 
 .sw.on { background: var(--navy); }
 .sw.on i { transform: translateX(22px); background: var(--cream); }
 .seg.two { grid-template-columns: 1fr 1fr; max-width: 420px; }
-.gnote { display: grid; grid-template-columns: 12px 1fr auto; gap: 12px; align-items: center; margin: 24px 20px 0; padding: 14px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
-[data-layout="desktop"] .gnote { margin-left: 0; max-width: 34em; }
-.gm { width: 10px; height: 10px; background: var(--navy); display: block; }
-.gnote p { font-size: 1.05rem; line-height: 1.35; font-style: italic; }
 .ab { display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--hair); }
 .am { width: 52px; height: 52px; overflow: visible; display: block; }
 .am .n { fill: var(--navy); } .am .nl { fill: none; stroke: var(--navy); stroke-width: 1.6; } .am .o { fill: var(--muted); } .am .ol { fill: none; stroke: var(--muted); stroke-width: 2; }
@@ -602,3 +598,29 @@ button.jbl:hover .jbig { text-decoration: underline; text-decoration-thickness: 
 .dm { display: grid; grid-template-columns: 5.5em 1fr; gap: 14px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--hair); }
 .dt { display: grid; grid-template-columns: 52px 2.4em 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--hair); }
 .dt svg { width: 52px; height: 52px; display: block; overflow: visible; }
+
+/* ---- onboarding: the pencilled margin note (ROADMAP 161) ----
+   Parlour's own voice, never a teaching panel: no fill, no frame. The target
+   carries a small ochre disc ("new, waiting for you"); the note never covers
+   content. Docked by default; .is-margin (set by placeNotes) moves it into
+   the margin beside the column it annotates. */
+.mn-at { position: relative; }
+.mn-at::after { content: ""; position: absolute; top: -5px; right: -12px; width: 8px; height: 8px; border-radius: 50%; background: var(--ochre); pointer-events: none; animation: mnIn 200ms var(--ease) both; }
+.play.mn-at::after { top: 4px; right: 4px; width: 10px; height: 10px; }
+.mn { position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: 8px 1fr 32px; gap: 12px; align-items: center; padding: 12px 8px 12px 20px; background: var(--cream); border-top: 1px solid var(--hair); animation: mnIn 200ms var(--ease) both; }
+[data-layout="desktop"] .mn { padding-left: 0; }
+.page.x .mn { margin-top: 0; }
+.mn p, .inv p { font: italic 400 1.05rem/1.4 var(--serif); color: var(--muted); text-wrap: pretty; }
+.mn-d { width: 8px; height: 8px; border-radius: 50%; background: var(--ochre); align-self: start; margin-top: .55em; }
+.mn-x { width: 32px; height: 32px; display: grid; place-items: center; color: var(--muted); border-radius: 2px; }
+.mn-x svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.mn-x:hover { color: var(--navy); }
+.mn.is-margin { position: absolute; bottom: auto; width: 220px; padding: 0; border: 0; background: none; grid-template-columns: 1fr 24px; gap: 4px; align-items: start; }
+.mn.is-margin .mn-d { display: none; }
+.mn.is-margin .mn-x { width: 24px; height: 24px; margin-top: -2px; }
+@keyframes mnIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mn, .mn-at::after { animation: none; } }
+
+/* End-of-lesson invitation: the same disc and italic line, inline. */
+.inv { display: grid; grid-template-columns: 8px 1fr; gap: 12px; margin-top: 40px; max-width: 30em; }
+.inv p { color: var(--navy); font-size: 1.15rem; }

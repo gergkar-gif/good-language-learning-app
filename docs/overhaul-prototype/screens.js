@@ -645,9 +645,37 @@
   } };
 
   /* First-time note, support sheets, states, about */
-  S['home/note'] = { tab: 'home', label: 'First-time note on Home (margin note)', html: function () {
-    var note = '<div class="gnote"><span class="gm"></span><p class="serif">One recommendation, not five. It is whatever will help most today.</p><button class="linkbtn">Got it</button></div>';
-    return S.home.html().replace('<div class="tos">', note + '<div class="tos">');
+  /* ---------- onboarding: the pencilled margin note (ROADMAP 161) ----------
+     One note at a time. The target gets a small ochre disc (.mn-at); the note
+     itself is frameless serif italic. Wide screens: it sits in the margin
+     beside the column it annotates, level with the target. Otherwise it is
+     docked at the bottom on a cream strip and opens with the same disc.
+     placeNotes() picks the form from the space actually free. */
+  function mnote(target, col, text) {
+    return '<aside class="mn" role="note" data-for="' + target + '" data-col="' + col + '"><span class="mn-d" aria-hidden="true"></span><p>' + text + '</p><button class="mn-x" aria-label="Close note">' + XICON + '</button></aside>';
+  }
+  S['note/listen'] = { tab: 'lessons', x: 1, label: 'Note: first speaker (lesson)', html: function () {
+    return S['lesson/listen'].html().replace('class="play"', 'class="play mn-at"') +
+      mnote('.mn-at', '.xwrap', 'Tap to hear it read aloud.');
+  } };
+  S['note/word'] = { tab: 'library', label: 'Note: first reading passage', html: function () {
+    return '<div class="rbar"><i style="width:4%"></i><b style="left:4%"></b></div><a class="backl" href="#library" data-go="library" style="margin-top:18px">‹ Library</a>' +
+      '<div class="reader"><h1 class="serif" style="font-size:2.2rem;line-height:1.05;margin-top:22px;letter-spacing:-.02em">El tren de las ocho</h1>' +
+      '<div class="rhead"><span class="muted small">B1 · Part 3 · 4 min</span><span class="ract"><button class="sqb" aria-label="Save story">Save</button><button class="sqb" aria-label="Smaller text">A−</button><button class="sqb" aria-label="Larger text">A+</button></span></div>' +
+      '<p>Todas las mañanas, Marta baja a la <span class="w new mn-at">estación</span> de la esquina. Compra un café con <span class="w new">leche</span> y un pan <span class="w rev">tostado</span>, y espera junto a la ventana.</p>' +
+      '<p>Le gusta ver pasar a la gente antes de empezar el trabajo. El tren de las ocho siempre llega tarde, pero nadie se queja: es el único momento tranquilo del día.</p>' +
+      '<p>Hoy, sin embargo, el tren llega puntual. Marta deja el café a medias y corre hacia el andén.</p></div>' +
+      '<div class="pad" style="margin-top:34px"><p class="serif" style="font-size:1.25rem">Finished?</p><div class="actline"><button class="btn">Take the quiz</button><span class="rule"></span></div></div>' +
+      mnote('.mn-at', '.reader', 'Tap any word to see what it means.');
+  } };
+  S['note/decks'] = { tab: 'decks', label: 'Note: arriving in Decks', html: function () {
+    return S.decks.html().replace('<p class="muted small" style="margin-bottom:8px">All my words</p>', '<p class="muted small" style="margin-bottom:8px"><span class="mn-at">All my words</span></p>') +
+      mnote('.mn-at', '.allwords', 'Words from your lessons collect here. There’s no need to make cards yourself.');
+  } };
+  S['lesson/invite'] = { tab: 'lessons', label: 'Lesson complete: invitation (first lesson)', html: function () {
+    return S['lesson/done'].html().replace(/<div class="actline">[\s\S]*$/, '') +
+      '<div class="inv"><span class="mn-d" aria-hidden="true"></span><p>3 new words are in your deck, ready for a short review.</p></div>' +
+      '<div class="actline" style="gap:10px;flex-wrap:wrap"><button class="btn" data-go="lessons/path">Next lesson</button><button class="btn ghost" data-go="decks">See your deck</button></div></div>';
   } };
   S['sheet/bug'] = { tab: 'library', x: 1, label: 'Sheet: report a problem', html: function () {
     return '<div class="xwrap"><div class="dim"><div class="reader"><h1 class="serif" style="font-size:2rem;line-height:1.05;margin-top:40px;letter-spacing:-.02em">El tren de las ocho</h1><p>Todas las ma\u00f1anas, Marta baja a la estaci\u00f3n de la esquina.</p></div></div>' +
@@ -710,7 +738,7 @@
 
   
   /* ---------- shell ---------- */
-  var order = ['home', 'lessons', 'lessons/path', 'gallery', 'lesson', 'lesson/correct', 'lesson/wrong', 'lesson/done', 'library', 'library/saved', 'library/texts', 'library/editor', 'library/read', 'workshop', 'workshop/verb', 'workshop/drill', 'decks', 'decks/review', 'decks/answer', 'journey', 'journey/passport', 'journey/knowledge', 'journey/skills', 'journey/milestones', 'journey/account', 'welcome', 'welcome/variant', 'welcome/start', 'plan', 'test', 'test/writing', 'test/speaking', 'test/result', 'speaking', 'speaking/feedback', 'writing', 'writing/feedback', 'lesson/type', 'lesson/listen', 'lesson/dialogue', 'lesson/match', 'decks/empty', 'decks/caught-up', 'sheet/deck', 'sheet/streak', 'unit', 'wordbank', 'diag', 'diag/result', 'guide', 'guide/topic', 'guide/search', 'lexicon', 'decks/editor', 'decks/browse', 'test/part1', 'quiz', 'quiz/done', 'library/search', 'library/nomatch', 'hu/settings', 'hu/drill', 'hu/results', 'home/note', 'sheet/bug', 'sheet/sync', 'state/offline', 'state/error', 'about'];
+  var order = ['home', 'lessons', 'lessons/path', 'gallery', 'lesson', 'lesson/correct', 'lesson/wrong', 'lesson/done', 'library', 'library/saved', 'library/texts', 'library/editor', 'library/read', 'workshop', 'workshop/verb', 'workshop/drill', 'decks', 'decks/review', 'decks/answer', 'journey', 'journey/passport', 'journey/knowledge', 'journey/skills', 'journey/milestones', 'journey/account', 'welcome', 'welcome/variant', 'welcome/start', 'plan', 'test', 'test/writing', 'test/speaking', 'test/result', 'speaking', 'speaking/feedback', 'writing', 'writing/feedback', 'lesson/type', 'lesson/listen', 'lesson/dialogue', 'lesson/match', 'decks/empty', 'decks/caught-up', 'sheet/deck', 'sheet/streak', 'unit', 'wordbank', 'diag', 'diag/result', 'guide', 'guide/topic', 'guide/search', 'lexicon', 'decks/editor', 'decks/browse', 'test/part1', 'quiz', 'quiz/done', 'library/search', 'library/nomatch', 'hu/settings', 'hu/drill', 'hu/results', 'note/listen', 'note/word', 'note/decks', 'lesson/invite', 'sheet/bug', 'sheet/sync', 'state/offline', 'state/error', 'about'];
   $('screen').innerHTML = order.map(function (k) { return '<option value="' + k + '">' + S[k].label + '</option>'; }).join('');
 
   function renderNav(tab) {
@@ -725,9 +753,27 @@
     $('nav').style.display = (s.nonav || s.x) ? 'none' : '';
     var p = $('page'); p.className = 'page' + (s.x ? ' x' : ''); p.innerHTML = s.html();
     $('scroller').scrollTop = 0; $('screen').value = key;
+    placeNotes();
     if (location.hash !== '#' + key) history.replaceState(null, '', '#' + key);
   }
+  /* Margin when the column's right edge leaves room for the note; docked otherwise. */
+  var MN_W = 220, MN_GAP = 40;
+  function placeNotes() {
+    var page = $('page'), sc = $('scroller');
+    page.querySelectorAll('.mn').forEach(function (n) {
+      var t = page.querySelector(n.dataset.for), col = page.querySelector(n.dataset.col) || t;
+      if (!t) return;
+      var pr = page.getBoundingClientRect(), cr = col.getBoundingClientRect(), tr = t.getBoundingClientRect();
+      var left = cr.right - pr.left + MN_GAP;
+      var fits = document.documentElement.dataset.layout === 'desktop' && pr.left + left + MN_W + 24 <= sc.getBoundingClientRect().right;
+      n.classList.toggle('is-margin', fits);
+      n.style.left = fits ? left + 'px' : '';
+      n.style.top = fits ? (tr.top - pr.top - 2) + 'px' : '';
+    });
+  }
   document.addEventListener('click', function (e) {
+    var x = e.target.closest('.mn-x');
+    if (x) { var n = x.closest('.mn'); var at = $('page').querySelector(n.dataset.for); n.remove(); if (at) at.classList.remove('mn-at'); return; }
     var t = e.target.closest('[data-go]'); if (!t) return;
     e.preventDefault(); go(t.getAttribute('data-go'));
   });
@@ -738,8 +784,8 @@
     var w = window.innerWidth, l = mode === 'desktop' ? 'desktop' : mode === 'phone' ? 'phone' : (w >= 1024 ? 'desktop' : 'phone');
     root.dataset.layout = l; root.dataset.frame = (mode === 'phone' && w >= 500) ? '1' : '0';
   }
-  $('layout').addEventListener('click', function () { mode = mode === 'auto' ? 'phone' : mode === 'phone' ? 'desktop' : 'auto'; this.textContent = 'Layout: ' + mode; layout(); });
-  window.addEventListener('resize', layout);
+  $('layout').addEventListener('click', function () { mode = mode === 'auto' ? 'phone' : mode === 'phone' ? 'desktop' : 'auto'; this.textContent = 'Layout: ' + mode; layout(); placeNotes(); });
+  window.addEventListener('resize', function () { layout(); placeNotes(); });
   $('theme').addEventListener('click', function () { var d = root.getAttribute('data-theme') === 'dark'; if (d) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'dark'); this.textContent = d ? 'Dark' : 'Light'; });
   layout();
   go((location.hash || '#home').slice(1));
