@@ -651,8 +651,10 @@
      beside the column it annotates, level with the target. Otherwise it is
      docked at the bottom on a cream strip and opens with the same disc.
      placeNotes() picks the form from the space actually free. */
+  // The note's mark: a sun on a tilted teal horizon (Klutsis axis, Kandinsky disc).
+  var MN_G = '<svg class="mn-g" viewBox="0 0 56 32" aria-hidden="true"><circle class="mn-sun" cx="34" cy="15" r="10"/><path class="mn-ax" d="M2 27 54 13"/></svg>';
   function mnote(target, col, text) {
-    return '<aside class="mn" role="note" data-for="' + target + '" data-col="' + col + '"><span class="mn-d" aria-hidden="true"></span><p>' + text + '</p><button class="mn-x" aria-label="Close note">' + XICON + '</button></aside>';
+    return '<aside class="mn" role="note" data-for="' + target + '" data-col="' + col + '">' + MN_G + '<p>' + text + '</p><button class="mn-x" aria-label="Close note">' + XICON + '</button></aside>';
   }
   S['note/listen'] = { tab: 'lessons', x: 1, label: 'Note: first speaker (lesson)', html: function () {
     return S['lesson/listen'].html().replace('class="play"', 'class="play mn-at"') +
@@ -674,7 +676,7 @@
   } };
   S['lesson/invite'] = { tab: 'lessons', label: 'Lesson complete: invitation (first lesson)', html: function () {
     return S['lesson/done'].html().replace(/<div class="actline">[\s\S]*$/, '') +
-      '<div class="inv"><span class="mn-d" aria-hidden="true"></span><p>3 new words are in your deck, ready for a short review.</p></div>' +
+      '<div class="inv">' + MN_G + '<p>3 new words are in your deck, ready for a short review.</p></div>' +
       '<div class="actline" style="gap:10px;flex-wrap:wrap"><button class="btn" data-go="lessons/path">Next lesson</button><button class="btn ghost" data-go="decks">See your deck</button></div></div>';
   } };
   S['sheet/bug'] = { tab: 'library', x: 1, label: 'Sheet: report a problem', html: function () {
