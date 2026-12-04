@@ -220,7 +220,9 @@ function makeMockR2() {
     const tsReq = (token, ip) => tsWorker.fetch(makeReq('POST', 'https://bug.test/', {
         headers: { 'cf-connecting-ip': ip }, body: { title: 'T', body: 'B', turnstileToken: token }
     }), tsEnv);
-    assert.strictEqual((await tsReq(null, '203.0.113.20')).status, 403);
+    const tsMissing = await tsReq(null, '203.0.113.20');
+    assert.strictEqual(tsMissing.status, 403);
+    assert.match(await tsMissing.text(), /missing-token/);
     assert.strictEqual((await tsReq('bad', '203.0.113.21')).status, 403);
     assert.strictEqual((await tsReq('good', '203.0.113.22')).status, 200);
     assert.strictEqual(siteverifyCalls, 2);

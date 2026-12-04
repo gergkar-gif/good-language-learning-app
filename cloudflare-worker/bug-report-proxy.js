@@ -61,9 +61,13 @@ function checkRateLimit(ip, now) {
 // Turnstile bot check (same widget as sign-in, see docs/SERVICES.md).
 // Skipped entirely while TURNSTILE_SECRET_KEY isn't set, so deploying this
 // before the secret exists keeps reports working rather than refusing all.
+// Returns '' when the token passes, else a short reason: Cloudflare's own
+// error codes (e.g. invalid-input-secret = wrong secret on this worker,
+// invalid-input-response / timeout-or-duplicate = bad or reused token).
+// They name no user data, so the 403 body carries them for debugging.
 async function verifyTurnstile(token, ip, env) {
-    if (!env.TURNSTILE_SECRET_KEY) return true;
-    if (!token || typeof token !== 'string') return false;
+    if (!env.TURNSTILE_SECRET_KEY) return '';
+    if (!token || typeof token !== 'string') return 'missing-token';
     const form = 'secret=' + encodeURIComponent(env.TURNSTILE_SECRET_KEY) +
         '&response=' + encodeURIComponent(token) +
         (ip && ip !== 'unknown' ? '&remoteip=' + encodeURIComponent(ip) : '');
@@ -73,11 +77,13 @@ async function verifyTurnstile(token, ip, env) {
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: form
         });
-        if (!res.ok) return false;
+        if (!res.ok) return 'siteverify-http-' + res.status;
         const data = await res.json();
-        return Boolean(data.success);
+        if (data.success) return '';
+        const codes = Array.isArray(data['error-codes']) ? data['error-codes'].join(',') : '';
+        return codes || 'rejected';
     } catch {
-        return false;
+        return 'siteverify-unreachable';
     }
 }
 
@@ -142,8 +148,10 @@ export default {
             return new Response('Bad request', { status: 400, headers: cors });
         }
 
-        if (!(await verifyTurnstile(payload.turnstileToken, ip, env))) {
-            return new Response('Verification failed', { status: 403, headers: cors });
+        const turnstileProblem = await verifyTurnstile(payload.turnstileToken, ip, env);
+        if (turnstileProblem) {
+            console.log('Turnstile refused: ' + turnstileProblem);
+            return new Response('Verification failed: ' + turnstileProblem, { status: 403, headers: cors });
         }
 
         const title = typeof payload.title === 'string' ? payload.title.slice(0, 250) : '';

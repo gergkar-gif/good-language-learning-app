@@ -327,6 +327,7 @@ const Sync = (function () {
     let _turnstileWidgetId = null;
     let _turnstileResolve = null;
     let _turnstileReject = null;
+    let _turnstileUsed = false;
 
     function _loadTurnstileScript() {
         if (_turnstileLoadPromise) return _turnstileLoadPromise;
@@ -352,6 +353,11 @@ const Sync = (function () {
             _turnstileWidgetId = turnstile.render(host, {
                 sitekey: TURNSTILE_SITE_KEY,
                 size: 'invisible',
+                // Without this the widget starts a challenge as soon as it is
+                // rendered, and the execute() below then lands on a widget
+                // that is already running (Turnstile warns, and the token
+                // that comes back can fail siteverify).
+                execution: 'execute',
                 callback: token => { if (_turnstileResolve) _turnstileResolve(token); },
                 'error-callback': () => { if (_turnstileReject) _turnstileReject(new Error('Verification failed')); }
             });
@@ -362,7 +368,8 @@ const Sync = (function () {
             // A token is single-use, and an already-solved widget has to be
             // reset before it will mint another (a second sign-in request, or
             // a bug report after signing in).
-            try { turnstile.reset(_turnstileWidgetId); } catch {}
+            if (_turnstileUsed) { try { turnstile.reset(_turnstileWidgetId); } catch {} }
+            _turnstileUsed = true;
             turnstile.execute(_turnstileWidgetId);
         });
     }

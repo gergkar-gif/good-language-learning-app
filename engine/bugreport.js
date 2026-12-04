@@ -169,7 +169,11 @@ const BugReport = (function () {
                 turnstileToken: token
             })
         });
-        if (!res.ok) throw new Error('Worker responded ' + res.status);
+        if (!res.ok) {
+            let detail = '';
+            try { detail = (await res.text()).slice(0, 120); } catch {}
+            throw new Error(res.status + (detail ? ': ' + detail : ''));
+        }
     }
 
     // ----------------------------------------
@@ -243,7 +247,7 @@ const BugReport = (function () {
         } catch (err) {
             console.error('Bug report failed:', err);
             if (status) {
-                status.innerHTML = 'Could not send. <a href="' + esc(fallbackUrl(note)) +
+                status.innerHTML = 'Could not send (' + esc(err && err.message ? err.message : 'network error') + '). <a href="' + esc(fallbackUrl(note)) +
                     '" target="_blank" rel="noopener">Open on GitHub instead</a>';
             }
             if (actions) actions.style.display = '';
