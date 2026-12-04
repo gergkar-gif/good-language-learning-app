@@ -80,11 +80,23 @@ const GrammarRunner = (function () {
         return `<p class="gd-feedback" aria-live="polite"></p>`;
     }
 
-    function _setFeedback(ok, message) {
+    // answerIsTarget: the quoted answer in the message is target-language
+    // (a typed form, a built sentence), so it gets its own lang for screen
+    // readers even when it is a single word (WCAG 3.1.2).
+    function _setFeedback(ok, message, answerIsTarget) {
         const el = _container.querySelector('.gd-feedback');
         if (!el) return;
         el.textContent = message;
         el.className = 'gd-feedback ' + (ok ? 'gd-feedback-correct' : 'gd-feedback-wrong');
+        if (answerIsTarget && typeof Lang !== 'undefined' && Lang.markQuotedAnswer) Lang.markQuotedAnswer(el);
+    }
+
+    // A multiple-choice answer is target-language when its option button
+    // was marked so (Lang's guess on the options).
+    function _optionIsTarget(index) {
+        const btn = _container.querySelectorAll('.gd-option')[index];
+        const tag = btn && btn.getAttribute('lang');
+        return !!tag && tag !== 'en';
     }
 
     function _explanationHtml(explanation) {
@@ -202,7 +214,8 @@ const GrammarRunner = (function () {
             });
             const correctText = correctList.map(ci => pick.options[ci]).join(' / ');
             const userText = pick.options[picked] || '';
-            _setFeedback(ok, ok ? '✓ Correct!' : `✗ Not quite. The correct answer is: "${correctText}".`);
+            _setFeedback(ok, ok ? '✓ Correct!' : `✗ Not quite. The correct answer is: "${correctText}".`,
+                correctList.every(_optionIsTarget));
             if (ex.explanation) _container.insertAdjacentHTML('beforeend', _explanationHtml(ex.explanation));
             if (ex.moreInfo) _container.insertAdjacentHTML('beforeend', _moreInfoHtml(ex.moreInfo));
             _resolve(ok, { question: ex.question, correct: correctText, user: userText });
@@ -251,7 +264,7 @@ const GrammarRunner = (function () {
             });
             const correctText = correctList.map(ci => pick.options[ci]).join(' / ');
             const userText = pick.options[picked] || '';
-            _setFeedback(ok, ok ? '✓ Correct!' : `✗ Not quite. The correct answer is: "${correctText}".`);
+            _setFeedback(ok, ok ? '✓ Correct!' : `✗ Not quite. The correct answer is: "${correctText}".`, true);
             if (ex.explanation) _container.insertAdjacentHTML('beforeend', _explanationHtml(ex.explanation));
             if (ex.moreInfo) _container.insertAdjacentHTML('beforeend', _moreInfoHtml(ex.moreInfo));
             _resolve(ok, { question: 'Complete the dialogue', correct: correctText, user: userText });
@@ -336,7 +349,7 @@ const GrammarRunner = (function () {
             if (hintBtn) hintBtn.style.display = 'none';
             if (hintArea) hintArea.style.display = 'none';
             if (!ok) input.value = ex.answer;
-            _setFeedback(ok, ok ? '✓ Correct!' : `✗ The correct answer is "${ex.answer}".`);
+            _setFeedback(ok, ok ? '✓ Correct!' : `✗ The correct answer is "${ex.answer}".`, true);
             if (ex.explanation) _container.insertAdjacentHTML('beforeend', _explanationHtml(ex.explanation));
             if (ex.moreInfo) _container.insertAdjacentHTML('beforeend', _moreInfoHtml(ex.moreInfo));
             _resolve(ok, { question: ex.sentence, correct: ex.answer, user: userVal, usedHint });
@@ -363,7 +376,7 @@ const GrammarRunner = (function () {
             input.classList.toggle('gd-correct', ok);
             input.classList.toggle('gd-wrong', !ok);
             if (!ok) input.value = ex.solution;
-            _setFeedback(ok, ok ? '✓ Correct!' : `✗ The correct sentence was "${ex.solution}".`);
+            _setFeedback(ok, ok ? '✓ Correct!' : `✗ The correct sentence was "${ex.solution}".`, true);
             if (ex.explanation) _container.insertAdjacentHTML('beforeend', _explanationHtml(ex.explanation));
             if (ex.moreInfo) _container.insertAdjacentHTML('beforeend', _moreInfoHtml(ex.moreInfo));
             _resolve(ok, { question: ex.sentence, correct: ex.solution, user: userVal });
@@ -435,7 +448,7 @@ const GrammarRunner = (function () {
                     `<p class="gd-build-english">${_escapeHtml(ex.english)}</p>`);
             }
 
-            _setFeedback(ok, ok ? '✓ Correct!' : `✗ Not quite. The correct sentence was: "${correctSolution}".`);
+            _setFeedback(ok, ok ? '✓ Correct!' : `✗ Not quite. The correct sentence was: "${correctSolution}".`, true);
             _resolve(ok, { question: ex.english || 'Build the sentence', correct: correctSolution, user: sentence });
         });
     }

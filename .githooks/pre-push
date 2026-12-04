@@ -29,6 +29,15 @@ if git diff --name-only origin/master...HEAD 2>/dev/null | grep -qE '^(engine/(l
   done
 fi
 
+# Language-of-parts guess (WCAG 3.1.2).
+if git diff --name-only origin/master...HEAD 2>/dev/null | grep -qE '^(engine/lang\.js|tests/test-lang-guess\.js)'; then
+  echo "pre-push: running language-guess test..."
+  if ! node tests/test-lang-guess.js > /dev/null; then
+    echo "pre-push: push blocked. tests/test-lang-guess.js fails; run it for the details."
+    exit 1
+  fi
+fi
+
 # Placement (diagnostic) test: scoring, feedback and the engine.
 if git diff --name-only origin/master...HEAD 2>/dev/null | grep -qE '^(engine/diagnostic\.js|content/[^/]+/diagnostic-test\.json|tests/(drills/)?test-diagnostic)'; then
   echo "pre-push: running placement-test tests..."

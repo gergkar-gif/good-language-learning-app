@@ -2999,6 +2999,11 @@ function lessonCheckBlank() {
         input.classList.remove('wrong');
         input.classList.add('correct');
         setFeedback(false, 'The answer was "' + stepState.answer + '" — continue when you are ready.');
+        // The typed answer is target-language when its box is (WCAG 3.1.2).
+        const inputLang = input.getAttribute('lang');
+        if (inputLang && inputLang !== 'en' && typeof Lang !== 'undefined' && Lang.markQuotedAnswer) {
+            Lang.markQuotedAnswer(document.getElementById('step-feedback'));
+        }
     } else {
         if (diffContainer && diff) {
             const label = diff.onlyAccents ? 'Accents:' : 'Check:';

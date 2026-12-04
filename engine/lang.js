@@ -842,20 +842,199 @@ const Lang = (function () {
 
     migrateLegacyKeys();
 
-    // App-wide language-of-parts marking (WCAG 3.1.2). Elements with these
-    // classes hold target-language text wherever they appear (Library reader
-    // words, Decks word lists, Workshop speaking recaps, level tests); an
-    // observer marks them as they're added, so each renderer doesn't have
-    // to. Lessons do more (options, questions, italics) in
-    // markTargetLanguage() in engine/lessons.js.
     const TARGET_SELECTOR = '.lsn-es, .sp-es-text, .sp-es-lead, .sp-recap-es, .dk-word-es, ' +
-        '.dk-picker-result-es, .lt-vocab-es, .hce-fact-hu, .word';
+        '.dk-picker-result-es, .lt-vocab-es, .hce-fact-hu, .word, ' +
+        // ECL / DELE exam hub: its whole interface is in the target language.
+        '.cefr-exam-hub, ' +
+        // Grammar driller: the gapped sentence, the sentence to correct, the
+        // learner's answer box and the sentence being built.
+        '.gd-broken-sentence, .gd-input, .gd-build-target, ' +
+        // Cultural and CCSE exam hubs: the target-language row names (their
+        // English gloss is .hce-row-en).
+        '.hce-row-name, ' +
+        // Level tests: gapped sentences, gap inputs, reading passages and
+        // listening transcripts.
+        '.lt-sentence, .lt-input, .lt-gap-context, .lt-passage, .lt-turn-text';
+    // Text that may be either language (driller options and tiles, exam
+    // answer keys): marked only when guessLanguage() is sure.
+    const GUESS_SELECTOR = '.gd-option, .gd-tile, .gd-missed-correct, .gd-missed-answers, ' +
+        '.lt-opt-btn, .lt-choice-prompt, .lt-select, .cefr-opt-text, .grammar-opt-btn, .drill-opt-btn, .dkl-option, ' +
+        // Workshop cards (writing and listening tasks are titled in the
+        // target language, other cards in English) and verb-table pronouns.
+        '.wk-card-title, .wk-card-sub, .wk-pill, .vtable-label';
+    // English text that quotes target-language words or answers ("Which
+    // means «ház»?", 'The answer was "házban"'): quoted spans get their own
+    // lang when guessLanguage() says they are target-language.
+    const QUOTE_SELECTOR = '.lsn-question, .lsn-feedback, .lsn-explanation, .gd-question, ' +
+        '.gd-feedback, .gd-explanation, .lt-q-text, .lt-question';
+    const ENGLISH_HINT_SELECTOR = '.gd-blank-hint, .hce-row-en, .lsn-key-hint';
+
+    const EN_WORDS = new Set(('the of and to you it its it\'s with for this that was are were i i\'m ' +
+        'don\'t doesn\'t he she they we my your his her our their have has had will would what which ' +
+        'how why when where who word words means mean answer sentence because not can could do does ' +
+        'did at an by from or but if than then there here been being am').split(' '));
+    const TARGET_WORDS = {
+        hu: 'az és nem van egy hogy meg de ez mi ki vagy nincs már még csak itt ott vagyok vagy volt lesz ' +
+            'én te ő mi ti ők sem mert ha akkor mit hol hova honnan mikor miért nagyon',
+        es: 'el la los las de del que y en un una es son está están por con para se lo le mi yo tú tu su ' +
+            'al muy pero qué cómo dónde cuándo porque también hay',
+        fr: 'le la les des du une est sont et je tu il elle nous vous ils avec pour dans que qui pas',
+        it: 'il lo la gli le di del della che è sono e un una per con non anche',
+        pl: 'nie jest są się na w z że to do co jak ale czy',
+        cs: 'je jsou se na v z že to do co jak ale není',
+        sk: 'je sú sa na v z že to do čo ako ale nie'
+    };
+    // Words that are function words in both English and the course
+    // language ("he comido", "has visto"): evidence for neither side.
+    const NEUTRAL_WORDS = { es: ['he', 'has', 'me', 'no'], fr: ['on', 'a'], it: ['a', 'come'] };
+    const _targetWordSets = {};
+    function _targetWords(base) {
+        if (!_targetWordSets[base]) _targetWordSets[base] = new Set((TARGET_WORDS[base] || '').split(' ').filter(Boolean));
+        return _targetWordSets[base];
+    }
+
+    // 'target', 'en' or '' (unsure). Target-language evidence: letters with
+    // diacritics, ¿ ¡ « », and common function words of the course
+    // language; English evidence: common English function words. Only one
+    // side may have evidence: mixed or no evidence returns ''. A
+    // single bare word ("casa", "dog") is left unsure on purpose: a wrong
+    // lang is worse than none.
+    function guessLanguage(text, targetCode) {
+        const t = String(text || '').trim().toLowerCase();
+        if (!t) return '';
+        const base = String(targetCode || current).split('-')[0];
+        const tw = _targetWords(base);
+        const words = t.match(/[a-zÀ-ɏ']+/g) || [];
+        let target = /[À-ɏ¿¡]/.test(t) ? 1 : 0;
+        let en = 0;
+        const neutral = NEUTRAL_WORDS[base] || [];
+        for (const w of words) {
+            if (neutral.includes(w)) continue;
+            if (tw.has(w)) target++;
+            else if (EN_WORDS.has(w)) en++;
+        }
+        if (target && !en) return 'target';
+        if (en && !target) return 'en';
+        return '';
+    }
+
+    // Quoted spans: «…», “…”, ‘…’, "…", and '…' when the quote marks sit
+    // at word edges (so "Bartleby's" is not a quote). No lookbehind: older
+    // Safari can't parse it, and a syntax error here would stop the app.
+    const QUOTE_RE = /«([^»]+)»|“([^”]+)”|‘([^’]+)’|"([^"]+)"|(^|[\s(:[])'([^']+)'(?=[\s.,;:!?)\]]|$)/g;
+    function _quoteSegments(text) {
+        const segs = [];
+        QUOTE_RE.lastIndex = 0;
+        let m;
+        while ((m = QUOTE_RE.exec(text))) {
+            const inner = m[1] || m[2] || m[3] || m[4] || m[6];
+            if (!inner) continue;
+            const lead = m[6] ? (m[5] || '').length + 1 : 1;
+            const start = m.index + lead;
+            segs.push({ start, end: start + inner.length, inner });
+        }
+        return segs;
+    }
+    function _stripQuotes(text) {
+        let out = ''; let last = 0;
+        for (const sg of _quoteSegments(text)) { out += text.slice(last, sg.start); last = sg.end; }
+        return out + text.slice(last);
+    }
+
+    // Gives each quoted span the language it is in when that differs from
+    // the text around it: a Hungarian word quoted in an English question,
+    // or an English phrase quoted in a Hungarian one. force: the caller
+    // knows the quotes hold a target-language answer, so an unsure guess
+    // (a bare word) counts as target too; clear English is never marked
+    // target.
+    function _markQuotes(el, tag, force) {
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) {
+            const n = walker.currentNode;
+            if (n.parentElement && n.parentElement.closest('[data-lang-quote]')) continue;
+            if (_quoteSegments(n.textContent).length) nodes.push(n);
+        }
+        for (const n of nodes) {
+            const text = n.textContent;
+            const around = n.parentElement && n.parentElement.closest('[lang]');
+            const aroundLang = around ? around.getAttribute('lang') : 'en';
+            const frag = document.createDocumentFragment();
+            let last = 0; let changed = false;
+            for (const sg of _quoteSegments(text)) {
+                let g = guessLanguage(sg.inner);
+                if (!g && force) g = 'target';
+                const want = g === 'target' ? tag : g === 'en' ? 'en' : '';
+                if (!want || want === aroundLang) continue;
+                frag.appendChild(document.createTextNode(text.slice(last, sg.start)));
+                const span = document.createElement('span');
+                span.setAttribute('lang', want);
+                span.setAttribute('data-lang-quote', '');
+                span.textContent = sg.inner;
+                frag.appendChild(span);
+                last = sg.end;
+                changed = true;
+            }
+            if (!changed) continue;
+            frag.appendChild(document.createTextNode(text.slice(last)));
+            n.parentNode.replaceChild(frag, n);
+        }
+    }
+
+    // For feedback that quotes an answer the caller knows is target-language
+    // ('The answer was "házban"'): marks the quoted part even when it is a
+    // bare word guessLanguage() can't place.
+    function markQuotedAnswer(el) {
+        if (el && el.nodeType === 1) _markQuotes(el, htmlLang(), true);
+    }
+
     function markTargetIn(root) {
+        if (!root) return;
+        // Text set with textContent arrives as a text node: look at its element.
+        if (root.nodeType === 3) root = root.parentElement;
         if (!root || root.nodeType !== 1) return;
         const tag = htmlLang();
         const mark = el => { if (!el.hasAttribute('lang')) el.setAttribute('lang', tag); };
-        if (root.matches && root.matches(TARGET_SELECTOR)) mark(root);
-        root.querySelectorAll(TARGET_SELECTOR).forEach(mark);
+        const all = sel => {
+            const list = [...root.querySelectorAll(sel)];
+            if (root.matches && root.matches(sel)) list.unshift(root);
+            return list;
+        };
+        all(ENGLISH_HINT_SELECTOR).forEach(el => { if (!el.hasAttribute('lang')) el.setAttribute('lang', 'en'); });
+        all(TARGET_SELECTOR).forEach(mark);
+        // A driller question holding a gap is the target sentence itself.
+        all('.gd-question').forEach(el => { if (el.querySelector('.gd-blank')) mark(el); });
+        // Each option is guessed on its own; one the guess can't place (a
+        // bare form like "házban" without accents) follows its siblings when
+        // they agree: target only if some sibling is target and none English.
+        const guessed = all(GUESS_SELECTOR).filter(el => !el.hasAttribute('lang') || el.hasAttribute('data-lang-guess'))
+            .map(el => ({ el, g: guessLanguage(el.textContent) }));
+        const groupOf = new Map();
+        guessed.forEach(({ el, g }) => {
+            const p = el.parentElement;
+            const k = groupOf.get(p) || { target: 0, en: 0 };
+            if (g === 'target') k.target++; else if (g === 'en') k.en++;
+            groupOf.set(p, k);
+        });
+        guessed.forEach(({ el, g }) => {
+            const k = groupOf.get(el.parentElement);
+            const v = g || (k.target && !k.en ? 'target' : '');
+            if (v === 'target') { el.setAttribute('lang', tag); el.setAttribute('data-lang-guess', ''); }
+            else if (v === 'en' && el.closest('[lang]') && el.closest('[lang]').getAttribute('lang') !== 'en') {
+                el.setAttribute('lang', 'en'); el.setAttribute('data-lang-guess', '');
+            }
+        });
+        // Questions are written in English or, at higher levels, in the
+        // target language: guessed with their quotes left out.
+        all('.lsn-question, .gd-question, .lt-q-text').forEach(el => {
+            if (el.hasAttribute('lang')) return;
+            if (guessLanguage(_stripQuotes(el.textContent)) === 'target') el.setAttribute('lang', tag);
+        });
+        all(QUOTE_SELECTOR).forEach(el => _markQuotes(el, tag));
+        // A quote-bearing element may be an ancestor of the node that changed
+        // (feedback text replaced inside .gd-feedback).
+        const host = root.closest && root.closest(QUOTE_SELECTOR);
+        if (host && host !== root) _markQuotes(host, tag);
     }
     if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined') {
         const start = () => {
@@ -868,10 +1047,20 @@ const Lang = (function () {
         else document.addEventListener('DOMContentLoaded', start);
     }
 
+    // App-wide language-of-parts marking (WCAG 3.1.2). TARGET_SELECTOR
+    // classes always hold target-language text (Library reader words, Decks
+    // word lists, Workshop speaking recaps, exam hubs); GUESS_SELECTOR and
+    // QUOTE_SELECTOR text is marked only where guessLanguage() is sure. An
+    // observer marks them as they're added, so each renderer doesn't have
+    // to. Lessons do more (options, questions, italics) in
+    // markTargetLanguage() in engine/lessons.js.
+
     return {
         code,
         htmlLang,
         markTargetIn,
+        markQuotedAnswer,
+        guessLanguage,
         current: code,
         defaultCode,
         name,
