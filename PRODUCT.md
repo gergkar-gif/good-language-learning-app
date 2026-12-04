@@ -44,4 +44,4 @@ Real curriculum and exercise content in `content/`; ROADMAP.md and ACHIEVED.md; 
 5. Reuse external resources (dictionaries, conjugations, frequency lists) rather than reinvent them.
 
 ## Accessibility & Inclusion
-WCAG 2.2 AA (decided by the user 2026-12-03, before the public launch; ROADMAP 157). Audit with axe (`scripts/a11y_audit.js`) plus keyboard and screen-reader spot checks. Target-language text must carry a `lang` attribute (open, ROADMAP 157).
+Built towards WCAG 2.2 AA; automated checks pass, screen reader not yet tested. That is the claim at launch (user, 2026-12-04; it replaced "WCAG 2.2 AA, audited" of 2026-12-03, ROADMAP 157). Keep new screens passing axe (`scripts/a11y_audit.js`, `scripts/a11y_audit_screens.js`) and keyboard use, and keep target-language text tagged with `lang` (fixed classes and `Lang.guessLanguage()` in `engine/lang.js`). Don't claim AA conformance until a screen-reader pass has been done.
