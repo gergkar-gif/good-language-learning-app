@@ -9837,5 +9837,120 @@
 .soc-friend-row:first-child { border-top: 0; }
 .soc-friend-id { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
+.lt-featured-shelf {
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.lt-featured-kicker {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-text);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.lt-featured-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.lt-featured-title {
+  margin: 0 0 4px 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--text);
+}
+.lt-featured-author {
+  font-weight: 400;
+  font-size: 0.9em;
+  color: var(--muted);
+}
+.lt-featured-blurb {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.lt-featured-cta {
+  flex: 0 0 auto;
+}
+
+.story-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.reader-tapped-btn {
+  font-weight: 600;
+  color: var(--accent-text);
+}
+.wp-tapped-sheet {
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+.wp-tapped-list {
+  overflow-y: auto;
+  margin: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.wp-tapped-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.wp-tapped-main { min-width: 0; flex: 1 1 auto; }
+.wp-tapped-word { font-weight: 600; color: var(--text); font-size: 15px; }
+.wp-tapped-pos { font-weight: 400; font-size: 12px; color: var(--muted); }
+.wp-tapped-gloss { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.wp-tapped-actions { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+
+.library-search-extra { margin: 12px 0 18px; }
+.lib-search-mytexts .lt-list { margin-top: 8px; }
+.lib-search-mytext-hit {
+  width: 100%;
+  border-bottom: 1px solid var(--border);
+}
+
+.lt-vocab-filter {
+  margin-bottom: 10px;
+}
+.lt-vocab-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.lt-vocab-tab {
+  padding: 5px 10px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+.lt-vocab-tab.active {
+  border-color: var(--primary);
+  color: var(--text);
+  font-weight: 600;
+}
+.lt-vocab-more {
+  margin-top: 8px;
+}
+.lt-vocab-empty {
+  font-size: 13px;
+  margin: 8px 0;
+}
+
 
 

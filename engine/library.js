@@ -446,6 +446,32 @@ const Library = (function () {
         });
     }
 
+    function searchMyTexts(qNorm) {
+        if (!qNorm) return [];
+        const norm = (typeof Reader !== 'undefined' && typeof Reader._normSearch === 'function')
+            ? Reader._normSearch
+            : (s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+        return listMyTexts().filter(t => {
+            if (norm(t.title).includes(qNorm)) return true;
+            if (t.author && norm(t.author).includes(qNorm)) return true;
+            if (t.analysis && t.analysis.level && norm(t.analysis.level) === qNorm) return true;
+            if (Array.isArray(t.chapters) && t.chapters.some(c => norm(c.title).includes(qNorm))) return true;
+            return false;
+        });
+    }
+
+    function openFromSearch(id) {
+        activeSection = 'mytexts';
+        document.querySelectorAll('#lib-subnav [data-lib-tab]').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-lib-tab') === 'mytexts');
+        });
+        Object.keys(PANES).forEach(key => {
+            const el = document.getElementById(PANES[key]);
+            if (el) el.classList.toggle('hidden', key !== 'mytexts');
+        });
+        openMyTextOrChapters(id);
+    }
+
     function getMyText(id) {
         return myTexts.find(t => t.id === id);
     }
@@ -1192,6 +1218,13 @@ const Library = (function () {
         if (ext === 'doc') {
             throw new Error('Legacy binary .doc files are not supported. Please save as .docx, .epub, or .txt.');
         }
+        const mime = (file.type || '').toLowerCase();
+        const isPlainText = ext === 'txt' || ext === 'md' || ext === 'markdown' ||
+            (!name.includes('.') && (mime === 'text/plain' || mime === 'text/markdown'));
+        if (!isPlainText) {
+            const label = ext ? '.' + ext : 'this';
+            throw new Error(`Unsupported file format (${label}). Please import an .epub, .docx, .txt, or .md file.`);
+        }
         // Plain text / Markdown (.txt, .md)
         const text = await file.text();
         const chapters = buildChaptersFromText(text, baseName);
@@ -1221,6 +1254,7 @@ const Library = (function () {
             analysis: null,
             fileLabel: ''
         };
+        if (typeof pushNavState === 'function') pushNavState('library-sub');
         if (typeof Lexicon !== 'undefined') Lexicon.load();
         renderMyTextsPane();
     }
@@ -1229,6 +1263,7 @@ const Library = (function () {
         const t = getMyText(id);
         if (!t) return;
         activeBookId = null;
+        if (typeof pushNavState === 'function') pushNavState('library-sub');
         if (typeof Lexicon !== 'undefined') Lexicon.load();
         const chapters = await resolveBookChapters(t);
         const payload = await loadBookPayload(t.id);
@@ -1250,6 +1285,7 @@ const Library = (function () {
             analysis: fullAnalysis,
             fileLabel: isMultiFile ? `${chapters.length} chapters (${(t.analysis && t.analysis.totalWords || 0).toLocaleString()} words)` : ''
         };
+        resetVocabPanelState(fullAnalysis);
         renderMyTextsPane();
     }
 
@@ -1288,6 +1324,7 @@ const Library = (function () {
 
             const combinedText = draftPlainText(textDraft);
             textDraft.analysis = analyseText(combinedText);
+            resetVocabPanelState(textDraft.analysis);
             textDraft.fileLabel = `${file.name} · ${parsed.chapters.length} ${parsed.chapters.length === 1 ? 'part' : 'chapters'} (${textDraft.analysis.totalWords.toLocaleString()} words)`;
             if (parsed.chapters.length === 1 && combinedText.length <= INLINE_TEXT_MAX_CHARS) {
                 textDraft.text = combinedText;
@@ -1321,6 +1358,7 @@ const Library = (function () {
             textDraft.chapters = buildChaptersFromText(textDraft.text, textDraft.title);
         }
         textDraft.analysis = analyseText(draftPlainText(textDraft));
+        resetVocabPanelState(textDraft.analysis);
         renderMyTextsPane();
     }
 
@@ -1438,16 +1476,73 @@ const Library = (function () {
     // ----------------------------------------
     // MY TEXTS — vocabulary selection ("Add selected words to deck")
     // ----------------------------------------
+    const VOCAB_PAGE_SIZE = 50;
+    let vocabPanelState = { tab: 'new', query: '', limit: VOCAB_PAGE_SIZE, selected: new Set() };
+
+    function resetVocabPanelState(a) {
+        const lemmas = (a && Array.isArray(a.lemmas)) ? a.lemmas : [];
+        const hasNew = lemmas.some(l => l.isNew);
+        const hasDue = lemmas.some(l => l.due);
+        const hasInDecks = lemmas.some(l => l.inDeck);
+        const defaultTab = hasNew ? 'new' : (hasDue ? 'due' : (hasInDecks ? 'inDecks' : 'familiar'));
+        vocabPanelState = { tab: defaultTab, query: '', limit: VOCAB_PAGE_SIZE, selected: new Set() };
+    }
+
+    function _vocabBuckets(lemmas) {
+        return [
+            { key: 'new', label: 'New', items: lemmas.filter(l => l.isNew) },
+            { key: 'due', label: 'Due', items: lemmas.filter(l => l.due) },
+            { key: 'inDecks', label: 'In decks', items: lemmas.filter(l => l.inDeck) },
+            { key: 'familiar', label: 'Familiar', items: lemmas.filter(l => l.familiar) }
+        ];
+    }
+
+    function _renderVocabListInner(a) {
+        const lemmas = (a && Array.isArray(a.lemmas)) ? a.lemmas : [];
+        const buckets = _vocabBuckets(lemmas);
+        const active = buckets.find(b => b.key === vocabPanelState.tab) || buckets[0];
+        const q = (vocabPanelState.query || '').trim().toLowerCase();
+        const filtered = q
+            ? active.items.filter(item =>
+                (item.lemma || '').toLowerCase().includes(q) ||
+                (item.translation || '').toLowerCase().includes(q))
+            : active.items;
+        const visible = filtered.slice(0, vocabPanelState.limit);
+        const remaining = filtered.length - visible.length;
+
+        const tabsHtml = '<div class="lt-vocab-tabs" role="tablist">' +
+            buckets.map(b =>
+                `<button type="button" class="lt-vocab-tab${b.key === active.key ? ' active' : ''}" role="tab" aria-selected="${b.key === active.key}" data-vocab-tab="${b.key}">${esc(b.label)} (${b.items.length})</button>`
+            ).join('') +
+        '</div>';
+
+        const listHtml = visible.length
+            ? `<ul class="lt-vocab-list">${visible.map(item => {
+                const checked = vocabPanelState.selected.has(item.lemma) ? ' checked' : '';
+                return `
+                    <li>
+                        <label class="lt-vocab-item">
+                            <input type="checkbox" data-vocab-lemma="${esc(item.lemma)}"
+                                data-vocab-en="${esc(item.translation || '')}"
+                                data-vocab-pos="${esc(item.pos || '')}"${checked}>
+                            <span class="lt-vocab-es">${esc(withArticle(item.lemma))}</span>
+                            <span class="lt-vocab-en">${esc(item.translation || '—')}</span>
+                        </label>
+                    </li>
+                `;
+            }).join('')}</ul>`
+            : `<p class="text-muted lt-vocab-empty">No words in this category${q ? ' matching "' + esc(q) + '"' : ''}.</p>`;
+
+        const moreHtml = remaining > 0
+            ? `<button type="button" class="lt-card-action lt-vocab-more" data-vocab-more="1">Show more (${remaining} remaining)</button>`
+            : '';
+
+        return tabsHtml + listHtml + moreHtml;
+    }
+
     function vocabPanelHtml(a) {
         const lemmas = (a && Array.isArray(a.lemmas)) ? a.lemmas : [];
         if (!lemmas.length) return '';
-
-        const groups = [
-            { key: 'familiar', label: 'Familiar', items: lemmas.filter(l => l.familiar) },
-            { key: 'new', label: 'New', items: lemmas.filter(l => l.isNew) },
-            { key: 'inDecks', label: 'In decks', items: lemmas.filter(l => l.inDeck) },
-            { key: 'due', label: 'Due for review', items: lemmas.filter(l => l.due) }
-        ];
 
         return `
             <div class="dk-group lt-vocab-group">
@@ -1459,26 +1554,11 @@ const Library = (function () {
                     <span class="dk-group-arrow" id="dk-group-arrow-lt-vocab" aria-hidden="true">▶</span>
                 </button>
                 <div class="dk-group-body hidden" id="dk-group-body-lt-vocab">
-                    ${groups.map(g => !g.items.length ? '' : `
-                        <div class="lt-vocab-category">
-                            <p class="lt-vocab-category-title">${esc(g.label)} (${g.items.length})</p>
-                            <ul class="lt-vocab-list">
-                                ${g.items.map(item => `
-                                    <li>
-                                        <label class="lt-vocab-item">
-                                            <input type="checkbox" data-vocab-lemma="${esc(item.lemma)}"
-                                                data-vocab-en="${esc(item.translation || '')}"
-                                                data-vocab-pos="${esc(item.pos || '')}">
-                                            <span class="lt-vocab-es">${esc(withArticle(item.lemma))}</span>
-                                            <span class="lt-vocab-en">${esc(item.translation || '—')}</span>
-                                        </label>
-                                    </li>
-                                `).join('')}
-                            </ul>
-                        </div>
-                    `).join('')}
+                    <input type="search" id="lt-vocab-filter" class="dk-editor-input lt-vocab-filter"
+                        placeholder="Filter words…" value="${esc(vocabPanelState.query || '')}" aria-label="Filter vocabulary">
+                    <div id="lt-vocab-dynamic">${_renderVocabListInner(a)}</div>
                     <div class="lt-vocab-actions">
-                        <button class="dk-secondary" data-vocab-add-selected="1">Add selected words to deck</button>
+                        <button class="dk-secondary" data-vocab-add-selected="1">Add selected words to deck${vocabPanelState.selected.size ? ' (' + vocabPanelState.selected.size + ')' : ''}</button>
                     </div>
                 </div>
             </div>
@@ -1486,17 +1566,37 @@ const Library = (function () {
     }
 
     function addSelectedVocabToDeck(host) {
-        const checked = Array.from(host.querySelectorAll('[data-vocab-lemma]:checked'));
-        if (!checked.length) {
+        const byLemma = new Map();
+        const lemmas = (textDraft && textDraft.analysis && Array.isArray(textDraft.analysis.lemmas))
+            ? textDraft.analysis.lemmas : [];
+        const lemmaIndex = new Map(lemmas.map(l => [l.lemma, l]));
+
+        vocabPanelState.selected.forEach(lemma => {
+            const found = lemmaIndex.get(lemma);
+            if (found) {
+                byLemma.set(lemma, { lemma: found.lemma, translation: found.translation || '', pos: found.pos || '' });
+            }
+        });
+        // Also pick up any directly checked DOM checkboxes (e.g. in tests)
+        if (host && typeof host.querySelectorAll === 'function') {
+            Array.from(host.querySelectorAll('[data-vocab-lemma]:checked')).forEach(el => {
+                const lemma = el.getAttribute('data-vocab-lemma');
+                if (lemma && !byLemma.has(lemma)) {
+                    byLemma.set(lemma, {
+                        lemma: lemma,
+                        translation: el.getAttribute('data-vocab-en') || '',
+                        pos: el.getAttribute('data-vocab-pos') || ''
+                    });
+                }
+            });
+        }
+
+        const items = Array.from(byLemma.values());
+        if (!items.length) {
             if (typeof UI !== 'undefined' && UI.toast) UI.toast('Check a word first.', 'warning');
             else alert('Check a word first.');
             return;
         }
-        const items = checked.map(el => ({
-            lemma: el.getAttribute('data-vocab-lemma'),
-            translation: el.getAttribute('data-vocab-en'),
-            pos: el.getAttribute('data-vocab-pos')
-        }));
         if (typeof Decks !== 'undefined') Decks.openBulkAddPicker(items);
     }
 
@@ -1565,6 +1665,15 @@ const Library = (function () {
                 t.progress.readChapters = t.progress.readChapters
                     .filter(idx => idx !== chIdx)
                     .map(idx => (idx > chIdx ? idx - 1 : idx));
+            }
+            if (t.progress.chapterPositions && typeof t.progress.chapterPositions === 'object') {
+                const nextPos = {};
+                Object.keys(t.progress.chapterPositions).forEach(k => {
+                    const idx = parseInt(k, 10);
+                    if (isNaN(idx) || idx === chIdx) return;
+                    nextPos[idx > chIdx ? idx - 1 : idx] = t.progress.chapterPositions[k];
+                });
+                t.progress.chapterPositions = nextPos;
             }
             if (typeof t.progress.chapterIndex === 'number') {
                 if (chIdx < t.progress.chapterIndex) {
@@ -1693,7 +1802,7 @@ const Library = (function () {
                     <span class="lt-card-title">${esc(t.title)}${t.author ? ` <span class="lt-card-author">by ${esc(t.author)}</span>` : ''}</span>
                     <span class="lt-card-meta">${esc(meta)}</span>
                     <span class="lt-card-badges">
-                        ${a ? `<span class="lt-card-coverage">${a.familiarPercent}% familiar</span>` : ''}
+                        ${a ? `<span class="lt-card-coverage" data-mytext-familiar-for="${esc(t.id)}">${a.familiarPercent}% familiar</span>` : ''}
                         ${progBadge}
                     </span>
                 </button>
@@ -1745,15 +1854,15 @@ const Library = (function () {
                 <button class="btn-primary" data-text-add="1">+ Add text or book</button>
             </div>
             ${uninstalledFeatured.length ? `
-                <div class="lt-featured-shelf" style="margin-bottom: 24px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface);">
-                    <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 600; margin-bottom: 6px;">Featured Starter Classic</div>
+                <div class="lt-featured-shelf">
+                    <div class="lt-featured-kicker">Featured Starter Classic</div>
                     ${uninstalledFeatured.map(b => `
-                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+                        <div class="lt-featured-row">
                             <div>
-                                <h4 style="margin: 0 0 4px 0; font-family: var(--font-display); font-size: 1.15rem; color: var(--text);">${esc(b.title)} <span style="font-weight: normal; font-size: 0.9em; color: var(--muted);">by ${esc(b.author)} (${b.year})</span></h4>
-                                <p style="margin: 0; font-size: 13px; color: var(--muted); line-height: 1.4;">${esc(b.blurb)}</p>
+                                <h4 class="lt-featured-title">${esc(b.title)} <span class="lt-featured-author">by ${esc(b.author)} (${b.year})</span></h4>
+                                <p class="lt-featured-blurb">${esc(b.blurb)}</p>
                             </div>
-                            <button type="button" class="btn-primary" data-load-starter="${esc(b.id)}" style="flex: 0 0 auto;">Add to My Texts</button>
+                            <button type="button" class="btn-primary lt-featured-cta" data-load-starter="${esc(b.id)}">Add to My Texts</button>
                         </div>
                     `).join('')}
                 </div>
@@ -1795,7 +1904,7 @@ const Library = (function () {
                 <h3 class="story-title">${esc(t.title)}</h3>
                 ${t.author ? `<p class="lt-book-author">by ${esc(t.author)}</p>` : ''}
                 <p class="lt-book-meta">
-                    ${a ? `${esc(a.level || 'Unassessed')} · ${chs.length} chapters · ${a.totalWords.toLocaleString()} words · ${a.familiarPercent}% familiar` : `${chs.length} chapters`}
+                    ${a ? `${esc(a.level || 'Unassessed')} · ${chs.length} chapters · ${a.totalWords.toLocaleString()} words · <span data-mytext-familiar-for="${esc(t.id)}">${a.familiarPercent}% familiar</span>` : `${chs.length} chapters`}
                     · ${readSet.size} / ${chs.length} read
                 </p>
                 <div class="lt-book-cta">
@@ -1838,10 +1947,54 @@ const Library = (function () {
         const chCount = (Array.isArray(t.chapters) && t.chapters.length) ? t.chapters.length : 1;
         if (chCount > 1) {
             activeBookId = id;
+            if (typeof pushNavState === 'function') pushNavState('library-sub');
             renderMyTextsPane();
             window.scrollTo(0, 0);
         } else {
             openMyText(id, 0);
+        }
+    }
+
+    async function refreshMyTextsFamiliarity(host) {
+        if (!host || typeof host.querySelectorAll !== 'function') return;
+        const slots = Array.from(host.querySelectorAll('[data-mytext-familiar-for]'));
+        if (!slots.length) return;
+
+        const familiarSet = new Set();
+        if (typeof srsDeck !== 'undefined' && Array.isArray(srsDeck)) {
+            srsDeck.forEach(c => {
+                if ((c.reviews || 0) >= 1) {
+                    const lemma = (typeof Lang !== 'undefined' && Lang.targetLemma) ? Lang.targetLemma(c) : c.spanish;
+                    if (lemma) familiarSet.add(String(lemma).toLowerCase());
+                }
+            });
+        }
+        if (typeof knownWords !== 'undefined' && Array.isArray(knownWords)) {
+            knownWords.forEach(w => {
+                const lemma = (typeof Lang !== 'undefined' && Lang.targetLemma) ? Lang.targetLemma(w) : w.spanish;
+                if (lemma) familiarSet.add(String(lemma).toLowerCase());
+            });
+        }
+
+        for (const el of slots) {
+            const id = el.getAttribute('data-mytext-familiar-for');
+            if (!id) continue;
+            try {
+                const payload = await loadBookPayload(id);
+                if (!payload || !Array.isArray(payload.lemmas) || !payload.lemmas.length) continue;
+                let count = 0;
+                for (let i = 0; i < payload.lemmas.length; i++) {
+                    const l = payload.lemmas[i];
+                    const lemma = (typeof l === 'string' ? l : (l && l.lemma)) || '';
+                    if (lemma && (familiarSet.has(lemma.toLowerCase()) || (typeof isKnown === 'function' && isKnown(lemma)))) {
+                        count++;
+                    }
+                }
+                const pct = Math.round((count / payload.lemmas.length) * 100);
+                if (el.isConnected !== false) el.textContent = pct + '% familiar';
+                const t = getMyText(id);
+                if (t && t.analysis) t.analysis.familiarPercent = pct;
+            } catch (e) {}
         }
     }
 
@@ -1862,6 +2015,7 @@ const Library = (function () {
             host.innerHTML = myTextsIndexHtml();
         }
         wireMyTextsPane(host);
+        if (!textDraft) refreshMyTextsFamiliarity(host);
     }
 
     async function installStarterBook(starterId, btnEl) {
@@ -1872,23 +2026,27 @@ const Library = (function () {
             btnEl.textContent = 'Installing…';
         }
         try {
+            if (typeof Lexicon !== 'undefined' && !Lexicon.isLoaded()) {
+                try { await Lexicon.load(); } catch (e) {}
+            }
             const resp = await fetch(book.epubUrl);
             if (!resp.ok) throw new Error('Could not fetch book EPUB asset');
             const buf = await resp.arrayBuffer();
             const parsed = await parseEpub(buf, book.title);
-            
-            const totalWords = parsed.chapters.reduce((sum, c) => sum + (c.wordCount || 0), 0);
-            const estMin = Math.max(1, Math.round(totalWords / READING_WPM));
             const chaptersMeta = compactChaptersMeta(parsed.chapters);
-            
+            const combinedText = parsed.chapters.map(c => (c.paragraphs || []).join('\n\n')).join('\n\n');
+            const fullAnalysis = analyseText(combinedText);
+            const summaryAnalysis = compactAnalysis(fullAnalysis);
+            if (!summaryAnalysis.level) summaryAnalysis.level = 'C1';
+
             const id = genTextId();
             const now = new Date().toISOString();
-            
+
             await saveBookPayload(id, {
                 chapters: parsed.chapters,
-                lemmas: null
+                lemmas: fullAnalysis.lemmas || []
             });
-            
+
             const entry = {
                 id: id,
                 title: book.title,
@@ -1897,15 +2055,7 @@ const Library = (function () {
                 chapters: chaptersMeta,
                 created: now,
                 modified: now,
-                analysis: {
-                    totalWords: totalWords,
-                    uniqueLemmas: 0,
-                    familiar: 0,
-                    notYetLearned: 0,
-                    familiarPercent: 0,
-                    estimatedMinutes: estMin,
-                    level: 'C1'
-                },
+                analysis: summaryAnalysis,
                 progress: { chapterIndex: 0, pct: 0, paraIndex: 0, readChapters: [], at: 0 }
             };
             
@@ -2027,6 +2177,52 @@ const Library = (function () {
         host.querySelectorAll('[data-vocab-add-selected]').forEach(el => {
             el.onclick = function () { addSelectedVocabToDeck(host); };
         });
+
+        const vocabDynamic = document.getElementById('lt-vocab-dynamic');
+        const refreshVocabDynamic = () => {
+            if (!vocabDynamic || !textDraft || !textDraft.analysis) return;
+            vocabDynamic.innerHTML = _renderVocabListInner(textDraft.analysis);
+            const addBtn = host.querySelector('[data-vocab-add-selected]');
+            if (addBtn) {
+                addBtn.textContent = 'Add selected words to deck' + (vocabPanelState.selected.size ? ' (' + vocabPanelState.selected.size + ')' : '');
+            }
+        };
+        if (vocabDynamic) {
+            vocabDynamic.onclick = e => {
+                const tabBtn = e.target.closest('[data-vocab-tab]');
+                if (tabBtn) {
+                    vocabPanelState.tab = tabBtn.getAttribute('data-vocab-tab');
+                    vocabPanelState.limit = VOCAB_PAGE_SIZE;
+                    refreshVocabDynamic();
+                    return;
+                }
+                const moreBtn = e.target.closest('[data-vocab-more]');
+                if (moreBtn) {
+                    vocabPanelState.limit += VOCAB_PAGE_SIZE;
+                    refreshVocabDynamic();
+                }
+            };
+            vocabDynamic.onchange = e => {
+                const cb = e.target.closest('[data-vocab-lemma]');
+                if (!cb) return;
+                const lemma = cb.getAttribute('data-vocab-lemma');
+                if (!lemma) return;
+                if (cb.checked) vocabPanelState.selected.add(lemma);
+                else vocabPanelState.selected.delete(lemma);
+                const addBtn = host.querySelector('[data-vocab-add-selected]');
+                if (addBtn) {
+                    addBtn.textContent = 'Add selected words to deck' + (vocabPanelState.selected.size ? ' (' + vocabPanelState.selected.size + ')' : '');
+                }
+            };
+        }
+        const vocabFilter = document.getElementById('lt-vocab-filter');
+        if (vocabFilter) {
+            vocabFilter.oninput = e => {
+                vocabPanelState.query = e.target.value || '';
+                vocabPanelState.limit = VOCAB_PAGE_SIZE;
+                refreshVocabDynamic();
+            };
+        }
     }
 
     // ----------------------------------------
@@ -2075,11 +2271,17 @@ const Library = (function () {
                 saveTimer = setTimeout(() => {
                     const t = getMyText(textId);
                     if (!t) return;
-                    if (!t.progress) t.progress = { chapterIndex: 0, pct: 0, paraIndex: 0, readChapters: [], at: 0 };
+                    if (!t.progress) t.progress = { chapterIndex: 0, pct: 0, paraIndex: 0, readChapters: [], chapterPositions: {}, at: 0 };
+                    if (!t.progress.chapterPositions || typeof t.progress.chapterPositions !== 'object') {
+                        t.progress.chapterPositions = {};
+                    }
+                    const roundedPct = Math.min(99, Math.round(pct));
+                    const nowTs = Date.now();
                     t.progress.chapterIndex = chapterIndex;
-                    t.progress.pct = Math.min(99, Math.round(pct));
+                    t.progress.pct = roundedPct;
                     t.progress.paraIndex = currentParaIdx;
-                    t.progress.at = Date.now();
+                    t.progress.at = nowTs;
+                    t.progress.chapterPositions[chapterIndex] = { pct: roundedPct, paraIndex: currentParaIdx, at: nowTs };
                     saveMyTexts();
                 }, 350);
             }
@@ -2095,13 +2297,25 @@ const Library = (function () {
         onScroll();
     }
 
+    function _chapterPosFor(t, chapterIndex) {
+        if (!t || !t.progress) return null;
+        if (t.progress.chapterPositions && t.progress.chapterPositions[chapterIndex]) {
+            return t.progress.chapterPositions[chapterIndex];
+        }
+        if (t.progress.chapterIndex === chapterIndex) {
+            return { pct: t.progress.pct || 0, paraIndex: t.progress.paraIndex || 0 };
+        }
+        return null;
+    }
+
     function restoreMyTextPosition(t, chapterIndex) {
-        if (!t || !t.progress || t.progress.chapterIndex !== chapterIndex) {
+        const pos = _chapterPosFor(t, chapterIndex);
+        if (!pos) {
             window.scrollTo(0, 0);
             return;
         }
-        const savedPct = t.progress.pct || 0;
-        const savedPara = t.progress.paraIndex || 0;
+        const savedPct = pos.pct || 0;
+        const savedPara = pos.paraIndex || 0;
         if (savedPct < 3 && savedPara <= 0) {
             window.scrollTo(0, 0);
             return;
@@ -2157,15 +2371,30 @@ const Library = (function () {
         const chapterIndex = Math.min(totalCh - 1, Math.max(0, requestedChapterIdx !== undefined ? requestedChapterIdx : defaultCh));
         const chapter = chapters[chapterIndex];
         activeReading = { id: t.id, chapterIndex: chapterIndex };
+        if (typeof Reader !== 'undefined' && typeof Reader.resetSessionTappedWords === 'function') {
+            Reader.resetSessionTappedWords();
+        }
+        if (typeof pushNavState === 'function') pushNavState('reader');
 
-        // Record which chapter the user has open if switching chapters
+        // Record which chapter the user has open while preserving per-chapter scroll positions
         if (!t.progress) {
-            t.progress = { chapterIndex: chapterIndex, pct: 0, paraIndex: 0, readChapters: [], at: Date.now() };
+            t.progress = { chapterIndex: chapterIndex, pct: 0, paraIndex: 0, readChapters: [], chapterPositions: {}, at: Date.now() };
             saveMyTexts();
         } else if (t.progress.chapterIndex !== chapterIndex) {
+            if (!t.progress.chapterPositions || typeof t.progress.chapterPositions !== 'object') {
+                t.progress.chapterPositions = {};
+            }
+            if ((t.progress.pct || 0) > 0 || (t.progress.paraIndex || 0) > 0) {
+                t.progress.chapterPositions[t.progress.chapterIndex] = {
+                    pct: t.progress.pct || 0,
+                    paraIndex: t.progress.paraIndex || 0,
+                    at: t.progress.at || Date.now()
+                };
+            }
+            const restored = t.progress.chapterPositions[chapterIndex];
             t.progress.chapterIndex = chapterIndex;
-            t.progress.pct = 0;
-            t.progress.paraIndex = 0;
+            t.progress.pct = restored ? (restored.pct || 0) : 0;
+            t.progress.paraIndex = restored ? (restored.paraIndex || 0) : 0;
             t.progress.at = Date.now();
             saveMyTexts();
         }
@@ -2230,9 +2459,14 @@ const Library = (function () {
             headerTitlesHtml = '<h3 class="story-title' + (isBookFormat ? ' lt-chapter-heading' : '') + '">' + Reader.makeClickable(mainChapterTitle) + '</h3>';
         }
 
+        const tappedBtnHtml = (typeof Reader !== 'undefined' && typeof Reader.tappedWordsButtonHtml === 'function')
+            ? Reader.tappedWordsButtonHtml() : '';
         let html = '<div class="story-bar">' +
             '<button type="button" class="story-action" data-mytext-back="1">' + backLabel + '</button>' +
-            chapterSelectHtml +
+            '<div class="story-bar-actions">' +
+                tappedBtnHtml +
+                chapterSelectHtml +
+            '</div>' +
         '</div>' +
         '<div class="story-header' + (isBookFormat ? ' lt-book-chapter-header' : '') + '">' +
             '<div class="story-header-left">' +
@@ -2298,24 +2532,25 @@ const Library = (function () {
         '</div>';
 
         // Floating Substack-like audio player at the bottom of the reader
-        const playIconHtml = (typeof Art !== 'undefined' && Art.icon) ? Art.icon('play') : '▶';
-        html += '<div class="story-substack-player" id="story-substack-player" role="region" aria-label="Story narration">' +
-            '<button type="button" class="ssp-play-btn" id="story-audio-play-btn" aria-label="Play story">' +
-                '<span class="ssp-icon">' + playIconHtml + '</span>' +
-            '</button>' +
-            '<div class="ssp-track">' +
+        if (typeof Reader !== 'undefined' && typeof Reader.buildAudioPlayerHtml === 'function') {
+            html += Reader.buildAudioPlayerHtml(playableParagraphs.length);
+        } else {
+            const playIconHtml = (typeof Art !== 'undefined' && Art.icon) ? Art.icon('play') : '▶';
+            html += '<div class="story-substack-player" id="story-substack-player" role="region" aria-label="Audio Narration Player">' +
+                '<button type="button" class="ssp-play-btn" id="story-audio-play-btn" aria-label="Play reading">' + playIconHtml + '</button>' +
+                '<div class="ssp-info">' +
+                    '<div class="ssp-speaker" id="ssp-speaker-tag">Ready to read</div>' +
+                    '<div class="ssp-slider-wrap">' +
+                        '<input type="range" class="ssp-slider" id="story-audio-slider" min="0" max="100" value="0" step="1" aria-label="Paragraph progress">' +
+                    '</div>' +
+                '</div>' +
                 '<div class="ssp-meta">' +
-                    '<span class="ssp-label">Listen along</span>' +
-                    '<span class="ssp-speaker-tag hidden" id="ssp-speaker-tag"></span>' +
+                    '<span class="ssp-time-cur" id="story-audio-time-cur">1/' + Math.max(1, playableParagraphs.length) + '</span>' +
+                    '<span class="ssp-time-rem" id="story-audio-time-rem"></span>' +
                 '</div>' +
-                '<div class="ssp-scrubber-row">' +
-                    '<span class="ssp-time" id="story-audio-time-cur">0:00</span>' +
-                    '<input type="range" class="ssp-slider" id="story-audio-slider" min="0" max="100" value="0" aria-label="Narration position">' +
-                    '<span class="ssp-time" id="story-audio-time-rem">-0:00</span>' +
-                '</div>' +
-            '</div>' +
-            '<button type="button" class="ssp-speed-btn" id="story-audio-speed-btn" title="Playback speed">1×</button>' +
-        '</div>';
+                '<button type="button" class="ssp-speed-btn" id="story-audio-speed-btn" aria-label="Playback speed" title="Playback speed">1.0×</button>' +
+            '</div>';
+        }
 
         container.innerHTML = html;
 
@@ -2325,6 +2560,11 @@ const Library = (function () {
                 if (isMulti) activeBookId = t.id;
                 closeMyText();
             };
+        }
+
+        const tappedBtn = document.getElementById('reader-tapped-words-btn');
+        if (tappedBtn && typeof Reader !== 'undefined' && typeof Reader.openTappedWordsDrawer === 'function') {
+            tappedBtn.onclick = () => Reader.openTappedWordsDrawer();
         }
 
         const chSelect = document.getElementById('lt-reader-chapter-select');
@@ -2394,16 +2634,20 @@ const Library = (function () {
     function markChapterComplete(t, completedIdx, nextIdx) {
         if (!t) return;
         if (!t.progress) {
-            t.progress = { chapterIndex: 0, pct: 0, paraIndex: 0, readChapters: [], at: Date.now() };
+            t.progress = { chapterIndex: 0, pct: 0, paraIndex: 0, readChapters: [], chapterPositions: {}, at: Date.now() };
         }
         if (!Array.isArray(t.progress.readChapters)) t.progress.readChapters = [];
+        if (t.progress.chapterPositions && typeof t.progress.chapterPositions === 'object') {
+            delete t.progress.chapterPositions[completedIdx];
+        }
         const firstTime = !t.progress.readChapters.includes(completedIdx);
         if (firstTime) t.progress.readChapters.push(completedIdx);
 
         if (nextIdx !== null && nextIdx !== undefined) {
+            const nextPos = t.progress.chapterPositions && t.progress.chapterPositions[nextIdx];
             t.progress.chapterIndex = nextIdx;
-            t.progress.pct = 0;
-            t.progress.paraIndex = 0;
+            t.progress.pct = nextPos ? (nextPos.pct || 0) : 0;
+            t.progress.paraIndex = nextPos ? (nextPos.paraIndex || 0) : 0;
         } else {
             t.progress.pct = 0;
             t.progress.paraIndex = 0;
@@ -2475,6 +2719,44 @@ const Library = (function () {
         if (content) content.classList.remove('hidden');
     }
 
+    function isReading() {
+        return !!activeReading;
+    }
+
+    function handleBack() {
+        if (activeReading) {
+            closeMyText();
+            return true;
+        }
+        if (activeSection === 'mytexts') {
+            if (textDraft) {
+                closeTextEditor();
+                return true;
+            }
+            if (activeBookId) {
+                activeBookId = null;
+                renderMyTextsPane();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function refreshActiveSection() {
+        if (activeReading || (typeof Reader !== 'undefined' && Reader.currentStoryId)) return;
+        if (activeSection === 'parlour' && typeof Reader !== 'undefined') {
+            const el = document.getElementById('reader-library');
+            if (el) {
+                if (Reader.stories && Reader.stories.length) Reader.buildLibraryUI(el);
+                else Reader.renderLibrary();
+            }
+        } else if (activeSection === 'saved') {
+            renderSavedList();
+        } else if (activeSection === 'mytexts' && !textDraft) {
+            renderMyTextsPane();
+        }
+    }
+
     function returnFromReading() {
         showSection(activeSection);
     }
@@ -2482,6 +2764,31 @@ const Library = (function () {
     // ----------------------------------------
     // INIT & CLOUD SYNC RELOAD
     // ----------------------------------------
+    function handleLanguageChanged() {
+        if (activeReading) {
+            if (typeof StoryAudioPlayer !== 'undefined' && StoryAudioPlayer.teardown) {
+                StoryAudioPlayer.teardown();
+            }
+            if (window._storyScrollListener && typeof window.removeEventListener === 'function') {
+                window.removeEventListener('scroll', window._storyScrollListener);
+                window._storyScrollListener = null;
+            }
+            activeReading = null;
+            const container = document.getElementById('reader-content');
+            if (container) {
+                container.innerHTML = '';
+                container.classList.add('hidden');
+            }
+        }
+        activeBookId = null;
+        textDraft = null;
+        loadSaved();
+        loadMyTexts(true);
+        const readerTab = document.getElementById('reader');
+        if (readerTab && !readerTab.classList.contains('hidden')) {
+            showSection(activeSection);
+        }
+    }
     function reloadFromStorage() {
         loadSaved();
         loadMyTexts(true);
@@ -2530,6 +2837,9 @@ const Library = (function () {
                 syncPendingBooks();
             });
         }
+        if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+            document.addEventListener('language-changed', handleLanguageChanged);
+        }
 
         setTimeout(() => {
             syncPendingBooks();
@@ -2551,6 +2861,12 @@ const Library = (function () {
         analyseText,
         openMyText,
         openMyTextOrChapters,
+        openFromSearch,
+        searchMyTexts,
+        closeMyText,
+        isReading,
+        handleBack,
+        refreshActiveSection,
         buildChaptersFromText,
         parseDocumentFile,
         reloadFromStorage,

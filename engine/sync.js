@@ -54,7 +54,7 @@ const Sync = (function () {
     // shouldn't silently change on restore.
     const COURSE_KEYS = [
         'progress', 'srsDeck', 'knownWords', 'srsResetLog', 'recycleSchedule', 'testResults',
-        'readStories', 'storyProgress', 'savedReadings', 'myTexts', 'myTextsResetLog', 'myDecks',
+        'readStories', 'storyProgress', 'storyComprehension', 'savedReadings', 'myTexts', 'myTextsResetLog', 'myDecks',
         'verbSpeedScores', 'unitPracticeDismissed', 'miniGameDismissed',
         'milestonesSeen', 'lastActivity', 'productionEvidence', 'assessmentHistory',
         'wordLookups', 'recommendationOutcomes', 'electiveResolvedAt', 'listeningLog',
@@ -1352,6 +1352,27 @@ const Sync = (function () {
         return JSON.stringify({ date: l.date, done: Array.from(new Set(l.done.concat(c.done))) });
     }
 
+    function mergeStoryComprehension(localRaw, cloudRaw) {
+        const lObj = safeJsonParse(localRaw, {});
+        const cObj = safeJsonParse(cloudRaw, {});
+        const merged = Object.assign({}, cObj);
+        Object.keys(lObj || {}).forEach(id => {
+            const l = lObj[id];
+            const c = merged[id];
+            if (!l || !l.total) return;
+            if (!c || !c.total) {
+                merged[id] = l;
+                return;
+            }
+            const lRatio = (l.correct || 0) / l.total;
+            const cRatio = (c.correct || 0) / c.total;
+            if (lRatio > cRatio || (lRatio === cRatio && String(l.takenAt || '') >= String(c.takenAt || ''))) {
+                merged[id] = l;
+            }
+        });
+        return JSON.stringify(merged);
+    }
+
     function mergeField(name, localRaw, cloudRaw, resetLog, textResetLog) {
         if (localRaw) localRaw = _repairArrayLike(localRaw);
         if (cloudRaw) cloudRaw = _repairArrayLike(cloudRaw);
@@ -1372,6 +1393,9 @@ const Sync = (function () {
         if (name === 'spanishApp_xp') return mergeXP(localRaw, cloudRaw);
         if (name === 'readStories' || name === 'savedReadings' || name === 'myDecks') {
             return mergeArrayById(localRaw, cloudRaw);
+        }
+        if (name === 'storyComprehension') {
+            return mergeStoryComprehension(localRaw, cloudRaw);
         }
         if (name.startsWith('drillHistory:')) {
             return mergeArrayById(localRaw, cloudRaw);

@@ -57,8 +57,12 @@ function teardownTab(tabId) {
         Workshop.close();
     } else if (tabId === 'lesson-screen' && typeof teardownLesson === 'function') {
         teardownLesson();
-    } else if (tabId === 'reader' && typeof Reader !== 'undefined' && Reader.currentStoryId) {
-        Reader.closeStory();
+    } else if (tabId === 'reader') {
+        if (typeof Library !== 'undefined' && typeof Library.isReading === 'function' && Library.isReading()) {
+            Library.closeMyText();
+        } else if (typeof Reader !== 'undefined' && Reader.currentStoryId) {
+            Reader.closeStory();
+        }
     } else if (tabId === 'study-plan-screen' && typeof StudyPlanRunner !== 'undefined') {
         StudyPlanRunner.teardown();
     } else if (tabId === 'leveltest') {
@@ -144,10 +148,18 @@ function _handleAppBack() {
 
     const readerTab = document.getElementById('reader');
     const readerContent = document.getElementById('reader-content');
-    if (_isElementVisible(readerTab) && typeof Reader !== 'undefined' &&
-        (Reader.currentStoryId || _isElementVisible(readerContent))) {
-        if (typeof Reader.closeStory === 'function') {
-            Reader.closeStory();
+    if (_isElementVisible(readerTab)) {
+        if (typeof Library !== 'undefined' && typeof Library.isReading === 'function' && Library.isReading()) {
+            Library.closeMyText();
+            return true;
+        }
+        if (typeof Reader !== 'undefined' && (Reader.currentStoryId || _isElementVisible(readerContent))) {
+            if (typeof Reader.closeStory === 'function') {
+                Reader.closeStory();
+                return true;
+            }
+        }
+        if (typeof Library !== 'undefined' && typeof Library.handleBack === 'function' && Library.handleBack()) {
             return true;
         }
     }
@@ -244,11 +256,16 @@ function showTab(tabName, button, options) {
         renderCurriculum();
     }
 
-    if (tabName === 'reader' && typeof updateReaderWordColors === 'function') {
-        updateReaderWordColors();
-    }
-    if (tabName === 'reader' && typeof Reader !== 'undefined' && Reader.showGuideNotes) {
-        Reader.showGuideNotes();
+    if (tabName === 'reader') {
+        if (typeof Library !== 'undefined' && typeof Library.refreshActiveSection === 'function') {
+            Library.refreshActiveSection();
+        }
+        if (typeof updateReaderWordColors === 'function') {
+            updateReaderWordColors();
+        }
+        if (typeof Reader !== 'undefined' && Reader.showGuideNotes) {
+            Reader.showGuideNotes();
+        }
     }
 
     if (tabName === 'drills' && typeof Workshop !== 'undefined') {
