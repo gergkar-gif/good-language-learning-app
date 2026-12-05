@@ -178,7 +178,7 @@ const Decks = (function () {
             if (!card) return;
             inDeck++;
             cardsInDeck++;
-            if ((card.reviews || 0) >= 3) mastered++;
+            if (stateOf(card) === 'mature') mastered++;
             if (!cardIsDue(card, now)) return;
             if (cardIsNew(card)) newDue++;
             else due++;
@@ -301,7 +301,7 @@ const Decks = (function () {
                 if (!card && !recentTime) return 2;
                 if (card && !card.lastReviewed && (card.reviews || 0) === 0 && !recentTime) return 2;
                 // Reviewed and not due:
-                if (card && (card.reviews || 0) >= 3) return 4;
+                if (card && stateOf(card) === 'mature') return 4;
                 return 3;
             };
 
@@ -1293,7 +1293,8 @@ const Decks = (function () {
 
     function deckCard(deck) {
         const s = statusOf(deck);
-        const percent = s.total ? Math.round((s.inDeck / s.total) * 100) : 0;
+        // The meter fills with mastered words: mature or known (docs/srs-spec.md).
+        const percent = s.total ? Math.round((s.mastered / s.total) * 100) : 0;
         const preview = wordsOf(deck).slice(0, 5).map(w => withArticle(w.lemma)).join(' · ');
 
         return `
@@ -1311,7 +1312,7 @@ const Decks = (function () {
                 <span class="dk-meter"><span class="dk-fill" style="width:${percent}%"></span></span>
                 <span class="dk-meta">
                     <span>${s.total} ${s.total === 1 ? 'word' : 'words'}</span>
-                    <span>${s.inDeck ? s.inDeck + ' in your deck' : 'none added yet'}</span>
+                    <span>${s.inDeck ? `${s.inDeck} in your deck · ${s.mastered} mastered` : 'none added yet'}</span>
                 </span>
                 ${(typeof Art !== 'undefined' && Art.thumb) ? Art.thumb('decks', { due: s.due > 0 }) : ''}
             </button>
@@ -1574,6 +1575,13 @@ const Decks = (function () {
         return natural.slice().sort((a, b) => a.lemma.localeCompare(b.lemma, locale));
     }
 
+    // new | learning | young | mature (engine/srs.js wordState(), from
+    // FSRS stability); the fallback only matters without srs.js (tests).
+    function stateOf(card) {
+        if (typeof wordState === 'function') return wordState(card);
+        return (card.reviews || 0) >= 3 ? 'mature' : (card.reviews || 0) >= 1 ? 'learning' : 'new';
+    }
+
     function wordIsTrouble(card) {
         return (typeof isTroubleWord === 'function') ? isTroubleWord(card) : !!(card && card.leech);
     }
@@ -1649,9 +1657,7 @@ const Decks = (function () {
             const state = isKnownWord ? 'known'
                 : !card ? 'not added'
                 : wordIsTrouble(card) ? 'trouble'
-                : (card.reviews || 0) >= 3 ? 'mastered'
-                : (card.reviews || 0) >= 1 ? 'learning'
-                : 'new';
+                : stateOf(card);
             // A known word's row action is "Back to review" rather than the
             // usual delete — it isn't gone, it graduated, and pulling it
             // back into review is the one thing removeFromAllWords() (which
@@ -1682,7 +1688,7 @@ const Decks = (function () {
             <div class="dk-detail-head">
                 <h3>${esc(deck.name)}</h3>
                 ${deck.description ? `<p class="dk-detail-desc">${esc(deck.description)}</p>` : ''}
-                <p>${s.mastered} mastered${s.total ? ` · ${s.total} ${s.total === 1 ? 'word' : 'words'} total` : ''}</p>
+                <p>${s.mastered} mastered (mature or known)${s.total ? ` · ${s.total} ${s.total === 1 ? 'word' : 'words'} total` : ''}</p>
 
                 ${words.length > 1 ? `
                     <div class="dk-session-row">

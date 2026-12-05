@@ -13,6 +13,8 @@
 // grade: 1 again, 2 hard, 3 good, 4 easy. source: omitted (or 0) for a
 // Review rating, 1 for a Match/Learn/Blast credit (creditPractice()).
 // prod: 1 for a production rating, omitted for recognition (phase 3).
+// first: 1 for a word's first rating (a new word, not a review), so the
+// retention figure can leave it out.
 //
 // The device keeps two years; sync carries the most recent year that fits
 // in SYNC_BUDGET_BYTES, newest first.
@@ -40,7 +42,8 @@ const ReviewLog = (function () {
             grade: r[2],
             ms: (r[3] || 0) * 100,
             source: r[4] || 0,
-            dir: r[5] === 1 ? 'prod' : 'recog'
+            dir: r[5] === 1 ? 'prod' : 'recog',
+            first: r[6] === 1
         }));
     }
 
@@ -52,8 +55,9 @@ const ReviewLog = (function () {
         const rows = sorted.map(e => {
             if (!index.has(e.lemma)) { index.set(e.lemma, words.length); words.push(e.lemma); }
             const row = [index.get(e.lemma), Math.floor(e.at / MINUTE) - base, e.grade, Math.round((e.ms || 0) / 100)];
-            if (e.source || e.dir === 'prod') row.push(e.source || 0);
-            if (e.dir === 'prod') row.push(1);
+            const tail = [e.source || 0, e.dir === 'prod' ? 1 : 0, e.first ? 1 : 0];
+            while (tail.length && !tail[tail.length - 1]) tail.pop();
+            tail.forEach(v => row.push(v));
             return row;
         });
         return JSON.stringify({ v: 1, base: base, words: words, rows: rows });
@@ -85,14 +89,14 @@ const ReviewLog = (function () {
         }
     }
 
-    // One rating. `grade` 1–4; options { at, ms, source, dir }.
+    // One rating. `grade` 1–4; options { at, ms, source, dir, first }.
     function record(lemma, grade, options) {
         if (!lemma || !(grade >= 1 && grade <= 4)) return;
         const opts = options || {};
         const at = opts.at instanceof Date ? opts.at.getTime() : (opts.at || Date.now());
         const entries = load();
         entries.push({ lemma: lemma, at: at, grade: grade, ms: Math.max(0, opts.ms || 0), source: opts.source || 0,
-            dir: opts.dir === 'prod' ? 'prod' : 'recog' });
+            dir: opts.dir === 'prod' ? 'prod' : 'recog', first: !!opts.first });
         save(since(entries, LOCAL_DAYS, at));
     }
 

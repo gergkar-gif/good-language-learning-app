@@ -157,6 +157,20 @@ Still open: fitting personal weights, once learners have logs to fit.
   days); mature (21+ days); known. Shown in the deck word list, the deck
   meter (mature + known) and Journey. Journey also shows true retention from
   the log and a 7-day forecast.
+  As built (2026-12-05, ACHIEVED.md 162): `wordState()` in `engine/srs.js`
+  reads the weaker schedule (`wordStability()`: recognition, or production
+  once it has been reviewed), so a word is mature only when both directions
+  it has are at 21+ days; "known" is a word in My Dictionary. Review count
+  no longer defines mastered: "mastered" everywhere (deck meter, deck
+  detail, Journey and its mastered milestones, the Reader's colours) means
+  mature or known. Trouble words show as "trouble" in the word list.
+  Retention (`retentionStats()`): share of Review ratings in the last 30
+  days that were not "Again", counting only scheduled reviews: practice
+  credits, a word's first rating (log rows carry a `first` flag from now
+  on) and a second rating of the same word and direction on the same day
+  are left out. Forecast (`reviewForecast()`): due reviews per day for the
+  next seven days, both directions, overdue counted today, trouble and new
+  words left out; the daily ceiling is not applied.
 
 ## Defaults (agreed with the user 2026-12-05)
 

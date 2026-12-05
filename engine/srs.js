@@ -823,10 +823,79 @@ function creditPractice(results, now) {
 
 // Every rating that moves a schedule goes into the review log
 // (engine/reviewLog.js); source 1 marks a Match/Learn/Blast credit.
-function logRating(lemma, rating, now, ms, source, dir) {
+function logRating(lemma, rating, now, ms, source, dir, first) {
     if (typeof ReviewLog === 'undefined') return;
     const grade = rating === 'weak' ? 2 : ({ again: 1, hard: 2, good: 3, easy: 4 })[rating];
-    ReviewLog.record(lemma, grade, { at: now, ms: ms, source: source, dir: dir });
+    ReviewLog.record(lemma, grade, { at: now, ms: ms, source: source, dir: dir, first: first });
+}
+
+// ---- Progress (docs/srs-spec.md phase 3) ----
+// A word's state comes from FSRS stability, not a review count: new (never
+// rated), learning (under 3 days), young (3–21), mature (21+). A word is
+// as far along as its weaker direction once production has been reviewed.
+// "Mastered" in summaries means mature or known.
+const STATE_YOUNG_DAYS = 3;
+const STATE_MATURE_DAYS = 21;
+
+function wordStability(card) {
+    const recog = (typeof card.stability === 'number') ? card.stability : (card.interval || 0);
+    const prod = card.prod;
+    if (prod && prod.lastReviewed && typeof prod.stability === 'number') return Math.min(recog, prod.stability);
+    return recog;
+}
+
+function wordState(card) {
+    if (!card) return null;
+    if (isNewCard(card)) return 'new';
+    const s = wordStability(card);
+    return s < STATE_YOUNG_DAYS ? 'learning' : s < STATE_MATURE_DAYS ? 'young' : 'mature';
+}
+
+// True retention from the review log: the share of reviews in the last
+// `days` days that were remembered. Only Review ratings count, not a
+// word's first rating and not a second rating of the same direction on
+// the same day (relearning after a miss).
+function retentionStats(days, now) {
+    const at = now || Date.now();
+    const since = at - (days || 30) * DAY_MS;
+    const entries = (typeof ReviewLog !== 'undefined' ? ReviewLog.entries() : [])
+        .filter(e => !e.source && !e.first)
+        .sort((a, b) => a.at - b.at);
+    const lastDay = new Map();
+    let passed = 0, total = 0;
+    entries.forEach(e => {
+        const key = reviewItemKey(e.lemma, e.dir);
+        const day = localDateString(e.at);
+        if (lastDay.get(key) === day) return;
+        lastDay.set(key, day);
+        if (e.at < since) return;
+        total++;
+        if (e.grade > 1) passed++;
+    });
+    return { passed: passed, total: total, rate: total ? passed / total : null };
+}
+
+// Reviews falling due on each of the next `days` days (today includes
+// anything overdue), each direction counted; trouble words and words not
+// yet started are left out. Before the daily ceiling.
+function reviewForecast(days, now) {
+    const n = days || 7;
+    const at = now || Date.now();
+    const today = new Date(at);
+    const start = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+    const counts = new Array(n).fill(0);
+    const add = schedule => {
+        const due = schedule.nextReview ? new Date(schedule.nextReview) : new Date(at);
+        const dayStart = new Date(due.getFullYear(), due.getMonth(), due.getDate()).getTime();
+        const index = Math.max(0, Math.round((dayStart - start) / DAY_MS));
+        if (index < n) counts[index]++;
+    };
+    (typeof srsDeck !== 'undefined' ? srsDeck : []).forEach(card => {
+        if (isTroubleWord(card) || isNewCard(card)) return;
+        add(card);
+        if (card.prod) add(card.prod);
+    });
+    return counts;
 }
 
 function formatInterval(minutes) {
@@ -1916,7 +1985,7 @@ function rateCard(rating) {
         } else {
             noteReviewDone(cardLemma(targetCard), dir, now.getTime());
         }
-        logRating(cardLemma(targetCard), rating, now, reviewCardShownAt ? now.getTime() - reviewCardShownAt : 0, 0, dir);
+        logRating(cardLemma(targetCard), rating, now, reviewCardShownAt ? now.getTime() - reviewCardShownAt : 0, 0, dir, firstRating && dir === 'recog');
         if (maybeGraduate(targetCard) && reviewSessionStats) {
             reviewSessionStats.graduated = (reviewSessionStats.graduated || 0) + 1;
         }
@@ -2041,6 +2110,10 @@ if (typeof module !== 'undefined' && module.exports) {
         maybeGraduate,
         isCardDue,
         reviewDirFor,
+        wordState,
+        wordStability,
+        retentionStats,
+        reviewForecast,
         recallChance,
         reviewsLeftToday,
         reviewsHeldBack,

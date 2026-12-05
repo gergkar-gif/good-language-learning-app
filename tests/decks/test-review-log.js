@@ -29,14 +29,14 @@ const DAY = 86400000;
 
 console.log('--- Test 1: encode/decode round trip ---');
 const sample = [
-    { lemma: 'perro', at: NOW - 3 * DAY, grade: 3, ms: 4200, source: 0, dir: 'recog' },
-    { lemma: 'gato', at: NOW - DAY, grade: 1, ms: 9000, source: 0, dir: 'prod' },
-    { lemma: 'perro', at: NOW, grade: 2, ms: 0, source: 1, dir: 'prod' },
-    { lemma: 'perro', at: NOW, grade: 2, ms: 0, source: 1, dir: 'recog' }
+    { lemma: 'perro', at: NOW - 3 * DAY, grade: 3, ms: 4200, source: 0, dir: 'recog', first: true },
+    { lemma: 'gato', at: NOW - DAY, grade: 1, ms: 9000, source: 0, dir: 'prod', first: false },
+    { lemma: 'perro', at: NOW, grade: 2, ms: 0, source: 1, dir: 'prod', first: false },
+    { lemma: 'perro', at: NOW, grade: 2, ms: 0, source: 1, dir: 'recog', first: false }
 ];
 const back = ReviewLog.decode(ReviewLog.encode(sample));
 assert.deepStrictEqual(back, sample);
-console.log('[PASS] round trip (minute resolution, answer time in tenths of a second, direction)');
+console.log('[PASS] round trip (minute resolution, answer time in tenths of a second, direction, first rating)');
 
 console.log('\n--- Test 2: sync copy keeps the newest year within the byte budget ---');
 const many = [];

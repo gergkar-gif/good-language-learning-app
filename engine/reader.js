@@ -48,9 +48,13 @@ function getWordStatus(spanish) {
     }
 
     if (!card) return 'unknown';
-    if (card.reviews >= 3) return 'mastered';
-    if (card.reviews >= 1) return 'known';
-    return 'seen';
+    // From FSRS stability (engine/srs.js wordState()): mature words are
+    // mastered, learning and young ones known.
+    const state = (typeof wordState === 'function') ? wordState(card)
+        : card.reviews >= 3 ? 'mature' : card.reviews >= 1 ? 'learning' : 'new';
+    if (state === 'mature') return 'mastered';
+    if (state === 'new') return 'seen';
+    return 'known';
 }
 
 function updateReaderWordColors() {

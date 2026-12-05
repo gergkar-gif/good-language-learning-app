@@ -3532,6 +3532,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Journey: reviews due in the next seven days (journey.js forecastHtml()). */
+.jr-forecast { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 13px; }
+.jr-forecast th { font-weight: 500; color: var(--muted); padding: 2px 0; text-align: center; }
+.jr-forecast td { color: var(--text); text-align: center; padding: 2px 0; font-variant-numeric: tabular-nums; }
+
 .jr-streak-actions {
   margin-top: 14px;
 }
@@ -4905,7 +4910,7 @@
 
 /* A word not yet taken on is legible but plainly not part of your deck. */
 .dk-word-not-added .dk-word-es { color: var(--muted); }
-.dk-word-mastered .dk-word-state { color: var(--primary); }
+.dk-word-mature .dk-word-state { color: var(--primary); }
 .dk-word-known .dk-word-state { color: var(--primary); }
 .dk-word-trouble .dk-word-state { color: var(--danger); }
 

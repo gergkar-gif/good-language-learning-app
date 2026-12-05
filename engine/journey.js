@@ -159,7 +159,16 @@ const Journey = (function () {
             wordsMet: wordsMet,
             wordsTotal: wordsTotal,
             deckSize: deck.length,
-            deckMastered: deck.filter(c => (c.reviews || 0) >= 3).length,
+            // Mastered = mature (FSRS stability 21+ days) or known (docs/srs-spec.md).
+            deckMastered: deck.filter(c => typeof wordState === 'function' ? wordState(c) === 'mature' : (c.reviews || 0) >= 3).length
+                + ((typeof knownWords !== 'undefined' && Array.isArray(knownWords)) ? knownWords.length : 0),
+            wordStates: deck.reduce((acc, c) => {
+                const state = typeof wordState === 'function' ? wordState(c) : null;
+                if (state) acc[state] = (acc[state] || 0) + 1;
+                return acc;
+            }, {}),
+            retention: (typeof retentionStats === 'function') ? retentionStats(30) : null,
+            forecast: (typeof reviewForecast === 'function') ? reviewForecast(7) : null,
             deckSeen: deck.filter(c => (c.reviews || 0) >= 1).length,
             troubleWords: (typeof troubleWords === 'function') ? troubleWords().map(c => c.target || c.spanish) : [],
             storiesRead: readIds.length,
@@ -301,12 +310,30 @@ const Journey = (function () {
             <p class="jr-next">${horizonText}</p>
             <ul class="jr-facts">
                 <li><button class="jr-fact-link" data-jr-tab="review"><strong>${d.deckSize}</strong> in active review</button></li>
-                <li><strong>${d.deckMastered}</strong> mastered (retained across reviews)</li>
+                <li><strong>${d.deckMastered}</strong> mastered (mature or known)</li>
+                ${d.deckSize ? `<li>${['learning', 'young', 'mature'].map(st => `<strong>${d.wordStates[st] || 0}</strong> ${st}`).join(' · ')}</li>` : ''}
+                ${d.retention && d.retention.total ? `<li><strong>${Math.round(d.retention.rate * 100)}%</strong> of reviews remembered in the last 30 days (${d.retention.passed} of ${d.retention.total})</li>` : ''}
                 <li><strong>${d.newWordsLearned}</strong> acquired through review</li>
                 ${d.troubleWords.length ? `<li><button class="jr-fact-link" data-jr-trouble="1"><strong>${d.troubleWords.length}</strong> trouble ${plural(d.troubleWords.length, 'word', 'words')}, out of review: ${esc(d.troubleWords.slice(0, 5).join(', '))}${d.troubleWords.length > 5 ? '…' : ''}</button></li>` : ''}
                 <li><button class="jr-fact-link" data-jr-tab="reader"><strong>${d.storiesRead}</strong>${d.storiesTotal ? ' of ' + d.storiesTotal : ''} stories read</button></li>
             </ul>
+            ${forecastHtml(d.forecast) ? `<p class="jr-next">Reviews due, next seven days</p>${forecastHtml(d.forecast)}` : ''}
         `);
+    }
+
+    // Reviews due on each of the next seven days (engine/srs.js
+    // reviewForecast()), as a small table: today first, overdue included.
+    function forecastHtml(counts) {
+        if (!counts || !counts.some(Boolean)) return '';
+        const now = new Date();
+        const label = i => i === 0 ? 'Today'
+            : new Date(now.getFullYear(), now.getMonth(), now.getDate() + i).toLocaleDateString('en-GB', { weekday: 'short' });
+        return `
+            <table class="jr-forecast" aria-label="Reviews due in the next seven days">
+                <tr>${counts.map((_, i) => `<th scope="col">${label(i)}</th>`).join('')}</tr>
+                <tr>${counts.map(c => `<td>${c}</td>`).join('')}</tr>
+            </table>
+        `;
     }
 
     // Only skills with somewhere to actually go get a click target — Writing
