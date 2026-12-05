@@ -77,9 +77,10 @@ recommendations. SM-2 cards convert once on load (fsrs-rs
 interval). Same-day reviews use FSRS-6's short-term rule; elapsed time is
 counted in local calendar days. The review log is `engine/reviewLog.js`:
 `[word, minute, grade, answer time, source]` rows, two years on the device;
-sync carries the newest year **within 120 KB per course**, because the whole
-cloud state is capped at 1 MB (`MAX_STATE_BYTES`, sync-worker.js); at about 22
-bytes a row that is roughly 5,500 ratings. Not yet logged: direction (phase 3)
+sync carries the newest year **within 400 KB per course**, because the whole
+cloud state is capped at 1.8 MB (`MAX_STATE_BYTES`, sync-worker.js, raised
+from 1 MB on 2026-12-05; D1 allows 2 MB a row); at about 20 bytes a row that
+is roughly 20,000 ratings, a year for nearly anyone. Not yet logged: direction (phase 3)
 and stability before the rating (recomputable from the history).
 Still open: fitting personal weights, once learners have logs to fit.
 

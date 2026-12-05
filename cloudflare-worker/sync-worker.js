@@ -17,7 +17,7 @@
 
 // Shown by GET /health so a dashboard paste can be checked against the repo.
 // Change it whenever this file changes.
-const WORKER_VERSION = '2026-12-04a';
+const WORKER_VERSION = '2026-12-05a';
 const ALLOWED_ORIGINS = [
     'https://gergkar-gif.github.io',
     'https://parlour.me.uk',
@@ -28,7 +28,9 @@ const TOKEN_TTL_MS = 10 * 60 * 1000;        // magic-link token: 10 minutes
 const SESSION_TTL_SECONDS = 365 * 24 * 60 * 60; // session token: 365 days
 const MAX_LINKS_PER_HOUR = 3;
 const DEFAULT_MAX_LINKS_PER_DAY = 90;
-const MAX_STATE_BYTES = 1024 * 1024;
+// D1 allows 2,000,000 bytes per row (developers.cloudflare.com/d1/platform/limits);
+// the state shares its row with the user's other columns. Measured in UTF-8 bytes.
+const MAX_STATE_BYTES = 1800 * 1000;
 const MAX_BOOKS_PER_USER = 50;
 const RESEND_FROM = 'Parlour <noreply@parlour.me.uk>';
 
@@ -407,7 +409,7 @@ async function handlePostState(request, env, cors) {
     }
 
     const serialized = JSON.stringify(payload.state);
-    if (serialized.length > MAX_STATE_BYTES) {
+    if (new TextEncoder().encode(serialized).length > MAX_STATE_BYTES) {
         return json({ error: 'State payload exceeds cloud storage limit' }, 413, cors);
     }
 

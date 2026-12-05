@@ -6,7 +6,7 @@
 // forecast are read from later. One log per course, under
 // Lang.key('reviewLog').
 //
-// Stored compactly, because it syncs inside a cloud state capped at 1 MB
+// Stored compactly, because it syncs inside a cloud state capped at 1.8 MB
 // for everything (cloudflare-worker/sync-worker.js MAX_STATE_BYTES):
 //   { v: 1, base: <minute>, words: ["perro", …],
 //     rows: [[wordIndex, minutesAfterBase, grade, answerDeciseconds, source?], …] }
@@ -21,7 +21,7 @@ const ReviewLog = (function () {
 
     const LOCAL_DAYS = 730;
     const SYNC_DAYS = 365;
-    const SYNC_BUDGET_BYTES = 120 * 1024;
+    const SYNC_BUDGET_BYTES = 400 * 1000;   // about 18,000 ratings per course
     const MINUTE = 60 * 1000;
 
     function storageKey() {

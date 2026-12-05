@@ -314,9 +314,15 @@ function makeMockR2() {
 
     const syncHugeState = await syncWorker.fetch(makeReq('POST', 'https://sync.test/sync/state', {
         headers: { authorization: `Bearer ${token}` },
-        body: { state: { blob: 'x'.repeat(1024 * 1024 + 50) } }
+        body: { state: { blob: 'x'.repeat(1800 * 1000 + 50) } }
     }), syncEnv);
     assert.strictEqual(syncHugeState.status, 413);
+    // The cap is in UTF-8 bytes: 950,000 accented letters are 1.9 MB.
+    const syncWideState = await syncWorker.fetch(makeReq('POST', 'https://sync.test/sync/state', {
+        headers: { authorization: `Bearer ${token}` },
+        body: { state: { blob: 'é'.repeat(950 * 1000) } }
+    }), syncEnv);
+    assert.strictEqual(syncWideState.status, 413);
 
     const syncDeleteUnauth = await syncWorker.fetch(makeReq('POST', 'https://sync.test/auth/delete'), syncEnv);
     assert.strictEqual(syncDeleteUnauth.status, 401);
