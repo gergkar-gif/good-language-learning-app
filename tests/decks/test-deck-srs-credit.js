@@ -23,10 +23,22 @@ const ctx = {
     CustomEvent: function () {}
 };
 vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(__dirname, '../../engine/fsrs.js'), 'utf8'), ctx);
 vm.runInContext(fs.readFileSync(path.join(__dirname, '../../engine/srs.js'), 'utf8'), ctx);
 
 const DAY = 24 * 60 * 60 * 1000;
 const now = new Date('2026-09-25T12:00:00Z');
+
+// FSRS-6 (engine/fsrs.js) schedules word cards: the expected interval for
+// a converted SM-2 card (ease 2.5, interval 10) rated `grade` 10 days on,
+// before fuzz (±15%, srs.js fuzzInterval()).
+const FSRS = require('../../engine/fsrs.js');
+function fsrsDays(grade) {
+    const memory = FSRS.fromSm2(FSRS.DEFAULT_W, 2.5, 10, 0.9);
+    const next = FSRS.nextState(FSRS.DEFAULT_W, memory, 10, grade);
+    return FSRS.nextInterval(FSRS.DEFAULT_W, next.stability, 0.9);
+}
+const within = (got, expected) => got >= Math.floor(expected * 0.85) && got <= Math.ceil(expected * 1.15);
 
 function card(spanish, overrides) {
     return Object.assign({
@@ -59,8 +71,9 @@ console.log('✓ a miss is AGAIN even on a card that is not due');
 reset([card('gato')]);
 credit([{ lemma: 'gato', rating: 'weak' }]);
 assert.strictEqual(get('gato').ease, 2.5, 'weak leaves ease alone');
-assert.ok(get('gato').interval >= 11 && get('gato').interval <= 14, 'weak grows ~1.2x, got ' + get('gato').interval);
-console.log('✓ a correct game hit is a weak good: ~1.2x interval, no ease change');
+assert.ok(within(get('gato').interval, fsrsDays(2)), 'weak is graded FSRS Hard, got ' + get('gato').interval + ', expected ~' + fsrsDays(2));
+assert.ok(get('gato').interval > 10, 'a correct hit still grows the interval');
+console.log('✓ a correct game hit is graded FSRS Hard, no ease change');
 
 // 3. 'weak' and 'good' do nothing to a card that isn't due.
 const future = new Date(now.getTime() + 5 * DAY).toISOString();
@@ -73,14 +86,15 @@ console.log('✓ correct answers on not-yet-due cards are ignored');
 // 4. 'good' on a due card is a full good (ease-driven growth).
 reset([card('libro')]);
 credit([{ lemma: 'libro', rating: 'good' }]);
-assert.ok(get('libro').interval >= 21, 'good grows ~2.5x, got ' + get('libro').interval);
+assert.ok(within(get('libro').interval, fsrsDays(3)), 'good follows FSRS, got ' + get('libro').interval + ', expected ~' + fsrsDays(3));
+assert.ok(fsrsDays(3) > fsrsDays(2), 'good grows more than hard');
 console.log('✓ Learn stage 4 counts as a full good');
 
 // 4b. 'hard' on a due card: 1.2x growth with the ease cut; ignored if not due.
 reset([card('mano'), card('pie', { nextReview: future })]);
 credit([{ lemma: 'mano', rating: 'hard' }, { lemma: 'pie', rating: 'hard' }]);
 assert.strictEqual(get('mano').ease, 2.35, 'hard cuts ease');
-assert.ok(get('mano').interval >= 11 && get('mano').interval <= 14, 'hard grows ~1.2x, got ' + get('mano').interval);
+assert.ok(within(get('mano').interval, fsrsDays(2)), 'hard follows FSRS, got ' + get('mano').interval);
 assert.strictEqual(get('pie').nextReview, future);
 console.log('✓ Learn stage 4 wrong counts as hard (due cards only)');
 

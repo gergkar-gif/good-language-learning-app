@@ -21,6 +21,31 @@ assert.ok(hard.difficulty <= 10 && easy.difficulty >= 1);
 assert.deepStrictEqual(FSRS.nextState(W, null, 0, 3).stability, W[2]);
 console.log('[PASS] self-contained checks');
 
+console.log('\n--- engine/srs.js on FSRS ---');
+global.Lang = { key: k => 'es_' + k, name: () => 'Spanish', targetLemma: c => c.spanish };
+global.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+global.document = { addEventListener: () => {}, getElementById: () => null, querySelectorAll: () => [] };
+const SRS = require('../../engine/srs.js');
+const T0 = new Date('2026-12-05T10:00:00');
+const DAYMS = 86400000;
+// A card last scheduled by SM-2 converts once: stability = its interval.
+const legacy = SRS.normalizeCard({ spanish: 'perro', reviews: 4, ease: 2.5, interval: 30,
+    lastReviewed: new Date(T0 - 30 * DAYMS).toISOString(), nextReview: T0.toISOString() });
+assert.ok(Math.abs(legacy.stability - 30) < 1e-6, 'SM-2 interval becomes FSRS stability');
+assert.ok(legacy.difficulty >= 1 && legacy.difficulty <= 10);
+// A new card's first ratings follow FSRS-6's initial stabilities.
+const fresh = () => ({ spanish: 'gato', reviews: 0, ease: 2.5, interval: 0, lastReviewed: null, nextReview: T0.toISOString() });
+assert.strictEqual(SRS.previewSchedule(fresh(), 'again', T0).dueInMinutes, 1, 'again: back in a minute');
+assert.strictEqual(SRS.previewSchedule(fresh(), 'good', T0).interval, FSRS.nextInterval(W, W[2], 0.9));
+assert.ok(SRS.previewSchedule(fresh(), 'easy', T0).interval > SRS.previewSchedule(fresh(), 'good', T0).interval);
+// Ease still moves as a struggle signal, but no longer sets the interval.
+const c = SRS.scheduleCard(fresh(), 'hard', T0);
+assert.strictEqual(c.ease, 2.35);
+assert.ok(c.stability === W[1] && c.reviews === 1);
+// Graduation: 5+ reviews and stability of 180+ days.
+assert.strictEqual(SRS.maybeGraduate({ spanish: 'x', reviews: 5, interval: 200, stability: 120 }), false, 'stability, not interval, decides');
+console.log('[PASS] srs.js schedules with FSRS, converts SM-2 cards, keeps ease as a signal');
+
 let ref;
 try {
     ref = require('ts-fsrs/models/fsrs-6');

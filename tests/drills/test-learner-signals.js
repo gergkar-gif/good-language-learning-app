@@ -36,7 +36,7 @@ ctx.window = ctx;
 ctx.window.addEventListener = () => {};
 ctx.window.dispatchEvent = () => {};
 vm.createContext(ctx);
-for (const f of ['srs.js', 'recycle.js', 'learnerModel.js']) {
+for (const f of ['fsrs.js', 'srs.js', 'recycle.js', 'learnerModel.js']) {
     vm.runInContext(fs.readFileSync(path.join(__dirname, '../../engine', f), 'utf8'), ctx);
 }
 const run = code => vm.runInContext(code, ctx);

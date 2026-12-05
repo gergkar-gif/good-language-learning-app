@@ -236,11 +236,13 @@ function moveKnownToReview(spanish) {
 // (rateCard(), below) rather than on a timer, so graduation only ever
 // follows a review that just confirmed the word is solid.
 const GRADUATION_MIN_REVIEWS = 5;
-const GRADUATION_MIN_INTERVAL_DAYS = 180;
+const GRADUATION_MIN_STABILITY_DAYS = 180;
 
 function maybeGraduate(card) {
     if (!card || card.reviews < GRADUATION_MIN_REVIEWS) return false;
-    if (card.interval < GRADUATION_MIN_INTERVAL_DAYS) return false;
+    // FSRS stability: about half a year before recall drops to 90%.
+    const stability = (typeof card.stability === 'number') ? card.stability : card.interval;
+    if (stability < GRADUATION_MIN_STABILITY_DAYS) return false;
     const lemma = cardLemma(card);
     if (isKnown(lemma)) return false;
 
@@ -285,8 +287,15 @@ function clearDeck() {
 }
 
 // ============================================
-// SCHEDULING (SM-2)
+// SCHEDULING (FSRS-6 for words; SM-2 settings kept for grammar recycle)
 // ============================================
+// Word cards are scheduled by FSRS-6 (engine/fsrs.js, docs/srs-spec.md):
+// each card carries `stability` and `difficulty`, and its next review is
+// when recall is predicted to fall to TARGET_RETENTION. `ease` is still
+// updated by EASE_DELTA on every rating, but only as a struggle signal
+// for the learner model and recommendations (engine/learnerModel.js,
+// engine/recommendationEngine.js); it no longer sets intervals. The SM-2
+// values below still drive engine/recycle.js (grammar recycle).
 const SRS_CONFIG = {
     START_EASE: 2.5,
     MIN_EASE: 1.3,
@@ -318,8 +327,51 @@ const SRS_CONFIG = {
     // interval this short fuzzing to 0 (or flipping order with its
     // neighbour) isn't worth it anyway.
     FUZZ_MIN_INTERVAL_DAYS: 3,
-    FUZZ_RANGE: 0.15
+    FUZZ_RANGE: 0.15,
+    // FSRS: the recall chance a review is scheduled for (agreed with the
+    // user 2026-12-05).
+    TARGET_RETENTION: 0.9
 };
+
+// The FSRS weights in use. Default weights until personal ones are fitted
+// from the review log (docs/srs-spec.md, phase 2).
+function srsWeights() {
+    return fsrsLib().DEFAULT_W;
+}
+
+// engine/fsrs.js: a global in the browser (loaded just before this file),
+// required when this file runs under node.
+let _fsrsLib = null;
+function fsrsLib() {
+    if (_fsrsLib) return _fsrsLib;
+    _fsrsLib = (typeof FSRS !== 'undefined') ? FSRS
+        : (typeof require === 'function' ? require('./fsrs.js') : null);
+    return _fsrsLib;
+}
+
+// Whole calendar days between two moments in the learner's own time zone:
+// two reviews on the same date are 0 apart, which is what FSRS's
+// same-day rule expects.
+function calendarDaysBetween(from, to) {
+    const a = new Date(from), b = new Date(to);
+    const dayA = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+    const dayB = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+    return Math.max(0, Math.round((dayB - dayA) / DAY_MS));
+}
+
+// A card's FSRS memory, or null when it has never been rated. A card last
+// scheduled by SM-2 is converted from its interval and ease (FSRS.fromSm2).
+function memoryOf(card) {
+    if (typeof card.stability === 'number' && typeof card.difficulty === 'number'
+        && isFinite(card.stability) && isFinite(card.difficulty) && card.stability > 0) {
+        return { stability: card.stability, difficulty: card.difficulty };
+    }
+    if (isNewCard(card)) return null;
+    const interval = (typeof card.interval === 'number' && isFinite(card.interval) && card.interval >= 0)
+        ? card.interval : inferInterval(card);
+    const ease = (typeof card.ease === 'number' && isFinite(card.ease)) ? card.ease : SRS_CONFIG.START_EASE;
+    return fsrsLib().fromSm2(srsWeights(), ease, interval, SRS_CONFIG.TARGET_RETENTION);
+}
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -409,7 +461,9 @@ function daysBetween(from, to) {
 }
 
 // Cards saved before SM-2 have no `ease` or `interval`. Rebuild both from
-// what the card does have so its review history isn't thrown away.
+// what the card does have so its review history isn't thrown away; then
+// give a rated card its FSRS memory if it has none yet (the one-time
+// SM-2 conversion, kept on the card so it syncs).
 function normalizeCard(card) {
     if (typeof card.reviews !== 'number' || !(card.reviews >= 0)) card.reviews = 0;
 
@@ -423,6 +477,14 @@ function normalizeCard(card) {
 
     if (typeof card.lapses !== 'number' || !(card.lapses >= 0)) card.lapses = 0;
     card.leech = card.lapses >= SRS_CONFIG.LEECH_THRESHOLD;
+
+    if (typeof card.stability !== 'number' && fsrsLib()) {
+        const memory = memoryOf(card);
+        if (memory) {
+            card.stability = memory.stability;
+            card.difficulty = memory.difficulty;
+        }
+    }
 
     return card;
 }
@@ -439,48 +501,34 @@ function inferInterval(card) {
 }
 
 // What a rating would do to a card, without touching it. Used both to apply
-// the rating and to label the rating buttons.
+// the rating and to label the rating buttons. `weak` (a correct Match or
+// Blast hit, creditPractice()) is graded as FSRS Hard: recognition, not
+// recall.
 function previewSchedule(card, rating, now) {
     now = now || new Date();
     const reviews = (typeof card.reviews === 'number' && card.reviews >= 0) ? card.reviews : 0;
-    const currentInterval = (typeof card.interval === 'number' && isFinite(card.interval) && card.interval >= 0)
-        ? card.interval
-        : inferInterval(card);
     const currentEase = (typeof card.ease === 'number' && isFinite(card.ease))
         ? card.ease
         : SRS_CONFIG.START_EASE;
-
     const ease = clampEase(currentEase + (SRS_CONFIG.EASE_DELTA[rating] || 0));
 
+    const w = srsWeights();
+    const grade = rating === 'weak' ? fsrsLib().GRADE.hard : (fsrsLib().GRADE[rating] || fsrsLib().GRADE.good);
+    const memory = memoryOf(card);
+    const elapsed = (memory && card.lastReviewed) ? calendarDaysBetween(card.lastReviewed, now) : 0;
+    const next = fsrsLib().nextState(w, memory, elapsed, grade);
+
     if (rating === 'again') {
-        return { ease: ease, interval: 0, dueInMinutes: SRS_CONFIG.AGAIN_MINUTES, reviews: 0 };
+        return { ease: ease, interval: 0, dueInMinutes: SRS_CONFIG.AGAIN_MINUTES, reviews: 0,
+            stability: next.stability, difficulty: next.difficulty };
     }
 
-    let interval;
-    let fuzzable = false;
-    if (reviews === 0) {
-        interval = SRS_CONFIG.FIRST_INTERVAL[rating];
-    } else if (reviews === 1) {
-        interval = SRS_CONFIG.SECOND_INTERVAL[rating];
-    } else {
-        // Growth is driven by how long the card actually survived, so a card
-        // reviewed early earns a smaller step than one left until it is due.
-        // The floor stops an early rating from ever shortening the schedule.
-        const elapsed = card.lastReviewed ? daysBetween(card.lastReviewed, now) : currentInterval;
-        const base = Math.max(0, Math.min(currentInterval, elapsed));
-        const multiplier = (rating === 'hard' || rating === 'weak') ? SRS_CONFIG.HARD_MULTIPLIER
-                         : rating === 'easy' ? ease * SRS_CONFIG.EASY_BONUS
-                         : ease;
-        interval = Math.max(currentInterval, base * multiplier);
-        fuzzable = true;
-    }
+    let interval = Math.min(SRS_CONFIG.MAX_INTERVAL,
+        fsrsLib().nextInterval(w, next.stability, SRS_CONFIG.TARGET_RETENTION));
+    interval = fuzzInterval(interval, card, rating);
 
-    // Round up: at a short interval "hard" (1.2x) would otherwise round back
-    // down to where it started and the card could never work its way out.
-    interval = Math.min(SRS_CONFIG.MAX_INTERVAL, Math.max(1, Math.ceil(interval)));
-    if (fuzzable) interval = fuzzInterval(interval, card, rating);
-
-    return { ease: ease, interval: interval, dueInMinutes: interval * 24 * 60, reviews: reviews + 1 };
+    return { ease: ease, interval: interval, dueInMinutes: interval * 24 * 60, reviews: reviews + 1,
+        stability: next.stability, difficulty: next.difficulty };
 }
 
 function scheduleCard(card, rating, now) {
@@ -492,6 +540,8 @@ function scheduleCard(card, rating, now) {
     card.ease = next.ease;
     card.interval = next.interval;
     card.reviews = next.reviews;
+    card.stability = next.stability;
+    card.difficulty = next.difficulty;
     card.lastReviewed = now.toISOString();
     card.nextReview = new Date(now.getTime() + next.dueInMinutes * 60 * 1000).toISOString();
 
@@ -1780,6 +1830,10 @@ if (typeof module !== 'undefined' && module.exports) {
         endReviewSession,
         rateCard,
         isNewCard,
+        previewSchedule,
+        scheduleCard,
+        normalizeCard,
+        maybeGraduate,
         isCardDue,
         dueQueue,
         countDueToday,
