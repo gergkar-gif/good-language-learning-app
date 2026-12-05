@@ -197,7 +197,8 @@ const VocabularyDriller = (function () {
     // corpus per word (which would be O(words × sentences) instead of
     // O(sentences × words per sentence)).
     function _buildContextIndex() {
-        const index = {};
+        // No prototype: "constructor" is a Spanish word too.
+        const index = Object.create(null);
         _pairs.forEach(pair => {
             const sentence = (typeof Lang !== 'undefined' && Lang.targetText) ? Lang.targetText(pair) : (pair.spanish || pair.hungarian || pair.target || '');
             const tokens = sentence.match(WORD_RE) || [];
@@ -219,6 +220,7 @@ const VocabularyDriller = (function () {
                     seenKeys.add(key);
 
                     (index[key] || (index[key] = [])).push({
+                        id: pair.id || '',
                         sentence: sentence,
                         english: pair.english || pair.translation || '',
                         form: token,
@@ -1131,8 +1133,22 @@ const VocabularyDriller = (function () {
         _phase = PHASE.SETTINGS;
     }
 
+    // One real sentence using the word, preferring the lesson that taught
+    // it (word-lesson-index: "lesson.a1.01.01" -> sentence ids carrying
+    // ".a1.01.01."), for Decks' trouble-word help. { sentence, english }
+    // or null.
+    async function exampleFor(lemma) {
+        await _load();
+        const found = _getOccurrences(lemma, TRACK.CORE);
+        if (!found.length) return null;
+        const lesson = String(_wordLessonIndex[lemma] || '').replace(/^lesson\./, '');
+        const fromLesson = lesson ? found.find(o => o.id.indexOf('.' + lesson + '.') !== -1) : null;
+        const pick = fromLesson || found[0];
+        return { sentence: pick.sentence, english: pick.english };
+    }
+
     return {
-        render, stop,
+        render, stop, exampleFor,
         // Expose for unit testing and headless verification
         _buildPoolFromWords, _buildExerciseFor, _buildDirectDefinition, _buildReverseChoice, _buildReverseRecall,
         _getOccurrences, _hasContext, _buildContextIndex, _load, _secondTrack, _wordList

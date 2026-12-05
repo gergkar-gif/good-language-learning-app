@@ -319,7 +319,8 @@ const SRS_CONFIG = {
     // row — SM-2 has no concept of "in a row" here) is flagged a leech: it
     // keeps failing regardless of how the schedule adjusts, which is a
     // different problem than "not due enough yet" and worth surfacing
-    // rather than silently cycling forever. Same default Anki uses.
+    // rather than silently cycling forever. Same default Anki uses. A word
+    // at this count leaves Review as a trouble word (isTroubleWord()).
     LEECH_THRESHOLD: 8,
     // Spreads reviews that would otherwise land on the exact same future
     // date (e.g. a batch reviewed together today, all rated "good") across
@@ -439,11 +440,51 @@ function dueTime(schedule) {
     return schedule.nextReview ? new Date(schedule.nextReview).getTime() : 0;
 }
 
+// ---- Trouble words (leeches, docs/srs-spec.md phase 3) ----
+// A word missed LEECH_THRESHOLD times in either direction leaves Review:
+// more of the same schedule isn't helping. Decks lists it under "Trouble
+// words" with help (an example sentence, a Learn round, a better
+// translation), and "Back to review" restarts it with a fresh schedule.
+// The review log keeps its history.
+function isTroubleWord(card) {
+    if (!card) return false;
+    const prodLapses = card.prod ? (card.prod.lapses || 0) : 0;
+    return Math.max(card.lapses || 0, prodLapses) >= SRS_CONFIG.LEECH_THRESHOLD;
+}
+
+function troubleWords(lemmas) {
+    const scope = lemmas ? new Set(lemmas) : null;
+    return srsDeck.filter(card => isTroubleWord(card) && (!scope || scope.has(cardLemma(card))));
+}
+
+function returnTroubleWord(lemma) {
+    const card = srsDeck.find(c => cardLemma(c) === lemma);
+    if (!card || !isTroubleWord(card)) return false;
+    Object.assign(card, newCardSchedule(), { lapses: 0, leech: false });
+    delete card.stability;
+    delete card.difficulty;
+    delete card.prod;
+    saveDeck();
+    return true;
+}
+
+// A better gloss for a word the learner keeps missing: the card's own
+// translation is what Review shows.
+function setCardTranslation(lemma, english) {
+    const card = srsDeck.find(c => cardLemma(c) === lemma);
+    const text = String(english || '').trim();
+    if (!card || !text) return false;
+    card.english = text;
+    saveDeck();
+    return true;
+}
+
 // Which direction of a word Review should serve now, or null. One per word
 // at a time: when both are due the more overdue goes first, and rating it
 // moves the other to tomorrow (buryOtherDirection()), so a session never
 // asks "perro?" and then "dog?" with the answer still in view.
 function reviewDirFor(card, now) {
+    if (isTroubleWord(card)) return null;
     const at = now || Date.now();
     const recogDue = isCardDue(card, at);
     const prodDue = !!card.prod && isCardDue(card.prod, at);
@@ -669,7 +710,7 @@ function creditPractice(results, now) {
     let changed = false;
     (results || []).forEach(result => {
         const card = srsDeck.find(c => cardLemma(c) === result.lemma);
-        if (!card) return;
+        if (!card || isTroubleWord(card)) return;
         normalizeCard(card);
         const dir = ((result.rating === 'good' || result.rating === 'hard') && card.prod) ? 'prod' : 'recog';
         const due = isCardDue(scheduleOf(card, dir), now.getTime());
@@ -1253,12 +1294,10 @@ function renderCard() {
         // The reveal reads it with its article (speakRevealedWord()).
         if (spanishDisplay !== targetWord) ParlourTTS.preload({ text: spanishDisplay, type: 'vocabulary' });
     }
-    // A card flagged leech (see SRS_CONFIG.LEECH_THRESHOLD) gets a quiet
-    // badge here rather than any different treatment of the card itself —
-    // it's information for the learner ("this one keeps not sticking"),
-    // not a reason to skip or suspend it.
+    // A trouble word (isTroubleWord()) is out of Review, so this quiet
+    // badge only shows in a practice round.
     const contextHtml = (displayType ? `(${esc(displayType)})` : '')
-        + (currentReviewCard.leech ? ' <span class="srs-leech-badge" title="Rated Again 8+ times">Leech</span>' : '');
+        + (isTroubleWord(scheduledCardFor(currentReviewCard)) ? ' <span class="srs-leech-badge" title="Missed 8 or more times">Trouble word</span>' : '');
     if (englishFirst) {
         document.getElementById('review-front').textContent = displayEnglish;
         document.getElementById('review-back').innerHTML = spanishHtml;
@@ -1898,6 +1937,10 @@ if (typeof module !== 'undefined' && module.exports) {
         maybeGraduate,
         isCardDue,
         reviewDirFor,
+        isTroubleWord,
+        troubleWords,
+        returnTroubleWord,
+        setCardTranslation,
         dueQueue,
         countDueToday,
         newCardsLeftToday,

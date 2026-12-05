@@ -161,6 +161,7 @@ const Journey = (function () {
             deckSize: deck.length,
             deckMastered: deck.filter(c => (c.reviews || 0) >= 3).length,
             deckSeen: deck.filter(c => (c.reviews || 0) >= 1).length,
+            troubleWords: (typeof troubleWords === 'function') ? troubleWords().map(c => c.target || c.spanish) : [],
             storiesRead: readIds.length,
             storiesTotal: (typeof Reader !== 'undefined' && Reader.stories) ? Reader.stories.length : 0,
             doneSkills: doneSkills,
@@ -302,6 +303,7 @@ const Journey = (function () {
                 <li><button class="jr-fact-link" data-jr-tab="review"><strong>${d.deckSize}</strong> in active review</button></li>
                 <li><strong>${d.deckMastered}</strong> mastered (retained across reviews)</li>
                 <li><strong>${d.newWordsLearned}</strong> acquired through review</li>
+                ${d.troubleWords.length ? `<li><button class="jr-fact-link" data-jr-trouble="1"><strong>${d.troubleWords.length}</strong> trouble ${plural(d.troubleWords.length, 'word', 'words')}, out of review: ${esc(d.troubleWords.slice(0, 5).join(', '))}${d.troubleWords.length > 5 ? '…' : ''}</button></li>` : ''}
                 <li><button class="jr-fact-link" data-jr-tab="reader"><strong>${d.storiesRead}</strong>${d.storiesTotal ? ' of ' + d.storiesTotal : ''} stories read</button></li>
             </ul>
         `);
@@ -1427,6 +1429,13 @@ const Journey = (function () {
             if (lesson) {
                 const lessonId = lesson.getAttribute('data-jr-lesson');
                 if (lessonId && typeof startLesson === 'function') startLesson(lessonId);
+                return;
+            }
+
+            // Trouble words get their help in Decks, under "All my words".
+            if (e.target.closest('[data-jr-trouble]')) {
+                if (typeof Decks !== 'undefined' && Decks.openDeckById) Decks.openDeckById('mine');
+                showTab('review', document.querySelector('.nav button[data-tab="review"]'));
                 return;
             }
 

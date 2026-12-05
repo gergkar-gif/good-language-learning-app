@@ -117,4 +117,31 @@ console.log('\n--- Test 5: graduation needs both directions ---');
     console.log('[PASS] graduation');
 }
 
-console.log('\n[ALL PASS] Direction tests passed.');
+console.log('\n--- Test 6: trouble words leave Review and come back fresh ---');
+{
+    const now = Date.now();
+    const trouble = { spanish: 'llave', english: 'kee', reviews: 0, ease: 1.3, interval: 0, stability: 0.5, difficulty: 9, lapses: 8,
+        lastReviewed: iso(now - DAY), nextReview: iso(now - 1) };
+    const prodTrouble = { spanish: 'cerrar', english: 'to close', reviews: 2, interval: 3, stability: 4, difficulty: 8, lapses: 2,
+        lastReviewed: iso(now - 3 * DAY), nextReview: iso(now - 1),
+        prod: { reviews: 0, interval: 0, stability: 0.4, difficulty: 9, lapses: 8, lastReviewed: iso(now - DAY), nextReview: iso(now - 1) } };
+    const fine = { spanish: 'abrir', english: 'to open', reviews: 2, interval: 3, stability: 4, difficulty: 5, lapses: 7,
+        lastReviewed: iso(now - 3 * DAY), nextReview: iso(now - 1) };
+    SRS.setDeck([trouble, prodTrouble, fine]);
+    assert.ok(SRS.isTroubleWord(trouble) && SRS.isTroubleWord(prodTrouble) && !SRS.isTroubleWord(fine), '8 misses in either direction');
+    assert.deepStrictEqual(SRS.dueQueue(SRS.getDeck(), now).map(i => i.card.spanish), ['abrir'], 'trouble words are not served');
+    assert.deepStrictEqual(SRS.troubleWords().map(c => c.spanish), ['llave', 'cerrar']);
+    assert.deepStrictEqual(SRS.troubleWords(['cerrar', 'abrir']).map(c => c.spanish), ['cerrar'], 'scoped to a deck');
+    assert.ok(SRS.setCardTranslation('llave', '  key '), 'translation edited');
+    assert.strictEqual(trouble.english, 'key');
+    assert.ok(SRS.returnTroubleWord('llave'));
+    assert.ok(!SRS.isTroubleWord(trouble) && trouble.lapses === 0 && trouble.reviews === 0 && !trouble.lastReviewed, 'fresh schedule');
+    assert.ok(trouble.stability === undefined && trouble.prod === undefined);
+    assert.ok(SRS.isNewCard(trouble), 'back as a new word');
+    assert.ok(SRS.returnTroubleWord('cerrar') && !cerrarProd(), 'production restarts too');
+    function cerrarProd() { return SRS.getDeck().find(c => c.spanish === 'cerrar').prod; }
+    assert.strictEqual(SRS.returnTroubleWord('abrir'), false, 'only trouble words come back this way');
+    console.log('[PASS] trouble words');
+}
+
+console.log('\n[ALL PASS] Direction and trouble word tests passed.');

@@ -56,6 +56,7 @@ const Decks = (function () {
 
     let sortOrder = 'natural'; // 'natural' | 'alphabetical' — how the open deck's word list is displayed. Shuffling is a per-mode concern (Match/Learn already randomize their own round), never something that reorders the list itself.
     let studyMode = null;      // null | 'match' | 'learn' | 'blast' — which study mode (if any) is open over the current deck
+    let studyWords = null;     // words for that mode when not the deck's own session (a trouble-word Learn round)
 
     // "Words to review" is remembered per deck and per course, so setting 5
     // on one deck doesn't quietly limit every other one.
@@ -1566,6 +1567,54 @@ const Decks = (function () {
         return natural.slice().sort((a, b) => a.lemma.localeCompare(b.lemma, locale));
     }
 
+    function wordIsTrouble(card) {
+        return (typeof isTroubleWord === 'function') ? isTroubleWord(card) : !!(card && card.leech);
+    }
+
+    // The deck's trouble words, as deck word entries.
+    function troubleWordsOf(deck) {
+        return wordsOf(deck).filter(word => {
+            if (wordIsKnown(word)) return false;
+            return wordIsTrouble(cardFor(word.lemma));
+        });
+    }
+
+    // Words missed too often to keep cycling through Review
+    // (docs/srs-spec.md, phase 3), each with help and a way back.
+    function troubleHtml(deck) {
+        const words = troubleWordsOf(deck);
+        if (!words.length) return '';
+        const rows = words.map(word => {
+            const card = cardFor(word.lemma);
+            const gloss = (card && card.english && card.english !== 'unknown') ? card.english : word.translation;
+            return `
+                <li class="dk-trouble-word">
+                    <div class="dk-trouble-row">
+                        <span class="dk-word-es">${esc(withArticle(word.lemma))}${
+                            typeof ParlourTTS !== 'undefined' ? ParlourTTS.button(word.lemma, { type: 'vocabulary' }) : ''}</span>
+                        <span class="dk-word-en">${esc(gloss)}</span>
+                    </div>
+                    <div class="dk-utility-row">
+                        <button class="dk-link-btn" data-trouble-example="${esc(word.lemma)}">Example</button>
+                        <button class="dk-link-btn" data-trouble-edit="${esc(word.lemma)}">Edit translation</button>
+                        <button class="dk-link-btn" data-trouble-return="${esc(word.lemma)}">Back to review</button>
+                    </div>
+                    <div class="dk-trouble-help hidden" data-trouble-help="${esc(word.lemma)}"></div>
+                </li>
+            `;
+        }).join('');
+        return `
+            <section class="dk-trouble" aria-labelledby="dk-trouble-title">
+                <div class="dk-words-head">
+                    <span class="dk-words-count" id="dk-trouble-title">Trouble words · ${words.length}</span>
+                    <button class="dk-link-btn" data-trouble-learn="1">Learn ${words.length === 1 ? 'it' : 'these'}</button>
+                </div>
+                <p class="dk-meta-line">Missed eight times or more, so the schedule clearly isn't doing it. They stay out of Review until you send them back, with a fresh start.</p>
+                <ul class="dk-words">${rows}</ul>
+            </section>
+        `;
+    }
+
     function detailHtml(deck) {
         const s = statusOf(deck);
         const isCustom = deck.kind === 'custom';
@@ -1586,13 +1635,13 @@ const Decks = (function () {
         const rows = words.map(word => {
             const isKnownWord = word.known || (typeof isKnown === 'function' && isKnown(word.lemma));
             const card = cardFor(word.lemma);
-            // Leech (card.leech, set by engine/srs.js's scheduleCard() once
-            // it's been rated "again" SRS_CONFIG.LEECH_THRESHOLD times)
-            // outranks mastered/learning here — a card can be several
-            // reviews in AND still be the one that keeps not sticking.
+            // A trouble word (engine/srs.js isTroubleWord(): missed
+            // SRS_CONFIG.LEECH_THRESHOLD times, out of Review) outranks
+            // mastered/learning here — a card can be several reviews in
+            // AND still be the one that keeps not sticking.
             const state = isKnownWord ? 'known'
                 : !card ? 'not added'
-                : card.leech ? 'leech'
+                : wordIsTrouble(card) ? 'trouble'
                 : (card.reviews || 0) >= 3 ? 'mastered'
                 : (card.reviews || 0) >= 1 ? 'learning'
                 : 'new';
@@ -1674,6 +1723,7 @@ const Decks = (function () {
                     <p id="dict-add-feedback" class="dk-meta-line"></p>
                 ` : ''}
             </div>
+            ${troubleHtml(deck)}
             ${words.length > 1 ? `
                 <div class="dk-words-head">
                     <span class="dk-words-count">${words.length} ${words.length === 1 ? 'word' : 'words'}</span>
@@ -1684,6 +1734,74 @@ const Decks = (function () {
             ` : ''}
             <ul class="dk-words${removable ? ' dk-words-removable' : ''}">${rows || '<li class="dk-empty">No words yet.</li>'}</ul>
         `;
+    }
+
+    // Open a deck's detail on the next render (Journey's trouble-word link
+    // sets it, then shows the tab, which renders).
+    function openDeckById(id) {
+        openDeck = id;
+        sortOrder = 'natural';
+        studyMode = null;
+        studyWords = null;
+    }
+
+    function wireTrouble(host, deck) {
+        const helpFor = lemma => Array.from(host.querySelectorAll('[data-trouble-help]'))
+            .find(el => el.getAttribute('data-trouble-help') === lemma);
+        host.querySelectorAll('[data-trouble-learn]').forEach(el => {
+            el.onclick = function () {
+                studyWords = troubleWordsOf(deck);
+                studyMode = 'learn';
+                render();
+            };
+        });
+        host.querySelectorAll('[data-trouble-return]').forEach(el => {
+            el.onclick = function () {
+                const lemma = el.getAttribute('data-trouble-return');
+                if (typeof returnTroubleWord === 'function' && returnTroubleWord(lemma)) {
+                    if (typeof UI !== 'undefined' && UI.toast) UI.toast(`"${lemma}" is back in review, starting fresh.`, 'info');
+                    render();
+                }
+            };
+        });
+        host.querySelectorAll('[data-trouble-example]').forEach(el => {
+            el.onclick = async function () {
+                const lemma = el.getAttribute('data-trouble-example');
+                const help = helpFor(lemma);
+                if (!help) return;
+                help.classList.remove('hidden');
+                help.textContent = 'Looking for a sentence…';
+                const found = (typeof VocabularyDriller !== 'undefined' && VocabularyDriller.exampleFor)
+                    ? await VocabularyDriller.exampleFor(lemma).catch(() => null) : null;
+                const langAttr = (typeof Lang !== 'undefined' && Lang.htmlLang) ? ` lang="${esc(Lang.htmlLang())}"` : '';
+                help.innerHTML = found
+                    ? `<p class="dk-trouble-sentence"${langAttr}>${esc(found.sentence)}</p>
+                       ${found.english ? `<p class="dk-meta-line">${esc(found.english)}</p>` : ''}`
+                    : '<p class="dk-meta-line">No sentence with this word in the course yet.</p>';
+            };
+        });
+        host.querySelectorAll('[data-trouble-edit]').forEach(el => {
+            el.onclick = function () {
+                const lemma = el.getAttribute('data-trouble-edit');
+                const help = helpFor(lemma);
+                const card = cardFor(lemma);
+                if (!help || !card) return;
+                help.classList.remove('hidden');
+                help.innerHTML = `
+                    <div class="dk-dictionary-add">
+                        <input type="text" class="lsn-input" data-trouble-input="1" value="${esc(card.english || '')}"
+                               aria-label="Translation for ${esc(lemma)}">
+                        <button class="dk-secondary" data-trouble-save="1">Save</button>
+                    </div>`;
+                const input = help.querySelector('[data-trouble-input]');
+                const save = () => {
+                    if (typeof setCardTranslation === 'function' && setCardTranslation(lemma, input.value)) render();
+                };
+                help.querySelector('[data-trouble-save]').onclick = save;
+                input.onkeydown = e => { if (e.key === 'Enter') save(); };
+                input.focus();
+            };
+        });
     }
 
     function addKnownWordByHand() {
@@ -1776,7 +1894,8 @@ const Decks = (function () {
         if (studyMode && deck) {
             const limit = getStoredSessionLimit(deck.id);
             const sessionWords = selectSessionWords(deck, limit);
-            const gameWords = sessionWords.length >= 2 ? sessionWords : (wordsOf(deck).length >= 2 ? wordsOf(deck).slice(0, 2) : sessionWords);
+            const gameWords = (studyWords && studyWords.length) ? studyWords
+                : sessionWords.length >= 2 ? sessionWords : (wordsOf(deck).length >= 2 ? wordsOf(deck).slice(0, 2) : sessionWords);
 
             if (studyMode === 'match' && typeof DeckMatch !== 'undefined') {
                 DeckMatch.render(host, {
@@ -1790,7 +1909,7 @@ const Decks = (function () {
             if (studyMode === 'learn' && typeof DeckLearn !== 'undefined') {
                 DeckLearn.render(host, {
                     words: gameWords,
-                    onExit: () => { studyMode = null; render(); }
+                    onExit: () => { studyMode = null; studyWords = null; render(); }
                 });
                 return;
             }
@@ -1828,6 +1947,7 @@ const Decks = (function () {
         host.querySelectorAll('[data-open-learn]').forEach(el => {
             el.onclick = function () { studyMode = 'learn'; render(); };
         });
+        if (deck) wireTrouble(host, deck);
         host.querySelectorAll('[data-open-blast]').forEach(el => {
             el.onclick = function () { studyMode = 'blast'; render(); };
         });
@@ -1971,7 +2091,7 @@ const Decks = (function () {
         openAddToDeckPicker, openBulkAddPicker, allMyDeckLemmas,
         openImportDeck, parseImportLines,
         prioritizeWords, selectSessionWords, reviewPlan, getStoredSessionLimit, setStoredSessionLimit,
-        recordDeckReview
+        recordDeckReview, openDeckById
     };
 })();
 

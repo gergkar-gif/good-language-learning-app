@@ -108,6 +108,13 @@ credit([{ lemma: 'sol', rating: 'good' }]);
 assert.ok(get('sol').reviews === 2 && get('sol').interval >= 1, 'recognition moved');
 console.log('✓ Learn stage 4 wrong counts as hard (due cards only)');
 
+// 4d. A trouble word (8 misses) is out of review: credits leave it alone.
+reset([card('llave', { lapses: 8 })]);
+const llaveBefore = JSON.stringify(get('llave'));
+credit([{ lemma: 'llave', rating: 'again' }, { lemma: 'llave', rating: 'weak' }]);
+assert.strictEqual(JSON.stringify(get('llave')), llaveBefore);
+console.log('✓ trouble words take no practice credit');
+
 // 5. Words with no card are not enrolled.
 reset([]);
 credit([{ lemma: 'nuevo', rating: 'again' }, { lemma: 'otro', rating: 'weak' }]);

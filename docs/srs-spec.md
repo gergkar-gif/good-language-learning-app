@@ -131,6 +131,16 @@ Still open: fitting personal weights, once learners have logs to fit.
 - **Leeches:** at 8 lapses the card is suspended and listed under "Trouble
   words" in the deck detail and Journey, each with a help action. Coming back
   resets the schedule, not the log.
+  As built (2026-12-05, ACHIEVED.md 162): a "trouble word" is a card with 8+
+  lapses in either direction (`isTroubleWord()`; no separate flag). Review
+  and practice credits skip it. Decks shows "Trouble words" above a deck's
+  word list with Example (a course sentence using the word, preferring its
+  own lesson: `VocabularyDriller.exampleFor()`), Edit translation (the
+  card's gloss), a Learn round over the deck's trouble words, and Back to
+  review (`returnTroubleWord()`: a new card again, lapses 0, production
+  restarts later; the log is kept, and it counts as a new word for the
+  daily limit). Journey's vocabulary card names them and links to "All my
+  words".
 - **Backlog:** a daily review ceiling of 150, sorted
   by retrievability. New cards pause while more than 150 cards are due.
 - **Progress states:** new; learning (stability < 3 days); young (3–21
