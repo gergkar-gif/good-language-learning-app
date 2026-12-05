@@ -1,0 +1,110 @@
+# SRS spec: Decks review, scheduling and progress
+
+Decided with the user on 2026-12-05 (grill session after the Decks bug review).
+ROADMAP item 162. This is the target design; `engine/srs.js` and
+`engine/decks.js` are moved to it in three phases.
+
+## Decisions
+
+| Topic | Decision |
+|---|---|
+| Review on a deck | Due cards first, scheduled as usual. When none are left, offer "Practice the rest": it never changes a schedule. |
+| Custom and imported decks | A word gets a card the first time it is rated in Review. Adding or importing only edits membership. |
+| Algorithm | FSRS (current version) replaces SM-2. Existing cards are migrated. |
+| New-word limit | Limited at review time: each day introduces at most N new cards. Adding words is never blocked, whatever path adds them. |
+| Directions | Recognition (target → English) and production (English → target) get separate schedules on the same word. Production starts once recognition is stable. |
+| Leeches | A leech leaves review and gets targeted help: example sentence from its lesson, a Learn round, or editing the translation. It then goes back with a fresh schedule. |
+| Known words | Never shown in Review, whether marked by hand, credited by a level test or graduated. Practice modes (Match, Learn, Blast) may still use them. Graduation stays, restated in FSRS terms. |
+| Grading | Type mode sets the grade from the answer: wrong = Again, right with a near miss (accent or typo) = Hard, right = Good, optional Easy. Flip mode keeps the four buttons. |
+| Review log | Every rating is logged on the device. Sync carries a trimmed copy (the last 12 months, compacted). Used to fit personal FSRS weights, for a true retention figure in Journey, and for a forecast. |
+| Backlog | A daily review ceiling. Due cards are shown lowest retrievability first (closest to being forgotten); the rest roll over. No new cards while the backlog is over a threshold. |
+| Progress | Word states come from FSRS stability: new, learning, young, mature, known. The deck meter shows mature + known. Review count no longer defines "mastered". |
+
+## Phase 1: fix the bugs found on 2026-12-05 (SM-2 stays)
+
+1. **Deck review re-rates cards that aren't due.** `startReviewSession()` gets
+   every deck word and `rateCard()` schedules `_original` whatever its due
+   date. Three passes in a few seconds made *hola* "mastered" with a 6-day
+   interval. Fix: a deck session serves the deck's due cards (and its
+   never-rated words, under the daily new-card limit), then offers "Practice
+   the rest", whose ratings go to the session stats only. Same rule as
+   `creditPractice()` already applies to Match, Learn and Blast.
+2. **Custom and imported decks never record progress.** Their words are
+   ephemeral cards in Review, so nothing is saved and the deck stays "none
+   added yet". Fix: rating an ephemeral card in Review creates its card
+   (`clearSrsLemmaReset`, `newCardSchedule`, then `scheduleCard`). The "Add to
+   deck" picker stops creating cards on add (`addWordToDeck`), so every add
+   path behaves the same.
+3. **Known words appear in deck review.** Fix: `reviewDeck()` leaves out
+   words where `isKnown()` is true.
+4. **The A–Z sort sorts by the article** ("el amigo" before "encantado").
+   Fix: `orderedWords()` compares the lemma with `localeCompare(…, lang)`,
+   and still displays it with its article.
+5. **Imported words keep their article.** "el perro" from Quizlet is a custom
+   word and never matches *perro*. Fix: `parseImportLines()` strips a leading
+   article the course's morphology recognises, when the rest is a dictionary
+   noun.
+6. **Auto-detect splits a dash line on its comma** (`comer - to eat, to have
+   lunch`), and CSV loses escaped quotes (`""`). Fix: in auto mode, choose one
+   delimiter per file from the lines that have it, try the dash before the
+   comma, and handle `""` in `_splitCsvLine()`.
+7. **"Words to review" is one global setting** for every deck and course.
+   Fix: store it per deck, under `Lang.key()`.
+8. **Stale comments in `engine/decks.js`:** the picker says "membership only"
+   (it creates cards) and the Review-button comment says Review activates
+   words (it doesn't). Correct them with the fixes above.
+9. **The new-word cap only covers the Reader** (`canAddNewWord()`); lessons,
+   the picker and the Library's bulk add skip it. Fix: drop the add-time cap
+   and limit new cards in the review queue instead (`getNewCards()`), N per
+   day.
+
+Tests: extend `tests/decks/test-deck-review-isolation.js` (it currently
+asserts that a non-due card's review count goes up, which is bug 1) and
+`tests/decks/test-import.js`.
+
+## Phase 2: FSRS
+
+- Port the FSRS scheduler into `engine/srs.js` behind the existing
+  `previewSchedule()` / `scheduleCard()` interface, so rating labels, fuzz and
+  `creditPractice()` keep working. Card fields: `stability`, `difficulty`,
+  `due`, `lastReviewed`, `lapses`, `state`.
+- Use the published default weights at first. Target retention is a setting
+  (default 0.9).
+- Migrate SM-2 cards with the FSRS project's documented conversion from
+  interval and ease. Read it from the project's source before implementing,
+  not from memory.
+- `creditPractice()`'s `weak` rating (a correct Match or Blast hit) maps to an
+  FSRS Hard that only counts when the card is due, as now.
+- Review log: `{lemma, dir, t, grade, ms, elapsed, stabilityBefore}` per rating,
+  stored under `Lang.key('reviewLog')`. Sync (`engine/sync.js`, the Cloudflare
+  Worker and D1) carries the last 12 months; check the payload size limits
+  first.
+- Fit personal weights on the device once there are enough logged reviews
+  (threshold to set from the FSRS optimiser's own guidance).
+- Graduation: stability ≥ 180 days and 5+ reviews (the current rule in
+  stability terms).
+
+## Phase 3: directions, leeches, backlog, progress
+
+- **Directions:** each word has `recog` and `prod` schedules. `prod` starts
+  when `recog` stability reaches 3 days, so a new word costs one card on day
+  one. The global direction toggle goes; a session mixes both. Typed answers
+  belong to `prod`.
+- **Grading from typed answers:** the near-miss check reuses the
+  accent-sensitive `normalise()` rules (Hungarian keeps accents) and
+  `generateAnswerDiff()`.
+- **Leeches:** at 8 lapses the card is suspended and listed under "Trouble
+  words" in the deck detail and Journey, each with a help action. Coming back
+  resets the schedule, not the log.
+- **Backlog:** a daily review ceiling (default to be agreed, e.g. 150), sorted
+  by retrievability. New cards pause while due cards exceed the ceiling.
+- **Progress states:** new; learning (stability < 3 days); young (3–21
+  days); mature (21+ days); known. Shown in the deck word list, the deck
+  meter (mature + known) and Journey. Journey also shows true retention from
+  the log and a 7-day forecast.
+
+## Defaults still to agree
+
+New cards per day (proposed 15), daily review ceiling (proposed 150), backlog
+threshold that pauses new cards (proposed: due > ceiling), target retention
+(proposed 0.9).
