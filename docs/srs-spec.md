@@ -98,15 +98,18 @@ asserts that a non-due card's review count goes up, which is bug 1) and
 - **Leeches:** at 8 lapses the card is suspended and listed under "Trouble
   words" in the deck detail and Journey, each with a help action. Coming back
   resets the schedule, not the log.
-- **Backlog:** a daily review ceiling (default to be agreed, e.g. 150), sorted
-  by retrievability. New cards pause while due cards exceed the ceiling.
+- **Backlog:** a daily review ceiling of 150, sorted
+  by retrievability. New cards pause while more than 150 cards are due.
 - **Progress states:** new; learning (stability < 3 days); young (3–21
   days); mature (21+ days); known. Shown in the deck word list, the deck
   meter (mature + known) and Journey. Journey also shows true retention from
   the log and a 7-day forecast.
 
-## Defaults still to agree
+## Defaults (agreed with the user 2026-12-05)
 
-New cards per day (proposed 15), daily review ceiling (proposed 150), backlog
-threshold that pauses new cards (proposed: due > ceiling), target retention
-(proposed 0.9).
+| Setting | Value |
+|---|---|
+| New words introduced per day | 20 (`NEW_WORDS_DAILY_CAP`, live since phase 1) |
+| Daily review ceiling | 150 |
+| New words pause | while more is due than one day's ceiling (150) |
+| FSRS target retention | 0.9 |
