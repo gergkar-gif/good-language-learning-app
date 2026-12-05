@@ -68,7 +68,9 @@ const Home = (function () {
 
         return {
             size: deck.length,
-            due: due,
+            // New cards beyond today's limit are held back (dueQueue() in
+            // engine/srs.js), so the count matches what Review serves.
+            due: (typeof countDueToday === 'function') ? countDueToday() : due,
             waitMinutes: soonest === null ? null : Math.max(1, Math.round((soonest - now) / 60000))
         };
     }

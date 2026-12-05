@@ -16,6 +16,7 @@ let xpData = {
     importedStreak: null
 };
 
+// New words introduced in review per day (docs/srs-spec.md).
 const NEW_WORDS_DAILY_CAP = 20;
 
 const REVIEW_XP = { again: 0, hard: 1, good: 2, easy: 3 };
@@ -114,11 +115,8 @@ function getDailyNewWords(dateStr) {
     return xpData.dailyNewWords[dateStr] || 0;
 }
 
-function canAddNewWord() {
-    return getDailyNewWords(getTodayString()) < NEW_WORDS_DAILY_CAP;
-}
-
-// Adding a word is worth no XP — it only counts against the daily cap.
+// A word counts against the cap when it is first reviewed, not when it is
+// added (rateCard() in engine/srs.js; newCardsLeftToday() reads the cap).
 function recordNewWord() {
     const today = getTodayString();
     if (!xpData.dailyNewWords[today]) {
@@ -322,6 +320,7 @@ function renderRankUpCard(rankAfter) {
 // ============================================
 // Count due cards across the entire SRS deck.
 function getCardsDueCount() {
+    if (typeof countDueToday === 'function') return countDueToday();
     const deck = (typeof srsDeck !== 'undefined' && Array.isArray(srsDeck)) ? srsDeck : [];
     if (!deck.length) return 0;
     const now = Date.now();

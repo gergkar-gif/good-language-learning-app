@@ -22,6 +22,8 @@ ROADMAP item 162. This is the target design; `engine/srs.js` and
 
 ## Phase 1: fix the bugs found on 2026-12-05 (SM-2 stays)
 
+**Done 2026-12-05** (ACHIEVED.md 162). As built: new words are limited to 20 a day (the existing `NEW_WORDS_DAILY_CAP`), and a practice round earns no XP and doesn't count as reviews.
+
 1. **Deck review re-rates cards that aren't due.** `startReviewSession()` gets
    every deck word and `rateCard()` schedules `_original` whatever its due
    date. Three passes in a few seconds made *hola* "mastered" with a 6-day

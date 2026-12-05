@@ -57,28 +57,34 @@ const Decks = (function () {
     let sortOrder = 'natural'; // 'natural' | 'alphabetical' — how the open deck's word list is displayed. Shuffling is a per-mode concern (Match/Learn already randomize their own round), never something that reorders the list itself.
     let studyMode = null;      // null | 'match' | 'learn' | 'blast' — which study mode (if any) is open over the current deck
 
-    const SESSION_LIMIT_KEY = 'parlour_deck_session_limit';
-
-    function getStoredSessionLimit() {
-        try {
-            if (typeof localStorage === 'undefined') return null;
-            const raw = localStorage.getItem(SESSION_LIMIT_KEY);
-            if (raw) {
-                const n = parseInt(raw, 10);
-                if (!isNaN(n) && n > 0) return n;
-            }
-        } catch (error) {}
-        return null;
+    // "Words to review" is remembered per deck and per course, so setting 5
+    // on one deck doesn't quietly limit every other one.
+    function sessionLimitsKey() {
+        return (typeof Lang !== 'undefined' && Lang.key) ? Lang.key('deckSessionLimits') : 'parlour_deckSessionLimits';
     }
 
-    function setStoredSessionLimit(limit) {
+    function readSessionLimits() {
+        try {
+            if (typeof localStorage === 'undefined') return {};
+            const parsed = JSON.parse(localStorage.getItem(sessionLimitsKey()) || '{}');
+            return (parsed && typeof parsed === 'object') ? parsed : {};
+        } catch (error) {
+            return {};
+        }
+    }
+
+    function getStoredSessionLimit(deckId) {
+        const n = parseInt(readSessionLimits()[deckId || '_all'], 10);
+        return (!isNaN(n) && n > 0) ? n : null;
+    }
+
+    function setStoredSessionLimit(limit, deckId) {
         try {
             if (typeof localStorage === 'undefined') return;
-            if (limit && limit > 0) {
-                localStorage.setItem(SESSION_LIMIT_KEY, String(limit));
-            } else {
-                localStorage.removeItem(SESSION_LIMIT_KEY);
-            }
+            const limits = readSessionLimits();
+            if (limit && limit > 0) limits[deckId || '_all'] = limit;
+            else delete limits[deckId || '_all'];
+            localStorage.setItem(sessionLimitsKey(), JSON.stringify(limits));
         } catch (error) {}
     }
 
@@ -144,8 +150,8 @@ const Decks = (function () {
     // that is due. Counted rather than stored, so adding a card anywhere in
     // the app is reflected everywhere without bookkeeping.
     function statusOf(deck) {
-        let inDeck = 0, due = 0, mastered = 0, eligible = 0, cardsInDeck = 0;
-        const now = new Date();
+        let inDeck = 0, due = 0, mastered = 0, eligible = 0, cardsInDeck = 0, newDue = 0;
+        const now = Date.now();
         const words = wordsOf(deck);
 
         words.forEach(word => {
@@ -172,8 +178,13 @@ const Decks = (function () {
             inDeck++;
             cardsInDeck++;
             if ((card.reviews || 0) >= 3) mastered++;
-            if (!card.nextReview || new Date(card.nextReview) <= now) due++;
+            if (!cardIsDue(card, now)) return;
+            if (cardIsNew(card)) newDue++;
+            else due++;
         });
+        // New cards count as due only up to today's new-word limit, the same
+        // way Review serves them.
+        due += Math.min(newDue, newLeftToday());
 
         const missing = eligible - cardsInDeck;
         return {
@@ -184,6 +195,45 @@ const Decks = (function () {
             missing: missing,
             ready: words.length
         };
+    }
+
+    // engine/srs.js owns "new", "due" and the daily new-card limit; the
+    // fallbacks only matter when this file runs without it (unit tests).
+    function cardIsNew(card) {
+        return (typeof isNewCard === 'function') ? isNewCard(card) : (!card.lastReviewed && !(card.reviews > 0));
+    }
+    function cardIsDue(card, now) {
+        return (typeof isCardDue === 'function') ? isCardDue(card, now) : (!card.nextReview || new Date(card.nextReview).getTime() <= now);
+    }
+    function newLeftToday() {
+        return (typeof newCardsLeftToday === 'function') ? newCardsLeftToday() : Infinity;
+    }
+    function wordIsKnown(word) {
+        return !!(word.known || (typeof isKnown === 'function' && isKnown(word.lemma)));
+    }
+
+    // What Review on a deck covers (docs/srs-spec.md): the deck's due cards,
+    // most overdue first, then words never rated (with or without a card)
+    // up to today's new-word limit, in deck order. Everything else, minus
+    // known words, is offered afterwards as "Practice the rest", which
+    // never changes a schedule. Due words over the session limit are left
+    // for the next Review rather than practised early.
+    function reviewPlan(deck, limit) {
+        const now = Date.now();
+        const reviewing = [], fresh = [], rest = [];
+        wordsOf(deck).forEach(word => {
+            if (wordIsKnown(word)) return;
+            const card = cardFor(word.lemma);
+            if (!card || cardIsNew(card)) { fresh.push(word); return; }
+            if (cardIsDue(card, now)) reviewing.push({ word, at: card.nextReview ? new Date(card.nextReview).getTime() : 0 });
+            else rest.push(word);
+        });
+        reviewing.sort((a, b) => a.at - b.at);
+        const newLeft = newLeftToday();
+        let due = reviewing.map(r => r.word).concat(fresh.slice(0, newLeft));
+        const heldBack = fresh.slice(newLeft);
+        if (limit && limit > 0) due = due.slice(0, limit);
+        return { due, rest: rest.concat(heldBack) };
     }
 
     const recentDeckReviews = new Map(); // lemma -> timestamp
@@ -366,29 +416,9 @@ const Decks = (function () {
 
         deck.words.push({ lemma: clean, translation: finalTranslation, pos: finalPos });
         saveMyDecks();
-
-        // Adding a word now activates it for review on the spot, the same
-        // way reviewDeck() already does for a whole deck at once — before
-        // this (2026-09-02), "Add to a deck" looked like it captured the
-        // word but didn't actually make it reviewable, due, or counted
-        // anywhere (Home's Review door, Journey's stats) until the deck
-        // was separately opened and reviewed later. Skipped for a word
-        // that's already graduated, same guard reviewDeck() itself uses,
-        // so this can't silently un-graduate a known word.
-        const alreadyGraduated = typeof isKnown === 'function' && isKnown(clean);
-        if (!cardFor(clean) && !alreadyGraduated) {
-            if (typeof clearSrsLemmaReset === 'function') clearSrsLemmaReset(clean);
-            srsDeck.push(Object.assign({
-                spanish: clean,
-                english: finalTranslation || 'unknown',
-                type: finalPos || 'unknown',
-                source: deckId,
-                added: new Date().toISOString()
-            }, newCardSchedule()));
-            saveDeck();
-            if (typeof updateSRSCounter === 'function') updateSRSCounter();
-        }
-
+        // Membership only, like the editor and the importer: the word gets
+        // its review card the first time it is rated in the deck's Review
+        // (docs/srs-spec.md), so stashing 50 words doesn't make 50 due today.
         return true;
     }
 
@@ -411,12 +441,10 @@ const Decks = (function () {
     // ----------------------------------------
     // ACTIONS — review
     // ----------------------------------------
-    // Reviewing a deck IS what turns its membership into SRS activation —
-    // there used to be a separate "Add N to review" step required before
-    // Review would do anything, which was exactly the two-clicks-for-one-
-    // action friction the whole flow got simplified to remove (2026-08-27).
-    // Reviewing a deck opens a flashcard review session for that deck's words
-    // without bulk-inserting them into the global srsDeck / "All my words".
+    // Reviewing a deck serves reviewPlan()'s due words. A word without a
+    // card gets one on its first rating (rateCard() in engine/srs.js), so a
+    // deck's words are taken on one at a time, as they are reviewed, never
+    // bulk-inserted into "All my words".
     async function reviewDeck(id, options) {
         // Same fix as load()'s own Lexicon.load() call above, for the same
         // reason: without it, article() finds no gender data and every card
@@ -429,16 +457,19 @@ const Decks = (function () {
         if (typeof Lexicon !== 'undefined' && !Lexicon.isLoaded()) await Lexicon.load();
 
         const deck = id === 'all' ? null : byId(id);
-        const deckWords = deck ? wordsOf(deck) : null;
         const opts = Object.assign({}, options);
-        if (deckWords && (!opts.words || !opts.words.length)) {
-            opts.words = opts.limit ? selectSessionWords(deck, opts.limit) : deckWords;
+        if (!deck) {
+            startReviewSession(null, 'All decks', opts);
+            return;
         }
 
-        const effectiveWords = opts.words || deckWords;
-        startReviewSession(effectiveWords ? effectiveWords.map(w => w.lemma) : null,
-                           deck ? deck.name : 'All decks',
-                           opts);
+        const plan = reviewPlan(deck, opts.limit);
+        if (!plan.due.length && plan.rest.length) {
+            // Nothing due: the button already says Practice, so go straight there.
+            startReviewSession(plan.rest.map(w => w.lemma), deck.name, { words: plan.rest, practice: true });
+            return;
+        }
+        startReviewSession(plan.due.map(w => w.lemma), deck.name, { words: plan.due, practiceWords: plan.rest });
     }
 
     // ----------------------------------------
@@ -688,7 +719,7 @@ const Decks = (function () {
     function _cleanImportField(val) {
         if (!val) return '';
         return String(val)
-            .replace(/^["']|["']$/g, '') // strip surrounding quotes
+            .replace(/^"([\s\S]*)"$|^'([\s\S]*)'$/, '$1$2') // strip a matched pair of surrounding quotes
             .replace(/<[^>]*>/g, ' ')     // strip HTML tags (e.g. from Anki rich text)
             .replace(/&nbsp;/gi, ' ')
             .replace(/\s+/g, ' ')
@@ -701,7 +732,10 @@ const Decks = (function () {
         let inQuotes = false;
         for (let i = 0; i < line.length; i++) {
             const ch = line[i];
-            if (ch === '"') {
+            if (ch === '"' && inQuotes && line[i + 1] === '"') {
+                current += '"';    // "" inside a quoted field is a literal quote
+                i++;
+            } else if (ch === '"') {
                 inQuotes = !inQuotes;
             } else if (ch === ',' && !inQuotes) {
                 result.push(current);
@@ -714,33 +748,53 @@ const Decks = (function () {
         return result;
     }
 
+    // Auto-detection, strongest signal first. A dash with spaces round it
+    // beats a comma, which is as likely to sit inside a translation
+    // ("comer - to eat, to have lunch") as to separate the columns.
+    const IMPORT_DELIMITERS = [
+        { id: 'tab', test: line => line.includes('\t'), split: line => line.split('\t') },
+        { id: 'semicolon', test: line => line.includes(';'), split: line => line.split(';') },
+        { id: 'dash', test: line => /\s[—-]\s/.test(line), split: line => line.split(/\s+[—-]\s+/) },
+        { id: 'comma', test: line => line.includes(','), split: line => _splitCsvLine(line) },
+        { id: 'colon', test: line => line.includes(' : '), split: line => line.split(/\s+:\s+/) }
+    ];
+
+    // "el perro" from a Quizlet set is the dictionary's "perro": drop a
+    // leading article when what follows is a noun that takes it, so the
+    // word matches the lexicon and any card it already has.
+    function _stripImportArticle(word) {
+        if (typeof Lexicon === 'undefined' || !Lexicon.isLoaded || !Lexicon.isLoaded()) return word;
+        const m = word.match(/^([^\s']+)\s+(.+)$/) || word.match(/^([^\s']+')(.+)$/);
+        if (!m || !Lexicon.define(m[2])) return word;
+        const accepted = (Lexicon.acceptedArticles && Lexicon.acceptedArticles(m[2])) || [];
+        const shown = Lexicon.withArticle ? String(Lexicon.withArticle(m[2])).toLowerCase() : '';
+        return (accepted.includes(m[1]) || shown === word) ? m[2] : word;
+    }
+
     function parseImportLines(rawText, options = {}) {
         if (!rawText || typeof rawText !== 'string') return [];
         const flipped = !!options.flipped;
         const delimiterOpt = options.delimiter || 'auto';
 
-        const lines = rawText.split(/\r?\n/);
+        const lines = rawText.split(/\r?\n/).map(l => l.trim())
+            // Ignore empty lines and Anki/metadata headers starting with #
+            .filter(line => line && !line.startsWith('#'));
         const parsed = [];
 
-        for (const rawLine of lines) {
-            const line = rawLine.trim();
-            // Ignore empty lines and Anki/metadata headers starting with #
-            if (!line || line.startsWith('#')) continue;
+        // One delimiter for the whole file: the strongest one every line
+        // has. A file with no common delimiter is read line by line.
+        const chosen = delimiterOpt === 'auto'
+            ? IMPORT_DELIMITERS.find(d => lines.length && lines.every(d.test))
+            : IMPORT_DELIMITERS.find(d => d.id === delimiterOpt);
 
+        for (const line of lines) {
             let parts = null;
-            if (delimiterOpt === 'tab' || (delimiterOpt === 'auto' && line.includes('\t'))) {
-                parts = line.split('\t');
-            } else if (delimiterOpt === 'semicolon' || (delimiterOpt === 'auto' && line.includes(';'))) {
-                parts = line.split(';');
-            } else if (delimiterOpt === 'comma' || (delimiterOpt === 'auto' && line.includes(','))) {
-                parts = _splitCsvLine(line);
-            } else if (delimiterOpt === 'auto' && (line.includes(' — ') || line.includes(' - '))) {
-                parts = line.split(/\s+[—\-]\s+/);
-            } else if (delimiterOpt === 'auto' && line.includes(' : ')) {
-                parts = line.split(/\s+:\s+/);
+            const delimiter = chosen || IMPORT_DELIMITERS.find(d => d.test(line));
+            if (delimiter) {
+                parts = delimiter.split(line);
             } else {
                 // Multi-space fallback
-                const wsParts = line.split(/\s{2,}|\t/);
+                const wsParts = line.split(/\s{2,}/);
                 if (wsParts.length >= 2) parts = wsParts;
             }
 
@@ -754,7 +808,7 @@ const Decks = (function () {
 
             if (!targetWord) continue;
 
-            const cleanLemma = targetWord.toLowerCase().trim();
+            const cleanLemma = _stripImportArticle(targetWord.toLowerCase().trim());
             const dictEntry = (typeof Lexicon !== 'undefined' && Lexicon.isLoaded()) ? Lexicon.define(cleanLemma) : null;
 
             parsed.push({
@@ -1063,9 +1117,9 @@ const Decks = (function () {
     // A standalone overlay, independent of the Decks tab's own render cycle,
     // so it can be opened from the reader (or any future word-tapping
     // surface) without navigating away from what the learner was doing.
-    // Adding a word here is membership only: it does not touch the SRS
-    // schedule, so a learner can stash 50 words in a deck without being
-    // asked to learn 50 words today.
+    // Adding a word here is membership only (addWordToDeck()): it does not
+    // touch the SRS schedule, so a learner can stash 50 words in a deck
+    // without being asked to learn 50 words today.
     function ensurePicker() {
         let el = document.getElementById('deck-picker');
         if (el) return el;
@@ -1497,9 +1551,11 @@ const Decks = (function () {
     // Flashcards with shuffle off matches what's on screen.
     function orderedWords(deck) {
         const natural = wordsOf(deck);
-        return sortOrder === 'alphabetical'
-            ? natural.slice().sort((a, b) => withArticle(a.lemma).localeCompare(withArticle(b.lemma)))
-            : natural;
+        if (sortOrder !== 'alphabetical') return natural;
+        // By the word itself, not its displayed article ("el amigo" sorts
+        // under a), in the course language's own alphabet.
+        const locale = (typeof Lang !== 'undefined' && Lang.code) ? Lang.code().split('-')[0] : undefined;
+        return natural.slice().sort((a, b) => a.lemma.localeCompare(b.lemma, locale));
     }
 
     function detailHtml(deck) {
@@ -1553,9 +1609,9 @@ const Decks = (function () {
             `;
         }).join('');
 
-        const savedLimit = getStoredSessionLimit();
+        const savedLimit = getStoredSessionLimit(deck.id);
         const displayLimit = (savedLimit && savedLimit > 0 && savedLimit <= words.length) ? savedLimit : '';
-        const reviewBadgeCount = (savedLimit && savedLimit > 0) ? Math.min(savedLimit, s.ready) : s.ready;
+        const plan = reviewPlan(deck, savedLimit);
 
         return `
             <button class="dk-back" data-close-deck="1">← All decks</button>
@@ -1579,18 +1635,15 @@ const Decks = (function () {
                     </div>
                 ` : ''}
 
-                <!-- Three equal ways to engage with this deck right now — same size,
-                     same weight, no one of them "the" primary action the way
-                     Review used to visually outrank Match/Learn. Review no
-                     longer needs a separate "add to review" step first — it
-                     activates any not-yet-added word on the spot (see
-                     reviewDeck()) — so its badge is simply "everything this
-                     click covers right now", not a status claim about which
-                     mode matters more. -->
+                <!-- Equal ways to engage with this deck right now — same size,
+                     same weight, no one of them "the" primary action. Review's
+                     badge is what it serves now (reviewPlan(): due words and
+                     today's new ones); with nothing due it becomes Practice,
+                     which leaves every schedule alone. -->
                 <div class="dk-study-row">
-                    <button class="dk-study-tab" data-review-deck="${esc(deck.id)}" ${s.ready ? '' : 'disabled'}>
-                        <span class="dk-study-tab-label">Review</span>
-                        ${s.ready ? `<span class="dk-study-tab-badge">${reviewBadgeCount}</span>` : ''}
+                    <button class="dk-study-tab" data-review-deck="${esc(deck.id)}" ${(plan.due.length || plan.rest.length) ? '' : 'disabled'}>
+                        <span class="dk-study-tab-label">${plan.due.length || !plan.rest.length ? 'Review' : 'Practice'}</span>
+                        ${plan.due.length ? `<span class="dk-study-tab-badge">${plan.due.length}</span>` : ''}
                     </button>
                     ${words.length > 1 ? `<button class="dk-study-tab" data-open-match="1"><span class="dk-study-tab-label">Match</span></button>` : ''}
                     ${words.length ? `<button class="dk-study-tab" data-open-learn="1"><span class="dk-study-tab-label">Learn</span></button>` : ''}
@@ -1713,7 +1766,7 @@ const Decks = (function () {
         // detail screen — closing it just clears studyMode and re-renders,
         // landing back on the same deck rather than the deck index.
         if (studyMode && deck) {
-            const limit = getStoredSessionLimit();
+            const limit = getStoredSessionLimit(deck.id);
             const sessionWords = selectSessionWords(deck, limit);
             const gameWords = sessionWords.length >= 2 ? sessionWords : (wordsOf(deck).length >= 2 ? wordsOf(deck).slice(0, 2) : sessionWords);
 
@@ -1851,10 +1904,7 @@ const Decks = (function () {
                 if (!deck) return;
                 const badge = host.querySelector('[data-review-deck] .dk-study-tab-badge');
                 if (!badge) return;
-                const curLimit = getStoredSessionLimit();
-                const totalReady = wordsOf(deck).length;
-                const count = (curLimit && curLimit > 0) ? Math.min(curLimit, totalReady) : totalReady;
-                badge.textContent = String(count);
+                badge.textContent = String(reviewPlan(deck, getStoredSessionLimit(deck.id)).due.length);
             };
 
             if (limitInput) {
@@ -1862,14 +1912,14 @@ const Decks = (function () {
                     const val = limitInput.value.trim();
                     const n = parseInt(val, 10);
                     const limit = (!isNaN(n) && n > 0) ? n : null;
-                    setStoredSessionLimit(limit);
+                    setStoredSessionLimit(limit, deck && deck.id);
                     updateBadge();
                 };
             }
             if (allBtn) {
                 allBtn.onclick = () => {
                     if (limitInput) limitInput.value = '';
-                    setStoredSessionLimit(null);
+                    setStoredSessionLimit(null, deck && deck.id);
                     updateBadge();
                 };
             }
@@ -1882,13 +1932,7 @@ const Decks = (function () {
                     reviewDeck('all');
                     return;
                 }
-                const targetDeck = byId(deckId);
-                const limit = getStoredSessionLimit();
-                const sessionWords = targetDeck ? selectSessionWords(targetDeck, limit) : null;
-                reviewDeck(deckId, {
-                    limit: limit && sessionWords ? Math.min(limit, sessionWords.length) : null,
-                    words: sessionWords
-                });
+                reviewDeck(deckId, { limit: getStoredSessionLimit(deckId) });
             };
         });
         host.querySelectorAll('[data-create-deck]').forEach(el => {
@@ -1918,7 +1962,7 @@ const Decks = (function () {
         render, load, statusOf, myDeck, reviewDeck,
         openAddToDeckPicker, openBulkAddPicker, allMyDeckLemmas,
         openImportDeck, parseImportLines,
-        prioritizeWords, selectSessionWords, getStoredSessionLimit, setStoredSessionLimit,
+        prioritizeWords, selectSessionWords, reviewPlan, getStoredSessionLimit, setStoredSessionLimit,
         recordDeckReview
     };
 })();

@@ -115,10 +115,12 @@ assert(
     'updateSRSCounter must dispatch srs-updated event'
 );
 
-const decksJs = fs.readFileSync(path.join(__dirname, '../../engine/decks.js'), 'utf8');
+// Deck words get their card on their first rating (enrolReviewedWord() in
+// engine/srs.js, docs/srs-spec.md), saved through saveDeck(), which updates
+// the counter.
 assert(
-    decksJs.includes('updateSRSCounter()'),
-    'decks.js must trigger updateSRSCounter on adding a card'
+    srsJs.includes('function enrolReviewedWord') && /function saveDeck\(\) \{[\s\S]*?updateSRSCounter\(\);/.test(srsJs),
+    'a deck word taken on in review must update the SRS counter via saveDeck()'
 );
 console.log('✓ SRS usability and badge synchronization verified');
 

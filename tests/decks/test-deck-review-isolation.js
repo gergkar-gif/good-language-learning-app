@@ -87,13 +87,17 @@ const Decks = require('../../engine/decks.js');
     assert.strictEqual(card1.isEphemeral, true, 'Candidate card should be ephemeral');
     console.log('[PASS] startReviewSession initializes ephemeral deck cards without mutating srsDeck.');
 
-    console.log('\n--- Test 2: Rating an ephemeral card does not insert it into srsDeck ---');
+    console.log('\n--- Test 2: Rating a deck word in Review gives it its card ---');
     const firstWord = card1.spanish;
     SRS.rateCard('good');
-    assert.strictEqual(srsDeck.length, 0, 'Rating an ephemeral card must not add it to srsDeck');
+    // docs/srs-spec.md: a deck word is taken on at its first rating.
+    const created = SRS.getDeck().find(c => c.spanish === firstWord);
+    assert.ok(created, 'The rated word now has a card');
+    assert.strictEqual(created.reviews, 1, 'Its first rating is recorded on the card');
+    assert.strictEqual(SRS.getDeck().length, 1, 'Only the rated word was taken on');
     const card2 = SRS.getCurrentReviewCard();
     assert.strictEqual(card2.spanish !== firstWord, true, 'Next card should be presented');
-    console.log('[PASS] Ephemeral card rating progresses session without srsDeck insertion.');
+    console.log('[PASS] A deck word is taken on at its first rating, one at a time.');
 
     console.log('\n--- Test 3: Existing srsDeck card in a deck session is preserved and updated ---');
     const existingCards = [{

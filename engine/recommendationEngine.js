@@ -1337,6 +1337,7 @@ const RecommendationEngine = (function () {
 
     function _dueWordCount() {
         if (typeof srsDeck === 'undefined' || !Array.isArray(srsDeck)) return 0;
+        if (typeof countDueToday === 'function') return countDueToday();
         const now = Date.now();
         return srsDeck.filter(card => !card.nextReview || Date.parse(card.nextReview) <= now).length;
     }

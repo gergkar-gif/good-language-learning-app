@@ -70,7 +70,7 @@
 
     <link rel="stylesheet" href="styles/base.css?v=2026-12-03audit">
     <link rel="stylesheet" href="styles/geometry.css?v=2026-09-30merged">
-    <link rel="stylesheet" href="styles/components.css?v=2026-12-03audit">
+    <link rel="stylesheet" href="styles/components.css?v=2026-12-05srs">
     <link rel="stylesheet" href="styles/layout.css?v=2026-11-25footer">
     <link rel="stylesheet" href="styles/utilities.css?v=2026-09-30merged">
     <link rel="stylesheet" href="styles/verbs.css?v=2026-09-30merged">
@@ -392,7 +392,7 @@
 <!-- Engine: core utilities (no deps) -->
 <!-- Must load first: everything below reads paths and storage keys from it. -->
 <script src="engine/lang.js?v=2026-12-04guess"></script>
-<script src="engine/xp.js?v=2026-09-14h"></script>
+<script src="engine/xp.js?v=2026-12-05srs"></script>
 <script src="engine/morphology/hungarian.js?v=2026-10-16kor"></script>
 <script src="engine/morphology/spanish.js?v=2026-10-01c"></script>
 <script src="engine/morphology/french.js?v=2026-10-16"></script>
@@ -401,7 +401,7 @@
 <script src="engine/morphology/czech.js?v=2026-11-12"></script>
 <script src="engine/morphology/slovak.js?v=2026-11-12"></script>
 <script src="engine/lexicon.js?v=2026-11-08"></script>
-<script src="engine/srs.js?v=2026-12-03lang"></script>
+<script src="engine/srs.js?v=2026-12-05srs"></script>
 <script src="engine/content-loader.js?v=2026-09-14h"></script>
 <script src="engine/ui.js?v=2026-09-17b"></script>
 <script src="engine/art.js?v=2026-10-03voice"></script>
@@ -415,7 +415,7 @@
 
 <!-- Engine: reader (depends on Content) -->
 <script src="engine/gloss-ai.js?v=2026-10-02b"></script>
-<script src="engine/reader.js?v=2026-12-03audit"></script>
+<script src="engine/reader.js?v=2026-12-05srs"></script>
 
 <!-- Engine: driller session-accuracy signal (only depends on Lang) — loaded
      before every driller that writes to it: verbs/speed, translation,
@@ -471,7 +471,7 @@
 <script src="engine/drills/writing.js?v=2026-11-26onboarding"></script>
 
 <!-- Engine: music studio (Learn from Music) -->
-<script src="engine/drills/music.js?v=2026-12-04nocookie"></script>
+<script src="engine/drills/music.js?v=2026-12-05srs"></script>
 
 <!-- Engine: video studio (Learn from Video) -->
 <script src="engine/drills/video.js?v=2026-12-04nocookie"></script>
@@ -517,7 +517,7 @@
 <script src="engine/diagnostic.js?v=2026-12-03-quit"></script>
 <script src="engine/learnerModel.js?v=2026-11-10placement"></script>
 <script src="engine/recommend.js?v=2026-09-14h"></script>
-<script src="engine/recommendationEngine.js?v=2026-12-04known"></script>
+<script src="engine/recommendationEngine.js?v=2026-12-05srs"></script>
 
 <!-- Engine: time-based sessions (step 5) — depends on LearnerPath,
      LearnerModel, RecommendationEngine, all loaded above -->
@@ -527,7 +527,7 @@
 <script src="engine/decks/match.js?v=2026-09-25sig2"></script>
 <script src="engine/decks/learn.js?v=2026-10-02f"></script>
 <script src="engine/decks/blast.js?v=2026-09-27b"></script>
-<script src="engine/decks.js?v=2026-11-26onboarding"></script>
+<script src="engine/decks.js?v=2026-12-05srs"></script>
 
 <!-- Engine: time-based session screen â€” depends on StudyPlan, GrammarDriller,
      VocabularyDriller, Decks, LevelTest, all loaded above -->
@@ -542,7 +542,7 @@
 <script src="engine/guide.js?v=2026-12-03age"></script>
 
 <!-- Engine: home (reads from every module above) -->
-<script src="engine/home.js?v=2026-11-26onboarding"></script>
+<script src="engine/home.js?v=2026-12-05srs"></script>
 
 <!-- Engine: cloud sync (step 7 — reads Lang, called by init's boot and Journey's Account card; lazy-loads Google Identity Services only when opening sign-in) -->
 <script src="engine/sync.js?v=2026-12-04known"></script>

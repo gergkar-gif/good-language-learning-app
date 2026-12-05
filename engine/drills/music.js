@@ -847,7 +847,6 @@ const MusicDriller = (function () {
                     added: new Date().toISOString()
                 }, schedule));
 
-                if (typeof recordNewWord === 'function') recordNewWord();
                 if (typeof saveDeck === 'function') saveDeck();
                 if (typeof updateSRSCounter === 'function') updateSRSCounter();
                 _showToast(`"${clean}" added to flashcards`);

@@ -108,7 +108,6 @@ function _ensureWordPopup() {
                 </div>
                 <div id="popup-body"></div>
                 <button id="popup-lesson-link" class="dk-link-btn wp-lesson-link" hidden></button>
-                <p id="popup-new-word-cap" class="wp-cap">Daily new word limit reached (20/20)</p>
                 <div class="wp-actions">
                     <button id="popup-add-btn" class="wp-add" onclick="addToSRS()">+ Add to review</button>
                     <button id="popup-add-to-deck-btn" class="wp-add-to-deck" onclick="openWordDeckPicker()">+ Add to a deck</button>
@@ -438,11 +437,11 @@ async function showWord(spanish, contextTokens, tokenIndex, looksLikeName, conte
             ? Lexicon.shortGloss(currentWordTranslation) : currentWordTranslation;
         LearnerModel.recordLookup(cleanWord, gloss, currentWordPos);
     }
-    const capWarning = document.getElementById('popup-new-word-cap');
+    // No daily cap here: new words are limited when they are first reviewed
+    // (newCardsLeftToday() in engine/srs.js), so adding is never blocked.
     const btn = document.getElementById('popup-add-btn');
     const alreadySaved = srsDeck.find(w => ((typeof Lang !== 'undefined' && Lang.targetLemma) ? Lang.targetLemma(w) : w.spanish) === cleanWord);
     const alreadyKnown = typeof isKnown === 'function' && isKnown(cleanWord);
-    const atCap = !canAddNewWord();
 
     btn.classList.remove('is-saved', 'is-disabled');
     // addToSRS() disables and recolours the button; undo that for the next word.
@@ -450,7 +449,6 @@ async function showWord(spanish, contextTokens, tokenIndex, looksLikeName, conte
     btn.style.background = '';
     // a name has no translation to learn, so there is nothing to add to a deck
     btn.style.display = (!readings.length && looksLikeName && !phrase) ? 'none' : '';
-    capWarning.style.display = 'none';
 
     if (alreadyKnown) {
         btn.textContent = '✓ Already known';
@@ -458,10 +456,6 @@ async function showWord(spanish, contextTokens, tokenIndex, looksLikeName, conte
     } else if (alreadySaved) {
         btn.textContent = '✓ Already in deck';
         btn.classList.add('is-saved');
-    } else if (atCap) {
-        btn.textContent = 'Daily limit reached';
-        btn.classList.add('is-disabled');
-        capWarning.style.display = 'block';
     } else {
         btn.textContent = '+ Add to review';
     }

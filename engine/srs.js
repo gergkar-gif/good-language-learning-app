@@ -356,6 +356,50 @@ function newCardSchedule() {
     };
 }
 
+// A card is new until its first rating ("again" later resets `reviews` to
+// 0 but leaves `lastReviewed`, so that is what tells the two apart).
+function isNewCard(card) {
+    return !card.lastReviewed && !(card.reviews > 0);
+}
+
+function isCardDue(card, now) {
+    const at = now || Date.now();
+    return !card.nextReview || new Date(card.nextReview).getTime() <= at;
+}
+
+// New words are limited when they are first reviewed, not when they are
+// added (docs/srs-spec.md): every path may add words freely, and each day
+// introduces at most NEW_WORDS_DAILY_CAP (engine/xp.js) of them. The rest
+// wait their turn, oldest first.
+function newCardsLeftToday() {
+    if (typeof NEW_WORDS_DAILY_CAP === 'undefined' || typeof getDailyNewWords !== 'function'
+        || typeof getTodayString !== 'function') return Infinity;
+    return Math.max(0, NEW_WORDS_DAILY_CAP - getDailyNewWords(getTodayString()));
+}
+
+// The cards a review should serve now, most overdue first, with today's
+// remaining new cards included and the rest held back.
+function dueQueue(cards, now) {
+    const at = now || Date.now();
+    let newLeft = newCardsLeftToday();
+    const time = card => card.nextReview ? new Date(card.nextReview).getTime() : 0;
+    return (cards || [])
+        .filter(card => isCardDue(card, at))
+        .sort((a, b) => time(a) - time(b))
+        .filter(card => {
+            if (!isNewCard(card)) return true;
+            if (newLeft > 0) { newLeft--; return true; }
+            return false;
+        });
+}
+
+// The one "how many are waiting" count: Home, Decks, the streak goal and
+// the recommendation engine all read it, so they agree with what Review
+// actually serves.
+function countDueToday() {
+    return dueQueue(typeof srsDeck !== 'undefined' ? srsDeck : []).length;
+}
+
 function clampEase(ease) {
     return Math.min(SRS_CONFIG.MAX_EASE, Math.max(SRS_CONFIG.MIN_EASE, ease));
 }
@@ -522,11 +566,6 @@ function addToSRS() {
         return;
     }
 
-    if (!canAddNewWord()) {
-        closePopup();
-        return;
-    }
-
     clearSrsLemmaReset(cleanWord);
     srsDeck.push(Object.assign({
         target: cleanWord,
@@ -551,7 +590,6 @@ function addToSRS() {
     _srsClosePopupTimer = setTimeout(closePopup, 600);
 
     try {
-        recordNewWord();
         updateReaderWordColors();
     } catch (error) {
         console.error('addToSRS bookkeeping failed:', error);
@@ -588,6 +626,11 @@ let reviewScopeName = '';
 // already uses for its own rank-up line.
 let reviewSessionStats = null;
 let reviewLimit = null;
+// A practice round ("Practice the rest" after a deck's due cards) shows
+// cards without scheduling them: reviewing early must not move a schedule,
+// the same rule creditPractice() applies to Match, Learn and Blast.
+let reviewPractice = false;
+let practiceOffer = null;  // { words, name } offered once the due cards run out, or null
 
 // Which side of the card shows first: 'es-en' is recognition (see Spanish,
 // recall the meaning), 'en-es' is production (see English, recall the
@@ -704,6 +747,9 @@ function updateReviewBanner() {
         const scopePrefix = reviewScope ? reviewScopeName + ' · ' : '';
         banner.textContent = `${scopePrefix}Card ${Math.min(current, reviewLimit)} of ${reviewLimit}`;
         banner.style.display = 'block';
+    } else if (reviewPractice) {
+        banner.textContent = 'Practice (schedules unchanged): ' + reviewScopeName;
+        banner.style.display = 'block';
     } else if (reviewScope) {
         banner.textContent = 'Reviewing: ' + reviewScopeName;
         banner.style.display = 'block';
@@ -718,6 +764,9 @@ function startReviewSession(lemmas, name, options) {
     reviewScope = lemmas ? new Set(lemmas) : null;
     reviewScopeName = reviewScope ? (name || 'Deck') : '';
     reviewLimit = (options && typeof options.limit === 'number' && options.limit > 0) ? options.limit : null;
+    reviewPractice = !!(options && options.practice);
+    practiceOffer = (!reviewPractice && options && Array.isArray(options.practiceWords) && options.practiceWords.length)
+        ? { words: options.practiceWords, name: name || 'Deck' } : null;
 
     if (options && Array.isArray(options.words) && options.words.length > 0) {
         scopedSessionCards = options.words.map(w => {
@@ -846,9 +895,11 @@ function renderReviewSessionSummary() {
                 Practice ${missedCount} missed ${missedCount === 1 ? 'word' : 'words'}
             </button>
         ` : ''}
+        ${(practiceOffer && !inTimedSession) ? practiceOfferHtml() : ''}
         ${inTimedSession ? '' : '<button class="dk-secondary" onclick="endReviewSession()">Done</button>'}
     `;
     summaryEl.style.display = 'block';
+    wirePracticeOffer(summaryEl);
 
     const practiseBtn = summaryEl.querySelector('[data-action="practice-missed"]');
     if (practiseBtn) practiseBtn.addEventListener('click', () => practiceMissedFromReview(s.missed));
@@ -867,6 +918,23 @@ function renderReviewSessionSummary() {
 // (same as Done would) so leaving Workshop later doesn't drop back into a
 // stale review screen, then switches tabs the same way Home's own
 // cross-tab links (goTab() in engine/home.js) do.
+// "Practice the rest": the deck's words that weren't due, as a round that
+// leaves every schedule alone.
+function practiceOfferHtml() {
+    const n = practiceOffer.words.length;
+    return `<button class="dk-secondary" data-action="practice-rest">Practice the rest (${n} ${n === 1 ? 'word' : 'words'})</button>
+        <p class="review-empty-text">Practice doesn't change when words come back.</p>`;
+}
+
+function wirePracticeOffer(host) {
+    const btn = host && host.querySelector('[data-action="practice-rest"]');
+    if (!btn || !practiceOffer) return;
+    const offer = practiceOffer;
+    btn.addEventListener('click', () => {
+        startReviewSession(offer.words.map(w => w.lemma), offer.name, { words: offer.words, practice: true });
+    });
+}
+
 function practiceMissedFromReview(words) {
     endReviewSession();
     showTab('drills', document.querySelector('.nav button[data-tab="drills"]'));
@@ -879,6 +947,8 @@ function endReviewSession() {
     reviewScope = null;
     reviewScopeName = '';
     reviewLimit = null;
+    reviewPractice = false;
+    practiceOffer = null;
     reviewSessionStats = null;
     // rateCard() bails immediately when this is null (see its own guard) --
     // resetting it here is what makes a swipe-gesture's delayed rateCard()
@@ -903,23 +973,14 @@ function getDueCards() {
     if (scopedSessionCards) {
         return scopedSessionCards.filter(card => !card._seenInSession);
     }
-    const now = Date.now();
-    return srsDeck.filter(card => {
-        if (!inScope(card)) return false;
-        if (!card.nextReview) return true;
-        return new Date(card.nextReview).getTime() <= now;
-    }).sort((a, b) => {
-        const aTime = a.nextReview ? new Date(a.nextReview).getTime() : 0;
-        const bTime = b.nextReview ? new Date(b.nextReview).getTime() : 0;
-        return aTime - bTime;
-    });
+    return dueQueue(srsDeck.filter(inScope));
 }
 
 function getNewCards() {
     if (scopedSessionCards) {
         return scopedSessionCards.filter(card => !card._seenInSession && (card.reviews || 0) === 0);
     }
-    return srsDeck.filter(card => inScope(card) && card.reviews === 0);
+    return getDueCards().filter(isNewCard);
 }
 
 // Fisher-Yates on a copy — the deck itself keeps its order.
@@ -1005,7 +1066,17 @@ function showNextCard() {
             renderReviewSessionSummary();
         } else {
             if (summaryEl) summaryEl.style.display = 'none';
-            if (emptyEl) emptyEl.style.display = 'block';
+            if (emptyEl) {
+                emptyEl.style.display = 'block';
+                let offerEl = document.getElementById('review-practice-offer');
+                if (!offerEl) {
+                    offerEl = document.createElement('div');
+                    offerEl.id = 'review-practice-offer';
+                    emptyEl.appendChild(offerEl);
+                }
+                offerEl.innerHTML = practiceOffer ? practiceOfferHtml() : '';
+                wirePracticeOffer(offerEl);
+            }
         }
         return;
     }
@@ -1540,6 +1611,23 @@ function continueTypedReview() {
     rateCard(bucket);
 }
 
+function enrolReviewedWord(sessionCard) {
+    const lemma = cardLemma(sessionCard);
+    const existing = srsDeck.find(c => cardLemma(c) === lemma);
+    if (existing) return existing;
+    clearSrsLemmaReset(lemma);
+    const card = Object.assign({
+        target: lemma,
+        spanish: lemma,
+        english: sessionCard.english || 'unknown',
+        type: sessionCard.type || 'unknown',
+        source: sessionCard.source || 'deck',
+        added: new Date().toISOString()
+    }, newCardSchedule());
+    srsDeck.push(card);
+    return card;
+}
+
 function rateCard(rating) {
     if (!currentReviewCard) return;
     if (typeof Guide !== 'undefined') {
@@ -1548,16 +1636,30 @@ function rateCard(rating) {
     }
 
     const now = new Date();
-    const targetCard = currentReviewCard._original || (!currentReviewCard.isEphemeral ? currentReviewCard : null);
+    let targetCard = reviewPractice ? null
+        : (currentReviewCard._original || (!currentReviewCard.isEphemeral ? currentReviewCard : null));
+
+    // A deck word with no card yet (a custom or imported deck) gets its card
+    // on its first rating in Review — that is when the learner takes it on
+    // (docs/srs-spec.md). Never for a known word: known and reviewing stay
+    // mutually exclusive.
+    if (!targetCard && !reviewPractice && currentReviewCard.isEphemeral && !isKnown(cardLemma(currentReviewCard))) {
+        targetCard = enrolReviewedWord(currentReviewCard);
+        currentReviewCard._original = targetCard;
+        currentReviewCard.isEphemeral = false;
+    }
+    const firstRating = !!(targetCard && isNewCard(targetCard));
 
     // Runs before scheduleCard, which is what makes "is this card new?"
-    // answerable — rescheduling increments the review count.
-    if (typeof recordReview === 'function') {
+    // answerable — rescheduling increments the review count. A practice
+    // round is not a review, so it isn't counted or paid.
+    if (!reviewPractice && typeof recordReview === 'function') {
         recordReview(currentReviewCard, rating);
     }
 
     if (targetCard) {
         scheduleCard(targetCard, rating, now);
+        if (firstRating && typeof recordNewWord === 'function') recordNewWord();
         if (maybeGraduate(targetCard) && reviewSessionStats) {
             reviewSessionStats.graduated = (reviewSessionStats.graduated || 0) + 1;
         }
@@ -1677,6 +1779,12 @@ if (typeof module !== 'undefined' && module.exports) {
         startReviewSession,
         endReviewSession,
         rateCard,
+        isNewCard,
+        isCardDue,
+        dueQueue,
+        countDueToday,
+        newCardsLeftToday,
+        isPracticeSession: () => reviewPractice,
         getCurrentReviewCard: () => currentReviewCard,
         getDeck: () => srsDeck,
         setDeck: (d) => { srsDeck = d; },
