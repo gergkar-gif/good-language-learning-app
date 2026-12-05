@@ -82,7 +82,7 @@ cloud state is capped at 1.8 MB (`MAX_STATE_BYTES`, sync-worker.js, raised
 from 1 MB on 2026-12-05; D1 allows 2 MB a row); at about 20 bytes a row that
 is roughly 20,000 ratings, a year for nearly anyone. Not yet logged: direction (phase 3)
 and stability before the rating (recomputable from the history).
-Still open: fitting personal weights, once learners have logs to fit.
+Still open: fitting personal weights, once learners have logs to fit (ROADMAP 163).
 
 - Port the FSRS scheduler into `engine/srs.js` behind the existing
   `previewSchedule()` / `scheduleCard()` interface, so rating labels, fuzz and
@@ -177,7 +177,7 @@ Still open: fitting personal weights, once learners have logs to fit.
 
 | Setting | Value |
 |---|---|
-| New words introduced per day | 20 (`NEW_WORDS_DAILY_CAP`, live since phase 1) |
+| New words introduced per day | 20 (`NEW_WORDS_DAILY_CAP`, live since phase 1); one count across all courses, kept in the XP store; sync keeps the higher count of a day |
 | Daily review ceiling | 150 |
 | New words pause | while more is due than one day's ceiling (150) |
 | FSRS target retention | 0.9 |

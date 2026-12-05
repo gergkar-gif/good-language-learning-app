@@ -29,7 +29,7 @@ exception.
 
 161. **Onboarding notes: new visual language (decided with the user 2026-12-04, grill session).** The live margin note is styled like the lesson TIP box (a `workshop.css` override), has no pointer and covers the next row. Replace it with the pencilled margin note specified in `docs/feature-guidance-copy.md` § "New look": a frameless italic note, an ochre disc on the target, the margin on desktop and a docked cream strip on phones, never over content. Apply the same language to the end-of-lesson invitation and the About Parlour modal (open rows instead of room cards). Prototype built 2026-12-04, **awaiting the user's sign-off**: in `docs/overhaul-prototype` the screens "Note: first speaker", "Note: first reading passage", "Note: arriving in Decks" and "Lesson complete: invitation" (the prototype's About screen already uses open rows). The note uses the margin form only when the column it annotates leaves 260px free to its right, which `placeNotes()` measures, so a 1280px laptop gets the docked form in lessons and the margin in the Reader. After sign-off: port to `engine/guide.js` and the CSS, remove the `.pl-note` override in `styles/workshop.css`, turn the About modal's room cards into open rows, and update DESIGN.md.
 
-162. **SRS overhaul: FSRS and the rest of the spec (decided with the user 2026-12-05, grill session).** Spec: `docs/srs-spec.md`. Phases 1 and most of 2 are done (ACHIEVED.md 162: Decks review bugs; FSRS-6, SM-2 conversion, review log). Left in phase 2: fit personal FSRS weights from the review log once learners have enough ratings. **User:** re-paste `cloudflare-worker/sync-worker.js` in the Cloudflare dashboard (worker version 2026-12-05a) so the state cap is 1.8 MB; the app already sends up to 400 KB of review log per course. Phase 3 is done (ACHIEVED.md 162: recognition/production schedules, trouble words, daily review ceiling, progress states with retention and forecast). Defaults agreed 2026-12-05 (spec § "Defaults"): 20 new words a day, 150 reviews a day, new words pause above 150 due, 0.9 target retention.
+163. **Personal FSRS weights (split from 162, 2026-12-05).** Fit FSRS-6 weights per learner from the review log (`engine/reviewLog.js`, spec `docs/srs-spec.md` § Phase 2) once learners have enough ratings, a few thousand reviews; until then the default weights stay. Not started; low priority until there are real logs to fit.
 
 ---
 
@@ -66,7 +66,7 @@ exception.
 13. **Library look:** book-spine shelf view, timeline covers for history tracks (optional `era` field), covers derived from the topic.
 14. **Citizenship exam-readiness view** for HU B1 (per-topic status across the track).
 15. **Share into Parlour:** a Web Share Target in `manifest.webmanifest` opening My Texts (installed Android PWA only).
-16. **Journey stats:** words read and listening time (counted, not estimated). (Custom review that leaves the schedule alone is now item 162's "Practice the rest".)
+16. **Journey stats:** words read and listening time (counted, not estimated). (Custom review that leaves the schedule alone shipped as "Practice the rest", ACHIEVED.md 162.)
 17. **"Assumed known" after test-out** instead of fully known, if placed learners find the Reader too generous.
 18. **IP / attribution audit** of third-party content (word lists, texts, images, audio) next to `CREDITS.md` and an AI-use disclosure.
 19. **Teacher portal:** separate teacher log-in, class management and monitoring (long shot).

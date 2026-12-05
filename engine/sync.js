@@ -1177,12 +1177,20 @@ const Sync = (function () {
         return JSON.stringify(Array.from(cardMap.values()));
     }
 
+    // New words first reviewed per day: the higher count of the same day, so
+    // a device that took on fewer cannot overwrite one that took on more.
+    function mergeDailyCounts(local, cloud) {
+        const out = Object.assign({}, cloud || {});
+        Object.keys(local || {}).forEach(d => { out[d] = Math.max(local[d] || 0, out[d] || 0); });
+        return out;
+    }
+
     function mergeXP(localRaw, cloudRaw) {
         const lXP = safeJsonParse(localRaw, {});
         const cXP = safeJsonParse(cloudRaw, {});
         const mXP = {
             xp: Math.max(lXP.xp || 0, cXP.xp || 0),
-            dailyNewWords: Object.assign({}, cXP.dailyNewWords || {}, lXP.dailyNewWords || {}),
+            dailyNewWords: mergeDailyCounts(lXP.dailyNewWords, cXP.dailyNewWords),
             history: {},
             streak: Math.max(lXP.streak || 0, cXP.streak || 0),
             streakFreezeAvailable: lXP.streakFreezeAvailable !== false && cXP.streakFreezeAvailable !== false,

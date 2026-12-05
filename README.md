@@ -19,7 +19,7 @@ No owl. No streak guilt. No paywalled hearts. **Parlour** is a free, non-commerc
 - **Structured A1–C1 lessons** — Short, focused units with clear grammar paradigms (tables, never buried in prose), progressive exercises, and review consolidations.
 - **Library & EPUB reader** — Graded unit stories, adapted classics, and a reader that lets you paste your own texts or import EPUBs, analyses vocabulary coverage, and translates words on tap.
 - **Workshop & production practice** — Dedicated drillers for verb conjugations, Hungarian suffixes, listening, written exchanges, and guided speaking scenarios that push past phrasebook sentences.
-- **Learner model & SM-2 decks** — Every exercise carries `category` and `teaches` metadata so weak grammar skills resurface automatically alongside SM-2 spaced-repetition vocabulary decks.
+- **Learner model & FSRS decks** — Every exercise carries `category` and `teaches` metadata so weak grammar skills resurface automatically. Vocabulary decks are scheduled with FSRS-6, with separate recognition and production reviews, a daily review ceiling, trouble-word handling and retention stats from a synced review log.
 - **CEFR & citizenship exam prep** — Placement diagnostics and mock exams aligned with **DELE**, **ECL**, **CCSE**, and the **Hungarian Cultural Exam**.
 
 ## Courses at a Glance

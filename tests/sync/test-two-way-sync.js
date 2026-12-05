@@ -239,6 +239,7 @@ console.log('\n--- Test 6: XP & Daily History Deep Merge ---');
             spanishApp_xp: JSON.stringify({
                 xp: 150,
                 streak: 3,
+                dailyNewWords: { '2026-09-20': 5, '2026-09-19': 7 },
                 history: {
                     '2026-09-20': { total: 50, lessons: 50 }
                 }
@@ -250,6 +251,7 @@ console.log('\n--- Test 6: XP & Daily History Deep Merge ---');
             spanishApp_xp: JSON.stringify({
                 xp: 220,
                 streak: 5,
+                dailyNewWords: { '2026-09-20': 20 },
                 history: {
                     '2026-09-20': { total: 40, lessons: 40 },
                     '2026-09-21': { total: 80, lessons: 80 }
@@ -264,6 +266,7 @@ console.log('\n--- Test 6: XP & Daily History Deep Merge ---');
     assert.strictEqual(mergedXP.streak, 5, 'Streak must take maximum');
     assert.strictEqual(mergedXP.history['2026-09-20'].total, 50, 'Daily history must take max for overlapping days');
     assert.strictEqual(mergedXP.history['2026-09-21'].total, 80, 'Must include unique cloud days');
+    assert.deepStrictEqual(mergedXP.dailyNewWords, { '2026-09-20': 20, '2026-09-19': 7 }, 'New words a day: the higher count wins');
     console.log('[PASS] XP and daily stats merged without losing points.');
 }
 
