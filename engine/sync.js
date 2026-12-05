@@ -57,7 +57,8 @@ const Sync = (function () {
         'readStories', 'storyProgress', 'savedReadings', 'myTexts', 'myTextsResetLog', 'myDecks',
         'verbSpeedScores', 'unitPracticeDismissed', 'miniGameDismissed',
         'milestonesSeen', 'lastActivity', 'productionEvidence', 'assessmentHistory',
-        'wordLookups', 'recommendationOutcomes', 'electiveResolvedAt', 'listeningLog'
+        'wordLookups', 'recommendationOutcomes', 'electiveResolvedAt', 'listeningLog',
+        'reviewLog'
     ];
     // Per-course, but with a variable suffix (one key per deck/driller) —
     // matched by prefix instead of an exact name.
@@ -626,7 +627,10 @@ const Sync = (function () {
             const data = {};
             COURSE_KEYS.forEach(name => {
                 const raw = localStorage.getItem(course + ':' + name);
-                if (raw !== null) data[name] = raw;
+                if (raw === null) return;
+                // The review log syncs its newest year within a byte budget
+                // (engine/reviewLog.js); the device keeps more.
+                data[name] = (name === 'reviewLog' && typeof ReviewLog !== 'undefined') ? ReviewLog.forSync(raw) : raw;
             });
             Object.keys(localStorage).forEach(key => {
                 const prefix = course + ':';
@@ -1325,6 +1329,7 @@ const Sync = (function () {
         if (name === 'knownWords' && resetLog) return mergeKnownWords(localRaw, cloudRaw, resetLog);
         if (name === 'srsDeck' && resetLog) return mergeSrsDeck(localRaw, cloudRaw, resetLog);
         if (name === 'myTexts') return mergeMyTexts(localRaw, cloudRaw, textResetLog);
+        if (name === 'reviewLog' && typeof ReviewLog !== 'undefined') return ReviewLog.merge(localRaw, cloudRaw);
         if (!localRaw) return cloudRaw;
         if (!cloudRaw) return localRaw;
         if (localRaw === cloudRaw) return localRaw;

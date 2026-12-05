@@ -570,10 +570,19 @@ function creditPractice(results, now) {
         const due = !card.nextReview || new Date(card.nextReview) <= now;
         if (result.rating !== 'again' && !due) return;
         scheduleCard(card, result.rating, now);
+        logRating(result.lemma, result.rating, now, 0, 1);
         if (result.rating !== 'again') maybeGraduate(card);
         changed = true;
     });
     if (changed) saveDeck();
+}
+
+// Every rating that moves a schedule goes into the review log
+// (engine/reviewLog.js); source 1 marks a Match/Learn/Blast credit.
+function logRating(lemma, rating, now, ms, source) {
+    if (typeof ReviewLog === 'undefined') return;
+    const grade = rating === 'weak' ? 2 : ({ again: 1, hard: 2, good: 3, easy: 4 })[rating];
+    ReviewLog.record(lemma, grade, { at: now, ms: ms, source: source });
 }
 
 function formatInterval(minutes) {
@@ -680,6 +689,7 @@ let reviewLimit = null;
 // cards without scheduling them: reviewing early must not move a schedule,
 // the same rule creditPractice() applies to Match, Learn and Blast.
 let reviewPractice = false;
+let reviewCardShownAt = 0;   // when the current card appeared, for the review log's answer time
 let practiceOffer = null;  // { words, name } offered once the due cards run out, or null
 
 // Which side of the card shows first: 'es-en' is recognition (see Spanish,
@@ -1138,6 +1148,7 @@ function showNextCard() {
     if (summaryEl) summaryEl.style.display = 'none';
 
     currentReviewCard = nextCard;
+    reviewCardShownAt = Date.now();
     normalizeCard(currentReviewCard);
 
     renderCard();
@@ -1710,6 +1721,7 @@ function rateCard(rating) {
     if (targetCard) {
         scheduleCard(targetCard, rating, now);
         if (firstRating && typeof recordNewWord === 'function') recordNewWord();
+        logRating(cardLemma(targetCard), rating, now, reviewCardShownAt ? now.getTime() - reviewCardShownAt : 0, 0);
         if (maybeGraduate(targetCard) && reviewSessionStats) {
             reviewSessionStats.graduated = (reviewSessionStats.graduated || 0) + 1;
         }

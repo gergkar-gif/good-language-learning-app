@@ -2,7 +2,7 @@
 // Parlour Service Worker (Offline Support & PWA App Shell)
 // ==========================================================
 
-const CACHE_VERSION = 'v2026-12-05-fsrs2';
+const CACHE_VERSION = 'v2026-12-05-log';
 const SHELL_CACHE_NAME = `parlour-shell-${CACHE_VERSION}`;
 const CONTENT_CACHE_NAME = `parlour-content-${CACHE_VERSION}`;
 
@@ -43,6 +43,7 @@ const PRECACHE_ASSETS = [
     'engine/lexicon.js',
     'engine/gloss-ai.js',
     'engine/fsrs.js',
+    'engine/reviewLog.js',
     'engine/srs.js',
     'engine/content-loader.js',
     'engine/ui.js',
