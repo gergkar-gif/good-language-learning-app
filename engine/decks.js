@@ -183,9 +183,9 @@ const Decks = (function () {
             if (cardIsNew(card)) newDue++;
             else due++;
         });
-        // New cards count as due only up to today's new-word limit, the same
-        // way Review serves them.
-        due += Math.min(newDue, newLeftToday());
+        // Reviews count up to what is left of today's ceiling, new cards up
+        // to today's new-word limit, the same way Review serves them.
+        due = Math.min(due, reviewsLeft()) + Math.min(newDue, newLeftToday());
 
         const missing = eligible - cardsInDeck;
         return {
@@ -208,11 +208,16 @@ const Decks = (function () {
         if (typeof reviewDirFor === 'function') return reviewDirFor(card, now) !== null;
         return (typeof isCardDue === 'function') ? isCardDue(card, now) : (!card.nextReview || new Date(card.nextReview).getTime() <= now);
     }
-    // When the direction Review would serve fell due.
-    function cardDueAt(card, now) {
+    // Review order: closest to being forgotten first (engine/srs.js
+    // recallChance()), falling back to when it fell due.
+    function cardOrderKey(card, now) {
         const dir = (typeof reviewDirFor === 'function') ? reviewDirFor(card, now) : null;
+        if (typeof recallChance === 'function') return recallChance(card, dir || 'recog', now);
         const schedule = (dir === 'prod' && card.prod) ? card.prod : card;
         return schedule.nextReview ? new Date(schedule.nextReview).getTime() : 0;
+    }
+    function reviewsLeft() {
+        return (typeof reviewsLeftToday === 'function') ? reviewsLeftToday() : Infinity;
     }
     function newLeftToday() {
         return (typeof newCardsLeftToday === 'function') ? newCardsLeftToday() : Infinity;
@@ -222,8 +227,9 @@ const Decks = (function () {
     }
 
     // What Review on a deck covers (docs/srs-spec.md): the deck's due cards,
-    // most overdue first, then words never rated (with or without a card)
-    // up to today's new-word limit, in deck order. Everything else, minus
+    // closest to being forgotten first and no more than what is left of
+    // today's review ceiling, then words never rated (with or without a
+    // card) up to today's new-word limit, in deck order. Everything else, minus
     // known words, is offered afterwards as "Practice the rest", which
     // never changes a schedule. Due words over the session limit are left
     // for the next Review rather than practised early.
@@ -234,13 +240,14 @@ const Decks = (function () {
             if (wordIsKnown(word)) return;
             const card = cardFor(word.lemma);
             if (!card || cardIsNew(card)) { fresh.push(word); return; }
-            if (cardIsDue(card, now)) reviewing.push({ word, at: cardDueAt(card, now) });
+            if (cardIsDue(card, now)) reviewing.push({ word, at: cardOrderKey(card, now) });
             else rest.push(word);
         });
         reviewing.sort((a, b) => a.at - b.at);
         const newLeft = newLeftToday();
-        let due = reviewing.map(r => r.word).concat(fresh.slice(0, newLeft));
-        const heldBack = fresh.slice(newLeft);
+        const reviewCap = reviewsLeft();
+        let due = reviewing.slice(0, reviewCap).map(r => r.word).concat(fresh.slice(0, newLeft));
+        const heldBack = reviewing.slice(reviewCap).map(r => r.word).concat(fresh.slice(newLeft));
         if (limit && limit > 0) due = due.slice(0, limit);
         return { due, rest: rest.concat(heldBack) };
     }
@@ -1723,6 +1730,7 @@ const Decks = (function () {
                     <p id="dict-add-feedback" class="dk-meta-line"></p>
                 ` : ''}
             </div>
+            ${(typeof backlogNoteHtml === 'function') ? backlogNoteHtml().replace('review-empty-text', 'dk-meta-line') : ''}
             ${troubleHtml(deck)}
             ${words.length > 1 ? `
                 <div class="dk-words-head">

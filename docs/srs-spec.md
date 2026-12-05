@@ -143,6 +143,16 @@ Still open: fitting personal weights, once learners have logs to fit.
   words".
 - **Backlog:** a daily review ceiling of 150, sorted
   by retrievability. New cards pause while more than 150 cards are due.
+  As built (2026-12-05, ACHIEVED.md 162): `REVIEW_DAILY_CEILING` = 150 per
+  course, counted in `Lang.key('reviewDay')` as answered reviews, one per
+  word and direction (a new word's first rating is not one; an "Again"
+  coming back takes no new slot; the count is per device, not synced).
+  `dueQueue()` and Decks' `reviewPlan()` serve due reviews lowest FSRS
+  recall chance first (`recallChance()`), up to what is left today, then new
+  words. New words pause while more than 150 reviews are due
+  (`newWordsPaused()`, inside `newCardsLeftToday()`). When the ceiling holds
+  cards back or new words are paused, Review's summary, its empty panel and
+  the deck detail say so in one line (`backlogNoteHtml()`).
 - **Progress states:** new; learning (stability < 3 days); young (3–21
   days); mature (21+ days); known. Shown in the deck word list, the deck
   meter (mature + known) and Journey. Journey also shows true retention from

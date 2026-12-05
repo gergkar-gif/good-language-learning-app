@@ -492,34 +492,132 @@ function reviewDirFor(card, now) {
     return recogDue ? 'recog' : (prodDue ? 'prod' : null);
 }
 
-// New words are limited when they are first reviewed, not when they are
-// added (docs/srs-spec.md): every path may add words freely, and each day
-// introduces at most NEW_WORDS_DAILY_CAP (engine/xp.js) of them. The rest
-// wait their turn, oldest first. A word's first production review is not a
-// new word.
-function newCardsLeftToday() {
-    if (typeof NEW_WORDS_DAILY_CAP === 'undefined' || typeof getDailyNewWords !== 'function'
-        || typeof getTodayString !== 'function') return Infinity;
-    return Math.max(0, NEW_WORDS_DAILY_CAP - getDailyNewWords(getTodayString()));
+// ---- The daily ceiling (docs/srs-spec.md phase 3; defaults agreed
+// 2026-12-05) ----
+// Review answers at most REVIEW_DAILY_CEILING due cards a day per course,
+// the ones closest to being forgotten first; the rest roll over. A card
+// answered once today (an "Again" coming back) doesn't take another slot.
+// New words pause while more reviews are due than one day's ceiling.
+const REVIEW_DAILY_CEILING = 150;
+
+function localDateString(at) {
+    const d = new Date(at || Date.now());
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
 
-// What a review should serve now: { card, dir } items, most overdue first,
-// with today's remaining new words included and the rest held back.
-function dueQueue(cards, now) {
-    const at = now || Date.now();
-    let newLeft = newCardsLeftToday();
+function reviewItemKey(lemma, dir) {
+    return lemma + '|' + (dir === 'prod' ? 'prod' : 'recog');
+}
+
+// Today's answered reviews in this course: { date, done: [key, …] }.
+function loadReviewDay(at) {
+    const today = localDateString(at);
+    let day = null;
+    try { day = JSON.parse(localStorage.getItem(Lang.key('reviewDay')) || 'null'); } catch (error) { day = null; }
+    return (day && day.date === today && Array.isArray(day.done)) ? day : { date: today, done: [] };
+}
+
+function noteReviewDone(lemma, dir, at) {
+    const day = loadReviewDay(at);
+    const key = reviewItemKey(lemma, dir);
+    if (day.done.indexOf(key) !== -1) return;
+    day.done.push(key);
+    try { localStorage.setItem(Lang.key('reviewDay'), JSON.stringify(day)); } catch (error) {}
+}
+
+function reviewsLeftToday(at) {
+    return Math.max(0, REVIEW_DAILY_CEILING - loadReviewDay(at).done.length);
+}
+
+// Chance of recalling a direction of a card now (FSRS); 1 when it has no
+// memory yet. Most-forgotten-first order sorts by this.
+function recallChance(card, dir, at) {
+    const s = scheduleOf(card, dir);
+    if (!s || !(s.stability > 0) || !s.lastReviewed) return 1;
+    const days = Math.max(0, ((at || Date.now()) - new Date(s.lastReviewed).getTime()) / DAY_MS);
+    return fsrsLib().retrievability(srsWeights(), days, s.stability);
+}
+
+function isNewItem(item) {
+    return item.dir === 'recog' && isNewCard(item.card);
+}
+
+function dueItems(cards, at) {
     return (cards || [])
         .map(card => {
             const dir = reviewDirFor(card, at);
             return dir ? { card: card, dir: dir } : null;
         })
-        .filter(Boolean)
-        .sort((a, b) => dueTime(scheduleOf(a.card, a.dir)) - dueTime(scheduleOf(b.card, b.dir)))
+        .filter(Boolean);
+}
+
+// Due reviews (not new words) across the course, one per word.
+function backlogCount(at) {
+    return dueItems(typeof srsDeck !== 'undefined' ? srsDeck : [], at || Date.now())
+        .filter(item => !isNewItem(item)).length;
+}
+
+function newWordsPaused(at) {
+    return backlogCount(at) > REVIEW_DAILY_CEILING;
+}
+
+// New words are limited when they are first reviewed, not when they are
+// added (docs/srs-spec.md): every path may add words freely, and each day
+// introduces at most NEW_WORDS_DAILY_CAP (engine/xp.js) of them, none while
+// the backlog is over the ceiling. The rest wait their turn, oldest first.
+// A word's first production review is not a new word.
+function newCardsLeftToday() {
+    if (newWordsPaused()) return 0;
+    if (typeof NEW_WORDS_DAILY_CAP === 'undefined' || typeof getDailyNewWords !== 'function'
+        || typeof getTodayString !== 'function') return Infinity;
+    return Math.max(0, NEW_WORDS_DAILY_CAP - getDailyNewWords(getTodayString()));
+}
+
+// What a review should serve now: { card, dir } items. Due reviews first,
+// closest to being forgotten first, up to what is left of today's ceiling;
+// then today's remaining new words, oldest first.
+function dueQueue(cards, now) {
+    const at = now || Date.now();
+    const items = dueItems(cards, at);
+    const done = new Set(loadReviewDay(at).done);
+    let reviewsLeft = reviewsLeftToday(at);
+    const reviews = items.filter(item => !isNewItem(item))
+        .map(item => ({ item: item, r: recallChance(item.card, item.dir, at) }))
+        .sort((a, b) => (a.r - b.r) || (dueTime(scheduleOf(a.item.card, a.item.dir)) - dueTime(scheduleOf(b.item.card, b.item.dir))))
+        .map(entry => entry.item)
         .filter(item => {
-            if (item.dir !== 'recog' || !isNewCard(item.card)) return true;
+            if (done.has(reviewItemKey(cardLemma(item.card), item.dir))) return true;
+            if (reviewsLeft > 0) { reviewsLeft--; return true; }
+            return false;
+        });
+    let newLeft = newCardsLeftToday();
+    const fresh = items.filter(isNewItem)
+        .sort((a, b) => dueTime(a.card) - dueTime(b.card))
+        .filter(() => {
             if (newLeft > 0) { newLeft--; return true; }
             return false;
         });
+    return reviews.concat(fresh);
+}
+
+// What the ceiling holds back today, for the "come back tomorrow" note.
+function reviewsHeldBack(at) {
+    const when = at || Date.now();
+    const done = new Set(loadReviewDay(when).done);
+    const waiting = dueItems(typeof srsDeck !== 'undefined' ? srsDeck : [], when)
+        .filter(item => !isNewItem(item) && !done.has(reviewItemKey(cardLemma(item.card), item.dir))).length;
+    return Math.max(0, waiting - reviewsLeftToday(when));
+}
+
+// One quiet line when the ceiling is doing something, or ''.
+function backlogNoteHtml() {
+    const held = reviewsHeldBack();
+    const paused = newWordsPaused();
+    if (!held && !paused) return '';
+    const parts = [];
+    if (held) parts.push(`That's today's ${REVIEW_DAILY_CEILING} reviews. ${held} more ${held === 1 ? 'waits' : 'wait'} for tomorrow, the most forgotten first.`);
+    if (paused) parts.push(`New words are paused until fewer than ${REVIEW_DAILY_CEILING} reviews are due.`);
+    return `<p class="review-empty-text review-backlog-note">${parts.join(' ')}</p>`;
 }
 
 // The one "how many are waiting" count: Home, Decks, the streak goal and
@@ -1052,6 +1150,7 @@ function renderReviewSessionSummary() {
                 Practice ${missedCount} missed ${missedCount === 1 ? 'word' : 'words'}
             </button>
         ` : ''}
+        ${reviewScope ? '' : backlogNoteHtml()}
         ${(practiceOffer && !inTimedSession) ? practiceOfferHtml() : ''}
         ${inTimedSession ? '' : '<button class="dk-secondary" onclick="endReviewSession()">Done</button>'}
     `;
@@ -1210,6 +1309,7 @@ function showNextCard() {
     if (!next) {
         if (cardEl) cardEl.style.display = 'none';
         currentReviewCard = null;
+        updateReviewStats();   // the header's Due/New counts, now that the session is over
 
         // A session that actually reviewed something gets the real summary;
         // opening Review with nothing due to begin with (reviewSessionStats
@@ -1228,7 +1328,7 @@ function showNextCard() {
                     offerEl.id = 'review-practice-offer';
                     emptyEl.appendChild(offerEl);
                 }
-                offerEl.innerHTML = practiceOffer ? practiceOfferHtml() : '';
+                offerEl.innerHTML = backlogNoteHtml() + (practiceOffer ? practiceOfferHtml() : '');
                 wirePracticeOffer(offerEl);
             }
         }
@@ -1811,7 +1911,11 @@ function rateCard(rating) {
     if (targetCard) {
         scheduleCard(targetCard, rating, now, dir);
         buryOtherDirection(targetCard, dir, now);
-        if (firstRating && dir === 'recog' && typeof recordNewWord === 'function') recordNewWord();
+        if (firstRating && dir === 'recog') {
+            if (typeof recordNewWord === 'function') recordNewWord();
+        } else {
+            noteReviewDone(cardLemma(targetCard), dir, now.getTime());
+        }
         logRating(cardLemma(targetCard), rating, now, reviewCardShownAt ? now.getTime() - reviewCardShownAt : 0, 0, dir);
         if (maybeGraduate(targetCard) && reviewSessionStats) {
             reviewSessionStats.graduated = (reviewSessionStats.graduated || 0) + 1;
@@ -1937,6 +2041,10 @@ if (typeof module !== 'undefined' && module.exports) {
         maybeGraduate,
         isCardDue,
         reviewDirFor,
+        recallChance,
+        reviewsLeftToday,
+        reviewsHeldBack,
+        newWordsPaused,
         isTroubleWord,
         troubleWords,
         returnTroubleWord,
