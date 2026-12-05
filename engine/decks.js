@@ -202,8 +202,16 @@ const Decks = (function () {
     function cardIsNew(card) {
         return (typeof isNewCard === 'function') ? isNewCard(card) : (!card.lastReviewed && !(card.reviews > 0));
     }
+    // Due in either direction (recognition, or production in card.prod).
     function cardIsDue(card, now) {
+        if (typeof reviewDirFor === 'function') return reviewDirFor(card, now) !== null;
         return (typeof isCardDue === 'function') ? isCardDue(card, now) : (!card.nextReview || new Date(card.nextReview).getTime() <= now);
+    }
+    // When the direction Review would serve fell due.
+    function cardDueAt(card, now) {
+        const dir = (typeof reviewDirFor === 'function') ? reviewDirFor(card, now) : null;
+        const schedule = (dir === 'prod' && card.prod) ? card.prod : card;
+        return schedule.nextReview ? new Date(schedule.nextReview).getTime() : 0;
     }
     function newLeftToday() {
         return (typeof newCardsLeftToday === 'function') ? newCardsLeftToday() : Infinity;
@@ -225,7 +233,7 @@ const Decks = (function () {
             if (wordIsKnown(word)) return;
             const card = cardFor(word.lemma);
             if (!card || cardIsNew(card)) { fresh.push(word); return; }
-            if (cardIsDue(card, now)) reviewing.push({ word, at: card.nextReview ? new Date(card.nextReview).getTime() : 0 });
+            if (cardIsDue(card, now)) reviewing.push({ word, at: cardDueAt(card, now) });
             else rest.push(word);
         });
         reviewing.sort((a, b) => a.at - b.at);

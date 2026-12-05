@@ -204,6 +204,23 @@ console.log('\n--- Test 5: SRS Deck Smart Resolution ---');
     console.log('[PASS] SRS cards resolved keeping more advanced progress.');
 }
 
+console.log('\n--- Test 5b: production schedule merges on its own ---');
+{
+    // Device A last reviewed perro's recognition; device B its production.
+    const localSnapshot = { es: { srsDeck: JSON.stringify([
+        { spanish: 'perro', reviews: 5, interval: 20, lastReviewed: '2026-12-05T10:00:00Z',
+            prod: { reviews: 2, interval: 3, lastReviewed: '2026-12-01T10:00:00Z' } }
+    ]) } };
+    const cloudSnapshot = { es: { srsDeck: JSON.stringify([
+        { spanish: 'perro', reviews: 4, interval: 9, lastReviewed: '2026-12-02T10:00:00Z',
+            prod: { reviews: 3, interval: 8, lastReviewed: '2026-12-04T10:00:00Z' } }
+    ]) } };
+    const perro = JSON.parse(Sync.mergeSnapshots(localSnapshot, cloudSnapshot).es.srsDeck)[0];
+    assert.strictEqual(perro.interval, 20, 'newer recognition wins');
+    assert.strictEqual(perro.prod.interval, 8, 'newer production wins, from the other copy');
+    console.log('[PASS] recognition and production each keep their newest review.');
+}
+
 console.log('\n--- Test 6: XP & Daily History Deep Merge ---');
 {
     const localSnapshot = {

@@ -106,10 +106,25 @@ Still open: fitting personal weights, once learners have logs to fit.
 
 ## Phase 3: directions, leeches, backlog, progress
 
-- **Directions:** each word has `recog` and `prod` schedules. `prod` starts
+- **Directions (built 2026-12-05, ACHIEVED.md 162):** each word has `recog` and `prod` schedules. `prod` starts
   when `recog` stability reaches 3 days, so a new word costs one card on day
   one. The global direction toggle goes; a session mixes both. Typed answers
   belong to `prod`.
+  As built: recognition stays on the card's own fields and production lives
+  in `card.prod` (same field names; `ease` stays on the card as one struggle
+  signal). Production unlocks due the next day. Review serves one direction
+  of a word at a time, the more overdue first, and rating it moves the other
+  to tomorrow if it is due today (Anki's "bury siblings"). Type mode types
+  production cards only; recognition cards always flip. Match/Blast hits and
+  all misses credit recognition; typed credits (Learn's strict stage,
+  Vocabulary fill-blanks) credit production once it has started. A word's
+  first production review is not a new word for the daily limit.
+  Graduation needs both directions at 180 days' stability. Sync merges the
+  two schedules separately, each keeping its newest review. The review log
+  marks production rows. Migration: a card from before keeps its schedule as
+  recognition; production gets a copy of it where the device reviewed
+  English-first (the old default), otherwise it starts new when recognition
+  is next due.
 - **Grading from typed answers:** the near-miss check reuses the
   accent-sensitive `normalise()` rules (Hungarian keeps accents) and
   `generateAnswerDiff()`.

@@ -211,24 +211,10 @@
                     <button class="review-clear-btn" onclick="clearDeck()">Reset</button>
                 </div>
 
-                <!-- Which side of the card is shown first: recognition (Spanish
-                     first) or production (English first). A study-style
-                     preference, so it applies to every deck, not just the one
-                     open right now. -->
-                <div class="dk-direction" id="dk-direction-container">
-                    <span id="dk-direction-es" class="dk-direction-label" onclick="setReviewDirection('es-en')" title="Spanish to English">Spanish</span>
-                    <button id="dk-direction-toggle" class="geo-toggle" onclick="toggleReviewDirection()"
-                        role="switch" aria-checked="false" aria-label="Toggle review direction (Spanish, English)">
-                        <span class="geo-toggle-track"></span>
-                        <span class="geo-toggle-shape geo-toggle-shape--off"></span>
-                        <span class="geo-toggle-shape geo-toggle-shape--on"></span>
-                    </button>
-                    <span id="dk-direction-en" class="dk-direction-label" onclick="setReviewDirection('en-es')" title="English to Spanish">English</span>
-                </div>
-
                 <!-- Flip (self-rated recall) vs Type (typed recall, still
                      self-rated after Check reveals whether you got it) â€” a
-                     study-style preference, same as direction above. -->
+                     study-style preference. Type applies to production cards
+                     (English shown, word typed); recognition cards flip. -->
                 <div class="dk-direction">
                     <span id="dk-mode-flip" class="dk-direction-label">Flip</span>
                     <button id="dk-mode-toggle" class="geo-toggle" onclick="toggleReviewMode()"
@@ -402,8 +388,8 @@
 <script src="engine/morphology/slovak.js?v=2026-11-12"></script>
 <script src="engine/lexicon.js?v=2026-11-08"></script>
 <script src="engine/fsrs.js?v=2026-12-05fsrs"></script>
-<script src="engine/reviewLog.js?v=2026-12-05log2"></script>
-<script src="engine/srs.js?v=2026-12-05log"></script>
+<script src="engine/reviewLog.js?v=2026-12-05dir"></script>
+<script src="engine/srs.js?v=2026-12-05dir"></script>
 <script src="engine/content-loader.js?v=2026-09-14h"></script>
 <script src="engine/ui.js?v=2026-09-17b"></script>
 <script src="engine/art.js?v=2026-10-03voice"></script>
@@ -511,7 +497,7 @@
 
 <!-- Engine: lessons, progress, curriculum -->
 <script src="engine/exercise-audio.js?v=2026-10-09a"></script>
-<script src="engine/lessons.js?v=2026-12-04known"></script>
+<script src="engine/lessons.js?v=2026-12-05dir"></script>
 <script src="engine/progress.js?v=2026-12-04known"></script>
 <script src="engine/learnerPath.js?v=2026-12-04known"></script>
 <script src="engine/recycle.js?v=2026-09-28trouble"></script>
@@ -529,7 +515,7 @@
 <script src="engine/decks/match.js?v=2026-09-25sig2"></script>
 <script src="engine/decks/learn.js?v=2026-10-02f"></script>
 <script src="engine/decks/blast.js?v=2026-09-27b"></script>
-<script src="engine/decks.js?v=2026-12-05srs"></script>
+<script src="engine/decks.js?v=2026-12-05dir"></script>
 
 <!-- Engine: time-based session screen â€” depends on StudyPlan, GrammarDriller,
      VocabularyDriller, Decks, LevelTest, all loaded above -->
@@ -547,7 +533,7 @@
 <script src="engine/home.js?v=2026-12-05srs"></script>
 
 <!-- Engine: cloud sync (step 7 — reads Lang, called by init's boot and Journey's Account card; lazy-loads Google Identity Services only when opening sign-in) -->
-<script src="engine/sync.js?v=2026-12-05log"></script>
+<script src="engine/sync.js?v=2026-12-05dir"></script>
 
 <!-- Engine: opt-in social (friends, weekly board, Friend Quests — depends on Sync) -->
 <script src="engine/social.js?v=2026-11-26social"></script>

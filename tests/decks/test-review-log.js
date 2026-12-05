@@ -29,13 +29,14 @@ const DAY = 86400000;
 
 console.log('--- Test 1: encode/decode round trip ---');
 const sample = [
-    { lemma: 'perro', at: NOW - 3 * DAY, grade: 3, ms: 4200, source: 0 },
-    { lemma: 'gato', at: NOW - DAY, grade: 1, ms: 9000, source: 0 },
-    { lemma: 'perro', at: NOW, grade: 2, ms: 0, source: 1 }
+    { lemma: 'perro', at: NOW - 3 * DAY, grade: 3, ms: 4200, source: 0, dir: 'recog' },
+    { lemma: 'gato', at: NOW - DAY, grade: 1, ms: 9000, source: 0, dir: 'prod' },
+    { lemma: 'perro', at: NOW, grade: 2, ms: 0, source: 1, dir: 'prod' },
+    { lemma: 'perro', at: NOW, grade: 2, ms: 0, source: 1, dir: 'recog' }
 ];
 const back = ReviewLog.decode(ReviewLog.encode(sample));
 assert.deepStrictEqual(back, sample);
-console.log('[PASS] round trip (minute resolution, answer time in tenths of a second)');
+console.log('[PASS] round trip (minute resolution, answer time in tenths of a second, direction)');
 
 console.log('\n--- Test 2: sync copy keeps the newest year within the byte budget ---');
 const many = [];
@@ -55,8 +56,8 @@ console.log('\n--- Test 3: merge is a union without duplicates ---');
 const a = ReviewLog.encode(sample.slice(0, 2));
 const b = ReviewLog.encode(sample.slice(1));
 const merged = ReviewLog.decode(ReviewLog.merge(a, b, NOW));
-assert.strictEqual(merged.length, 3);
-assert.deepStrictEqual(ReviewLog.decode(ReviewLog.merge(null, b, NOW)).length, 2);
+assert.strictEqual(merged.length, 4, 'the same moment in two directions is two ratings');
+assert.deepStrictEqual(ReviewLog.decode(ReviewLog.merge(null, b, NOW)).length, 3);
 console.log('[PASS] merge');
 
 console.log('\n--- Test 4: a Review rating and a practice credit are logged; a practice round is not ---');

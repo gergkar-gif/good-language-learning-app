@@ -1163,6 +1163,17 @@ const Sync = (function () {
                 }
             }
         });
+        // Production (card.prod, docs/srs-spec.md phase 3) is a schedule of
+        // its own: the most recently reviewed copy wins it, whichever copy
+        // won recognition.
+        const prodAt = p => (p && p.lastReviewed) ? new Date(p.lastReviewed).getTime() : (p ? 0 : -1);
+        [...cCards, ...lCards].forEach(card => {
+            if (!card || !card.prod) return;
+            const winner = cardMap.get(_wordKey(card));
+            if (winner && winner !== card && prodAt(card.prod) > prodAt(winner.prod)) {
+                cardMap.set(_wordKey(card), Object.assign({}, winner, { prod: card.prod }));
+            }
+        });
         return JSON.stringify(Array.from(cardMap.values()));
     }
 

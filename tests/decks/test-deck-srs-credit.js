@@ -83,10 +83,13 @@ assert.strictEqual(get('casa').nextReview, future);
 assert.strictEqual(get('mesa').nextReview, future);
 console.log('✓ correct answers on not-yet-due cards are ignored');
 
-// 4. 'good' on a due card is a full good (ease-driven growth).
+// 4. 'good' on a due card is a full good. A typed answer is production:
+// these SM-2 cards were reviewed English-first (the old default), so their
+// history was copied to card.prod, and that is the schedule that moves.
 reset([card('libro')]);
 credit([{ lemma: 'libro', rating: 'good' }]);
-assert.ok(within(get('libro').interval, fsrsDays(3)), 'good follows FSRS, got ' + get('libro').interval + ', expected ~' + fsrsDays(3));
+assert.ok(within(get('libro').prod.interval, fsrsDays(3)), 'good follows FSRS, got ' + get('libro').prod.interval + ', expected ~' + fsrsDays(3));
+assert.strictEqual(get('libro').interval, 10, 'recognition is left alone');
 assert.ok(fsrsDays(3) > fsrsDays(2), 'good grows more than hard');
 console.log('✓ Learn stage 4 counts as a full good');
 
@@ -94,8 +97,15 @@ console.log('✓ Learn stage 4 counts as a full good');
 reset([card('mano'), card('pie', { nextReview: future })]);
 credit([{ lemma: 'mano', rating: 'hard' }, { lemma: 'pie', rating: 'hard' }]);
 assert.strictEqual(get('mano').ease, 2.35, 'hard cuts ease');
-assert.ok(within(get('mano').interval, fsrsDays(2)), 'hard follows FSRS, got ' + get('mano').interval);
+assert.ok(within(get('mano').prod.interval, fsrsDays(2)), 'hard follows FSRS, got ' + get('mano').prod.interval);
 assert.strictEqual(get('pie').nextReview, future);
+assert.strictEqual(get('pie').prod.nextReview, future);
+
+// 4c. Before production has started, a typed answer moves recognition.
+reset([card('sol', { reviews: 1, interval: 1, stability: 1.3, difficulty: 5,
+    lastReviewed: new Date(now - DAY).toISOString() })]);
+credit([{ lemma: 'sol', rating: 'good' }]);
+assert.ok(get('sol').reviews === 2 && get('sol').interval >= 1, 'recognition moved');
 console.log('✓ Learn stage 4 wrong counts as hard (due cards only)');
 
 // 5. Words with no card are not enrolled.

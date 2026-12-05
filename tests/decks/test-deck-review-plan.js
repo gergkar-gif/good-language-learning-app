@@ -107,10 +107,10 @@ function setDeck(cards) {
     const fresh = ['a', 'b', 'c'].map((l, i) => ({ spanish: l, english: l, reviews: 0, ease: 2.5, interval: 0, lastReviewed: null, nextReview: iso(now - (3 - i) * 1000) }));
     const old = { spanish: 'z', english: 'z', reviews: 4, ease: 2.5, interval: 5, lastReviewed: iso(now - 6 * DAY), nextReview: iso(now - DAY) };
     setDeck(fresh.concat(old));
-    assert.deepStrictEqual(SRS.dueQueue(SRS.getDeck()).map(c => c.spanish), ['z', 'a', 'b'], 'only two new cards today, oldest first');
+    assert.deepStrictEqual(SRS.dueQueue(SRS.getDeck()).map(i => i.card.spanish), ['z', 'a', 'b'], 'only two new cards today, oldest first');
     assert.strictEqual(SRS.countDueToday(), 3);
     introduced = 2;
-    assert.deepStrictEqual(SRS.dueQueue(SRS.getDeck()).map(c => c.spanish), ['z'], 'none left once two were introduced');
+    assert.deepStrictEqual(SRS.dueQueue(SRS.getDeck()).map(i => i.card.spanish), ['z'], 'none left once two were introduced');
     delete global.NEW_WORDS_DAILY_CAP;
     console.log('[PASS] new-card limit applies in the queue.');
 

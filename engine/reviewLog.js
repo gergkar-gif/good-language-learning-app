@@ -9,9 +9,10 @@
 // Stored compactly, because it syncs inside a cloud state capped at 1.8 MB
 // for everything (cloudflare-worker/sync-worker.js MAX_STATE_BYTES):
 //   { v: 1, base: <minute>, words: ["perro", …],
-//     rows: [[wordIndex, minutesAfterBase, grade, answerDeciseconds, source?], …] }
-// grade: 1 again, 2 hard, 3 good, 4 easy. source: omitted for a Review
-// rating, 1 for a Match/Learn/Blast credit (creditPractice()).
+//     rows: [[wordIndex, minutesAfterBase, grade, answerDeciseconds, source?, prod?], …] }
+// grade: 1 again, 2 hard, 3 good, 4 easy. source: omitted (or 0) for a
+// Review rating, 1 for a Match/Learn/Blast credit (creditPractice()).
+// prod: 1 for a production rating, omitted for recognition (phase 3).
 //
 // The device keeps two years; sync carries the most recent year that fits
 // in SYNC_BUDGET_BYTES, newest first.
@@ -38,7 +39,8 @@ const ReviewLog = (function () {
             at: (base + r[1]) * MINUTE,
             grade: r[2],
             ms: (r[3] || 0) * 100,
-            source: r[4] || 0
+            source: r[4] || 0,
+            dir: r[5] === 1 ? 'prod' : 'recog'
         }));
     }
 
@@ -50,7 +52,8 @@ const ReviewLog = (function () {
         const rows = sorted.map(e => {
             if (!index.has(e.lemma)) { index.set(e.lemma, words.length); words.push(e.lemma); }
             const row = [index.get(e.lemma), Math.floor(e.at / MINUTE) - base, e.grade, Math.round((e.ms || 0) / 100)];
-            if (e.source) row.push(e.source);
+            if (e.source || e.dir === 'prod') row.push(e.source || 0);
+            if (e.dir === 'prod') row.push(1);
             return row;
         });
         return JSON.stringify({ v: 1, base: base, words: words, rows: rows });
@@ -61,7 +64,7 @@ const ReviewLog = (function () {
         return entries.filter(e => e.at >= cutoff);
     }
 
-    const sameEntry = e => `${e.lemma}|${Math.floor(e.at / MINUTE)}|${e.grade}|${e.source || 0}`;
+    const sameEntry = e => `${e.lemma}|${Math.floor(e.at / MINUTE)}|${e.grade}|${e.source || 0}|${e.dir || 'recog'}`;
 
     // ---- device copy ----
     let cache = null;   // { key, entries }
@@ -82,13 +85,14 @@ const ReviewLog = (function () {
         }
     }
 
-    // One rating. `grade` 1–4; options { at, ms, source }.
+    // One rating. `grade` 1–4; options { at, ms, source, dir }.
     function record(lemma, grade, options) {
         if (!lemma || !(grade >= 1 && grade <= 4)) return;
         const opts = options || {};
         const at = opts.at instanceof Date ? opts.at.getTime() : (opts.at || Date.now());
         const entries = load();
-        entries.push({ lemma: lemma, at: at, grade: grade, ms: Math.max(0, opts.ms || 0), source: opts.source || 0 });
+        entries.push({ lemma: lemma, at: at, grade: grade, ms: Math.max(0, opts.ms || 0), source: opts.source || 0,
+            dir: opts.dir === 'prod' ? 'prod' : 'recog' });
         save(since(entries, LOCAL_DAYS, at));
     }
 

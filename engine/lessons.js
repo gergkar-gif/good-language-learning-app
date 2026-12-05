@@ -4152,7 +4152,8 @@ function lessonInlineVoiceInput(selector, btn) {
     let target = null;
     let speechLang = undefined;
     if (selector === '#review-type-field') {
-        const isEnglishTarget = (typeof reviewDirection !== 'undefined' && String(reviewDirection).endsWith('-en'));
+        // Review's typed answers are production: the course language.
+        const isEnglishTarget = false;
         speechLang = isEnglishTarget ? 'en-US' : (typeof Lang !== 'undefined' && typeof Lang.sttLocale === 'function' ? Lang.sttLocale() : 'es-ES');
         target = isEnglishTarget
             ? (typeof reviewExpectedEnglish !== 'undefined' ? reviewExpectedEnglish : null)
