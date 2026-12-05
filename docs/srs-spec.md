@@ -66,6 +66,23 @@ asserts that a non-due card's review count goes up, which is bug 1) and
 
 ## Phase 2: FSRS
 
+**Built 2026-12-05 except personal weights** (ACHIEVED.md 162). As built:
+FSRS-6 (user's choice over FSRS-7, 2026-12-05) in `engine/fsrs.js`, checked
+step for step against ts-fsrs 6.0.1 (an npm dev dependency, never shipped;
+`tests/decks/test-fsrs.js`). Cards keep `interval`, `reviews`, `nextReview`
+and `lapses` and gain `stability` and `difficulty`; `ease` still moves by
+`EASE_DELTA` but only as a struggle signal for the learner model and
+recommendations. SM-2 cards convert once on load (fsrs-rs
+`memory_state_from_sm2`, FSRS-6 branch, retention 0.9, so stability = old
+interval). Same-day reviews use FSRS-6's short-term rule; elapsed time is
+counted in local calendar days. The review log is `engine/reviewLog.js`:
+`[word, minute, grade, answer time, source]` rows, two years on the device;
+sync carries the newest year **within 120 KB per course**, because the whole
+cloud state is capped at 1 MB (`MAX_STATE_BYTES`, sync-worker.js); at about 22
+bytes a row that is roughly 5,500 ratings. Not yet logged: direction (phase 3)
+and stability before the rating (recomputable from the history).
+Still open: fitting personal weights, once learners have logs to fit.
+
 - Port the FSRS scheduler into `engine/srs.js` behind the existing
   `previewSchedule()` / `scheduleCard()` interface, so rating labels, fuzz and
   `creditPractice()` keep working. Card fields: `stability`, `difficulty`,
