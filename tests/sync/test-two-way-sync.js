@@ -221,6 +221,17 @@ console.log('\n--- Test 5b: production schedule merges on its own ---');
     console.log('[PASS] recognition and production each keep their newest review.');
 }
 
+console.log('\n--- Test 5c: the daily review count adds up across devices ---');
+{
+    const day = (date, done) => JSON.stringify({ date, done });
+    const merged = (l, c) => JSON.parse(Sync.mergeSnapshots({ es: { reviewDay: l } }, { es: { reviewDay: c } }).es.reviewDay);
+    assert.deepStrictEqual(merged(day('2026-12-05', ['perro|recog', 'gato|prod']), day('2026-12-05', ['gato|prod', 'mesa|recog'])).done,
+        ['perro|recog', 'gato|prod', 'mesa|recog'], 'same day: union, each word and direction once');
+    assert.deepStrictEqual(merged(day('2026-12-04', ['a|recog']), day('2026-12-05', ['b|recog'])), { date: '2026-12-05', done: ['b|recog'] }, 'a newer day replaces yesterday');
+    assert.deepStrictEqual(merged(day('2026-12-05', ['a|recog']), day('2026-12-04', ['b|recog'])).done, ['a|recog'], 'either side');
+    console.log('[PASS] reviewDay merges.');
+}
+
 console.log('\n--- Test 6: XP & Daily History Deep Merge ---');
 {
     const localSnapshot = {

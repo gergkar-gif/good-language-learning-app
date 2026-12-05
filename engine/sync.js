@@ -58,7 +58,7 @@ const Sync = (function () {
         'verbSpeedScores', 'unitPracticeDismissed', 'miniGameDismissed',
         'milestonesSeen', 'lastActivity', 'productionEvidence', 'assessmentHistory',
         'wordLookups', 'recommendationOutcomes', 'electiveResolvedAt', 'listeningLog',
-        'reviewLog'
+        'reviewLog', 'reviewDay'
     ];
     // Per-course, but with a variable suffix (one key per deck/driller) —
     // matched by prefix instead of an exact name.
@@ -1332,6 +1332,18 @@ const Sync = (function () {
         }
     }
 
+    // Today's answered reviews ({ date, done: ['lemma|dir', …] }, engine/srs.js),
+    // so the daily review ceiling holds across devices: the same day joins
+    // both lists, otherwise the later day wins.
+    function mergeReviewDay(localRaw, cloudRaw) {
+        const l = safeJsonParse(localRaw, null), c = safeJsonParse(cloudRaw, null);
+        const ok = d => d && typeof d.date === 'string' && Array.isArray(d.done);
+        if (!ok(l)) return ok(c) ? cloudRaw : (localRaw || cloudRaw);
+        if (!ok(c)) return localRaw;
+        if (l.date !== c.date) return l.date > c.date ? localRaw : cloudRaw;
+        return JSON.stringify({ date: l.date, done: Array.from(new Set(l.done.concat(c.done))) });
+    }
+
     function mergeField(name, localRaw, cloudRaw, resetLog, textResetLog) {
         if (localRaw) localRaw = _repairArrayLike(localRaw);
         if (cloudRaw) cloudRaw = _repairArrayLike(cloudRaw);
@@ -1346,6 +1358,7 @@ const Sync = (function () {
         if (localRaw === cloudRaw) return localRaw;
 
         if (name === 'progress') return mergeProgress(localRaw, cloudRaw);
+        if (name === 'reviewDay') return mergeReviewDay(localRaw, cloudRaw);
         if (name === 'knownWords') return mergeKnownWords(localRaw, cloudRaw, resetLog);
         if (name === 'srsDeck') return mergeSrsDeck(localRaw, cloudRaw, resetLog);
         if (name === 'spanishApp_xp') return mergeXP(localRaw, cloudRaw);

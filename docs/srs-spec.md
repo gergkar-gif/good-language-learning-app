@@ -146,7 +146,8 @@ Still open: fitting personal weights, once learners have logs to fit.
   As built (2026-12-05, ACHIEVED.md 162): `REVIEW_DAILY_CEILING` = 150 per
   course, counted in `Lang.key('reviewDay')` as answered reviews, one per
   word and direction (a new word's first rating is not one; an "Again"
-  coming back takes no new slot; the count is per device, not synced).
+  coming back takes no new slot; synced since 2026-12-05: the same day's
+  lists join, otherwise the later day wins, so two devices share one 150).
   `dueQueue()` and Decks' `reviewPlan()` serve due reviews lowest FSRS
   recall chance first (`recallChance()`), up to what is left today, then new
   words. New words pause while more than 150 reviews are due
