@@ -7,7 +7,7 @@ This file records the third-party data sources used in the application, along wi
 
 ## AI-Assisted Content
 
-Parlour's curriculum, lessons, grammar explanations, exercises, vocabulary lists, and stories were **co-produced with AI assistance** (OpenAI ChatGPT and Anthropic Claude). The project owner directed all design decisions, reviewed all content for pedagogical accuracy, and edited where necessary. AI was used as a production tool, not a replacement for human judgement.
+Parlour's curriculum, lessons, grammar explanations, exercises, vocabulary lists, and stories were **co-produced with AI assistance** (OpenAI ChatGPT, Anthropic Claude, and Google Gemini / Antigravity). The project owner directed all design decisions, reviewed all content for pedagogical accuracy, and edited where necessary. AI was used as a production tool, not a replacement for human judgement.
 
 All content in `content/es/` and `content/hu/` is original to Parlour unless noted in the **Classic Stories** section below.
 
