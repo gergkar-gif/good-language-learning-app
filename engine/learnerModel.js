@@ -184,12 +184,13 @@ const LearnerModel = (function () {
         if (_prereqsCache && _prereqsCacheCourse === course) return _prereqsCache;
         if (typeof Content === 'undefined' || typeof Lang === 'undefined') return {};
         try {
-            _prereqsCache = await Content.json(Lang.content('indexes/skill-prereqs.json'));
+            const loaded = await Content.json(Lang.content('indexes/skill-prereqs.json'));
+            _prereqsCache = loaded || {};
+            _prereqsCacheCourse = course;
+            return _prereqsCache;
         } catch (error) {
-            _prereqsCache = {};
+            return {};
         }
-        _prereqsCacheCourse = course;
-        return _prereqsCache;
     }
 
     // ----------------------------------------
@@ -312,8 +313,9 @@ const LearnerModel = (function () {
 
         const production = productionState(skillId);
         const productionWeak = !!(production && production.state === 'weak');
+        const mislearned = _distractorEntry(skillId);
 
-        return { skillId, state, recycle, levelTestFlagged, production, productionWeak };
+        return { skillId, state, recycle, levelTestFlagged, production, productionWeak, mislearned };
     }
 
     // The skills with real trouble signal, worst first — replaces
@@ -589,6 +591,7 @@ const LearnerModel = (function () {
     // or check a nuance isn't evidence it's been forgotten.
     const LOOKUP_WEAK_DAYS = 2;
     const LOOKUP_DAYS_KEPT = 10;
+    const LOOKUP_MAX_ENTRIES = 500;
 
     function _lookupKey() {
         return (typeof Lang !== 'undefined') ? Lang.key('wordLookups') : 'wordLookups';
@@ -614,6 +617,17 @@ const LearnerModel = (function () {
         if (translation) entry.translation = translation;
         if (pos) entry.pos = pos;
         lookups[lemma] = entry;
+        const keys = Object.keys(lookups);
+        if (keys.length > LOOKUP_MAX_ENTRIES) {
+            keys.sort((a, b) => {
+                const da = (lookups[a].days && lookups[a].days[lookups[a].days.length - 1]) || '';
+                const db = (lookups[b].days && lookups[b].days[lookups[b].days.length - 1]) || '';
+                return da.localeCompare(db);
+            });
+            for (let i = 0; i < keys.length - LOOKUP_MAX_ENTRIES; i++) {
+                delete lookups[keys[i]];
+            }
+        }
         try {
             localStorage.setItem(_lookupKey(), JSON.stringify(lookups));
         } catch (e) {}
@@ -848,6 +862,7 @@ const LearnerModel = (function () {
         if (!data) {
             data = await _optionalJson('indexes/skill-registry.json');
         }
+        if (!data) return {};
         const aliasMap = _buildAliasMap(data);
         _aliasCache[course] = aliasMap;
         _skillLevelCache[course] = _buildSkillLevelMap(data);
@@ -1205,12 +1220,13 @@ const LearnerModel = (function () {
         }
         if (typeof Content === 'undefined' || typeof Lang === 'undefined') return [];
         try {
-            _competenciesIndexCache = await Content.json(Lang.content('indexes/competencies-index.json')) || [];
+            const loaded = await Content.json(Lang.content('indexes/competencies-index.json'));
+            _competenciesIndexCache = loaded || [];
+            _competenciesIndexCourse = course;
+            return _competenciesIndexCache;
         } catch (e) {
-            _competenciesIndexCache = [];
+            return [];
         }
-        _competenciesIndexCourse = course;
-        return _competenciesIndexCache;
     }
 
     function _competencyKey() {
@@ -1567,6 +1583,91 @@ const LearnerModel = (function () {
         return _anyWeakTenseSkill(await weakSkills(), ids);
     }
 
+    // ----------------------------------------
+    // DISTRACTOR / MISLEARNED SKILL ERRORS (ROADMAP #131 prereq)
+    // ----------------------------------------
+    // Records when a learner picks a wrong choice option tagged in
+    // `distractor_skills` (a real form of another skill). Stored per course
+    // so the Skill Map (#131) can surface "mislearned" confusion pairs.
+    const DISTRACTOR_MAX_SKILLS = 300;
+
+    function _distractorKey() {
+        return (typeof Lang !== 'undefined') ? Lang.key('distractorErrors') : 'distractorErrors';
+    }
+
+    function _loadDistractors() {
+        try {
+            const raw = JSON.parse(localStorage.getItem(_distractorKey()) || '{}');
+            return (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function _saveDistractors(store) {
+        try {
+            localStorage.setItem(_distractorKey(), JSON.stringify(store));
+        } catch (e) {}
+    }
+
+    function _distractorEntry(canonicalSkillId) {
+        if (!canonicalSkillId) return null;
+        const store = _loadDistractors();
+        const entry = Object.prototype.hasOwnProperty.call(store, canonicalSkillId) ? store[canonicalSkillId] : null;
+        if (!entry || !entry.count) return null;
+        return { count: entry.count, distractors: entry.distractors || {}, lastSeen: entry.lastSeen || null };
+    }
+
+    function recordDistractorError(rawSkillId, rawDistractorSlug) {
+        if (!rawSkillId || !rawDistractorSlug) return;
+        const skillId = _canonicalSkill(rawSkillId);
+        const distractor = _canonicalSkill(rawDistractorSlug);
+        if (!skillId || !distractor) return;
+
+        const store = _loadDistractors();
+        const entry = Object.prototype.hasOwnProperty.call(store, skillId)
+            ? store[skillId]
+            : { count: 0, distractors: {}, lastSeen: null };
+        entry.count = (entry.count || 0) + 1;
+        entry.distractors = entry.distractors || {};
+        entry.distractors[distractor] = (entry.distractors[distractor] || 0) + 1;
+        entry.lastSeen = new Date().toISOString();
+        store[skillId] = entry;
+
+        const keys = Object.keys(store);
+        if (keys.length > DISTRACTOR_MAX_SKILLS) {
+            keys.sort((a, b) => String((store[a] && store[a].lastSeen) || '').localeCompare(String((store[b] && store[b].lastSeen) || '')));
+            for (let i = 0; i < keys.length - DISTRACTOR_MAX_SKILLS; i++) {
+                delete store[keys[i]];
+            }
+        }
+        _saveDistractors(store);
+    }
+
+    function mislearnedSkills(limit) {
+        const store = _loadDistractors();
+        const results = [];
+        Object.keys(store).forEach(skillId => {
+            const entry = store[skillId];
+            if (!entry || !entry.count) return;
+            if (_isAboveCurrentLevel(skillId)) return;
+            const dMap = entry.distractors || {};
+            let topDistractor = null, topCount = 0;
+            Object.keys(dMap).forEach(d => {
+                if (dMap[d] > topCount) { topCount = dMap[d]; topDistractor = d; }
+            });
+            results.push({
+                skillId,
+                count: entry.count,
+                topDistractor,
+                distractors: dMap,
+                lastSeen: entry.lastSeen || null
+            });
+        });
+        results.sort((a, b) => (b.count - a.count) || String(b.lastSeen || '').localeCompare(String(a.lastSeen || '')));
+        return results.slice(0, limit || results.length);
+    }
+
     // Both signals for the end-of-lesson invitation.
     async function guideSignals() {
         let verbs = false;
@@ -1591,6 +1692,8 @@ const LearnerModel = (function () {
         weakWords,
         recordLookup,
         lookedUpWords,
+        recordDistractorError,
+        mislearnedSkills,
         weakDrillers,
         availableDrillers,
         prerequisitesFor,

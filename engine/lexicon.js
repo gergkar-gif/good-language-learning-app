@@ -73,6 +73,7 @@ const Lexicon = (function () {
         _verbIndex = null;
         _wordIndex = null;
         _dictionary = null;
+        _verbExtra = null;
         _frequency = null;
         _loadPromise = null;
         _lang = null;
@@ -80,42 +81,57 @@ const Lexicon = (function () {
     });
 
     function load() {
-        if (_loadPromise && _lang === Lang.code()) return _loadPromise;
+        const targetLang = Lang.code();
+        if (_loadPromise && _lang === targetLang) return _loadPromise;
 
-        _lang = Lang.code();
+        _lang = targetLang;
         _verbIndex = null;
         _wordIndex = null;
         _dictionary = null;
+        _verbExtra = null;
         _frequency = null;
         _foldAll = _foldDict = null;
 
+        let dictFailed = false;
+        const fetchJson = (url, fallback, markDict) =>
+            fetch(url).then(r => {
+                if (r.ok) return r.json();
+                if (markDict) dictFailed = true;
+                return fallback;
+            }).catch(() => {
+                if (markDict) dictFailed = true;
+                return fallback;
+            });
+
         let sources;
-        if (_lang === 'hu') {
+        if (targetLang === 'hu') {
             sources = [
                 Promise.resolve({}),   // no separate verb index — see file header
-                fetch(Lang.content('indexes/word-index.json')).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-                fetch('imports/dictionary/hungarian-en.json').then(r => r.ok ? r.json() : {}).catch(() => ({})),
-                fetch(Lang.content('indexes/frequency.json')).then(r => r.ok ? r.json() : []).catch(() => []),
+                fetchJson(Lang.content('indexes/word-index.json'), {}),
+                fetchJson('imports/dictionary/hungarian-en.json', {}, true),
+                fetchJson(Lang.content('indexes/frequency.json'), []),
                 Promise.resolve({})
             ];
-        } else if (_lang && _lang.startsWith('es')) {
+        } else if (targetLang && targetLang.startsWith('es')) {
             sources = [
-                fetch('generated/indexes/verb-index.json').then(r => r.ok ? r.json() : {}).catch(() => ({})),
-                fetch('generated/indexes/word-index.json').then(r => r.ok ? r.json() : {}).catch(() => ({})),
-                fetch('imports/dictionary/spanish-en.json').then(r => r.ok ? r.json() : {}).catch(() => ({})),
-                fetch('generated/indexes/frequency.json').then(r => r.ok ? r.json() : []).catch(() => []),
-                fetch('imports/dictionary/spanish-verb-homographs.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))
+                fetchJson('generated/indexes/verb-index.json', {}),
+                fetchJson('generated/indexes/word-index.json', {}),
+                fetchJson('imports/dictionary/spanish-en.json', {}, true),
+                fetchJson('generated/indexes/frequency.json', []),
+                fetchJson('imports/dictionary/spanish-verb-homographs.json', {})
             ];
         } else {
             // Generic course (e.g. fr, pl, de)
-            const baseLang = _lang ? _lang.split('-')[0] : _lang;
-            const dictName = (typeof Lang !== 'undefined' && Lang.profile(_lang).name ? Lang.profile(_lang).name : baseLang).toLowerCase();
+            const baseLang = targetLang ? targetLang.split('-')[0] : targetLang;
+            const dictName = (typeof Lang !== 'undefined' && Lang.profile(targetLang).name ? Lang.profile(targetLang).name : baseLang).toLowerCase();
             sources = [
-                fetch(Lang.content('indexes/verb-index.json')).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-                fetch(Lang.content('indexes/word-index.json')).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-                fetch(`imports/dictionary/${dictName}-en.json`).then(r => r.ok ? r.json() : {})
-                    .catch(() => fetch(`imports/dictionary/${_lang}-en.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}))),
-                fetch(Lang.content('indexes/frequency.json')).then(r => r.ok ? r.json() : []).catch(() => []),
+                fetchJson(Lang.content('indexes/verb-index.json'), {}),
+                fetchJson(Lang.content('indexes/word-index.json'), {}),
+                fetch(`imports/dictionary/${dictName}-en.json`).then(r => {
+                    if (r.ok) return r.json();
+                    return fetchJson(`imports/dictionary/${targetLang}-en.json`, {}, true);
+                }).catch(() => fetchJson(`imports/dictionary/${targetLang}-en.json`, {}, true)),
+                fetchJson(Lang.content('indexes/frequency.json'), []),
                 Promise.resolve({})
             ];
         }
@@ -123,26 +139,33 @@ const Lexicon = (function () {
         // Prototype-less copies: a tapped word like "constructor" must not
         // resolve to Object.prototype.constructor (a function) and throw.
         const bare = obj => Object.assign(Object.create(null), obj);
-        _loadPromise = Promise.all(sources).then(([verbs, words, dict, freq, extraVerbs]) => {
+        const promise = Promise.all(sources).then(([verbs, words, dict, freq, extraVerbs]) => {
+            if (_lang !== targetLang) return; // course switched mid-fetch
             _verbExtra = bare(extraVerbs);
             _verbIndex = bare(verbs);
             _wordIndex = bare(words);
             _dictionary = bare(dict);
-            _frequency = new Map(freq.map((lemma, i) => [lemma, i]));
+            _frequency = new Map((Array.isArray(freq) ? freq : []).map((lemma, i) => [lemma, i]));
+            if (dictFailed && _loadPromise === promise) {
+                _loadPromise = null; // allow retry once back online
+            }
             // The accent-folding index takes a few hundred ms to build;
             // do it while idle so the first accentless tap doesn't wait.
-            if (_lang === 'hu' && typeof requestIdleCallback === 'function') {
+            if (targetLang === 'hu' && typeof requestIdleCallback === 'function') {
                 requestIdleCallback(() => { if (!_foldAll && _dictionary && _lang === 'hu') buildFoldIndexes(); });
             }
         }).catch(err => {
             console.error('Lexicon failed to load:', err);
-            _verbIndex = _verbIndex || {};
-            _wordIndex = _wordIndex || {};
-            _dictionary = _dictionary || {};
-            _verbExtra = _verbExtra || {};
+            if (_lang !== targetLang) return;
+            _verbIndex = _verbIndex || Object.create(null);
+            _wordIndex = _wordIndex || Object.create(null);
+            _dictionary = _dictionary || Object.create(null);
+            _verbExtra = _verbExtra || Object.create(null);
             _frequency = _frequency || new Map();
+            if (_loadPromise === promise) _loadPromise = null;
         });
 
+        _loadPromise = promise;
         return _loadPromise;
     }
 
@@ -302,20 +325,61 @@ const Lexicon = (function () {
     // dictionary/verb-index key underneath is always the plain "dar".
     function encliticStems(word) {
         const stems = [];
-        const looksLikeVerb = s => /(ar|er|ir|ando|iendo)$/.test(stripAccents(s));
+        const seen = new Set();
+        const pushStem = s => {
+            if (!seen.has(s)) { seen.add(s); stems.push(s); }
+            const plain = stripAccents(s);
+            if (!seen.has(plain)) { seen.add(plain); stems.push(plain); }
+        };
+        const looksLikeVerb = s => /(ar|er|ir|ando|iendo|yendo)$/.test(stripAccents(s));
 
         for (const p1 of ENCLITIC_PRONOUNS) {
             if (!word.endsWith(p1) || word.length - p1.length < 3) continue;
             const stem1 = word.slice(0, -p1.length);
-            if (looksLikeVerb(stem1)) stems.push(stripAccents(stem1));
+            if (looksLikeVerb(stem1)) pushStem(stem1);
 
             for (const p2 of ENCLITIC_PRONOUNS) {
                 if (!stem1.endsWith(p2) || stem1.length - p2.length < 3) continue;
                 const stem2 = stem1.slice(0, -p2.length);
-                if (looksLikeVerb(stem2)) stems.push(stripAccents(stem2));
+                if (looksLikeVerb(stem2)) pushStem(stem2);
             }
         }
         return stems;
+    }
+
+    // Affirmative imperatives with one or two enclitic pronouns ("dime",
+    // "siéntate", "dímelo", "hazlo", "vámonos"): matched strictly against
+    // affirmative imperative entries in _verbIndex so short non-verbs never
+    // false-match.
+    function encliticImperativeForms(word) {
+        if (!_verbIndex) return [];
+        const out = [];
+        const seen = new Set();
+        const tryStem = (raw, droppedNos) => {
+            const cands = [raw, stripAccents(raw)];
+            if (droppedNos) cands.push(raw + 's', stripAccents(raw) + 's');
+            for (const c of cands) {
+                if (!c || c.length < 2 || seen.has(c)) continue;
+                seen.add(c);
+                const forms = (_verbIndex[c] || []).filter(a =>
+                    (a.mood === 'imperative' && a.polarity !== 'negativo') ||
+                    (droppedNos && a.mood === 'indicativo' && a.tense === 'presente' && a.person === 1 && a.number === 'plural') ||
+                    (droppedNos && a.mood === 'subjuntivo' && a.tense === 'presente' && a.person === 1 && a.number === 'plural')
+                );
+                if (forms.length) out.push.apply(out, forms);
+            }
+        };
+        for (const p1 of ENCLITIC_PRONOUNS) {
+            if (!word.endsWith(p1) || word.length - p1.length < 2) continue;
+            const stem1 = word.slice(0, -p1.length);
+            tryStem(stem1, p1 === 'nos');
+            for (const p2 of ENCLITIC_PRONOUNS) {
+                if (!stem1.endsWith(p2) || stem1.length - p2.length < 2) continue;
+                const stem2 = stem1.slice(0, -p2.length);
+                tryStem(stem2, p1 === 'nos' || p2 === 'nos');
+            }
+        }
+        return out;
     }
 
     /**
@@ -532,8 +596,13 @@ const Lexicon = (function () {
             // same lemma can never contribute a sense direct-hit didn't
             // already cover.
             if (a.lemma === key && directHit) return;
-            const sense = HungarianMorphology.nominalSense(_dictionary[a.lemma]);
-            if (sense || !_dictionary[a.lemma]) add(a.lemma, sense, HungarianMorphology.describe(a));
+            const sense = (typeof HungarianMorphology !== 'undefined')
+                ? HungarianMorphology.nominalSense(_dictionary[a.lemma])
+                : null;
+            const desc = (typeof HungarianMorphology !== 'undefined')
+                ? HungarianMorphology.describe(a)
+                : '';
+            if (sense || !_dictionary[a.lemma]) add(a.lemma, sense, desc);
         });
 
         // A reading whose lemma is a strict prefix of the tapped word was
@@ -644,14 +713,22 @@ const Lexicon = (function () {
                 const verbForms = _verbIndex[stem] || [];
                 if (verbForms.length) {
                     verbForms.forEach(a => add(a.lemma, 'verb', describeVerb(a) + ' + pronoun'));
+                    break;
                 } else if (_dictionary[stem]) {
                     add(stem, null, 'infinitive + pronoun');
+                    break;
                 } else if (activeMorph && typeof activeMorph.analyze === 'function') {
                     // a verb outside the verb index (gerund or infinitive of
                     // any dictionary verb) still resolves by rule
-                    activeMorph.analyze(stem, _dictionary, _verbExtra)
-                        .forEach(a => add(a.lemma, 'verb', describeVerb(a) + ' + pronoun'));
+                    const analyzed = activeMorph.analyze(stem, _dictionary, _verbExtra);
+                    if (analyzed.length) {
+                        analyzed.forEach(a => add(a.lemma, 'verb', describeVerb(a) + ' + pronoun'));
+                        break;
+                    }
                 }
+            }
+            if (!readings.length) {
+                encliticImperativeForms(key).forEach(a => add(a.lemma, 'verb', describeVerb(a) + ' + pronoun'));
             }
         }
 
@@ -811,10 +888,15 @@ const Lexicon = (function () {
      * unranked lemmas sink to the bottom of theirs, same reasoning as
      * lookup()'s reading order.
      */
+    function foldSearch(text) {
+        return String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
     function search(query, limit) {
         limit = limit || 20;
         const q = normalise(query);
         if (!_dictionary || !q) return [];
+        const qFold = foldSearch(q);
 
         const scored = [];
         for (const lemma in _dictionary) {
@@ -828,8 +910,14 @@ const Lexicon = (function () {
             if (lemma === q) tier = 0;
             else if (lemma.indexOf(q) === 0) tier = 2;
             else if (lemma.indexOf(q) !== -1) tier = 4;
+            else {
+                const lFold = foldSearch(lemma);
+                if (lFold === qFold) tier = 0.5;
+                else if (lFold.indexOf(qFold) === 0) tier = 2.5;
+                else if (lFold.indexOf(qFold) !== -1) tier = 4.5;
+            }
 
-            const en = (entry.en || '').toLowerCase();
+            const en = (entry && entry.en ? entry.en : '').toLowerCase();
             const at = en.indexOf(q);
             if (at !== -1) tier = Math.min(tier, englishMatchTier(en, q, at));
 

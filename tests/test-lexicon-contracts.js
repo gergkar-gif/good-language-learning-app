@@ -1,13 +1,19 @@
 /**
- * Verifies Lexicon + morphology lookup() contract for fr, it, pl, cs, sk.
+ * Verifies Lexicon + morphology lookup() contract for primary courses
+ * (es-latam, es-es, hu) and Workshop-only languages (fr, it, pl, cs, sk).
  * Run: node tests/test-lexicon-contracts.js
  */
 const assert = require('assert');
 const fs = require('fs');
+const vm = require('vm');
 
 let currentLang = 'fr';
+const listeners = {};
 global.window = global;
-global.document = { addEventListener: () => {}, dispatchEvent: () => {} };
+global.document = {
+    addEventListener: (ev, fn) => { listeners[ev] = listeners[ev] || []; listeners[ev].push(fn); },
+    dispatchEvent: (ev) => { (listeners[ev.type] || []).forEach(fn => fn(ev)); }
+};
 global.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
 global.fetch = async (url) => {
     const clean = url.replace(/^\.\//, '');
@@ -22,6 +28,8 @@ global.Lang = Lang;
 Lang.code = () => currentLang;
 Lang.content = (p) => `content/${currentLang}/${p}`;
 
+vm.runInThisContext(fs.readFileSync('./engine/morphology/spanish.js', 'utf8'));
+vm.runInThisContext(fs.readFileSync('./engine/morphology/hungarian.js', 'utf8'));
 const Lexicon = require('../engine/lexicon.js');
 global.Lexicon = Lexicon;
 require('../engine/morphology/french.js');
@@ -51,7 +59,54 @@ require('../engine/morphology/slovak.js');
         assert(miss && Array.isArray(miss.readings) && miss.readings.length === 0, `${lang} miss must return readings: []`);
     }
 
-    // 2. Full Lexicon.load() + lookup() across fr, it, pl, cs, sk real indexes
+    // 2. Full Lexicon.load() + lookup() across primary courses (es-latam, es-es, hu)
+    for (const lang of ['es-latam', 'es-es']) {
+        currentLang = lang;
+        document.dispatchEvent({ type: 'language-changed' });
+        await Lexicon.load();
+        for (const [w, expectedLemma] of [
+            ['conocerte', 'conocer'],
+            ['dármelo', 'dar'],
+            ['yéndose', 'ir'],
+            ['dime', 'decir'],
+            ['siéntate', 'sentar'],
+            ['vámonos', 'ir'],
+            ['reírse', 'reír'],
+            ['fundada', 'fundar'],
+            ['buenas', 'bueno'],
+            ['del', 'de'],
+            ['al', 'a']
+        ]) {
+            const res = Lexicon.lookup(w);
+            assert(res && res.readings.length > 0, `${lang} lookup(${w}) empty`);
+            assert(res.readings.some(r => r.lemma === expectedLemma),
+                `${lang} lookup(${w}) expected ${expectedLemma}, got ${res.readings.map(r => r.lemma).join(', ')}`);
+        }
+        const esSearch = Lexicon.search('avion', 5);
+        assert(esSearch.some(x => x.lemma === 'avión'), `${lang} accent-folded search('avion') must include avión`);
+    }
+
+    currentLang = 'hu';
+    document.dispatchEvent({ type: 'language-changed' });
+    await Lexicon.load();
+    for (const [w, expectedLemma] of [
+        ['házamban', 'ház'],
+        ['szeretlek', 'szeret'],
+        ['olvassuk', 'olvas'],
+        ['mentünk', 'megy'],
+        ['kerdes', 'kérdés'],
+        ['tükröm', 'tükör'],
+        ['intelligenciával', 'intelligencia']
+    ]) {
+        const res = Lexicon.lookup(w);
+        assert(res && res.readings.length > 0, `hu lookup(${w}) empty`);
+        assert(res.readings.some(r => r.lemma === expectedLemma),
+            `hu lookup(${w}) expected ${expectedLemma}, got ${res.readings.map(r => r.lemma).join(', ')}`);
+    }
+    const huSearch = Lexicon.search('kerdes', 5);
+    assert(huSearch.some(x => x.lemma === 'kérdés'), 'hu accent-folded search("kerdes") must include kérdés');
+
+    // 3. Full Lexicon.load() + lookup() across fr, it, pl, cs, sk real indexes
     for (const [lang, words] of [
         ['fr', ['parler', 'parlais', 'chocolats']],
         ['it', ['parlare', 'parlato', 'a', 'ti', 'anno']],
@@ -60,6 +115,7 @@ require('../engine/morphology/slovak.js');
         ['sk', ['cestovať', 'cestujem', 'mesta.', 'august', 'nie', 'áno']]
     ]) {
         currentLang = lang;
+        document.dispatchEvent({ type: 'language-changed' });
         await Lexicon.load();
         for (const w of words) {
             const res = Lexicon.lookup(w);
@@ -71,5 +127,5 @@ require('../engine/morphology/slovak.js');
         assert(miss && Array.isArray(miss.readings) && miss.readings.length === 0, `${lang} miss must return readings: []`);
     }
 
-    console.log('[PASS] Lexicon & morphology contracts verified for fr, it, pl, cs, sk.');
+    console.log('[PASS] Lexicon & morphology contracts verified for es-latam, es-es, hu, fr, it, pl, cs, sk.');
 })();

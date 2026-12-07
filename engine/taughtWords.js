@@ -23,9 +23,13 @@ const TaughtWords = (function () {
         const lang = (typeof Lang !== 'undefined') ? Lang.code() : null;
         if (_index && _indexLang === lang) return;
         if (typeof Content === 'undefined' || typeof Lang === 'undefined') { _index = {}; return; }
-        const data = await Content.json(Lang.content('indexes/word-lesson-index.json')).catch(() => ({ byLemma: {} }));
-        _index = data.byLemma || {};
-        _indexLang = lang;
+        try {
+            const data = await Content.json(Lang.content('indexes/word-lesson-index.json'));
+            _index = (data && data.byLemma) || {};
+            _indexLang = lang;
+        } catch (e) {
+            if (_indexLang !== lang) _index = null;
+        }
     }
 
     // Deliberately fail CLOSED, unlike vocabulary.js's own _isReached() —
@@ -50,6 +54,9 @@ const TaughtWords = (function () {
         const clean = String(raw || '').trim().toLowerCase();
         if (!clean) return [];
         const set = new Set([clean]);
+        const lang = _indexLang || (typeof Lang !== 'undefined' ? Lang.code() : '');
+        const isEs = !lang || lang.startsWith('es');
+        if (!isEs) return Array.from(set);
         if (clean.indexOf('ny') !== -1) set.add(clean.replace(/ny/g, '\u00f1'));
         if (ACCENTED_IR[clean]) set.add(ACCENTED_IR[clean]);
         for (const base of Array.from(set)) {
@@ -63,12 +70,19 @@ const TaughtWords = (function () {
         return Array.from(set);
     }
 
+    function _matchesCandidate(text, candidates) {
+        if (!text) return false;
+        if (candidates.indexOf(text) !== -1) return true;
+        const bare = text.replace(/^(?:el|la|los|las)\s+/, '');
+        return bare !== text && candidates.indexOf(bare) !== -1;
+    }
+
     function _inKnownOrSrs(candidates) {
         if (typeof knownWords !== 'undefined' && Array.isArray(knownWords)) {
             for (let i = 0; i < knownWords.length; i++) {
                 const w = knownWords[i];
                 const t = String((w && (w.spanish || w.lemma || w.target)) || '').trim().toLowerCase();
-                if (t && candidates.indexOf(t) !== -1) return true;
+                if (_matchesCandidate(t, candidates)) return true;
             }
         }
         if (typeof srsDeck !== 'undefined' && Array.isArray(srsDeck)) {
@@ -76,7 +90,7 @@ const TaughtWords = (function () {
                 const c = srsDeck[i];
                 if (!c || !(c.reviews > 0 || c.lapses > 0)) continue;
                 const t = String(c.spanish || c.lemma || c.target || '').trim().toLowerCase();
-                if (t && candidates.indexOf(t) !== -1) return true;
+                if (_matchesCandidate(t, candidates)) return true;
             }
         }
         return false;

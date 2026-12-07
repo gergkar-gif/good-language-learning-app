@@ -135,7 +135,8 @@ const Lang = (function () {
                 A1: ['porque', 'también', 'y', 'pero', 'además', 'por ejemplo'],
                 A2: ['porque', 'también', 'y', 'pero', 'además', 'por ejemplo', 'por eso', 'después', 'entonces'],
                 B1: ['en primer lugar', 'por ejemplo', 'en mi opinión', 'además', 'por eso'],
-                B2: ['en primer lugar', 'por ejemplo', 'en mi opinión', 'desde mi perspectiva', 'además', 'por consiguiente', 'no obstante', 'sin embargo', 'en definitiva', 'cabe destacar']
+                B2: ['en primer lugar', 'por ejemplo', 'en mi opinión', 'desde mi perspectiva', 'además', 'por consiguiente', 'no obstante', 'sin embargo', 'en definitiva', 'cabe destacar'],
+                C1: ['no obstante', 'sin embargo', 'por consiguiente', 'en definitiva', 'cabe destacar', 'a pesar de que', 'si bien', 'en lo que respecta a', 'asimismo', 'en última instancia']
             }
         },
         'es-es': {
@@ -154,6 +155,34 @@ const Lang = (function () {
                 '6': ['seis'], '7': ['siete'], '8': ['ocho'], '9': ['nueve'], '10': ['diez']
             },
             speechAbbreviations: { 'pa': 'para', 'pal': 'parael', 'al': 'ael', 'del': 'deel' },
+            paradigm: {
+                hasVosotros: true,
+                persons: {
+                    yo: { key: 'yo', label: 'yo' },
+                    tu: { key: 'tu', label: 'tú' },
+                    ud: { key: 'ud', label: 'él / ella' },
+                    nosotros: { key: 'nosotros', label: 'nosotros' },
+                    vosotros: { key: 'vosotros', label: 'vosotros' },
+                    uds: { key: 'uds', label: 'ellos / ustedes' }
+                },
+                defaultPersons: ['yo', 'tu', 'ud', 'nosotros', 'vosotros', 'uds'],
+                vosotrosPersons: ['yo', 'tu', 'ud', 'nosotros', 'vosotros', 'uds'],
+                tenses: [
+                    { value: 'indicativo.presente',         label: 'Present' },
+                    { value: 'indicativo.preterito',        label: 'Preterite' },
+                    { value: 'indicativo.imperfecto',       label: 'Imperfect' },
+                    { value: 'indicativo.presentePerfecto', label: 'Present Perfect' },
+                    { value: 'indicativo.pluscuamperfecto', label: 'Pluperfect' },
+                    { value: 'indicativo.futuro',           label: 'Future' },
+                    { value: 'indicativo.condicional',      label: 'Conditional' },
+                    { value: 'afirmativo',                  label: 'Imperative (Affirmative)' },
+                    { value: 'negativo',                    label: 'Imperative (Negative)' },
+                    { value: 'subjuntivo.presente',         label: 'Present Subjunctive' },
+                    { value: 'subjuntivo.imperfecto',       label: 'Imperfect Subjunctive' },
+                    { value: 'subjuntivo.presentePerfecto', label: 'Present Perfect Subjunctive' },
+                    { value: 'all',                         label: 'All Tenses' }
+                ]
+            },
             canDoCues: Object.assign({}, ES_CAN_DO_CUES, { city: 'Madrid' }),
             examLabels: {
                 trueFalseNotStated: ['Verdadero', 'Falso', 'No se menciona en el texto']
@@ -162,7 +191,8 @@ const Lang = (function () {
                 A1: ['porque', 'también', 'y', 'pero', 'además', 'por ejemplo'],
                 A2: ['porque', 'también', 'y', 'pero', 'además', 'por ejemplo', 'por eso', 'después', 'entonces'],
                 B1: ['en primer lugar', 'por ejemplo', 'en mi opinión', 'además', 'por eso'],
-                B2: ['en primer lugar', 'por ejemplo', 'en mi opinión', 'desde mi perspectiva', 'además', 'por consiguiente', 'no obstante', 'sin embargo', 'en definitiva', 'cabe destacar']
+                B2: ['en primer lugar', 'por ejemplo', 'en mi opinión', 'desde mi perspectiva', 'además', 'por consiguiente', 'no obstante', 'sin embargo', 'en definitiva', 'cabe destacar'],
+                C1: ['no obstante', 'sin embargo', 'por consiguiente', 'en definitiva', 'cabe destacar', 'a pesar de que', 'si bien', 'en lo que respecta a', 'asimismo', 'en última instancia']
             }
         },
         hu: {
@@ -203,7 +233,8 @@ const Lang = (function () {
                 A1: ['és', 'mert', 'is', 'de', 'szintén', 'szerintem'],
                 A2: ['és', 'mert', 'is', 'de', 'szintén', 'szerintem', 'ezért', 'például', 'aztán'],
                 B1: ['véleményem szerint', 'szerintem', 'úgy gondolom', 'először is', 'például', 'ugyanakkor', 'azonban', 'ezért', 'másrészt', 'egyrészt'],
-                B2: ['véleményem szerint', 'úgy vélem', 'meglátásom szerint', 'elsőként', 'például', 'ugyanakkor', 'mindazonáltal', 'ennek következtében', 'másrészt', 'egyrészt', 'összességében']
+                B2: ['véleményem szerint', 'úgy vélem', 'meglátásom szerint', 'elsőként', 'például', 'ugyanakkor', 'mindazonáltal', 'ennek következtében', 'másrészt', 'egyrészt', 'összességében'],
+                C1: ['mindazonáltal', 'ennek következtében', 'ugyanakkor', 'összességében', 'meglátásom szerint', 'következésképpen', 'mindemellett', 'ezzel szemben', 'tekintettel arra', 'végső soron']
             },
             informalTextingNote: "When Hungarian people text, accents are often left out — these exchanges simulate that, so don't be surprised if they're missing."
         },
@@ -715,7 +746,7 @@ const Lang = (function () {
     function discourseConnectors(level, targetCode) {
         const p = profile(targetCode);
         const lvl = (level || 'B1').toUpperCase();
-        return (p.discourseConnectors && p.discourseConnectors[lvl]) || [];
+        return (p.discourseConnectors && (p.discourseConnectors[lvl] || p.discourseConnectors.B2)) || [];
     }
 
     function canDoCues(targetCode) {

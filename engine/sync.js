@@ -57,7 +57,7 @@ const Sync = (function () {
         'readStories', 'storyProgress', 'storyComprehension', 'savedReadings', 'myTexts', 'myTextsResetLog', 'myDecks',
         'verbSpeedScores', 'unitPracticeDismissed', 'miniGameDismissed',
         'milestonesSeen', 'lastActivity', 'productionEvidence', 'assessmentHistory',
-        'wordLookups', 'recommendationOutcomes', 'electiveResolvedAt', 'listeningLog',
+        'wordLookups', 'distractorErrors', 'recommendationOutcomes', 'electiveResolvedAt', 'listeningLog',
         'reviewLog', 'reviewDay',
         'competencyRecords', 'diagnosticResult', 'diagnosticOnboardingDismissed',
         'readingScores', 'listeningScores', 'deckBlastBest', 'deckSessionLimits'

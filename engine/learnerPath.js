@@ -81,16 +81,25 @@ const LearnerPath = (function () {
         const progress = (typeof getProgress === 'function') ? getProgress() : {};
         const order = (typeof LEVEL_ORDER !== 'undefined') ? LEVEL_ORDER : ['A1'];
 
-        const lessons = [];
+        const coreLessons = [];
+        const completedElectives = [];
         let reachedUpTo = -1;
         order.forEach(level => {
             const entry = data.levels[level];
-            ((entry && entry.units) || []).forEach(u => (u.lessons || []).forEach(l => lessons.push(l)));
+            ((entry && entry.units) || []).forEach(u => {
+                if (_isCoreUnit(u)) {
+                    (u.lessons || []).forEach(l => coreLessons.push(l));
+                } else {
+                    (u.lessons || []).forEach(l => {
+                        if (progress[l.id]) completedElectives.push(l);
+                    });
+                }
+            });
             const test = (typeof LevelTest !== 'undefined') ? LevelTest.resultFor(level) : null;
-            if (test && test.passed) reachedUpTo = lessons.length - 1;
+            if (test && test.passed) reachedUpTo = coreLessons.length - 1;
         });
-        lessons.forEach((l, i) => { if (progress[l.id] && i > reachedUpTo) reachedUpTo = i; });
-        return lessons.slice(0, reachedUpTo + 1);
+        coreLessons.forEach((l, i) => { if (progress[l.id] && i > reachedUpTo) reachedUpTo = i; });
+        return coreLessons.slice(0, reachedUpTo + 1).concat(completedElectives);
     }
 
     // Same lesson-id -> exercises-file split as Recommend.exerciseRefFor().
@@ -155,7 +164,12 @@ const LearnerPath = (function () {
     async function readyPairs(level, skill, known) {
         if (typeof Content === 'undefined' || typeof Lang === 'undefined') return [];
         const path = Lang.content('indexes/translation-index.json');
-        if (!_pairCache[path]) _pairCache[path] = Content.json(path).then(d => d.pairs || []).catch(() => []);
+        if (!_pairCache[path]) {
+            _pairCache[path] = Content.json(path).then(d => d.pairs || []).catch(() => {
+                delete _pairCache[path];
+                return [];
+            });
+        }
         const target = level && level !== 'all' ? String(level).toUpperCase() : null;
         const pairs = await _pairCache[path];
         return (known ? filterKnown(pairs) : filterReached(pairs)).filter(p =>
@@ -253,7 +267,13 @@ const LearnerPath = (function () {
         const steps = courseWalk();
         if (!steps.length) return null;
 
-        const lastId = lastCompletedLessonId();
+        const coreIds = new Set(steps.filter(s => s.kind === 'lesson').map(s => s.lesson.id));
+        let lastId = null, bestTime = -1;
+        Object.keys(progress).forEach(id => {
+            if (!coreIds.has(id)) return;
+            const t = Date.parse((progress[id] || {}).completedAt || '') || 0;
+            if (t > bestTime) { bestTime = t; lastId = id; }
+        });
         const lastIndex = lastId ? steps.findIndex(s => s.kind === 'lesson' && s.lesson.id === lastId) : -1;
 
         if (lastIndex !== -1) {
@@ -320,10 +340,14 @@ const LearnerPath = (function () {
     }
 
     function lastActivityAt() {
-        const raw = localStorage.getItem(lastActivityKey());
-        if (!raw) return null;
-        const t = Date.parse(raw);
-        return Number.isNaN(t) ? null : raw;
+        try {
+            const raw = localStorage.getItem(lastActivityKey());
+            if (!raw) return null;
+            const t = Date.parse(raw);
+            return Number.isNaN(t) ? null : raw;
+        } catch (error) {
+            return null;
+        }
     }
 
     return {

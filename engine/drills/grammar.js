@@ -1159,6 +1159,9 @@ const GrammarDriller = (function () {
                             if (_skillStats[sid]) {
                                 _skillStats[sid].distractors.push(distractorTitle);
                             }
+                            if (sid && typeof LearnerModel !== 'undefined' && typeof LearnerModel.recordDistractorError === 'function') {
+                                LearnerModel.recordDistractorError(sid, distractorSlug);
+                            }
                         }
                     }
 

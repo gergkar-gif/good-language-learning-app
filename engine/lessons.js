@@ -825,7 +825,8 @@ function shuffledOptions(options, correct) {
     const remap = i => order.findIndex(option => option.i === i);
     return {
         options: order.map(option => option.text),
-        correct: Array.isArray(correct) ? correct.map(remap) : remap(correct)
+        correct: Array.isArray(correct) ? correct.map(remap) : remap(correct),
+        origIndices: order.map(option => option.i)
     };
 }
 
@@ -1473,6 +1474,7 @@ const stepRenderers = {
         gateStep();
         const pick = shuffledOptions(step.options, step.correct);
         stepState.correct = pick.correct;
+        stepState.origIndices = pick.origIndices;
         stepState.checkFn = 'lessonCheckChoice';
         const parts = pick.options.map(splitOptionGloss);
         if (!Array.isArray(pick.correct)) stepState.translation = parts[pick.correct].gloss;
@@ -1499,6 +1501,7 @@ const stepRenderers = {
         gateStep();
         const pick = shuffledOptions(step.options, step.correct);
         stepState.correct = pick.correct;
+        stepState.origIndices = pick.origIndices;
         stepState.checkFn = 'lessonCheckChoice';
         const parts = pick.options.map(splitOptionGloss);
         if (!Array.isArray(pick.correct)) stepState.translation = parts[pick.correct].gloss;
@@ -1541,6 +1544,7 @@ const stepRenderers = {
         gateStep();
         const pick = shuffledOptions(step.options, step.correct);
         stepState.correct = pick.correct;
+        stepState.origIndices = pick.origIndices;
         stepState.audio = step.sentence;
         stepState.checkFn = 'lessonCheckChoice';
         return `
@@ -2786,6 +2790,15 @@ function lessonCheckChoice() {
     }
 
     if (btn) btn.classList.add('wrong');
+    const srcStep = stepState.sourceStep;
+    if (srcStep && srcStep.distractor_skills && stepState.origIndices && typeof LearnerModel !== 'undefined' && typeof LearnerModel.recordDistractorError === 'function') {
+        const origIdx = stepState.origIndices[stepState.picked];
+        const distractorSlug = origIdx !== undefined ? srcStep.distractor_skills[String(origIdx)] : null;
+        if (distractorSlug) {
+            const taught = Array.isArray(srcStep.teaches) ? srcStep.teaches[0] : srcStep.teaches;
+            if (taught) LearnerModel.recordDistractorError(taught, distractorSlug);
+        }
+    }
     if (failStep('✗ Not quite.')) {
         const correctIndexes = Array.isArray(stepState.correct) ? stepState.correct : [stepState.correct];
         correctIndexes.forEach(i => { if (group[i]) group[i].classList.add('correct'); });
