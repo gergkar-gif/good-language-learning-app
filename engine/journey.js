@@ -531,20 +531,20 @@ const Journey = (function () {
 
         const rememberedEmail = (typeof Sync !== 'undefined' && Sync.email) ? Sync.email() : '';
         const expiredNotice = (!loggedIn && rememberedEmail) ? `
-            <p class="jr-account-expired" style="font-size:13px; color:var(--accent, #dc4e2e); margin:0 0 10px;">Your session has expired. Sign in again to resume syncing.</p>
+            <p class="jr-account-expired">Your session has expired. Sign in again to resume syncing.</p>
         ` : '';
 
         const body = loggedIn ? `
             <p class="jr-account-email">${esc(Sync.email())}</p>
-            <p class="jr-account-sub" style="font-size:12px; color:var(--muted); margin: 4px 0 12px;">Automatic cloud saving active. Progress syncs automatically as you study.</p>
+            <p class="jr-account-sub">Automatic cloud saving active. Progress syncs automatically as you study.</p>
             <div class="jr-account-actions">
-                <button class="dk-secondary" data-sync-backup="1">Back up now</button>
-                <button class="dk-secondary" data-sync-restore="1">Restore from cloud</button>
+                <button type="button" class="dk-secondary" data-sync-backup="1">Back up now</button>
+                <button type="button" class="dk-secondary" data-sync-restore="1">Restore from cloud</button>
             </div>
-            <p class="jr-account-status" id="jr-account-status"></p>
+            <p class="jr-account-status" id="jr-account-status" role="status"></p>
             <div class="jr-account-footer">
-                <button class="jr-account-logout" data-sync-logout="1">Log out</button>
-                <button class="jr-account-logout jr-account-delete" data-sync-delete="1">Delete account</button>
+                <button type="button" class="jr-account-logout" data-sync-logout="1">Log out</button>
+                <button type="button" class="jr-account-logout jr-account-delete" data-sync-delete="1">Delete account</button>
             </div>
         ` : `
             ${expiredNotice}
@@ -553,7 +553,7 @@ const Journey = (function () {
             <div class="jr-account-login">
                 <input type="email" id="jr-account-email-input" class="dk-editor-input"
                     placeholder="you@example.com" value="${esc(rememberedEmail)}" maxlength="254" aria-label="Email address" autocomplete="email">
-                <button class="dk-secondary" data-sync-request-link="1">Send me a login link</button>
+                <button type="button" class="dk-secondary" data-sync-request-link="1">Send me a login link</button>
             </div>
             <p class="jr-account-status" id="jr-account-status" role="status"></p>
             <p class="jr-account-legal">Accounts are for ages 16 and over. Signing in means you accept the <a href="terms.html">Terms</a> and the <a href="privacy.html">Privacy Policy</a>.</p>
@@ -1432,13 +1432,13 @@ const Journey = (function () {
         overlay.id = 'delete-account-overlay';
         overlay.className = 'wp-overlay';
         overlay.innerHTML = `
-            <div class="wp-sheet sync-prompt-sheet">
+            <div class="wp-sheet sync-prompt-sheet" role="dialog" aria-modal="true" aria-labelledby="jr-delete-title">
                 <div class="wp-header">
-                    <h2 class="sync-prompt-title">Delete cloud account</h2>
-                    <button class="wp-close" data-delete-modal-close="1" aria-label="Close">×</button>
+                    <h2 class="sync-prompt-title" id="jr-delete-title">Delete cloud account</h2>
+                    <button type="button" class="wp-close" data-delete-modal-close="1" aria-label="Close">×</button>
                 </div>
                 <p class="jr-account-blurb">This permanently deletes your email address, cloud progress snapshot, uploaded <em>My Texts</em> books, and login links from Parlour's servers. Progress already on this device stays in your browser until you clear site data.</p>
-                <p class="jr-account-status" id="jr-delete-status"></p>
+                <p class="jr-account-status" id="jr-delete-status" role="status"></p>
                 <div class="jr-account-actions" style="justify-content:flex-end; margin-top:8px;">
                     <button type="button" class="dk-secondary" data-delete-modal-close="1">Cancel</button>
                     <button type="button" class="dk-secondary jr-delete-confirm-btn" id="jr-delete-confirm">Permanently delete account</button>
@@ -1483,6 +1483,59 @@ const Journey = (function () {
         });
     }
 
+    function showRestoreConfirmModal(host) {
+        const existing = document.getElementById('restore-confirm-overlay');
+        if (existing) existing.remove();
+
+        const overlay = document.createElement('div');
+        overlay.id = 'restore-confirm-overlay';
+        overlay.className = 'wp-overlay';
+        overlay.innerHTML = `
+            <div class="wp-sheet sync-prompt-sheet" role="dialog" aria-modal="true" aria-labelledby="jr-restore-title">
+                <div class="wp-header">
+                    <h2 class="sync-prompt-title" id="jr-restore-title">Restore from cloud</h2>
+                    <button type="button" class="wp-close" data-restore-modal-close="1" aria-label="Close">&times;</button>
+                </div>
+                <p class="jr-account-blurb">This replaces progress on this device with your last cloud backup and reloads Parlour. Any unsaved study done only on this device will be overwritten.</p>
+                <p class="jr-account-status" id="jr-restore-status" role="status"></p>
+                <div class="jr-account-actions jr-account-actions-end">
+                    <button type="button" class="dk-secondary" data-restore-modal-close="1">Cancel</button>
+                    <button type="button" class="dk-secondary jr-delete-confirm-btn" id="jr-restore-confirm">Replace local progress</button>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(overlay);
+
+        const statusEl = overlay.querySelector('#jr-restore-status');
+        const confirmBtn = overlay.querySelector('#jr-restore-confirm');
+
+        function close() {
+            document.removeEventListener('keydown', onEsc);
+            overlay.remove();
+        }
+        function onEsc(e) {
+            if (e.key === 'Escape') close();
+        }
+        document.addEventListener('keydown', onEsc);
+
+        overlay.querySelectorAll('[data-restore-modal-close]').forEach(btn => {
+            btn.addEventListener('click', close);
+        });
+        overlay.addEventListener('click', e => {
+            if (e.target === overlay) close();
+        });
+
+        confirmBtn.addEventListener('click', () => {
+            confirmBtn.disabled = true;
+            if (statusEl) statusEl.textContent = 'Restoring\u2026';
+            Sync.restore().catch(error => {
+                confirmBtn.disabled = false;
+                if (statusEl) statusEl.textContent = (error && error.message) || 'Restore failed.';
+            });
+        });
+    }
+
     // Every stat here is counted from something the learner did — so every
     // stat also gets somewhere to go do more of it. One delegated listener
     // (guarded the same way engine/curriculum.js guards its own root
@@ -1491,6 +1544,14 @@ const Journey = (function () {
     function _wireClicks(host) {
         if (host.dataset.wired) return;
         host.dataset.wired = '1';
+
+        host.addEventListener('keydown', e => {
+            if (e.key === 'Enter' && e.target && e.target.id === 'jr-account-email-input') {
+                e.preventDefault();
+                const btn = host.querySelector('[data-sync-request-link]');
+                if (btn && !btn.disabled) btn.click();
+            }
+        });
 
         host.addEventListener('click', e => {
             const view = e.target.closest('[data-jr-view]');
@@ -1571,7 +1632,9 @@ const Journey = (function () {
                 return;
             }
 
-            if (e.target.closest('[data-sync-request-link]')) {
+            const reqLinkBtn = e.target.closest('[data-sync-request-link]');
+            if (reqLinkBtn) {
+                if (reqLinkBtn.disabled) return;
                 const input = host.querySelector('#jr-account-email-input');
                 const statusEl = host.querySelector('#jr-account-status');
                 const value = input ? input.value.trim() : '';
@@ -1579,29 +1642,40 @@ const Journey = (function () {
                     if (statusEl) statusEl.textContent = 'Enter an email first.';
                     return;
                 }
+                reqLinkBtn.disabled = true;
                 if (statusEl) statusEl.textContent = 'Sending…';
                 Sync.requestLink(value)
-                    .then(() => { if (statusEl) statusEl.textContent = 'Check your email for a link.'; })
-                    .catch(error => { if (statusEl) statusEl.textContent = error.message || 'Something went wrong.'; });
+                    .then(() => {
+                        reqLinkBtn.disabled = false;
+                        if (statusEl) statusEl.textContent = 'Check your email for a link.';
+                    })
+                    .catch(error => {
+                        reqLinkBtn.disabled = false;
+                        if (statusEl) statusEl.textContent = error.message || 'Something went wrong.';
+                    });
                 return;
             }
 
-            if (e.target.closest('[data-sync-backup]')) {
+            const backupBtn = e.target.closest('[data-sync-backup]');
+            if (backupBtn) {
+                if (backupBtn.disabled) return;
                 const statusEl = host.querySelector('#jr-account-status');
+                backupBtn.disabled = true;
                 if (statusEl) statusEl.textContent = 'Backing up…';
                 Sync.backup()
-                    .then(() => { if (statusEl) statusEl.textContent = 'Backed up just now.'; })
-                    .catch(error => { if (statusEl) statusEl.textContent = error.message || 'Backup failed.'; });
+                    .then(() => {
+                        backupBtn.disabled = false;
+                        if (statusEl) statusEl.textContent = 'Backed up just now.';
+                    })
+                    .catch(error => {
+                        backupBtn.disabled = false;
+                        if (statusEl) statusEl.textContent = error.message || 'Backup failed.';
+                    });
                 return;
             }
 
             if (e.target.closest('[data-sync-restore]')) {
-                const statusEl = host.querySelector('#jr-account-status');
-                if (statusEl) statusEl.textContent = 'Restoring…';
-                // Sync.restore() reloads the page on success — status only
-                // ever shows up on the failure path.
-                Sync.restore()
-                    .catch(error => { if (statusEl) statusEl.textContent = error.message || 'Restore failed.'; });
+                showRestoreConfirmModal(host);
                 return;
             }
 

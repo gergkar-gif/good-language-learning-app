@@ -38,6 +38,11 @@ function createMockEnvironment(initialStorage = {}) {
     const eventListeners = new Map();
 
     const mockLocalStorage = {
+        get length() { return storage.size; },
+        key: (i) => {
+            const keys = Array.from(storage.keys());
+            return i >= 0 && i < keys.length ? keys[i] : null;
+        },
         getItem: (k) => storage.has(k) ? storage.get(k) : null,
         setItem: (k, v) => storage.set(k, String(v)),
         removeItem: (k) => storage.delete(k),
@@ -565,6 +570,41 @@ console.log('\n--- Test 7: Startup Sync Automatic Pull & Apply ---');
         assert.strictEqual(loadedPayload.chapters[0].title, 'Capitulo 1');
         assert.strictEqual(loadedPayload.chapters[0].paragraphs[0], 'En un lugar de la Mancha.');
         console.log('[PASS] My Texts progress merge, deletion log, and deflate book payload sync verified.');
+    }
+
+    // ---------------------------------------------------------
+    // TEST 13: Extended Progress Keys & Native Android GIS Guard
+    // ---------------------------------------------------------
+    console.log('\n--- Test 13: Extended Progress Keys & Native Android GIS Guard ---');
+    {
+        const extEnv = createMockEnvironment({
+            'es:competencyRecords': JSON.stringify({ 'a1-greet': { status: 'verified' } }),
+            'es:diagnosticResult': JSON.stringify({ level: 'A2', score: 18 }),
+            'es:deckBlastBest': '420',
+            'parlour_cefr_v1_es-dele-a1': JSON.stringify({ passed: true }),
+            'parlour_es_ccse_exam_v1': JSON.stringify({ score: 21 })
+        });
+
+        const snap = extEnv.Sync.gatherSnapshot();
+        assert(snap.es && snap.es.competencyRecords, 'competencyRecords must be included in snapshot');
+        assert(snap.es && snap.es.diagnosticResult, 'diagnosticResult must be included in snapshot');
+        assert.strictEqual(snap.es.deckBlastBest, '420', 'deckBlastBest must be included in snapshot');
+        assert(snap._global && snap._global['parlour_cefr_v1_es-dele-a1'], 'CEFR exam progress must be included in _global');
+        assert(snap._global && snap._global['parlour_es_ccse_exam_v1'], 'CCSE exam progress must be included in _global');
+
+        const mergedExt = extEnv.Sync.mergeSnapshots(
+            { es: { deckBlastBest: '420', diagnosticOnboardingDismissed: 'false' }, _global: {} },
+            { es: { deckBlastBest: '650', diagnosticOnboardingDismissed: 'true' }, _global: {} }
+        );
+        assert.strictEqual(mergedExt.es.deckBlastBest, '650', 'deckBlastBest merge must keep higher score');
+        assert.strictEqual(mergedExt.es.diagnosticOnboardingDismissed, 'true', 'dismissed flag must stick');
+
+        // On native Capacitor without a native Google plugin, Web GIS must be hidden
+        extEnv.sandbox.window.Capacitor = { isNativePlatform: () => true, Plugins: {} };
+        assert.strictEqual(extEnv.Sync.isGoogleAuthAvailable(), false, 'Web GIS must be disabled on native Capacitor without native plugin');
+        extEnv.sandbox.window.Capacitor = { isNativePlatform: () => true, Plugins: { GoogleAuth: {} } };
+        assert.strictEqual(extEnv.Sync.isGoogleAuthAvailable(), true, 'Native GoogleAuth plugin should re-enable Google Sign-In');
+        console.log('[PASS] Extended progress keys and native Android GIS guard verified.');
     }
 
     console.log('\n==========================================================');

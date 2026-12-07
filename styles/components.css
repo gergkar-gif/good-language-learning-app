@@ -3710,6 +3710,23 @@
 
 .jr-account-login .dk-editor-input { flex: 1 1 160px; }
 
+.jr-account-expired {
+  font-size: 13px;
+  color: var(--danger);
+  margin: 0 0 10px;
+}
+
+.jr-account-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 4px 0 12px;
+}
+
+.jr-account-actions-end {
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
 .jr-account-email {
   font-size: 15px;
   color: var(--text);

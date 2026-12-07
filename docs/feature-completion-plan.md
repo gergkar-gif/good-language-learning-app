@@ -41,7 +41,7 @@ Approved by the user on **2026-12-07** (tracked in `ROADMAP.md` item **164**).
 | ID | Phase | Feature | Roadmap Tie-ins | Status | Key Files & Automated Checks |
 |---|---|---|---|---|---|
 | **F1** | P0 | App Shell, Offline PWA, Capacitor Android Bridge & Boot | #157 (Capacitor) | `Complete (2026-12-07)` | `index.html`, `sw.js`, `manifest.webmanifest`, `engine/init.js`, `ui.js`, `content-loader.js`, `theme.js`, `page-header.js`, `scripts/build-mobile.js`, `android/`, `cloudflare-worker/*.js` · `tests/pwa/*` |
-| **F2** | P0 | Auth, Cloud Sync & Bug Reports | #157 (Auth/Links) | `Not Started` | `engine/sync.js`, `progress.js`, `bugreport.js`, `cloudflare-worker/sync-worker.js`, `bug-report-proxy.js` · `tests/sync/*` |
+| **F2** | P0 | Auth, Cloud Sync & Bug Reports | #157 (Auth/Links) | `Complete (2026-12-07)` | `engine/sync.js`, `progress.js`, `bugreport.js`, `cloudflare-worker/sync-worker.js`, `bug-report-proxy.js` · `tests/sync/*` |
 | **F3** | P0 | Audio, TTS & Speech Recognition Pipeline | #157 (AudioFocus/STT) | `Not Started` | `engine/tts.js`, `exercise-audio.js`, `sound.js`, `speech.js`, `speech-input.js`, `cloudflare-worker/tts-worker.js`, `stt-worker.js` · `tests/speech/*`, `tests/lessons/*` |
 | **F4** | P0 | Learner Model, Taught Words, Morphology & Lexicon Contracts | Prereq #131, #154 | `Not Started` | `engine/learnerModel.js`, `learnerPath.js`, `taughtWords.js`, `lexicon.js`, `lang.js`, `morphology/spanish.js`, `hungarian.js`, `production-check.js` · `test-lexicon-contracts.js`, `test-lang-guess.js`, `drills/test-learner-signals.js`, `drills/test-skill-reach-gating.js` |
 | **F5** | P1 | Lessons Engine, Curriculum Path & Recycle | — | `Not Started` | `engine/lessons.js`, `curriculum.js`, `recycle.js` · `scripts/walk_lessons.js`, `drills/test-track-isolation.js`, `test-challenge-tier.js`, `test-fill-blank-hints.js`, `test-pedagogical-feedback.js` |
@@ -76,3 +76,17 @@ Approved by the user on **2026-12-07** (tracked in `ROADMAP.md` item **164**).
   - Run `npm run cap:sync` and smoke-test on a real Android device: hardware Back button, App Links (`?verify=` / `?friend=`), StatusBar light/dark sync, top notch inset, and offline banner.
   - `playwright` is not installed in `node_modules/`, so `scripts/a11y_audit.js` was not run here (deferred to when Playwright is available / F18).
   - Native Turnstile on `https://localhost` (`sync-worker.js`, `bug-report-proxy.js`) is queued for **F2**.
+
+### F2 — Auth, Cloud Sync & Bug Reports (Complete 2026-12-07)
+- **Fixes applied:**
+  - `cloudflare-worker/sync-worker.js` (`2026-12-07b`): wrapped `verifySession()` signature decoding/verification in `try/catch` so malformed Bearer tokens return `401` instead of `500`.
+  - `cloudflare-worker/bug-report-proxy.js` (`2026-12-07a`): moved `verifyTurnstile()` ahead of `checkRateLimit()` so failed bot checks cannot exhaust the global 25/hour cap; added `503` fail-closed guard when `GITHUB_TOKEN` is missing.
+  - `engine/sync.js`: gated Web GIS behind `!Capacitor.isNativePlatform()` (with native plugin hook); surfaced Turnstile failure messages in `requestLink()`; added missing sync keys (`competencyRecords`, `diagnosticResult`, `diagnosticOnboardingDismissed`, `readingScores`, `listeningScores`, `deckBlastBest`, `deckSessionLimits`, `parlour_es_ccse_exam_v1`, `parlour_hu_cultural_exam_v1`, `parlour_cefr_v1_*`) + merge rules; added magic-link `completeVerify()` toast feedback; added `online` reconnect flush; added dialog ARIA, `Escape` close, `Enter` submit, and in-flight button disable.
+  - `engine/bugreport.js` & `engine/init.js`: added Web/Android platform line in `formatBody()`, offline fast-fail before Turnstile, dialog ARIA + `aria-label` + `type="button"` + `Escape` close, and `#br-overlay` dismissal in `_handleAppBack()`.
+  - `engine/journey.js` & `styles/components.css`: added confirmation bottom sheet before destructive **Restore from cloud**, replaced inline styles / `--accent` text violation with semantic `.jr-account-expired` (`--danger`) and `.jr-account-sub` classes, added dialog ARIA on delete/restore sheets, `Enter` submit, and in-flight button disabling.
+  - `index.html` & `sw.js`: bumped modified assets to `?v=2026-12-07f2` and `CACHE_VERSION` to `v2026-12-07-f2-auth`.
+  - Tests: added `tests/sync/test-bugreport.js` and new regression assertions in `tests/sync/test-two-way-sync.js` (Test 13) and `tests/pwa/test-worker-hardening.js`.
+- **Verified:** `tests/sync/test-two-way-sync.js`, `tests/sync/test-google-signin.js`, `tests/sync/test-bugreport.js`, `tests/pwa/test-worker-hardening.js`, `tests/pwa/test-service-worker-manifest.js`, `tests/audit/test-audit-remediations.js` — all PASS.
+- **Deferred / External steps (manual):**
+  - Paste updated `cloudflare-worker/sync-worker.js` (`2026-12-07b`) and `cloudflare-worker/bug-report-proxy.js` (`2026-12-07a`) into the Cloudflare dashboard, and add `localhost` to the Cloudflare Turnstile widget's allowed hostnames for native Android builds.
+  - Populate `.well-known/assetlinks.json` with Play Console App Signing + Upload SHA-256 fingerprints after first `.aab` upload (`docs/google-play-release.md`), and install a native Android Credential Manager plugin once the Android OAuth Client ID is created.

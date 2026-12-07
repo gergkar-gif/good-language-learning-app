@@ -236,6 +236,35 @@ function makeMockR2() {
     assert.strictEqual(badSecret.status, 403);
     assert.match(await badSecret.text(), /invalid-input-secret/);
     assert.strictEqual(ghCalls, 6);
+
+    // Missing GITHUB_TOKEN must fail closed with 503 instead of calling GitHub with Bearer undefined.
+    const noGhRes = await bugWorker.fetch(makeReq('POST', 'https://bug.test/', {
+        headers: { 'cf-connecting-ip': '203.0.113.24' },
+        body: { title: 'No token', body: 'Detail' }
+    }), {});
+    assert.strictEqual(noGhRes.status, 503);
+
+    // Failed Turnstile must not consume the global rate-limit bucket.
+    const spamWorker = loadWorker('cloudflare-worker/bug-report-proxy.js', {
+        fetch: async (url, opts) => {
+            if (String(url).includes('siteverify')) {
+                return { ok: true, json: async () => ({ success: opts.body.includes('response=good') }) };
+            }
+            return { ok: true, status: 201, text: async () => '' };
+        }
+    });
+    for (let i = 0; i < 30; i++) {
+        const failRes = await spamWorker.fetch(makeReq('POST', 'https://bug.test/', {
+            headers: { 'cf-connecting-ip': `198.51.100.${i + 1}` },
+            body: { title: 'Spam', body: 'Bot', turnstileToken: 'bad' }
+        }), tsEnv);
+        assert.strictEqual(failRes.status, 403);
+    }
+    const legitAfterSpam = await spamWorker.fetch(makeReq('POST', 'https://bug.test/', {
+        headers: { 'cf-connecting-ip': '198.51.100.200' },
+        body: { title: 'Real', body: 'User', turnstileToken: 'good' }
+    }), tsEnv);
+    assert.strictEqual(legitAfterSpam.status, 200, 'Legitimate report must succeed after failed Turnstile spam');
     console.log('[PASS] Bug report worker health, origin, rate limit and Turnstile verified.');
 
     console.log('--- 4. Sync Worker Hardening ---');
@@ -326,6 +355,12 @@ function makeMockR2() {
 
     const syncDeleteUnauth = await syncWorker.fetch(makeReq('POST', 'https://sync.test/auth/delete'), syncEnv);
     assert.strictEqual(syncDeleteUnauth.status, 401);
+
+    // Malformed non-base64 Bearer token must return 401 (never 500).
+    const syncBadToken = await syncWorker.fetch(makeReq('GET', 'https://sync.test/sync/state', {
+        headers: { authorization: 'Bearer !!!.@@@.###' }
+    }), syncEnv);
+    assert.strictEqual(syncBadToken.status, 401);
 
     syncSqlCalls.length = 0;
     const syncDeleteAuth = await syncWorker.fetch(makeReq('POST', 'https://sync.test/auth/delete', {

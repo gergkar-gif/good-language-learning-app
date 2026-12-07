@@ -58,15 +58,18 @@ const Sync = (function () {
         'verbSpeedScores', 'unitPracticeDismissed', 'miniGameDismissed',
         'milestonesSeen', 'lastActivity', 'productionEvidence', 'assessmentHistory',
         'wordLookups', 'recommendationOutcomes', 'electiveResolvedAt', 'listeningLog',
-        'reviewLog', 'reviewDay'
+        'reviewLog', 'reviewDay',
+        'competencyRecords', 'diagnosticResult', 'diagnosticOnboardingDismissed',
+        'readingScores', 'listeningScores', 'deckBlastBest', 'deckSessionLimits'
     ];
     // Per-course, but with a variable suffix (one key per deck/driller) —
     // matched by prefix instead of an exact name.
     const COURSE_KEY_PREFIXES = ['deckMatchBest:stream:', 'drillHistory:'];
 
-    // Not Lang.key()-scoped at all — a habit stat, not one course's data
+    // Not Lang.key()-scoped at all — a habit stat or exam progress store
     // (see engine/lang.js's own header comment on this exact point).
-    const GLOBAL_KEYS = ['spanishApp_xp'];
+    const GLOBAL_KEYS = ['spanishApp_xp', 'parlour_es_ccse_exam_v1', 'parlour_hu_cultural_exam_v1'];
+    const GLOBAL_KEY_PREFIXES = ['parlour_cefr_v1_'];
 
     function _decodeBase64(str) {
         if (typeof atob === 'function') {
@@ -185,7 +188,13 @@ const Sync = (function () {
         return el;
     }
 
+    let _promptEscHandler = null;
+
     function closeFirstVisitPrompt() {
+        if (_promptEscHandler && typeof document !== 'undefined') {
+            document.removeEventListener('keydown', _promptEscHandler);
+            _promptEscHandler = null;
+        }
         const el = document.getElementById('sync-first-visit-prompt');
         if (el) el.innerHTML = '';
     }
@@ -202,21 +211,21 @@ const Sync = (function () {
 
         return `
             <div class="wp-overlay" id="sync-prompt-overlay">
-                <div class="wp-sheet sync-prompt-sheet">
+                <div class="wp-sheet sync-prompt-sheet" role="dialog" aria-modal="true" aria-labelledby="sync-prompt-title">
                     <div class="wp-header">
-                        <h2 class="sync-prompt-title">${esc(title)}</h2>
-                        <button class="wp-close" data-sync-prompt-close="1" aria-label="Close">&times;</button>
+                        <h2 class="sync-prompt-title" id="sync-prompt-title">${esc(title)}</h2>
+                        <button type="button" class="wp-close" data-sync-prompt-close="1" aria-label="Close">&times;</button>
                     </div>
                     <p class="jr-account-blurb">${blurb}</p>
                     ${googleSection}
                     <div class="jr-account-login">
                         <input type="email" id="sync-prompt-email-input" class="dk-editor-input"
                             placeholder="you@example.com" maxlength="254" aria-label="Email address" autocomplete="email">
-                        <button class="dk-secondary" data-sync-prompt-send="1">Send me a link</button>
+                        <button type="button" class="dk-secondary" data-sync-prompt-send="1">Send me a link</button>
                     </div>
                     <p class="jr-account-status" id="sync-prompt-status" role="status"></p>
                     <p class="jr-account-legal">Accounts are for ages 16 and over. Signing in means you accept the <a href="terms.html">Terms</a> and the <a href="privacy.html">Privacy Policy</a>.</p>
-                    <button class="jr-account-logout" data-sync-prompt-close="1">${esc(cancelLabel)}</button>
+                    <button type="button" class="jr-account-logout" data-sync-prompt-close="1">${esc(cancelLabel)}</button>
                 </div>
             </div>
         `;
@@ -225,14 +234,14 @@ const Sync = (function () {
     function _promptConfirmationHtml(sentEmail) {
         return `
             <div class="wp-overlay" id="sync-prompt-overlay">
-                <div class="wp-sheet sync-prompt-sheet">
+                <div class="wp-sheet sync-prompt-sheet" role="dialog" aria-modal="true" aria-labelledby="sync-prompt-title">
                     <div class="wp-header">
-                        <h2 class="sync-prompt-title">Check your email</h2>
-                        <button class="wp-close" data-sync-prompt-close="1" aria-label="Close">&times;</button>
+                        <h2 class="sync-prompt-title" id="sync-prompt-title">Check your email</h2>
+                        <button type="button" class="wp-close" data-sync-prompt-close="1" aria-label="Close">&times;</button>
                     </div>
                     <p class="jr-account-blurb">We sent a link to ${esc(sentEmail)}. Tap it and
                         you're all set — no password, no need to log in again on this browser.</p>
-                    <button class="dk-secondary" data-sync-prompt-close="1">Got it</button>
+                    <button type="button" class="dk-secondary" data-sync-prompt-close="1">Got it</button>
                 </div>
             </div>
         `;
@@ -250,6 +259,10 @@ const Sync = (function () {
             if (ov) ov.addEventListener('click', e => { if (e.target === ov) closeFirstVisitPrompt(); });
         }
         wireClose();
+
+        if (_promptEscHandler) document.removeEventListener('keydown', _promptEscHandler);
+        _promptEscHandler = e => { if (e.key === 'Escape') closeFirstVisitPrompt(); };
+        document.addEventListener('keydown', _promptEscHandler);
 
         if (isGoogleAuthAvailable()) {
             renderGoogleButton('sync-prompt-google-btn', {
@@ -270,19 +283,31 @@ const Sync = (function () {
         }
 
         const sendBtn = host.querySelector('[data-sync-prompt-send]');
-        if (sendBtn) {
-            sendBtn.addEventListener('click', () => {
-                const input = host.querySelector('#sync-prompt-email-input');
-                const statusEl = host.querySelector('#sync-prompt-status');
-                const value = input ? input.value.trim() : '';
-                if (!value) {
-                    if (statusEl) statusEl.textContent = 'Enter an email first.';
-                    return;
+        const emailInput = host.querySelector('#sync-prompt-email-input');
+        function submitEmail() {
+            if (!sendBtn || sendBtn.disabled) return;
+            const statusEl = host.querySelector('#sync-prompt-status');
+            const value = emailInput ? emailInput.value.trim() : '';
+            if (!value) {
+                if (statusEl) statusEl.textContent = 'Enter an email first.';
+                return;
+            }
+            sendBtn.disabled = true;
+            if (statusEl) statusEl.textContent = 'Sending…';
+            requestLink(value)
+                .then(() => { host.innerHTML = _promptConfirmationHtml(value); wireClose(); })
+                .catch(error => {
+                    sendBtn.disabled = false;
+                    if (statusEl) statusEl.textContent = error.message || 'Something went wrong.';
+                });
+        }
+        if (sendBtn) sendBtn.addEventListener('click', submitEmail);
+        if (emailInput) {
+            emailInput.addEventListener('keydown', e => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    submitEmail();
                 }
-                if (statusEl) statusEl.textContent = 'Sending…';
-                requestLink(value)
-                    .then(() => { host.innerHTML = _promptConfirmationHtml(value); wireClose(); })
-                    .catch(error => { if (statusEl) statusEl.textContent = error.message || 'Something went wrong.'; });
             });
         }
     }
@@ -384,9 +409,9 @@ const Sync = (function () {
         try {
             turnstileToken = await getTurnstileToken();
         } catch (error) {
-            // Falls through with turnstileToken = null — the Worker rejects
-            // the request outright once TURNSTILE_SECRET_KEY is configured,
-            // same as a missing token, so nothing needs handling here.
+            // Surface the actual Turnstile failure reason instead of falling
+            // through with null and getting a cryptic missing-token 403.
+            throw new Error((error && error.message) || 'Verification check failed — please try again.');
         }
 
         const res = await fetch(WORKER_URL + '/auth/request-link', {
@@ -405,8 +430,28 @@ const Sync = (function () {
     // ----------------------------------------
     let _gsiLoadPromise = null;
 
+    function _isNativePlatform() {
+        return typeof window !== 'undefined' && Boolean(
+            window.Capacitor &&
+            typeof window.Capacitor.isNativePlatform === 'function' &&
+            window.Capacitor.isNativePlatform()
+        );
+    }
+
+    function _getNativeGoogleAuthPlugin() {
+        if (!_isNativePlatform()) return null;
+        const plugins = window.Capacitor && window.Capacitor.Plugins;
+        if (!plugins) return null;
+        return plugins.GoogleAuth || plugins.SocialLogin || null;
+    }
+
+    // Google blocks Web GIS OAuth inside Android WebViews (disallowed_useragent).
+    // On native Capacitor builds, only advertise Google Sign-In when a native
+    // Credential Manager plugin is installed; email magic links always work.
     function isGoogleAuthAvailable() {
-        return Boolean(GOOGLE_CLIENT_ID);
+        if (!GOOGLE_CLIENT_ID) return false;
+        if (_isNativePlatform()) return Boolean(_getNativeGoogleAuthPlugin());
+        return true;
     }
 
     function getGoogleClientId() {
@@ -497,9 +542,13 @@ const Sync = (function () {
     }
 
     async function renderGoogleButton(target, options = {}) {
-        if (!GOOGLE_CLIENT_ID) return;
+        if (!isGoogleAuthAvailable()) return;
         const container = (typeof target === 'string') ? document.getElementById(target) : target;
         if (!container) return;
+
+        // Native Capacitor hook: if a native Credential Manager plugin is wired,
+        // avoid loading Web GIS (blocked in Android WebView).
+        if (_isNativePlatform()) return;
 
         try {
             const gsi = await _loadGoogleScript();
@@ -546,7 +595,7 @@ const Sync = (function () {
     }
 
     async function promptGoogleOneTap(options = {}) {
-        if (!GOOGLE_CLIENT_ID || isLoggedIn()) return;
+        if (!isGoogleAuthAvailable() || _isNativePlatform() || isLoggedIn()) return;
         try {
             const gsi = await _loadGoogleScript();
             gsi.initialize({
@@ -569,6 +618,14 @@ const Sync = (function () {
         }
     }
 
+    function _notifyUser(message, type) {
+        if (typeof UI !== 'undefined' && typeof UI.toast === 'function') {
+            UI.toast(message, type || 'info');
+        } else if (typeof showToast === 'function') {
+            showToast(message, type || 'info');
+        }
+    }
+
     // Called once at boot (engine/init.js). If the page was opened from a
     // magic-link email (?verify=<token>), exchanges it for a session and
     // strips the token from the URL either way — it's single-use, so it
@@ -588,10 +645,19 @@ const Sync = (function () {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ token })
             });
-            if (!res.ok) return;
+            if (!res.ok) {
+                const errBody = await res.json().catch(() => ({}));
+                _notifyUser(
+                    (errBody && errBody.error ? errBody.error + ' — ' : '') +
+                    'Request a new sign-in link in Journey.',
+                    'warning'
+                );
+                return;
+            }
             const data = await res.json();
             localStorage.setItem(TOKEN_STORAGE_KEY, data.token);
             localStorage.setItem(EMAIL_STORAGE_KEY, data.email);
+            try { localStorage.setItem('parlour_first_open_completed', 'true'); } catch (e) {}
 
             // Merge local state with cloud backup upon login so progress is never lost
             try {
@@ -609,9 +675,9 @@ const Sync = (function () {
             } catch (err) {
                 console.warn('Sync: initial auto-merge skipped', err);
             }
+            _notifyUser('Signed in as ' + data.email, 'success');
         } catch (error) {
-            // Offline or the worker is unreachable — the learner can just
-            // request a fresh link; nothing else to do here.
+            _notifyUser('Could not verify sign-in link — check your connection and try again.', 'warning');
         }
     }
 
@@ -619,9 +685,22 @@ const Sync = (function () {
     // SNAPSHOT (gather / apply)
     // ----------------------------------------
 
+    function _storageKeys() {
+        if (typeof localStorage.length === 'number' && typeof localStorage.key === 'function') {
+            const keys = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k !== null) keys.push(k);
+            }
+            return keys;
+        }
+        return Object.keys(localStorage);
+    }
+
     function gatherSnapshot() {
         const snapshot = {};
         const courses = (typeof Lang !== 'undefined') ? Lang.available() : ['es'];
+        const allKeys = _storageKeys();
 
         courses.forEach(course => {
             const data = {};
@@ -632,7 +711,7 @@ const Sync = (function () {
                 // (engine/reviewLog.js); the device keeps more.
                 data[name] = (name === 'reviewLog' && typeof ReviewLog !== 'undefined') ? ReviewLog.forSync(raw) : raw;
             });
-            Object.keys(localStorage).forEach(key => {
+            allKeys.forEach(key => {
                 const prefix = course + ':';
                 if (!key.startsWith(prefix)) return;
                 const rest = key.slice(prefix.length);
@@ -647,6 +726,12 @@ const Sync = (function () {
         GLOBAL_KEYS.forEach(name => {
             const raw = localStorage.getItem(name);
             if (raw !== null) globals[name] = raw;
+        });
+        allKeys.forEach(key => {
+            if (GLOBAL_KEY_PREFIXES.some(p => key.startsWith(p))) {
+                const raw = localStorage.getItem(key);
+                if (raw !== null) globals[key] = raw;
+            }
         });
         snapshot._global = globals;
 
@@ -1493,6 +1578,14 @@ const Sync = (function () {
         if (name === 'storyComprehension') {
             return mergeStoryComprehension(localRaw, cloudRaw);
         }
+        if (name === 'deckBlastBest') {
+            const lNum = Number(localRaw) || 0;
+            const cNum = Number(cloudRaw) || 0;
+            return String(Math.max(lNum, cNum));
+        }
+        if (name === 'diagnosticOnboardingDismissed') {
+            return (localRaw === 'true' || cloudRaw === 'true') ? 'true' : localRaw;
+        }
         if (name.startsWith('drillHistory:')) {
             return mergeArrayById(localRaw, cloudRaw);
         }
@@ -1813,6 +1906,15 @@ const Sync = (function () {
                     _autoSaveTimer = null;
                 }
                 performAutoSave({ keepalive: true });
+            }
+        });
+        window.addEventListener('online', () => {
+            if (isLoggedIn() && (_autoSaveTimer || _isDirty)) {
+                if (_autoSaveTimer) {
+                    clearTimeout(_autoSaveTimer);
+                    _autoSaveTimer = null;
+                }
+                performAutoSave();
             }
         });
     }

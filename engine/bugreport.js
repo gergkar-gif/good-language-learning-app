@@ -39,8 +39,14 @@ const BugReport = (function () {
     // from screens (Home, Library, Workshop) that never touch a lesson at
     // all, not just mid-lesson.
     function captureContext() {
+        const isNative = typeof window !== 'undefined' && Boolean(
+            window.Capacitor &&
+            typeof window.Capacitor.isNativePlatform === 'function' &&
+            window.Capacitor.isNativePlatform()
+        );
         const ctx = {
-            url: location.href,
+            url: (typeof location !== 'undefined') ? location.href : '',
+            platform: isNative ? 'Android app' : 'Web',
             timestamp: new Date().toISOString(),
             lang: (typeof Lang !== 'undefined' && Lang.code) ? Lang.code() : null,
             tab: null,
@@ -114,6 +120,7 @@ const BugReport = (function () {
         if (note) body += note.trim() + '\n\n---\n\n';
         body += '**Context**\n';
         body += '- URL: ' + ctx.url + '\n';
+        if (ctx.platform) body += '- Platform: ' + ctx.platform + '\n';
         if (ctx.lang) body += '- Language: ' + ctx.lang + '\n';
         if (ctx.tab) body += '- Tab: ' + ctx.tab + '\n';
         if (ctx.lesson) body += '- Lesson: ' + (ctx.lesson.title || '') + ' (`' + ctx.lesson.id + '`)\n';
@@ -160,6 +167,9 @@ const BugReport = (function () {
     }
 
     async function submit(note) {
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+            throw new Error('offline — connect to send');
+        }
         const ctx = captureContext();
         const token = await turnstileToken();
         const res = await fetch(WORKER_URL, {
@@ -196,7 +206,7 @@ const BugReport = (function () {
 
         if (!open) {
             host.innerHTML = `
-                <button id="br-flag-btn" class="br-flag-btn" aria-label="Report a problem" title="Report a problem">
+                <button type="button" id="br-flag-btn" class="br-flag-btn" aria-label="Report a problem" title="Report a problem">
                     ${(typeof Art !== 'undefined') ? Art.icon('flag') : ''}
                 </button>
             `;
@@ -205,27 +215,27 @@ const BugReport = (function () {
 
         const ctx = captureContext();
         host.innerHTML = `
-            <button id="br-flag-btn" class="br-flag-btn" aria-label="Report a problem" title="Report a problem">
+            <button type="button" id="br-flag-btn" class="br-flag-btn" aria-label="Report a problem" title="Report a problem">
                 ${(typeof Art !== 'undefined') ? Art.icon('flag') : ''}
             </button>
             <div class="br-overlay" id="br-overlay">
-                <div class="br-sheet">
+                <div class="br-sheet" role="dialog" aria-modal="true" aria-labelledby="br-title">
                     <div class="br-header">
-                        <h3 class="br-title">Report a problem</h3>
-                        <button class="br-close" id="br-close" aria-label="Close">&times;</button>
+                        <h3 class="br-title" id="br-title">Report a problem</h3>
+                        <button type="button" class="br-close" id="br-close" aria-label="Close">&times;</button>
                     </div>
                     <p class="br-context">${esc(summaryLine(ctx))}</p>
                     <div id="br-status" class="br-status" aria-live="polite"></div>
                     ${!noteVisible ? `
                         <div class="br-actions">
-                            <button class="br-primary" id="br-quick">Report issue</button>
-                            <button class="br-secondary" id="br-write-in">Add a note&hellip;</button>
+                            <button type="button" class="br-primary" id="br-quick">Report issue</button>
+                            <button type="button" class="br-secondary" id="br-write-in">Add a note&hellip;</button>
                         </div>
                     ` : `
-                        <textarea id="br-note" class="br-note" placeholder="What's wrong here?" autofocus></textarea>
+                        <textarea id="br-note" class="br-note" placeholder="What's wrong here?" aria-label="Describe what is wrong" autofocus></textarea>
                         <div class="br-actions">
-                            <button class="br-primary" id="br-submit-note">Submit</button>
-                            <button class="br-secondary" id="br-cancel-note">Cancel</button>
+                            <button type="button" class="br-primary" id="br-submit-note">Submit</button>
+                            <button type="button" class="br-secondary" id="br-cancel-note">Cancel</button>
                         </div>
                     `}
                 </div>
@@ -256,7 +266,20 @@ const BugReport = (function () {
         }
     }
 
+    function close() {
+        if (!open) return false;
+        open = false;
+        noteVisible = false;
+        render();
+        return true;
+    }
+
     function wire(host) {
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && open) {
+                close();
+            }
+        });
         host.addEventListener('click', e => {
             if (e.target.closest('#br-flag-btn')) {
                 open = !open;
@@ -265,9 +288,7 @@ const BugReport = (function () {
                 return;
             }
             if (e.target.closest('#br-close') || e.target === document.getElementById('br-overlay')) {
-                open = false;
-                noteVisible = false;
-                render();
+                close();
                 return;
             }
             if (e.target.closest('#br-quick')) {
@@ -292,11 +313,17 @@ const BugReport = (function () {
         });
     }
 
-    return { render };
+    const api = { render, close, captureContext, formatTitle, formatBody, submit };
+    if (typeof module !== 'undefined' && module.exports) {
+        module.exports = api;
+    }
+    return api;
 })();
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', BugReport.render);
-} else {
-    BugReport.render();
+if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', BugReport.render);
+    } else {
+        BugReport.render();
+    }
 }

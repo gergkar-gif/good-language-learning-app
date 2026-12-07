@@ -17,7 +17,7 @@
 
 // Shown by GET /health so a dashboard paste can be checked against the repo.
 // Change it whenever this file changes.
-const WORKER_VERSION = '2026-12-07a';
+const WORKER_VERSION = '2026-12-07b';
 const ALLOWED_ORIGINS = [
     'https://gergkar-gif.github.io',
     'https://parlour.me.uk',
@@ -103,20 +103,20 @@ async function signSession(payload, secret) {
 }
 
 async function verifySession(token, secret) {
-    if (!token || typeof token !== 'string') return null;
+    if (!token || typeof token !== 'string' || !secret) return null;
     const parts = token.split('.');
     if (parts.length !== 3) return null;
     const [header, body, sig] = parts;
-    const key = await hmacKey(secret);
-    const ok = await crypto.subtle.verify('HMAC', key, fromBase64Url(sig), new TextEncoder().encode(header + '.' + body));
-    if (!ok) return null;
     let payload;
     try {
+        const key = await hmacKey(secret);
+        const ok = await crypto.subtle.verify('HMAC', key, fromBase64Url(sig), new TextEncoder().encode(header + '.' + body));
+        if (!ok) return null;
         payload = JSON.parse(new TextDecoder().decode(fromBase64Url(body)));
     } catch (e) {
         return null;
     }
-    if (!payload.exp || payload.exp < Date.now()) return null;
+    if (!payload || !payload.exp || payload.exp < Date.now()) return null;
     return payload;
 }
 

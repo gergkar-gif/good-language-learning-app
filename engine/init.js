@@ -111,6 +111,13 @@ function _handleAppBack() {
         return true;
     }
 
+    const brOverlay = document.querySelector ? document.querySelector('#br-overlay') : null;
+    if (brOverlay && _isElementVisible(brOverlay)) {
+        if (typeof BugReport !== 'undefined' && typeof BugReport.close === 'function') BugReport.close();
+        else brOverlay.remove();
+        return true;
+    }
+
     const overlays = Array.from(document.querySelectorAll('.wp-overlay')).filter(_isElementVisible);
     if (overlays.length > 0) {
         const top = overlays[overlays.length - 1];

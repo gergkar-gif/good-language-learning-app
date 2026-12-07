@@ -15,7 +15,7 @@ const GITHUB_REPO = 'gergkar-gif/good-language-learning-app';
 const LABEL = 'bug-report';
 // Shown by GET /health so a dashboard paste can be checked against the repo.
 // Change it whenever this file changes.
-const WORKER_VERSION = '2026-12-04c';
+const WORKER_VERSION = '2026-12-07a';
 
 // Only requests from these origins are allowed through — anyone else's
 // request is refused before it ever touches the GitHub token. Add other
@@ -144,11 +144,6 @@ export default {
             return new Response('Method not allowed', { status: 405, headers: cors });
         }
 
-        const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-        if (!checkRateLimit(ip, Date.now())) {
-            return new Response('Too many bug reports — try again later', { status: 429, headers: cors });
-        }
-
         let payload;
         try {
             payload = await request.json();
@@ -156,10 +151,15 @@ export default {
             return new Response('Bad request', { status: 400, headers: cors });
         }
 
+        const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
         const turnstileProblem = await verifyTurnstile(payload.turnstileToken, ip, env);
         if (turnstileProblem) {
             console.log('Turnstile refused: ' + turnstileProblem);
             return new Response('Verification failed: ' + turnstileProblem, { status: 403, headers: cors });
+        }
+
+        if (!checkRateLimit(ip, Date.now())) {
+            return new Response('Too many bug reports — try again later', { status: 429, headers: cors });
         }
 
         const title = typeof payload.title === 'string' ? payload.title.slice(0, 250) : '';
@@ -167,6 +167,10 @@ export default {
             return new Response('Missing title', { status: 400, headers: cors });
         }
         const body = typeof payload.body === 'string' ? payload.body.slice(0, 5000) : '';
+
+        if (!env || !env.GITHUB_TOKEN) {
+            return new Response('Bug reporting is not configured', { status: 503, headers: cors });
+        }
 
         const ghResponse = await fetch('https://api.github.com/repos/' + GITHUB_REPO + '/issues', {
             method: 'POST',
