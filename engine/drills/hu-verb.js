@@ -61,16 +61,20 @@ const HuVerbDriller = (function () {
     ];
 
     const TENSE_INFO = {
-        pres: 'Hungarian present tense covers both "I read" and "I am reading". Endings follow front/back/rounded vowel harmony: olvasok (I read), beszélek (I speak), ülök (I sit).',
-        past: 'Hungarian has just one past tense — no separate "was doing" vs "did". Add -t or -tt before the personal ending: olvasok (I read, now) becomes olvastam (I read, before).',
-        cond: 'The conditional expresses "would …" (requests, wishes, hypotheticals). Add -na/-ne/-ná/-né to the stem: olvasnék (I would read), olvasnám (I would read it).',
-        imp:  'The imperative/subjunctive (-j-) expresses commands, suggestions, and "that … should" clauses. Final consonants often assimilate: adj (give!), olvass (read!), menj (go!).'
+        pres: 'Hungarian present tense covers both "I read" and "I am reading". Endings follow front/back/rounded vowel harmony: <span lang="hu">olvasok</span> (I read), <span lang="hu">beszélek</span> (I speak), <span lang="hu">ülök</span> (I sit).',
+        past: 'Hungarian has just one past tense — no separate "was doing" vs "did". Add -t or -tt before the personal ending: <span lang="hu">olvasok</span> (I read, now) becomes <span lang="hu">olvastam</span> (I read, before).',
+        cond: 'The conditional expresses "would …" (requests, wishes, hypotheticals). Add -na/-ne/-ná/-né to the stem: <span lang="hu">olvasnék</span> (I would read), <span lang="hu">olvasnám</span> (I would read it).',
+        imp:  'The imperative/subjunctive (-j-) expresses commands, suggestions, and "that … should" clauses. Final consonants often assimilate: <span lang="hu">adj</span> (give!), <span lang="hu">olvass</span> (read!), <span lang="hu">menj</span> (go!).'
     };
     const DEFINITE_INFO = 'Hungarian verbs conjugate differently depending on '
         + 'the object. Indefinite: no object, or a non-specific one — '
-        + 'olvasok egy könyvet (I read a book). Definite: a specific, known '
-        + 'object — usually "the", "this/that", or a possessive — olvasom '
-        + 'a könyvet (I read the book). No object at all → always indefinite.';
+        + '<span lang="hu">olvasok egy könyvet</span> (I read a book). Definite: a specific, known '
+        + 'object — usually "the", "this/that", or a possessive — <span lang="hu">olvasom '
+        + 'a könyvet</span> (I read the book). No object at all → always indefinite.';
+
+    function _plainText(html) {
+        return String(html || '').replace(/<[^>]+>/g, '');
+    }
 
     // [person, number, pronoun] — no gendered 3rd person, matches
     // Hungarian's actual pronoun set.
@@ -98,12 +102,14 @@ const HuVerbDriller = (function () {
     let _container = null;
 
     let _dict = null; // imports/dictionary/hungarian-en.json, fetched once
+    let _loadError = false;
+    let _renderGen = 0;
     // Each entry: { lemma, gloss, forms: [{person, number, pronoun, form}] }
     // — rebuilt (cheaply, no re-fetch) whenever _tense/_definite change,
     // since conjugate()'s output differs per cell.
     let _verbs = null;
 
-    let _tense = 'pres';    // 'pres' | 'past'
+    let _tense = 'pres';    // 'pres' | 'past' | 'cond' | 'imp'
     let _definite = false;
     let _knownOnly = false; // opt-in: only verbs already met in a completed lesson
     let _showTenseInfo = false;
@@ -121,6 +127,8 @@ const HuVerbDriller = (function () {
     let _timerInterval = null;
     let _endTime = 0;
     let _timeRemaining = 0;
+    let _visHandler = null;
+    let _pausedRemaining = 0;
 
     // ---- Helpers ----
     function _escapeHtml(text) {
@@ -154,14 +162,33 @@ const HuVerbDriller = (function () {
 
     // ---- Data loading (once) ----
     async function _load() {
-        if (_dict) return;
+        if (_dict) return true;
+        _loadError = false;
         const [dict] = await Promise.all([
-            fetch('imports/dictionary/hungarian-en.json').then(r => r.ok ? r.json() : {}),
-            Lexicon.load(),
-            (typeof TaughtWords !== 'undefined') ? TaughtWords.load() : Promise.resolve()
+            fetch('imports/dictionary/hungarian-en.json').then(r => r.ok ? r.json() : null).catch(() => null),
+            (typeof Lexicon !== 'undefined' && Lexicon.load) ? Lexicon.load().catch(() => {}) : Promise.resolve(),
+            (typeof TaughtWords !== 'undefined' && TaughtWords.load) ? TaughtWords.load().catch(() => {}) : Promise.resolve()
         ]);
+        if (!dict || !Object.keys(dict).length) {
+            _loadError = true;
+            return false;
+        }
         _dict = dict;
         _buildVerbs();
+        return true;
+    }
+
+    function _renderLoadError(options) {
+        if (!_container) return;
+        const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+        _container.innerHTML = `
+            <div class="gd-empty">
+                <p>${offline ? 'You appear to be offline and the Hungarian verb dictionary is not cached yet.' : 'Could not load the Hungarian verb dictionary right now.'}</p>
+                <button type="button" class="vbtn vbtn-primary" data-action="retry-load">Retry</button>
+            </div>
+        `;
+        const retryBtn = _container.querySelector('[data-action="retry-load"]');
+        if (retryBtn) retryBtn.addEventListener('click', () => render(_container, options));
     }
 
     // Cheap and synchronous (no re-fetch) — called on load and again
@@ -210,10 +237,11 @@ const HuVerbDriller = (function () {
     // smaller, easier fact already covered by the settings-screen toggle)
     // only joins it for a past-tense session, where it's actually relevant.
     function _moreInfo() {
-        const tenseInfo = TENSE_INFO[_tense] || '';
+        const tenseInfo = _plainText(TENSE_INFO[_tense] || '');
+        const defInfo = _plainText(DEFINITE_INFO);
         return {
             title: (_definite ? 'Definite' : 'Indefinite') + ' Conjugation',
-            explanation: _tense !== 'pres' && tenseInfo ? tenseInfo + ' ' + DEFINITE_INFO : DEFINITE_INFO
+            explanation: _tense !== 'pres' && tenseInfo ? tenseInfo + ' ' + defInfo : defInfo
         };
     }
 
@@ -243,9 +271,11 @@ const HuVerbDriller = (function () {
             kind: 'multiple-choice',
             question: `${target.pronoun} ___.`,
             options,
+            optionsLang: 'hu',
             correct: options.indexOf(target.form),
             explanation: `${verb.lemma} = ${verb.gloss}`,
             audioText: target.form,
+            targetAnswer: true,
             personKey: `${target.person}${target.number}`,
             moreInfo: _moreInfo()
         };
@@ -260,6 +290,7 @@ const HuVerbDriller = (function () {
             answer: target.form,
             explanation: `${verb.lemma} = ${verb.gloss}`,
             audioText: target.form,
+            targetAnswer: true,
             personKey: `${target.person}${target.number}`,
             moreInfo: _moreInfo()
         };
@@ -275,6 +306,7 @@ const HuVerbDriller = (function () {
             answer: to.form,
             explanation: `${verb.lemma} = ${verb.gloss}`,
             audioText: to.form,
+            targetAnswer: true,
             personKey: `${to.person}${to.number}`,
             moreInfo: _moreInfo()
         };
@@ -325,7 +357,7 @@ const HuVerbDriller = (function () {
                     <label id="hv-definite-label">Definite conjugation
                         <button class="hv-info-link" type="button" data-action="toggle-definite-info">What's this?</button>
                     </label>
-                    <button class="geo-toggle" data-action="toggle-definite" role="switch"
+                    <button type="button" class="geo-toggle" data-action="toggle-definite" role="switch"
                         aria-checked="${_definite}" aria-labelledby="hv-definite-label">
                         <span class="geo-toggle-track"></span>
                         <span class="geo-toggle-shape geo-toggle-shape--off"></span>
@@ -336,7 +368,7 @@ const HuVerbDriller = (function () {
 
                 <div class="vb-setting vb-setting-row">
                     <label id="hv-known-label">Only verbs from my lessons</label>
-                    <button class="geo-toggle" data-action="toggle-known" role="switch"
+                    <button type="button" class="geo-toggle" data-action="toggle-known" role="switch"
                         aria-checked="${_knownOnly}" aria-labelledby="hv-known-label">
                         <span class="geo-toggle-track"></span>
                         <span class="geo-toggle-shape geo-toggle-shape--off"></span>
@@ -346,9 +378,9 @@ const HuVerbDriller = (function () {
                 ${_knownOnly ? `<p class="gd-hint hv-info">${_verbs.length} verbs match — only ones already met in a completed lesson.</p>` : ''}
 
                 <div class="vb-mode-switcher" role="tablist">
-                    <button class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
+                    <button type="button" class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
                         data-mode="${MODE.COUNT}" role="tab" aria-selected="${_mode === MODE.COUNT}">By Count</button>
-                    <button class="vb-mode-btn${_mode === MODE.TIMED ? ' active' : ''}"
+                    <button type="button" class="vb-mode-btn${_mode === MODE.TIMED ? ' active' : ''}"
                         data-mode="${MODE.TIMED}" role="tab" aria-selected="${_mode === MODE.TIMED}">Timed</button>
                 </div>
 
@@ -372,7 +404,7 @@ const HuVerbDriller = (function () {
                     </div>
                 `}
 
-                <button class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>
+                <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>
             </div>
         `;
 
@@ -430,7 +462,36 @@ const HuVerbDriller = (function () {
         _sessionRecycle = [];
     }
 
+    function _clearTimer() {
+        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        if (_visHandler && typeof document !== 'undefined') {
+            document.removeEventListener('visibilitychange', _visHandler);
+            _visHandler = null;
+        }
+        _pausedRemaining = 0;
+    }
+
+    function _attachVisibilityPause() {
+        if (typeof document === 'undefined' || _visHandler) return;
+        _visHandler = () => {
+            if (_phase !== PHASE.SESSION || _mode !== MODE.TIMED) return;
+            if (document.hidden) {
+                if (_timerInterval) {
+                    _pausedRemaining = Math.max(0, _endTime - Date.now());
+                    clearInterval(_timerInterval);
+                    _timerInterval = null;
+                }
+            } else if (!_timerInterval && _pausedRemaining > 0) {
+                _endTime = Date.now() + _pausedRemaining;
+                _pausedRemaining = 0;
+                _timerInterval = setInterval(_tick, 250);
+            }
+        };
+        document.addEventListener('visibilitychange', _visHandler);
+    }
+
     function _startSession() {
+        _clearTimer();
         const pool = _buildPool();
         _seen = 0;
         _correct = 0;
@@ -441,7 +502,7 @@ const HuVerbDriller = (function () {
             _phase = PHASE.SETTINGS;
             _container.innerHTML = `
                 <div class="gd-empty">No verbs available yet.</div>
-                <button class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
+                <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
             `;
             _container.querySelector('[data-action="change-settings"]').addEventListener('click', _abortSession);
             return;
@@ -454,6 +515,7 @@ const HuVerbDriller = (function () {
             _timeRemaining = _timerMinutes * 60;
             _endTime = Date.now() + _timeRemaining * 1000;
             _timerInterval = setInterval(_tick, 250);
+            _attachVisibilityPause();
         }
 
         _queueIndex = 0;
@@ -476,7 +538,7 @@ const HuVerbDriller = (function () {
 
     function _progressPercent() {
         if (_mode === MODE.COUNT) {
-            return Math.min(100, Math.round((_queueIndex / Math.max(1, _queue.length)) * 100));
+            return Math.min(100, Math.round((_seen / Math.max(1, _queue.length)) * 100));
         }
         const total = _timerMinutes * 60;
         const elapsed = Math.max(0, total - _timeRemaining);
@@ -491,7 +553,7 @@ const HuVerbDriller = (function () {
             <div class="gd-hud">
                 <span class="gd-hud-score">${_scoreLabel()}</span>
                 ${_mode === MODE.TIMED ? `<span class="vspeed-timer-display">${_formatTime(_timeRemaining)}</span>` : ''}
-                <button class="gd-change-skill" data-action="change-settings">← Settings</button>
+                <button type="button" class="gd-change-skill" data-action="change-settings">← Settings</button>
             </div>
             <div class="gd-exercise"></div>
         `;
@@ -516,7 +578,8 @@ const HuVerbDriller = (function () {
                     _missedDetails.push({
                         question: (details && details.question) || (ex ? ex.question || ex.sentence : 'Question'),
                         correct: (details && details.correct) || (ex ? ex.answer || ex.solution : ''),
-                        user: (details && details.user) || ''
+                        user: (details && details.user) || '',
+                        targetAnswer: !!(ex && ex.targetAnswer)
                     });
                 }
                 const score = _container.querySelector('.gd-hud-score');
@@ -546,7 +609,7 @@ const HuVerbDriller = (function () {
     //  RENDERING — Results
     // ================================================================
     function _finishSession() {
-        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _clearTimer();
         _phase = PHASE.RESULTS;
         _flushRecycle();
         if (typeof DrillHistory !== 'undefined') {
@@ -590,8 +653,8 @@ const HuVerbDriller = (function () {
                                 <div class="gd-missed-card">
                                     <div class="gd-missed-q">${_escapeHtml(item.question)}</div>
                                     <div class="gd-missed-answers">
-                                        ${item.user ? `<div class="gd-missed-user"><span class="gd-badge-wrong">Your answer:</span> ${_escapeHtml(item.user)}</div>` : ''}
-                                        <div class="gd-missed-correct"><span class="gd-badge-correct">Correct:</span> <strong>${_escapeHtml(item.correct)}</strong></div>
+                                        ${item.user ? `<div class="gd-missed-user"><span class="gd-badge-wrong">Your answer:</span> <span${item.targetAnswer ? ' lang="hu"' : ''}>${_escapeHtml(item.user)}</span></div>` : ''}
+                                        <div class="gd-missed-correct"><span class="gd-badge-correct">Correct:</span> <strong${item.targetAnswer ? ' lang="hu"' : ''}>${_escapeHtml(item.correct)}</strong></div>
                                     </div>
                                 </div>
                             `).join('')}
@@ -599,9 +662,9 @@ const HuVerbDriller = (function () {
                     </div>
                 ` : ''}
                 <div class="vspeed-results-actions">
-                    <button class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
-                    <button class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>
-                    <button class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
+                    <button type="button" class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
                 </div>
             </div>
         `;
@@ -617,7 +680,7 @@ const HuVerbDriller = (function () {
     }
 
     function _abortSession() {
-        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _clearTimer();
         _flushRecycle();
         _phase = PHASE.SETTINGS;
         _renderSettings();
@@ -627,6 +690,7 @@ const HuVerbDriller = (function () {
     //  PUBLIC API
     // ================================================================
     async function render(root, options) {
+        const gen = ++_renderGen;
         _container = root;
 
         let changedCell = false;
@@ -653,15 +717,20 @@ const HuVerbDriller = (function () {
         }
 
         if (options && (options.autoStart || options.count || changedCell)) {
-            if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+            _clearTimer();
             _phase = PHASE.SETTINGS;
         }
 
         if (_phase === PHASE.SETTINGS) {
             _container.innerHTML = `<div class="gd-loading">Loading…</div>`;
-            await _load();
+            const ok = await _load();
+            if (gen !== _renderGen) return;
+            if (!ok) { _renderLoadError(options); return; }
             if (changedCell && _dict) {
-                if (_knownOnly && typeof TaughtWords !== 'undefined') await TaughtWords.load();
+                if (_knownOnly && typeof TaughtWords !== 'undefined' && TaughtWords.load) {
+                    await TaughtWords.load().catch(() => {});
+                    if (gen !== _renderGen) return;
+                }
                 _buildVerbs();
             }
             if (options && (options.autoStart || options.count)) {
@@ -686,7 +755,8 @@ const HuVerbDriller = (function () {
     // against a container that's already been torn down. Idempotent: safe
     // to call even when no timer is running.
     function stop() {
-        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _renderGen++;
+        _clearTimer();
         _flushRecycle();
         _phase = PHASE.SETTINGS;
     }

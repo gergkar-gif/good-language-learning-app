@@ -50,7 +50,7 @@ const HuVerbStudio = (function () {
     }
 
     function _renderActiveSubTool() {
-        const subMount = document.getElementById('hu-studio-sub-mount');
+        const subMount = _container ? _container.querySelector('#hu-studio-sub-mount') : document.getElementById('hu-studio-sub-mount');
         if (!subMount) return;
 
         const mod = _subModuleFor(_activeTabId);
@@ -70,14 +70,14 @@ const HuVerbStudio = (function () {
 
         _container.innerHTML = `
             <div class="sp-studio-wrap hu-verb-studio-wrap">
-                <div class="sp-studio-nav hu-studio-nav" role="tablist">
+                <div class="sp-studio-nav hu-studio-nav" role="tablist" aria-label="Hungarian Verb and Morphology Studio">
                     ${TABS.map(tab => `
                         <button type="button" class="sp-studio-tab ${_activeTabId === tab.id ? 'active' : ''}" data-hu-tab="${tab.id}" role="tab" aria-selected="${_activeTabId === tab.id}">
                             ${tab.label}
                         </button>
                     `).join('')}
                 </div>
-                <div class="hu-studio-body" id="hu-studio-sub-mount"></div>
+                <div class="hu-studio-body" id="hu-studio-sub-mount" role="tabpanel"></div>
             </div>
         `;
 

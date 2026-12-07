@@ -3303,11 +3303,18 @@
     border-color: var(--border);
 }
 
-[data-theme="dark"] .sp-studio-tab.active,
-:root:not([data-theme="light"]) .sp-studio-tab.active {
+[data-theme="dark"] .sp-studio-tab.active {
     background: var(--surface);
     border-color: var(--border);
     color: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .sp-studio-tab.active {
+        background: var(--surface);
+        border-color: var(--border);
+        color: var(--accent);
+    }
 }
 
 .sp-tab-icon {

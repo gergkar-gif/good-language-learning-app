@@ -19,7 +19,12 @@ const ROOT_FILES = [
 ];
 
 const ROOT_DIRS = ['engine', 'styles', 'assets', 'content', 'imports/verbs'];
-const SKIP_CONTENT_DIRS = new Set(['schemas', 'guides', 'characters', 'backfill_prompts', 'reference']);
+const EXTRA_RUNTIME_FILES = [
+    'imports/dictionary/hungarian-en.json',
+    'imports/dictionary/spanish-en.json',
+    'imports/dictionary/spanish-verb-homographs.json',
+];
+const SKIP_CONTENT_DIRS = new Set(['schemas', 'guides', 'characters', 'backfill_prompts']);
 const SKIP_CONTENT_FILES = new Set(['frozen-units.json']);
 const SKIP_CONTENT_EXTS = new Set(['.md', '.txt']);
 
@@ -71,7 +76,7 @@ function syncDir(srcDir, dstDir, isContent) {
 
 fs.mkdirSync(DIST, { recursive: true });
 
-for (const file of ROOT_FILES) {
+for (const file of ROOT_FILES.concat(EXTRA_RUNTIME_FILES)) {
     const src = path.join(ROOT, file);
     if (fs.existsSync(src)) copyIfChanged(src, path.join(DIST, file));
 }

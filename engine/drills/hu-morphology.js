@@ -37,6 +37,8 @@ const HuMorphologyDriller = (function () {
     // shape, kept as-is rather than re-normalised.
     let _stacked = null; // breakdown.length >= 2 - genuinely multi-suffix
     let _single = null;  // breakdown.length === 1
+    let _loadError = false;
+    let _renderGen = 0;
 
     // content/hu/reference/cases.json, shared with the Suffix Driller —
     // this driller decomposes the exact same case/plural/possessive
@@ -66,6 +68,8 @@ const HuMorphologyDriller = (function () {
     let _timerInterval = null;
     let _endTime = 0;
     let _timeRemaining = 0;
+    let _visHandler = null;
+    let _pausedRemaining = 0;
 
     // ---- Helpers ----
     function _escapeHtml(text) {
@@ -99,17 +103,30 @@ const HuMorphologyDriller = (function () {
 
     // ---- Data loading (once) ----
     async function _load() {
-        if (_stacked && _single) return;
+        if (_stacked && _single) return true;
+        _loadError = false;
         const [dict, wordIndex] = await Promise.all([
-            fetch('imports/dictionary/hungarian-en.json').then(r => r.ok ? r.json() : {}),
-            Content.json(Lang.content('indexes/word-index.json')).catch(() => ({})),
-            Lexicon.load(),
+            fetch('imports/dictionary/hungarian-en.json').then(r => r.ok ? r.json() : null).catch(() => null),
+            Content.json(Lang.content('indexes/word-index.json')).catch(() => null),
+            (typeof Lexicon !== 'undefined' && Lexicon.load) ? Lexicon.load().catch(() => {}) : Promise.resolve(),
             Content.json(Lang.content('reference/cases.json')).catch(() => null).then(r => { _reference = r; }),
-            (typeof TaughtWords !== 'undefined') ? TaughtWords.load() : Promise.resolve()
+            (typeof TaughtWords !== 'undefined' && TaughtWords.load) ? TaughtWords.load().catch(() => {}) : Promise.resolve()
         ]);
+
+        if (!dict || !Object.keys(dict).length || !wordIndex || !Object.keys(wordIndex).length) {
+            _loadError = true;
+            return false;
+        }
 
         _stacked = [];
         _single = [];
+
+        // word-index.json is grouped lemma-by-lemma (~100 forms per noun), so
+        // cap forms per lemma to spread the 300-entry pool across 100+ lemmas.
+        const MAX_PER_LEMMA_STACKED = 2;
+        const MAX_PER_LEMMA_SINGLE = 1;
+        const lemmaStackedCount = new Map();
+        const lemmaSingleCount = new Map();
 
         const seen = new Set();
         for (const form in wordIndex) {
@@ -119,6 +136,9 @@ const HuMorphologyDriller = (function () {
             const rank = Lexicon.frequencyRank(tag.lemma);
             if (rank === null || rank >= MAX_LEMMA_RANK) continue;
             if (seen.has(form)) continue;
+            const sc = lemmaStackedCount.get(tag.lemma) || 0;
+            const sg = lemmaSingleCount.get(tag.lemma) || 0;
+            if (sc >= MAX_PER_LEMMA_STACKED && sg >= MAX_PER_LEMMA_SINGLE) continue;
             seen.add(form);
 
             const result = HungarianMorphology.ladder(form, dict, wordIndex, tag.lemma);
@@ -126,11 +146,31 @@ const HuMorphologyDriller = (function () {
 
             const entry = { word: form, lemma: tag.lemma, chain: result.chain, breakdown: result.breakdown };
             if (result.breakdown.length >= 2) {
-                if (_stacked.length < 150) _stacked.push(entry);
+                if (_stacked.length < 150 && sc < MAX_PER_LEMMA_STACKED) {
+                    _stacked.push(entry);
+                    lemmaStackedCount.set(tag.lemma, sc + 1);
+                }
             } else {
-                if (_single.length < 150) _single.push(entry);
+                if (_single.length < 150 && sg < MAX_PER_LEMMA_SINGLE) {
+                    _single.push(entry);
+                    lemmaSingleCount.set(tag.lemma, sg + 1);
+                }
             }
         }
+        return true;
+    }
+
+    function _renderLoadError(options) {
+        if (!_container) return;
+        const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+        _container.innerHTML = `
+            <div class="gd-empty">
+                <p>${offline ? 'You appear to be offline and the Hungarian morphology index is not cached yet.' : 'Could not load the Hungarian morphology index right now.'}</p>
+                <button type="button" class="vbtn vbtn-primary" data-action="retry-load">Retry</button>
+            </div>
+        `;
+        const retryBtn = _container.querySelector('[data-action="retry-load"]');
+        if (retryBtn) retryBtn.addEventListener('click', () => render(_container, options));
     }
 
     // ---- Exercise builders -> GrammarRunner shapes ----
@@ -149,8 +189,11 @@ const HuMorphologyDriller = (function () {
             kind: 'multiple-choice',
             question: `What's the root of "${entry.word}"?`,
             options,
+            optionsLang: 'hu',
             correct: options.indexOf(root),
-            explanation: `${entry.word} = ${entry.chain[entry.chain.length - 1].translation}`
+            explanation: `${entry.word} = ${entry.chain[entry.chain.length - 1].translation}`,
+            audioText: entry.word,
+            targetAnswer: true
         };
     }
 
@@ -202,6 +245,7 @@ const HuMorphologyDriller = (function () {
             answer: entry.word,
             explanation: `${entry.word} = ${entry.chain[entry.chain.length - 1].translation}`,
             audioText: entry.word,
+            targetAnswer: true,
             moreInfo: _referenceFor(lastRow && lastRow.concept)
         };
     }
@@ -252,7 +296,7 @@ const HuMorphologyDriller = (function () {
 
                 <div class="vb-setting vb-setting-row">
                     <label id="hm-known-label">Only words from my lessons</label>
-                    <button class="geo-toggle" data-action="toggle-known" role="switch"
+                    <button type="button" class="geo-toggle" data-action="toggle-known" role="switch"
                         aria-checked="${_knownOnly}" aria-labelledby="hm-known-label">
                         <span class="geo-toggle-track"></span>
                         <span class="geo-toggle-shape geo-toggle-shape--off"></span>
@@ -261,9 +305,9 @@ const HuMorphologyDriller = (function () {
                 </div>
 
                 <div class="vb-mode-switcher" role="tablist">
-                    <button class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
+                    <button type="button" class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
                         data-mode="${MODE.COUNT}" role="tab" aria-selected="${_mode === MODE.COUNT}">By Count</button>
-                    <button class="vb-mode-btn${_mode === MODE.TIMED ? ' active' : ''}"
+                    <button type="button" class="vb-mode-btn${_mode === MODE.TIMED ? ' active' : ''}"
                         data-mode="${MODE.TIMED}" role="tab" aria-selected="${_mode === MODE.TIMED}">Timed</button>
                 </div>
 
@@ -287,7 +331,7 @@ const HuMorphologyDriller = (function () {
                     </div>
                 `}
 
-                <button class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>
+                <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>
             </div>
         `;
 
@@ -314,7 +358,36 @@ const HuMorphologyDriller = (function () {
     // ================================================================
     //  RENDERING — Session
     // ================================================================
+    function _clearTimer() {
+        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        if (_visHandler && typeof document !== 'undefined') {
+            document.removeEventListener('visibilitychange', _visHandler);
+            _visHandler = null;
+        }
+        _pausedRemaining = 0;
+    }
+
+    function _attachVisibilityPause() {
+        if (typeof document === 'undefined' || _visHandler) return;
+        _visHandler = () => {
+            if (_phase !== PHASE.SESSION || _mode !== MODE.TIMED) return;
+            if (document.hidden) {
+                if (_timerInterval) {
+                    _pausedRemaining = Math.max(0, _endTime - Date.now());
+                    clearInterval(_timerInterval);
+                    _timerInterval = null;
+                }
+            } else if (!_timerInterval && _pausedRemaining > 0) {
+                _endTime = Date.now() + _pausedRemaining;
+                _pausedRemaining = 0;
+                _timerInterval = setInterval(_tick, 250);
+            }
+        };
+        document.addEventListener('visibilitychange', _visHandler);
+    }
+
     function _startSession() {
+        _clearTimer();
         const targetCount = _mode === MODE.COUNT ? _questionCount : 60;
         const pool = _buildPool(targetCount);
         _seen = 0;
@@ -325,7 +398,7 @@ const HuMorphologyDriller = (function () {
             _phase = PHASE.SETTINGS;
             _container.innerHTML = `
                 <div class="gd-empty">No decomposable words available yet.</div>
-                <button class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
+                <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
             `;
             _container.querySelector('[data-action="change-settings"]').addEventListener('click', _abortSession);
             return;
@@ -338,6 +411,7 @@ const HuMorphologyDriller = (function () {
             _timeRemaining = _timerMinutes * 60;
             _endTime = Date.now() + _timeRemaining * 1000;
             _timerInterval = setInterval(_tick, 250);
+            _attachVisibilityPause();
         }
 
         _queueIndex = 0;
@@ -360,7 +434,7 @@ const HuMorphologyDriller = (function () {
 
     function _progressPercent() {
         if (_mode === MODE.COUNT) {
-            return Math.min(100, Math.round((_queueIndex / Math.max(1, _queue.length)) * 100));
+            return Math.min(100, Math.round((_seen / Math.max(1, _queue.length)) * 100));
         }
         const total = _timerMinutes * 60;
         const elapsed = Math.max(0, total - _timeRemaining);
@@ -375,7 +449,7 @@ const HuMorphologyDriller = (function () {
             <div class="gd-hud">
                 <span class="gd-hud-score">${_scoreLabel()}</span>
                 ${_mode === MODE.TIMED ? `<span class="vspeed-timer-display">${_formatTime(_timeRemaining)}</span>` : ''}
-                <button class="gd-change-skill" data-action="change-settings">← Settings</button>
+                <button type="button" class="gd-change-skill" data-action="change-settings">← Settings</button>
             </div>
             <div class="gd-exercise"></div>
         `;
@@ -393,7 +467,8 @@ const HuMorphologyDriller = (function () {
                     _missedDetails.push({
                         question: (details && details.question) || (ex ? ex.question || ex.sentence : 'Question'),
                         correct: (details && details.correct) || (ex ? ex.answer || ex.solution : ''),
-                        user: (details && details.user) || ''
+                        user: (details && details.user) || '',
+                        targetAnswer: !!(ex && ex.targetAnswer)
                     });
                 }
                 const score = _container.querySelector('.gd-hud-score');
@@ -423,7 +498,7 @@ const HuMorphologyDriller = (function () {
     //  RENDERING — Results
     // ================================================================
     function _finishSession() {
-        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _clearTimer();
         _phase = PHASE.RESULTS;
         if (typeof DrillHistory !== 'undefined') {
             DrillHistory.record('hu-morphology', { correct: _correct, wrong: _seen - _correct });
@@ -466,8 +541,8 @@ const HuMorphologyDriller = (function () {
                                 <div class="gd-missed-card">
                                     <div class="gd-missed-q">${_escapeHtml(item.question)}</div>
                                     <div class="gd-missed-answers">
-                                        ${item.user ? `<div class="gd-missed-user"><span class="gd-badge-wrong">Your answer:</span> ${_escapeHtml(item.user)}</div>` : ''}
-                                        <div class="gd-missed-correct"><span class="gd-badge-correct">Correct:</span> <strong>${_escapeHtml(item.correct)}</strong></div>
+                                        ${item.user ? `<div class="gd-missed-user"><span class="gd-badge-wrong">Your answer:</span> <span${item.targetAnswer ? ' lang="hu"' : ''}>${_escapeHtml(item.user)}</span></div>` : ''}
+                                        <div class="gd-missed-correct"><span class="gd-badge-correct">Correct:</span> <strong${item.targetAnswer ? ' lang="hu"' : ''}>${_escapeHtml(item.correct)}</strong></div>
                                     </div>
                                 </div>
                             `).join('')}
@@ -475,9 +550,9 @@ const HuMorphologyDriller = (function () {
                     </div>
                 ` : ''}
                 <div class="vspeed-results-actions">
-                    <button class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
-                    <button class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>
-                    <button class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
+                    <button type="button" class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
                 </div>
             </div>
         `;
@@ -493,7 +568,7 @@ const HuMorphologyDriller = (function () {
     }
 
     function _abortSession() {
-        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _clearTimer();
         _phase = PHASE.SETTINGS;
         _renderSettings();
     }
@@ -502,16 +577,19 @@ const HuMorphologyDriller = (function () {
     //  PUBLIC API
     // ================================================================
     async function render(root, options) {
+        const gen = ++_renderGen;
         _container = root;
 
         if (options && (options.autoStart || options.count)) {
-            if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+            _clearTimer();
             _phase = PHASE.SETTINGS;
         }
 
         if (_phase === PHASE.SETTINGS) {
             _container.innerHTML = `<div class="gd-loading">Loading…</div>`;
-            await _load();
+            const ok = await _load();
+            if (gen !== _renderGen) return;
+            if (!ok) { _renderLoadError(options); return; }
             if (options && (options.autoStart || options.count)) {
                 if (options.count) {
                     _mode = MODE.COUNT;
@@ -534,7 +612,8 @@ const HuMorphologyDriller = (function () {
     // against a container that's already been torn down. Idempotent: safe
     // to call even when no timer is running.
     function stop() {
-        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _renderGen++;
+        _clearTimer();
         _phase = PHASE.SETTINGS;
     }
 

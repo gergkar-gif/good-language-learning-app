@@ -53,6 +53,8 @@ const HuSuffixDriller = (function () {
     let _plural = null;
     let _possessive = null;
     let _case = null;
+    let _loadError = false;
+    let _renderGen = 0;
 
     // Grouped by exact tag (case code, or person+ownerNumber+number) so
     // decoy lookup is a map hit plus a filter over one group, not a scan
@@ -138,6 +140,8 @@ const HuSuffixDriller = (function () {
     let _timerInterval = null;
     let _endTime = 0;
     let _timeRemaining = 0;
+    let _visHandler = null;
+    let _pausedRemaining = 0;
 
     // ---- Helpers ----
     function _escapeHtml(text) {
@@ -176,13 +180,19 @@ const HuSuffixDriller = (function () {
 
     // ---- Data loading (once) ----
     async function _load() {
-        if (_plural && _possessive && _case) return;
+        if (_plural && _possessive && _case) return true;
+        _loadError = false;
         const [wordIndex] = await Promise.all([
-            Content.json(Lang.content('indexes/word-index.json')).catch(() => ({})),
-            Lexicon.load(),
+            Content.json(Lang.content('indexes/word-index.json')).catch(() => null),
+            (typeof Lexicon !== 'undefined' && Lexicon.load) ? Lexicon.load().catch(() => {}) : Promise.resolve(),
             Content.json(Lang.content('reference/cases.json')).catch(() => null).then(r => { _reference = r; }),
-            (typeof TaughtWords !== 'undefined') ? TaughtWords.load() : Promise.resolve()
+            (typeof TaughtWords !== 'undefined' && TaughtWords.load) ? TaughtWords.load().catch(() => {}) : Promise.resolve()
         ]);
+
+        if (!wordIndex || !Object.keys(wordIndex).length) {
+            _loadError = true;
+            return false;
+        }
 
         _plural = [];
         _possessive = [];
@@ -215,6 +225,20 @@ const HuSuffixDriller = (function () {
                 }
             }
         }
+        return true;
+    }
+
+    function _renderLoadError(options) {
+        if (!_container) return;
+        const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+        _container.innerHTML = `
+            <div class="gd-empty">
+                <p>${offline ? 'You appear to be offline and the Hungarian word index is not cached yet.' : 'Could not load the Hungarian word index right now.'}</p>
+                <button type="button" class="vbtn vbtn-primary" data-action="retry-load">Retry</button>
+            </div>
+        `;
+        const retryBtn = _container.querySelector('[data-action="retry-load"]');
+        if (retryBtn) retryBtn.addEventListener('click', () => render(_container, options));
     }
 
     function _poolFor(type) {
@@ -305,6 +329,7 @@ const HuSuffixDriller = (function () {
             kind: 'multiple-choice',
             question: `Which form means "${_promptFor(entry)}"?`,
             options,
+            optionsLang: 'hu',
             correct: options.indexOf(entry.form),
             explanation: _explanationFor(entry),
             audioText: entry.form,
@@ -365,9 +390,9 @@ const HuSuffixDriller = (function () {
                     full Hungarian word index, so this can run ahead of what your lessons have covered so far.</p>
 
                 <div class="vb-mode-switcher" role="tablist">
-                    <button class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
+                    <button type="button" class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
                         data-mode="${MODE.COUNT}" role="tab" aria-selected="${_mode === MODE.COUNT}">By Count</button>
-                    <button class="vb-mode-btn${_mode === MODE.TIMED ? ' active' : ''}"
+                    <button type="button" class="vb-mode-btn${_mode === MODE.TIMED ? ' active' : ''}"
                         data-mode="${MODE.TIMED}" role="tab" aria-selected="${_mode === MODE.TIMED}">Timed</button>
                 </div>
 
@@ -383,7 +408,7 @@ const HuSuffixDriller = (function () {
 
                 <div class="vb-setting vb-setting-row">
                     <label id="hs-known-label">Only words from my lessons</label>
-                    <button class="geo-toggle" data-action="toggle-known" role="switch"
+                    <button type="button" class="geo-toggle" data-action="toggle-known" role="switch"
                         aria-checked="${_knownOnly}" aria-labelledby="hs-known-label">
                         <span class="geo-toggle-track"></span>
                         <span class="geo-toggle-shape geo-toggle-shape--off"></span>
@@ -411,7 +436,7 @@ const HuSuffixDriller = (function () {
                     </div>
                 `}
 
-                <button class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>
+                <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>
             </div>
         `;
 
@@ -442,7 +467,36 @@ const HuSuffixDriller = (function () {
     // ================================================================
     //  RENDERING — Session
     // ================================================================
+    function _clearTimer() {
+        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        if (_visHandler && typeof document !== 'undefined') {
+            document.removeEventListener('visibilitychange', _visHandler);
+            _visHandler = null;
+        }
+        _pausedRemaining = 0;
+    }
+
+    function _attachVisibilityPause() {
+        if (typeof document === 'undefined' || _visHandler) return;
+        _visHandler = () => {
+            if (_phase !== PHASE.SESSION || _mode !== MODE.TIMED) return;
+            if (document.hidden) {
+                if (_timerInterval) {
+                    _pausedRemaining = Math.max(0, _endTime - Date.now());
+                    clearInterval(_timerInterval);
+                    _timerInterval = null;
+                }
+            } else if (!_timerInterval && _pausedRemaining > 0) {
+                _endTime = Date.now() + _pausedRemaining;
+                _pausedRemaining = 0;
+                _timerInterval = setInterval(_tick, 250);
+            }
+        };
+        document.addEventListener('visibilitychange', _visHandler);
+    }
+
     function _startSession() {
+        _clearTimer();
         const targetCount = _mode === MODE.COUNT ? _questionCount : 60;
         const pool = _buildPool(_type, targetCount);
         _seen = 0;
@@ -453,7 +507,7 @@ const HuSuffixDriller = (function () {
             _phase = PHASE.SETTINGS;
             _container.innerHTML = `
                 <div class="gd-empty">No entries of this type yet.</div>
-                <button class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
+                <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
             `;
             _container.querySelector('[data-action="change-settings"]').addEventListener('click', _abortSession);
             return;
@@ -466,6 +520,7 @@ const HuSuffixDriller = (function () {
             _timeRemaining = _timerMinutes * 60;
             _endTime = Date.now() + _timeRemaining * 1000;
             _timerInterval = setInterval(_tick, 250);
+            _attachVisibilityPause();
         }
 
         _queueIndex = 0;
@@ -488,7 +543,7 @@ const HuSuffixDriller = (function () {
 
     function _progressPercent() {
         if (_mode === MODE.COUNT) {
-            return Math.min(100, Math.round((_queueIndex / Math.max(1, _queue.length)) * 100));
+            return Math.min(100, Math.round((_seen / Math.max(1, _queue.length)) * 100));
         }
         const total = _timerMinutes * 60;
         const elapsed = Math.max(0, total - _timeRemaining);
@@ -503,7 +558,7 @@ const HuSuffixDriller = (function () {
             <div class="gd-hud">
                 <span class="gd-hud-score">${_scoreLabel()}</span>
                 ${_mode === MODE.TIMED ? `<span class="vspeed-timer-display">${_formatTime(_timeRemaining)}</span>` : ''}
-                <button class="gd-change-skill" data-action="change-settings">← Settings</button>
+                <button type="button" class="gd-change-skill" data-action="change-settings">← Settings</button>
             </div>
             <div class="gd-exercise"></div>
         `;
@@ -551,7 +606,7 @@ const HuSuffixDriller = (function () {
     //  RENDERING — Results
     // ================================================================
     function _finishSession() {
-        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _clearTimer();
         _phase = PHASE.RESULTS;
         if (typeof DrillHistory !== 'undefined') {
             DrillHistory.record('hu-suffix', { correct: _correct, wrong: _seen - _correct });
@@ -594,8 +649,8 @@ const HuSuffixDriller = (function () {
                                 <div class="gd-missed-card">
                                     <div class="gd-missed-q">${_escapeHtml(item.question)}</div>
                                     <div class="gd-missed-answers">
-                                        ${item.user ? `<div class="gd-missed-user"><span class="gd-badge-wrong">Your answer:</span> ${_escapeHtml(item.user)}</div>` : ''}
-                                        <div class="gd-missed-correct"><span class="gd-badge-correct">Correct:</span> <strong>${_escapeHtml(item.correct)}</strong></div>
+                                        ${item.user ? `<div class="gd-missed-user"><span class="gd-badge-wrong">Your answer:</span> <span lang="hu">${_escapeHtml(item.user)}</span></div>` : ''}
+                                        <div class="gd-missed-correct"><span class="gd-badge-correct">Correct:</span> <strong lang="hu">${_escapeHtml(item.correct)}</strong></div>
                                     </div>
                                 </div>
                             `).join('')}
@@ -603,9 +658,9 @@ const HuSuffixDriller = (function () {
                     </div>
                 ` : ''}
                 <div class="vspeed-results-actions">
-                    <button class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
-                    <button class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>
-                    <button class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
+                    <button type="button" class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
                 </div>
             </div>
         `;
@@ -621,7 +676,7 @@ const HuSuffixDriller = (function () {
     }
 
     function _abortSession() {
-        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _clearTimer();
         _phase = PHASE.SETTINGS;
         _renderSettings();
     }
@@ -630,16 +685,19 @@ const HuSuffixDriller = (function () {
     //  PUBLIC API
     // ================================================================
     async function render(root, options) {
+        const gen = ++_renderGen;
         _container = root;
 
         if (options && (options.autoStart || options.count)) {
-            if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+            _clearTimer();
             _phase = PHASE.SETTINGS;
         }
 
         if (_phase === PHASE.SETTINGS) {
             _container.innerHTML = `<div class="gd-loading">Loading…</div>`;
-            await _load();
+            const ok = await _load();
+            if (gen !== _renderGen) return;
+            if (!ok) { _renderLoadError(options); return; }
             if (options && (options.autoStart || options.count)) {
                 if (options.count) {
                     _mode = MODE.COUNT;
@@ -664,7 +722,8 @@ const HuSuffixDriller = (function () {
     // against a container that's already been torn down. Idempotent: safe
     // to call even when no timer is running.
     function stop() {
-        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _renderGen++;
+        _clearTimer();
         _phase = PHASE.SETTINGS;
     }
 

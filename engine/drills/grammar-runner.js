@@ -188,12 +188,13 @@ const GrammarRunner = (function () {
         const multiHint = isMulti && !/more than one|multiple|either|any of|which two/i.test(ex.question || '')
             ? `<p class="gd-multi-hint">(More than one answer is acceptable — pick any)</p>`
             : '';
+        const optLangAttr = ex.optionsLang ? ` lang="${_escapeHtml(ex.optionsLang)}"` : '';
         _container.innerHTML = `
             <p class="gd-question">${_escapeHtml(ex.question)}</p>
             ${multiHint}
             <div class="gd-options">
                 ${pick.options.map((option, i) => `
-                    <button type="button" class="gd-option" data-index="${i}"><span class="lsn-key-hint">${i + 1}</span>${_escapeHtml(option)}</button>
+                    <button type="button" class="gd-option" data-index="${i}"${optLangAttr}><span class="lsn-key-hint">${i + 1}</span>${_escapeHtml(option)}</button>
                 `).join('')}
             </div>
             ${_feedbackHtml()}

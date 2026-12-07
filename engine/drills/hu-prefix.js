@@ -78,6 +78,8 @@ const HuPrefixDriller = (function () {
     let _container = null;
 
     let _prefixes = null; // [{prefix, sense}], longest prefix first
+    let _loadError = false;
+    let _renderGen = 0;
 
     // content/hu/reference/prefixes.json — a deeper note on each preverb
     // than the bare sense gloss (`_quizSense()`) already shown in the
@@ -105,6 +107,8 @@ const HuPrefixDriller = (function () {
     let _timerInterval = null;
     let _endTime = 0;
     let _timeRemaining = 0;
+    let _visHandler = null;
+    let _pausedRemaining = 0;
 
     // ---- Helpers ----
     function _escapeHtml(text) {
@@ -138,13 +142,19 @@ const HuPrefixDriller = (function () {
 
     // ---- Data loading (once) ----
     async function _load() {
-        if (_prefixes && _pairs) return;
+        if (_prefixes && _pairs) return true;
+        _loadError = false;
         const [dict] = await Promise.all([
-            fetch('imports/dictionary/hungarian-en.json').then(r => r.ok ? r.json() : {}),
-            Lexicon.load(),
+            fetch('imports/dictionary/hungarian-en.json').then(r => r.ok ? r.json() : null).catch(() => null),
+            (typeof Lexicon !== 'undefined' && Lexicon.load) ? Lexicon.load().catch(() => {}) : Promise.resolve(),
             Content.json(Lang.content('reference/prefixes.json')).catch(() => null).then(r => { _reference = r; }),
-            (typeof TaughtWords !== 'undefined') ? TaughtWords.load() : Promise.resolve()
+            (typeof TaughtWords !== 'undefined' && TaughtWords.load) ? TaughtWords.load().catch(() => {}) : Promise.resolve()
         ]);
+
+        if (!dict || !Object.keys(dict).length) {
+            _loadError = true;
+            return false;
+        }
 
         // Longest-first, same reason VERB_PREFIXES itself is sorted that
         // way: "elő-" must be tried before "el-" or "előmegy" would be
@@ -153,10 +163,9 @@ const HuPrefixDriller = (function () {
 
         _pairs = [];
         for (const lemma in dict) {
-            const rank = Lexicon.frequencyRank(lemma);
-            if (rank === null || rank >= MAX_LEMMA_RANK) continue;
             const prefixedSense = HungarianMorphology.verbSense(dict[lemma]);
             if (!prefixedSense || FORM_OF_GLOSS.test(prefixedSense.en)) continue;
+            const prefixedRank = Lexicon.frequencyRank(lemma);
 
             for (const p of _prefixes) {
                 if (!lemma.startsWith(p.prefix) || lemma.length - p.prefix.length < 2) continue;
@@ -164,6 +173,10 @@ const HuPrefixDriller = (function () {
                 const bareSense = HungarianMorphology.verbSense(dict[bareLemma]);
                 if (!bareSense || FORM_OF_GLOSS.test(bareSense.en)) continue; // only pairs where the bare verb is ALSO a real, genuine headword
                 if (KNOWN_FALSE_PAIRS.has(p.prefix + ':' + bareLemma)) continue;
+                const bareRank = Lexicon.frequencyRank(bareLemma);
+                const isCommon = (prefixedRank !== null && prefixedRank < MAX_LEMMA_RANK)
+                    || (bareRank !== null && bareRank < MAX_LEMMA_RANK);
+                if (!isCommon) break;
                 _pairs.push({
                     prefix: p.prefix, sense: p.sense,
                     bareLemma, bareGloss: Lexicon.shortGloss(bareSense.en),
@@ -172,6 +185,20 @@ const HuPrefixDriller = (function () {
                 break; // longest matching prefix wins, don't also try shorter ones
             }
         }
+        return true;
+    }
+
+    function _renderLoadError(options) {
+        if (!_container) return;
+        const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+        _container.innerHTML = `
+            <div class="gd-empty">
+                <p>${offline ? 'You appear to be offline and the Hungarian verb dictionary is not cached yet.' : 'Could not load the Hungarian verb dictionary right now.'}</p>
+                <button type="button" class="vbtn vbtn-primary" data-action="retry-load">Retry</button>
+            </div>
+        `;
+        const retryBtn = _container.querySelector('[data-action="retry-load"]');
+        if (retryBtn) retryBtn.addEventListener('click', () => render(_container, options));
     }
 
     // ---- Exercise builders -> GrammarRunner shapes ----
@@ -203,8 +230,10 @@ const HuPrefixDriller = (function () {
             kind: 'multiple-choice',
             question: `Which prefix means "${_quizSense(prefix)}"?`,
             options,
+            optionsLang: 'hu',
             correct: options.indexOf(prefix.prefix),
             explanation: `"${prefix.prefix}-" means "${_quizSense(prefix)}".${_exampleFor(prefix)}`,
+            targetAnswer: true,
             moreInfo: _referenceFor(prefix.prefix)
         };
     }
@@ -238,6 +267,7 @@ const HuPrefixDriller = (function () {
             answer: pair.prefixedLemma,
             explanation: `${pair.prefixedLemma} = ${pair.prefixedGloss}`,
             audioText: pair.prefixedLemma,
+            targetAnswer: true,
             moreInfo: _referenceFor(pair.prefix)
         };
     }
@@ -279,12 +309,12 @@ const HuPrefixDriller = (function () {
                 <h2 class="gd-title">Prefix Driller</h2>
                 ${DrillInfo.buttonHtml('hu-prefix')}
                 <p class="gd-hint">Meaning and construction for Hungarian's separable verb prefixes
-                    (meg-, el-, ki-, be-, ...). Draws from the full dictionary — prefixes get only light
+                    (<span lang="hu">meg-, el-, ki-, be-</span>, ...). Draws from the full dictionary — prefixes get only light
                     coverage in the early lessons, so this runs ahead of the curriculum.</p>
 
                 <div class="vb-setting vb-setting-row">
                     <label id="hp-known-label">Only verbs from my lessons</label>
-                    <button class="geo-toggle" data-action="toggle-known" role="switch"
+                    <button type="button" class="geo-toggle" data-action="toggle-known" role="switch"
                         aria-checked="${_knownOnly}" aria-labelledby="hp-known-label">
                         <span class="geo-toggle-track"></span>
                         <span class="geo-toggle-shape geo-toggle-shape--off"></span>
@@ -293,9 +323,9 @@ const HuPrefixDriller = (function () {
                 </div>
 
                 <div class="vb-mode-switcher" role="tablist">
-                    <button class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
+                    <button type="button" class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
                         data-mode="${MODE.COUNT}" role="tab" aria-selected="${_mode === MODE.COUNT}">By Count</button>
-                    <button class="vb-mode-btn${_mode === MODE.TIMED ? ' active' : ''}"
+                    <button type="button" class="vb-mode-btn${_mode === MODE.TIMED ? ' active' : ''}"
                         data-mode="${MODE.TIMED}" role="tab" aria-selected="${_mode === MODE.TIMED}">Timed</button>
                 </div>
 
@@ -319,7 +349,7 @@ const HuPrefixDriller = (function () {
                     </div>
                 `}
 
-                <button class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>
+                <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>
             </div>
         `;
 
@@ -346,7 +376,36 @@ const HuPrefixDriller = (function () {
     // ================================================================
     //  RENDERING — Session
     // ================================================================
+    function _clearTimer() {
+        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        if (_visHandler && typeof document !== 'undefined') {
+            document.removeEventListener('visibilitychange', _visHandler);
+            _visHandler = null;
+        }
+        _pausedRemaining = 0;
+    }
+
+    function _attachVisibilityPause() {
+        if (typeof document === 'undefined' || _visHandler) return;
+        _visHandler = () => {
+            if (_phase !== PHASE.SESSION || _mode !== MODE.TIMED) return;
+            if (document.hidden) {
+                if (_timerInterval) {
+                    _pausedRemaining = Math.max(0, _endTime - Date.now());
+                    clearInterval(_timerInterval);
+                    _timerInterval = null;
+                }
+            } else if (!_timerInterval && _pausedRemaining > 0) {
+                _endTime = Date.now() + _pausedRemaining;
+                _pausedRemaining = 0;
+                _timerInterval = setInterval(_tick, 250);
+            }
+        };
+        document.addEventListener('visibilitychange', _visHandler);
+    }
+
     function _startSession() {
+        _clearTimer();
         const targetCount = _mode === MODE.COUNT ? _questionCount : 60;
         const pool = _buildPool(targetCount);
         _seen = 0;
@@ -357,7 +416,7 @@ const HuPrefixDriller = (function () {
             _phase = PHASE.SETTINGS;
             _container.innerHTML = `
                 <div class="gd-empty">No verbs available yet.</div>
-                <button class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
+                <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
             `;
             _container.querySelector('[data-action="change-settings"]').addEventListener('click', _abortSession);
             return;
@@ -370,6 +429,7 @@ const HuPrefixDriller = (function () {
             _timeRemaining = _timerMinutes * 60;
             _endTime = Date.now() + _timeRemaining * 1000;
             _timerInterval = setInterval(_tick, 250);
+            _attachVisibilityPause();
         }
 
         _queueIndex = 0;
@@ -392,7 +452,7 @@ const HuPrefixDriller = (function () {
 
     function _progressPercent() {
         if (_mode === MODE.COUNT) {
-            return Math.min(100, Math.round((_queueIndex / Math.max(1, _queue.length)) * 100));
+            return Math.min(100, Math.round((_seen / Math.max(1, _queue.length)) * 100));
         }
         const total = _timerMinutes * 60;
         const elapsed = Math.max(0, total - _timeRemaining);
@@ -407,7 +467,7 @@ const HuPrefixDriller = (function () {
             <div class="gd-hud">
                 <span class="gd-hud-score">${_scoreLabel()}</span>
                 ${_mode === MODE.TIMED ? `<span class="vspeed-timer-display">${_formatTime(_timeRemaining)}</span>` : ''}
-                <button class="gd-change-skill" data-action="change-settings">← Settings</button>
+                <button type="button" class="gd-change-skill" data-action="change-settings">← Settings</button>
             </div>
             <div class="gd-exercise"></div>
         `;
@@ -425,7 +485,8 @@ const HuPrefixDriller = (function () {
                     _missedDetails.push({
                         question: (details && details.question) || (ex ? ex.question || ex.sentence : 'Question'),
                         correct: (details && details.correct) || (ex ? ex.answer || ex.solution : ''),
-                        user: (details && details.user) || ''
+                        user: (details && details.user) || '',
+                        targetAnswer: !!(ex && ex.targetAnswer)
                     });
                 }
                 const score = _container.querySelector('.gd-hud-score');
@@ -455,7 +516,7 @@ const HuPrefixDriller = (function () {
     //  RENDERING — Results
     // ================================================================
     function _finishSession() {
-        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _clearTimer();
         _phase = PHASE.RESULTS;
         if (typeof DrillHistory !== 'undefined') {
             DrillHistory.record('hu-prefix', { correct: _correct, wrong: _seen - _correct });
@@ -498,8 +559,8 @@ const HuPrefixDriller = (function () {
                                 <div class="gd-missed-card">
                                     <div class="gd-missed-q">${_escapeHtml(item.question)}</div>
                                     <div class="gd-missed-answers">
-                                        ${item.user ? `<div class="gd-missed-user"><span class="gd-badge-wrong">Your answer:</span> ${_escapeHtml(item.user)}</div>` : ''}
-                                        <div class="gd-missed-correct"><span class="gd-badge-correct">Correct:</span> <strong>${_escapeHtml(item.correct)}</strong></div>
+                                        ${item.user ? `<div class="gd-missed-user"><span class="gd-badge-wrong">Your answer:</span> <span${item.targetAnswer ? ' lang="hu"' : ''}>${_escapeHtml(item.user)}</span></div>` : ''}
+                                        <div class="gd-missed-correct"><span class="gd-badge-correct">Correct:</span> <strong${item.targetAnswer ? ' lang="hu"' : ''}>${_escapeHtml(item.correct)}</strong></div>
                                     </div>
                                 </div>
                             `).join('')}
@@ -507,9 +568,9 @@ const HuPrefixDriller = (function () {
                     </div>
                 ` : ''}
                 <div class="vspeed-results-actions">
-                    <button class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
-                    <button class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>
-                    <button class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
+                    <button type="button" class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
                 </div>
             </div>
         `;
@@ -525,7 +586,7 @@ const HuPrefixDriller = (function () {
     }
 
     function _abortSession() {
-        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _clearTimer();
         _phase = PHASE.SETTINGS;
         _renderSettings();
     }
@@ -534,22 +595,24 @@ const HuPrefixDriller = (function () {
     //  PUBLIC API
     // ================================================================
     async function render(root, options) {
+        const gen = ++_renderGen;
         _container = root;
 
         if (options && (options.autoStart || options.count)) {
-            if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+            _clearTimer();
             _phase = PHASE.SETTINGS;
         }
 
         if (_phase === PHASE.SETTINGS) {
             _container.innerHTML = `<div class="gd-loading">Loading…</div>`;
-            await _load();
+            const ok = await _load();
+            if (gen !== _renderGen) return;
+            if (!ok) { _renderLoadError(options); return; }
             if (options && (options.autoStart || options.count)) {
                 if (options.count) {
                     _mode = MODE.COUNT;
                     _questionCount = options.count;
                 }
-                if (options.type) _type = options.type;
                 _startSession();
             } else {
                 _renderSettings();
@@ -567,7 +630,8 @@ const HuPrefixDriller = (function () {
     // against a container that's already been torn down. Idempotent: safe
     // to call even when no timer is running.
     function stop() {
-        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _renderGen++;
+        _clearTimer();
         _phase = PHASE.SETTINGS;
     }
 
