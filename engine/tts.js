@@ -24,9 +24,24 @@ const ParlourTTS = (function () {
         (typeof localStorage !== 'undefined' && localStorage.getItem('parlour_tts_endpoint')) ||
         'https://parlour-tts.gergkar.workers.dev/synthesize';
 
+    const MAX_MEM_CACHE = 60;
+    const MAX_IDB_ENTRIES = 500;
     const cache = {}; // sessionKey -> HTMLAudioElement | { __buffer: AudioBuffer, __b64: string }, memory cache
     const bufferCache = {}; // sessionKey -> AudioBuffer (pre-decoded PCM for 0ms mobile playback)
+    const memOrder = []; // FIFO eviction order to bound mobile RAM
     const inFlight = {}; // sessionKey -> Promise<any>
+    let idbWriteCount = 0;
+
+    function rememberKey(key) {
+        const idx = memOrder.indexOf(key);
+        if (idx !== -1) memOrder.splice(idx, 1);
+        memOrder.push(key);
+        while (memOrder.length > MAX_MEM_CACHE) {
+            const oldest = memOrder.shift();
+            delete cache[oldest];
+            delete bufferCache[oldest];
+        }
+    }
     let activeAudio = null;
     let activeSource = null;
     let activeSourceMeta = null;
@@ -125,11 +140,13 @@ const ParlourTTS = (function () {
         if (decoded) {
             const holder = { __buffer: decoded, __b64: b64 };
             cache[key] = holder;
+            rememberKey(key);
             return holder;
         }
         if (typeof Audio !== 'undefined') {
             const audio = new Audio('data:audio/mp3;base64,' + b64);
             cache[key] = audio;
+            rememberKey(key);
             return audio;
         }
         return null;
@@ -176,6 +193,24 @@ const ParlourTTS = (function () {
         });
     }
 
+    async function idbPrune(db) {
+        try {
+            const tx = db.transaction('audio', 'readwrite');
+            const store = tx.objectStore('audio');
+            if (typeof store.getAll !== 'function') return;
+            const req = store.getAll();
+            req.onsuccess = () => {
+                const rows = req.result || [];
+                if (rows.length <= MAX_IDB_ENTRIES) return;
+                rows.sort((a, b) => (a.created || 0) - (b.created || 0));
+                const excess = rows.length - MAX_IDB_ENTRIES;
+                for (let i = 0; i < excess; i++) {
+                    if (rows[i] && rows[i].key) store.delete(rows[i].key);
+                }
+            };
+        } catch {}
+    }
+
     async function idbSet(key, audioContent) {
         const db = await getDb();
         if (!db) return;
@@ -183,6 +218,9 @@ const ParlourTTS = (function () {
             const tx = db.transaction('audio', 'readwrite');
             const store = tx.objectStore('audio');
             store.put({ key, audioContent, created: Date.now() });
+            if (++idbWriteCount % 25 === 0) {
+                idbPrune(db);
+            }
         } catch {
             // Silently ignore storage quota or private-browsing write errors
         }
@@ -298,6 +336,7 @@ const ParlourTTS = (function () {
                     audio.onerror = () => {
                         if (activeAudio === audio) activeAudio = null;
                         if (meta.cleanupBtn) meta.cleanupBtn();
+                        if (meta.onEnded) meta.onEnded();
                     };
                     audio.play().catch(() => {
                         if (activeAudio === audio) activeAudio = null;
@@ -347,8 +386,14 @@ const ParlourTTS = (function () {
                 window.speechSynthesis.cancel();
             }
         }
+        if (typeof Speech !== 'undefined' && typeof Speech.stopFile === 'function') {
+            Speech.stopFile();
+        }
         if (activeTriggerBtn) {
             activeTriggerBtn.classList.remove('is-loading', 'is-playing');
+            if (typeof activeTriggerBtn.removeAttribute === 'function') {
+                activeTriggerBtn.removeAttribute('aria-busy');
+            }
             activeTriggerBtn = null;
         }
     }
@@ -368,11 +413,17 @@ const ParlourTTS = (function () {
         let btn = triggerBtn || null;
         if (btn) {
             activeTriggerBtn = btn;
-            if (!cache[key]) btn.classList.add('is-loading');
+            if (!cache[key]) {
+                btn.classList.add('is-loading');
+                if (typeof btn.setAttribute === 'function') btn.setAttribute('aria-busy', 'true');
+            }
         }
 
         const cleanupBtn = () => {
-            if (btn) btn.classList.remove('is-loading', 'is-playing');
+            if (btn) {
+                btn.classList.remove('is-loading', 'is-playing');
+                if (typeof btn.removeAttribute === 'function') btn.removeAttribute('aria-busy');
+            }
             if (activeTriggerBtn === btn) activeTriggerBtn = null;
         };
 
@@ -414,7 +465,10 @@ const ParlourTTS = (function () {
 
         // Stopped, or replaced by another speak(), while we were loading.
         if (superseded()) {
-            if (btn) btn.classList.remove('is-loading', 'is-playing');
+            if (btn) {
+                btn.classList.remove('is-loading', 'is-playing');
+                if (typeof btn.removeAttribute === 'function') btn.removeAttribute('aria-busy');
+            }
             return false;
         }
 
@@ -435,6 +489,7 @@ const ParlourTTS = (function () {
         if (pcmBuffer && cached && ctx && !needsPitchPreservation) {
             if (btn) {
                 btn.classList.remove('is-loading');
+                if (typeof btn.removeAttribute === 'function') btn.removeAttribute('aria-busy');
                 btn.classList.add('is-playing');
             }
             try {
@@ -477,6 +532,7 @@ const ParlourTTS = (function () {
         if (audio) {
             if (btn) {
                 btn.classList.remove('is-loading');
+                if (typeof btn.removeAttribute === 'function') btn.removeAttribute('aria-busy');
                 btn.classList.add('is-playing');
             }
             activeAudio = audio;
@@ -492,6 +548,7 @@ const ParlourTTS = (function () {
             audio.onerror = () => {
                 if (activeAudio === audio) activeAudio = null;
                 cleanupBtn();
+                if (onEnded) onEnded();
             };
             try {
                 await audio.play();
@@ -546,7 +603,10 @@ const ParlourTTS = (function () {
     // One delegated listener rather than a handler per button — mirrors
     // engine/speech.js's own [data-speak] listener, on its own attribute so
     // the two don't collide as call sites migrate one at a time.
-    if (typeof document !== 'undefined') {
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stop();
+        });
         document.addEventListener('click', event => {
             const btn = event.target.closest && event.target.closest('[data-tts-text]');
             if (!btn) return;

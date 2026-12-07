@@ -3418,6 +3418,15 @@
   animation: speak-active 1.2s ease-in-out infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .speak-btn.is-loading,
+  .lr-play-btn.is-loading,
+  .speak-btn.is-playing,
+  .lr-play-btn.is-playing {
+    animation: none;
+  }
+}
+
 /* In the word popup the button belongs beside the headword, which is set
    much larger than body copy. */
 .wp-speak {

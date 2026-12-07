@@ -125,22 +125,12 @@ const Speech = (function () {
             .replace(/\s+([,.;:!?])/g, '$1')
             .replace(/\s+/g, ' ')
             .trim();
-        // Hungarian phonetic adjustment: 'ly' represents /j/ (sounds like 'y')
-        s = s.replace(/\bKároly\b/g, 'Károy').replace(/\bKaroly\b/g, 'Károy');
-        // English-homograph fix: Hungarian 'mind' ("all") is spelled identically to
-        // the English noun "mind", and voices default to English pronunciation for
-        // it when it stands alone. Doubling the 'n' is a legal Hungarian spelling
-        // pattern (a touch longer consonant) that breaks the exact match with the
-        // English word without changing the vowel sound.
-        s = s.replace(/\bmind\b/g, 'minnd').replace(/\bMind\b/g, 'Minnd');
-        // English-homograph fix: Hungarian 'de' ("but"), said on its own (a
-        // grammar table cell, a vocabulary word), falls into English's
-        // open-syllable rule for bare two-letter words ("he", "we", "be")
-        // and gets read with a long /iː/ ("dee") instead of the short
-        // Hungarian /ɛ/ it actually has. Scoped to Hungarian: 'de' is one of
-        // the most common Spanish and French words ("of"/"from") and reads
-        // correctly there, so this must not touch any other course.
+        // Hungarian-only phonetic and English-homograph fixes:
+        // 'ly' -> 'y' (Károly), 'mind' -> 'minnd', 'de' -> 'deh'. Scoped to
+        // Hungarian so Spanish/French 'de' and English 'mind' are untouched.
         if ((typeof Lang !== 'undefined') && Lang.code().split('-')[0] === 'hu') {
+            s = s.replace(/\bKároly\b/g, 'Károy').replace(/\bKaroly\b/g, 'Károy');
+            s = s.replace(/\bmind\b/g, 'minnd').replace(/\bMind\b/g, 'Minnd');
             s = s.replace(/\bde\b/g, 'deh').replace(/\bDe\b/g, 'Deh');
         }
         return s;
@@ -175,7 +165,14 @@ const Speech = (function () {
         // A shade under natural pace. Beginners lose word boundaries at 1.0.
         utterance.rate = (options && options.rate) || 0.9;
         if (options && typeof options.onEnd === 'function') {
-            utterance.onend = options.onEnd;
+            let ended = false;
+            const finish = () => {
+                if (ended) return;
+                ended = true;
+                options.onEnd();
+            };
+            utterance.onend = finish;
+            utterance.onerror = finish;
         }
         synth.speak(utterance);
         return true;
@@ -200,8 +197,17 @@ const Speech = (function () {
     // it's visually identical; the only difference is what a click does.
     // Unlike button(), this never depends on a TTS voice being installed.
     let currentAudio = null;
+    function stopFile() {
+        if (currentAudio) {
+            try { currentAudio.pause(); } catch {}
+            currentAudio = null;
+        }
+    }
     function playFile(url) {
-        if (currentAudio) currentAudio.pause();
+        if (typeof ParlourTTS !== 'undefined' && typeof ParlourTTS.stop === 'function') {
+            ParlourTTS.stop();
+        }
+        stopFile();
         currentAudio = new Audio(url);
         currentAudio.play().catch(error => console.warn('Speech: failed to play', url, error));
     }
@@ -234,5 +240,5 @@ const Speech = (function () {
 
     init();
 
-    return { speak, button, audioButton, available, sayable };
+    return { speak, button, audioButton, stopFile, available, sayable };
 })();

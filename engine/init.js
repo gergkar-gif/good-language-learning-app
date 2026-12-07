@@ -681,6 +681,15 @@ function _initCapacitorBridge() {
         }
     });
 
+    AppPlugin.addListener('appStateChange', state => {
+        if (state && state.isActive === false) {
+            if (typeof ParlourTTS !== 'undefined' && typeof ParlourTTS.stop === 'function') ParlourTTS.stop();
+            if (typeof Speech !== 'undefined' && typeof Speech.stopFile === 'function') Speech.stopFile();
+            if (typeof SpeechInput !== 'undefined' && typeof SpeechInput.cancelListening === 'function') SpeechInput.cancelListening();
+            if (typeof Sound !== 'undefined' && typeof Sound.suspend === 'function') Sound.suspend();
+        }
+    });
+
     AppPlugin.addListener('appUrlOpen', event => {
         if (!event || !event.url) return;
         try {

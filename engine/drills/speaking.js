@@ -1797,7 +1797,7 @@ const SpeakingDriller = (function () {
                 triggerBtn: triggerBtn || undefined
             });
         } else if (typeof Speech !== 'undefined' && Speech.speak) {
-            Speech.speak(text, lang);
+            Speech.speak(text, { rate: 0.9 });
         }
     }
 

@@ -66,6 +66,7 @@ const ExerciseAudio = (function () {
 
     function score(text, lang) {
         const t = TARGET[family(lang)];
+        if (!t) return { target: 0, english: 0 };
         let target = 0, english = 0;
         tokens(String(text || '').replace(QUOTE, ' ')).forEach(w => {
             if (t.words.has(w) || t.marks.test(w)) target++;

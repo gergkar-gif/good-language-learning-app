@@ -274,6 +274,41 @@ async function runPreloadTests() {
 
     console.log('[PASS] Pitch-preserving slow playback & mid-playback setRate() handoff verified.');
 
+    // Test 4: F3 hardening — aria-busy, audio.onerror invokes onEnded, offline Cloud STT, ExerciseAudio non-ES/HU guard
+    console.log('\n--- Test 4: F3 Audio Hardening (aria-busy, onerror, offline STT, ExerciseAudio guard) ---');
+    let endedOnError = false;
+    const attrs = {};
+    const mockBtn = {
+        classList: { add() {}, remove() {} },
+        setAttribute(k, v) { attrs[k] = v; },
+        removeAttribute(k) { delete attrs[k]; }
+    };
+    await ParlourTTSWithWebAudio.speak({
+        text: 'buenos días',
+        language: 'es',
+        type: 'listening',
+        speed: 0.75,
+        triggerBtn: mockBtn,
+        onEnded: () => { endedOnError = true; }
+    });
+    assert.strictEqual(attrs['aria-busy'], undefined, 'aria-busy should be cleared once playing');
+    createdAudios[0].onerror();
+    assert.strictEqual(endedOnError, true, 'audio.onerror must invoke onEnded so callers do not hang');
+
+    const ExerciseAudio = require('../../engine/exercise-audio.js');
+    assert.strictEqual(ExerciseAudio.looksTarget('bonjour', 'fr'), false, 'ExerciseAudio must not throw on non-ES/HU languages');
+
+    const SpeechInput = require('../../engine/speech-input.js');
+    const origNav = global.navigator;
+    Object.defineProperty(global, 'navigator', { value: { onLine: false }, configurable: true });
+    assert.strictEqual(SpeechInput.isCloudSttAvailable(), false, 'isCloudSttAvailable() must return false when offline');
+    Object.defineProperty(global, 'navigator', { value: { onLine: true }, configurable: true });
+    assert.strictEqual(SpeechInput.isCloudSttAvailable(), true, 'isCloudSttAvailable() must return true when online');
+    if (origNav !== undefined) Object.defineProperty(global, 'navigator', { value: origNav, configurable: true });
+    else delete global.navigator;
+
+    console.log('[PASS] F3 audio hardening assertions verified.');
+
     console.log('\n==========================================================');
     console.log('ALL TTS PRELOAD, CACHE & VOICE TIER TESTS PASSED');
     console.log('==========================================================');

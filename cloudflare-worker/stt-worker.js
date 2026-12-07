@@ -23,6 +23,28 @@ const ALLOWED_ORIGINS = [
 ];
 
 const MAX_AUDIO_BYTES = 5 * 1024 * 1024;
+const IP_WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_IP = 30;
+// shortcut: in-memory per-isolate sliding window resets on worker cold start; upgrade to Durable Object only if abuse warrants
+const ipHits = new Map();
+
+function checkRateLimit(ip, now) {
+    const recent = (ipHits.get(ip) || []).filter(t => t > now - IP_WINDOW_MS);
+    if (recent.length >= MAX_PER_IP) {
+        ipHits.set(ip, recent);
+        return false;
+    }
+    if (ipHits.size > 1000) {
+        for (const [k, list] of ipHits.entries()) {
+            const kept = list.filter(t => t > now - IP_WINDOW_MS);
+            if (kept.length) ipHits.set(k, kept);
+            else ipHits.delete(k);
+        }
+    }
+    recent.push(now);
+    ipHits.set(ip, recent);
+    return true;
+}
 
 function isAllowedOrigin(origin) {
     if (!origin) return false;
@@ -113,8 +135,10 @@ const WHISPER_HALLUCINATION_PATTERNS = [
     /a\s+feliratokat\s+k[ée]sz[íi]tette\b[^.?!]*/gi,
     /k[öo]sz[öo]n[öo]m\s+a\s+figyelmet[^.?!]*/gi,
     /sous-titrage\s+(st'?501|soci[ée]t[ée]\s+radio-canada)\b[^.?!]*/gi,
-    /sous-titres\s+r[ée]alis[ée]s\s+par\b[^.?!]*/gi,
-    /merci\s+d'avoir\s+regard[ée]\b[^.?!]*/gi,
+    /sous-titres\s+(r[ée]alis[ée]s|faits|par)\b[^.?!]*/gi,
+    /merci\s+d['’]avoir\s+regard[ée]\b[^.?!]*/gi,
+    /n['’]h[ée]sitez\s+pas\s+[àa]\s+vous\s+abonner\b[^.?!]*/gi,
+    /visionnage\b[^.?!]*/gi,
     /sottotitoli\s+(creati|a\s+cura\s+di)\b[^.?!]*/gi,
     /grazie\s+per\s+la\s+visione\b[^.?!]*/gi,
     /subtitles\s+by\b[^.?!]*/gi,
@@ -204,6 +228,14 @@ export default {
                 error: 'Workers AI binding (env.AI) not configured in Cloudflare Worker settings.',
                 code: 'BINDING_MISSING'
             }, 500, cors);
+        }
+
+        const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+        if (!checkRateLimit(ip, Date.now())) {
+            return json({
+                error: 'Too many transcription requests. Please wait a few minutes.',
+                code: 'RATE_LIMITED'
+            }, 429, cors);
         }
 
         // Extract language and optional vocabulary prompt parameters

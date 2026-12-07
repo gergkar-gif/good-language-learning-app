@@ -67,8 +67,16 @@ const SpeechInput = (function () {
         } catch (e) {}
     }
 
+    function _getCapacitorSpeechPlugin() {
+        if (typeof window === 'undefined' || !window.Capacitor) return null;
+        if (typeof window.Capacitor.isNativePlatform !== 'function' || !window.Capacitor.isNativePlatform()) return null;
+        const plugin = window.Capacitor.Plugins && window.Capacitor.Plugins.SpeechRecognition;
+        return (plugin && typeof plugin.start === 'function') ? plugin : null;
+    }
+
     function isCloudSttAvailable() {
-        return !!getSttEndpoint() && typeof fetch === 'function';
+        const online = (typeof navigator === 'undefined') || navigator.onLine !== false;
+        return online && !!getSttEndpoint() && typeof fetch === 'function';
     }
 
     function _encodeWav16k(samples, srcRate) {
@@ -222,7 +230,7 @@ const SpeechInput = (function () {
 
     // ---- Browser Support & State ----
     function isRecognitionSupported() {
-        return !!_getRecognitionClass() || (isRecordingSupported() && isCloudSttAvailable());
+        return !!_getRecognitionClass() || !!_getCapacitorSpeechPlugin() || (isRecordingSupported() && isCloudSttAvailable());
     }
 
     function isRecordingSupported() {
@@ -1132,6 +1140,46 @@ const SpeechInput = (function () {
             _currentRecognitionStarter = null;
         }
 
+        const nativePlugin = !RecognitionClass ? _getCapacitorSpeechPlugin() : null;
+        if (nativePlugin && !_isCloudSttSession) {
+            (async () => {
+                try {
+                    if (typeof nativePlugin.requestPermissions === 'function') {
+                        const perm = await nativePlugin.requestPermissions();
+                        if (perm && perm.speechRecognition && perm.speechRecognition !== 'granted') {
+                            _isListening = false;
+                            onError('permission-denied');
+                            return;
+                        }
+                    }
+                    const res = await nativePlugin.start({
+                        language: lang,
+                        maxResults: 1,
+                        partialResults: false,
+                        popup: false
+                    });
+                    if (!_isListening) return;
+                    const matches = res && Array.isArray(res.matches) ? res.matches : [];
+                    const raw = String(matches[0] || '').trim();
+                    const text = (target && raw) ? canonicalizeTranscript(target, raw, lang) : raw;
+                    _bestTranscript = text;
+                    _hasSpoken = !!text;
+                    stopListening();
+                    if (!text) onError('no-speech');
+                } catch (e) {
+                    if (!_isListening) return;
+                    if (isCloudSttAvailable() && isRecordingSupported()) {
+                        _isCloudSttSession = true;
+                        _startRecordingStream(options);
+                        return;
+                    }
+                    _isListening = false;
+                    onError('recognition-failed');
+                }
+            })();
+            return;
+        }
+
         // 1. Primary: Native SpeechRecognition Engine
         if (RecognitionClass && !_isCloudSttSession) {
             _startRecognitionInstance();
@@ -1220,10 +1268,20 @@ const SpeechInput = (function () {
         _bestTranscript = '';
         _cleanupTimers();
         _cleanupRecognition();
+        const nativePlugin = _getCapacitorSpeechPlugin();
+        if (nativePlugin && typeof nativePlugin.stop === 'function') {
+            try { nativePlugin.stop().catch(() => {}); } catch (e) {}
+        }
         _stopTracks();
         if (typeof navigator !== 'undefined' && navigator.audioSession) {
             try { navigator.audioSession.type = 'playback'; } catch (e) {}
         }
+    }
+
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && _isListening) cancelListening();
+        });
     }
 
     // ---- Text Normalization & Fuzzy Token Matching ----
@@ -1284,10 +1342,13 @@ const SpeechInput = (function () {
         /k[öo]sz[öo]n[öo]m\s+a\s+figyelmet[^.?!]*/gi,
         /subtitles\s+by\b[^.?!]*/gi,
         /thank\s+you\s+for\s+watching[^.?!]*/gi,
+        /sous-titrage\s+(st'?501|soci[ée]t[ée]\s+radio-canada)\b[^.?!]*/gi,
         /sous-titres\s+(r[ée]alis[ée]s|faits|par)\b[^.?!]*/gi,
         /merci\s+d['’]avoir\s+regard[ée]\b[^.?!]*/gi,
         /n['’]h[ée]sitez\s+pas\s+[àa]\s+vous\s+abonner\b[^.?!]*/gi,
-        /visionnage\b[^.?!]*/gi
+        /visionnage\b[^.?!]*/gi,
+        /sottotitoli\s+(creati|a\s+cura\s+di)\b[^.?!]*/gi,
+        /grazie\s+per\s+la\s+visione\b[^.?!]*/gi
     ];
 
     function stripWhisperHallucinations(text) {

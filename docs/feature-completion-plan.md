@@ -42,7 +42,7 @@ Approved by the user on **2026-12-07** (tracked in `ROADMAP.md` item **164**).
 |---|---|---|---|---|---|
 | **F1** | P0 | App Shell, Offline PWA, Capacitor Android Bridge & Boot | #157 (Capacitor) | `Complete (2026-12-07)` | `index.html`, `sw.js`, `manifest.webmanifest`, `engine/init.js`, `ui.js`, `content-loader.js`, `theme.js`, `page-header.js`, `scripts/build-mobile.js`, `android/`, `cloudflare-worker/*.js` · `tests/pwa/*` |
 | **F2** | P0 | Auth, Cloud Sync & Bug Reports | #157 (Auth/Links) | `Complete (2026-12-07)` | `engine/sync.js`, `progress.js`, `bugreport.js`, `cloudflare-worker/sync-worker.js`, `bug-report-proxy.js` · `tests/sync/*` |
-| **F3** | P0 | Audio, TTS & Speech Recognition Pipeline | #157 (AudioFocus/STT) | `Not Started` | `engine/tts.js`, `exercise-audio.js`, `sound.js`, `speech.js`, `speech-input.js`, `cloudflare-worker/tts-worker.js`, `stt-worker.js` · `tests/speech/*`, `tests/lessons/*` |
+| **F3** | P0 | Audio, TTS & Speech Recognition Pipeline | #157 (AudioFocus/STT) | `Complete (2026-12-07)` | `engine/tts.js`, `exercise-audio.js`, `sound.js`, `speech.js`, `speech-input.js`, `cloudflare-worker/tts-worker.js`, `stt-worker.js` · `tests/speech/*`, `tests/lessons/*` |
 | **F4** | P0 | Learner Model, Taught Words, Morphology & Lexicon Contracts | Prereq #131, #154 | `Not Started` | `engine/learnerModel.js`, `learnerPath.js`, `taughtWords.js`, `lexicon.js`, `lang.js`, `morphology/spanish.js`, `hungarian.js`, `production-check.js` · `test-lexicon-contracts.js`, `test-lang-guess.js`, `drills/test-learner-signals.js`, `drills/test-skill-reach-gating.js` |
 | **F5** | P1 | Lessons Engine, Curriculum Path & Recycle | — | `Not Started` | `engine/lessons.js`, `curriculum.js`, `recycle.js` · `scripts/walk_lessons.js`, `drills/test-track-isolation.js`, `test-challenge-tier.js`, `test-fill-blank-hints.js`, `test-pedagogical-feedback.js` |
 | **F6** | P1 | Placement Diagnostic & Level Tests | **#160** | `Not Started` | `engine/diagnostic.js`, `leveltest.js`, `content/<lang>/tests/diagnostic-test.json`, `scripts/validate-content.py` · `test-diagnostic*.js`, `test-leveltest-*.js`, `drills/test-diagnostic-test.js` |
@@ -90,3 +90,18 @@ Approved by the user on **2026-12-07** (tracked in `ROADMAP.md` item **164**).
 - **Deferred / External steps (manual):**
   - Paste updated `cloudflare-worker/sync-worker.js` (`2026-12-07b`) and `cloudflare-worker/bug-report-proxy.js` (`2026-12-07a`) into the Cloudflare dashboard, and add `localhost` to the Cloudflare Turnstile widget's allowed hostnames for native Android builds.
   - Populate `.well-known/assetlinks.json` with Play Console App Signing + Upload SHA-256 fingerprints after first `.aab` upload (`docs/google-play-release.md`), and install a native Android Credential Manager plugin once the Android OAuth Client ID is created.
+
+### F3 — Audio, TTS & Speech Recognition Pipeline (Complete 2026-12-07)
+- **Fixes applied:**
+  - `cloudflare-worker/stt-worker.js`: added in-memory per-IP sliding-window rate limit (30 req / 10 min → `429` `RATE_LIMITED`) to protect the 10k neurons/day Workers AI free tier; synced French/Italian `WHISPER_HALLUCINATION_PATTERNS` with `engine/speech-input.js`.
+  - `cloudflare-worker/tts-worker.js`: scoped `Károly` and `mind` → `minnd` phonetic/homograph rewrites to `hu-HU` only; kept `es-latam` sharing `es-ES` R2 cache per user sign-off.
+  - `engine/tts.js`: added FIFO eviction (60 entries) on in-memory `cache`/`bufferCache` and opportunistic IndexedDB pruning (500 entries oldest-first) on `parlour_tts_cache`; added `visibilitychange` stop; cross-stopped `Speech.stopFile()`; invoked `onEnded` on `audio.onerror`; added `aria-busy="true"` during loading.
+  - `engine/speech.js` & `engine/drills/speaking.js`: scoped `Károly`/`mind` rewrites in `sayable()` to `hu`; wired `utterance.onerror` to `onEnd` (single-fire guard); added `Speech.stopFile()` and cross-stopped `ParlourTTS` in `playFile()`; fixed `speaking.js` fallback call `Speech.speak(text, { rate: 0.9 })`.
+  - `engine/exercise-audio.js`: guarded `TARGET[family(lang)]` in `score()` so non-ES/HU languages do not throw `TypeError`.
+  - `engine/speech-input.js` & `engine/init.js`: gated `isCloudSttAvailable()` on `navigator.onLine !== false`; added `visibilitychange` and Capacitor `App.addListener('appStateChange')` audio/mic teardown; added guarded `Capacitor.Plugins.SpeechRecognition` native STT adapter; synced `WHISPER_HALLUCINATION_PATTERNS`.
+  - `styles/components.css`, `index.html`, `sw.js`: disabled infinite `.speak-btn` scale animations under `@media (prefers-reduced-motion: reduce)`; bumped modified assets to `?v=2026-12-07f3` and `CACHE_VERSION` to `v2026-12-07-f3-audio`.
+  - Tests: extended `tests/speech/test-stt-worker.js` (per-IP 429) and `tests/speech/test-tts-preload-cache.js` (`aria-busy`, `onerror` → `onEnded`, offline `isCloudSttAvailable()`, `ExerciseAudio` non-ES/HU guard).
+- **Verified:** All 14 tests pass (`tests/speech/*`, `tests/lessons/test-exercise-audio.js`, `tests/lessons/test-lesson-story-voices.js`, `tests/pwa/test-service-worker-manifest.js`, `tests/pwa/test-worker-hardening.js`, `tests/audit/test-audit-remediations.js`).
+- **Deferred / External steps (manual):**
+  - Paste updated `cloudflare-worker/stt-worker.js` and `cloudflare-worker/tts-worker.js` into the Cloudflare dashboard.
+  - Real Android device smoke test for mic permission (`BridgeWebChromeClient`), backgrounding (`appStateChange`), and optional `@capacitor-community/speech-recognition` install if offline native Android STT is desired.

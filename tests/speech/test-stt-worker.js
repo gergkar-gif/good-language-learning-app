@@ -181,11 +181,32 @@ async function runTests() {
     const hugeAudio = new ArrayBuffer(5 * 1024 * 1024 + 1);
     const hugeReq = createRequest('POST', 'https://parlour-stt.gergkar.workers.dev/transcribe', {
         Origin: 'https://parlour.me.uk',
-        'Content-Type': 'audio/webm'
+        'Content-Type': 'audio/webm',
+        'CF-Connecting-IP': '198.51.100.9'
     }, hugeAudio);
     const hugeRes = await worker.fetch(hugeReq, mockEnv);
     assert.strictEqual(hugeRes.status, 413);
     console.log('✓ Oversized audio (>5 MB) returns 413');
+
+    console.log('10. Testing per-IP rate limiting (429 RATE_LIMITED)...');
+    let rateLimitedStatus = 0;
+    let rateLimitedBody = null;
+    for (let i = 0; i < 31; i++) {
+        const req = createRequest('POST', 'https://parlour-stt.gergkar.workers.dev/transcribe', {
+            Origin: 'https://parlour.me.uk',
+            'Content-Type': 'audio/webm',
+            'CF-Connecting-IP': '203.0.113.42'
+        }, new Uint8Array(128).buffer);
+        const res = await worker.fetch(req, mockEnv);
+        if (res.status === 429) {
+            rateLimitedStatus = res.status;
+            rateLimitedBody = await res.json();
+            break;
+        }
+    }
+    assert.strictEqual(rateLimitedStatus, 429, '31st request from same IP must return 429');
+    assert.strictEqual(rateLimitedBody && rateLimitedBody.code, 'RATE_LIMITED');
+    console.log('✓ Per-IP sliding-window rate limit enforced (429 RATE_LIMITED)');
 
     console.log('\nAll Cloudflare STT Worker tests passed successfully!');
 }
