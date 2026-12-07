@@ -89,13 +89,20 @@ async function fetchContent(path) {
             console.warn('Content missing, using placeholder:', path);
         }
     }
-    // Return a safe placeholder so the lesson doesn't crash
-    return { title: 'Coming soon', sections: [], words: [], lines: [], exercises: [], cards: [] };
+    // Return a safe placeholder so the lesson doesn't crash (_missing tells
+    // loadContent() not to permanently cache an offline/transient failure).
+    return { title: 'Coming soon', sections: [], words: [], lines: [], exercises: [], cards: [], _missing: true };
 }
 
 function loadContent(path) {
     if (!(path in contentCache)) {
-        contentCache[path] = fetchContent(path);
+        contentCache[path] = fetchContent(path).then(res => {
+            if (!res || res._missing) delete contentCache[path];
+            return res;
+        }, err => {
+            delete contentCache[path];
+            throw err;
+        });
     }
     return contentCache[path];
 }
@@ -524,8 +531,11 @@ async function startLesson(lessonId) {
     try {
         const lesson = await loadLesson(lessonId);
         if (!lesson) {
-            if (typeof UI !== 'undefined' && UI.toast) UI.toast('Lesson coming soon!', 'info');
-            else alert('Lesson coming soon!');
+            const msg = (typeof navigator !== 'undefined' && navigator.onLine === false)
+                ? 'You appear to be offline — this lesson is not cached yet.'
+                : 'Lesson coming soon!';
+            if (typeof UI !== 'undefined' && UI.toast) UI.toast(msg, 'info');
+            else alert(msg);
             return;
         }
 
@@ -598,6 +608,9 @@ async function startLesson(lessonId) {
         else alert('Could not load lesson. Please try again.');
     } finally {
         if (typeof UI !== 'undefined') UI.hideLoading();
+        if (typeof document !== 'undefined') {
+            document.querySelectorAll('#learn-content .is-loading').forEach(el => el.classList.remove('is-loading'));
+        }
     }
 }
 
@@ -968,7 +981,7 @@ function generateAnswerDiff(userRaw, acceptableList) {
 }
 
 function feedbackHtml() {
-    return '<p id="step-feedback" class="lsn-feedback"></p><div id="step-listen" class="lsn-listen-again"></div><div id="step-diff" class="lsn-diff" style="display:none;"></div><p id="step-translation" class="lsn-en"></p>';
+    return '<p id="step-feedback" class="lsn-feedback" role="status" aria-live="polite"></p><div id="step-listen" class="lsn-listen-again"></div><div id="step-diff" class="lsn-diff" style="display:none;"></div><p id="step-translation" class="lsn-en"></p>';
 }
 
 // ============================================
@@ -1394,7 +1407,7 @@ const stepRenderers = {
                         <div class="lsn-vocab-row-end">
                             <div class="lsn-en">${esc(word.translation)}</div>
                             ${step.addToDeck ? `
-                                <button class="lsn-vocab-add" data-add-to-deck
+                                <button type="button" class="lsn-vocab-add" data-add-to-deck
                                     data-lemma="${esc(word.lemma)}" data-translation="${esc(word.translation)}" data-pos="${esc(word.pos)}"
                                     aria-label="Add ${esc(word.lemma)} to a deck">+</button>
                             ` : ''}
@@ -1490,7 +1503,7 @@ const stepRenderers = {
             ${multiHint}
             <div class="lsn-options">
                 ${parts.map((option, i) => `
-                    <button class="lsn-option" onclick="lessonSelectOption(this, ${i})"><span class="lsn-key-hint">${i + 1}</span><span class="lsn-option-text">${escMd(option.text)}</span></button>
+                    <button type="button" class="lsn-option" onclick="lessonSelectOption(this, ${i})"><span class="lsn-key-hint">${i + 1}</span><span class="lsn-option-text">${escMd(option.text)}</span></button>
                 `).join('')}
             </div>
             ${feedbackHtml()}
@@ -1531,7 +1544,7 @@ const stepRenderers = {
             <p class="lsn-question">Choose the missing line:${step.hint ? ` <span class="lsn-blank-hint">(${esc(step.hint)})</span>` : ''}${isMulti ? ' <span class="lsn-multi-hint">(more than one answer is acceptable — pick any)</span>' : ''}</p>
             <div class="lsn-options">
                 ${parts.map((option, i) => `
-                    <button class="lsn-option" onclick="lessonSelectOption(this, ${i})"><span class="lsn-key-hint">${i + 1}</span><span class="lsn-option-text">${escMd(option.text)}</span></button>
+                    <button type="button" class="lsn-option" onclick="lessonSelectOption(this, ${i})"><span class="lsn-key-hint">${i + 1}</span><span class="lsn-option-text">${escMd(option.text)}</span></button>
                 `).join('')}
             </div>
             ${feedbackHtml()}
@@ -1557,7 +1570,7 @@ const stepRenderers = {
             </div>
             <div class="lsn-options">
                 ${pick.options.map((option, i) => `
-                    <button class="lsn-option" onclick="lessonSelectOption(this, ${i})"><span class="lsn-key-hint">${i + 1}</span><span class="lsn-option-text">${escMd(option)}</span></button>
+                    <button type="button" class="lsn-option" onclick="lessonSelectOption(this, ${i})"><span class="lsn-key-hint">${i + 1}</span><span class="lsn-option-text">${escMd(option)}</span></button>
                 `).join('')}
             </div>
             ${feedbackHtml()}
@@ -1585,7 +1598,7 @@ const stepRenderers = {
                     ? `<p class="lsn-hint">No audio available right now — you can still answer after 3 tries.</p>` : ''}
             </div>
             <div class="lsn-input-with-mic">
-                <input id="blank-input" class="lsn-input" type="text" placeholder="Type or speak what you hear" autocomplete="off" autocapitalize="off" spellcheck="false">
+                <input id="blank-input" class="lsn-input" type="text" aria-label="Type or speak what you hear" placeholder="Type or speak what you hear" autocomplete="off" autocapitalize="off" spellcheck="false">
                 <button type="button" class="lsn-mic-addon" onclick="lessonInlineVoiceInput('#blank-input', this)" aria-label="Speak to type" title="Speak to type">
                     ${typeof Art !== 'undefined' ? Art.icon('mic') : ''}
                 </button>
@@ -1610,13 +1623,13 @@ const stepRenderers = {
             <div class="lsn-match">
                 <div class="lsn-match-col">
                     ${shuffled(pairs.map((p, i) => ({ text: p[0], i }))).map(item => `
-                        <button class="lsn-option" data-side="left" data-index="${item.i}"
+                        <button type="button" class="lsn-option" data-side="left" data-index="${item.i}"
                             onclick="lessonMatch(this)">${esc(item.text)}</button>
                     `).join('')}
                 </div>
                 <div class="lsn-match-col">
                     ${shuffled(pairs.map((p, i) => ({ text: p[1], i }))).map(item => `
-                        <button class="lsn-option" data-side="right" data-index="${item.i}"
+                        <button type="button" class="lsn-option" data-side="right" data-index="${item.i}"
                             onclick="lessonMatch(this)">${esc(item.text)}</button>
                     `).join('')}
                 </div>
@@ -1642,7 +1655,7 @@ const stepRenderers = {
             <p class="lsn-question">${escMd(step.sentence).replace(/_{2,}/, '<span class="lsn-blank">?</span>'
                 + (step.hint ? ` <span class="lsn-blank-hint">(${esc(step.hint)})</span>` : ''))}</p>
             <div class="lsn-input-with-mic">
-                <input id="blank-input" class="lsn-input" type="text" placeholder="Type or speak the missing word" autocomplete="off" autocapitalize="off" spellcheck="false">
+                <input id="blank-input" class="lsn-input" type="text" aria-label="Type or speak the missing word" placeholder="Type or speak the missing word" autocomplete="off" autocapitalize="off" spellcheck="false">
                 <button type="button" class="lsn-mic-addon" onclick="lessonInlineVoiceInput('#blank-input', this)" aria-label="Speak to type" title="Speak to type">
                     ${typeof Art !== 'undefined' ? Art.icon('mic') : ''}
                 </button>
@@ -1713,7 +1726,7 @@ const stepRenderers = {
             <p class="lsn-question">Tap the sentences in the right order.</p>
             <div class="lsn-options">
                 ${shuffled((step.sentences || []).map((text, i) => ({ text, i }))).map(item => `
-                    <button class="lsn-option" data-index="${item.i}"
+                    <button type="button" class="lsn-option" data-index="${item.i}"
                         onclick="lessonPickOrder(this)">${esc(item.text)}</button>
                 `).join('')}
             </div>
@@ -1757,7 +1770,7 @@ const stepRenderers = {
                     ` : ''}
                 </div>
                 <div class="lsn-composition-wrap" style="margin-bottom:10px;">
-                    <textarea class="lsn-input" data-write-composition="1" style="width:100%; min-height:90px; font-size:1rem; padding:10px; border-radius:var(--radius-sm);" placeholder="Write your response in ${esc(langName)}..." oninput="lessonCheckWriting()"></textarea>
+                    <textarea class="lsn-input" data-write-composition="1" aria-label="Write your response in ${esc(langName)}" style="width:100%; min-height:90px; font-size:1rem; padding:10px; border-radius:var(--radius-sm);" placeholder="Write your response in ${esc(langName)}..." oninput="lessonCheckWriting()"></textarea>
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
                         <span id="lsn-comp-wordcount" style="font-size:0.8rem; color:var(--text-muted);">0/${stepState.minWords} words</span>
                         ${typeof UI !== 'undefined' && UI.diacriticsBarHtml ? UI.diacriticsBarHtml('[data-write-composition]') : ''}
@@ -1785,7 +1798,7 @@ const stepRenderers = {
             ${stepState.lines.map((line, i) => `
                 <div class="lsn-write-row">
                     <div class="lsn-en">${esc(line.prompt)}</div>
-                    <input class="lsn-input" type="text" placeholder="Your sentence"
+                    <input class="lsn-input" type="text" aria-label="${esc(line.prompt || 'Your sentence')}" placeholder="Your sentence"
                         data-write="${i}" oninput="lessonCheckWriting()" autocomplete="off" autocapitalize="off" spellcheck="false">
                     ${line.answer ? `
                         <div class="lsn-model" data-model="${i}">
@@ -1825,7 +1838,7 @@ const stepRenderers = {
             ${step.base_gloss ? `<p class="lsn-hint">${esc(step.base_gloss)}</p>` : ''}
             ${stepState.options.map((opt, i) => `
                 <div class="lsn-write-row">
-                    <button class="lsn-option" data-sub-index="${i}" onclick="lessonRevealSub(${i})">
+                    <button type="button" class="lsn-option" data-sub-index="${i}" onclick="lessonRevealSub(${i})">
                         ${esc(opt.word)}${opt.gloss ? ' <span class="lsn-hint">(' + esc(opt.gloss) + ')</span>' : ''}
                     </button>
                     <div class="lsn-model" id="sub-result-${i}">
@@ -1963,7 +1976,7 @@ const stepRenderers = {
                         </div>
                         <div class="lsn-en">${esc(card.translation)}</div>
                         ${settled ? `<span class="lsn-srs-badge">${settled}</span>` : `
-                            <div class="lsn-srs-toggle" role="group">
+                            <div class="lsn-srs-toggle" role="group" aria-label="Review choice for ${esc(card.lemma)}">
                                 <button type="button" class="lsn-srs-opt is-selected"
                                     data-srs-choice="${i}" data-srs-value="review"
                                     onclick="lessonSetSrsChoice(${i}, 'review')">Review</button>
@@ -2061,7 +2074,7 @@ const stepRenderers = {
                 <details style="font-size:0.85rem; color:var(--text-muted);">
                     <summary style="cursor:pointer; user-select:none;">Or type your response</summary>
                     <div style="margin-top:8px;">
-                        <textarea id="lesson-challenge-input" class="lsn-input" style="width:100%; min-height:60px; font-size:0.95rem; padding:8px; border-radius:var(--radius-sm);" placeholder="Type your response in ${esc(langName)}..." oninput="stepState.checkDisabled = false; updateFooterButton();"></textarea>
+                        <textarea id="lesson-challenge-input" class="lsn-input" aria-label="Type your response in ${esc(langName)}" style="width:100%; min-height:60px; font-size:0.95rem; padding:8px; border-radius:var(--radius-sm);" placeholder="Type your response in ${esc(langName)}..." oninput="stepState.checkDisabled = !this.value.trim() && !stepState.transcript; updateFooterButton();"></textarea>
                     </div>
                 </details>
             </div>
@@ -2130,8 +2143,10 @@ function _wireLessonEnterToCheck() {
         const target = e.target;
         const isTextInput = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
 
-        // 1. Enter key: triggers footer button (Check or Continue)
-        if (e.key === 'Enter') {
+        // 1. Enter key: triggers footer button (Check or Continue).
+        // Inside <textarea>, plain Enter inserts a newline; Ctrl/Cmd+Enter submits.
+        const isTextarea = target && target.tagName === 'TEXTAREA';
+        if (e.key === 'Enter' && (!isTextarea || e.ctrlKey || e.metaKey)) {
             const btn = document.getElementById('lesson-next-btn');
             if (btn && !btn.disabled) {
                 e.preventDefault();
@@ -3089,7 +3104,7 @@ function tileText(index) {
 function buildBankHtml() {
     return (stepState.tiles || []).map(tile => {
         const used = stepState.built.includes(tile.i);
-        return `<button class="lsn-tile${used ? ' used' : ''}"${used ? ' disabled' : ''}
+        return `<button type="button" class="lsn-tile${used ? ' used' : ''}"${used ? ' disabled' : ''}
             onclick="lessonAddTile(${tile.i})">${esc(tile.text)}</button>`;
     }).join('');
 }
@@ -3099,7 +3114,7 @@ function buildTargetHtml() {
         return '<span class="lsn-target-empty" lang="en">Tap the words below.</span>';
     }
     return stepState.built.map((tileIndex, position) => `
-        <button class="lsn-tile" onclick="lessonRemoveTile(${position})">${esc(tileText(tileIndex))}</button>
+        <button type="button" class="lsn-tile" onclick="lessonRemoveTile(${position})">${esc(tileText(tileIndex))}</button>
     `).join('');
 }
 
@@ -3134,15 +3149,19 @@ function revealBuildEnglish() {
 }
 
 function lessonCheckBuild() {
-    if (stepState.solved || !stepState.built.length) return;
+    if (stepState.solved) return;
+    if (!stepState.built.length) {
+        setFeedback(false, 'Tap words to build the sentence first.');
+        return;
+    }
 
     const built = normalise(stepState.built.map(tileText).join(' '));
-    const ok = (stepState.solutions || [stepState.solution])
-        .some(solution => built === normalise(solution.join(' ')));
+    const matchedSol = (stepState.solutions || [stepState.solution])
+        .find(solution => built === normalise(solution.join(' ')));
 
-    if (ok) {
+    if (matchedSol) {
         UI.html('build-target',
-            `<span class="lsn-built is-correct">${esc(stepState.solution.join(' '))}</span>`);
+            `<span class="lsn-built is-correct">${esc(matchedSol.join(' '))}</span>`);
         UI.html('build-bank', '');
         revealBuildEnglish();
         solveStep('✓ Correct!');
@@ -3159,14 +3178,31 @@ function lessonCheckBuild() {
 }
 
 function lessonPickOrder(btn) {
-    if (btn.classList.contains('used') || stepState.solved) return;
+    if (stepState.solved) return;
+    const idx = Number(btn.dataset.index);
+    if (btn.classList.contains('used')) {
+        btn.classList.remove('used');
+        btn.textContent = btn.textContent.replace(/^\d+\.\s/, '');
+        stepState.order = stepState.order.filter(v => v !== idx);
+        // Renumber remaining picked buttons to match the updated order.
+        const allBtns = Array.from(document.querySelectorAll('#lesson-content .lsn-option[data-index]'));
+        stepState.order.forEach((orderIdx, pos) => {
+            const b = allBtns.find(el => Number(el.dataset.index) === orderIdx);
+            if (b) b.textContent = (pos + 1) + '. ' + b.textContent.replace(/^\d+\.\s/, '');
+        });
+        return;
+    }
     btn.classList.add('used');
-    stepState.order.push(Number(btn.dataset.index));
+    stepState.order.push(idx);
     btn.textContent = stepState.order.length + '. ' + btn.textContent;
 }
 
 function lessonCheckOrder() {
     if (stepState.solved) return;
+    if (stepState.order.length < stepState.solution.length) {
+        setFeedback(false, 'Tap all the sentences in order first.');
+        return;
+    }
 
     const ok = stepState.order.length === stepState.solution.length
         && stepState.order.every((v, i) => v === stepState.solution[i]);
@@ -3289,6 +3325,8 @@ async function lessonGetWritingFeedback() {
         : (stepState.sourceStep && (stepState.sourceStep.prompt || stepState.sourceStep.title)) || 'Writing practice';
     const engine = new GraderEngine();
 
+    const reqLesson = currentLesson;
+    const reqStep = currentStepIndex;
     let result;
     try {
         result = await engine.grade(learnerText, {
@@ -3300,10 +3338,12 @@ async function lessonGetWritingFeedback() {
             taskCompletionPrimary: true
         });
     } catch (e) {
+        if (currentLesson !== reqLesson || currentStepIndex !== reqStep) return;
         if (btn) btn.disabled = false;
         resultEl.textContent = 'Could not get feedback right now. Try again.';
         return;
     }
+    if (currentLesson !== reqLesson || currentStepIndex !== reqStep) return;
 
     const score = result.overallScore || 0;
     const tip = _graderOneLineTip(result);
@@ -3731,6 +3771,9 @@ function lessonPlayUserAudio() {
     const url = stepState.userAudioUrl || (typeof SpeechInput !== 'undefined' ? SpeechInput.getRecordedAudioUrl() : null);
     if (!url) return;
 
+    if (typeof ParlourTTS !== 'undefined' && typeof ParlourTTS.stop === 'function') {
+        ParlourTTS.stop();
+    }
     if (typeof Speech !== 'undefined' && typeof window.speechSynthesis !== 'undefined') {
         window.speechSynthesis.cancel();
     }
@@ -3947,6 +3990,10 @@ async function lessonCheckChallenge() {
         let score = 75;
         let tip = '';
 
+        const reqLesson = currentLesson;
+        const reqStep = currentStepIndex;
+        const minWords = tier === 'tier2' ? 6 : 12;
+
         if (typeof GraderEngine !== 'undefined' && (typeof navigator === 'undefined' || navigator.onLine)) {
             try {
                 const engine = new GraderEngine();
@@ -3958,17 +4005,19 @@ async function lessonCheckChallenge() {
                     modality: modality,
                     title: 'Lesson Communicative Challenge'
                 });
+                if (currentLesson !== reqLesson || currentStepIndex !== reqStep) return;
                 score = result.overallScore || 75;
                 tip = _graderOneLineTip(result);
             } catch (e) {
+                if (currentLesson !== reqLesson || currentStepIndex !== reqStep) return;
                 console.warn('GraderEngine challenge error:', e);
                 const words = userText.split(/\s+/).filter(Boolean).length;
                 score = words >= 5 ? 80 : 55;
+                tip = _localChallengeTip(userText, minWords, stepState.cues);
             }
         } else {
             // Local fallback
             const words = userText.split(/\s+/).filter(Boolean).length;
-            const minWords = tier === 'tier2' ? 6 : 12;
             score = words >= minWords ? 85 : Math.round((words / minWords) * 80);
             tip = _localChallengeTip(userText, minWords, stepState.cues);
         }
@@ -4037,6 +4086,8 @@ async function _lessonCheckSpeakingCEFR() {
     const skills = (stepState.sourceStep && stepState.sourceStep.skillIds) || null;
     const engine = new GraderEngine();
 
+    const reqLesson = currentLesson;
+    const reqStep = currentStepIndex;
     let result;
     try {
         result = await engine.grade(transcript, {
@@ -4049,6 +4100,7 @@ async function _lessonCheckSpeakingCEFR() {
             title: 'Lesson speaking practice'
         });
     } catch (e) {
+        if (currentLesson !== reqLesson || currentStepIndex !== reqStep) return;
         // GraderEngine.grade() already falls back gracefully on network
         // failure; this only guards against something else going wrong.
         stepState.checkDisabled = false;
@@ -4056,6 +4108,7 @@ async function _lessonCheckSpeakingCEFR() {
         setFeedback(false, 'Could not grade right now. Try again.');
         return;
     }
+    if (currentLesson !== reqLesson || currentStepIndex !== reqStep) return;
 
     const revealEl = document.getElementById('lesson-sp-reveal');
     if (revealEl) {
@@ -4128,7 +4181,9 @@ function lessonSkipSpeaking() {
         UI.toast('Understood — speaking exercises disabled for 10 minutes', 'info');
     }
     setFeedback(true, 'Speaking snoozed for 10 minutes.');
-    solveStep('Skipped (Speaking snoozed)');
+    // Mark solved directly without solveStep() so skipping doesn't play the
+    // correct chime or inflate lessonStats.correctFirstTry.
+    stepState.solved = true;
     nextLessonStep();
 }
 

@@ -27,7 +27,9 @@ function loadRecycleSchedule() {
 }
 
 function saveRecycleSchedule(schedule) {
-    localStorage.setItem(recycleKey(), JSON.stringify(schedule));
+    try {
+        localStorage.setItem(recycleKey(), JSON.stringify(schedule));
+    } catch (e) { /* quota or private mode */ }
 }
 
 function currentAppOpen() {
@@ -123,8 +125,14 @@ async function collectRecyclePool(lesson) {
     const progress = (typeof getProgress === 'function') ? getProgress() : {};
     const pool = [];
 
-    // Recent completed lessons first: 3 picks don't need scanning 40+ historical lessons
-    const lessons = (levelData.units || []).flatMap(u => u.lessons || []);
+    // Recent completed lessons first: 3 picks don't need scanning 40+ historical lessons.
+    // On multi-track levels, stay within the lesson's own track so Core and Elective
+    // units don't cross-pollinate each other's recycle pools.
+    const units = levelData.units || [];
+    const currentUnit = units.find(u => (u.lessons || []).some(l => l.id === lesson.id));
+    const currentTrack = (levelData.tracks && currentUnit) ? (currentUnit.track || 'core') : null;
+    const scopedUnits = currentTrack ? units.filter(u => (u.track || 'core') === currentTrack) : units;
+    const lessons = scopedUnits.flatMap(u => u.lessons || []);
     const index = lessons.findIndex(l => l.id === lesson.id);
     if (index > 0) {
         const completedCurrent = lessons.slice(0, index).filter(l => progress[l.id]);
@@ -135,7 +143,12 @@ async function collectRecyclePool(lesson) {
     const prevLevelKey = RECYCLE_LEVEL_ORDER[RECYCLE_LEVEL_ORDER.indexOf(levelKey) - 1];
     const prevLevelData = prevLevelKey && data.levels[prevLevelKey];
     if (prevLevelData && pool.length < 15) {
-        const prevLessons = (prevLevelData.units || []).flatMap(u => u.lessons || []);
+        const prevUnits = prevLevelData.units || [];
+        const prevTrack = prevLevelData.tracks
+            ? (currentTrack && prevLevelData.tracks.some(t => t.id === currentTrack) ? currentTrack : 'core')
+            : null;
+        const scopedPrevUnits = prevTrack ? prevUnits.filter(u => (u.track || 'core') === prevTrack) : prevUnits;
+        const prevLessons = scopedPrevUnits.flatMap(u => u.lessons || []);
         const completedPrev = prevLessons.filter(l => progress[l.id]);
         // Top up with up to 5 most recent completed lessons from previous level if needed
         await addRecycleExercises(pool, completedPrev.slice(-5));
@@ -160,9 +173,22 @@ async function collectRecyclePool(lesson) {
 // means concurrent callers for the same id all await one real fetch
 // instead of each seeing an empty cache and firing its own.
 const _lessonJsonCache = {};
+if (typeof document !== 'undefined') {
+    document.addEventListener('language-changed', () => {
+        for (const key of Object.keys(_lessonJsonCache)) {
+            delete _lessonJsonCache[key];
+        }
+    });
+}
 function _loadLessonCached(lessonId) {
     if (!(lessonId in _lessonJsonCache)) {
-        _lessonJsonCache[lessonId] = loadLesson(lessonId);
+        _lessonJsonCache[lessonId] = Promise.resolve(loadLesson(lessonId)).then(res => {
+            if (!res) delete _lessonJsonCache[lessonId];
+            return res;
+        }, () => {
+            delete _lessonJsonCache[lessonId];
+            return null;
+        });
     }
     return _lessonJsonCache[lessonId];
 }
@@ -187,10 +213,13 @@ async function addRecycleExercises(pool, lessonEntries) {
     // fresh page load) means every one of these is a real network fetch,
     // and there can be hundreds by the time a course is mostly complete —
     // fire them all at once rather than one at a time.
-    const files = await Promise.all(exerciseGroupSections.map(section => loadContent(section.ref)));
+    const files = await Promise.all(exerciseGroupSections.map(section =>
+        Promise.resolve(loadContent(section.ref)).catch(() => null)
+    ));
 
     exerciseGroupSections.forEach((section, i) => {
         const file = files[i];
+        if (!file) return;
         const byId = {};
         (file.exercises || []).forEach(ex => { byId[ex.id] = ex; });
 

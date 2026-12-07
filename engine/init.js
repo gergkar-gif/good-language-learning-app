@@ -205,6 +205,16 @@ function _handleAppBack() {
         }
     }
 
+    const learnTab = document.getElementById('learn');
+    if (_isElementVisible(learnTab)) {
+        const learnRoot = document.getElementById('learn-content');
+        const learnBack = learnRoot ? learnRoot.querySelector('.level-back') : null;
+        if (learnBack && typeof learnBack.click === 'function') {
+            learnBack.click();
+            return true;
+        }
+    }
+
     const activeTab = document.querySelector('.tab:not(.hidden)');
     if (activeTab && activeTab.id && activeTab.id !== 'home') {
         showTab('home', null, { fromPopstate: true });

@@ -340,7 +340,7 @@
 
                     <div class="lesson-header-actions">
                         <button id="lesson-voice-btn" class="lesson-sound-btn" type="button" aria-label="Spoken answers"></button>
-                        <button id="lesson-sound-btn" class="lesson-sound-btn" aria-label="Sound effects"></button>
+                        <button id="lesson-sound-btn" class="lesson-sound-btn" type="button" aria-label="Sound effects"></button>
                     </div>
 
                 </div>
@@ -348,8 +348,8 @@
                 <div id="lesson-content"></div>
 
                 <div class="lesson-footer">
-                    <button class="btn-back" id="lesson-back-btn" onclick="prevLessonStep()">&larr; Back</button>
-                    <button class="btn-primary" id="lesson-next-btn">Continue &rarr;</button>
+                    <button type="button" class="btn-back" id="lesson-back-btn" onclick="prevLessonStep()">&larr; Back</button>
+                    <button type="button" class="btn-primary" id="lesson-next-btn">Continue &rarr;</button>
                 </div>
 
             </div>
@@ -497,10 +497,10 @@
 
 <!-- Engine: lessons, progress, curriculum -->
 <script src="engine/exercise-audio.js?v=2026-12-07f3"></script>
-<script src="engine/lessons.js?v=2026-12-07f4"></script>
+<script src="engine/lessons.js?v=2026-12-07f5"></script>
 <script src="engine/progress.js?v=2026-12-04known"></script>
 <script src="engine/learnerPath.js?v=2026-12-07f4"></script>
-<script src="engine/recycle.js?v=2026-09-28trouble"></script>
+<script src="engine/recycle.js?v=2026-12-07f5"></script>
 <script src="engine/leveltest.js?v=2026-12-03audit"></script>
 <script src="engine/diagnostic.js?v=2026-12-03-quit"></script>
 <script src="engine/learnerModel.js?v=2026-12-07f4"></script>
@@ -521,7 +521,7 @@
      VocabularyDriller, Decks, LevelTest, all loaded above -->
 <script src="engine/studyPlanRunner.js?v=2026-09-25sig2"></script>
 
-<script src="engine/curriculum.js?v=2026-11-26onboarding"></script>
+<script src="engine/curriculum.js?v=2026-12-07f5"></script>
 
 <!-- Engine: library (depends on Reader, Decks, Lexicon) -->
 <script src="engine/library.js?v=2026-11-26onboarding"></script>
@@ -539,7 +539,7 @@
 <script src="engine/social.js?v=2026-11-26social"></script>
 
 <!-- Engine: bootstrap (loads last) -->
-<script src="engine/init.js?v=2026-12-07f3"></script>
+<script src="engine/init.js?v=2026-12-07f5"></script>
 
 <!-- Engine: bug report (independent floating overlay, loads anywhere after Art) -->
 <script src="engine/bugreport.js?v=2026-12-07f2"></script>

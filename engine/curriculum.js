@@ -77,7 +77,8 @@ async function _loadScenariosIndex() {
             ? Lang.content('conversation-scenarios.json')
             : `content/${lang}/conversation-scenarios.json`;
         const res = await fetch(path);
-        const data = res.ok ? await res.json() : null;
+        if (!res.ok) return [];
+        const data = await res.json();
         _scenariosIndex = (data && data.scenarios) ? data.scenarios : [];
         _scenariosIndexLang = lang;
     } catch (e) {
@@ -193,21 +194,23 @@ function dropHiddenTracks(data) {
 async function loadCurriculumData() {
     try {
         const res = await fetch(Lang.content('curriculum/curriculum.json'));
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (!res.ok) {
+            const err = new Error('HTTP ' + res.status);
+            err.status = res.status;
+            throw err;
+        }
         return dropHiddenTracks(await res.json());
     } catch (error) {
-        if (Lang.code() === Lang.defaultCode()) throw error;
-
-        // By the time this runs, other modules have already read the wrong
-        // course — the reader has failed to load its manifest, the SRS deck
-        // has been read from an empty key. Re-fetching the curriculum alone
-        // would leave those stale for the rest of the session, so start over
-        // with the corrected language. This can only happen once: after the
-        // reload the language is the default, and this branch is not reached.
-        console.warn(`No ${Lang.name()} course content yet — restarting on the default course.`, error);
-        Lang.set(Lang.defaultCode());
-        location.reload();
-        return new Promise(() => {});   // halt startup; the reload takes over
+        // Only fall back to the default course when the chosen course genuinely
+        // has no curriculum file (404). Offline / network errors must never wipe
+        // the user's chosen language back to Spanish.
+        if (error && error.status === 404 && Lang.code() !== Lang.defaultCode()) {
+            console.warn(`No ${Lang.name()} course content yet — restarting on the default course.`, error);
+            Lang.set(Lang.defaultCode());
+            location.reload();
+            return new Promise(() => {});   // halt startup; the reload takes over
+        }
+        throw error;
     }
 }
 
@@ -345,7 +348,7 @@ function levelListHtml() {
         // list of levels, so the code is what identifies one. No ordinal
         // number: LEVEL_ORDER's position was never meaningful to a learner.
         return `
-            <button class="level-card${complete ? ' is-complete' : ''}" data-open-level="${level}" data-level="${level}">
+            <button type="button" class="level-card${complete ? ' is-complete' : ''}" data-open-level="${level}" data-level="${level}">
                 ${mark}
                 <span class="level-card-body">
                     <span class="level-card-code">${level}</span>
@@ -366,11 +369,11 @@ function levelListHtml() {
     // No heading here — the page header already says "Lessons".
     return `
         <div class="curriculum-top-actions">
-            <button class="ud-grammar-guide-row" data-open-global-grammar-guide="1">
+            <button type="button" class="ud-grammar-guide-row" data-open-global-grammar-guide="1">
                 <span class="ud-grammar-guide-title">Search Grammar Guide</span>
                 <span class="ud-grammar-guide-arrow" aria-hidden="true">→</span>
             </button>
-            <button class="ud-grammar-guide-row ud-diagnostic-row" data-open-diagnostic="1">
+            <button type="button" class="ud-grammar-guide-row ud-diagnostic-row" data-open-diagnostic="1">
                 <span class="ud-grammar-guide-title">Take Placement Diagnostic</span>
                 <span class="ud-grammar-guide-arrow" aria-hidden="true">→</span>
             </button>
@@ -494,7 +497,7 @@ function unitPathHtml(level, units, progress) {
         // the edge — and it alternates on its own, because the wave does.
         const side = points[i].sx < 0 ? 'right' : 'left';
         return `
-            <button class="unit-path-node is-${status} is-${side}"
+            <button type="button" class="unit-path-node is-${status} is-${side}"
                     style="--sx:${points[i].sx}; --y:${points[i].y}px"
                     data-open-unit="${UI.escape(unit.id)}">
                 ${unitMarkHtml(unit, status, 'unit-path-art')}
@@ -604,7 +607,7 @@ function dualTrackPathHtml(level, data, units, progress) {
         const status = stats.percent === 100 ? 'done' : i === currentRow ? 'current' : 'upcoming';
         const side = r.sx < 0 ? 'left' : 'right';
         return `
-            <button class="dtp-node is-t${r.ti} is-${status} is-${side}"
+            <button type="button" class="dtp-node is-t${r.ti} is-${status} is-${side}"
                     style="--sx:${r.sx}; --y:${r.y}px"
                     data-open-unit="${UI.escape(r.unit.id)}">
                 ${unitMarkHtml(r.unit, status, 'dtp-art')}
@@ -681,7 +684,7 @@ function unitListHtml(level) {
             : (level === 'A1' || level === 'A2'));
     const result = (typeof LevelTest !== 'undefined') ? LevelTest.resultFor(level) : null;
     const testRow = hasTest ? `
-        <button class="level-test-row${result && result.passed ? ' is-passed' : ''}"
+        <button type="button" class="level-test-row${result && result.passed ? ' is-passed' : ''}"
                 data-open-test="${level}">
             <span class="level-test-title">${level} level test</span>
             <span class="level-test-meta">${
@@ -698,7 +701,7 @@ function unitListHtml(level) {
     `;
 
     const searchRowHtml = `
-        <button class="ud-grammar-guide-row" data-open-global-grammar-guide="1">
+        <button type="button" class="ud-grammar-guide-row" data-open-global-grammar-guide="1">
             <span class="ud-grammar-guide-title">Search Grammar Guide</span>
             <span class="ud-grammar-guide-arrow" aria-hidden="true">→</span>
         </button>
@@ -706,7 +709,7 @@ function unitListHtml(level) {
 
     return `
         <div class="unit-list-view" data-level="${level}">
-            <button class="level-back" data-close-level="1">← All levels</button>
+            <button type="button" class="level-back" data-close-level="1">← All levels</button>
             ${headHtml}
             ${searchRowHtml}
             ${units.length
@@ -738,7 +741,7 @@ function lessonRowsHtml(lessons, progress, unitLabel, level) {
 
         return `
             <li>
-                <button class="ud-lesson is-${state}" data-start-lesson="${UI.escape(lesson.id)}">
+                <button type="button" class="ud-lesson is-${state}" data-start-lesson="${UI.escape(lesson.id)}">
                     <span class="ud-lesson-node" aria-hidden="true"></span>
                     <span class="ud-lesson-num">${UI.escape(num)}</span>
                     <span class="ud-lesson-title">${UI.escape(lesson.title)}</span>
@@ -770,7 +773,7 @@ function unitDetailHtml(level, unitId) {
 
     return `
         <div class="level-detail" data-level="${level}" data-unit="${UI.escape(unit.id)}">
-            <button class="level-back" data-close-unit="1">← ${UI.escape(data.title || level)}</button>
+            <button type="button" class="level-back" data-close-unit="1">← ${UI.escape(data.title || level)}</button>
 
             <header class="ud-head">
                 ${unitMarkHtml(unit, stats.percent === 100 ? 'done' : 'current', 'ud-mark')}
@@ -780,20 +783,20 @@ function unitDetailHtml(level, unitId) {
                 <span class="ud-count">${stats.total} ${stats.total === 1 ? 'lesson' : 'lessons'}</span>
             </header>
 
-            <button class="ud-grammar-guide-row" data-open-grammar-guide="${UI.escape(unit.id)}">
+            <button type="button" class="ud-grammar-guide-row" data-open-grammar-guide="${UI.escape(unit.id)}">
                 ${(typeof Art !== 'undefined') ? Art.icon('grammar') : ''}
                 <span class="ud-grammar-guide-title">Grammar Guide</span>
                 <span class="ud-grammar-guide-arrow" aria-hidden="true">→</span>
             </button>
 
-            <button class="ud-grammar-guide-row" data-open-word-bank="${UI.escape(unit.id)}">
+            <button type="button" class="ud-grammar-guide-row" data-open-word-bank="${UI.escape(unit.id)}">
                 ${(typeof Art !== 'undefined') ? Art.icon('wordBank') : ''}
                 <span class="ud-grammar-guide-title">Word Bank</span>
                 <span class="ud-grammar-guide-arrow" aria-hidden="true">→</span>
             </button>
 
             ${scenario ? `
-            <button class="ud-grammar-guide-row ud-scenario-row" data-open-unit-scenario="${UI.escape(scenario.id)}">
+            <button type="button" class="ud-grammar-guide-row ud-scenario-row" data-open-unit-scenario="${UI.escape(scenario.id)}">
                 ${(typeof Art !== 'undefined') ? Art.icon('speaking') : ''}
                 <span class="ud-grammar-guide-title">Oral Roleplay: ${UI.escape(scenario.title)}</span>
                 <span class="ud-grammar-guide-arrow" aria-hidden="true">→</span>
@@ -826,7 +829,8 @@ async function collectUnitGrammarTopics(unit) {
             : null;
         for (const section of lesson.sections || []) {
             if (section.type !== 'grammar' || !section.ref) continue;
-            const grammar = await loadContent(section.ref);
+            const grammar = await loadContent(section.ref).catch(() => null);
+            if (!grammar) continue;
             topics.push({
                 title: grammar.title || section.title || 'Grammar',
                 parts: grammar.sections || [],
@@ -857,7 +861,7 @@ async function grammarGuideHtml(level, unitId) {
             <div class="gg-topic-body">
                 <div class="gg-topic-header">
                     <h4 class="gg-topic-title">${UI.escape(topic.title)}</h4>
-                    ${topic.skill ? `<button class="gg-drill-btn" data-drill-skill="${UI.escape(topic.skill)}" title="Practice in Workshop">Drill →</button>` : ''}
+                    ${topic.skill ? `<button type="button" class="gg-drill-btn" data-drill-skill="${UI.escape(topic.skill)}" title="Practice in Workshop">Drill →</button>` : ''}
                 </div>
                 ${stepRenderers.grammar({ title: topic.title, parts: topic.parts })}
             </div>
@@ -866,7 +870,7 @@ async function grammarGuideHtml(level, unitId) {
 
     return `
         <div class="grammar-guide" data-level="${level}" data-unit="${UI.escape(unit.id)}">
-            <button class="level-back" data-close-grammar-guide="1">← ${UI.escape(unit.title)}</button>
+            <button type="button" class="level-back" data-close-grammar-guide="1">← ${UI.escape(unit.title)}</button>
 
             <header class="ud-head">
                 <h2 class="ud-title">Grammar Guide</h2>
@@ -890,8 +894,14 @@ async function grammarGuideHtml(level, unitId) {
 // and took over a minute cold. One prebuilt file, one fetch.
 async function buildGlobalGrammarIndex() {
     if (_globalGrammarIndex) return _globalGrammarIndex;
-    _globalGrammarIndex = await Content.json(Lang.content('indexes/grammar-guide-index.json'));
-    return _globalGrammarIndex;
+    try {
+        const data = await Content.json(Lang.content('indexes/grammar-guide-index.json'));
+        if (Array.isArray(data)) {
+            _globalGrammarIndex = data;
+            return _globalGrammarIndex;
+        }
+    } catch (e) { /* offline or missing index — do not cache failure */ }
+    return [];
 }
 
 // A search box over the whole course's grammar rather than one unit's —
@@ -906,7 +916,7 @@ async function globalGrammarGuideHtml() {
     const rows = topics.map((topic, i) => `
         <li class="gg-search-row" data-gg-search-title="${UI.escape(topic.title)}"
             data-gg-search-keywords="${UI.escape(topic.keywords || '')}">
-            <button class="gg-search-result" data-goto-grammar-topic="${i}">
+            <button type="button" class="gg-search-result" data-goto-grammar-topic="${i}">
                 <span class="gg-search-level">${topic.level}</span>
                 <span class="gg-search-title">${UI.escape(topic.title)}</span>
                 <span class="gg-search-unit">${UI.escape(topic.unitTitle)}</span>
@@ -916,7 +926,7 @@ async function globalGrammarGuideHtml() {
 
     return `
         <div class="grammar-guide gg-search" data-global="1">
-            <button class="level-back" data-close-global-grammar-guide="1">← Lessons</button>
+            <button type="button" class="level-back" data-close-global-grammar-guide="1">← Lessons</button>
 
             <header class="ud-head">
                 <h2 class="ud-title">Search Grammar Guide</h2>
@@ -924,10 +934,12 @@ async function globalGrammarGuideHtml() {
             </header>
 
             <input type="text" class="gg-search-input" id="gg-search-input"
-                placeholder="Search grammar in ${Lang.name()} or English…" autocomplete="off">
+                aria-label="Search grammar in ${UI.escape(Lang.name())} or English"
+                placeholder="Search grammar in ${UI.escape(Lang.name())} or English…" autocomplete="off">
 
             ${topics.length
-                ? `<ul class="gg-search-results" id="gg-search-results">${rows}</ul>`
+                ? `<ul class="gg-search-results" id="gg-search-results">${rows}</ul>
+                   <p class="text-muted level-empty hidden" id="gg-search-empty" role="status">No matching grammar topics.</p>`
                 : '<p class="text-muted level-empty">No grammar topics found.</p>'}
         </div>
     `;
@@ -945,7 +957,8 @@ async function collectUnitVocabTopics(unit) {
         if (!lesson) continue;
         for (const section of lesson.sections || []) {
             if (section.type !== 'vocabulary' || !section.ref) continue;
-            const vocab = await loadContent(section.ref);
+            const vocab = await loadContent(section.ref).catch(() => null);
+            if (!vocab) continue;
             const words = (vocab.words || []).filter(w => w && w.lemma && !seen[w.lemma]);
             if (!words.length) continue;
             words.forEach(w => { seen[w.lemma] = true; });
@@ -986,7 +999,7 @@ async function wordBankHtml(level, unitId) {
 
     return `
         <div class="word-bank" data-level="${level}" data-unit="${UI.escape(unit.id)}">
-            <button class="level-back" data-close-word-bank="1">← ${UI.escape(unit.title)}</button>
+            <button type="button" class="level-back" data-close-word-bank="1">← ${UI.escape(unit.title)}</button>
 
             <header class="ud-head">
                 <h2 class="ud-title">Word Bank</h2>
@@ -1075,7 +1088,7 @@ function attachCurriculumEvents(root) {
             // A unit that is still one lesson has nothing to browse — go
             // straight to the lesson rather than a detail screen with one row.
             if (unit && unit.lessons && unit.lessons.length === 1) {
-                open.classList.add('is-loading');
+                openUnitBtn.classList.add('is-loading');
                 startLesson(unit.lessons[0].id);
                 return;
             }
@@ -1210,6 +1223,8 @@ function attachCurriculumEvents(root) {
         [titleHits, keywordHits, misses].forEach(group => group.sort(courseOrder).forEach(row => list.appendChild(row)));
         titleHits.concat(keywordHits).forEach(row => row.classList.remove('hidden'));
         misses.forEach(row => row.classList.add('hidden'));
+        const emptyEl = root.querySelector('#gg-search-empty');
+        if (emptyEl) emptyEl.classList.toggle('hidden', (titleHits.length + keywordHits.length) > 0);
     });
 }
 
@@ -1219,6 +1234,8 @@ document.addEventListener('language-changed', () => {
     openUnit = null;
     openGrammarGuideUnit = null;
     openWordBankUnit = null;
+    openGlobalGrammarGuide = false;
+    openCulturalExam = false;
     _globalGrammarIndex = null;
     _scenariosIndex = null;
     _scenariosIndexLang = null;
