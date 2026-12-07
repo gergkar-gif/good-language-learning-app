@@ -648,16 +648,21 @@ const SkillMap = (function () {
         const levelsHtml = `
             <div class="sm-levels" role="group" aria-label="Filter by CEFR level">
                 <button type="button" class="sm-level-card${_levelFilter === 'All' ? ' is-active' : ''}" data-sm-level="All">
-                    <span class="sm-lvl-code">All</span>
-                    <span class="sm-lvl-pct">${sum.overall.scorePct}%</span>
+                    <span class="sm-lvl-head">
+                        <span class="sm-lvl-code">All</span>
+                        <span class="sm-lvl-pct">${sum.overall.scorePct}%</span>
+                    </span>
                     <span class="sm-lvl-sub">${sum.overall.strong}/${sum.overall.total} strong</span>
+                    <span class="jr-track"><span class="jr-fill" style="width:${sum.overall.scorePct}%"></span></span>
                 </button>
                 ${sum.levels.map(lvl => {
                     const st = sum.byLevel[lvl];
                     return `
                         <button type="button" class="sm-level-card${_levelFilter === lvl ? ' is-active' : ''}" data-sm-level="${esc(lvl)}">
-                            <span class="sm-lvl-code">${esc(lvl)}</span>
-                            <span class="sm-lvl-pct">${st.scorePct}%</span>
+                            <span class="sm-lvl-head">
+                                <span class="sm-lvl-code">${esc(lvl)}</span>
+                                <span class="sm-lvl-pct">${st.scorePct}%</span>
+                            </span>
                             <span class="sm-lvl-sub">${st.strong}/${st.total}</span>
                             <span class="jr-track"><span class="jr-fill" style="width:${st.scorePct}%"></span></span>
                         </button>

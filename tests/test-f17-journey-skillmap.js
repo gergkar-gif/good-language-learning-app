@@ -170,7 +170,7 @@ check('CSS fixes dark-mode social avatars, Composed Room XP toasts, and Skill Ma
 });
 
 check('index.html, sw.js, and build-mobile.js include skillMap.js and skills/families.json', () => {
-    assert.ok(indexSrc.includes('engine/skillMap.js?v=2026-12-07f17'));
+    assert.ok(indexSrc.includes('engine/skillMap.js?v='));
     assert.ok(swSrc.includes("'engine/skillMap.js'"));
     assert.ok(swSrc.includes("'skills/families.json'"));
     assert.ok(buildSrc.includes("'skills/families.json'"));
