@@ -123,7 +123,24 @@ precacheAssets.forEach(relPath => {
 });
 
 assert.strictEqual(missingOnDisk.length, 0, `Missing precached assets on disk: ${missingOnDisk.join(', ')}`);
-console.log(`[PASS] All ${precacheAssets.length} precached app shell and curriculum assets verified on disk.`);
+
+// Every local <script src> and <link href> in index.html must be precached in sw.js
+const indexLocalAssets = [...indexHtml.matchAll(/<(?:script|link)\b[^>]*(?:src|href)="([^"]+)"/g)]
+    .map(m => m[1].split('?')[0])
+    .filter(s => !s.startsWith('http') && !s.startsWith('privacy') && !s.startsWith('#'));
+const precacheSet = new Set(precacheAssets);
+const missingFromPrecache = indexLocalAssets.filter(a => !precacheSet.has(a));
+assert.strictEqual(
+    missingFromPrecache.length,
+    0,
+    `Assets loaded by index.html but missing from sw.js PRECACHE_ASSETS: ${missingFromPrecache.join(', ')}`
+);
+
+// Mobile bundle script must copy imports/verbs alongside engine/styles/assets/content
+const buildMobileContent = fs.readFileSync(path.join(rootDir, 'scripts/build-mobile.js'), 'utf8');
+assert(buildMobileContent.includes('imports/verbs'), 'scripts/build-mobile.js must include imports/verbs');
+
+console.log(`[PASS] All ${precacheAssets.length} precached app shell and curriculum assets verified on disk & synced with index.html.`);
 
 console.log('\n--- Test 5: Service Worker Routing & Offline Behavior ---');
 // Verify fetch handler bypasses external sync worker
@@ -175,6 +192,8 @@ const initPath = path.join(rootDir, 'engine/init.js');
 const initContent = fs.readFileSync(initPath, 'utf8');
 
 assert(initContent.includes('_initServiceWorker'), 'engine/init.js must define _initServiceWorker');
+assert(initContent.includes('_initOnlineStatus'), 'engine/init.js must define _initOnlineStatus outside _initServiceWorker');
+assert(initContent.includes('_initCapacitorBridge'), 'engine/init.js must define _initCapacitorBridge for native backButton and appUrlOpen');
 assert(/navigator\.serviceWorker\.register\(['"]\.\/sw\.js['"]/.test(initContent), 'engine/init.js must register ./sw.js');
 assert(initContent.includes('offline-indicator'), 'engine/init.js must manage offline-indicator');
 assert(initContent.includes('is-offline'), 'engine/init.js must toggle is-offline class');

@@ -43,7 +43,7 @@ const NOT_FOUND_TTL = 7 * 24 * 3600;   // an "unsure" answer is retried after a 
 function isAllowedOrigin(origin) {
     if (!origin) return false;
     if (ALLOWED_ORIGINS.includes(origin)) return true;
-    return /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+    return /^(https?|capacitor):\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
 }
 
 function corsHeaders(origin) {

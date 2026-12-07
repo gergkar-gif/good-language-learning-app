@@ -1,0 +1,78 @@
+# Parlour Feature-by-Feature Audit & Completion Plan (Spanish & Hungarian)
+
+Approved by the user on **2026-12-07** (tracked in `ROADMAP.md` item **164**).
+
+## Locked Scope & Constraints
+
+- **Courses:** `es-es`, `es-latam`, and `hu` (all three audited for parity; Workshop-only languages `cs/fr/it/pl/sk` untouched except where shared engine code changes).
+- **Platforms:** **Web PWA** (desktop + mobile viewport) **and Capacitor Android** (`android/`, `scripts/build-mobile.js`, Worker CORS/auth/audio bridges).
+- **Content boundary:** **A1–C1 lessons remain frozen** (engine/wiring bugs only). **Non-lesson content is in scope**: DELE C1 & ECL C1 exams, Workshop drill pools, speaking/writing scenarios, dictionaries, songs/videos.
+- **Net-new scope:** Existing features + core `ROADMAP.md` items: **#104** (DELE/ECL C1), **#131** (Skill Map), **#154** (Practice offers), **#160** (Diagnostic/test fixes), **#161** (Onboarding notes). No unscoped Ideas unless needed to fix a glaring gap.
+- **Budget:** **£0/month** on free tiers (Chirp 3: HD 1M chars/mo, Cloudflare Workers free tier, offline fallbacks).
+- **Accessibility:** Automated WCAG 2.2 AA (`a11y_audit.js`, `a11y_audit_screens.js`), keyboard navigation, and `lang` tags enforced per feature; **one real screen-reader pass (NVDA + TalkBack)** at F18.
+- **Execution loop:** Dependency-ordered vertical slices:
+  1. **Audit (read-only):** Inspect engine JS, CSS, Worker, non-lesson JSON, existing tests; run tests + headless browser check across desktop & mobile viewports.
+  2. **Gap Report (user checkpoint):** Present a blunt, ranked defect & gap list across the 6 rubric axes + exact proposed fixes. Wait for user sign-off.
+  3. **Implement & Verify:** Apply fixes, bump `?v=` and `sw.js` `CACHE_VERSION` when assets change, run targeted + regression tests.
+  4. **Record & Close:** Update this file's status table + handover notes, update `ROADMAP.md` (`State:` / `Next:`), archive any finished Roadmap items in `ACHIEVED.md`, and output a 1-line starter prompt for the next fresh chat.
+
+## Standard 6-Axis Audit Rubric ("Definition of Complete")
+
+1. **Top-of-the-Market UX & Pedagogy:** Zero dead ends, clear error feedback, smooth mobile ergonomics, competitive with focused category leaders (Kwiziq / LingQ / Anki / official DELE & ECL specs) within Parlour's calm, non-gamified stance.
+2. **Course Parity (`es-es`, `es-latam`, `hu`):** Zero `vosotros` leaks in `es-latam`, accurate regional vocabulary, full Hungarian morphology/vowel harmony/diacritic support, balanced non-lesson content depth.
+3. **Offline & Free-Tier Resilience (£0/mo):** Works offline or degrades gracefully with explicit UI; respects Chirp 3: HD & Worker free-tier quotas; zero console errors; state survives reload & sync.
+4. **Web PWA + Capacitor Android Parity:** Responsive 360px–1440px layouts, `interactive-widget=resizes-content` keyboard handling, `Capacitor.isNativePlatform()` paths (CORS `https://localhost`, AudioFocus, native STT/auth, safe areas).
+5. **Design & Accessibility:** Strictly follows `DESIGN.md` (Composed Room: white cards, no shadows/hover lifts, 2px `--radius-sm`, bottom sheets, semantic tokens, light + dark themes) and automated WCAG 2.2 AA (`axe`, keyboard focus, `lang` attributes).
+6. **Tests & Contracts:** Automated unit/integration/browser tests pass; new non-trivial logic gets a focused test; content validators pass.
+
+## Cross-Chat Handover Protocol
+
+- **Starting a fresh chat for F*N*:** Read `docs/feature-completion-plan.md`, `ROADMAP.md`, and check `git status -s` / `git log -n 5 --oneline`.
+- **Ending a chat for F*N*:**
+  1. Verify all tests/validators on disk.
+  2. Update the Status Table & Handover Log below.
+  3. Update `ROADMAP.md` item 164 (`State:` / `Next:`) and move any finished Roadmap items to `ACHIEVED.md`.
+  4. Give the user a 1-line copy-paste prompt to start F*N+1* in a fresh chat.
+
+---
+
+## Feature Status Table (F1–F18)
+
+| ID | Phase | Feature | Roadmap Tie-ins | Status | Key Files & Automated Checks |
+|---|---|---|---|---|---|
+| **F1** | P0 | App Shell, Offline PWA, Capacitor Android Bridge & Boot | #157 (Capacitor) | `Complete (2026-12-07)` | `index.html`, `sw.js`, `manifest.webmanifest`, `engine/init.js`, `ui.js`, `content-loader.js`, `theme.js`, `page-header.js`, `scripts/build-mobile.js`, `android/`, `cloudflare-worker/*.js` · `tests/pwa/*` |
+| **F2** | P0 | Auth, Cloud Sync & Bug Reports | #157 (Auth/Links) | `Not Started` | `engine/sync.js`, `progress.js`, `bugreport.js`, `cloudflare-worker/sync-worker.js`, `bug-report-proxy.js` · `tests/sync/*` |
+| **F3** | P0 | Audio, TTS & Speech Recognition Pipeline | #157 (AudioFocus/STT) | `Not Started` | `engine/tts.js`, `exercise-audio.js`, `sound.js`, `speech.js`, `speech-input.js`, `cloudflare-worker/tts-worker.js`, `stt-worker.js` · `tests/speech/*`, `tests/lessons/*` |
+| **F4** | P0 | Learner Model, Taught Words, Morphology & Lexicon Contracts | Prereq #131, #154 | `Not Started` | `engine/learnerModel.js`, `learnerPath.js`, `taughtWords.js`, `lexicon.js`, `lang.js`, `morphology/spanish.js`, `hungarian.js`, `production-check.js` · `test-lexicon-contracts.js`, `test-lang-guess.js`, `drills/test-learner-signals.js`, `drills/test-skill-reach-gating.js` |
+| **F5** | P1 | Lessons Engine, Curriculum Path & Recycle | — | `Not Started` | `engine/lessons.js`, `curriculum.js`, `recycle.js` · `scripts/walk_lessons.js`, `drills/test-track-isolation.js`, `test-challenge-tier.js`, `test-fill-blank-hints.js`, `test-pedagogical-feedback.js` |
+| **F6** | P1 | Placement Diagnostic & Level Tests | **#160** | `Not Started` | `engine/diagnostic.js`, `leveltest.js`, `content/<lang>/tests/diagnostic-test.json`, `scripts/validate-content.py` · `test-diagnostic*.js`, `test-leveltest-*.js`, `drills/test-diagnostic-test.js` |
+| **F7** | P1 | Home, Recommendations, Study Plan & Onboarding Notes | **#154**, **#161** | `Not Started` | `engine/home.js`, `recommend.js`, `recommendationEngine.js`, `studyPlan.js`, `studyPlanRunner.js`, `guide.js`, `styles/workshop.css` · `drills/test-home-recommendation-profiles.js`, `test-study-plan.js`, `test-onboarding-guide.js` |
+| **F8** | P2 | Library, Graded Reader, EPUB / My Texts & AI Gloss | — | `Not Started` | `engine/library.js`, `reader.js`, `gloss-ai.js`, `cloudflare-worker/gloss-worker.js` · `tests/reader/*`, `scripts/audit-reader-coverage.js` |
+| **F9** | P2 | Decks, FSRS-6 Spaced Repetition & Review Modes | — | `Not Started` | `engine/decks.js`, `decks/*`, `srs.js`, `fsrs.js`, `reviewLog.js` · `tests/decks/*` |
+| **F10** | P3 | Workshop Hub, Grammar Driller & Vocabulary Driller | — | `Not Started` | `engine/workshop.js`, `drills/grammar*.js`, `drills/vocabulary.js`, `drillHistory.js`, `drillInfo.js` · `drills/test-grammar-driller-catalogue.js`, `test-vocabulary-surface-matching.js`, `test-driller-notes.js` |
+| **F11** | P3 | Spanish Verb Driller & Spanish Grammar Studio | — | `Not Started` | `engine/verbs.js`, `verbs/*`, `drills/es-grammar-studio.js`, `content/es-*/drills/` · `test-verb-engine-nonlesson.js`, `drills/test-studios.js` |
+| **F12** | P3 | Hungarian Verb Studio & Morphology Drills | #157 (HU lang tags) | `Not Started` | `engine/drills/hu-verb-studio.js`, `hu-verb.js`, `hu-suffix.js`, `hu-prefix.js`, `hu-morphology.js` · `drills/test-studios.js`, `reader/test-hu-verb-harmony.js` |
+| **F13** | P3 | Listening Studio, Music & Video | — | `Not Started` | `engine/drills/listening*.js`, `music.js`, `video.js`, `content/<lang>/listening-tasks.json`, `songs.json`, `videos.json` · `test-listening-studio.js`, `drills/test-video-driller.js`, `reader/test-hu-music-song-lookup.js` |
+| **F14** | P3 | Speaking Studio & Conversation Scenarios | — | `Not Started` | `engine/drills/speaking*.js`, `grader/*`, `cloudflare-worker/grader-worker.js`, `content/<lang>/speaking-prompts.json`, `conversation-scenarios.json` · `drills/test-conversation-scenarios.js`, `test-scenario-learner-path.js`, `grader/test-oral-grader.js`, `test-conversation-grader.js`, `scripts/audit_scenario_vocabulary.py` |
+| **F15** | P3 | Writing Studio, Exchanges & Translation | — | `Not Started` | `engine/drills/writing.js`, `translation*.js`, `grader/*`, `content/<lang>/writing-prompts.json`, `writing-exchanges.json` · `drills/test-writing-exchanges.js`, `grader/test-cloudflare.js`, `test-resilience.js`, `grader-live/*` |
+| **F16** | P4 | CEFR Exams (DELE A1–C1, ECL A1–C1) & Cultural Exams | **#104** | `Not Started` | `engine/cefr-exam.js`, `ccse-exam.js`, `cultural-exam.js`, `content/<lang>/*-exam.json` · `test-cefr-exam-production.js`, `test-cefr-exams-nonlesson.js`, `drills/test-cefr-exam.js`, `test-ccse-exam.js` |
+| **F17** | P5 | Journey, XP v2, Social / Friends & Skill Map | **#131** | `Not Started` | `engine/journey.js`, `xp.js`, `social.js`, `canDoPrompt.js` · `tests/xp/*`, `tests/social/*`, `drills/test-cando-prompt.js` |
+| **F18** | P5 | Cross-App Release Gate: WCAG 2.2 AA, DESIGN.md, Live Walk & Play Gate | #157 (final gate) | `Not Started` | `scripts/a11y_audit*.js`, `scripts/walk_lessons.js`, `PRODUCT.md`, `docs/google-play-release.md`, real NVDA + TalkBack + Android device smoke pass |
+
+---
+
+## Handover Log & Deferred Device Checks
+
+### F1 — App Shell, Offline PWA, Capacitor Android Bridge & Boot (Complete 2026-12-07)
+- **Fixes applied:**
+  - `scripts/build-mobile.js`: added `imports/verbs` (1,607 files copied into `dist/imports/verbs/`) and excluded non-runtime `backfill_prompts`, `reference`, `frozen-units.json`.
+  - `sw.js`: added 6 missing `index.html` scripts (`engine/drillInfo.js`, `engine/taughtWords.js`, `engine/drills/listening-studio.js`, `engine/drills/music.js`, `engine/drills/video.js`, `engine/cultural-exam.js`) to `PRECACHE_ASSETS` (136 total) and bumped `CACHE_VERSION` to `v2026-12-07-f1-shell`.
+  - `tests/pwa/test-service-worker-manifest.js`: added `index.html` ↔ `sw.js` precache parity check, `build-mobile.js` `imports/verbs` check, and `_initOnlineStatus` / `_initCapacitorBridge` checks.
+  - `engine/init.js`: extracted `_initOnlineStatus()` out of `_initServiceWorker()` so the offline banner works on Capacitor Android (`https://localhost`); added `_initCapacitorBridge()` (`Capacitor.isNativePlatform()` → `App.addListener('backButton')` wired to `_handleAppBack()` / `exitApp()`, and `App.addListener('appUrlOpen')` forwarding `?verify=`/`?friend=`/`?lang=`/`?minigame=` query strings).
+  - `engine/theme.js`: synced `Capacitor.Plugins.StatusBar` style & background colour (`#0C1B2B` / `#F5F1E8`) on native platforms.
+  - `index.html` & `styles/layout.css`: replaced `<div class="nav-brand" onclick>` with semantic `<button type="button" class="nav-brand">`, added `env(safe-area-inset-top, 0px)` to `.app`, and bumped `?v=2026-12-07f1` on modified assets.
+- **Verified:** `npm run build:mobile` (`dist/imports/verbs/verb-list.js` present), `tests/pwa/test-service-worker-manifest.js`, `tests/pwa/test-worker-hardening.js`, `tests/pwa/test-seo-discovery.js`, `tests/audit/test-audit-remediations.js` — all PASS.
+- **Deferred / Device checks:**
+  - Run `npm run cap:sync` and smoke-test on a real Android device: hardware Back button, App Links (`?verify=` / `?friend=`), StatusBar light/dark sync, top notch inset, and offline banner.
+  - `playwright` is not installed in `node_modules/`, so `scripts/a11y_audit.js` was not run here (deferred to when Playwright is available / F18).
+  - Native Turnstile on `https://localhost` (`sync-worker.js`, `bug-report-proxy.js`) is queued for **F2**.

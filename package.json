@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "description": "Parlour — Read, practise, and learn a language. A modular, content-driven language curriculum (CEFR A1–C1), starting with Spanish.",
   "main": "index.js",
+  "scripts": {
+    "build:mobile": "node scripts/build-mobile.js",
+    "cap:sync": "node scripts/build-mobile.js && npx cap sync android"
+  },
   "directories": {
     "doc": "docs"
   },
@@ -19,6 +23,13 @@
   },
   "homepage": "https://github.com/gergkar-gif/good-language-learning-app#readme",
   "devDependencies": {
+    "@capacitor/cli": "^9.1.0",
     "ts-fsrs": "^6.0.1"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/status-bar": "^9.0.2"
   }
 }

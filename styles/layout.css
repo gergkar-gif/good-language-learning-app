@@ -19,7 +19,7 @@
   flex-direction: column;
   /* The header used to supply its own padding. Now that it is part of the
      page, the shell insets everything to one consistent margin. */
-  padding: 0 16px;
+  padding: env(safe-area-inset-top, 0px) 16px 0;
   overflow-x: hidden;
   box-sizing: border-box;
 }
@@ -535,7 +535,11 @@
     align-items: center;
     gap: 12px;
     margin-bottom: 36px;
-    padding-left: 12px;
+    padding: 0 0 0 12px;
+    background: none;
+    border: none;
+    font: inherit;
+    text-align: left;
     cursor: pointer;
     user-select: none;
   }

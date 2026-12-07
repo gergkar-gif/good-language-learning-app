@@ -45,6 +45,22 @@ const Theme = (function () {
         }
 
         _updateToggles();
+        _syncNativeStatusBar(dark);
+    }
+
+    function _syncNativeStatusBar(dark) {
+        try {
+            const cap = typeof window !== 'undefined' ? window.Capacitor : null;
+            if (!cap || typeof cap.isNativePlatform !== 'function' || !cap.isNativePlatform()) return;
+            const StatusBar = cap.Plugins && cap.Plugins.StatusBar;
+            if (!StatusBar) return;
+            if (typeof StatusBar.setStyle === 'function') {
+                StatusBar.setStyle({ style: dark ? 'DARK' : 'LIGHT' });
+            }
+            if (typeof StatusBar.setBackgroundColor === 'function') {
+                StatusBar.setBackgroundColor({ color: dark ? '#0C1B2B' : '#F5F1E8' });
+            }
+        } catch (e) {}
     }
 
     function set(pref) {

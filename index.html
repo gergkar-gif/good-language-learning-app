@@ -71,7 +71,7 @@
     <link rel="stylesheet" href="styles/base.css?v=2026-12-03audit">
     <link rel="stylesheet" href="styles/geometry.css?v=2026-09-30merged">
     <link rel="stylesheet" href="styles/components.css?v=2026-12-05progress">
-    <link rel="stylesheet" href="styles/layout.css?v=2026-11-25footer">
+    <link rel="stylesheet" href="styles/layout.css?v=2026-12-07f1">
     <link rel="stylesheet" href="styles/utilities.css?v=2026-09-30merged">
     <link rel="stylesheet" href="styles/verbs.css?v=2026-09-30merged">
     <link rel="stylesheet" href="styles/workshop.css?v=2026-12-03audit">
@@ -123,12 +123,12 @@
     <!-- Labels match the page headers. The data-tab ids stay as they are â€”
          they key showTab, PageHeader and the tab sections. -->
     <nav class="nav" id="main-nav">
-        <div class="nav-brand" onclick="showTab('home')">
+        <button type="button" class="nav-brand" aria-label="Parlour — Home">
             <span class="nav-brand-mark" aria-hidden="true">
                 <svg viewBox="0 0 180 180" class="nav-brand-icon"><circle cx="98" cy="78" r="60" class="mk-sand"/><path d="M46 68A96 96 0 0 1 142 164" class="mk-line" stroke-width="3.2"/><path d="M46 68V164H112Z" class="mk-navy"/><path d="M46 46V164M46 68H142" class="mk-line" stroke-width="5"/><path d="M112 164L35 53" class="mk-line" stroke-width="3.2"/><circle cx="65" cy="139" r="7.5" class="mk-acc"/><path d="M20 164H160" class="mk-line" stroke-width="3.2"/></svg>
             </span>
             <span class="nav-brand-name">Parlour</span>
-        </div>
+        </button>
         <div class="nav-items">
             <button class="active" data-tab="home" data-icon="home">Home</button>
             <button data-tab="learn" data-icon="lessons">Lessons</button>
@@ -393,7 +393,7 @@
 <script src="engine/content-loader.js?v=2026-09-14h"></script>
 <script src="engine/ui.js?v=2026-09-17b"></script>
 <script src="engine/art.js?v=2026-10-03voice"></script>
-<script src="engine/theme.js?v=2026-09-14h"></script>
+<script src="engine/theme.js?v=2026-12-07f1"></script>
 <script src="engine/sound.js?v=2026-10-16mic"></script>
 <script src="engine/geo.js?v=2026-09-14h"></script>
 <script src="engine/page-header.js?v=2026-11-18copy"></script>
@@ -539,7 +539,7 @@
 <script src="engine/social.js?v=2026-11-26social"></script>
 
 <!-- Engine: bootstrap (loads last) -->
-<script src="engine/init.js?v=2026-11-26social"></script>
+<script src="engine/init.js?v=2026-12-07f1"></script>
 
 <!-- Engine: bug report (independent floating overlay, loads anywhere after Art) -->
 <script src="engine/bugreport.js?v=2026-12-04to"></script>

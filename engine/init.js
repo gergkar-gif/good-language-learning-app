@@ -405,6 +405,10 @@ function _drawNavIcons() {
 
 function _attachNavEvents() {
     document.querySelector('.nav').addEventListener('click', e => {
+        if (e.target.closest('.nav-brand')) {
+            showTab('home');
+            return;
+        }
         const btn = e.target.closest('button[data-tab]');
         if (btn) showTab(btn.dataset.tab, btn);
     });
@@ -553,6 +557,12 @@ async function initialiseApp() {
         }
     }
 
+    // Offline status indicator runs on both Web PWA and Capacitor Android
+    _initOnlineStatus();
+
+    // Native Capacitor hooks (Android hardware Back + App Links deep links)
+    _initCapacitorBridge();
+
     // Register Service Worker for offline PWA capabilities
     _initServiceWorker();
 }
@@ -621,6 +631,10 @@ function _initServiceWorker() {
             console.warn('Parlour: ServiceWorker registration skipped/failed:', err);
         });
     });
+}
+
+function _initOnlineStatus() {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
     function updateOnlineStatus() {
         const isOffline = !navigator.onLine;
@@ -645,6 +659,30 @@ function _initServiceWorker() {
     if (!navigator.onLine) {
         updateOnlineStatus();
     }
+}
+
+function _initCapacitorBridge() {
+    if (typeof window === 'undefined' || !window.Capacitor) return;
+    if (typeof window.Capacitor.isNativePlatform !== 'function' || !window.Capacitor.isNativePlatform()) return;
+
+    const AppPlugin = window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (!AppPlugin || typeof AppPlugin.addListener !== 'function') return;
+
+    AppPlugin.addListener('backButton', () => {
+        if (!_handleAppBack() && typeof AppPlugin.exitApp === 'function') {
+            AppPlugin.exitApp();
+        }
+    });
+
+    AppPlugin.addListener('appUrlOpen', event => {
+        if (!event || !event.url) return;
+        try {
+            const parsed = new URL(event.url);
+            if (parsed.search && parsed.search.length > 1) {
+                window.location.href = window.location.origin + '/' + parsed.search;
+            }
+        } catch (e) {}
+    });
 }
 
 document.addEventListener('DOMContentLoaded', initialiseApp);

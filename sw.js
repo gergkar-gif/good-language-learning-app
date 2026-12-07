@@ -2,7 +2,7 @@
 // Parlour Service Worker (Offline Support & PWA App Shell)
 // ==========================================================
 
-const CACHE_VERSION = 'v2026-12-07-xp-v2b';
+const CACHE_VERSION = 'v2026-12-07-f1-shell';
 const SHELL_CACHE_NAME = `parlour-shell-${CACHE_VERSION}`;
 const CONTENT_CACHE_NAME = `parlour-content-${CACHE_VERSION}`;
 
@@ -57,6 +57,8 @@ const PRECACHE_ASSETS = [
     'engine/speech-input.js',
     'engine/reader.js',
     'engine/drillHistory.js',
+    'engine/drillInfo.js',
+    'engine/taughtWords.js',
     'engine/verbs/stats.js',
     'engine/verbs/leaderboard.js',
     'engine/verbs/table.js',
@@ -69,6 +71,7 @@ const PRECACHE_ASSETS = [
     'engine/drills/vocabulary.js',
     'engine/drills/listening-runner.js',
     'engine/drills/listening.js',
+    'engine/drills/listening-studio.js',
     'engine/canDoPrompt.js',
     'engine/drills/speaking-runner.js',
     'engine/drills/speaking.js',
@@ -79,6 +82,8 @@ const PRECACHE_ASSETS = [
     'engine/grader/grader-engine.js',
     'engine/grader/index.js',
     'engine/drills/writing.js',
+    'engine/drills/music.js',
+    'engine/drills/video.js',
     'engine/drills/hu-suffix.js',
     'engine/drills/hu-prefix.js',
     'engine/drills/hu-morphology.js',
@@ -90,6 +95,7 @@ const PRECACHE_ASSETS = [
     'engine/drills/cs-grammar-studio.js',
     'engine/drills/sk-grammar-studio.js',
     'engine/drills/es-grammar-studio.js',
+    'engine/cultural-exam.js',
     'engine/ccse-exam.js',
     'engine/cefr-exam.js',
     'engine/workshop.js',
