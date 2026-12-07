@@ -207,7 +207,7 @@ function ok(cond, msg) {
     ok(!/Lang\.contentFallback/.test(speakingSrc), 'Speaking Studio no longer falls back from es-latam to es-es prompts');
     ok(/DrillHistory\.record\('speaking-production'/.test(speakingSrc) && /DrillHistory\.record\('speaking-scenario'/.test(speakingSrc), 'Speaking Studio records DrillHistory for production and scenarios');
     ok(/document\.addEventListener\('visibilitychange'/.test(speakingSrc), 'Speaking Studio handles visibilitychange');
-    ok(/function handleBack\(\)/.test(speakingSrc) && /SpeakingDriller\.handleBack/.test(initSrc), 'SpeakingDriller.handleBack() wired in init.js');
+    ok(/function handleBack\(\)/.test(speakingSrc) && (/SpeakingDriller\.handleBack/.test(initSrc) || /Workshop\.handleBack/.test(initSrc)), 'SpeakingDriller.handleBack() wired in init.js');
     ok(/sp-offline-grading-note/.test(speakingSrc), 'Offline local-grading notice surfaced in UI');
     ok(/lang="\$\{langAttr\}"/.test(speakingSrc), 'Speaking Studio sets target lang attributes');
 

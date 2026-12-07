@@ -1,0 +1,436 @@
+{
+  "id": "hu-ecl-c1-exam",
+  "board": "Pécsi Tudományegyetem / Nemzetközi ECL Központ",
+  "level": "C1",
+  "title": "ECL C1 Nyelvvizsga",
+  "subtitle": "Európai Közös Referenciakeret (KER) · C1 szintű komplex nyelvvizsga-felkészítő",
+  "passingScorePercentage": 60,
+  "skills": {
+    "reading": {
+      "id": "reading",
+      "name": "Olvasásértés",
+      "officialTimeMinutes": 45,
+      "maxPoints": 25,
+      "tareas": [
+        {
+          "id": "hu-c1-reading-t1",
+          "tareaNum": 1,
+          "type": "gapped-text",
+          "title": "1. rész: Szövegkiegészítés (Kihagyott mondatok)",
+          "instructions": "Olvasd el az alábbi esszét a városi közterek és a klímaalkalmazkodás összefüggéseiről. A szövegből 6 mondatot kihagytunk. Válaszd ki a megadott opciók (A–G) közül a megfelelőket! Egy opció felesleges.",
+          "passage": "Árnyék, víz és lassú város: a közterek újratervezése a hőhullámok korában\n\nA közép-európai nagyvárosok nyarai az elmúlt két évtizedben látványosan átalakultak: a tartós hőhullámok és a trópusi éjszakák ma már nem kivételes időjárási kilengések, hanem visszatérő nyári valóságot jelentenek. [___1___] A sűrűn beépített, sötét aszfalttal és kőburkolattal fedett belvárosi terek napközben elnyelik a hőt, éjszaka pedig lassan sugározzák vissza, ami jelentősen megterheli az idősek és a krónikus betegek szervezetét.\n\nA várostervezők ezért egyre gyakrabban fordulnak az úgynevezett szivacsváros-koncepcióhoz. [___2___] E megközelítés lényege, hogy a csapadékot nem igyekeznek a lehető leggyorsabban elvezetni a csatornahálózatba, hanem vízáteresztő burkolatokkal, esőkertekkel és talajközeli tározókkal helyben tartják, így a párolgás természetes módon hűti a környezetet.\n\nMindazonáltal a zöldítés önmagában nem puszta esztétikai kérdés, hanem komoly kertészeti és műszaki feladat is. [___3___] A kiválasztott fafajoknak egyszerre kell elviselniük a nyári aszályt, a téli sózást és a korlátozott gyökérteret, miközben valódi lombsátrat adnak a gyalogosok fölé.\n\nA fizikai átalakítás mellett legalább ilyen fontos a közterek társadalmi szerepének újraértelmezése. [___4___] Ha egy felújított tér csak vendéglátó-teraszokból áll, a fogyasztásra nem hajlandó vagy szerényebb jövedelmű lakosok fokozatosan kiszorulnak a hűvösebb közösségi pontokról.\n\nSzámos önkormányzat már felismerte, hogy a helyi lakosok korai bevonása elengedhetetlen a tartós sikerhez. [___5___] Azok a projektek bizonyulnak a legéletképesebbnek, amelyeknél a tervezők meghallgatják a környéken élő szülők, nyugdíjasok és kerékpárosok mindennapi tapasztalatait.\n\nÖsszességében a klímaalkalmazkodás nem csupán mérnöki vészforgatókönyv, hanem alkalom arra is, hogy emberléptékűbbé tegyük a városi környezetet. [___6___] A jól megtervezett, árnyékos és nyitott közterek egyszerre mérséklik a hőstresszt és erősítik a városi közösségek összetartását.",
+          "gaps": [
+            { "id": "hu-c1-gap-1", "num": 1, "correct": "E" },
+            { "id": "hu-c1-gap-2", "num": 2, "correct": "B" },
+            { "id": "hu-c1-gap-3", "num": 3, "correct": "G" },
+            { "id": "hu-c1-gap-4", "num": 4, "correct": "A" },
+            { "id": "hu-c1-gap-5", "num": 5, "correct": "D" },
+            { "id": "hu-c1-gap-6", "num": 6, "correct": "F" }
+          ],
+          "options": [
+            { "letter": "A", "text": "Az ingyenes ivókutak, a szabadon használható padok és az árnyas pihenőhelyek az esélyegyenlőség alapvető elemei." },
+            { "letter": "B", "text": "Az elnevezés arra utal, hogy a település a természetes talajhoz hasonlóan képes felszívni és hasznosítani az esővizet." },
+            { "letter": "C", "text": "Emiatt több kerületben betiltották a kerékpáros közlekedést a történelmi sétálóutcákban." },
+            { "letter": "D", "text": "A lakossági fórumokon gyakran olyan mikroklíma-problémákra is fény derül, amelyek a térképekről nem olvashatók le." },
+            { "letter": "E", "text": "Ebben az új helyzetben különösen felerősödik az úgynevezett városi hőszigethatás." },
+            { "letter": "F", "text": "Egy élhetőbb utca ugyanis nemcsak a kánikulában, hanem az év többi tíz hónapjában is gazdagítja a mindennapokat." },
+            { "letter": "G", "text": "A nem megfelelően megválasztott növényzet pár év alatt kipusztul, és csupán felesleges fenntartási költséget termel." }
+          ]
+        },
+        {
+          "id": "hu-c1-reading-t2",
+          "tareaNum": 2,
+          "type": "reading-mc",
+          "title": "2. rész: Értő olvasás (Feleletválasztós feladat)",
+          "instructions": "Olvasd el az alábbi elemzést a gépi fordítás és a műfordítás viszonyáról, majd válaszd ki a helyes választ (A, B vagy C) a 6 kérdésre.",
+          "passage": "Algoritmus és stílusérzék: hol húzódik a gépi fordítás határa?\n\nAz elmúlt években a neurális gépi fordítórendszerek minősége ugrásszerűen javult, különösen a szabványosított üzleti, műszaki és hírszövegek esetében. A nagyobb vállalatok ma már gyakran hibrid munkafolyamatot alkalmaznak: az első nyers változatot szoftver készíti el, amelyet szakképzett nyelvi lektorok ellenőriznek és igazítanak a célközönség elvárásaihoz. Ezzel jelentős idő takarítható meg, feltéve, hogy a lektor valóban érti a szakterület fogalomrendszerét, és nem csupán felszínes helyesírási javítást végez.\n\nEgészen más a helyzet azonban az irodalmi szövegek, az esszék és a finom iróniára épülő publicisztikák világában. A magyar nyelv gazdag ragozási rendszere, szabad szórendje és a rejtett hangsúlyokra épülő mondatszerkezete különösen próbára teszi a statisztikai alapú modelleket. Egy mondat információértékét magyarul gyakran egyetlen szó előrehozása vagy egy igekötő elválasztása fordítja át teljesen új árnyalatba; a gépi megoldás ugyan nyelvtanilag kifogástalannak tűnhet, mégis elvétheti a szerző szándékolt távolságtartását vagy gúnyát.\n\nA tapasztalt műfordítók arra is felhívják a figyelmet, hogy a gépi fordítás hajlamos az átlagolásra. Mivel a rendszerek hatalmas szövegkorpuszok leggyakoribb mintázataiból tanulnak, a szokatlan metaforákat és az egyéni szerzői ritmust gyakran simább, semlegesebb fordulatokra cserélik. Így a szöveg látszólag gördülékeny marad, de elveszíti pontosan azt a karaktert, amely miatt érdemes volt eredetiben elolvasni.\n\nMindez nem jelenti azt, hogy a fordítóknak hátat kellene fordítaniuk a technológiának. A terminológiai adatbázisok, a digitális korpuszok és a gyors szövegkeresők megbízható segítőtársak a kutatómunkában. A végső stilisztikai döntés azonban továbbra is kulturális beleérzést és felelősséget igényel: egy jó fordítás nem pusztán szavak megfeleltetése, hanem egy másik nyelv gondolkodásmódjának hiteles újraalkotása.",
+          "questions": [
+            {
+              "id": "hu-c1-rt2-q1",
+              "question": "1. Milyen feltételhez köti a cikk a hibrid (gépi + lektori) fordítás eredményességét?",
+              "options": [
+                "Ahhoz, hogy a lektor szakmailag is tájékozott legyen, ne csak felszínesen javítson.",
+                "Ahhoz, hogy a vállalat saját belső fordítószoftvert fejlesszen.",
+                "Ahhoz, hogy kizárólag rövid, legfeljebb kétoldalas dokumentumokat fordítsanak így."
+              ],
+              "correct": 0,
+              "evidence": "feltéve, hogy a lektor valóban érti a szakterület fogalomrendszerét, és nem csupán felszínes helyesírási javítást végez.",
+              "explanation": "A szakmai pontossághoz elengedhetetlen a tartalmi felkészültségű lektor."
+            },
+            {
+              "id": "hu-c1-rt2-q2",
+              "question": "2. Miért jelent különös kihívást a magyar nyelv a gépi fordítóknak?",
+              "options": [
+                "Mert túl kevés digitális szótár létezik magyar nyelven.",
+                "Mert a szórendi finomságok és az igekötők finom stílusbeli és jelentésbeli árnyalatokat hordoznak.",
+                "Mert a magyar nyelvben nincsenek nemzetközi szakkifejezések."
+              ],
+              "correct": 1,
+              "evidence": "Egy mondat információértékét magyarul gyakran egyetlen szó előrehozása vagy egy igekötő elválasztása fordítja át teljesen új árnyalatba",
+              "explanation": "A szabad szórend és az igekötők finom pragmatikai árnyalatai nehezen ragadhatók meg statisztikai alapon."
+            },
+            {
+              "id": "hu-c1-rt2-q3",
+              "question": "3. Mit ért a szerző a gépi fordítás 'átlagolási hajlama' alatt?",
+              "options": [
+                "Azt, hogy az egyedi képeket és ritmust semlegesebb, megszokottabb kifejezésekre cseréli.",
+                "Azt, hogy a különböző dialektusokat keveri egyetlen bekezdésen belül.",
+                "Azt, hogy lerövidíti a túl hosszú bekezdéseket."
+              ],
+              "correct": 0,
+              "evidence": "a szokatlan metaforákat és az egyéni szerzői ritmust gyakran simább, semlegesebb fordulatokra cserélik.",
+              "explanation": "A gyakori mintázatok dominanciája elsimítja a szerző egyéni hangját."
+            },
+            {
+              "id": "hu-c1-rt2-q4",
+              "question": "4. Milyen veszélye van annak, ha egy gépi fordítás 'látszólag gördülékeny'?",
+              "options": [
+                "Az olvasó észre sem veszi, hogy elveszett az eredeti mű stilisztikai karaktere.",
+                "A kiadók magasabb honoráriumot fizetnek a szerkesztőknek.",
+                "A szöveg nehezebben indexelhető az internetes keresőkben."
+              ],
+              "correct": 0,
+              "evidence": "a szöveg látszólag gördülékeny marad, de elveszíti pontosan azt a karaktert, amely miatt érdemes volt eredetiben elolvasni.",
+              "explanation": "A sima felszín elfedi a tartalmi-stilisztikai elszegényedést."
+            },
+            {
+              "id": "hu-c1-rt2-q5",
+              "question": "5. Miben látja a szerző a digitális eszközök hasznosságát a fordítók számára?",
+              "options": [
+                "A kész irodalmi művek teljes körű átdolgozásában.",
+                "A háttérkutatásban, a szakkifejezések és korpuszok gyors ellenőrzésében.",
+                "A könyvkiadási szerződések automatikus megkötésében."
+              ],
+              "correct": 1,
+              "evidence": "A terminológiai adatbázisok, a digitális korpuszok és a gyors szövegkeresők megbízható segítőtársak a kutatómunkában.",
+              "explanation": "A kutatási és terminológiai háttérmunkában hasznos támasznak tekinti őket."
+            },
+            {
+              "id": "hu-c1-rt2-q6",
+              "question": "6. Mi a cikk záró gondolata?",
+              "options": [
+                "A műfordítás lényege a kulturális érzékenységre épülő alkotó újraértelmezés.",
+                "A gépi rendszerek öt éven belül teljesen kiváltják az emberi fordítókat.",
+                "A műszaki dokumentációkat továbbra is tilos géppel fordítani."
+              ],
+              "correct": 0,
+              "evidence": "egy jó fordítás nem pusztán szavak megfeleltetése, hanem egy másik nyelv gondolkodásmódjának hiteles újraalkotása.",
+              "explanation": "A szerző a kulturális és alkotói felelősséget helyezi a fordítás középpontjába."
+            }
+          ]
+        }
+      ]
+    },
+    "listening": {
+      "id": "listening",
+      "name": "Hallásértés",
+      "officialTimeMinutes": 35,
+      "maxPoints": 25,
+      "tareas": [
+        {
+          "id": "hu-c1-listening-t1",
+          "tareaNum": 1,
+          "type": "audio-interview",
+          "title": "1. rész: Rádiós szakmai beszélgetés a digitális örökségvédelemről",
+          "instructions": "Hallgass meg egy rádióinterjút dr. Farkas Eszter levéltárossal a digitális dokumentumok hosszú távú megőrzéséről. A hanganyag kétszer hallgatható meg. Válaszolj a 6 kérdésre!",
+          "audio": {
+            "turns": [
+              { "speaker": "Riporter", "gender": "male", "text": "Köszöntöm hallgatóinkat! Mai vendégünk dr. Farkas Eszter főlevéltáros, aki a nemzeti digitális archiválási programot vezeti. Sokan azt gondolják, hogy ami egyszer felkerült az internetre vagy merevlemezre, az örökre megmarad. Valóban így van?" },
+              { "speaker": "Dr. Farkas Eszter", "gender": "female", "text": "Sajnos éppen az ellenkezője igaz. A szakirodalom ezt digitális sötét kornak nevezi: egy pergamen vagy jó minőségű savmentes papír akár ötszáz évig is olvasható marad megfelelő klímában, míg egy húsz éve kiírt optikai lemez vagy elavult fájlformátum ma már sokszor megnyithatatlan. Nemcsak az adathordozó öregszik el, hanem eltűnnek azok a szoftverek is, amelyek értelmezni tudták az állományokat." },
+              { "speaker": "Riporter", "gender": "male", "text": "Hogyan védekeznek a levéltárak ez ellen a technológiai elavulás ellen?" },
+              { "speaker": "Dr. Farkas Eszter", "gender": "female", "text": "Két alappillérünk van: a rendszeres formátum-migráció és a földrajzilag elkülönített többszörözés. Ez azt jelenti, hogy öt-hétévente nyílt, szabványos formátumokba konvertáljuk az állományokat, és ellenőrző összegekkel vizsgáljuk, nem sérült-e akár egyetlen bit is. Emellett a teljes gyűjtemény több, egymástól távoli szerverközpontban és offline mágnesszalagon is létezik." },
+              { "speaker": "Riporter", "gender": "male", "text": "Mi a helyzet a közösségi médiával és a mai online sajtóval? Ezeket is őrizni kell?" },
+              { "speaker": "Dr. Farkas Eszter", "gender": "female", "text": "Mindenképpen, hiszen a jövő történészei ebből fogják megérteni a mi korunk közbeszédét. Viszont itt a legnagyobb kihívás a szelekció: lehetetlen és értelmetlen is minden apró bejegyzést elmenteni. Tematikus webarchívumokat építünk — például választások, kulturális események vagy tudományos viták köré —, szoros együttműködésben könyvtárakkal és egyetemekkel." }
+            ]
+          },
+          "questions": [
+            {
+              "id": "hu-c1-lt1-q1",
+              "question": "1. Mit nevez a szakirodalom 'digitális sötét kornak'?",
+              "options": [
+                "Azt a jelenséget, hogy a digitális adatok a hordozók és formátumok elavulása miatt gyorsan hozzáférhetetlenné válnak.",
+                "Az internet előtti időszak papíralapú levelezését.",
+                "Az áramkimaradások okozta ideiglenes szerverleállásokat."
+              ],
+              "correct": 0,
+              "evidence": "egy húsz éve kiírt optikai lemez vagy elavult fájlformátum ma már sokszor megnyithatatlan.",
+              "explanation": "A digitális adathordozók és szoftverek rövid élettartama miatt adatok tűnhetnek el."
+            },
+            {
+              "id": "hu-c1-lt1-q2",
+              "question": "2. Mivel szemben emeli ki a levéltáros a savmentes papír tartósságát?",
+              "options": [
+                "A régi kőtáblákkal szemben.",
+                "A két évtizedes optikai lemezekkel és elavult fájlformátumokkal szemben.",
+                "A nyomdai festékekkel szemben."
+              ],
+              "correct": 1,
+              "evidence": "savmentes papír akár ötszáz évig is olvasható marad... míg egy húsz éve kiírt optikai lemez... megnyithatatlan.",
+              "explanation": "A hagyományos hordozók sokkal hosszabb távon olvashatók maradnak különleges szoftver nélkül."
+            },
+            {
+              "id": "hu-c1-lt1-q3",
+              "question": "3. Mit jelent a formátum-migráció a gyakorlatban?",
+              "options": [
+                "Az iratok rendszeres átkonvertálását korszerű, nyílt szabványokba néhány évente.",
+                "A papíriratok külföldi levéltárakba szállítását.",
+                "A fájlok tömörítését a tárhely felére csökkentése érdekében."
+              ],
+              "correct": 0,
+              "evidence": "öt-hétévente nyílt, szabványos formátumokba konvertáljuk az állományokat",
+              "explanation": "A rendszeres átalakítás biztosítja, hogy az állományok olvashatók maradjanak."
+            },
+            {
+              "id": "hu-c1-lt1-q4",
+              "question": "4. Milyen célt szolgálnak az ellenőrző összegek?",
+              "options": [
+                "A levéltári költségvetés elszámolását.",
+                "Annak kimutatását, hogy nem sérült-e meg adatállomány.",
+                "A szerzői jogdíjak automatikus kiszámítását."
+              ],
+              "correct": 1,
+              "evidence": "ellenőrző összegekkel vizsgáljuk, nem sérült-e akár egyetlen bit is.",
+              "explanation": "Az adatintegritás ellenőrzésére használják őket."
+            },
+            {
+              "id": "hu-c1-lt1-q5",
+              "question": "5. Miért tartja fontosnak a szakember az online sajtó archiválását?",
+              "options": [
+                "Mert a jövő kutatói ezekből ismerhetik meg korunk közbeszédét.",
+                "Mert a nyomtatott újságok már teljesen megszűntek.",
+                "Mert az internetes cikkek rövidebbek és olcsóbban tárolhatók."
+              ],
+              "correct": 0,
+              "evidence": "a jövő történészei ebből fogják megérteni a mi korunk közbeszédét.",
+              "explanation": "A kortárs nyilvánosság forrása a későbbi történeti kutatásokhoz."
+            },
+            {
+              "id": "hu-c1-lt1-q6",
+              "question": "6. Hogyan kezelik a webarchiválásnál a hatalmas adatmennyiséget?",
+              "options": [
+                "Minden nyilvános bejegyzést automatikusan lementenek válogatás nélkül.",
+                "Tematikus gyűjteményeket állítanak össze egyetemekkel és könyvtárakkal együttműködve.",
+                "Csak a hivatalos közlönyöket őrzik meg."
+              ],
+              "correct": 1,
+              "evidence": "Tematikus webarchívumokat építünk... szoros együttműködésben könyvtárakkal és egyetemekkel.",
+              "explanation": "Tudatos szelekcióval, kiemelt témák köré építenek archívumokat."
+            }
+          ]
+        },
+        {
+          "id": "hu-c1-listening-t2",
+          "tareaNum": 2,
+          "type": "audio-mc",
+          "title": "2. rész: Rövid szakmai és közéleti megszólalások",
+          "instructions": "Hallgass meg 5 rövid nyilatkozatot aktuális társadalmi és tudományos témákról, majd válaszd ki a pontos értelmezést (A, B vagy C).",
+          "items": [
+            {
+              "id": "hu-c1-lt2-1",
+              "num": 1,
+              "situation": "Egy agrárkutató a szárazságtűrő gabonafajtákról beszél.",
+              "question": "Mit hangsúlyoz a kutató?",
+              "options": [
+                "Hogy az új fajták mellett a talajnedvességet megőrző művelésre is szükség van.",
+                "Hogy a hagyományos búza termesztése teljesen feleslegessé vált.",
+                "Hogy az öntözés bővítése önmagában minden gondot megold."
+              ],
+              "correct": 0,
+              "evidence": "a nemesítés önmagában nem csodaszer: ha nem váltunk talajkímélő, nedvességmegőrző művelésre, a legjobb vetőmag is kudarcot vall.",
+              "explanation": "A nemesítés és a talajkímélő gazdálkodás együttesét tartja szükségesnek.",
+              "audio": {
+                "turns": [
+                  { "speaker": "Kutató", "gender": "male", "text": "Sokan kizárólag a genetikai nemesítéstől várják a megoldást, pedig a nemesítés önmagában nem csodaszer: ha nem váltunk talajkímélő, nedvességmegőrző művelésre, a legjobb vetőmag is kudarcot vall a nyári aszályban." }
+                ]
+              }
+            },
+            {
+              "id": "hu-c1-lt2-2",
+              "num": 2,
+              "situation": "Egy múzeumigazgató a tárlatvezetések megújításáról nyilatkozik.",
+              "question": "Milyen változást vezetett be az intézmény?",
+              "options": [
+                "A látogatókat bevonó, párbeszédes és rövidebb tematikus vezetéseket.",
+                "Teljesen megszüntette az élő tárlatvezetést az audioguide javára.",
+                "Megemelte a csoportos belépőjegyek árát a zsúfoltság csökkentésére."
+              ],
+              "correct": 0,
+              "evidence": "a másfél órás kiselőadások helyett harmincperces, párbeszédre épülő tematikus sétákat indítottunk.",
+              "explanation": "Rövidebb, interaktívabb formátummal növelték a látogatói élményt.",
+              "audio": {
+                "turns": [
+                  { "speaker": "Igazgató", "gender": "female", "text": "Rájöttünk, hogy a látogatók elfáradnak az évszámok végtelen sorolásától, ezért a másfél órás kiselőadások helyett harmincperces, párbeszédre épülő tematikus sétákat indítottunk, amelyekre pillanatok alatt betelnek a helyek." }
+                ]
+              }
+            },
+            {
+              "id": "hu-c1-lt2-3",
+              "num": 3,
+              "situation": "Egy közlekedésmérnök az elővárosi vasút fejlesztéséről beszél.",
+              "question": "Mi a mérnök fő érve?",
+              "options": [
+                "Hogy az ütemes, kiszámítható menetrend több autóst csábít át, mint az újabb sávok építése.",
+                "Hogy a vasúti jegyeket teljesen ingyenessé kellene tenni.",
+                "Hogy az elővárosi vonatok csak csúcsidőben gazdaságosak."
+              ],
+              "correct": 0,
+              "evidence": "ha negyedóránként, óramű pontossággal érkezik a vonat, az ingázók maguktól leteszik az autót; a plusz autópálya-sáv viszont pár éven belül újra bedugul.",
+              "explanation": "A sűrű, megbízható vasúti szolgáltatás hatékonyabb a forgalomcsillapításban.",
+              "audio": {
+                "turns": [
+                  { "speaker": "Mérnök", "gender": "male", "text": "Minden nemzetközi példa azt mutatja, hogy ha negyedóránként, óramű pontossággal érkezik a vonat, az ingázók maguktól leteszik az autót; a plusz autópálya-sáv viszont pár éven belül újra bedugul." }
+                ]
+              }
+            },
+            {
+              "id": "hu-c1-lt2-4",
+              "num": 4,
+              "situation": "Egy pszichológus a kamaszok alváshiányáról beszél.",
+              "question": "Mit javasol a szakember az iskoláknak?",
+              "options": [
+                "A későbbi iskolakezdés megfontolását a serdülők biológiai ritmusához igazodva.",
+                "A délutáni sportfoglalkozások eltörlését.",
+                "A szombati tanítás visszaállítását."
+              ],
+              "correct": 0,
+              "evidence": "a kamaszok biológiai órája természetesen későbbre tolódik, ezért fél órával későbbi kezdés is mérhetően javítaná a figyelmüket.",
+              "explanation": "A későbbi reggeli kezdés jobban illeszkedik a serdülők cirkadián ritmusához.",
+              "audio": {
+                "turns": [
+                  { "speaker": "Pszichológus", "gender": "female", "text": "Nem pusztán a képernyőidőről van szó: a kamaszok biológiai órája természetesen későbbre tolódik, ezért fél órával későbbi kezdés is mérhetően javítaná a figyelmüket és a lelki közérzetüket." }
+                ]
+              }
+            },
+            {
+              "id": "hu-c1-lt2-5",
+              "num": 5,
+              "situation": "Egy építész a körforgásos építőiparról nyilatkozik.",
+              "question": "Mi akadályozza leginkább a bontott építőanyagok újrahasználatát?",
+              "options": [
+                "A szabványosított minősítési eljárások hiánya, nem pedig az anyagok gyenge minősége.",
+                "Az, hogy a régi téglák nem bírják a téli fagyokat.",
+                "A lakosság teljes elutasítása a felújított épületekkel szemben."
+              ],
+              "correct": 0,
+              "evidence": "a százéves tégla vagy acélgerenda gyakran kiváló állapotú, mégis azért köt ki a hulladéklerakóban, mert bonyolult és drága a statikai újraminősítése.",
+              "explanation": "A bürokratikus és költséges minősítés fékezi az újrahasználatot.",
+              "audio": {
+                "turns": [
+                  { "speaker": "Építész", "gender": "male", "text": "A százéves tégla vagy acélgerenda gyakran kiváló állapotú, mégis azért köt ki a hulladéklerakóban, mert bonyolult és drága a statikai újraminősítése. Amíg ezen nem egyszerűsítünk, a körforgásos építészet csak szép jelszó marad." }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "id": "writing",
+      "name": "Írásbeli kommunikáció",
+      "officialTimeMinutes": 75,
+      "maxPoints": 25,
+      "tareas": [
+        {
+          "id": "hu-c1-writing-t1",
+          "tareaNum": 1,
+          "type": "writing-essay",
+          "title": "1. feladat: Érvelő esszé (200–230 szó)",
+          "instructions": "Írj jól strukturált, formális stílusú érvelő esszét egy társadalmi-gazdasági folyóirat számára az alábbi témában (200–230 szó).",
+          "minWords": 200,
+          "maxWords": 230,
+          "prompt": "Egyre több egyetem és munkahely teszi lehetővé a rugalmas, részben távolról végezhető tanulást és munkát, ugyanakkor sok vezető a közösségi kohézió és a szakmai mentorálás gyengülésétől tart.\n\nÍrj érvelő esszét, amelyben:\n- Bemutatod a rugalmas munka- és tanulási formák legfontosabb előnyeit és rejtett kockázatait.\n- Kitérsz arra, milyen hatással van ez a pályakezdők beilleszkedésére.\n- Konkrét, kiegyensúlyozott javaslatot fogalmazol meg a jelenléti és a távoli munka arányára vonatkozóan.",
+          "targetKeywords": ["rugalmas", "közösség", "mentor", "pályakezd", "egyensúly", "javasl"]
+        },
+        {
+          "id": "hu-c1-writing-t2",
+          "tareaNum": 2,
+          "type": "writing-choice",
+          "title": "2. feladat: Választható formális szöveg (A vagy B opció)",
+          "instructions": "Válassz EGYET a két feladat közül (A: hivatalos javaslatlevél; B: elemző véleménycikk), és írj 200–230 szavas, C1 szintű szöveget.",
+          "minWords": 200,
+          "maxWords": 230,
+          "options": [
+            {
+              "optionLetter": "A",
+              "title": "A opció: Hivatalos javaslat az önkormányzatnak",
+              "minWords": 200,
+              "maxWords": 230,
+              "prompt": "Egy helyi civil kezdeményezés képviseletében levelet írsz a város kulturális bizottságának egy kihasználatlan ipari műemléképület közösségi újrahasznosítása érdekében.\n\nA levélben:\n- Indokold meg, miért érdemes megőrizni az épületet a bontás helyett.\n- Mutass be legalább két fenntartható kulturális vagy oktatási funkciót.\n- Kérj hivatalos egyeztetést és javasolj együttműködési keretet.",
+              "targetKeywords": ["örökség", "közösség", "fenntart", "önkormányz", "együttműköd", "javasl"]
+            },
+            {
+              "optionLetter": "B",
+              "title": "B opció: Elemző véleménycikk a fogyasztói szokásokról",
+              "minWords": 200,
+              "maxWords": 230,
+              "prompt": "Egy kulturális online magazin felkért, hogy írj véleménycikket a 'javításhoz való jog' (right to repair) és a tartós műszaki cikkek jelentőségéről.\n\nA cikkben:\n- Elemezd, miért vált általánossá az eszközök gyors cseréje a javítás helyett.\n- Érvelj amellett, milyen szerepe lehet a szabályozásnak és a tudatos vásárlóknak.\n- Zárj árnyalt összegzéssel a gazdasági és környezeti szempontok összeegyeztetéséről.",
+              "targetKeywords": ["javítás", "fogyaszt", "környezet", "szabályoz", "tartós", "felelős"]
+            }
+          ]
+        }
+      ]
+    },
+    "speaking": {
+      "id": "speaking",
+      "name": "Szóbeli kommunikáció",
+      "officialTimeMinutes": 20,
+      "maxPoints": 25,
+      "tareas": [
+        {
+          "id": "hu-c1-speaking-t1",
+          "tareaNum": 1,
+          "type": "speaking-debate",
+          "title": "1. feladat: Adatalapú érvelés és vita",
+          "instructions": "Elemezd az alábbi felmérést a felnőttkori továbbképzés motivációiról, majd fejtsd ki strukturáltan a véleményedet az élethosszig tartó tanulás szerepéről!",
+          "visualStimulus": {
+            "type": "bar-chart",
+            "title": "Felnőttkori képzések fő motivációi (európai felmérés, %)",
+            "subtitle": "A megkérdezett felnőttek körében megjelölt legfontosabb szempont",
+            "bars": [
+              { "label": "Szakmai váltás és digitális készségek", "value": 44, "color": "var(--primary)" },
+              { "label": "Magasabb jövedelem és előléptetés", "value": 27, "color": "var(--accent)" },
+              { "label": "Személyes érdeklődés és nyelvtanulás", "value": 19, "color": "var(--success)" },
+              { "label": "Munkahelyi kötelező továbbképzés", "value": 10, "color": "var(--muted)" }
+            ]
+          },
+          "prompt": "Ismertesd a grafikon fő megállapításait, és vitass meg két álláspontot arról, kinek a felelőssége az átképzés finanszírozása: az egyéné, a munkáltatóé vagy az államé?",
+          "bulletPoints": [
+            "Hasonlítsd össze a szakmai kényszerből és a belső érdeklődésből fakadó tanulást.",
+            "Térj ki az időhiányra és az anyagi akadályokra, amelyek a 40 év felettieket érintik.",
+            "Fogalmazz meg árnyalt következtetést a megosztott felelősségről."
+          ],
+          "targetKeywords": ["tanulás", "képzés", "felelős", "munkáltat", "digitális", "egyensúly"]
+        },
+        {
+          "id": "hu-c1-speaking-t2",
+          "tareaNum": 2,
+          "type": "speaking-monologue",
+          "title": "2. feladat: Komplex véleménykifejtés és szintetizálás",
+          "instructions": "Készíts 3–4 perces, összefüggő szóbeli előadást a tudományos ismeretterjesztés és az álhírek elleni fellépés témájában.",
+          "prompt": "Egyre több kutatóintézet és egyetem indít közérthető csatornákat, hogy ellensúlyozza a közösségi médiában gyorsan terjedő tudományos félreértéseket.\n\nFejtsd ki a véleményedet arról, hogyan lehet megőrizni a szakmai pontosságot úgy, hogy a laikus közönség számára is érthető és vonzó maradjon a tájékoztatás.",
+          "bulletPoints": [
+            "Elemezd, miért terjednek gyorsabban a leegyszerűsítő állítások, mint az árnyalt magyarázatok.",
+            "Mutass be konkrét eszközöket, amelyekkel növelhető a forráskritika az oktatásban.",
+            "Zárj világos összegzéssel a kutatók és az újságírók közös felelősségéről."
+          ],
+          "targetKeywords": ["tudomány", "hiteles", "forrás", "oktatás", "közönség", "felelős"]
+        }
+      ]
+    }
+  },
+  "strategies": {
+    "title": "Hivatalos ECL C1 vizsgaútmutató (PTE / ECL)",
+    "structure": [
+      { "prueba": "Olvasásértés (45 perc · 25 pont)", "tip": "C1 szinten figyelj az utalószavakra, az ellentétes kötőszavakra ('mindazonáltal', 'jóllehet') és a szerző rejtett iróniájára vagy távolságtartására." },
+      { "prueba": "Hallásértés (35 perc · 25 pont)", "tip": "A második meghallgatáskor ellenőrizd a finom megszorításokat ('feltéve, hogy', 'önmagában nem'), mert a helyes válasz gyakran ezeket fogalmazza át." },
+      { "prueba": "Írásbeli kommunikáció (75 perc · 25 pont)", "tip": "A hivatalos ECL vizsgán nyomtatott szótár használható. Építs tiszta bekezdésszerkezetet (bevezetés, érvek, ellenérv, összegzés) és törekedj választékos C1 kötőszavakra." },
+      { "prueba": "Szóbeli kommunikáció (20 perc · 25 pont)", "tip": "Árnyald az álláspontodat ('egyrészt... másrészt...', 'tekintettel arra, hogy'), és reagálj természetesen az ellenérvekre is." }
+    ],
+    "connectors": [
+      { "category": "Megszorítás és ellentét", "examples": ["mindazonáltal", "jóllehet", "ugyanakkor", "annak ellenére, hogy"] },
+      { "category": "Ok és következmény", "examples": ["következésképpen", "ebből kifolyólag", "tekintettel arra, hogy", "ennek fényében"] },
+      { "category": "Tagolás és hangsúlyozás", "examples": ["mindenekelőtt", "egyrészt... másrészt...", "nem szabad figyelmen kívül hagyni", "ráadásul"] },
+      { "category": "Összegzés", "examples": ["összegzésképpen", "kétségkívül", "végső soron", "álláspontom szerint"] }
+    ]
+  }
+}

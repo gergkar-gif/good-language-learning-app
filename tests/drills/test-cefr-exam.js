@@ -107,7 +107,7 @@ assert.strictEqual(readingTareasA1[3].type, 'cloze-mc', 'Reading T4 must be cloz
 assert.strictEqual(readingTareasA1[3].items.length, 6, 'Reading T4 must have 6 items');
 
 const listeningTareasA1 = deleA1Data.skills.listening.tareas;
-assert.strictEqual(listeningTareasA1.length, 2, 'DELE A1 listening must have 2 tareas');
+assert.strictEqual(listeningTareasA1.length, 4, 'DELE A1 listening must have 4 official tareas');
 assert.strictEqual(listeningTareasA1[0].type, 'audio-mc');
 assert.strictEqual(listeningTareasA1[0].items.length, 6, 'Listening T1 must have 6 audio items');
 assert.strictEqual(listeningTareasA1[1].type, 'audio-interview');
@@ -146,11 +146,11 @@ assert.strictEqual(readingTareasA2[1].notices.length, 10, 'Reading T2 must have 
 assert.strictEqual(readingTareasA2[2].type, 'person-matching', 'Reading T3 must be person-matching');
 assert.strictEqual(readingTareasA2[2].people.length, 3, 'Reading T3 must have 3 people');
 assert.strictEqual(readingTareasA2[2].statements.length, 6, 'Reading T3 must have 6 statements');
-assert.strictEqual(readingTareasA2[3].type, 'cloze-mc', 'Reading T4 must be cloze-mc');
-assert.strictEqual(readingTareasA2[3].items.length, 6, 'Reading T4 must have 6 items');
+assert.strictEqual(readingTareasA2[3].type, 'reading-mc', 'Reading T4 must be reading-mc');
+assert.strictEqual(readingTareasA2[3].questions.length, 6, 'Reading T4 must have 6 questions');
 
 const listeningTareasA2 = deleA2Data.skills.listening.tareas;
-assert.strictEqual(listeningTareasA2.length, 2, 'DELE A2 listening must have 2 tareas');
+assert.strictEqual(listeningTareasA2.length, 4, 'DELE A2 listening must have 4 official tareas');
 assert.strictEqual(listeningTareasA2[0].type, 'audio-mc');
 assert.strictEqual(listeningTareasA2[0].items.length, 6, 'Listening T1 must have 6 audio items');
 assert.strictEqual(listeningTareasA2[1].type, 'audio-interview');
@@ -181,7 +181,7 @@ console.log('[PASS] ECL B1 Hungarian exam data verified.');
 const eclA1Data = JSON.parse(eclA1Raw);
 assert.strictEqual(eclA1Data.id, 'hu-ecl-a1-exam');
 assert.strictEqual(eclA1Data.level, 'A1');
-assert.strictEqual(eclA1Data.board, 'Pécsi Tudományegyetem / Nemzetközi ECL Központ');
+assert.strictEqual(eclA1Data.board, 'Európai Közös Referenciakeret (KER) · ECL előkészítő gyakorlóvizsga');
 requiredSkills.forEach(sk => {
     assert(eclA1Data.skills[sk], `ECL A1 must include ${sk} skill`);
     assert(Array.isArray(eclA1Data.skills[sk].tareas) && eclA1Data.skills[sk].tareas.length >= 2, `ECL A1 ${sk} must have at least 2 tareas`);
@@ -268,7 +268,7 @@ assert.strictEqual(readingTareasB2[3].type, 'cloze-mc', 'Reading T4 must be cloz
 assert.strictEqual(readingTareasB2[3].items.length, 6, 'Reading T4 must have 6 items');
 
 const listeningTareasB2 = deleB2Data.skills.listening.tareas;
-assert.strictEqual(listeningTareasB2.length, 2, 'DELE B2 listening must have 2 tareas');
+assert.strictEqual(listeningTareasB2.length, 5, 'DELE B2 listening must have 5 official tareas');
 assert.strictEqual(listeningTareasB2[0].type, 'audio-mc');
 assert.strictEqual(listeningTareasB2[0].items.length, 6, 'Listening T1 must have 6 audio items');
 assert.strictEqual(listeningTareasB2[1].type, 'audio-interview');

@@ -161,7 +161,77 @@ const CefrExam = (function () {
         }
 
         let _data = null;
+        let _loadedLang = null;
+        let _loadError = false;
         let _container = null;
+        let _renderGen = 0;
+        let _playGen = 0;
+        let _listeningTurnTimer = null;
+        let _speakingGen = 0;
+        let _visHandler = null;
+        let _mockPausedByVisibility = false;
+
+        function _levelCode() {
+            if (_data && _data.level) return String(_data.level).toUpperCase();
+            if (_id.includes('a1')) return 'A1';
+            if (_id.includes('a2')) return 'A2';
+            if (_id.includes('c1')) return 'C1';
+            if (_id.includes('b2')) return 'B2';
+            return 'B1';
+        }
+
+        function _revokeSpeakingAudioUrl() {
+            if (_state.speakingAudioBlobUrl) {
+                try {
+                    if (typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
+                        URL.revokeObjectURL(_state.speakingAudioBlobUrl);
+                    }
+                } catch (e) {}
+                _state.speakingAudioBlobUrl = null;
+            }
+        }
+
+        function _ensureVisibilityHandler() {
+            if (_visHandler || typeof document === 'undefined' || !document.addEventListener) return;
+            _visHandler = () => {
+                if (document.hidden) {
+                    if (_state.mockTimerInterval) {
+                        _stopMockTimer();
+                        _mockPausedByVisibility = true;
+                    }
+                    if (_state.listeningPlaying || _state.listeningIntermission) {
+                        _stopListeningTimers();
+                        _updateListeningConsole();
+                    }
+                    if (_state.speakingIsRecording) {
+                        _stopSpeakingRecording();
+                    }
+                } else if (_mockPausedByVisibility && _state.mockMode && !_state.mockTimeExpired && _state.mockTimerRemaining > 0) {
+                    _mockPausedByVisibility = false;
+                    _resumeMockTimer();
+                }
+            };
+            document.addEventListener('visibilitychange', _visHandler);
+        }
+
+        function _detachVisibilityHandler() {
+            if (_visHandler && typeof document !== 'undefined' && document.removeEventListener) {
+                document.removeEventListener('visibilitychange', _visHandler);
+                _visHandler = null;
+            }
+            _mockPausedByVisibility = false;
+        }
+
+        if (typeof document !== 'undefined' && document.addEventListener) {
+            document.addEventListener('language-changed', () => {
+                _data = null;
+                _loadedLang = null;
+                _loadError = false;
+                stop();
+                _state.activeTareaId = null;
+                _state.mockMode = false;
+            });
+        }
 
         let _state = {
             tab: 'tasks',           // 'tasks' | 'strategies' | 'mocks' | 'history'
@@ -281,12 +351,9 @@ const CefrExam = (function () {
             return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
         }
 
-        function _startMockSectionTimer(skillId) {
+        function _resumeMockTimer() {
             _stopMockTimer();
-            _state.mockTimeExpired = false;
-            const sk = _data && _data.skills && _data.skills[skillId];
-            const mins = (sk && sk.officialTimeMinutes) || 30;
-            _state.mockTimerRemaining = mins * 60;
+            _ensureVisibilityHandler();
             _state.mockTimerInterval = setInterval(() => {
                 _state.mockTimerRemaining--;
                 if (_state.mockTimerRemaining <= 0) {
@@ -305,6 +372,16 @@ const CefrExam = (function () {
             }, 1000);
         }
 
+        function _startMockSectionTimer(skillId) {
+            _stopMockTimer();
+            _mockPausedByVisibility = false;
+            _state.mockTimeExpired = false;
+            const sk = _data && _data.skills && _data.skills[skillId];
+            const mins = (sk && sk.officialTimeMinutes) || 30;
+            _state.mockTimerRemaining = mins * 60;
+            _resumeMockTimer();
+        }
+
         function _resetTaskRunState(tareaId) {
             _state.activeTareaId = tareaId;
             _state.readingAnswers = {};
@@ -314,8 +391,12 @@ const CefrExam = (function () {
             _state.listeningPass = 1;
             _state.listeningActiveItemId = null;
             _state.listeningItemPasses = {};
+            _state.listeningIntermission = false;
+            _state.writingActiveOption = 'A';
             _state.writingResult = null;
             _state.speakingResult = null;
+            _state.speakingTranscriptText = '';
+            _revokeSpeakingAudioUrl();
             _state.writingDraftText = _loadDraft(tareaId);
             _stopListeningTimers();
             _stopSpeakingStreams();
@@ -386,6 +467,9 @@ const CefrExam = (function () {
                     };
                 }
                 localStorage.setItem(_storageKey, JSON.stringify(prog));
+                if (typeof Sync !== 'undefined' && typeof Sync.scheduleAutoSave === 'function') {
+                    Sync.scheduleAutoSave();
+                }
             } catch (e) {}
             if (maxScore > 0 && typeof XP !== 'undefined') {
                 const earned = Math.max(15, Math.round((score / maxScore) * 40));
@@ -413,16 +497,30 @@ const CefrExam = (function () {
         }
 
         async function _loadData() {
-            if (_data) return _data;
+            const curLang = (typeof Lang !== 'undefined' && typeof Lang.code === 'function') ? Lang.code() : _lang;
+            if (_data && _loadedLang === curLang) return _data;
+            _loadError = false;
             try {
                 let res = await fetch(Lang.content(_dataFile));
                 const fallback = (typeof Lang.contentFallback === 'function') ? Lang.contentFallback() : null;
                 if (!res.ok && fallback) {
                     res = await fetch('content/' + fallback + '/' + _dataFile);
                 }
-                _data = res.ok ? await res.json() : null;
+                if (res.ok) {
+                    const parsed = await res.json();
+                    const afterLang = (typeof Lang !== 'undefined' && typeof Lang.code === 'function') ? Lang.code() : _lang;
+                    if (afterLang !== curLang) return null;
+                    _data = parsed;
+                    _loadedLang = curLang;
+                } else {
+                    _data = null;
+                    _loadedLang = null;
+                    _loadError = true;
+                }
             } catch (e) {
                 _data = null;
+                _loadedLang = null;
+                _loadError = true;
             }
             return _data;
         }
@@ -431,6 +529,11 @@ const CefrExam = (function () {
         // AUDIO & LISTENING RUNNER HELPERS
         // ========================================
         function _stopListeningTimers() {
+            _playGen++;
+            if (_listeningTurnTimer) {
+                clearTimeout(_listeningTurnTimer);
+                _listeningTurnTimer = null;
+            }
             if (_state.listeningPreviewTimer) {
                 clearInterval(_state.listeningPreviewTimer);
                 _state.listeningPreviewTimer = null;
@@ -445,6 +548,7 @@ const CefrExam = (function () {
                 window.speechSynthesis.cancel();
             }
             _state.listeningPlaying = false;
+            _state.listeningIntermission = false;
             _state.listeningActiveItemId = null;
         }
 
@@ -488,14 +592,18 @@ const CefrExam = (function () {
             }
         }
 
-        function _playTurnSequence(turns, turnIndex, onComplete) {
-            if (!_state.listeningPlaying || turnIndex >= turns.length) {
-                _state.listeningPlaying = false;
-                _state.listeningCurrentTurn = -1;
-                if (typeof onComplete === 'function') onComplete();
+        function _playTurnSequence(turns, turnIndex, onComplete, gen) {
+            const myGen = (gen !== undefined) ? gen : _playGen;
+            if (myGen !== _playGen || !_state.listeningPlaying || turnIndex >= turns.length) {
+                if (myGen === _playGen) {
+                    _state.listeningPlaying = false;
+                    _state.listeningCurrentTurn = -1;
+                    if (typeof onComplete === 'function') onComplete();
+                }
                 return;
             }
 
+            _ensureVisibilityHandler();
             _state.listeningCurrentTurn = turnIndex;
             _updateListeningConsole();
 
@@ -504,9 +612,11 @@ const CefrExam = (function () {
             const voiceGender = turn.gender || (turnIndex % 2 === 0 ? 'female' : 'male');
 
             _speakTurn(text, voiceGender, () => {
-                setTimeout(() => {
-                    if (_state.listeningPlaying) {
-                        _playTurnSequence(turns, turnIndex + 1, onComplete);
+                if (myGen !== _playGen) return;
+                _listeningTurnTimer = setTimeout(() => {
+                    _listeningTurnTimer = null;
+                    if (myGen === _playGen && _state.listeningPlaying) {
+                        _playTurnSequence(turns, turnIndex + 1, onComplete, myGen);
                     }
                 }, 500);
             });
@@ -705,6 +815,7 @@ const CefrExam = (function () {
         // SPEAKING RUNNER HELPERS (MIC & STT)
         // ========================================
         function _stopSpeakingStreams() {
+            _speakingGen++;
             if (_state.speakingPrepTimer) {
                 clearInterval(_state.speakingPrepTimer);
                 _state.speakingPrepTimer = null;
@@ -730,9 +841,23 @@ const CefrExam = (function () {
             _state.speakingIsRecording = false;
         }
 
+        function _showMicError() {
+            const msg = _t(
+                'No se pudo acceder al micrófono. Puedes redactar tu respuesta oral en el campo de texto.',
+                'A mikrofonhoz való hozzáférés nem sikerült. A válaszodat a szövegmezőbe is megírhatod.',
+                'Impossible d\'accéder au microphone. Vous pouvez rédiger votre réponse orale dans le champ de texte.',
+                'Impossibile accedere al microfono. Puoi scrivere la tua risposta orale nel campo di testo.'
+            );
+            const statusEl = document.getElementById('cefr-mic-status-label');
+            if (statusEl) statusEl.textContent = msg;
+            if (typeof UI !== 'undefined' && typeof UI.toast === 'function') UI.toast(msg);
+        }
+
         async function _startSpeakingRecording() {
             _state.speakingAudioChunks = [];
             _state.speakingTranscriptText = '';
+            const myGen = ++_speakingGen;
+            _ensureVisibilityHandler();
 
             if (typeof SpeechInput !== 'undefined') {
                 _state.speakingIsRecording = true;
@@ -745,11 +870,13 @@ const CefrExam = (function () {
                     manualStop: true,
                     lang: sttLang,
                     onInterim: (text) => {
+                        if (myGen !== _speakingGen) return;
                         _state.speakingTranscriptText = text;
                         const transcriptBox = document.getElementById('cefr-speaking-transcript-input');
                         if (transcriptBox) transcriptBox.value = text;
                     },
                     onFinal: (text) => {
+                        if (myGen !== _speakingGen) return;
                         if (text) {
                             _state.speakingTranscriptText = text;
                             const transcriptBox = document.getElementById('cefr-speaking-transcript-input');
@@ -759,12 +886,18 @@ const CefrExam = (function () {
                         render(_container);
                     },
                     onAudioReady: (audioUrl) => {
+                        if (myGen !== _speakingGen) {
+                            try { if (audioUrl && typeof URL !== 'undefined' && URL.revokeObjectURL) URL.revokeObjectURL(audioUrl); } catch (e) {}
+                            return;
+                        }
+                        _revokeSpeakingAudioUrl();
                         _state.speakingAudioBlobUrl = audioUrl;
                         if (!_state.speakingIsRecording) {
                             render(_container);
                         }
                     },
                     onAudioLevel: (level, meta) => {
+                        if (myGen !== _speakingGen) return;
                         const statusEl = document.getElementById('cefr-mic-status-label');
                         if (statusEl && _state.speakingIsRecording && meta && meta.isHearingVoice) {
                             statusEl.textContent = _t(
@@ -776,16 +909,12 @@ const CefrExam = (function () {
                         }
                     },
                     onError: (err) => {
+                        if (myGen !== _speakingGen) return;
                         console.warn('Microphone error:', err);
                         _state.speakingIsRecording = false;
                         render(_container);
                         if (err === 'permission-denied' || err === 'service-not-allowed' || err === 'insecure-context' || err === 'device-busy') {
-                            alert(_t(
-                                'No se pudo acceder al micrófono. Puedes redactar tu respuesta oral en el campo de texto.',
-                                'A mikrofonhoz való hozzáférés nem sikerült. A válaszodat a szövegmezőbe is megírhatod.',
-                                'Impossible d\'accéder au microphone. Vous pouvez rédiger votre réponse orale dans le champ de texte.',
-                                'Impossibile accedere al microfono. Puoi scrivere la tua risposta orale nel campo di testo.'
-                            ));
+                            _showMicError();
                         }
                     }
                 });
@@ -794,6 +923,10 @@ const CefrExam = (function () {
 
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                if (myGen !== _speakingGen) {
+                    stream.getTracks().forEach(track => track.stop());
+                    return;
+                }
                 _state.speakingMediaRecorder = new MediaRecorder(stream);
 
                 _state.speakingMediaRecorder.ondataavailable = (e) => {
@@ -802,9 +935,11 @@ const CefrExam = (function () {
 
                 _state.speakingMediaRecorder.onstop = () => {
                     const blob = new Blob(_state.speakingAudioChunks, { type: _state.speakingMediaRecorder.mimeType || 'audio/webm' });
-                    _state.speakingAudioBlobUrl = URL.createObjectURL(blob);
                     stream.getTracks().forEach(track => track.stop());
-                    _renderActiveTarea();
+                    if (myGen !== _speakingGen) return;
+                    _revokeSpeakingAudioUrl();
+                    _state.speakingAudioBlobUrl = URL.createObjectURL(blob);
+                    render(_container);
                 };
 
                 _state.speakingMediaRecorder.start();
@@ -812,12 +947,7 @@ const CefrExam = (function () {
                 _updateSpeakingUI();
             } catch (err) {
                 console.warn('Microphone access unavailable or denied:', err);
-                alert(_t(
-                    'No se pudo acceder al micrófono. Puedes redactar tu respuesta oral en el campo de texto.',
-                    'A mikrofonhoz való hozzáférés nem sikerült. A válaszodat a szövegmezőbe is megírhatod.',
-                    'Impossible d\'accéder au microphone. Vous pouvez rédiger votre réponse orale dans le champ de texte.',
-                    'Impossibile accedere al microfono. Puoi scrivere la tua risposta orale nel campo di testo.'
-                ));
+                _showMicError();
             }
         }
 
@@ -883,17 +1013,43 @@ const CefrExam = (function () {
             ? ProductionCheck
             : (typeof require === 'function' ? require('./production-check.js') : null);
 
-        function _taskSources(tarea) {
+        function _activeWritingSpec(tarea, optionLetter) {
+            if (tarea && Array.isArray(tarea.options) && tarea.options.length > 0) {
+                const letter = optionLetter || _state.writingActiveOption;
+                const opt = tarea.options.find(o => o.optionLetter === letter) || tarea.options[0];
+                return {
+                    prompt: opt.prompt || tarea.prompt || '',
+                    minWords: opt.minWords || tarea.minWords || 130,
+                    maxWords: opt.maxWords || tarea.maxWords || 150,
+                    targetKeywords: (Array.isArray(opt.targetKeywords) && opt.targetKeywords.length)
+                        ? opt.targetKeywords
+                        : (tarea.targetKeywords || []),
+                    sourceExtras: [opt.prompt, opt.title].filter(v => typeof v === 'string' && v)
+                };
+            }
+            return {
+                prompt: (tarea && tarea.prompt) || '',
+                minWords: (tarea && tarea.minWords) || 100,
+                maxWords: (tarea && tarea.maxWords) || 130,
+                targetKeywords: (tarea && tarea.targetKeywords) || [],
+                sourceExtras: []
+            };
+        }
+
+        function _taskSources(tarea, extraSources) {
             return [tarea.prompt, tarea.instructions, tarea.context, tarea.situation, tarea.text]
                 .concat(Array.isArray(tarea.bulletPoints) ? tarea.bulletPoints : [])
+                .concat(Array.isArray(extraSources) ? extraSources : [])
                 .filter(v => typeof v === 'string' && v);
         }
 
-        function _evaluateWritingText(text, tarea) {
-            const minWords = tarea.minWords || 100;
-            const maxWords = tarea.maxWords || 130;
-            const check = _Check.analyse(text, { minWords: minWords, targetKeywords: tarea.targetKeywords || [] },
-                { modality: 'written', sourceTexts: _taskSources(tarea) });
+        function _evaluateWritingText(text, tarea, optionLetter) {
+            const spec = _activeWritingSpec(tarea, optionLetter);
+            const minWords = spec.minWords;
+            const maxWords = spec.maxWords;
+            const targetKeywords = spec.targetKeywords;
+            const check = _Check.analyse(text, { minWords: minWords, targetKeywords: targetKeywords },
+                { modality: 'written', sourceTexts: _taskSources(tarea, spec.sourceExtras) });
             const wordCount = check.effectiveWords;
             const gate = !check.notTargetLanguage && wordCount >= minWords * 0.6;
 
@@ -906,10 +1062,11 @@ const CefrExam = (function () {
 
             // Connectors & cohesion (up to 6 pts)
             const isHu = _id.includes('hu');
-            const isA1 = (_data && _data.level === 'A1') || _id.includes('a1');
-            const isA2 = (_data && _data.level === 'A2') || _id.includes('a2');
-            const isB2 = (_data && _data.level === 'B2') || _id.includes('b2');
-            const levelCode = isA1 ? 'A1' : (isA2 ? 'A2' : (isB2 ? 'B2' : 'B1'));
+            const levelCode = _levelCode();
+            const isA1 = levelCode === 'A1';
+            const isA2 = levelCode === 'A2';
+            const isB2 = levelCode === 'B2';
+            const isC1 = levelCode === 'C1';
             const langCode = _lang !== 'es' ? _lang : (typeof Lang !== 'undefined' ? Lang.code() : 'es');
             const profileConnectors = (typeof Lang !== 'undefined' && typeof Lang.discourseConnectors === 'function')
                 ? Lang.discourseConnectors(levelCode, langCode)
@@ -926,6 +1083,11 @@ const CefrExam = (function () {
                         'után', 'aztán', 'amikor', 'ha', 'szerintem', 'például',
                         'szia', 'sziasztok', 'kedves', 'köszönöm', 'nagyon köszönöm',
                         'üdvözlettel', 'remélem', 'viszlát'
+                    ] : (isC1 ? [
+                        'mindazonáltal', 'ennek fényében', 'tekintettel arra, hogy', 'annak ellenére, hogy',
+                        'jóllehet', 'következésképpen', 'ebből kifolyólag', 'amennyiben', 'mindenekelőtt',
+                        'egyrészt', 'másrészt', 'ráadásul', 'ugyanakkor', 'összegzésképpen', 'kétségkívül',
+                        'álláspontom szerint', 'feltétlenül szükséges', 'nem szabad figyelmen kívül hagyni'
                     ] : (isB2 ? [
                         'véleményem szerint', 'úgy vélem, hogy', 'meglátásom szerint', 'álláspontom szerint',
                         'egyrészt', 'másrészt', 'elsőként', 'mindazonáltal', 'ennek ellenére',
@@ -938,7 +1100,7 @@ const CefrExam = (function () {
                         'azonban', 'ennek ellenére', 'bár', 'ugyanakkor', 'viszont',
                         'ezért', 'mivel', 'ennek következtében', 'így', 'tehát',
                         'nagyon köszönöm', 'üdvözlettel', 'remélem', 'fontos, hogy'
-                    ]))
+                    ])))
                 ) : (
                     isA1 ? [
                         'y', 'pero', 'porque', 'también', 'además', 'o',
@@ -949,6 +1111,11 @@ const CefrExam = (function () {
                         'cuando', 'después', 'luego', 'entonces', 'primero',
                         'hola', 'buenos días', 'estimado', 'gracias', 'muchas gracias',
                         'un saludo', 'un abrazo', 'hasta pronto', 'saludos', 'si', 'aunque'
+                    ] : (isC1 ? [
+                        'no obstante', 'sin embargo', 'pese a que', 'si bien', 'aun cuando',
+                        'por consiguiente', 'en consecuencia', 'de ahí que', 'asimismo', 'cabe destacar que',
+                        'conviene señalar que', 'en lo que respecta a', 'en última instancia', 'en definitiva',
+                        'por añadidura', 'dicho esto', 'a la luz de', 'resulta imprescindible'
                     ] : (isB2 ? [
                         'en primer lugar', 'por una parte', 'por otra parte', 'en lo que respecta a',
                         'sin embargo', 'no obstante', 'a pesar de que', 'si bien', 'pese a',
@@ -959,7 +1126,7 @@ const CefrExam = (function () {
                         'sin embargo', 'por lo tanto', 'en mi opinión', 'por un lado', 'por otro lado',
                         'en cuanto a', 'además', 'me encantaría', 'gracias por', 'un abrazo', 'aunque',
                         'de modo que', 'así que', 'dado que', 'es importante que', 'no creo que'
-                    ]))
+                    ])))
                 );
             }
             const foundConnectors = _Check.matchPhrases(text, examConnectors);
@@ -972,7 +1139,6 @@ const CefrExam = (function () {
 
             // Keyword compliance (up to 6 pts). A task without target
             // phrases marks vocabulary range instead of handing out a floor.
-            const targetKeywords = tarea.targetKeywords || [];
             const matchedKw = check.matchedKeywords;
             const kwScore = !gate ? 0
                 : (targetKeywords.length
@@ -1010,10 +1176,11 @@ const CefrExam = (function () {
             let lengthScore = check.notTargetLanguage ? 0
                 : (wordCount >= 60 ? 7 : (wordCount >= 30 ? 4 : (wordCount >= 15 ? 2 : 0)));
             const isHu = _id.includes('hu');
-            const isA1 = (_data && _data.level === 'A1') || _id.includes('a1');
-            const isA2 = (_data && _data.level === 'A2') || _id.includes('a2');
-            const isB2 = (_data && _data.level === 'B2') || _id.includes('b2');
-            const levelCode = isA1 ? 'A1' : (isA2 ? 'A2' : (isB2 ? 'B2' : 'B1'));
+            const levelCode = _levelCode();
+            const isA1 = levelCode === 'A1';
+            const isA2 = levelCode === 'A2';
+            const isB2 = levelCode === 'B2';
+            const isC1 = levelCode === 'C1';
             const langCode = _lang !== 'es' ? _lang : (typeof Lang !== 'undefined' ? Lang.code() : 'es');
             const profileConnectors = (typeof Lang !== 'undefined' && typeof Lang.discourseConnectors === 'function')
                 ? Lang.discourseConnectors(levelCode, langCode)
@@ -1023,12 +1190,14 @@ const CefrExam = (function () {
                 speakingConnectors = isHu ? (
                     isA1 ? ['és', 'mert', 'is', 'de', 'szintén', 'szerintem']
                         : (isA2 ? ['és', 'mert', 'is', 'de', 'szintén', 'szerintem', 'ezért', 'például', 'aztán']
+                        : (isC1 ? ['mindazonáltal', 'ennek fényében', 'jóllehet', 'következésképpen', 'álláspontom szerint', 'ugyanakkor', 'összegzésképpen', 'kétségkívül', 'egyrészt', 'másrészt']
                         : (isB2 ? ['véleményem szerint', 'úgy vélem', 'meglátásom szerint', 'elsőként', 'például', 'ugyanakkor', 'mindazonáltal', 'ennek következtében', 'másrészt', 'egyrészt', 'összességében']
-                        : ['véleményem szerint', 'szerintem', 'úgy gondolom', 'először is', 'például', 'ugyanakkor', 'azonban', 'ezért', 'másrészt', 'egyrészt'])))
+                        : ['véleményem szerint', 'szerintem', 'úgy gondolom', 'először is', 'például', 'ugyanakkor', 'azonban', 'ezért', 'másrészt', 'egyrészt']))))
                     : (isA1 ? ['porque', 'también', 'y', 'pero', 'además', 'por ejemplo']
                         : (isA2 ? ['porque', 'también', 'y', 'pero', 'además', 'por ejemplo', 'por eso', 'después', 'entonces']
+                        : (isC1 ? ['no obstante', 'si bien', 'por consiguiente', 'de ahí que', 'cabe destacar', 'en última instancia', 'en definitiva', 'asimismo', 'desde mi perspectiva', 'sin embargo']
                         : (isB2 ? ['en primer lugar', 'por ejemplo', 'en mi opinión', 'desde mi perspectiva', 'además', 'por consiguiente', 'no obstante', 'sin embargo', 'en definitiva', 'cabe destacar']
-                        : ['en primer lugar', 'por ejemplo', 'en mi opinión', 'además', 'por eso'])));
+                        : ['en primer lugar', 'por ejemplo', 'en mi opinión', 'además', 'por eso']))));
             }
             const foundConnectors = _Check.matchPhrases(text, speakingConnectors);
             const cohesionScore = gate ? Math.min(6, foundConnectors.length * 2) : 0;
@@ -1126,19 +1295,19 @@ const CefrExam = (function () {
                     : `<span class="cefr-status-pill is-pending">${_t('Pendiente', 'Nincs kitöltve', 'À faire', 'Da completare')}</span>`;
 
                 return `
-                    <div class="cefr-task-card" data-cefr-open-tarea="${_esc(t.id)}">
+                    <button type="button" class="cefr-task-card" data-cefr-open-tarea="${_esc(t.id)}">
                         <div class="cefr-task-card-header">
-                            <span class="cefr-task-pill">${_esc(t.title || _t(`Tarea ${t.tareaNum}`, `${t.tareaNum}. feladat`, `Exercice ${t.tareaNum}`, `Prova ${t.tareaNum}`, `Zadanie ${t.tareaNum}`, `Úloha ${t.tareaNum}`, `Úloha ${t.tareaNum}`))}</span>
+                            <span class="cefr-task-pill" lang="${_esc(_lang)}">${_esc(t.title || _t(`Tarea ${t.tareaNum}`, `${t.tareaNum}. feladat`, `Exercice ${t.tareaNum}`, `Prova ${t.tareaNum}`, `Zadanie ${t.tareaNum}`, `Úloha ${t.tareaNum}`, `Úloha ${t.tareaNum}`))}</span>
                             ${badgeHtml}
                         </div>
                         <div class="cefr-task-card-body">
-                            <p class="cefr-task-inst">${_esc(t.instructions || t.prompt || '')}</p>
+                            <p class="cefr-task-inst" lang="${_esc(_lang)}">${_esc(t.instructions || t.prompt || '')}</p>
                         </div>
                         <div class="cefr-task-card-footer">
                             <span class="cefr-task-meta">${_t('Comenzar práctica', 'Kattints a gyakorlás megkezdéséhez', "Commencer l'entraînement", 'Inizia la pratica')}</span>
                             <span class="cefr-task-arrow geo-triangle" aria-hidden="true"></span>
                         </div>
-                    </div>
+                    </button>
                 `;
             }).join('');
         }
@@ -1179,15 +1348,15 @@ const CefrExam = (function () {
                         : _t('Siguiente destreza →', 'Következő modul →', 'Compétence suivante →', 'Abilità successiva →'));
                 const warnCls = _state.mockTimerRemaining < 300 ? ' is-warning' : '';
                 mockBannerHtml = `
-                    <div class="cefr-mock-banner" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:12px 16px; margin-bottom:14px; background:var(--wash, #f6f4ef); border:1px solid var(--border, #ddd); border-left:3px solid var(--accent, #c44536); border-radius:var(--radius-sm, 2px);">
-                        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <div class="cefr-mock-banner">
+                        <div class="cefr-mock-banner-info">
                             <strong>${_t('Simulacro cronometrado', 'Időmérős próbavizsga', 'Examen blanc chronométré', 'Simulazione cronometrata')}</strong>
                             <span>· ${_esc((skill && skill.name) || _state.activeSkill)} (${curIdx + 1}/${tareas.length})</span>
-                            <span class="cefr-pass-pill${warnCls}" style="margin:0;">⏱ <span id="cefr-mock-timer-val">${_formatMockTime(_state.mockTimerRemaining)}</span></span>
-                            ${_state.mockTimeExpired ? `<span style="color:var(--danger, #b5382a); font-weight:600;">${_t('Tiempo agotado', 'Lejárt az idő', 'Temps écoulé', 'Tempo scaduto')}</span>` : ''}
+                            <span class="cefr-pass-pill cefr-mock-timer-pill${warnCls}"><span id="cefr-mock-timer-val">${_formatMockTime(_state.mockTimerRemaining)}</span></span>
+                            ${_state.mockTimeExpired ? `<span class="cefr-mock-expired">${_t('Tiempo agotado', 'Lejárt az idő', 'Temps écoulé', 'Tempo scaduto')}</span>` : ''}
                         </div>
-                        <div style="display:flex; align-items:center; gap:8px;">
-                            <button type="button" class="btn btn-primary" data-action="mock-next" style="padding:6px 12px; font-size:13px;">${nextLabel}</button>
+                        <div class="cefr-mock-banner-actions">
+                            <button type="button" class="btn btn-primary cefr-mock-next-btn" data-action="mock-next">${nextLabel}</button>
                         </div>
                     </div>
                 `;
@@ -1266,8 +1435,8 @@ const CefrExam = (function () {
                                         </div>
                                     </div>
                                     <div class="cefr-matching-picker">
-                                        <label class="cefr-select-label">${isHu ? 'Hozzárendelt hirdetés:' : 'Anuncio correspondiente:'}</label>
-                                        <select class="cefr-select" data-match-qid="${_esc(p.id)}" ${isSubmitted ? 'disabled' : ''}>
+                                        <label class="cefr-select-label" for="cefr-match-${_esc(p.id)}">${isHu ? 'Hozzárendelt hirdetés:' : 'Anuncio correspondiente:'}</label>
+                                        <select id="cefr-match-${_esc(p.id)}" class="cefr-select" lang="${_esc(_lang)}" data-match-qid="${_esc(p.id)}" ${isSubmitted ? 'disabled' : ''}>
                                             <option value="">-- ${isHu ? 'Válassz hirdetést' : 'Elige anuncio'} --</option>
                                             ${(tarea.notices || []).map(n => `
                                                 <option value="${_esc(n.id)}" ${selected === n.id ? 'selected' : ''}>
@@ -1432,8 +1601,8 @@ const CefrExam = (function () {
 
                             return `
                                 <div class="cefr-gap-row-card ${isCorrect ? 'is-correct' : (isWrong ? 'is-wrong' : '')}">
-                                    <span class="cefr-gap-row-label">${_t(`Hueco [___${g.num}___]:`, `[ ${g.num}. ]`, `Lacune ${g.num} :`, `Spazio ${g.num}:`, `Luka ${g.num}:`, `Mezera ${g.num}:`, `Medzera ${g.num}:`)}</span>
-                                    <select class="cefr-select" data-gap-qid="${_esc(g.id)}" ${isSubmitted ? 'disabled' : ''}>
+                                    <label class="cefr-gap-row-label" for="cefr-gap-${_esc(g.id)}">${_t(`Hueco [___${g.num}___]:`, `[ ${g.num}. ]`, `Lacune ${g.num} :`, `Spazio ${g.num}:`, `Luka ${g.num}:`, `Mezera ${g.num}:`, `Medzera ${g.num}:`)}</label>
+                                    <select id="cefr-gap-${_esc(g.id)}" class="cefr-select" lang="${_esc(_lang)}" data-gap-qid="${_esc(g.id)}" ${isSubmitted ? 'disabled' : ''}>
                                         <option value="">-- ${_t('Selecciona letra', 'Válassz megoldást', 'Choisir une lettre', 'Scegli lettera')} --</option>
                                         ${(tarea.options || []).map(o => `
                                             <option value="${_esc(o.letter)}" ${chosen === o.letter ? 'selected' : ''}>
@@ -1496,7 +1665,7 @@ const CefrExam = (function () {
             }
 
             return `
-                <div class="cefr-reading-stack">
+                <div class="cefr-reading-stack" lang="${_esc(_lang)}">
                     <div class="cefr-reading-stimulus-card">
                         <div class="cefr-stimulus-header">
                             <h4>${_esc(stimulusTitle)}</h4>
@@ -1621,8 +1790,8 @@ const CefrExam = (function () {
             }
 
             return `
-                <div class="cefr-listening-wrapper">
-                    <div id="cefr-audio-console" class="cefr-audio-console">
+                <div class="cefr-listening-wrapper" lang="${_esc(_lang)}">
+                    <div id="cefr-audio-console" class="cefr-audio-console" role="status" aria-live="polite">
                         <!-- Populated by _updateListeningConsole() -->
                     </div>
 
@@ -1687,22 +1856,25 @@ const CefrExam = (function () {
 
             const currentWords = _countWords(_state.writingDraftText);
             const isWordCountGood = currentWords >= minWords && currentWords <= maxWords;
-            const lvlTag = (_data && _data.level) || (_id.includes('a1') ? 'A1' : (_id.includes('a2') ? 'A2' : (_id.includes('b2') ? 'B2' : 'B1')));
+            const lvlTag = _levelCode();
+            const diacriticsHtml = (typeof UI !== 'undefined' && typeof UI.diacriticsBarHtml === 'function')
+                ? UI.diacriticsBarHtml('#cefr-writing-textarea')
+                : '';
 
             const hasAudioStimulus = !!(tarea.audio && tarea.audio.turns && tarea.audio.turns.length > 0);
             return `
-                <div class="cefr-writing-wrapper">
+                <div class="cefr-writing-wrapper" lang="${_esc(_lang)}">
                     ${optionSwitcherHtml}
 
                     ${hasAudioStimulus ? `
-                        <div id="cefr-audio-console" class="cefr-audio-console">
+                        <div id="cefr-audio-console" class="cefr-audio-console" role="status" aria-live="polite">
                             <!-- Populated by _updateListeningConsole() -->
                         </div>
                     ` : ''}
 
                     <div class="cefr-writing-prompt-card">
                         <div class="cefr-prompt-title">${_t('Instrucciones de la tarea:', 'A feladat leírása:', 'Consignes de la tâche :', 'Istruzioni della prova:')}</div>
-                        <div class="cefr-prompt-text">${_esc(activePrompt).split('\n\n').map(p => `<p>${_esc(p)}</p>`).join('')}</div>
+                        <div class="cefr-prompt-text">${String(activePrompt || '').split('\n\n').map(p => `<p>${_esc(p)}</p>`).join('')}</div>
                     </div>
 
                     <div class="cefr-editor-container">
@@ -1712,7 +1884,8 @@ const CefrExam = (function () {
                             </span>
                             <span class="cefr-draft-status">${_t('Borrador guardado automáticamente', 'Piszkozat automatikusan mentve', 'Brouillon enregistré automatiquement', 'Bozza salvata automaticamente')}</span>
                         </div>
-                        <textarea id="cefr-writing-textarea" class="cefr-textarea" placeholder="${_t('Escribe tu redacción aquí...', 'Írd ide a fogalmazásodat...', 'Rédigez votre texte ici...', 'Scrivi qui il tuo testo...')}" rows="12">${_esc(_state.writingDraftText)}</textarea>
+                        ${diacriticsHtml}
+                        <textarea id="cefr-writing-textarea" class="cefr-textarea" lang="${_esc(_lang)}" aria-label="${_esc(_t('Escribe tu redacción aquí...', 'Írd ide a fogalmazásodat...', 'Rédigez votre texte ici...', 'Scrivi qui il tuo testo...'))}" placeholder="${_t('Escribe tu redacción aquí...', 'Írd ide a fogalmazásodat...', 'Rédigez votre texte ici...', 'Scrivi qui il tuo testo...')}" rows="12">${_esc(_state.writingDraftText)}</textarea>
                     </div>
 
                     <div class="cefr-action-bar">
@@ -1761,18 +1934,18 @@ const CefrExam = (function () {
             if (!vs) return '';
             if (vs.type === 'bar-chart' && Array.isArray(vs.bars)) {
                 return `
-                    <div class="cefr-visual-stimulus" style="margin:12px 0 16px; padding:16px; background:#fff; border:1px solid var(--border, #ddd); border-radius:var(--radius-sm, 2px);">
-                        <div style="font-weight:700; margin-bottom:4px;">${_esc(vs.title || '')}</div>
-                        ${vs.subtitle ? `<div style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">${_esc(vs.subtitle)}</div>` : ''}
-                        <div style="display:flex; flex-direction:column; gap:10px;">
+                    <div class="cefr-visual-stimulus">
+                        <div class="cefr-visual-title">${_esc(vs.title || '')}</div>
+                        ${vs.subtitle ? `<div class="cefr-visual-subtitle">${_esc(vs.subtitle)}</div>` : ''}
+                        <div class="cefr-visual-bars">
                             ${vs.bars.map(b => `
                                 <div>
-                                    <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+                                    <div class="cefr-visual-bar-row">
                                         <span>${_esc(b.label)}</span>
                                         <strong>${_esc(String(b.value))}%</strong>
                                     </div>
-                                    <div style="height:10px; background:var(--wash, #f1eee7); border-radius:2px; overflow:hidden;">
-                                        <div style="height:100%; width:${Math.max(0, Math.min(100, Number(b.value) || 0))}%; background:${_esc(b.color || 'var(--accent, #c44536)')};"></div>
+                                    <div class="cefr-visual-bar-track">
+                                        <div class="cefr-visual-bar-fill" style="width:${Math.max(0, Math.min(100, Number(b.value) || 0))}%;background:${_esc(b.color || 'var(--accent)')};"></div>
                                     </div>
                                 </div>
                             `).join('')}
@@ -1792,22 +1965,25 @@ const CefrExam = (function () {
             const svg = scenes[vs.sceneId] || '';
             if (!svg) return '';
             return `
-                <figure class="cefr-visual-stimulus" style="margin:12px 0 16px; padding:12px; background:#fff; border:1px solid var(--border, #ddd); border-radius:var(--radius-sm, 2px);">
+                <figure class="cefr-visual-stimulus cefr-visual-figure">
                     ${svg}
-                    ${vs.caption ? `<figcaption style="font-size:13px; color:var(--text-muted); margin-top:8px;">${_esc(vs.caption)}</figcaption>` : ''}
+                    ${vs.caption ? `<figcaption class="cefr-visual-caption">${_esc(vs.caption)}</figcaption>` : ''}
                 </figure>
             `;
         }
 
         // 4. Speaking Tarea View
         function _renderSpeakingTarea(tarea) {
-            const lvlTag = (_data && _data.level) || (_id.includes('a1') ? 'A1' : (_id.includes('a2') ? 'A2' : (_id.includes('b2') ? 'B2' : 'B1')));
+            const lvlTag = _levelCode();
+            const diacriticsHtml = (typeof UI !== 'undefined' && typeof UI.diacriticsBarHtml === 'function')
+                ? UI.diacriticsBarHtml('#cefr-speaking-transcript-input')
+                : '';
             return `
-                <div class="cefr-speaking-wrapper">
+                <div class="cefr-speaking-wrapper" lang="${_esc(_lang)}">
                     <div class="cefr-speaking-prompt-card">
                         <div class="cefr-prompt-title">${_esc(tarea.title)}</div>
                         ${_renderVisualStimulus(tarea.visualStimulus)}
-                        <div class="cefr-prompt-text">${_esc(tarea.prompt).split('\n\n').map(p => `<p>${_esc(p)}</p>`).join('')}</div>
+                        <div class="cefr-prompt-text">${String(tarea.prompt || '').split('\n\n').map(p => `<p>${_esc(p)}</p>`).join('')}</div>
                         ${tarea.bulletPoints ? `
                             <ul class="cefr-prompt-bullets">
                                 ${tarea.bulletPoints.map(b => `<li>${_esc(b)}</li>`).join('')}
@@ -1817,7 +1993,7 @@ const CefrExam = (function () {
 
                     <div class="cefr-mic-console">
                         <div class="cefr-mic-status-wrap">
-                            <span id="cefr-mic-status-label" class="cefr-mic-status-label">
+                            <span id="cefr-mic-status-label" class="cefr-mic-status-label" role="status" aria-live="polite">
                                 ${_t('Micrófono listo. Pulsa para comenzar tu producción oral.', 'A mikrofon készen áll. Kattints a felvételhez.', 'Microphone prêt. Cliquez pour commencer votre production orale.', 'Microfono pronto. Premi per iniziare la produzione orale.')}
                             </span>
                         </div>
@@ -1832,7 +2008,8 @@ const CefrExam = (function () {
                         <label for="cefr-speaking-transcript-input" class="cefr-transcript-label">
                             ${_t('Transcripción de tu respuesta (puedes revisarla o editarla antes de evaluar):', 'A válaszod leirata (átnézheted vagy szerkesztheted az értékelés előtt):', 'Transcription de votre réponse (modifiable avant évaluation) :', 'Trascrizione della tua risposta (modificabile prima della valutazione):')}
                         </label>
-                        <textarea id="cefr-speaking-transcript-input" class="cefr-textarea cefr-transcript-textarea" rows="5" placeholder="${_t('Tu voz se transcribirá aquí en tiempo real...', 'A beszéded valós időben jelenik meg itt...', 'Votre voix sera transcrite ici...', 'La tua voce verrà trascritta qui...')}">${_esc(_state.speakingTranscriptText)}</textarea>
+                        ${diacriticsHtml}
+                        <textarea id="cefr-speaking-transcript-input" class="cefr-textarea cefr-transcript-textarea" lang="${_esc(_lang)}" rows="5" placeholder="${_t('Tu voz se transcribirá aquí en tiempo real...', 'A beszéded valós időben jelenik meg itt...', 'Votre voix sera transcrite ici...', 'La tua voce verrà trascritta qui...')}">${_esc(_state.speakingTranscriptText)}</textarea>
                     </div>
 
                     ${_state.speakingAudioBlobUrl ? `
@@ -1866,7 +2043,7 @@ const CefrExam = (function () {
         function _renderStrategiesTab() {
             if (!_data || !_data.strategies) return `<p class="cefr-empty">${_t('Guía no disponible.', 'Nincsenek elérhető stratégiák.', 'Guide non disponible.', 'Guida non disponibile.')}</p>`;
             const s = _data.strategies;
-            const lvlTag = (_data && _data.level) || (_id.includes('a1') ? 'A1' : (_id.includes('a2') ? 'A2' : 'B1'));
+            const lvlTag = _levelCode();
 
             return `
                 <div class="cefr-strategies-wrapper">
@@ -1901,7 +2078,7 @@ const CefrExam = (function () {
         // Mocks Tab
         function _renderMocksTab() {
             const isHu = _id.includes('hu');
-            const lvl = (_data && _data.level) || (_id.includes('a1') ? 'A1' : (_id.includes('a2') ? 'A2' : (_id.includes('b2') ? 'B2' : 'B1')));
+            const lvl = _levelCode();
             const title = (_data && _data.title) || _t(`Prueba DELE ${lvl}`, `ECL ${lvl} Nyelvvizsga`, `Épreuve DELF ${lvl}`, `Esame CILS ${lvl}`, `Certyfikat Polski ${lvl}`, `Zkouška CCE ${lvl}`, `Skúška ECL ${lvl}`);
             const rTime = (_data && _data.skills && _data.skills.reading && _data.skills.reading.officialTimeMinutes) || 45;
             const wTime = (_data && _data.skills && _data.skills.writing && _data.skills.writing.officialTimeMinutes) || 45;
@@ -2021,7 +2198,7 @@ const CefrExam = (function () {
             let passBreakdownHtml = '';
             if (passEval.mode === 'ecl-modular') {
                 passBreakdownHtml = `
-                    <div class="cefr-blocks-spec" style="margin-bottom:16px;">
+                    <div class="cefr-blocks-spec cefr-blocks-spec--history">
                         ${['reading', 'writing', 'listening', 'speaking'].map(sk => {
                             const info = passEval.skills[sk];
                             const val = info.attempted ? `${info.pct}% (${info.pts25}/25)` : '–';
@@ -2030,7 +2207,7 @@ const CefrExam = (function () {
                                 <div class="cefr-spec-card">
                                     <strong>${_esc(skillNames[sk])}</strong>
                                     <span class="cefr-pct-badge ${badgeCls}">${val}</span>
-                                    <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">≥ 60% (15/25)</div>
+                                    <div class="cefr-spec-threshold">≥ 60% (15/25)</div>
                                 </div>
                             `;
                         }).join('')}
@@ -2040,20 +2217,20 @@ const CefrExam = (function () {
                 const g1 = passEval.group1;
                 const g2 = passEval.group2;
                 passBreakdownHtml = `
-                    <div class="cefr-blocks-spec" style="margin-bottom:16px;">
+                    <div class="cefr-blocks-spec cefr-blocks-spec--history">
                         <div class="cefr-spec-card">
                             <strong>${_t('Grupo 1: Lectura + Escritura', '1. csoport', 'Pôle 1 : Écrit', 'Gruppo 1: Scritto')}</strong>
                             <span class="cefr-pct-badge ${!g1.complete ? '' : (g1.passed ? 'is-pass' : 'is-fail')}">
                                 ${g1.complete ? `${g1.pts50} / 50` : _t('Incompleto', 'Hiányos', 'Incomplet', 'Incompleto')}
                             </span>
-                            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">${_t('Mínimo 30 / 50 pts', 'Minimum 30 / 50', 'Minimum 30 / 50', 'Minimo 30 / 50')}</div>
+                            <div class="cefr-spec-threshold">${_t('Mínimo 30 / 50 pts', 'Minimum 30 / 50', 'Minimum 30 / 50', 'Minimo 30 / 50')}</div>
                         </div>
                         <div class="cefr-spec-card">
                             <strong>${_t('Grupo 2: Audición + Oral', '2. csoport', 'Pôle 2 : Oral', 'Gruppo 2: Orale')}</strong>
                             <span class="cefr-pct-badge ${!g2.complete ? '' : (g2.passed ? 'is-pass' : 'is-fail')}">
                                 ${g2.complete ? `${g2.pts50} / 50` : _t('Incompleto', 'Hiányos', 'Incomplet', 'Incompleto')}
                             </span>
-                            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">${_t('Mínimo 30 / 50 pts', 'Minimum 30 / 50', 'Minimum 30 / 50', 'Minimo 30 / 50')}</div>
+                            <div class="cefr-spec-threshold">${_t('Mínimo 30 / 50 pts', 'Minimum 30 / 50', 'Minimum 30 / 50', 'Minimo 30 / 50')}</div>
                         </div>
                     </div>
                 `;
@@ -2083,6 +2260,7 @@ const CefrExam = (function () {
                         ${rows.length === 0 ? `
                             <p class="cefr-empty">${_t("Aún no has completado ninguna tarea. Entrena en la pestaña 'Tareas oficiales'.", "Még nem fejeztél be egyetlen feladatot sem. Gyakorolj a 'Hivatalos feladattípusok' fülön!", "Vous n'avez encore terminé aucun exercice. Entraînez-vous dans l'onglet « Épreuves officielles ».", "Non hai ancora completato nessuna prova. Esercitati nella scheda 'Prove ufficiali'.")}</p>
                         ` : `
+                            <div class="cefr-table-wrap">
                             <table class="cefr-table">
                                 <thead>
                                     <tr>
@@ -2093,16 +2271,22 @@ const CefrExam = (function () {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    ${rows.map(r => `
+                                    ${rows.map(r => {
+                                        const skTareas = (_data && _data.skills && _data.skills[r.skill] && _data.skills[r.skill].tareas) || [];
+                                        const matchedTarea = skTareas.find(t => t.id === r.tareaId);
+                                        const tareaLabel = (matchedTarea && matchedTarea.title) ? matchedTarea.title : r.tareaId;
+                                        return `
                                         <tr>
                                             <td><strong>${_esc(skillNames[r.skill] || r.skill)}</strong></td>
-                                            <td>${_esc(r.tareaId)}</td>
+                                            <td lang="${_esc(_lang)}">${_esc(tareaLabel)}</td>
                                             <td>${r.rec.score} / ${r.rec.maxScore}</td>
                                             <td><span class="cefr-pct-badge ${r.rec.pct >= 60 ? 'is-pass' : 'is-fail'}">${r.rec.pct}%</span></td>
                                         </tr>
-                                    `).join('')}
+                                    `;
+                                    }).join('')}
                                 </tbody>
                             </table>
+                            </div>
                         `}
                     </div>
                 </div>
@@ -2138,15 +2322,7 @@ const CefrExam = (function () {
             // Open Tarea card
             root.querySelectorAll('[data-cefr-open-tarea]').forEach(card => {
                 card.addEventListener('click', () => {
-                    _state.activeTareaId = card.dataset.cefrOpenTarea;
-                    _state.readingSubmitted = false;
-                    _state.listeningSubmitted = false;
-                    _state.listeningPass = 1;
-                    _state.listeningActiveItemId = null;
-                    _state.listeningItemPasses = {};
-                    _state.writingResult = null;
-                    _state.speakingResult = null;
-                    _state.writingDraftText = _loadDraft(_state.activeTareaId);
+                    _resetTaskRunState(card.dataset.cefrOpenTarea);
                     render(_container);
                 });
             });
@@ -2403,8 +2579,33 @@ const CefrExam = (function () {
         async function render(container) {
             _container = container || _container;
             if (!_container) return;
+            const myRenderGen = ++_renderGen;
 
-            await _loadData();
+            const data = await _loadData();
+            if (myRenderGen !== _renderGen) return;
+
+            if (!data || !data.skills) {
+                const offlineMsg = (typeof navigator !== 'undefined' && navigator.onLine === false)
+                    ? _t('Sin conexión. Este examen no está en caché todavía.', 'Nincs internetkapcsolat. Ez a vizsga még nincs gyorsítótárban.', 'Hors ligne. Cet examen n\'est pas encore en cache.', 'Offline. Questo esame non è ancora in cache.')
+                    : _t('No se pudo cargar el examen. Comprueba tu conexión e inténtalo de nuevo.', 'A vizsga betöltése nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.', 'Impossible de charger l\'examen. Vérifiez votre connexion et réessayez.', 'Impossibile caricare l\'esame. Controlla la connessione e riprova.');
+                _container.innerHTML = `
+                    <div class="cefr-exam-hub" data-exam-id="${_esc(_id)}">
+                        <div class="cefr-header">
+                            <div class="cefr-header-left">
+                                <h2 class="cefr-title">${_esc(config.title)}</h2>
+                                <p class="cefr-subtitle">${_esc(config.subtitle)}</p>
+                            </div>
+                        </div>
+                        <div class="cefr-offline-box" role="status">
+                            <p>${_esc(offlineMsg)}</p>
+                            <button type="button" class="btn btn-primary" data-action="cefr-retry">${_t('Reintentar', 'Újrapróbálás', 'Réessayer', 'Riprova')}</button>
+                        </div>
+                    </div>
+                `;
+                const retryBtn = _container.querySelector('[data-action="cefr-retry"]');
+                if (retryBtn) retryBtn.addEventListener('click', () => render(_container));
+                return;
+            }
 
             let mainContentHtml = '';
             if (_state.activeTareaId) {
@@ -2446,24 +2647,45 @@ const CefrExam = (function () {
             }
         }
 
+        function handleBack() {
+            if (_state.mockMode) {
+                _exitMockMode('mocks');
+                render(_container);
+                return true;
+            }
+            if (_state.activeTareaId) {
+                _state.activeTareaId = null;
+                _stopListeningTimers();
+                _stopSpeakingStreams();
+                render(_container);
+                return true;
+            }
+            return false;
+        }
+
         function stop() {
+            _renderGen++;
             _stopMockTimer();
             _stopListeningTimers();
             _stopSpeakingStreams();
+            _revokeSpeakingAudioUrl();
+            _detachVisibilityHandler();
         }
 
         return {
             id: _id,
             render: render,
             stop: stop,
+            handleBack: handleBack,
             // For tests/test-cefr-exam-production.js: the offline markers & pass rules.
             _testHooks: {
-                writing: (text, tarea) => _evaluateWritingText(text, tarea),
+                writing: (text, tarea, optionLetter) => _evaluateWritingText(text, tarea, optionLetter),
                 speaking: (text, tarea, audio) => {
                     _state.speakingAudioBlobUrl = audio || null;
                     return _evaluateSpeakingText(text, tarea);
                 },
-                evaluatePass: (scores) => _evaluateExamPass(scores)
+                evaluatePass: (scores) => _evaluateExamPass(scores),
+                levelCode: () => _levelCode()
             }
         };
     }
@@ -2496,6 +2718,13 @@ const CefrExam = (function () {
         subtitle: 'Diplomas de Español como Lengua Extranjera · Modelo Oficial B2'
     });
 
+    const DeleC1Exam = createModule({
+        id: 'es-dele-c1-exam',
+        dataFile: 'dele-c1-exam.json',
+        title: 'Prueba DELE C1',
+        subtitle: 'Diplomas de Español como Lengua Extranjera · Modelo Oficial C1'
+    });
+
     const EclA1Exam = createModule({
         id: 'hu-ecl-a1-exam',
         dataFile: 'ecl-a1-exam.json',
@@ -2522,6 +2751,13 @@ const CefrExam = (function () {
         dataFile: 'ecl-b2-exam.json',
         title: 'ECL B2 Nyelvvizsga',
         subtitle: 'Európai Közös Referenciakeret (KER) · B2 szintű komplex nyelvvizsga-felkészítő'
+    });
+
+    const EclC1Exam = createModule({
+        id: 'hu-ecl-c1-exam',
+        dataFile: 'ecl-c1-exam.json',
+        title: 'ECL C1 Nyelvvizsga',
+        subtitle: 'Európai Közös Referenciakeret (KER) · C1 szintű komplex nyelvvizsga-felkészítő'
     });
 
     const CilsB1Exam = createModule({
@@ -2565,10 +2801,12 @@ const CefrExam = (function () {
         DeleA2Exam: DeleA2Exam,
         DeleB1Exam: DeleB1Exam,
         DeleB2Exam: DeleB2Exam,
+        DeleC1Exam: DeleC1Exam,
         EclA1Exam: EclA1Exam,
         EclA2Exam: EclA2Exam,
         EclB1Exam: EclB1Exam,
         EclB2Exam: EclB2Exam,
+        EclC1Exam: EclC1Exam,
         CilsB1Exam: CilsB1Exam,
         DelfB1Exam: DelfB1Exam,
         PlCertyfikatB1Exam: PlCertyfikatB1Exam,
@@ -2584,10 +2822,12 @@ if (typeof window !== 'undefined') {
     window.DeleA2Exam = CefrExam.DeleA2Exam;
     window.DeleB1Exam = CefrExam.DeleB1Exam;
     window.DeleB2Exam = CefrExam.DeleB2Exam;
+    window.DeleC1Exam = CefrExam.DeleC1Exam;
     window.EclA1Exam = CefrExam.EclA1Exam;
     window.EclA2Exam = CefrExam.EclA2Exam;
     window.EclB1Exam = CefrExam.EclB1Exam;
     window.EclB2Exam = CefrExam.EclB2Exam;
+    window.EclC1Exam = CefrExam.EclC1Exam;
     window.CilsB1Exam = CefrExam.CilsB1Exam;
     window.DelfB1Exam = CefrExam.DelfB1Exam;
     window.PlCertyfikatB1Exam = CefrExam.PlCertyfikatB1Exam;

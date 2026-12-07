@@ -14,6 +14,11 @@ const CcseExam = (function () {
 
     const STORAGE_KEY = 'parlour_es_ccse_exam_v1';
     let _data = null;
+    let _container = null;
+    let _options = null;
+    let _visHandler = null;
+    let _pausedByVisibility = false;
+    let _wrongMatchTimer = null;
     let _state = {
         tab: null,                // null (hub) | 'categories' | 'vocab' | 'mcq' | 'matching' | 'mocks'
         selectedCategory: null,   // null or category.id
@@ -28,6 +33,7 @@ const CcseExam = (function () {
         matchRightOrder: [],
         matchSelectedLeft: null,
         matchSolvedIds: {},
+        matchWrongId: null,
         mockOpen: false,
         activeMockId: 'mock-1',
         mockQuestions: [],
@@ -55,6 +61,9 @@ const CcseExam = (function () {
                 saved.mocks[mockId] = { points, maxPoints, passed, date: new Date().toISOString() };
             }
             localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+            if (typeof Sync !== 'undefined' && typeof Sync.scheduleAutoSave === 'function') {
+                Sync.scheduleAutoSave();
+            }
         } catch (e) {}
         if (maxPoints > 0 && typeof XP !== 'undefined') {
             const earned = Math.max(15, Math.round((points / maxPoints) * 40));
@@ -219,9 +228,33 @@ const CcseExam = (function () {
         }
     }
 
-    function _startTimer(container, options) {
+    function _ensureVisibilityHandler() {
+        if (_visHandler || typeof document === 'undefined' || !document.addEventListener) return;
+        _visHandler = () => {
+            if (document.hidden) {
+                if (_state.timerInterval) {
+                    _stopTimer();
+                    _pausedByVisibility = true;
+                }
+            } else if (_pausedByVisibility && _state.mockOpen && !_state.mockSubmitted && _state.timerEnabled && _state.timerRemaining > 0) {
+                _pausedByVisibility = false;
+                _resumeTimer(_container, _options);
+            }
+        };
+        document.addEventListener('visibilitychange', _visHandler);
+    }
+
+    function _detachVisibilityHandler() {
+        if (_visHandler && typeof document !== 'undefined' && document.removeEventListener) {
+            document.removeEventListener('visibilitychange', _visHandler);
+            _visHandler = null;
+        }
+        _pausedByVisibility = false;
+    }
+
+    function _resumeTimer(container, options) {
         _stopTimer();
-        _state.timerRemaining = 45 * 60; // 45 minutes
+        _ensureVisibilityHandler();
         _state.timerInterval = setInterval(() => {
             _state.timerRemaining--;
             if (_state.timerRemaining <= 0) {
@@ -233,6 +266,13 @@ const CcseExam = (function () {
                 _updateTimerDisplay(container);
             }
         }, 1000);
+    }
+
+    function _startTimer(container, options) {
+        _stopTimer();
+        _pausedByVisibility = false;
+        _state.timerRemaining = 45 * 60; // 45 minutes
+        _resumeTimer(container, options);
     }
 
     function _formatTime(sec) {
@@ -545,7 +585,7 @@ const CcseExam = (function () {
                 </div>
 
                 ${solvedCount === totalInRound && totalInRound > 0 ? `
-                    <div class="hce-match-banner" style="margin-bottom:16px; padding:12px 16px; background:var(--success-bg); border-left:3px solid var(--success); font-size:14px;">
+                    <div class="hce-match-banner">
                         ¡Excelente! Has emparejado todos los elementos de esta ronda. Pulsa «Nueva ronda» para continuar practicando.
                     </div>
                 ` : ''}
@@ -570,9 +610,10 @@ const CcseExam = (function () {
                         <div class="hce-match-col-title">Y luego su pareja correspondiente</div>
                         ${_state.matchRightOrder.map(item => {
                             const solved = !!_state.matchSolvedIds[item.id];
+                            const wrong = _state.matchWrongId === item.id;
                             return `
                                 <button type="button"
-                                        class="hce-match-tile${solved ? ' is-solved' : ''}"
+                                        class="hce-match-tile${solved ? ' is-solved' : ''}${wrong ? ' is-wrong' : ''}"
                                         data-ccse-right="${item.id}"
                                         ${solved ? 'disabled' : ''}>
                                     ${_esc(item.right)}
@@ -600,13 +641,13 @@ const CcseExam = (function () {
                 <div class="hce-section">
                     <p class="hce-section-desc">Cada examen consta de <strong>25 preguntas oficiales</strong> distribuidas estrictamente según el modelo del Instituto Cervantes. Se supera con un mínimo de <strong>${passMark} aciertos (60%)</strong>.</p>
                     
-                    <div style="margin: 16px 0 20px;">
-                        <button type="button" class="hce-primary-btn" data-ccse-mock-random="1" style="width:100%; justify-content:center; padding:14px 20px; font-size:1rem; cursor:pointer;">
-                            ⚡ Generar nuevo simulacro aleatorio (25 preguntas oficiales)
+                    <div class="ccse-random-cta-wrap">
+                        <button type="button" class="hce-primary-btn ccse-random-cta-btn" data-ccse-mock-random="1">
+                            Generar nuevo simulacro aleatorio (25 preguntas oficiales)
                         </button>
                     </div>
 
-                    <h3 style="font-size:1.1rem; margin:24px 0 8px; color:var(--text); font-family:var(--font-display);">Modelos oficiales de referencia</h3>
+                    <h3 class="ccse-models-heading">Modelos oficiales de referencia</h3>
                     ${_rows(mocks.map(m => {
                         const prev = saved[m.id];
                         return _row(`data-ccse-mock-id="${_esc(m.id)}"`, m.title,
@@ -639,20 +680,20 @@ const CcseExam = (function () {
         return `
             <div class="hce-section">
                 <!-- Top Status Bar -->
-                <div class="hce-toolbar hce-actions" style="margin-top:0; padding-bottom:12px; border-bottom:1px solid var(--border);">
-                    <span style="font-weight:500;">
+                <div class="hce-toolbar hce-actions ccse-status-bar">
+                    <span class="ccse-status-count">
                         ${_state.mockSubmitted ? `Examen finalizado · ${earnedPoints} / ${maxPoints} aciertos` : `${answeredCount} de ${questions.length} respondidas`}
                     </span>
-                    <div style="display:flex; align-items:center; gap:12px;">
+                    <div class="ccse-timer-controls">
                         ${!_state.mockSubmitted ? `
                             ${_state.timerEnabled ? `
-                                <span class="hce-points-badge" style="display:inline-flex; align-items:center; gap:6px; padding:6px 12px; font-weight:600;">
-                                    ⏱ <span id="ccse-timer-display">${_formatTime(_state.timerRemaining)}</span>
+                                <span class="hce-points-badge ccse-timer-badge">
+                                    <span id="ccse-timer-display">${_formatTime(_state.timerRemaining)}</span>
                                 </span>
                                 <button type="button" class="hce-link-btn" data-ccse-timer-toggle="0">Desactivar reloj</button>
                             ` : `
-                                <button type="button" class="hce-secondary-btn" data-ccse-timer-toggle="1" style="padding:6px 12px; font-size:13px;">
-                                    ⏱ Activar temporizador (45 min)
+                                <button type="button" class="hce-secondary-btn ccse-timer-btn" data-ccse-timer-toggle="1">
+                                    Activar temporizador (45 min)
                                 </button>
                             `}
                         ` : ''}
@@ -661,43 +702,43 @@ const CcseExam = (function () {
 
                 <!-- Submitted Results Dashboard -->
                 ${_state.mockSubmitted ? `
-                    <div class="hce-mock-result ${passed ? 'is-pass' : 'is-fail'}" style="margin:20px 0 24px; padding:18px 20px; background:var(--wash); border-radius:var(--radius-sm); border-top:3px solid ${passed ? 'var(--success)' : 'var(--danger)'};">
-                        <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
-                            <h4 class="hce-mock-result-title" style="margin:0; font-size:1.4rem;">
-                                Calificación Oficial: <span style="font-weight:700; color:${passed ? 'var(--success)' : 'var(--danger)'};">${passed ? 'APTO' : 'NO APTO'}</span>
+                    <div class="hce-mock-result ccse-mock-result ${passed ? 'is-pass' : 'is-fail'}">
+                        <div class="ccse-result-head">
+                            <h4 class="hce-mock-result-title ccse-result-title">
+                                Calificación Oficial: <span class="ccse-verdict ${passed ? 'is-pass' : 'is-fail'}">${passed ? 'APTO' : 'NO APTO'}</span>
                             </h4>
-                            <span style="font-size:1.1rem; font-weight:600;">${earnedPoints} / ${maxPoints} aciertos (${pct}%)</span>
+                            <span class="ccse-result-score">${earnedPoints} / ${maxPoints} aciertos (${pct}%)</span>
                         </div>
-                        <p style="margin:10px 0 16px; font-size:15px; line-height:1.5;">
+                        <p class="ccse-result-summary">
                             ${passed 
                                 ? '¡Enhorabuena! Has superado con éxito la prueba de Conocimientos Constitucionales y Socioculturales de España superando el mínimo legal de 15 aciertos.'
                                 : 'Resultado insuficiente para superar la prueba real. El Instituto Cervantes exige un mínimo de 15 aciertos sobre 25 preguntas. Revisa tus respuestas a continuación y vuelve a intentarlo.'}
                         </p>
 
                         <!-- Breakdown by Task -->
-                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px; margin-bottom:18px;">
+                        <div class="ccse-breakdown-grid">
                             ${Object.keys(taskScores).map(tk => {
                                 const st = taskScores[tk];
                                 const meta = TAREA_META[tk];
                                 return `
-                                    <div style="background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); padding:8px 10px; text-align:center;">
-                                        <div style="font-size:12px; color:var(--muted);">${meta.name}</div>
-                                        <div style="font-size:1.1rem; font-weight:600; margin-top:2px;">${st.got} / ${st.total}</div>
+                                    <div class="ccse-breakdown-cell">
+                                        <div class="ccse-breakdown-label">${meta.name}</div>
+                                        <div class="ccse-breakdown-val">${st.got} / ${st.total}</div>
                                     </div>
                                 `;
                             }).join('')}
                         </div>
 
-                        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                        <div class="ccse-result-actions">
                             <button type="button" class="hce-primary-btn" data-ccse-mock-retry="1">Repetir este examen</button>
                             <button type="button" class="hce-secondary-btn" data-ccse-mock-random="1">Nuevo simulacro aleatorio</button>
-                            <button type="button" class="hce-link-btn" data-ccse-back="section" style="margin-left:auto;">← Lista de simulacros</button>
+                            <button type="button" class="hce-link-btn ccse-result-back" data-ccse-back="section">← Lista de simulacros</button>
                         </div>
                     </div>
                 ` : ''}
 
                 <!-- Question List with Task Separators -->
-                <div class="hce-mcq-list" style="margin-top:20px;">
+                <div class="hce-mcq-list ccse-mcq-list">
                     ${questions.map((q, idx) => {
                         const chosen = _state.mockAnswers[idx];
                         const meta = TAREA_META[q.tarea] || { name: 'Tarea', title: '' };
@@ -705,9 +746,9 @@ const CcseExam = (function () {
                         // Show task header divider before the first question of each task
                         const isTaskHeader = idx === 0 || q.tarea !== questions[idx - 1].tarea;
                         const headerHtml = isTaskHeader ? `
-                            <div class="ccse-task-header" style="margin:28px 0 14px; padding:10px 14px; background:var(--wash); border-left:3px solid var(--primary); border-radius:var(--radius-sm);">
-                                <h4 style="margin:0; font-size:1rem; font-weight:600; font-family:var(--font-display);">${meta.name} · ${meta.title}</h4>
-                                <span style="font-size:13px; color:var(--muted);">${meta.format}</span>
+                            <div class="ccse-task-header">
+                                <h4 class="ccse-task-header-title">${meta.name} · ${meta.title}</h4>
+                                <span class="ccse-task-header-format">${meta.format}</span>
                             </div>
                         ` : '';
 
@@ -750,8 +791,8 @@ const CcseExam = (function () {
 
                 <!-- Submit Bar -->
                 ${!_state.mockSubmitted ? `
-                    <div class="hce-mock-submit-bar" style="margin-top:28px; padding-top:20px; border-top:1px solid var(--border); text-align:center;">
-                        <button type="button" class="hce-primary-btn" data-ccse-mock-submit="1" style="padding:14px 28px; font-size:1.05rem; cursor:pointer;">
+                    <div class="hce-mock-submit-bar ccse-submit-bar">
+                        <button type="button" class="hce-primary-btn ccse-submit-btn" data-ccse-mock-submit="1">
                             Entregar examen y ver calificación oficial (${answeredCount} de ${questions.length})
                         </button>
                     </div>
@@ -890,8 +931,16 @@ const CcseExam = (function () {
                 if (rightId === _state.matchSelectedLeft) {
                     _state.matchSolvedIds[rightId] = true;
                     _state.matchSelectedLeft = null;
+                    _state.matchWrongId = null;
                 } else {
                     _state.matchSelectedLeft = null;
+                    _state.matchWrongId = rightId;
+                    if (_wrongMatchTimer) clearTimeout(_wrongMatchTimer);
+                    _wrongMatchTimer = setTimeout(() => {
+                        _wrongMatchTimer = null;
+                        _state.matchWrongId = null;
+                        if (_container && _state.tab === 'matching' && _state.matchOpen) _paint(_container, _options);
+                    }, 500);
                 }
                 _paint(container, options);
                 return;
@@ -972,7 +1021,7 @@ const CcseExam = (function () {
     function _paint(container, options) {
         if (!_data) return;
         container.innerHTML = `
-            <div class="hce-root">
+            <div class="hce-root" lang="es">
                 ${_renderHeader(options)}
                 ${_renderBody()}
             </div>
@@ -981,6 +1030,8 @@ const CcseExam = (function () {
 
     async function render(container, options) {
         if (!container) return;
+        _container = container;
+        _options = options || null;
         container.innerHTML = '<p class="text-muted level-empty">Cargando preparación del Examen CCSE…</p>';
         try {
             await _loadData();
@@ -990,18 +1041,50 @@ const CcseExam = (function () {
             _paint(container, options);
         } catch (err) {
             console.error('CcseExam render failed:', err);
-            container.innerHTML = '<p class="text-muted level-empty">No se pudo cargar el módulo de examen CCSE.</p>';
+            const offlineMsg = (typeof navigator !== 'undefined' && navigator.onLine === false)
+                ? 'Sin conexión. El módulo CCSE aún no está en caché.'
+                : 'No se pudo cargar el módulo de examen CCSE.';
+            container.innerHTML = `
+                <div class="cefr-offline-box" role="status">
+                    <p>${_esc(offlineMsg)}</p>
+                    <button type="button" class="hce-primary-btn" data-ccse-retry="1">Reintentar</button>
+                </div>
+            `;
+            const retryBtn = container.querySelector('[data-ccse-retry]');
+            if (retryBtn) retryBtn.addEventListener('click', () => render(container, options));
         }
+    }
+
+    function handleBack() {
+        if (!_container) return false;
+        if (_itemOpen()) {
+            _closeItem();
+            _go(_container, _options);
+            return true;
+        }
+        if (_state.tab) {
+            _stopTimer();
+            _state.tab = null;
+            _go(_container, _options);
+            return true;
+        }
+        return false;
     }
 
     // Called by Workshop when navigating away
     function stop() {
         _stopTimer();
+        _detachVisibilityHandler();
+        if (_wrongMatchTimer) {
+            clearTimeout(_wrongMatchTimer);
+            _wrongMatchTimer = null;
+        }
     }
 
     return {
         render,
         stop,
+        handleBack,
         // Exposed for testing
         _generateRandomMock,
         _loadMockQuestions

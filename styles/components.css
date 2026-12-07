@@ -8489,7 +8489,7 @@ body.has-pl-note-docked {
 
 .hce-fact-card {
   padding: 16px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border, #e2ded6);
   background: var(--bg, #faf8f4);
 }
@@ -8579,7 +8579,7 @@ body.has-pl-note-docked {
 .hce-points-badge {
   font-size: 11px;
   padding: 2px 8px;
-  border-radius: 99px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border, #e2ded6);
   color: var(--muted, #666);
 }
@@ -8605,7 +8605,7 @@ body.has-pl-note-docked {
 .hce-filter-chip {
   padding: 6px 12px;
   font-size: 12.5px;
-  border-radius: 99px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border, #e2ded6);
   background: var(--surface, #fff);
   color: var(--text, #1a1a1a);
@@ -8626,7 +8626,7 @@ body.has-pl-note-docked {
 
 .hce-mcq-card {
   padding: 16px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border, #e2ded6);
   background: var(--surface, #fff);
 }
@@ -8655,7 +8655,7 @@ body.has-pl-note-docked {
   padding: 10px 14px;
   text-align: left;
   font-size: 13.5px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border, #e2ded6);
   background: var(--bg, #faf8f4);
   color: var(--text, #1a1a1a);
@@ -8814,6 +8814,123 @@ body.has-pl-note-docked {
   display: flex;
   justify-content: center;
 }
+
+.hce-section-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.hce-section-desc--inline { margin: 0; }
+.hce-timer-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hce-timer-btn,
+.ccse-timer-btn {
+  padding: 6px 12px;
+  font-size: 0.84rem;
+}
+.hce-short-input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+}
+.hce-expected-answer {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.ccse-random-cta-wrap { margin: 16px 0 20px; }
+.ccse-random-cta-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 14px 20px;
+  font-size: 1rem;
+}
+.ccse-models-heading {
+  font-size: 1.1rem;
+  margin: 24px 0 8px;
+  color: var(--text);
+  font-family: var(--font-display);
+}
+.ccse-status-bar {
+  margin-top: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.ccse-status-count { font-weight: 500; }
+.ccse-timer-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ccse-timer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-weight: 600;
+}
+.ccse-mock-result {
+  margin: 20px 0 24px;
+  padding: 18px 20px;
+  background: var(--wash);
+  border-radius: var(--radius-sm);
+  border-top: 3px solid var(--danger);
+}
+.ccse-mock-result.is-pass { border-top-color: var(--success); }
+.ccse-result-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ccse-result-title { margin: 0; font-size: 1.35rem; }
+.ccse-verdict { font-weight: 700; color: var(--danger); }
+.ccse-verdict.is-pass { color: var(--success); }
+.ccse-result-score { font-size: 1.05rem; font-weight: 600; }
+.ccse-result-summary { margin: 10px 0 16px; font-size: 0.95rem; line-height: 1.5; }
+.ccse-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.ccse-breakdown-cell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  text-align: center;
+}
+.ccse-breakdown-label { font-size: 0.78rem; color: var(--muted); }
+.ccse-breakdown-val { font-size: 1.05rem; font-weight: 600; margin-top: 2px; }
+.ccse-result-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.ccse-result-back { margin-left: auto; }
+.ccse-mcq-list { margin-top: 20px; }
+.ccse-task-header-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-display);
+}
+.ccse-task-header-format { font-size: 0.84rem; color: var(--muted); }
+.ccse-submit-bar {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.ccse-submit-btn { padding: 14px 28px; font-size: 1rem; }
 
 /* ==== The Composed Room overhaul (folded in from overhaul.css, 2026-09-30) ==== */
 

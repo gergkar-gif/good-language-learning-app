@@ -133,7 +133,7 @@ console.log('[PASS] engine/ccse-exam.js structure and exports verified.');
 // 7. Verify Workshop Integration
 const workshopCode = fs.readFileSync(WORKSHOP_PATH, 'utf-8');
 assert(workshopCode.includes("'es-ccse-exam'"), 'workshop.js must register es-ccse-exam');
-assert(workshopCode.includes("langs: ['es-es']"), 'es-ccse-exam must be scoped to es-es per learner instruction');
+assert(workshopCode.includes("langs: ['es', 'es-es', 'es-latam']"), 'es-ccse-exam must be available to both es-es and es-latam');
 assert(workshopCode.includes("'es-ccse-exam': typeof CcseExam !== 'undefined' ? CcseExam : null"), 'workshop.js must map es-ccse-exam in _moduleFor');
 console.log('[PASS] engine/workshop.js integration verified.');
 

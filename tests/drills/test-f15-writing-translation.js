@@ -475,8 +475,8 @@ function loadScript(sandbox, relPath, exportName) {
         assert.ok(translationSrc.includes('_seen / Math.max(1, _queue.length)'));
     });
 
-    check('init.js wires WritingDriller.handleBack()', () => {
-        assert.ok(initSrc.includes("Workshop.activeDriller() === 'writing'") && initSrc.includes('WritingDriller.handleBack()'));
+    check('init.js wires WritingDriller.handleBack() via Workshop.handleBack()', () => {
+        assert.ok(initSrc.includes('Workshop.handleBack'));
     });
 
     check('workshop.css removes .wr-exchange-card hover lift and unscoped light-mode-breaking selectors', () => {

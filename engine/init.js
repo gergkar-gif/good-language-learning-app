@@ -173,12 +173,7 @@ function _handleAppBack() {
     const drillsTab = document.getElementById('drills');
     if (_isElementVisible(drillsTab) && typeof Workshop !== 'undefined' &&
         typeof Workshop.activeDriller === 'function' && Workshop.activeDriller()) {
-        if (Workshop.activeDriller() === 'speaking' && typeof SpeakingDriller !== 'undefined' &&
-            typeof SpeakingDriller.handleBack === 'function' && SpeakingDriller.handleBack()) {
-            return true;
-        }
-        if (Workshop.activeDriller() === 'writing' && typeof WritingDriller !== 'undefined' &&
-            typeof WritingDriller.handleBack === 'function' && WritingDriller.handleBack()) {
+        if (typeof Workshop.handleBack === 'function' && Workshop.handleBack()) {
             return true;
         }
         if (typeof Workshop.close === 'function') {

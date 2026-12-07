@@ -5795,12 +5795,16 @@ body:has(.dkb-game) .content, body:has(.dkb-lobby) .content, body:has(.dkb-done)
   gap: 12px;
 }
 .cefr-task-card {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 18px 20px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -6581,6 +6585,132 @@ body:has(.dkb-game) .content, body:has(.dkb-lobby) .content, body:has(.dkb-done)
 }
 .cefr-mock-cta-wrap {
   margin-top: 16px;
+}
+.cefr-mock-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  background: var(--wash);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+}
+.cefr-mock-banner-info,
+.cefr-mock-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cefr-mock-timer-pill {
+  margin: 0;
+}
+.cefr-mock-expired {
+  color: var(--danger);
+  font-weight: 600;
+}
+.cefr-mock-next-btn {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+.cefr-visual-stimulus {
+  margin: 12px 0 16px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.cefr-visual-figure {
+  padding: 12px;
+}
+.cefr-visual-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+.cefr-visual-subtitle {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.cefr-visual-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cefr-visual-bar-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+.cefr-visual-bar-track {
+  height: 10px;
+  background: var(--wash);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.cefr-visual-bar-fill {
+  height: 100%;
+}
+.cefr-visual-caption {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.cefr-blocks-spec--history {
+  margin-bottom: 16px;
+}
+.cefr-spec-threshold {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.cefr-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.cefr-offline-box {
+  padding: 20px;
+  background: var(--wash);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 12px;
+}
+.cefr-offline-box p {
+  margin: 0;
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .cefr-history-summary {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .cefr-blocks-spec {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .cefr-skill-chip {
+    min-width: 0;
+    flex: 1 1 140px;
+  }
+  .cefr-task-card {
+    padding: 14px;
+  }
+  .cefr-task-card-header {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
 }
 
 /* ============================================

@@ -18,6 +18,11 @@ const HuCulturalExam = (function () {
 
     const STORAGE_KEY = 'parlour_hu_cultural_exam_v1';
     let _data = null;
+    let _container = null;
+    let _options = null;
+    let _visHandler = null;
+    let _pausedByVisibility = false;
+    let _wrongMatchTimer = null;
     let _state = {
         // Navigation: the exam opens on a hub of five sections. A section opens
         // its own screen, and most of those open one item at a time.
@@ -34,7 +39,7 @@ const HuCulturalExam = (function () {
         matchRightOrder: [],
         matchSelectedLeft: null,
         matchSolvedIds: {},
-        matchWrongFlash: false,
+        matchWrongId: null,
         mockOpen: false,          // false: list of mock exams; true: the exam
         activeMockId: 'mock-1',
         mockAnswers: {},          // { [qIndex]: optionIdx }
@@ -61,6 +66,9 @@ const HuCulturalExam = (function () {
                 saved.mocks[mockId] = { points, maxPoints, passed, date: new Date().toISOString() };
             }
             localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+            if (typeof Sync !== 'undefined' && typeof Sync.scheduleAutoSave === 'function') {
+                Sync.scheduleAutoSave();
+            }
         } catch (e) {}
         if (maxPoints > 0 && typeof XP !== 'undefined') {
             const earned = Math.max(15, Math.round((points / maxPoints) * 40));
@@ -301,11 +309,11 @@ const HuCulturalExam = (function () {
                                 <h4 class="hce-fact-title">${_esc(f.title)}</h4>
                                 <span class="hce-fact-sub">${_esc(f.subtitle)}</span>
                             </div>
-                            <p class="hce-fact-hu">${_esc(f.explanationHu)}</p>
+                            <p class="hce-fact-hu" lang="hu">${_esc(f.explanationHu)}</p>
                             ${_state.showEnglishAll ? `
                                 <p class="hce-fact-en">${_esc(f.explanationEn)}</p>
                             ` : ''}
-                            <div class="hce-fact-clue">
+                            <div class="hce-fact-clue" lang="hu">
                                 <strong>Vizsgakulcs:</strong> ${_esc(f.examClue)}
                             </div>
                         </article>
@@ -324,11 +332,11 @@ const HuCulturalExam = (function () {
                     ${vocab.map(v => `
                         <div class="hce-vocab-card">
                             <div class="hce-vocab-top">
-                                <strong class="hce-vocab-term">${_esc(v.term)}</strong>
+                                <strong class="hce-vocab-term" lang="hu">${_esc(v.term)}</strong>
                                 ${_categoryBadge(v.category)}
                             </div>
                             <div class="hce-vocab-en">${_esc(v.english)}</div>
-                            <div class="hce-vocab-ctx">„${_esc(v.examContext)}”</div>
+                            <div class="hce-vocab-ctx" lang="hu">„${_esc(v.examContext)}”</div>
                         </div>
                     `).join('')}
                 </div>
@@ -386,8 +394,8 @@ const HuCulturalExam = (function () {
                                     <span class="hce-mcq-num">Question ${idx + 1}</span>
                                     ${_state.mcqCategory === 'all' ? _categoryBadge(q.category) : ''}
                                 </div>
-                                <p class="hce-mcq-q">${_esc(q.question)}</p>
-                                <div class="hce-mcq-options">
+                                <p class="hce-mcq-q" lang="hu">${_esc(q.question)}</p>
+                                <div class="hce-mcq-options" lang="hu">
                                     ${(q.options || []).map((opt, oi) => {
                                         let cls = 'hce-mcq-opt';
                                         if (isAnswered) {
@@ -463,9 +471,11 @@ const HuCulturalExam = (function () {
                         <div class="hce-match-col-title">Then its pair</div>
                         ${_state.matchRightOrder.map(item => {
                             const solved = !!_state.matchSolvedIds[item.id];
+                            const wrong = _state.matchWrongId === item.id;
                             return `
                                 <button type="button"
-                                        class="hce-match-tile${solved ? ' is-solved' : ''}"
+                                        class="hce-match-tile${solved ? ' is-solved' : ''}${wrong ? ' is-wrong' : ''}"
+                                        lang="hu"
                                         data-hce-right="${item.id}"
                                         ${solved ? 'disabled' : ''}>
                                     ${_esc(item.right)}
@@ -483,6 +493,30 @@ const HuCulturalExam = (function () {
             clearInterval(_state.timerInterval);
             _state.timerInterval = null;
         }
+    }
+
+    function _ensureVisibilityHandler() {
+        if (_visHandler || typeof document === 'undefined' || !document.addEventListener) return;
+        _visHandler = () => {
+            if (document.hidden) {
+                if (_state.timerInterval) {
+                    _stopTimer();
+                    _pausedByVisibility = true;
+                }
+            } else if (_pausedByVisibility && _state.mockOpen && !_state.mockSubmitted && _state.timerEnabled && _state.timerRemaining > 0) {
+                _pausedByVisibility = false;
+                _resumeTimer(_container, _options);
+            }
+        };
+        document.addEventListener('visibilitychange', _visHandler);
+    }
+
+    function _detachVisibilityHandler() {
+        if (_visHandler && typeof document !== 'undefined' && document.removeEventListener) {
+            document.removeEventListener('visibilitychange', _visHandler);
+            _visHandler = null;
+        }
+        _pausedByVisibility = false;
     }
 
     function _formatTime(sec) {
@@ -539,10 +573,9 @@ const HuCulturalExam = (function () {
         _saveMockScore(exam.id, pts, _data.maxPoints || 30, pts >= (_data.passThresholdPoints || 16));
     }
 
-    function _startTimer(container, options) {
+    function _resumeTimer(container, options) {
         _stopTimer();
-        const mins = (_data && _data.officialDurationMinutes) || 60;
-        _state.timerRemaining = mins * 60;
+        _ensureVisibilityHandler();
         _state.timerInterval = setInterval(() => {
             _state.timerRemaining--;
             if (_state.timerRemaining <= 0) {
@@ -554,6 +587,14 @@ const HuCulturalExam = (function () {
                 _updateTimerDisplay(container);
             }
         }, 1000);
+    }
+
+    function _startTimer(container, options) {
+        _stopTimer();
+        _pausedByVisibility = false;
+        const mins = (_data && _data.officialDurationMinutes) || 60;
+        _state.timerRemaining = mins * 60;
+        _resumeTimer(container, options);
     }
 
     function _renderMocksTab() {
@@ -591,20 +632,26 @@ const HuCulturalExam = (function () {
             return q.type === 'short-answer' ? Boolean(String(v || '').trim()) : v !== undefined;
         }).length;
 
+        const hasShortAnswer = questions.some(q => q.type === 'short-answer');
+        const diacriticsHtml = (!_state.mockSubmitted && hasShortAnswer && typeof UI !== 'undefined' && typeof UI.diacriticsBarHtml === 'function')
+            ? UI.diacriticsBarHtml('.hce-short-input')
+            : '';
+
         return `
             <div class="hce-section">
                 ${!_state.mockSubmitted ? `
-                    <div class="hce-section-controls" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-                        <span class="hce-section-desc" style="margin:0;">Answered: ${answeredCount} / ${questions.length} · Official limit: ${durationMins} min</span>
-                        <div style="display:flex; align-items:center; gap:10px;">
+                    <div class="hce-section-controls">
+                        <span class="hce-section-desc hce-section-desc--inline">Answered: ${answeredCount} / ${questions.length} · Official limit: ${durationMins} min</span>
+                        <div class="hce-timer-wrap">
                             ${_state.timerEnabled ? `
-                                <span class="hce-points-badge">⏱ <span id="hce-timer-display">${_formatTime(_state.timerRemaining)}</span></span>
+                                <span class="hce-points-badge"><span id="hce-timer-display">${_formatTime(_state.timerRemaining)}</span></span>
                                 <button type="button" class="hce-link-btn" data-hce-timer-toggle="0">Hide timer</button>
                             ` : `
-                                <button type="button" class="hce-secondary-btn" data-hce-timer-toggle="1" style="padding:6px 12px; font-size:13px;">Start ${durationMins}m timer</button>
+                                <button type="button" class="hce-secondary-btn hce-timer-btn" data-hce-timer-toggle="1">Start ${durationMins}m timer</button>
                             `}
                         </div>
                     </div>
+                    ${diacriticsHtml}
                 ` : ''}
                 ${_state.mockSubmitted ? `
                     <div class="hce-mock-result ${passed ? 'is-pass' : 'is-fail'}">
@@ -628,16 +675,17 @@ const HuCulturalExam = (function () {
                                         ${_categoryBadge(q.category)}
                                         <span class="hce-points-badge">${q.points || 2} pont · Rövid írásos válasz</span>
                                     </div>
-                                    <p class="hce-mcq-q">${_esc(q.question)}</p>
+                                    <p class="hce-mcq-q" lang="hu">${_esc(q.question)}</p>
                                     <input type="text"
                                            class="hce-short-input"
-                                           style="width:100%; padding:10px 12px; font-size:15px; border:1px solid var(--border, #ccc); border-radius:var(--radius-sm, 2px); background:#fff;"
+                                           lang="hu"
+                                           aria-label="${_esc(q.question)}"
                                            data-hce-mock-input="${idx}"
                                            value="${_esc(typeof chosen === 'string' ? chosen : '')}"
                                            placeholder="${_esc(q.placeholder || 'Írja be a választ magyarul...')}"
                                            ${_state.mockSubmitted ? 'disabled' : ''}>
                                     ${_state.mockSubmitted ? `
-                                        <div style="margin-top:8px; font-size:13px; color:var(--text-muted);">
+                                        <div class="hce-expected-answer" lang="hu">
                                             <strong>Elvárt válasz:</strong> ${_esc(q.modelAnswer || (q.requiredKeywords || []).join(', '))}
                                         </div>
                                     ` : ''}
@@ -650,8 +698,8 @@ const HuCulturalExam = (function () {
                                     ${_categoryBadge(q.category)}
                                     <span class="hce-points-badge">${q.points || 2} pont</span>
                                 </div>
-                                <p class="hce-mcq-q">${_esc(q.question)}</p>
-                                <div class="hce-mcq-options">
+                                <p class="hce-mcq-q" lang="hu">${_esc(q.question)}</p>
+                                <div class="hce-mcq-options" lang="hu">
                                     ${(q.options || []).map((opt, oi) => {
                                         let cls = 'hce-mcq-opt';
                                         if (!_state.mockSubmitted && chosen === oi) cls += ' is-selected-opt';
@@ -826,8 +874,16 @@ const HuCulturalExam = (function () {
                 if (rightId === _state.matchSelectedLeft) {
                     _state.matchSolvedIds[rightId] = true;
                     _state.matchSelectedLeft = null;
+                    _state.matchWrongId = null;
                 } else {
                     _state.matchSelectedLeft = null;
+                    _state.matchWrongId = rightId;
+                    if (_wrongMatchTimer) clearTimeout(_wrongMatchTimer);
+                    _wrongMatchTimer = setTimeout(() => {
+                        _wrongMatchTimer = null;
+                        _state.matchWrongId = null;
+                        if (_container && _state.tab === 'matching' && _state.matchOpen) _paint(_container, _options);
+                    }, 500);
                 }
                 _paint(container, options);
                 return;
@@ -906,6 +962,8 @@ const HuCulturalExam = (function () {
 
     async function render(container, options) {
         if (!container) return;
+        _container = container;
+        _options = options || null;
         container.innerHTML = '<p class="text-muted level-empty">Loading Hungarian Cultural Exam…</p>';
         try {
             await _loadData();
@@ -915,11 +973,48 @@ const HuCulturalExam = (function () {
             _paint(container, options);
         } catch (err) {
             console.error('HuCulturalExam render failed:', err);
-            container.innerHTML = '<p class="text-muted level-empty">Could not load the Hungarian Cultural Exam module.</p>';
+            const offlineMsg = (typeof navigator !== 'undefined' && navigator.onLine === false)
+                ? 'Offline. The Hungarian Cultural Exam is not cached yet.'
+                : 'Could not load the Hungarian Cultural Exam module.';
+            container.innerHTML = `
+                <div class="cefr-offline-box" role="status">
+                    <p>${_esc(offlineMsg)}</p>
+                    <button type="button" class="hce-primary-btn" data-hce-retry="1">Retry</button>
+                </div>
+            `;
+            const retryBtn = container.querySelector('[data-hce-retry]');
+            if (retryBtn) retryBtn.addEventListener('click', () => render(container, options));
+        }
+    }
+
+    function handleBack() {
+        if (!_container) return false;
+        if (_itemOpen()) {
+            _closeItem();
+            _go(_container, _options);
+            return true;
+        }
+        if (_state.tab) {
+            _stopTimer();
+            _state.tab = null;
+            _go(_container, _options);
+            return true;
+        }
+        return false;
+    }
+
+    function stop() {
+        _stopTimer();
+        _detachVisibilityHandler();
+        if (_wrongMatchTimer) {
+            clearTimeout(_wrongMatchTimer);
+            _wrongMatchTimer = null;
         }
     }
 
     return {
-        render
+        render,
+        stop,
+        handleBack
     };
 })();
