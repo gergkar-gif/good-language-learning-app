@@ -18,53 +18,54 @@ console.log('=== Running CEFR Diagnostic Test Suite ===\n');
 // Helper to detect emojis
 const EMOJI_REGEX = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/u;
 
-// 1. Test Content Validation
-const languages = ['es', 'hu'];
+// 1. Test Content Validation (all 3 courses: es-es, es-latam, hu)
+const courses = [
+    { dir: 'es-es', expectedLang: 'es' },
+    { dir: 'es-latam', expectedLang: 'es' },
+    { dir: 'hu', expectedLang: 'hu' }
+];
 const testData = {};
 
-for (const lang of languages) {
-    let filePath = path.join(__dirname, `../../content/${lang}/tests/diagnostic-test.json`);
-    if (!fs.existsSync(filePath) && lang === 'es') {
-        filePath = path.join(__dirname, `../../content/es-latam/tests/diagnostic-test.json`);
-    }
-    assert(fs.existsSync(filePath), `diagnostic-test.json must exist for ${lang}`);
+for (const { dir, expectedLang } of courses) {
+    const filePath = path.join(__dirname, `../../content/${dir}/tests/diagnostic-test.json`);
+    assert(fs.existsSync(filePath), `diagnostic-test.json must exist for ${dir}`);
     
     const content = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-    testData[lang] = content;
+    testData[dir] = content;
     
-    assert(content.language === lang, `${lang}: language should match ${lang}`);
-    assert(Array.isArray(content.tiers), `${lang}: tiers should be an array`);
-    assert(content.tiers.length >= 3, `${lang}: should have at least A1, A2, B1 tiers`);
+    assert(content.language === expectedLang, `${dir}: language should match ${expectedLang}`);
+    assert(Array.isArray(content.tiers), `${dir}: tiers should be an array`);
+    assert(content.tiers.length >= 3, `${dir}: should have at least A1, A2, B1 tiers`);
     
     content.tiers.forEach((tier, tIdx) => {
-        assert(tier.level, `${lang}: tier ${tIdx} missing level`);
-        assert(tier.name, `${lang}: tier ${tIdx} missing name`);
-        assert(Array.isArray(tier.questions), `${lang}: tier ${tier.level} questions should be array`);
-        assert(tier.questions.length >= 5, `${lang}: tier ${tier.level} should have at least 5 questions`);
+        assert(tier.level, `${dir}: tier ${tIdx} missing level`);
+        assert(tier.name, `${dir}: tier ${tIdx} missing name`);
+        assert(Array.isArray(tier.questions), `${dir}: tier ${tier.level} questions should be array`);
+        assert(tier.questions.length >= 5, `${dir}: tier ${tier.level} should have at least 5 questions`);
         
         tier.questions.forEach((q, qIdx) => {
-            assert(q.id, `${lang} ${tier.level} Q${qIdx}: missing id`);
-            assert(q.sentence, `${lang} ${tier.level} Q${qIdx}: missing sentence`);
+            assert(q.id, `${dir} ${tier.level} Q${qIdx}: missing id`);
+            assert(q.sentence, `${dir} ${tier.level} Q${qIdx}: missing sentence`);
             // Emoji check
-            assert(!EMOJI_REGEX.test(q.sentence), `${lang} ${tier.level} Q${qIdx}: sentence must not contain emojis`);
+            assert(!EMOJI_REGEX.test(q.sentence), `${dir} ${tier.level} Q${qIdx}: sentence must not contain emojis`);
 
             // Open-production questions (graded against answer/altAnswers in engine/diagnostic.js)
             if (q.type === 'text-input') {
-                assert(typeof q.answer === 'string' && q.answer.trim(), `${lang} ${tier.level} Q${qIdx}: text-input needs an answer`);
-                assert(!q.altAnswers || Array.isArray(q.altAnswers), `${lang} ${tier.level} Q${qIdx}: altAnswers should be array`);
+                assert(typeof q.answer === 'string' && q.answer.trim(), `${dir} ${tier.level} Q${qIdx}: text-input needs an answer`);
+                assert(!q.altAnswers || Array.isArray(q.altAnswers), `${dir} ${tier.level} Q${qIdx}: altAnswers should be array`);
                 return;
             }
 
-            assert(Array.isArray(q.options), `${lang} ${tier.level} Q${qIdx}: options should be array`);
-            assert(q.options.length >= 3, `${lang} ${tier.level} Q${qIdx}: should have at least 3 options`);
-            assert(typeof q.correct === 'number', `${lang} ${tier.level} Q${qIdx}: correct must be a number`);
-            assert(q.correct >= 0 && q.correct < q.options.length, `${lang} ${tier.level} Q${qIdx}: correct index out of bounds`);
+            assert(Array.isArray(q.options), `${dir} ${tier.level} Q${qIdx}: options should be array`);
+            assert(q.options.length >= 3, `${dir} ${tier.level} Q${qIdx}: should have at least 3 options`);
+            assert(typeof q.correct === 'number', `${dir} ${tier.level} Q${qIdx}: correct must be a number`);
+            assert(q.correct >= 0 && q.correct < q.options.length, `${dir} ${tier.level} Q${qIdx}: correct index out of bounds`);
             q.options.forEach((opt, oIdx) => {
-                assert(!EMOJI_REGEX.test(opt), `${lang} ${tier.level} Q${qIdx} Opt ${oIdx}: option must not contain emojis`);
+                assert(!EMOJI_REGEX.test(opt), `${dir} ${tier.level} Q${qIdx} Opt ${oIdx}: option must not contain emojis`);
             });
         });
     });
-    console.log(`[PASS] Content schema & emoji validation passed for ${lang.toUpperCase()}`);
+    console.log(`[PASS] Content schema & emoji validation passed for ${dir.toUpperCase()}`);
 }
 
 // 2. Engine Verification: File inspection
@@ -84,67 +85,40 @@ assert(engineProse.includes('we are not doing language learning to finish a cour
        'Engine must contain the pedagogical preface statement about learning to communicate');
 console.log('[PASS] Pedagogical philosophy quote present in engine');
 
-// 3. Adaptive Placement Ladder Logic
+// 3. Adaptive Placement Ladder Logic (tested against the real engine)
 const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1'];
+const Engine = require('../../engine/diagnostic.js');
 
-function determinePlacement(tierResults, tiers) {
-    if (!tierResults || tierResults.length === 0) return 'A1';
+// Case A: Fails A1 tier -> placed into A1
+const resA = [{ level: 'A1', passed: false, correct: 2, total: 12 }];
+assert.strictEqual(Engine._determinePlacement(resA), 'A1', 'Failing A1 should place into A1');
 
-    let highestPassedIdx = -1;
-    for (let i = 0; i < tierResults.length; i++) {
-        if (tierResults[i].passed) {
-            highestPassedIdx = i;
-        } else {
-            break;
-        }
-    }
-
-    if (highestPassedIdx === -1) {
-        return tiers[0] ? tiers[0].level : 'A1';
-    }
-
-    const passedLevel = tierResults[highestPassedIdx].level;
-    const normPassed = passedLevel.toUpperCase();
-    const orderIdx = LEVEL_ORDER.indexOf(normPassed);
-
-    if (orderIdx !== -1 && orderIdx + 1 < LEVEL_ORDER.length) {
-        return LEVEL_ORDER[orderIdx + 1];
-    }
-
-    return passedLevel;
-}
-
-// Case A: Fails A1 tier (score 2/6 = 33%) -> placed into A1
-const resA = [{ level: 'A1', passed: false, correct: 2, total: 6 }];
-assert.strictEqual(determinePlacement(resA, testData.es.tiers), 'A1', 'Failing A1 should place into A1');
-
-// Case B: Passes A1 (5/6), fails A2 (2/6) -> placed into A2
+// Case B: Passes A1, fails A2 -> placed into A2
 const resB = [
-    { level: 'A1', passed: true, correct: 5, total: 6 },
-    { level: 'A2', passed: false, correct: 2, total: 6 }
+    { level: 'A1', passed: true, correct: 11, total: 12 },
+    { level: 'A2', passed: false, correct: 4, total: 12 }
 ];
-assert.strictEqual(determinePlacement(resB, testData.es.tiers), 'A2', 'Passing A1 and failing A2 should place into A2');
+assert.strictEqual(Engine._determinePlacement(resB), 'A2', 'Passing A1 and failing A2 should place into A2');
 
-// Case C: Passes A1 (5/6), passes A2 (5/6), fails B1 (3/6) -> placed into B1
+// Case C: Passes A1+A2, fails B1 -> placed into B1
 const resC = [
-    { level: 'A1', passed: true, correct: 5, total: 6 },
-    { level: 'A2', passed: true, correct: 5, total: 6 },
-    { level: 'B1', passed: false, correct: 3, total: 6 }
+    { level: 'A1', passed: true, correct: 11, total: 12 },
+    { level: 'A2', passed: true, correct: 11, total: 12 },
+    { level: 'B1', passed: false, correct: 5, total: 12 }
 ];
-assert.strictEqual(determinePlacement(resC, testData.es.tiers), 'B1', 'Passing A1+A2 and failing B1 should place into B1');
+assert.strictEqual(Engine._determinePlacement(resC), 'B1', 'Passing A1+A2 and failing B1 should place into B1');
 
-// Case D: Passes A1 (6/6), passes A2 (6/6), passes B1 (5/6) -> placed into B2 (jump past B1)
+// Case D: Passes A1+A2+B1 -> placed into B2
 const resD = [
-    { level: 'A1', passed: true, correct: 6, total: 6 },
-    { level: 'A2', passed: true, correct: 6, total: 6 },
-    { level: 'B1', passed: true, correct: 5, total: 6 }
+    { level: 'A1', passed: true, correct: 12, total: 12 },
+    { level: 'A2', passed: true, correct: 12, total: 12 },
+    { level: 'B1', passed: true, correct: 10, total: 12 }
 ];
-assert.strictEqual(determinePlacement(resD, testData.es.tiers), 'B2', 'Passing all authored tiers (A1, A2, B1) should place into B2');
-console.log('[PASS] Placement ladder logic correctly resolves A1, A2, B1, and B2 placements');
+assert.strictEqual(Engine._determinePlacement(resD), 'B2', 'Passing A1, A2, B1 should place into B2');
+console.log('[PASS] Placement ladder logic correctly resolves A1, A2, B1, and B2 placements (real engine)');
 
 // 3b. "Nearly there" band, run against the real engine: a borderline score on
 // the first missed tier places one level up; a plain miss does not.
-const Engine = require('../../engine/diagnostic.js');
 assert.strictEqual(Engine._determinePlacement([{ level: 'A1', passed: false, borderline: true }]), 'A2',
     'Borderline A1 should place into A2');
 assert.strictEqual(Engine._determinePlacement([{ level: 'A1', passed: false, borderline: false }]), 'A1',
@@ -155,19 +129,15 @@ assert.strictEqual(Engine._determinePlacement([
 ]), 'B1', 'Passing A1 and borderline A2 should place into B1');
 console.log('[PASS] Borderline band places one level up, clear misses do not');
 
-// 4. Future Extensibility: Dynamically adding B2 tier
-const extendedTiers = [
-    ...testData.es.tiers,
-    { level: 'B2', name: 'Vantage', questions: [{ id: 'b2_1' }] }
-];
+// 4. Future Extensibility: Passing B2 places into C1
 const resExt = [
     { level: 'A1', passed: true },
     { level: 'A2', passed: true },
     { level: 'B1', passed: true },
     { level: 'B2', passed: true }
 ];
-assert.strictEqual(determinePlacement(resExt, extendedTiers), 'C1', 'Passing dynamically added B2 tier should place into C1');
-console.log('[PASS] Extensibility: Adding B2 tier places cleared learner into C1 without engine rewrite');
+assert.strictEqual(Engine._determinePlacement(resExt), 'C1', 'Passing B2 tier should place into C1');
+console.log('[PASS] Extensibility: Passing B2 tier places cleared learner into C1 (real engine)');
 
 // 5. Preceding levels resolution for jump-ahead
 function getPrecedingLevels(placedLevel) {

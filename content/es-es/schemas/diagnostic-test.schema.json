@@ -1,0 +1,171 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "diagnostic-test.schema.json",
+  "title": "Placement diagnostic test",
+  "description": "Multi-tier adaptive CEFR placement diagnostic (A1-C1). Each tier has core grammar/usage items plus an optional reading comprehension block.",
+  "type": "object",
+  "required": [
+    "language",
+    "title",
+    "intro",
+    "passRatio",
+    "tiers"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "language": {
+      "type": "string",
+      "minLength": 2
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intro": {
+      "type": "string",
+      "minLength": 1
+    },
+    "passRatio": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1
+    },
+    "borderlineRatio": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 1
+    },
+    "tiers": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["level", "name", "questions"],
+        "additionalProperties": false,
+        "properties": {
+          "level": {
+            "enum": ["A1", "A2", "B1", "B2", "C1"]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "questions": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 20,
+            "items": {
+              "$ref": "#/definitions/question"
+            }
+          },
+          "readingSection": {
+            "type": "object",
+            "required": ["id", "title", "passage", "questions"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "title": { "type": "string", "minLength": 1 },
+              "passage": { "type": "string", "minLength": 1 },
+              "source": { "type": "string" },
+              "questions": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 6,
+                "items": {
+                  "$ref": "#/definitions/readingQuestion"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "question": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["id", "type", "sentence", "answer", "teaches"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "type": { "const": "text-input" },
+            "prompt": { "type": "string" },
+            "sentence": { "type": "string", "minLength": 1 },
+            "answer": { "type": "string", "minLength": 1 },
+            "altAnswers": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "teaches": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["id", "sentence", "options", "correct", "teaches"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "type": { "enum": ["choice", "dropdown"] },
+            "prompt": { "type": "string" },
+            "sentence": { "type": "string", "minLength": 1 },
+            "options": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 4,
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "correct": { "type": "integer", "minimum": 0 },
+            "teaches": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+            }
+          }
+        }
+      ]
+    },
+    "readingQuestion": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["id", "type", "question", "options", "correct"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "type": { "const": "reading-mc" },
+            "question": { "type": "string", "minLength": 1 },
+            "options": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 4,
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "correct": { "type": "integer", "minimum": 0 }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["id", "type", "statement", "correct"],
+          "additionalProperties": false,
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "type": { "const": "true-false-not-stated" },
+            "statement": { "type": "string", "minLength": 1 },
+            "correct": { "type": "integer", "enum": [0, 1, 2] }
+          }
+        }
+      ]
+    }
+  }
+}

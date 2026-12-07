@@ -43,11 +43,12 @@ TARGETS = {
     "vocabulary": "vocabulary/*/*.json",
     "story": "stories/**/*.json",
     "drill-bank": "drills/*/*.json",
-    "test": "tests/*.json",
+    "test": "tests/[a-z][0-9]-test.json",
+    "diagnostic-test": "tests/diagnostic-test.json",
     "units": "curriculum/units/*.json",
 }
 
-SKIP = {"manifest.json", "lessons-manifest.json", "diagnostic-test.json"}
+SKIP = {"manifest.json", "lessons-manifest.json"}
 
 # The Spain course's CCSE (citizenship exam) track was committed as an
 # unfinished scaffold: 210 lessons are empty stubs and the Constitución unit
@@ -679,7 +680,7 @@ def changed_files(ref="origin/master"):
 # Every schema a course must carry, and the tag registry its exercises are
 # checked against. A new course (Polish, German, ...) copies these from
 # content/es-es/ — see AGENTS.md "Adding a new course".
-REQUIRED_SCHEMAS = ["lesson", "grammar", "exercises", "vocabulary", "story", "test", "units"]
+REQUIRED_SCHEMAS = ["lesson", "grammar", "exercises", "vocabulary", "story", "test", "diagnostic-test", "units"]
 
 
 def has_course_content(lang_dir):

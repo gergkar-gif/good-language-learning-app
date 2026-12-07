@@ -486,5 +486,94 @@
         "correct": 0
       }
     ]
+  },
+  "listeningSection": {
+    "id": "ls-b1-radio-turismo-rural",
+    "title": "Entrevista: Turismo comunitario en la sierra",
+    "context": "Vas a escuchar un fragmento de una entrevista de radio sobre turismo rural sostenible en la sierra de Oaxaca.",
+    "previewSeconds": 35,
+    "audio": {
+      "turns": [
+        {
+          "speaker": "Entrevistador",
+          "gender": "male",
+          "text": "Bienvenidos a «Rutas de América». Hoy conversamos con Lucía Mendoza, quien hace cinco años abrió un alojamiento ecológico en un pueblo de la sierra. Lucía, ¿qué motiva a los viajeros de hoy a elegir el campo?"
+        },
+        {
+          "speaker": "Lucía",
+          "gender": "female",
+          "text": "Hola, Javier. Sobre todo buscan desconectarse del ritmo acelerado de las ciudades. Quieren silencio, aire limpio y autenticidad. No buscan hoteles masificados, sino compartir una cena con ingredientes de nuestra propia huerta."
+        },
+        {
+          "speaker": "Entrevistador",
+          "gender": "male",
+          "text": "¿Cómo ha influido la llegada de estos visitantes en la economía local de la región?"
+        },
+        {
+          "speaker": "Lucía",
+          "gender": "female",
+          "text": "Ha sido muy positivo. Colaboramos estrechamente con artesanos de la zona y con guías de montaña locales. Sin embargo, nuestro mayor reto sigue siendo la temporada baja: casi todos vienen en julio y agosto, mientras que en invierno el pueblo queda casi vacío."
+        },
+        {
+          "speaker": "Entrevistador",
+          "gender": "male",
+          "text": "¿Y qué iniciativas están desarrollando para atraer visitantes fuera de la temporada alta?"
+        },
+        {
+          "speaker": "Lucía",
+          "gender": "female",
+          "text": "Estamos promoviendo talleres de fotografía de paisajes y caminatas guiadas para conocer los hongos del bosque en noviembre. Quienes vienen en otoño descubren una sierra llena de calma y colores únicos."
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "ls-b1-la-01",
+        "type": "listening-mc",
+        "question": "Según Lucía, ¿qué buscan principalmente los viajeros que eligen su alojamiento?",
+        "options": [
+          "Desconectarse del estrés urbano y vivir experiencias auténticas",
+          "Servicios de lujo y tecnología moderna",
+          "Ahorrar dinero respecto a los hoteles de playa"
+        ],
+        "correct": 0,
+        "evidence": "Sobre todo buscan desconectarse del ritmo acelerado de las ciudades. Quieren silencio, aire limpio y autenticidad.",
+        "explanation": "Lucía destaca la búsqueda de tranquilidad, contacto con la naturaleza y autenticidad."
+      },
+      {
+        "id": "ls-b1-la-02",
+        "type": "listening-mc",
+        "question": "¿Cuál es la principal dificultad económica mencionada por Lucía?",
+        "options": [
+          "La caída de visitantes fuera de los meses de verano",
+          "La escasez de alimentos en la huerta local",
+          "Los costos elevados de transporte hacia el pueblo"
+        ],
+        "correct": 0,
+        "evidence": "...casi todos vienen en julio y agosto, mientras que en invierno el pueblo queda casi vacío.",
+        "explanation": "El reto principal es que casi todas las visitas se concentran en verano."
+      },
+      {
+        "id": "ls-b1-la-03",
+        "type": "listening-mc",
+        "question": "¿Qué actividades promueven para atraer visitantes en otoño?",
+        "options": [
+          "Talleres de fotografía y caminatas para conocer hongos del bosque",
+          "Competencias deportivas de alta montaña",
+          "Festivales de música tradicional"
+        ],
+        "correct": 0,
+        "evidence": "Estamos promoviendo talleres de fotografía de paisajes y caminatas guiadas para conocer los hongos del bosque en noviembre.",
+        "explanation": "Organizan talleres de fotografía y caminatas guiadas en noviembre."
+      },
+      {
+        "id": "ls-b1-la-04",
+        "type": "true-false-not-stated",
+        "statement": "El alojamiento ecológico colabora con guías de montaña y artesanos locales.",
+        "correct": 0,
+        "evidence": "Colaboramos estrechamente con artesanos de la zona y con guías de montaña locales.",
+        "explanation": "Es Verdadero: Lucía confirma la colaboración activa con artesanos y guías locales."
+      }
+    ]
   }
 }

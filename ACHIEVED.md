@@ -7,6 +7,10 @@ queue numbering and wording (not renumbered or edited) so old references
 and commit messages that cite an item number still resolve. Nothing here
 needs re-reading before starting new work; it's reference only.
 
+## Completed work (2026-12-07)
+
+- **160. Small engine and test fixes — Done 2026-12-07 (shipped with F6, ROADMAP 164).** Removed the `readingScores[level]` write from `engine/diagnostic.js` (`diagnosticResult.tierResults` already persists reading counts, leaving `readingScores` exclusively to `engine/leveltest.js`); rewrote `tests/drills/test-diagnostic-test.js` to test the real `DiagnosticTest._determinePlacement()` across `es-es`, `es-latam`, and `hu`; added `content/{es-es,es-latam,hu}/schemas/diagnostic-test.schema.json` and wired `tests/diagnostic-test.json` into `scripts/validate-content.py` (removing it from `SKIP`), updating `docs/assessment-rules.md`. Verified via `tests/test-f6-assessments.js`, `tests/drills/test-diagnostic-test.js`, `tests/test-diagnostic-engine.js`, and `python scripts/validate-content.py --changed`.
+
 ## Completed work (2026-12-05)
 
 - **162 closed: SRS overhaul (2026-12-05).** All three phases of `docs/srs-spec.md` are built (entries below); personal FSRS weights moved to ROADMAP 163. The user re-pasted the sync worker (version 2026-12-05a, 1.8 MB state cap). Last fixes: the 20-a-day new-word count merged a day by letting the local device's number replace the cloud's, so two devices could take on more than 20 between them; `mergeDailyCounts()` in `engine/sync.js` keeps the higher count (Test 6 in `tests/sync/test-two-way-sync.js`). The count stays one across all courses (now written in the spec). README, PRODUCT.md and the GitHub description say FSRS instead of SM-2; the repo gains the `fsrs` topic. Not checked across the whole overhaul: phones, the Hungarian course in the browser, a real two-device sync.

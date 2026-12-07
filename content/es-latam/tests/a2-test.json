@@ -56,7 +56,7 @@
         "Jugaba"
       ],
       "teaches": [
-        "imperfecto-habits"
+        "imperfect"
       ]
     },
     {
@@ -69,7 +69,7 @@
         "Vivían"
       ],
       "teaches": [
-        "imperfecto-morphology"
+        "imperfect"
       ]
     },
     {
@@ -83,7 +83,7 @@
       ],
       "correct": 0,
       "teaches": [
-        "imperfecto-irregulars"
+        "imperfect"
       ]
     },
     {
@@ -97,7 +97,7 @@
       ],
       "correct": 0,
       "teaches": [
-        "imperfecto-vs-indefinido"
+        "preterite-vs-imperfect"
       ]
     },
     {
@@ -138,7 +138,7 @@
       ],
       "correct": 0,
       "teaches": [
-        "imperativo-irregulares"
+        "imperativo-afirmativo-irregular"
       ]
     },
     {
@@ -178,7 +178,7 @@
       ],
       "correct": 0,
       "teaches": [
-        "clitic-attachment"
+        "posicion-pronombres-imperativo"
       ]
     },
     {
@@ -192,7 +192,7 @@
       ],
       "correct": 0,
       "teaches": [
-        "clitics-negative-imperative"
+        "posicion-pronombres-imperativo"
       ]
     },
     {
@@ -206,7 +206,7 @@
       ],
       "correct": 0,
       "teaches": [
-        "direct-object-pronouns"
+        "objeto-directo"
       ]
     },
     {
@@ -220,7 +220,7 @@
       ],
       "correct": 0,
       "teaches": [
-        "indirect-object-pronouns"
+        "objeto-indirecto"
       ]
     },
     {
@@ -234,7 +234,7 @@
       ],
       "correct": 0,
       "teaches": [
-        "condicional-simple"
+        "polite-softening"
       ]
     },
     {
@@ -248,7 +248,7 @@
       ],
       "correct": 0,
       "teaches": [
-        "modality-advice"
+        "condicional-consejos"
       ]
     },
     {
@@ -262,7 +262,7 @@
       ],
       "correct": 0,
       "teaches": [
-        "presente-subjuntivo"
+        "subjuntivo-deseos"
       ]
     },
     {
@@ -276,7 +276,7 @@
       ],
       "correct": 0,
       "teaches": [
-        "verbal-periphrases"
+        "perifrasis-verbales"
       ]
     },
     {
@@ -304,7 +304,7 @@
       ],
       "correct": 0,
       "teaches": [
-        "desde-hace"
+        "desde-desde-hace"
       ]
     },
     {
@@ -318,7 +318,7 @@
       ],
       "correct": 0,
       "teaches": [
-        "pragmatics-apology"
+        "polite-softening"
       ]
     },
     {
@@ -423,6 +423,100 @@
         "type": "true-false-not-stated",
         "statement": "Los organizadores recomiendan ir al festival en coche particular.",
         "correct": 1
+      }
+    ]
+  },
+  "listeningSection": {
+    "id": "ls-a2-planes-fin-de-semana",
+    "title": "Planes para el sábado",
+    "context": "Vas a escuchar una conversación entre dos amigos, Marcos y Sofía, sobre qué hacer el sábado.",
+    "previewSeconds": 30,
+    "audio": {
+      "turns": [
+        {
+          "speaker": "Marcos",
+          "gender": "male",
+          "text": "Hola, Sofía. ¿Tienes planes para este sábado? Quería proponerte ir a ver la nueva exposición de pintura en el centro."
+        },
+        {
+          "speaker": "Sofía",
+          "gender": "female",
+          "text": "¡Hola, Marcos! Me parece una idea genial, pero por la mañana tengo clase de guitarra hasta la una."
+        },
+        {
+          "speaker": "Marcos",
+          "gender": "male",
+          "text": "No pasa nada. Podemos juntarnos a almorzar a las dos cerca de la plaza principal y entrar al museo como a las cuatro."
+        },
+        {
+          "speaker": "Sofía",
+          "gender": "female",
+          "text": "Perfecto. ¿Compramos los boletos por internet antes para evitar la fila?"
+        },
+        {
+          "speaker": "Marcos",
+          "gender": "male",
+          "text": "Sí, buena idea. Yo los compro esta noche y luego te mando el comprobante."
+        },
+        {
+          "speaker": "Sofía",
+          "gender": "female",
+          "text": "Excelente, muchas gracias, Marcos. ¡Nos vemos el sábado a las dos!"
+        }
+      ]
+    },
+    "questions": [
+      {
+        "id": "ls-a2-la-01",
+        "type": "listening-mc",
+        "question": "¿Qué actividad propone Marcos inicialmente?",
+        "options": [
+          "Visitar una exposición de pintura",
+          "Ir a un concierto de guitarra",
+          "Hacer una excursión al campo"
+        ],
+        "correct": 0,
+        "evidence": "Quería proponerte ir a ver la nueva exposición de pintura en el centro.",
+        "explanation": "Marcos propone ir a una exposición de pintura recién inaugurada en el centro."
+      },
+      {
+        "id": "ls-a2-la-02",
+        "type": "listening-mc",
+        "question": "¿Por qué no puede Sofía reunirse por la mañana?",
+        "options": [
+          "Tiene clase de guitarra hasta la una",
+          "Tiene que trabajar en una tienda",
+          "Tiene una cita médica"
+        ],
+        "correct": 0,
+        "evidence": "...por la mañana tengo clase de guitarra hasta la una.",
+        "explanation": "Sofía tiene clase de guitarra hasta la 1:00 p. m."
+      },
+      {
+        "id": "ls-a2-la-03",
+        "type": "listening-mc",
+        "question": "¿A qué hora y dónde se encontrarán para almorzar?",
+        "options": [
+          "A las dos cerca de la plaza principal",
+          "A la una en una cafetería",
+          "A las cuatro en el museo"
+        ],
+        "correct": 0,
+        "evidence": "Podemos juntarnos a almorzar a las dos cerca de la plaza principal...",
+        "explanation": "Acuerdan reunirse a las dos cerca de la plaza principal para almorzar."
+      },
+      {
+        "id": "ls-a2-la-04",
+        "type": "listening-mc",
+        "question": "¿Quién comprará los boletos para el museo?",
+        "options": [
+          "Marcos por internet",
+          "Sofía en la taquilla",
+          "Los comprarán juntos al entrar"
+        ],
+        "correct": 0,
+        "evidence": "Yo los compro esta noche y luego te mando el comprobante.",
+        "explanation": "Marcos se ofrece a comprarlos por internet esa noche."
       }
     ]
   }

@@ -21,6 +21,10 @@ const LevelTest = (function () {
     'use strict';
 
     let test = null;        // the loaded test
+    let loadedLang = null;  // course code of currently loaded test
+    let skillTitles = {};   // skill slug -> learner-facing title (grammar-titles.json)
+    let lastLoadOffline = false;
+    let isOpen = false;
     let answers = {};       // question id -> chosen option text or typed input
     let order = {};         // question id -> shuffled options, fixed per sitting
     let readingAnswers = {}; // reading question id -> chosen option text or index string
@@ -32,6 +36,8 @@ const LevelTest = (function () {
     let listeningIntermission = false; // inter-pass pause countdown active
     let listeningCountdown = 0; // seconds left in countdown
     let listeningTimer = null; // countdown interval handle
+    let listeningTurnTimer = null; // inter-turn 450ms pause handle
+    let listeningPlayGen = 0;  // increments on stop/restart to ignore stale callbacks
     let listeningTurnIdx = 0;  // active turn being spoken
     let listeningTranscriptShown = false; // review mode transcript reveal toggle
     let writingText = '';   // Part writing text
@@ -47,6 +53,58 @@ const LevelTest = (function () {
     let exitCallback = null;
     let openingTab = 'learn';
 
+    function revokeSpeakingAudio() {
+        if (speakingAudioUrl && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
+            try { URL.revokeObjectURL(speakingAudioUrl); } catch (e) {}
+        }
+        speakingAudioUrl = null;
+    }
+
+    function resetSittingState() {
+        answers = {}; order = {}; readingAnswers = {}; readingOrder = {}; marked = false;
+        listeningAnswers = {}; listeningOrder = {}; listeningPass = 0; listeningPlaying = false;
+        listeningIntermission = false; listeningTranscriptShown = false;
+        writingText = ''; speakingTranscript = '';
+        revokeSpeakingAudio();
+        stopListeningAudio();
+    }
+
+    function normTyped(v) {
+        return String(v == null ? '' : v).normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
+    }
+
+    function skillTitle(slug) {
+        const t = skillTitles && skillTitles[slug];
+        return (typeof t === 'string' && t) ? t : String(slug).replace(/-/g, ' ');
+    }
+
+    function targetLangCode() {
+        if (typeof Lang !== 'undefined' && typeof Lang.baseCode === 'function') return Lang.baseCode();
+        const code = (typeof Lang !== 'undefined' && typeof Lang.code === 'function') ? Lang.code() : 'es';
+        return String(code).split('-')[0];
+    }
+
+    function tfnsLabels() {
+        const lang = (typeof Lang !== 'undefined' && typeof Lang.current === 'function')
+            ? Lang.current()
+            : ((typeof Lang !== 'undefined' && typeof Lang.code === 'function') ? Lang.code() : 'es');
+        const fromLang = (typeof Lang !== 'undefined' && typeof Lang.examLabels === 'function')
+            ? (Lang.examLabels(lang) || {}).trueFalseNotStated : null;
+        return fromLang || (lang === 'hu'
+            ? ['Igaz', 'Hamis', 'A szöveg nem tartalmaz ilyen információt']
+            : ['Verdadero', 'Falso', 'No se menciona en el texto']);
+    }
+
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+        document.addEventListener('language-changed', () => {
+            stop();
+            test = null;
+            loadedLang = null;
+            skillTitles = {};
+            resetSittingState();
+        });
+    }
+
     const Check = (typeof ProductionCheck !== 'undefined')
         ? ProductionCheck
         : require('./production-check.js');
@@ -61,17 +119,11 @@ const LevelTest = (function () {
             }
         }
         if (norm === 'A1' || norm === 'A2') return true;
-        const lang = (typeof Lang !== 'undefined' && typeof Lang.current === 'function')
-            ? Lang.current()
-            : ((typeof Lang !== 'undefined' && typeof Lang.code === 'function') ? Lang.code() : 'es');
-        if (norm === 'B1') {
+        if (norm === 'B1' || norm === 'B2' || norm === 'C1') {
+            const lang = (typeof Lang !== 'undefined' && typeof Lang.current === 'function')
+                ? Lang.current()
+                : ((typeof Lang !== 'undefined' && typeof Lang.code === 'function') ? Lang.code() : 'es');
             return lang === 'hu' || lang === 'es-latam' || lang === 'es-es';
-        }
-        if (norm === 'B2') {
-            return lang === 'es-latam';
-        }
-        if (norm === 'C1') {
-            return lang === 'hu';
         }
         return false;
     }
@@ -121,12 +173,31 @@ const LevelTest = (function () {
 
     async function load(level) {
         const file = level.toLowerCase() + '-test.json';
+        const lang = (typeof Lang !== 'undefined' && typeof Lang.code === 'function') ? Lang.code() : 'es';
+        lastLoadOffline = false;
         try {
             const res = await fetch(Lang.content('tests/' + file));
             test = res.ok ? await res.json() : null;
+            loadedLang = test ? lang : null;
+            if (!test && typeof navigator !== 'undefined' && navigator.onLine === false) {
+                lastLoadOffline = true;
+            }
+            skillTitles = {};
+            if (test) {
+                try {
+                    const tRes = await fetch(Lang.content('indexes/grammar-titles.json'));
+                    if (tRes.ok) skillTitles = await tRes.json();
+                } catch (e) {
+                    skillTitles = {};
+                }
+            }
         } catch (error) {
             console.warn('LevelTest: no test for', level, error);
             test = null;
+            loadedLang = null;
+            if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+                lastLoadOffline = true;
+            }
         }
         return test;
     }
@@ -192,9 +263,9 @@ const LevelTest = (function () {
             let isRight = false;
 
             if (q.type === 'text-input') {
-                const cleanChosen = chosen.toLowerCase();
-                const accepted = [q.answer, ...(q.altAnswers || [])].map(a => a.trim().toLowerCase());
-                isRight = accepted.includes(cleanChosen);
+                const cleanChosen = normTyped(chosen);
+                const accepted = [q.answer, ...(q.altAnswers || [])].filter(Boolean).map(normTyped);
+                isRight = cleanChosen.length > 0 && accepted.includes(cleanChosen);
             } else {
                 const right = q.options[q.correct];
                 isRight = chosen === right;
@@ -309,7 +380,7 @@ const LevelTest = (function () {
 
         const totalEarned = part1Correct + readingCorrect + listeningCorrect;
         const totalPossible = test.questions.length + readingMax + listeningMax;
-        const score = totalEarned / totalPossible;
+        const score = totalPossible > 0 ? totalEarned / totalPossible : 0;
         const jumpAhead = score >= JUMP_AHEAD_MARK;
 
         const result = {
@@ -349,14 +420,16 @@ const LevelTest = (function () {
     function questionHtml(q, index) {
         if (!order[q.id] && q.options) order[q.id] = shuffle(q.options);
         const chosen = (answers[q.id] || '').trim();
+        const tLang = esc(targetLangCode());
 
         if (q.type === 'text-input') {
-            const cleanChosen = chosen.toLowerCase();
-            const accepted = [q.answer, ...(q.altAnswers || [])].map(a => a.trim().toLowerCase());
-            const isRight = accepted.includes(cleanChosen);
+            const cleanChosen = normTyped(chosen);
+            const accepted = [q.answer, ...(q.altAnswers || [])].filter(Boolean).map(normTyped);
+            const isRight = cleanChosen.length > 0 && accepted.includes(cleanChosen);
 
             const input = `
                 <input type="text" class="lt-input" data-q="${esc(q.id)}" value="${esc(answers[q.id] || '')}"
+                       aria-label="Question ${index + 1} answer"
                        placeholder="…" ${marked ? 'disabled' : ''} autocomplete="off" spellcheck="false" />
             `;
             const parts = q.sentence.split(/_{3,}/);
@@ -372,7 +445,7 @@ const LevelTest = (function () {
             return `
                 <li class="lt-question lt-q-text${marked ? (isRight ? ' is-right' : ' is-wrong') : ''}">
                     <span class="lt-num">${index + 1}</span>
-                    <span class="lt-sentence">${sentence}${state}</span>
+                    <span class="lt-sentence" lang="${tLang}">${sentence}${state}</span>
                 </li>
             `;
         }
@@ -393,10 +466,10 @@ const LevelTest = (function () {
                     <span class="lt-num">${index + 1}</span>
                     <div class="lt-choice-body">
                         ${q.context ? `<p class="lt-choice-context"><em>${esc(q.context)}</em></p>` : ''}
-                        <p class="lt-choice-prompt">${esc(q.prompt || q.sentence || '')}${state}</p>
-                        <div class="lt-options">
+                        <p class="lt-choice-prompt" lang="${tLang}">${esc(q.prompt || q.sentence || '')}${state}</p>
+                        <div class="lt-options" role="radiogroup" aria-label="Question ${index + 1} options" lang="${tLang}">
                             ${(order[q.id] || q.options).map(opt => `
-                                <button type="button" class="lt-opt-btn ${chosen === opt ? 'is-selected' : ''} ${marked ? (opt === right ? 'is-correct-opt' : (chosen === opt ? 'is-wrong-opt' : '')) : ''}"
+                                <button type="button" role="radio" aria-checked="${chosen === opt}" class="lt-opt-btn ${chosen === opt ? 'is-selected' : ''} ${marked ? (opt === right ? 'is-correct-opt' : (chosen === opt ? 'is-wrong-opt' : '')) : ''}"
                                         data-q="${esc(q.id)}" data-opt="${esc(opt)}" ${marked ? 'disabled' : ''}>
                                     ${esc(opt)}
                                 </button>
@@ -433,7 +506,7 @@ const LevelTest = (function () {
         return `
             <li class="lt-question lt-q-select${marked ? (isRight ? ' is-right' : ' is-wrong') : ''}">
                 <span class="lt-num">${index + 1}</span>
-                <span class="lt-sentence">${sentence}${state}</span>
+                <span class="lt-sentence" lang="${tLang}">${sentence}${state}</span>
             </li>
         `;
     }
@@ -445,17 +518,12 @@ const LevelTest = (function () {
     // ----------------------------------------
     function readingQuestionHtml(q, index) {
         const chosen = readingAnswers[q.id];
+        const tLang = esc(targetLangCode());
 
         if (q.type === 'true-false-not-stated') {
             // Fixed option order — True / False / Not stated. Never shuffled.
             // Labels are in the target language (CEFR exam convention).
-            const lang = (typeof Lang !== 'undefined' && typeof Lang.current === 'function')
-                ? Lang.current() : 'es';
-            const tfnsFromLang = (typeof Lang !== 'undefined' && typeof Lang.examLabels === 'function')
-                ? (Lang.examLabels(lang) || {}).trueFalseNotStated : null;
-            const labels = tfnsFromLang || (lang === 'hu'
-                ? ['Igaz', 'Hamis', 'A szöveg nem tartalmaz ilyen információt']
-                : ['Verdadero', 'Falso', 'No se menciona en el texto']);
+            const labels = tfnsLabels();
             const right = String(q.correct);
             const isRight = chosen === right;
 
@@ -470,10 +538,10 @@ const LevelTest = (function () {
                 <li class="lt-question lt-q-tfns${marked ? (isRight ? ' is-right' : ' is-wrong') : ''}">
                     <span class="lt-num">${index + 1}</span>
                     <div class="lt-choice-body">
-                        <p class="lt-choice-prompt">${esc(q.statement)}${state}</p>
-                        <div class="lt-options">
+                        <p class="lt-choice-prompt" lang="${tLang}">${esc(q.statement)}${state}</p>
+                        <div class="lt-options" role="radiogroup" aria-label="Question ${index + 1} options" lang="${tLang}">
                             ${labels.map((label, i) => `
-                                <button type="button" class="lt-opt-btn ${chosen === String(i) ? 'is-selected' : ''} ${marked ? (String(i) === right ? 'is-correct-opt' : (chosen === String(i) ? 'is-wrong-opt' : '')) : ''}"
+                                <button type="button" role="radio" aria-checked="${chosen === String(i)}" class="lt-opt-btn ${chosen === String(i) ? 'is-selected' : ''} ${marked ? (String(i) === right ? 'is-correct-opt' : (chosen === String(i) ? 'is-wrong-opt' : '')) : ''}"
                                         data-rq="${esc(q.id)}" data-ropt="${i}" ${marked ? 'disabled' : ''}>
                                     ${esc(label)}
                                 </button>
@@ -506,10 +574,10 @@ const LevelTest = (function () {
                 <li class="lt-question lt-q-gap${marked ? (isRight ? ' is-right' : ' is-wrong') : ''}">
                     <span class="lt-num">${index + 1}</span>
                     <div class="lt-choice-body">
-                        <p class="lt-gap-context">${gapHtml}${state}</p>
-                        <div class="lt-options">
+                        <p class="lt-gap-context" lang="${tLang}">${gapHtml}${state}</p>
+                        <div class="lt-options" role="radiogroup" aria-label="Question ${index + 1} options" lang="${tLang}">
                             ${readingOrder[q.id].map(opt => `
-                                <button type="button" class="lt-opt-btn ${chosen === opt ? 'is-selected' : ''} ${marked ? (opt === right ? 'is-correct-opt' : (chosen === opt ? 'is-wrong-opt' : '')) : ''}"
+                                <button type="button" role="radio" aria-checked="${chosen === opt}" class="lt-opt-btn ${chosen === opt ? 'is-selected' : ''} ${marked ? (opt === right ? 'is-correct-opt' : (chosen === opt ? 'is-wrong-opt' : '')) : ''}"
                                         data-rq="${esc(q.id)}" data-ropt="${esc(opt)}" ${marked ? 'disabled' : ''}>
                                     ${esc(opt)}
                                 </button>
@@ -536,10 +604,10 @@ const LevelTest = (function () {
             <li class="lt-question lt-q-rmc${marked ? (isRight ? ' is-right' : ' is-wrong') : ''}">
                 <span class="lt-num">${index + 1}</span>
                 <div class="lt-choice-body">
-                    <p class="lt-choice-prompt">${esc(q.question)}${state}</p>
-                    <div class="lt-options">
+                    <p class="lt-choice-prompt" lang="${tLang}">${esc(q.question)}${state}</p>
+                    <div class="lt-options" role="radiogroup" aria-label="Question ${index + 1} options" lang="${tLang}">
                         ${readingOrder[q.id].map(opt => `
-                            <button type="button" class="lt-opt-btn ${chosen === opt ? 'is-selected' : ''} ${marked ? (opt === right ? 'is-correct-opt' : (chosen === opt ? 'is-wrong-opt' : '')) : ''}"
+                            <button type="button" role="radio" aria-checked="${chosen === opt}" class="lt-opt-btn ${chosen === opt ? 'is-selected' : ''} ${marked ? (opt === right ? 'is-correct-opt' : (chosen === opt ? 'is-wrong-opt' : '')) : ''}"
                                     data-rq="${esc(q.id)}" data-ropt="${esc(opt)}" ${marked ? 'disabled' : ''}>
                                 ${esc(opt)}
                             </button>
@@ -570,7 +638,7 @@ const LevelTest = (function () {
                     <div class="lt-task-head">
                         <h4>${esc(rs.title)}</h4>
                     </div>
-                    <div class="lt-passage">
+                    <div class="lt-passage" lang="${esc(targetLangCode())}">
                         ${esc(rs.passage).replace(/\n/g, '<br>')}
                     </div>
                     ${rs.source ? `<p class="lt-passage-source">${esc(rs.source)}</p>` : ''}
@@ -586,10 +654,15 @@ const LevelTest = (function () {
     // LISTENING SECTION AUDIO & CONTROLS
     // ----------------------------------------
     function stopListeningAudio() {
+        listeningPlayGen++;
         listeningPlaying = false;
         if (listeningTimer) {
             clearInterval(listeningTimer);
             listeningTimer = null;
+        }
+        if (listeningTurnTimer) {
+            clearTimeout(listeningTurnTimer);
+            listeningTurnTimer = null;
         }
         listeningIntermission = false;
         if (typeof ParlourTTS !== 'undefined' && ParlourTTS.stop) {
@@ -604,6 +677,7 @@ const LevelTest = (function () {
         if (turns.length === 0) return;
 
         stopListeningAudio();
+        const myGen = listeningPlayGen;
         listeningPlaying = true;
         listeningTurnIdx = 0;
         updateListeningConsole();
@@ -623,7 +697,7 @@ const LevelTest = (function () {
         }
 
         function playTurn() {
-            if (!listeningPlaying) return;
+            if (!listeningPlaying || myGen !== listeningPlayGen) return;
             if (listeningTurnIdx >= turns.length) {
                 finishListeningPass(passNum);
                 return;
@@ -638,9 +712,12 @@ const LevelTest = (function () {
                     gender: current.gender || 'male',
                     language: lang,
                     onEnded: () => {
-                        if (!listeningPlaying) return;
+                        if (!listeningPlaying || myGen !== listeningPlayGen) return;
                         listeningTurnIdx++;
-                        setTimeout(playTurn, 450);
+                        listeningTurnTimer = setTimeout(() => {
+                            listeningTurnTimer = null;
+                            playTurn();
+                        }, 450);
                     }
                 });
             } else {
@@ -747,7 +824,7 @@ const LevelTest = (function () {
         return `
             <div class="lt-audio-console-top">
                 <span class="lt-audio-icon ${listeningPlaying ? 'is-playing' : ''}">${audioIconHtml}</span>
-                <div class="lt-audio-status-wrap">
+                <div class="lt-audio-status-wrap" aria-live="polite">
                     <span class="lt-audio-status-label">${statusLabel}</span>
                     <span class="lt-audio-status-detail">${statusDetail}</span>
                 </div>
@@ -786,8 +863,9 @@ const LevelTest = (function () {
     }
 
     function listeningQuestionHtml(q, index) {
+        const tLang = esc(targetLangCode());
         if (q.type === 'true-false-not-stated') {
-            const labels = ['Verdadero', 'Falso', 'No se menciona'];
+            const labels = tfnsLabels();
             const chosen = listeningAnswers[q.id];
             const right = String(q.correct);
             const isRight = chosen === right;
@@ -803,10 +881,10 @@ const LevelTest = (function () {
                 <li class="lt-question lt-q-tfns${marked ? (isRight ? ' is-right' : ' is-wrong') : ''}">
                     <span class="lt-num">${index + 1}</span>
                     <div class="lt-choice-body">
-                        <p class="lt-choice-prompt">${esc(q.statement)}${state}</p>
-                        <div class="lt-options">
+                        <p class="lt-choice-prompt" lang="${tLang}">${esc(q.statement)}${state}</p>
+                        <div class="lt-options" role="radiogroup" aria-label="Question ${index + 1} options" lang="${tLang}">
                             ${labels.map((label, i) => `
-                                <button type="button" class="lt-opt-btn ${chosen === String(i) ? 'is-selected' : ''} ${marked ? (String(i) === right ? 'is-correct-opt' : (chosen === String(i) ? 'is-wrong-opt' : '')) : ''}"
+                                <button type="button" role="radio" aria-checked="${chosen === String(i)}" class="lt-opt-btn ${chosen === String(i) ? 'is-selected' : ''} ${marked ? (String(i) === right ? 'is-correct-opt' : (chosen === String(i) ? 'is-wrong-opt' : '')) : ''}"
                                         data-lq="${esc(q.id)}" data-lopt="${i}" ${marked ? 'disabled' : ''}>
                                     ${esc(label)}
                                 </button>
@@ -814,7 +892,7 @@ const LevelTest = (function () {
                         </div>
                         ${marked && (q.evidence || q.explanation) ? `
                             <div class="lt-evidence-box">
-                                ${q.evidence ? `<p class="lt-evidence-quote"><strong>Evidence:</strong> "${esc(q.evidence)}"</p>` : ''}
+                                ${q.evidence ? `<p class="lt-evidence-quote" lang="${tLang}"><strong>Evidence:</strong> "${esc(q.evidence)}"</p>` : ''}
                                 ${q.explanation ? `<p class="lt-evidence-expl">${esc(q.explanation)}</p>` : ''}
                             </div>
                         ` : ''}
@@ -839,10 +917,10 @@ const LevelTest = (function () {
             <li class="lt-question lt-q-lmc${marked ? (isRight ? ' is-right' : ' is-wrong') : ''}">
                 <span class="lt-num">${index + 1}</span>
                 <div class="lt-choice-body">
-                    <p class="lt-choice-prompt">${esc(q.question)}${state}</p>
-                    <div class="lt-options">
+                    <p class="lt-choice-prompt" lang="${tLang}">${esc(q.question)}${state}</p>
+                    <div class="lt-options" role="radiogroup" aria-label="Question ${index + 1} options" lang="${tLang}">
                         ${listeningOrder[q.id].map(opt => `
-                            <button type="button" class="lt-opt-btn ${chosen === opt ? 'is-selected' : ''} ${marked ? (opt === right ? 'is-correct-opt' : (chosen === opt ? 'is-wrong-opt' : '')) : ''}"
+                            <button type="button" role="radio" aria-checked="${chosen === opt}" class="lt-opt-btn ${chosen === opt ? 'is-selected' : ''} ${marked ? (opt === right ? 'is-correct-opt' : (chosen === opt ? 'is-wrong-opt' : '')) : ''}"
                                     data-lq="${esc(q.id)}" data-lopt="${esc(opt)}" ${marked ? 'disabled' : ''}>
                                 ${esc(opt)}
                             </button>
@@ -850,7 +928,7 @@ const LevelTest = (function () {
                     </div>
                     ${marked && (q.evidence || q.explanation) ? `
                         <div class="lt-evidence-box">
-                            ${q.evidence ? `<p class="lt-evidence-quote"><strong>Evidence:</strong> "${esc(q.evidence)}"</p>` : ''}
+                            ${q.evidence ? `<p class="lt-evidence-quote" lang="${tLang}"><strong>Evidence:</strong> "${esc(q.evidence)}"</p>` : ''}
                             ${q.explanation ? `<p class="lt-evidence-expl">${esc(q.explanation)}</p>` : ''}
                         </div>
                     ` : ''}
@@ -886,7 +964,7 @@ const LevelTest = (function () {
                         ${listeningTranscriptShown ? `
                             <div class="lt-transcript-card">
                                 <h5 class="lt-transcript-title">Audio Transcript</h5>
-                                <div class="lt-transcript-dialogue">
+                                <div class="lt-transcript-dialogue" lang="${esc(targetLangCode())}">
                                     ${(ls.audio && ls.audio.turns ? ls.audio.turns : []).map(t => `
                                         <div class="lt-turn">
                                             <span class="lt-turn-speaker">${esc(t.speaker || 'Speaker')}:</span>
@@ -934,7 +1012,8 @@ const LevelTest = (function () {
                             `).join('')}
                         </div>
                     </div>
-                    <textarea class="lt-textarea" data-writing="1" placeholder="Write your response here…" ${marked ? 'disabled' : ''}>${esc(writingText)}</textarea>
+                    <textarea id="lt-writing-input" class="lt-textarea" data-writing="1" aria-label="Written response" placeholder="Write your response here…" ${marked ? 'disabled' : ''}>${esc(writingText)}</textarea>
+                    ${!marked && typeof UI !== 'undefined' && UI.diacriticsBarHtml ? UI.diacriticsBarHtml('#lt-writing-input') : ''}
                     <div class="lt-task-footer">
                         <span class="lt-word-counter ${isValid ? 'is-valid' : ''}" data-writing-counter="1">
                             ${wCount} / ${t.minWords} words ${isValid ? '✓' : ''}
@@ -976,8 +1055,9 @@ const LevelTest = (function () {
                         ${speakingAudioUrl ? `<audio class="lt-audio-playback" controls src="${speakingAudioUrl}"></audio>` : ''}
                     </div>
                     <div class="lt-transcript-wrapper">
-                        <label class="lt-transcript-label">Spoken Response (dictated via mic or typed):</label>
-                        <textarea class="lt-textarea lt-transcript-input" data-speaking="1" placeholder="Your speech will appear here automatically, or you may type if microphone is unavailable…" ${marked ? 'disabled' : ''}>${esc(speakingTranscript)}</textarea>
+                        <label class="lt-transcript-label" for="lt-speaking-input">Spoken Response (dictated via mic or typed):</label>
+                        <textarea id="lt-speaking-input" class="lt-textarea lt-transcript-input" data-speaking="1" placeholder="Your speech will appear here automatically, or you may type if microphone is unavailable…" ${marked ? 'disabled' : ''}>${esc(speakingTranscript)}</textarea>
+                        ${!marked && typeof UI !== 'undefined' && UI.diacriticsBarHtml ? UI.diacriticsBarHtml('#lt-speaking-input') : ''}
                     </div>
                 </div>
             </div>
@@ -1086,7 +1166,7 @@ const LevelTest = (function () {
             : `<p class="lt-verdict is-fail">${percent}% — not quite. ${Math.round(test.passMark * 100)}% is the mark for moving on.</p>`;
 
         const topics = result.weakest.length
-            ? `<p class="lt-topics">Topics to revisit: ${result.weakest.slice(0, 5).map(esc).join(' · ')}</p>`
+            ? `<p class="lt-topics">Topics to revisit: ${result.weakest.slice(0, 5).map(s => esc(skillTitle(s))).join(' · ')}</p>`
             : '<p class="lt-topics">All grammar and vocabulary checks mastered.</p>';
 
         return `
@@ -1113,7 +1193,7 @@ const LevelTest = (function () {
                 </div>
                 ${productionFeedbackHtml(result)}
                 ${topics}
-                <button class="dk-secondary" data-retake="1">Take assessment again</button>
+                <button type="button" class="dk-secondary" data-retake="1">Take assessment again</button>
             </div>
         `;
     }
@@ -1122,17 +1202,15 @@ const LevelTest = (function () {
         const host = document.getElementById('leveltest-root');
         if (!host) return;
 
-        if (!test || test.level !== level) {
-            answers = {}; order = {}; readingAnswers = {}; readingOrder = {}; marked = false;
-            listeningAnswers = {}; listeningOrder = {}; listeningPass = 0; listeningPlaying = false;
-            listeningIntermission = false; listeningTranscriptShown = false;
-            stopListeningAudio();
+        const currentLang = (typeof Lang !== 'undefined' && typeof Lang.code === 'function') ? Lang.code() : 'es';
+        if (!test || test.level !== level || loadedLang !== currentLang) {
+            resetSittingState();
             await load(level);
         }
         if (!test) {
             host.innerHTML = `
-                <button class="dk-back" data-close-test="1">← Back</button>
-                <p class="dk-empty">No test for this level yet.</p>
+                <button type="button" class="dk-back" data-close-test="1">← Back</button>
+                <p class="dk-empty">${lastLoadOffline ? 'This level test is not cached for offline use yet. Connect to the internet and try again.' : 'No test for this level yet.'}</p>
             `;
             const backBtn = host.querySelector('[data-close-test]');
             if (backBtn) backBtn.onclick = function () {
@@ -1141,7 +1219,7 @@ const LevelTest = (function () {
             return;
         }
 
-        const answered = Object.keys(answers).filter(k => answers[k]).length;
+        const answered = Object.keys(answers).filter(k => (answers[k] || '').trim()).length;
         const previous = resultFor(level);
 
         // Pre-test readiness diagnostic
@@ -1155,7 +1233,7 @@ const LevelTest = (function () {
 
             if (unverified.length > 0 && stats && stats.total > 0) {
                 host.innerHTML = `
-                    <button class="dk-back" data-close-test="1">← Back to lessons</button>
+                    <button type="button" class="dk-back" data-close-test="1">← Back to lessons</button>
                     <div class="lt-readiness-card">
                         <div class="lt-readiness-head">
                             <span class="sp-level-pill">${esc(level)} Diagnostic</span>
@@ -1230,9 +1308,7 @@ const LevelTest = (function () {
 
         const isReady = answered === test.questions.length &&
             readingAnswered === readingTotal &&
-            listeningAnswered === listeningTotal &&
-            (!test.writingTask || countWords(writingText) >= 5) &&
-            (!test.speakingTask || speakingTranscript.trim().length > 0 || speakingAudioUrl);
+            listeningAnswered === listeningTotal;
 
         const totalItems = test.questions.length + readingTotal + listeningTotal;
         const totalAnswered = answered + readingAnswered + listeningAnswered;
@@ -1243,9 +1319,10 @@ const LevelTest = (function () {
         const listeningPartNum = test.listeningSection ? partCounter++ : null;
         const writingPartNum = test.writingTask ? partCounter++ : null;
         const speakingPartNum = test.speakingTask ? partCounter++ : null;
+        const hasTextInput = (test.questions || []).some(q => q.type === 'text-input');
 
         host.innerHTML = `
-            <button class="dk-back" data-close-test="1">← Back to lessons</button>
+            <button type="button" class="dk-back" data-close-test="1">← Back to lessons</button>
             <div class="lt-head">
                 <h2>${esc(test.title)}</h2>
                 <p>${esc(test.intro)}</p>
@@ -1257,6 +1334,7 @@ const LevelTest = (function () {
             
             <div class="lt-section lt-section-context">
                 <h3 class="lt-section-title">Part ${part1Num}: Language in Context</h3>
+                ${!marked && hasTextInput && typeof UI !== 'undefined' && UI.diacriticsBarHtml ? UI.diacriticsBarHtml('.lt-input') : ''}
                 <ol class="lt-questions">
                     ${test.questions.map(questionHtml).join('')}
                 </ol>
@@ -1270,7 +1348,7 @@ const LevelTest = (function () {
 
             ${marked ? '' : `
                 <div class="lt-actions">
-                    <button class="btn-primary" data-check="1" ${isReady ? '' : 'disabled'}>
+                    <button type="button" class="btn-primary" data-check="1" ${isReady ? '' : 'disabled'}>
                         ${isReady
                             ? 'Check &amp; Grade Assessment'
                             : `Complete all items to check (${totalAnswered}/${totalItems} answered)`}
@@ -1295,16 +1373,20 @@ const LevelTest = (function () {
             };
         });
 
-        // Bind option buttons
-        host.querySelectorAll('.lt-opt-btn').forEach(btn => {
+        // Bind Part 1 option buttons
+        host.querySelectorAll('.lt-opt-btn[data-q]').forEach(btn => {
             btn.onclick = function () {
                 if (marked) return;
                 const qId = btn.dataset.q;
                 answers[qId] = btn.dataset.opt;
                 const parent = btn.closest('.lt-options');
                 if (parent) {
-                    parent.querySelectorAll('.lt-opt-btn').forEach(b => b.classList.remove('is-selected'));
+                    parent.querySelectorAll('.lt-opt-btn').forEach(b => {
+                        b.classList.remove('is-selected');
+                        b.setAttribute('aria-checked', 'false');
+                    });
                     btn.classList.add('is-selected');
+                    btn.setAttribute('aria-checked', 'true');
                 }
                 updateCheckButton();
             };
@@ -1389,9 +1471,7 @@ const LevelTest = (function () {
             const totalT = test.questions.length + rTotal + lTotal;
             const ready = ansCount === test.questions.length &&
                 rAnsCount === rTotal &&
-                lAnsCount === lTotal &&
-                (!test.writingTask || countWords(writingText) >= 5) &&
-                (!test.speakingTask || speakingTranscript.trim().length > 0 || speakingAudioUrl);
+                lAnsCount === lTotal;
 
             chk.disabled = !ready;
             chk.textContent = ready
@@ -1407,8 +1487,12 @@ const LevelTest = (function () {
                 readingAnswers[qId] = btn.getAttribute('data-ropt');
                 const parent = btn.closest('.lt-options');
                 if (parent) {
-                    parent.querySelectorAll('.lt-opt-btn').forEach(b => b.classList.remove('is-selected'));
+                    parent.querySelectorAll('.lt-opt-btn').forEach(b => {
+                        b.classList.remove('is-selected');
+                        b.setAttribute('aria-checked', 'false');
+                    });
                     btn.classList.add('is-selected');
+                    btn.setAttribute('aria-checked', 'true');
                 }
                 updateCheckButton();
             };
@@ -1422,8 +1506,12 @@ const LevelTest = (function () {
                 listeningAnswers[qId] = btn.getAttribute('data-lopt');
                 const parent = btn.closest('.lt-options');
                 if (parent) {
-                    parent.querySelectorAll('.lt-opt-btn').forEach(b => b.classList.remove('is-selected'));
+                    parent.querySelectorAll('.lt-opt-btn').forEach(b => {
+                        b.classList.remove('is-selected');
+                        b.setAttribute('aria-checked', 'false');
+                    });
                     btn.classList.add('is-selected');
+                    btn.setAttribute('aria-checked', 'true');
                 }
                 updateCheckButton();
             };
@@ -1454,11 +1542,7 @@ const LevelTest = (function () {
         };
         const retake = host.querySelector('[data-retake]');
         if (retake) retake.onclick = function () {
-            answers = {}; order = {}; readingAnswers = {}; readingOrder = {}; marked = false;
-            listeningAnswers = {}; listeningOrder = {}; listeningPass = 0; listeningPlaying = false;
-            listeningIntermission = false; listeningTranscriptShown = false;
-            stopListeningAudio();
-            writingText = ''; speakingTranscript = ''; speakingAudioUrl = null;
+            resetSittingState();
             render(level);
         };
         const back = host.querySelector('[data-close-test]');
@@ -1467,7 +1551,7 @@ const LevelTest = (function () {
         };
     }
 
-    function closeTest() {
+    function closeTest(options) {
         stop();
         if (exitCallback) {
             const cb = exitCallback;
@@ -1476,12 +1560,15 @@ const LevelTest = (function () {
         } else {
             const targetTab = openingTab || 'learn';
             if (typeof showTab === 'function') {
-                showTab(targetTab, document.querySelector(`[data-tab="${targetTab}"]`));
+                showTab(targetTab, document.querySelector(`[data-tab="${targetTab}"]`),
+                    options && options.fromPopstate ? { fromPopstate: true } : undefined);
             }
         }
     }
 
     async function startRecording(host) {
+        const recLevel = test && test.level;
+        const recLang = loadedLang;
         if (typeof SpeechInput !== 'undefined') {
             isRecording = true;
             const sttLang = (typeof Lang !== 'undefined' && typeof Lang.sttLocale === 'function')
@@ -1493,18 +1580,28 @@ const LevelTest = (function () {
                 manualStop: true,
                 lang: sttLang,
                 onInterim: (text) => {
+                    if (!isOpen || !test || test.level !== recLevel || loadedLang !== recLang) return;
                     speakingTranscript = text;
                 },
                 onFinal: (text) => {
+                    if (!isOpen || !test || test.level !== recLevel || loadedLang !== recLang) return;
                     if (text) speakingTranscript = text;
                     isRecording = false;
                     if (test && test.level) render(test.level);
                 },
                 onAudioReady: (audioUrl) => {
+                    if (!isOpen || !test || test.level !== recLevel || loadedLang !== recLang) {
+                        if (audioUrl && typeof URL !== 'undefined' && URL.revokeObjectURL) {
+                            try { URL.revokeObjectURL(audioUrl); } catch (e) {}
+                        }
+                        return;
+                    }
+                    revokeSpeakingAudio();
                     speakingAudioUrl = audioUrl;
                     if (test && test.level) render(test.level);
                 },
                 onError: (err) => {
+                    if (!isOpen || !test || test.level !== recLevel || loadedLang !== recLang) return;
                     console.warn('Microphone access unavailable:', err);
                     isRecording = false;
                     if (test && test.level) render(test.level);
@@ -1525,11 +1622,13 @@ const LevelTest = (function () {
             };
             mediaRecorder.onstop = () => {
                 const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
-                speakingAudioUrl = URL.createObjectURL(blob);
                 if (activeStream) {
                     try { activeStream.getTracks().forEach(t => t.stop()); } catch (e) {}
                     activeStream = null;
                 }
+                if (!isOpen || !test || test.level !== recLevel || loadedLang !== recLang) return;
+                revokeSpeakingAudio();
+                speakingAudioUrl = URL.createObjectURL(blob);
                 render(test.level);
             };
             mediaRecorder.start();
@@ -1546,6 +1645,7 @@ const LevelTest = (function () {
     }
 
     function stop() {
+        isOpen = false;
         stopListeningAudio();
         isRecording = false;
         if (typeof SpeechInput !== 'undefined') {
@@ -1577,6 +1677,7 @@ const LevelTest = (function () {
     }
 
     async function open(level, options) {
+        isOpen = true;
         exitCallback = (options && typeof options.onExit === 'function') ? options.onExit : null;
         diagnosticDismissed = false;
         try {

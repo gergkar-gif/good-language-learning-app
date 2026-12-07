@@ -130,6 +130,12 @@ const DiagnosticTest = (function () {
         return out;
     }
 
+    function _targetLangCode() {
+        if (typeof Lang !== 'undefined' && typeof Lang.baseCode === 'function') return Lang.baseCode();
+        const code = (typeof Lang !== 'undefined' && typeof Lang.code === 'function') ? Lang.code() : 'es';
+        return String(code).split('-')[0];
+    }
+
     function _esc(v) {
         return (typeof UI !== 'undefined' && UI.escape)
             ? UI.escape(v)
@@ -380,8 +386,9 @@ const DiagnosticTest = (function () {
                 const selectedOrigIdx = _answers[q.id];
                 canAdvance = selectedOrigIdx !== undefined;
 
+                const tLang = _esc(_targetLangCode());
                 questionBodyHtml = `
-                    <div class="diag-options-grid" role="radiogroup" aria-label="Answer options">
+                    <div class="diag-options-grid" role="radiogroup" aria-label="Answer options" lang="${tLang}">
                         ${optionsList.map((opt, i) => {
                             const isSelected = selectedOrigIdx === opt.originalIdx;
                             return `
@@ -427,7 +434,7 @@ const DiagnosticTest = (function () {
                         ${promptHtml}
 
                         <div class="diag-prompt-box">
-                            <div class="diag-sentence">${_esc(q.sentence || '').replace(/_____/g, '<span class="diag-blank">_____</span>')}</div>
+                            <div class="diag-sentence" lang="${_esc(_targetLangCode())}">${_esc(q.sentence || '').replace(/_____/g, '<span class="diag-blank">_____</span>')}</div>
                         </div>
 
                         ${questionBodyHtml}
@@ -564,6 +571,7 @@ const DiagnosticTest = (function () {
             if (_answers[rq.id] === undefined) allAnswered = false;
         });
 
+        const tLang = _esc(_targetLangCode());
         const questionsHtml = rs.questions.map((rq, qIdx) => {
             const isTFNS = rq.type === 'true-false-not-stated';
             const userChoice = _answers[rq.id];
@@ -571,7 +579,7 @@ const DiagnosticTest = (function () {
             let optionsHtml = '';
             if (isTFNS) {
                 optionsHtml = `
-                    <div class="diag-options-grid" role="radiogroup" aria-label="Answer options">
+                    <div class="diag-options-grid" role="radiogroup" aria-label="Answer options" lang="${tLang}">
                         ${tfnsLabels.map((lbl, idx) => {
                             const isSelected = userChoice === idx;
                             return `
@@ -596,7 +604,7 @@ const DiagnosticTest = (function () {
                 }
                 const optionsList = _shuffledOptions[rq.id];
                 optionsHtml = `
-                    <div class="diag-options-grid" role="radiogroup" aria-label="Answer options">
+                    <div class="diag-options-grid" role="radiogroup" aria-label="Answer options" lang="${tLang}">
                         ${optionsList.map((opt, i) => {
                             const isSelected = userChoice === opt.originalIdx;
                             return `
@@ -620,7 +628,7 @@ const DiagnosticTest = (function () {
 
             return `
                 <div class="diag-reading-item" style="margin-bottom: 24px;">
-                    <p class="diag-reading-q" style="font-weight: 600; font-size: 15px; margin: 0 0 10px; color: var(--text);">
+                    <p class="diag-reading-q" lang="${tLang}" style="font-weight: 600; font-size: 15px; margin: 0 0 10px; color: var(--text);">
                         <strong>${qIdx + 1}.</strong> ${_esc(promptText)}
                     </p>
                     ${optionsHtml}
@@ -643,7 +651,7 @@ const DiagnosticTest = (function () {
                         <p class="diag-tier-sub">${_esc(rs.title || 'Reading Comprehension')}</p>
                     </div>
 
-                    <div class="diag-passage" style="font-family: var(--font-display, Georgia, serif); font-size: 16px; line-height: 1.6; color: var(--text); margin-bottom: 24px; padding: 16px 20px; background: var(--wash, #F5F1E8); border-radius: var(--radius-sm, 6px); border: 1px solid var(--border);">
+                    <div class="diag-passage" lang="${tLang}" style="font-family: var(--font-display, Georgia, serif); font-size: 16px; line-height: 1.6; color: var(--text); margin-bottom: 24px; padding: 16px 20px; background: var(--wash, #F5F1E8); border-radius: var(--radius-sm, 6px); border: 1px solid var(--border);">
                         ${_esc(rs.passage).replace(/\n/g, '<br>')}
                     </div>
 
@@ -721,7 +729,8 @@ const DiagnosticTest = (function () {
             }
         });
 
-        // Reading section scoring
+        // Reading section scoring (saved inside diagnosticResult.tierResults;
+        // do not write readingScores[level] so LevelTest owns that key cleanly).
         if (tier.readingSection && Array.isArray(tier.readingSection.questions)) {
             readingTotal = tier.readingSection.questions.length;
             tier.readingSection.questions.forEach(rq => {
@@ -730,25 +739,6 @@ const DiagnosticTest = (function () {
                     readingCorrect++;
                 }
             });
-
-            // Persist reading scores per tier
-            if (readingTotal > 0) {
-                try {
-                    const rsKey = (typeof Lang !== 'undefined' && Lang.key) ? Lang.key('readingScores') : 'readingScores';
-                    const allRS = JSON.parse(localStorage.getItem(rsKey) || '{}');
-                    const prevRS = allRS[tier.level];
-                    const pct = readingCorrect / readingTotal;
-                    const prevPct = prevRS ? prevRS.correct / prevRS.total : -1;
-                    if (pct > prevPct) {
-                        allRS[tier.level] = {
-                            correct: readingCorrect,
-                            total: readingTotal,
-                            takenAt: new Date().toISOString()
-                        };
-                        localStorage.setItem(rsKey, JSON.stringify(allRS));
-                    }
-                } catch (e) {}
-            }
         }
 
         // Each answered question is one piece of evidence for the skill its
@@ -1176,7 +1166,7 @@ const DiagnosticTest = (function () {
                         </div>
 
                         <div class="diag-review-toggle-wrap" style="margin-top: 14px;">
-                            <button type="button" class="wk-secondary-btn diag-review-toggle-btn" data-action="toggle-review" style="width: 100%; justify-content: space-between;">
+                            <button type="button" class="wk-secondary-btn diag-review-toggle-btn" data-action="toggle-review" aria-expanded="false" aria-controls="diag-review-drawer" style="width: 100%; justify-content: space-between;">
                                 <span>Review questions and options (${totalQuestions} questions)</span>
                                 <span class="diag-review-arrow" aria-hidden="true" style="display:inline-flex; align-items:center; transition: transform var(--dur-fast, 0.15s) ease;">
                                     <svg class="sp-icon-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -1236,6 +1226,7 @@ const DiagnosticTest = (function () {
             toggleReviewBtn.addEventListener('click', () => {
                 const isHidden = reviewDrawer.classList.contains('hidden');
                 reviewDrawer.classList.toggle('hidden', !isHidden);
+                toggleReviewBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
                 const arrow = toggleReviewBtn.querySelector('.diag-review-arrow');
                 if (arrow) {
                     arrow.style.transform = isHidden ? 'rotate(180deg)' : 'none';
@@ -1247,6 +1238,7 @@ const DiagnosticTest = (function () {
         if (reviewBottomBtn && reviewDrawer) {
             reviewBottomBtn.addEventListener('click', () => {
                 reviewDrawer.classList.remove('hidden');
+                if (toggleReviewBtn) toggleReviewBtn.setAttribute('aria-expanded', 'true');
                 const arrow = host.querySelector('.diag-review-arrow');
                 if (arrow) {
                     arrow.style.transform = 'rotate(180deg)';
@@ -1362,7 +1354,10 @@ const DiagnosticTest = (function () {
         }
         if (!_testData) {
             if (typeof UI !== 'undefined' && UI.toast) {
-                UI.toast('Diagnostic test content not available for this course yet.', 'warning');
+                const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+                UI.toast(offline
+                    ? 'Diagnostic test is not cached for offline use yet. Connect to the internet and try again.'
+                    : 'Diagnostic test content not available for this course yet.', 'warning');
             }
             return;
         }
@@ -1387,7 +1382,7 @@ const DiagnosticTest = (function () {
         _render();
     }
 
-    function close() {
+    function close(options) {
         stop();
         if (typeof document !== 'undefined') {
             const hostTab = document.getElementById('leveltest');
@@ -1396,7 +1391,7 @@ const DiagnosticTest = (function () {
             const targetTab = _openingTab || 'home';
             const btn = document.querySelector(`.nav button[data-tab="${targetTab}"]`);
             if (typeof showTab === 'function') {
-                showTab(targetTab, btn);
+                showTab(targetTab, btn, options && options.fromPopstate ? { fromPopstate: true } : undefined);
             }
         }
         if (typeof _exitCallback === 'function') {

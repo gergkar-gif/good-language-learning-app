@@ -138,9 +138,9 @@ function _handleAppBack() {
     const leveltestTab = document.getElementById('leveltest');
     if (_isElementVisible(leveltestTab)) {
         if (leveltestTab.querySelector('[data-close-test]') && typeof LevelTest !== 'undefined' && typeof LevelTest.close === 'function') {
-            LevelTest.close();
+            LevelTest.close({ fromPopstate: true });
         } else if (typeof DiagnosticTest !== 'undefined' && typeof DiagnosticTest.close === 'function') {
-            DiagnosticTest.close();
+            DiagnosticTest.close({ fromPopstate: true });
         } else {
             showTab('learn', null, { fromPopstate: true });
         }
