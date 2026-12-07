@@ -2,7 +2,7 @@
 // Parlour Service Worker (Offline Support & PWA App Shell)
 // ==========================================================
 
-const CACHE_VERSION = 'v2026-12-07-f16-exams';
+const CACHE_VERSION = 'v2026-12-07-f17-journey';
 const SHELL_CACHE_NAME = `parlour-shell-${CACHE_VERSION}`;
 const CONTENT_CACHE_NAME = `parlour-content-${CACHE_VERSION}`;
 
@@ -110,7 +110,9 @@ const PRECACHE_ASSETS = [
     'engine/recommend.js',
     'engine/recommendationEngine.js',
     'engine/studyPlan.js',
+    'engine/skillMap.js',
     'engine/journey.js',
+    'skills/families.json',
     'engine/decks/match.js',
     'engine/decks/learn.js',
     'engine/decks/blast.js',

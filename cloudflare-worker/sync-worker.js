@@ -1191,8 +1191,9 @@ async function handleFriendRemove(request, env, cors) {
     const otherId = typeof body.userId === 'string' ? body.userId.trim() : '';
     if (!otherId) return json({ error: 'Missing userId' }, 400, cors);
 
+    // Never allow a blocked user (user_a) to delete a block set by user_b.
     await env.DB.prepare(
-        'DELETE FROM friendships WHERE (user_a = ? AND user_b = ?) OR (user_a = ? AND user_b = ?)'
+        'DELETE FROM friendships WHERE ((user_a = ? AND user_b = ? AND status != \'blocked\') OR (user_a = ? AND user_b = ?))'
     ).bind(session.sub, otherId, otherId, session.sub).run();
 
     return json({ ok: true, removed: true }, 200, cors);

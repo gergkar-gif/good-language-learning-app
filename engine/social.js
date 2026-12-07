@@ -35,6 +35,11 @@ const Social = (function () {
     async function _api(path, method, body) {
         const token = _token();
         if (!token) throw new Error('Sign in to use friends and weekly boards.');
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+            const offlineErr = new Error('You are offline.');
+            offlineErr.offline = true;
+            throw offlineErr;
+        }
 
         const opts = {
             method: method || 'GET',
@@ -51,6 +56,9 @@ const Social = (function () {
         let data = null;
         try { data = await res.json(); } catch (e) { data = null; }
         if (!res.ok) {
+            if (res.status === 401 && typeof window !== 'undefined' && typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+                window.dispatchEvent(new CustomEvent('sync-session-expired'));
+            }
             const msg = (data && data.error) ? data.error : ('Request failed (' + res.status + ')');
             const err = new Error(msg);
             err.status = res.status;
@@ -109,8 +117,12 @@ const Social = (function () {
     }
 
     function inviteUrlFor(friendCode) {
-        const origin = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin.startsWith('http'))
-            ? window.location.origin
+        const isNative = typeof Capacitor !== 'undefined' && typeof Capacitor.isNativePlatform === 'function' && Capacitor.isNativePlatform();
+        const loc = (typeof window !== 'undefined' && window.location) ? window.location : null;
+        const host = loc && loc.hostname ? String(loc.hostname).toLowerCase() : '';
+        const isLocal = isNative || host === 'localhost' || host === '127.0.0.1';
+        const origin = (!isLocal && loc && loc.origin && loc.origin.startsWith('http'))
+            ? loc.origin
             : 'https://parlour.me.uk';
         return origin + '/?friend=' + encodeURIComponent(friendCode);
     }

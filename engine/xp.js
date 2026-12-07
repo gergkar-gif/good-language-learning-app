@@ -630,12 +630,22 @@ function recordExam(amount, reason) {
     return res;
 }
 
+function _escXP(s) {
+    return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
 function showXPNotification(amount, reason) {
     if (typeof document === 'undefined' || !document.body) return;
     const notif = document.createElement('div');
     notif.className = 'xp-toast';
+    notif.setAttribute('role', 'status');
+    notif.setAttribute('aria-live', 'polite');
     const sign = amount > 0 ? '+' : '';
-    const cleanReason = String(reason == null ? '' : reason);
+    const cleanReason = _escXP(reason);
     notif.innerHTML = `<strong>${sign}${amount} XP</strong><span class="xp-toast-sep">·</span><span>${cleanReason}</span>`;
     document.body.appendChild(notif);
     setTimeout(() => notif.remove(), 2000);
@@ -645,13 +655,15 @@ function showRankUpNotification(rankInfo, amount, reason) {
     if (typeof document === 'undefined' || !document.body) return;
     const notif = document.createElement('div');
     notif.className = 'xp-toast xp-toast-rankup';
+    notif.setAttribute('role', 'status');
+    notif.setAttribute('aria-live', 'polite');
     const sign = amount > 0 ? '+' : '';
-    const cleanReason = String(reason == null ? '' : reason);
+    const cleanReason = _escXP(reason);
     const iconHtml = (typeof Art !== 'undefined' && typeof Art.icon === 'function')
         ? `<span class="xp-toast-rank-icon">${Art.icon('flag')}</span>`
         : '';
     const xpRemaining = Math.max(0, rankInfo.xpForNextRank - rankInfo.xpIntoRank);
-    const tierSuffix = rankInfo.tier ? ` · ${rankInfo.tier}` : '';
+    const tierSuffix = rankInfo.tier ? ` · ${_escXP(rankInfo.tier)}` : '';
     notif.innerHTML = `
         ${iconHtml}
         <span class="xp-toast-rank-body">

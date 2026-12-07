@@ -61,7 +61,7 @@
             cafeOrder: 'Order a drink or snack (e.g. "Un café con leche, por favor")',
             cafeBill: 'Conclude politely or ask for the bill ("La cuenta, por favor" / "Muchas gracias")',
             restaurantGreeting: 'Greeting and request a table ("Una mesa para dos, por favor")',
-            restaurantOrder: 'Order food and drinks ("De primero queremos... y de second...")',
+            restaurantOrder: 'Order food and drinks ("De primero queremos... y de segundo...")',
             restaurantBill: 'Ask for the bill ("La cuenta, por favor")',
             directionsInterruption: 'Polite opening (Disculpe / Perdón)',
             directionsAsk: 'Ask for directions (e.g. "¿Dónde está la estación de tren?")',
@@ -399,7 +399,7 @@
             scenario: `Put your ${langName} skills into practice for this goal.`,
             prompt: isOral
                 ? `In ${langName}, ${(action.charAt(0).toLowerCase() + action.slice(1)).replace(new RegExp('\\s+in ' + langName + '\\b', 'i'), '')}. Speak clearly and naturally.`
-                : `In ${langName}, ${action.charAt(0).toLowerCase() + action.slice(1)}. Write clearly and naturally.`,
+                : `In ${langName}, ${(action.charAt(0).toLowerCase() + action.slice(1)).replace(new RegExp('\\s+in ' + langName + '\\b', 'i'), '')}. Write clearly and naturally.`,
             cues: cues,
             canDo: canDoText
         };

@@ -319,6 +319,26 @@ async function runTests() {
     console.log('[PASS] Friend Quest auto-match, collaborative completion, and cheer cooldown verified.');
 
     // ----------------------------------------------------------
+    // Test 5b: Blocked User Cannot Delete Blocker's Block
+    // ----------------------------------------------------------
+    console.log('--- Test 5b: Blocked User Remove Guard ---');
+    const profCOpt = await call('/social/profile', 'POST', tokenC, { displayName: 'Carol', socialOptIn: true });
+    assert.strictEqual(profCOpt.status, 200);
+    const reqCB = await call('/social/friends/request', 'POST', tokenC, { friendCode: profB.data.profile.friendCode });
+    assert.strictEqual(reqCB.status, 200);
+    const blockCB = await call('/social/friends/respond', 'POST', tokenB, { userId: 'user-c', action: 'block' });
+    assert.strictEqual(blockCB.status, 200);
+    // Blocked user (Carol) tries to remove friendship to wipe Bob's block
+    await call('/social/friends/remove', 'POST', tokenC, { userId: 'user-b' });
+    const retryCB = await call('/social/friends/request', 'POST', tokenC, { friendCode: profB.data.profile.friendCode });
+    assert.strictEqual(retryCB.status, 403, 'Blocked user must not be able to clear a block via /social/friends/remove');
+    // Blocker (Bob) CAN remove/unblock Carol
+    await call('/social/friends/remove', 'POST', tokenB, { userId: 'user-c' });
+    const afterUnblock = await call('/social/friends/request', 'POST', tokenC, { friendCode: profB.data.profile.friendCode });
+    assert.strictEqual(afterUnblock.status, 200, 'Blocker can still unblock by removing the row');
+    console.log('[PASS] Blocked user remove guard verified.');
+
+    // ----------------------------------------------------------
     // Test 6: Account Deletion Cascade Cleanup
     // ----------------------------------------------------------
     console.log('--- Test 6: Account Deletion Cascade ---');

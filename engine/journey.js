@@ -242,7 +242,7 @@ const Journey = (function () {
         const needsReview = (stats.blindspot || 0) + (stats.deficit || 0) + (stats.decayed || 0);
 
         return card('CEFR Can-Do Passport', 'Real-world competencies demonstrated across your journey.', `
-            <button class="jr-big-link" data-jr-cando-open="1">
+            <button type="button" class="jr-big-link" data-jr-cando-open="1">
                 <p class="jr-big">${stats.verified}<span class="jr-of"> verified</span></p>
             </button>
             <div class="jr-cando-chips">
@@ -250,8 +250,8 @@ const Journey = (function () {
                 ${stats.confidenceGap > 0 ? `<span class="jr-cando-chip chip-gap">${stats.confidenceGap} Confidence Gap</span>` : ''}
                 ${needsReview > 0 ? `<span class="jr-cando-chip chip-review">${needsReview} Needs Review</span>` : ''}
             </div>
-            <div class="jr-streak-actions" style="margin-top:14px;">
-                <button class="dk-secondary jr-import-btn" data-jr-cando-open="1">
+            <div class="jr-streak-actions jr-streak-actions--spaced">
+                <button type="button" class="dk-secondary jr-import-btn" data-jr-cando-open="1">
                     Open Can-Do Portfolio →
                 </button>
             </div>
@@ -262,7 +262,7 @@ const Journey = (function () {
         const rows = Object.keys(d.levels).map(key => {
             const level = d.levels[key];
             return `
-                <li class="jr-row jr-row-clickable" data-jr-level="${esc(key)}">
+                <li class="jr-row jr-row-clickable" data-jr-level="${esc(key)}" role="button" tabindex="0">
                     <span class="jr-row-label">${esc(key)} · ${esc(level.title)}</span>
                     <span class="jr-row-meter">${meter(level.percent)}</span>
                     <span class="jr-row-value">${level.done} / ${level.total}</span>
@@ -282,12 +282,12 @@ const Journey = (function () {
         const pending = d.grammarAll.filter(g => !g.done).slice(0, 3);
         const next = pending.length
             ? `<p class="jr-next">Next:
-                ${pending.map(g => `<button class="jr-next-link" data-jr-lesson="${esc(g.lessonId)}">${esc(g.label)}</button>`).join(' · ')}
+                ${pending.map(g => `<button type="button" class="jr-next-link" data-jr-lesson="${esc(g.lessonId)}">${esc(g.label)}</button>`).join(' · ')}
                </p>`
             : '<p class="jr-next">Every grammar point in the course is covered.</p>';
 
         return card('Grammar', 'Points taught by the lessons you have finished.', `
-            <button class="jr-big-link" data-jr-drill="grammar">
+            <button type="button" class="jr-big-link" data-jr-drill="grammar">
                 <p class="jr-big">${d.grammarDone}<span class="jr-of"> of ${d.grammarTotal}</span></p>
                 ${meter(d.grammarTotal ? (d.grammarDone / d.grammarTotal) * 100 : 0)}
             </button>
@@ -308,19 +308,19 @@ const Journey = (function () {
         }
 
         return card('Vocabulary', 'Words the course has introduced to you.', `
-            <button class="jr-big-link" data-jr-drill="vocabulary">
+            <button type="button" class="jr-big-link" data-jr-drill="vocabulary">
                 <p class="jr-big">${d.wordsMet}<span class="jr-of"> of ${d.wordsTotal}</span></p>
                 ${meter(d.wordsTotal ? (d.wordsMet / d.wordsTotal) * 100 : 0)}
             </button>
             <p class="jr-next">${horizonText}</p>
             <ul class="jr-facts">
-                <li><button class="jr-fact-link" data-jr-tab="review"><strong>${d.deckSize}</strong> in active review</button></li>
+                <li><button type="button" class="jr-fact-link" data-jr-tab="review"><strong>${d.deckSize}</strong> in active review</button></li>
                 <li><strong>${d.deckMastered}</strong> mastered (mature or known)</li>
                 ${d.deckSize ? `<li>${['learning', 'young', 'mature'].map(st => `<strong>${d.wordStates[st] || 0}</strong> ${st}`).join(' · ')}</li>` : ''}
                 ${d.retention && d.retention.total ? `<li><strong>${Math.round(d.retention.rate * 100)}%</strong> of reviews remembered in the last 30 days (${d.retention.passed} of ${d.retention.total})</li>` : ''}
                 <li><strong>${d.newWordsLearned}</strong> acquired through review</li>
-                ${d.troubleWords.length ? `<li><button class="jr-fact-link" data-jr-trouble="1"><strong>${d.troubleWords.length}</strong> trouble ${plural(d.troubleWords.length, 'word', 'words')}, out of review: ${esc(d.troubleWords.slice(0, 5).join(', '))}${d.troubleWords.length > 5 ? '…' : ''}</button></li>` : ''}
-                <li><button class="jr-fact-link" data-jr-tab="reader"><strong>${d.storiesRead}</strong>${d.storiesTotal ? ' of ' + d.storiesTotal : ''} stories read</button></li>
+                ${d.troubleWords.length ? `<li><button type="button" class="jr-fact-link" data-jr-trouble="1"><strong>${d.troubleWords.length}</strong> trouble ${plural(d.troubleWords.length, 'word', 'words')}, out of review: ${esc(d.troubleWords.slice(0, 5).join(', '))}${d.troubleWords.length > 5 ? '…' : ''}</button></li>` : ''}
+                <li><button type="button" class="jr-fact-link" data-jr-tab="reader"><strong>${d.storiesRead}</strong>${d.storiesTotal ? ' of ' + d.storiesTotal : ''} stories read</button></li>
             </ul>
             ${forecastHtml(d.forecast) ? `<p class="jr-next">Reviews due, next seven days</p>${forecastHtml(d.forecast)}` : ''}
         `);
@@ -341,13 +341,11 @@ const Journey = (function () {
         `;
     }
 
-    // Only skills with somewhere to actually go get a click target — Writing
-    // and Dialogue have no dedicated Workshop driller yet (their practice
-    // lives inside lessons only), so those two rows stay inert rather than
-    // linking to something that doesn't exist.
+    // Skills with a dedicated destination get a keyboard-accessible click target.
     const SKILL_DESTINATIONS = {
         reading: { tab: 'reader' },
         listening: { drill: 'listening' },
+        writing: { drill: 'writing' },
         grammar: { drill: 'grammar' },
         vocab: { drill: 'vocabulary' }
     };
@@ -359,7 +357,7 @@ const Journey = (function () {
             if (!total) return '';
             const dest = SKILL_DESTINATIONS[skill.key];
             const attrs = dest
-                ? (dest.tab ? `data-jr-tab="${esc(dest.tab)}"` : `data-jr-drill="${esc(dest.drill)}"`)
+                ? (dest.tab ? `data-jr-tab="${esc(dest.tab)}"` : `data-jr-drill="${esc(dest.drill)}"`) + ' role="button" tabindex="0"'
                 : '';
             return `
                 <li class="jr-row${dest ? ' jr-row-clickable' : ''}" ${attrs}>
@@ -373,7 +371,7 @@ const Journey = (function () {
         const sp = d.speakingProduction;
         const speakingRow = sp
             ? `
-                <li class="jr-row jr-row-clickable" data-jr-drill="speaking">
+                <li class="jr-row jr-row-clickable" data-jr-drill="speaking" role="button" tabindex="0">
                     <span class="jr-row-label">Speaking</span>
                     <span class="jr-row-meter">${meter(sp.avgAccuracy)}</span>
                     <span class="jr-row-value">${sp.avgAccuracy}% over ${sp.attempts} ${plural(sp.attempts, 'attempt')}</span>
@@ -382,14 +380,14 @@ const Journey = (function () {
             : UNMEASURED.filter(skill => skill.key === 'speaking').map(skill => `
                 <li class="jr-row jr-row-muted">
                     <span class="jr-row-label">${esc(skill.label)}</span>
-                    <span class="jr-row-note" colspan="2">${esc(skill.note)}</span>
+                    <span class="jr-row-note">${esc(skill.note)}</span>
                 </li>
             `).join('');
 
         const unmeasured = UNMEASURED.filter(skill => skill.key !== 'speaking').map(skill => `
             <li class="jr-row jr-row-muted">
                 <span class="jr-row-label">${esc(skill.label)}</span>
-                <span class="jr-row-note" colspan="2">${esc(skill.note)}</span>
+                <span class="jr-row-note">${esc(skill.note)}</span>
             </li>
         `).join('');
 
@@ -455,7 +453,7 @@ const Journey = (function () {
                 ${imported ? `<li><strong>${imported}</strong> days imported from previous app</li>` : ''}
             </ul>
             <div class="jr-streak-actions">
-                <button class="dk-secondary jr-import-btn" data-jr-import-streak="1">
+                <button type="button" class="dk-secondary jr-import-btn" data-jr-import-streak="1">
                     ${imported ? 'Update imported streak' : 'Import streak from another app'}
                 </button>
             </div>
@@ -506,7 +504,7 @@ const Journey = (function () {
         return card('Milestones', `${count} of ${MILESTONES.length} reached.`, `
             <ul class="jr-milestones" id="jr-milestones-upcoming">${upcoming.map(itemHtml).join('')}</ul>
             ${hasMore ? `
-                <button class="jr-milestones-toggle" data-jr-milestones-toggle="1" aria-expanded="false">
+                <button type="button" class="jr-milestones-toggle" data-jr-milestones-toggle="1" aria-expanded="false">
                     <span>See all</span>
                     <span class="jr-milestones-arrow" id="jr-milestones-arrow">▶</span>
                 </button>
@@ -706,7 +704,7 @@ const Journey = (function () {
                 </div>
                 <div class="jr-dgrid" role="img" aria-label="${d.consistency.activeDays} active days of the last ${d.consistency.windowDays}">${cells.join('')}</div>
                 <p class="jr-next">${d.consistency.activeDays} active of the last ${d.consistency.windowDays} days.
-                    <button class="jr-link" data-jr-import-streak="1">${imported ? 'Update imported streak' : 'Import a streak'}</button></p>
+                    <button type="button" class="jr-link" data-jr-import-streak="1">${imported ? 'Update imported streak' : 'Import a streak'}</button></p>
             </section>
         `;
     }
@@ -1026,6 +1024,15 @@ const Journey = (function () {
             ? `<p class="soc-status-banner" role="status">${esc(_socialNotice)}</p>`
             : (_socialOffline ? '<p class="soc-status-banner" role="status">Offline — showing cached data.</p>' : '');
 
+        if (!data && _socialOffline) {
+            return noticeHtml + card(
+                'Friends and weekly board',
+                'Offline',
+                `<p class="soc-note">You are offline and no cached social snapshot is stored on this device yet.</p>
+                 <div class="soc-inline-actions"><button class="dk-secondary" type="button" data-soc-retry="1">Try again</button></div>`
+            );
+        }
+
         if (!data || !data.optedIn) {
             const defaultName = (data && data.profile && data.profile.displayName)
                 || ((typeof Sync !== 'undefined' && Sync.getUserName) ? Sync.getUserName() : '')
@@ -1075,6 +1082,14 @@ const Journey = (function () {
         }
     }
 
+    function _skillMapRowValue() {
+        const mislearned = (typeof LearnerModel !== 'undefined' && typeof LearnerModel.mislearnedSkills === 'function')
+            ? LearnerModel.mislearnedSkills().length
+            : 0;
+        if (mislearned > 0) return `${mislearned} mislearned`;
+        return 'Grammar & vocab';
+    }
+
     function rowsHtml(d) {
         const stats = d.candoStats || { verified: 0 };
         const skillsMeasured = SKILLS.filter(sk => (d.totalSkills[sk.from] || 0) > 0).length + (d.speakingProduction ? 1 : 0);
@@ -1088,6 +1103,7 @@ const Journey = (function () {
         return `
             <div class="jr-nav-rows">
                 ${row('data-jr-cando-open="1"', 'Can-Do Passport', `${stats.verified} verified`, 'is-good')}
+                ${row('data-jr-view="skillmap"', 'Skill Map', _skillMapRowValue())}
                 ${row('data-jr-view="knowledge"', 'Grammar and vocabulary', `${d.grammarDone} / ${d.grammarTotal}`)}
                 ${row('data-jr-view="skills"', 'Skills', `${skillsMeasured} measured`)}
                 ${row('data-jr-view="milestones"', 'Milestones', remaining ? `${remaining} to go` : 'All reached')}
@@ -1099,19 +1115,21 @@ const Journey = (function () {
 
     function detailHtml(view, d) {
         const titles = {
+            skillmap: 'Skill Map',
             knowledge: 'Grammar and vocabulary',
             skills: 'Skills',
             milestones: 'Milestones',
             social: 'Friends and weekly board',
             account: 'Account and appearance'
         };
-        const body = view === 'knowledge' ? curriculumBlock(d) + grammarBlock(d) + vocabularyBlock(d)
+        const body = view === 'skillmap' ? '<div id="jr-skillmap-root" class="sm-root"></div>'
+            : view === 'knowledge' ? curriculumBlock(d) + grammarBlock(d) + vocabularyBlock(d)
             : view === 'skills' ? skillsBlock(d) + xpBlock(d)
             : view === 'milestones' ? milestonesBlock(d)
             : view === 'social' ? `<div id="jr-social-root" class="soc-root">${socialHtml()}</div>`
             : accountBlock() + appearanceBlock();
         return `
-            <div class="jr-detail">
+            <div class="jr-detail${view === 'skillmap' ? ' jr-detail--wide' : ''}">
                 <button class="jr-back" type="button" data-jr-back="1">← Journey</button>
                 <h2 class="jr-detail-title">${esc(titles[view] || '')}</h2>
                 <div class="jr-grid">${body}</div>
@@ -1129,6 +1147,9 @@ const Journey = (function () {
             ? `${consistencyHtml(d)}${xpSummaryHtml(d)}${mountainHtml(d)}${rowsHtml(d)}`
             : detailHtml(_view, d);
         _wireClicks(host);
+        if (_view === 'skillmap' && typeof SkillMap !== 'undefined' && typeof SkillMap.render === 'function') {
+            SkillMap.render(host.querySelector('#jr-skillmap-root'));
+        }
         if (_view === 'account') _refreshAccountStatus(host);
         if (_view === 'social') _refreshSocial(host);
 
@@ -1165,6 +1186,21 @@ const Journey = (function () {
         });
     }
 
+    if (typeof document !== 'undefined') {
+        document.addEventListener('language-changed', () => {
+            ['cando-passport-overlay', 'streak-import-overlay'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.remove();
+            });
+            if (typeof SkillMap !== 'undefined' && typeof SkillMap.closeRuleModal === 'function') {
+                SkillMap.closeRuleModal();
+            }
+            _socialNotice = '';
+            const tab = document.getElementById('journey');
+            if (tab && !tab.classList.contains('hidden')) _draw();
+        });
+    }
+
     // Entering the tab always starts at the top of the page.
     function render() {
         _view = 'main';
@@ -1196,6 +1232,24 @@ const Journey = (function () {
             ? LearnerModel.allCompetencies()
             : {};
 
+        function closeModal() {
+            document.removeEventListener('keydown', onEsc);
+            overlay.remove();
+        }
+        function onEsc(e) {
+            if (e.key === 'Escape') closeModal();
+        }
+        document.addEventListener('keydown', onEsc);
+        overlay.addEventListener('click', e => {
+            if (e.target === overlay) closeModal();
+        });
+
+        const order = (typeof LEVEL_ORDER !== 'undefined' && Array.isArray(LEVEL_ORDER))
+            ? LEVEL_ORDER
+            : ['A1', 'A2', 'B1', 'B2', 'C1'];
+        const presentLevels = order.filter(lvl => index.some(c => (c.level || '').toUpperCase() === lvl));
+        const levels = ['All'].concat(presentLevels.length ? presentLevels : ['A1', 'A2', 'B1', 'B2']);
+
         function renderContent() {
             const filtered = activeLvl === 'All'
                 ? index
@@ -1211,7 +1265,6 @@ const Journey = (function () {
 
             const unitKeys = Object.keys(grouped);
 
-            const levels = ['All', 'A1', 'A2', 'B1', 'B2'];
             const tabsHtml = levels.map(lvl => `
                 <button type="button" class="sp-studio-tab ${activeLvl === lvl ? 'active' : ''}" data-cando-lvl="${lvl}">
                     ${lvl}
@@ -1219,7 +1272,7 @@ const Journey = (function () {
             `).join('');
 
             const unitsHtml = unitKeys.length === 0
-                ? '<p class="dk-empty" style="padding:24px 0;">No competencies loaded for this level.</p>'
+                ? '<p class="dk-empty cando-empty">No competencies loaded for this level.</p>'
                 : unitKeys.map(uKey => {
                     const items = grouped[uKey];
                     const rowsHtml = items.map(item => {
@@ -1273,18 +1326,18 @@ const Journey = (function () {
                 }).join('');
 
             overlay.innerHTML = `
-                <div class="wp-sheet cando-portfolio-sheet">
+                <div class="wp-sheet cando-portfolio-sheet" role="dialog" aria-modal="true" aria-labelledby="cando-passport-title">
                     <div class="wp-header">
                         <div>
-                            <h2 class="sync-prompt-title">CEFR Can-Do Passport</h2>
-                            <p class="sp-setup-sub" style="font-size:13px; margin:2px 0 0 0;">
+                            <h2 class="sync-prompt-title" id="cando-passport-title">CEFR Can-Do Passport</h2>
+                            <p class="sp-setup-sub cando-sub">
                                 What you can actually do in the language, checked against your speaking and writing.
                             </p>
                         </div>
-                        <button class="wp-close" data-cando-modal-close="1" aria-label="Close">×</button>
+                        <button type="button" class="wp-close" data-cando-modal-close="1" aria-label="Close">×</button>
                     </div>
 
-                    <div class="sp-studio-nav" style="margin:16px 0 12px 0;">
+                    <div class="sp-studio-nav cando-tabs-nav">
                         ${tabsHtml}
                     </div>
 
@@ -1304,14 +1357,14 @@ const Journey = (function () {
 
             // Wire close
             overlay.querySelectorAll('[data-cando-modal-close]').forEach(btn => {
-                btn.addEventListener('click', () => overlay.remove());
+                btn.addEventListener('click', closeModal);
             });
 
             // Wire Speaking action
             overlay.querySelectorAll('[data-action-speaking]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const text = btn.getAttribute('data-action-speaking');
-                    overlay.remove();
+                    closeModal();
                     showTab('drills', document.querySelector('.nav button[data-tab="drills"]'));
                     if (typeof Workshop !== 'undefined') {
                         Workshop.open('speaking', { targetCompetency: text });
@@ -1323,7 +1376,7 @@ const Journey = (function () {
             overlay.querySelectorAll('[data-action-writing]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const text = btn.getAttribute('data-action-writing');
-                    overlay.remove();
+                    closeModal();
                     showTab('drills', document.querySelector('.nav button[data-tab="drills"]'));
                     if (typeof Workshop !== 'undefined') {
                         Workshop.open('writing', { targetCompetency: text });
@@ -1346,21 +1399,21 @@ const Journey = (function () {
         overlay.id = 'streak-import-overlay';
         overlay.className = 'wp-overlay';
         overlay.innerHTML = `
-            <div class="wp-sheet sync-prompt-sheet">
+            <div class="wp-sheet sync-prompt-sheet" role="dialog" aria-modal="true" aria-labelledby="streak-import-title">
                 <div class="wp-header">
-                    <h2 class="sync-prompt-title">Import your streak</h2>
-                    <button class="wp-close" data-streak-modal-close="1" aria-label="Close">×</button>
+                    <h2 class="sync-prompt-title" id="streak-import-title">Import your streak</h2>
+                    <button type="button" class="wp-close" data-streak-modal-close="1" aria-label="Close">×</button>
                 </div>
                 <p class="jr-account-blurb">Switching from Duolingo or another app? Bring your day count over so you don't start back at zero.</p>
                 <div class="jr-account-login">
                     <input type="number" id="streak-modal-input" class="dk-editor-input"
-                        placeholder="e.g. 45" min="0" max="9999" value="${currentImported || ''}">
-                    <button class="dk-secondary" id="streak-modal-save">Save streak</button>
+                        placeholder="e.g. 45" min="0" max="9999" value="${currentImported || ''}" aria-label="Imported streak days">
+                    <button type="button" class="dk-secondary" id="streak-modal-save">Save streak</button>
                 </div>
-                <p class="jr-account-status" id="streak-modal-status"></p>
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
-                    <button class="jr-account-logout" data-streak-modal-close="1">Cancel</button>
-                    ${currentImported > 0 ? '<button class="jr-account-logout" id="streak-modal-clear" style="color:var(--muted);">Clear imported streak</button>' : ''}
+                <p class="jr-account-status" id="streak-modal-status" role="status"></p>
+                <div class="jr-modal-footer-split">
+                    <button type="button" class="jr-account-logout" data-streak-modal-close="1">Cancel</button>
+                    ${currentImported > 0 ? '<button type="button" class="jr-account-logout jr-muted-action" id="streak-modal-clear">Clear imported streak</button>' : ''}
                 </div>
             </div>
         `;
@@ -1373,8 +1426,13 @@ const Journey = (function () {
         const statusEl = overlay.querySelector('#streak-modal-status');
 
         function close() {
+            document.removeEventListener('keydown', onEsc);
             overlay.remove();
         }
+        function onEsc(e) {
+            if (e.key === 'Escape') close();
+        }
+        document.addEventListener('keydown', onEsc);
 
         overlay.querySelectorAll('[data-streak-modal-close]').forEach(btn => {
             btn.addEventListener('click', close);
@@ -1439,7 +1497,7 @@ const Journey = (function () {
                 </div>
                 <p class="jr-account-blurb">This permanently deletes your email address, cloud progress snapshot, uploaded <em>My Texts</em> books, and login links from Parlour's servers. Progress already on this device stays in your browser until you clear site data.</p>
                 <p class="jr-account-status" id="jr-delete-status" role="status"></p>
-                <div class="jr-account-actions" style="justify-content:flex-end; margin-top:8px;">
+                <div class="jr-account-actions jr-account-actions-end">
                     <button type="button" class="dk-secondary" data-delete-modal-close="1">Cancel</button>
                     <button type="button" class="dk-secondary jr-delete-confirm-btn" id="jr-delete-confirm">Permanently delete account</button>
                 </div>
@@ -1546,10 +1604,27 @@ const Journey = (function () {
         host.dataset.wired = '1';
 
         host.addEventListener('keydown', e => {
-            if (e.key === 'Enter' && e.target && e.target.id === 'jr-account-email-input') {
-                e.preventDefault();
-                const btn = host.querySelector('[data-sync-request-link]');
-                if (btn && !btn.disabled) btn.click();
+            if (e.key === 'Enter' || e.key === ' ') {
+                const clickableRow = e.target && e.target.closest ? e.target.closest('.jr-row-clickable') : null;
+                if (clickableRow) {
+                    e.preventDefault();
+                    clickableRow.click();
+                    return;
+                }
+            }
+            if (e.key === 'Enter' && e.target) {
+                const submitMap = {
+                    'jr-account-email-input': '[data-sync-request-link]',
+                    'soc-optin-name-input': '[data-soc-opt-in]',
+                    'soc-friend-code-input': '[data-soc-add-friend]',
+                    'soc-display-name-input': '[data-soc-save-name]'
+                };
+                const sel = submitMap[e.target.id];
+                if (sel) {
+                    e.preventDefault();
+                    const btn = host.querySelector(sel);
+                    if (btn && !btn.disabled) btn.click();
+                }
             }
         });
 
@@ -1697,45 +1772,65 @@ const Journey = (function () {
                 return;
             }
 
+            if (e.target.closest('[data-soc-retry]')) {
+                _refreshSocial(host);
+                return;
+            }
+
             const _setSocialNotice = (msg) => {
                 _socialNotice = msg || '';
                 const el = host.querySelector('#jr-social-root');
                 if (el && _view === 'social') el.innerHTML = socialHtml();
             };
 
-            if (e.target.closest('[data-soc-opt-in]')) {
+            const _runSocialAction = (btn, busyMsg, fn) => {
+                if (btn && btn.disabled) return;
+                if (btn) btn.disabled = true;
+                if (busyMsg) _setSocialNotice(busyMsg);
+                Promise.resolve().then(fn).finally(() => {
+                    if (btn) btn.disabled = false;
+                });
+            };
+
+            const optInBtn = e.target.closest('[data-soc-opt-in]');
+            if (optInBtn) {
                 const input = host.querySelector('#soc-optin-name-input');
                 const name = input ? input.value.trim() : '';
                 if (!name || name.length < 2) {
                     _setSocialNotice('Enter a display name (2 to 24 characters).');
                     return;
                 }
-                _setSocialNotice('Enabling…');
-                Social.saveProfile({ displayName: name, socialOptIn: true })
-                    .then(() => { _socialNotice = 'Friends and weekly board enabled.'; return _refreshSocial(host); })
-                    .catch(err => _setSocialNotice(err.message || 'Could not enable social profile.'));
+                _runSocialAction(optInBtn, 'Enabling…', () =>
+                    Social.saveProfile({ displayName: name, socialOptIn: true })
+                        .then(() => { _socialNotice = 'Friends and weekly board enabled.'; return _refreshSocial(host); })
+                        .catch(err => _setSocialNotice(err.message || 'Could not enable social profile.'))
+                );
                 return;
             }
 
-            if (e.target.closest('[data-soc-opt-out]')) {
-                _setSocialNotice('Turning off…');
-                Social.saveProfile({ socialOptIn: false })
-                    .then(() => { _socialNotice = 'Social turned off. Your learning progress is unchanged.'; return _refreshSocial(host); })
-                    .catch(err => _setSocialNotice(err.message || 'Could not update settings.'));
+            const optOutBtn = e.target.closest('[data-soc-opt-out]');
+            if (optOutBtn) {
+                _runSocialAction(optOutBtn, 'Turning off…', () =>
+                    Social.saveProfile({ socialOptIn: false })
+                        .then(() => { _socialNotice = 'Social turned off. Your learning progress is unchanged.'; return _refreshSocial(host); })
+                        .catch(err => _setSocialNotice(err.message || 'Could not update settings.'))
+                );
                 return;
             }
 
-            if (e.target.closest('[data-soc-save-name]')) {
+            const saveNameBtn = e.target.closest('[data-soc-save-name]');
+            if (saveNameBtn) {
                 const input = host.querySelector('#soc-display-name-input');
                 const name = input ? input.value.trim() : '';
                 if (!name || name.length < 2) {
                     _setSocialNotice('Display name must be 2 to 24 characters.');
                     return;
                 }
-                _setSocialNotice('Saving…');
-                Social.saveProfile({ displayName: name })
-                    .then(() => { _socialNotice = 'Display name updated.'; return _refreshSocial(host); })
-                    .catch(err => _setSocialNotice(err.message || 'Could not update display name.'));
+                _runSocialAction(saveNameBtn, 'Saving…', () =>
+                    Social.saveProfile({ displayName: name })
+                        .then(() => { _socialNotice = 'Display name updated.'; return _refreshSocial(host); })
+                        .catch(err => _setSocialNotice(err.message || 'Could not update display name.'))
+                );
                 return;
             }
 
@@ -1762,35 +1857,38 @@ const Journey = (function () {
             const sendPendingBtn = e.target.closest('[data-soc-send-pending]');
             if (sendPendingBtn) {
                 const code = sendPendingBtn.getAttribute('data-soc-send-pending');
-                _setSocialNotice('Sending request…');
-                Social.requestFriend(code)
-                    .then(res => {
-                        Social.clearPendingInvite();
-                        _socialNotice = res.status === 'accepted'
-                            ? `You and ${res.displayName} are now friends.`
-                            : `Friend request sent to ${res.displayName}.`;
-                        return _refreshSocial(host);
-                    })
-                    .catch(err => _setSocialNotice(err.message || 'Could not send friend request.'));
+                _runSocialAction(sendPendingBtn, 'Sending request…', () =>
+                    Social.requestFriend(code)
+                        .then(res => {
+                            Social.clearPendingInvite();
+                            _socialNotice = res.status === 'accepted'
+                                ? `You and ${res.displayName} are now friends.`
+                                : `Friend request sent to ${res.displayName}.`;
+                            return _refreshSocial(host);
+                        })
+                        .catch(err => _setSocialNotice(err.message || 'Could not send friend request.'))
+                );
                 return;
             }
 
-            if (e.target.closest('[data-soc-add-friend]')) {
+            const addFriendBtn = e.target.closest('[data-soc-add-friend]');
+            if (addFriendBtn) {
                 const input = host.querySelector('#soc-friend-code-input');
                 const code = input ? input.value.trim().toUpperCase() : '';
                 if (!code) {
                     _setSocialNotice('Enter a friend code first.');
                     return;
                 }
-                _setSocialNotice('Sending request…');
-                Social.requestFriend(code)
-                    .then(res => {
-                        _socialNotice = res.status === 'accepted'
-                            ? `You and ${res.displayName} are now friends.`
-                            : `Friend request sent to ${res.displayName}.`;
-                        return _refreshSocial(host);
-                    })
-                    .catch(err => _setSocialNotice(err.message || 'Could not send friend request.'));
+                _runSocialAction(addFriendBtn, 'Sending request…', () =>
+                    Social.requestFriend(code)
+                        .then(res => {
+                            _socialNotice = res.status === 'accepted'
+                                ? `You and ${res.displayName} are now friends.`
+                                : `Friend request sent to ${res.displayName}.`;
+                            return _refreshSocial(host);
+                        })
+                        .catch(err => _setSocialNotice(err.message || 'Could not send friend request.'))
+                );
                 return;
             }
 
@@ -1798,52 +1896,58 @@ const Journey = (function () {
             if (friendRespBtn) {
                 const action = friendRespBtn.getAttribute('data-soc-friend-respond');
                 const uid = friendRespBtn.getAttribute('data-user-id');
-                _setSocialNotice('Updating…');
-                Social.respondFriend(uid, action)
-                    .then(() => { _socialNotice = action === 'accept' ? 'Friend request accepted.' : 'Request updated.'; return _refreshSocial(host); })
-                    .catch(err => _setSocialNotice(err.message || 'Could not update request.'));
+                _runSocialAction(friendRespBtn, 'Updating…', () =>
+                    Social.respondFriend(uid, action)
+                        .then(() => { _socialNotice = action === 'accept' ? 'Friend request accepted.' : 'Request updated.'; return _refreshSocial(host); })
+                        .catch(err => _setSocialNotice(err.message || 'Could not update request.'))
+                );
                 return;
             }
 
             const friendRemBtn = e.target.closest('[data-soc-friend-remove]');
             if (friendRemBtn) {
                 const uid = friendRemBtn.getAttribute('data-soc-friend-remove');
-                _setSocialNotice('Updating…');
-                Social.removeFriend(uid)
-                    .then(() => { _socialNotice = 'Removed.'; return _refreshSocial(host); })
-                    .catch(err => _setSocialNotice(err.message || 'Could not remove friend.'));
+                _runSocialAction(friendRemBtn, 'Updating…', () =>
+                    Social.removeFriend(uid)
+                        .then(() => { _socialNotice = 'Removed.'; return _refreshSocial(host); })
+                        .catch(err => _setSocialNotice(err.message || 'Could not remove friend.'))
+                );
                 return;
             }
 
-            if (e.target.closest('[data-soc-quest-automatch]')) {
+            const autoMatchBtn = e.target.closest('[data-soc-quest-automatch]');
+            if (autoMatchBtn) {
                 const typeSel = host.querySelector('#soc-quest-type');
                 const questType = typeSel ? typeSel.value : 'lessons';
-                _setSocialNotice('Matching with an active friend…');
-                Social.autoMatchQuest(questType)
-                    .then(res => {
-                        _socialNotice = res.matched && res.quest
-                            ? `Quest started with ${res.quest.partner.displayName}.`
-                            : (res.message || 'No friends are free for a quest this week yet.');
-                        return _refreshSocial(host);
-                    })
-                    .catch(err => _setSocialNotice(err.message || 'Could not auto-match quest.'));
+                _runSocialAction(autoMatchBtn, 'Matching with an active friend…', () =>
+                    Social.autoMatchQuest(questType)
+                        .then(res => {
+                            _socialNotice = res.matched && res.quest
+                                ? `Quest started with ${res.quest.partner.displayName}.`
+                                : (res.message || 'No friends are free for a quest this week yet.');
+                            return _refreshSocial(host);
+                        })
+                        .catch(err => _setSocialNotice(err.message || 'Could not auto-match quest.'))
+                );
                 return;
             }
 
-            if (e.target.closest('[data-soc-quest-start]')) {
+            const questStartBtn = e.target.closest('[data-soc-quest-start]');
+            if (questStartBtn) {
                 const typeSel = host.querySelector('#soc-quest-type');
                 const friendSel = host.querySelector('#soc-quest-friend');
                 const questType = typeSel ? typeSel.value : 'lessons';
                 const friendId = friendSel ? friendSel.value : '';
-                _setSocialNotice('Sending quest invite…');
-                Social.startQuest(friendId, questType)
-                    .then(res => {
-                        _socialNotice = res.quest
-                            ? `Quest invite sent to ${res.quest.partner.displayName}.`
-                            : 'Quest invite sent.';
-                        return _refreshSocial(host);
-                    })
-                    .catch(err => _setSocialNotice(err.message || 'Could not start quest.'));
+                _runSocialAction(questStartBtn, 'Sending quest invite…', () =>
+                    Social.startQuest(friendId, questType)
+                        .then(res => {
+                            _socialNotice = res.quest
+                                ? `Quest invite sent to ${res.quest.partner.displayName}.`
+                                : 'Quest invite sent.';
+                            return _refreshSocial(host);
+                        })
+                        .catch(err => _setSocialNotice(err.message || 'Could not start quest.'))
+                );
                 return;
             }
 
@@ -1851,19 +1955,22 @@ const Journey = (function () {
             if (questRespBtn) {
                 const action = questRespBtn.getAttribute('data-soc-quest-respond');
                 const questId = questRespBtn.getAttribute('data-quest-id');
-                _setSocialNotice('Updating quest…');
-                Social.respondQuest(questId, action)
-                    .then(() => { _socialNotice = action === 'accept' ? 'Quest accepted.' : 'Quest declined.'; return _refreshSocial(host); })
-                    .catch(err => _setSocialNotice(err.message || 'Could not respond to quest.'));
+                _runSocialAction(questRespBtn, 'Updating quest…', () =>
+                    Social.respondQuest(questId, action)
+                        .then(() => { _socialNotice = action === 'accept' ? 'Quest accepted.' : 'Quest declined.'; return _refreshSocial(host); })
+                        .catch(err => _setSocialNotice(err.message || 'Could not respond to quest.'))
+                );
                 return;
             }
 
             const cheerBtn = e.target.closest('[data-soc-quest-cheer]');
             if (cheerBtn) {
                 const questId = cheerBtn.getAttribute('data-soc-quest-cheer');
-                Social.sendCheer(questId)
-                    .then(() => { _socialNotice = 'Encouragement sent.'; return _refreshSocial(host); })
-                    .catch(err => _setSocialNotice(err.message || 'Could not send encouragement.'));
+                _runSocialAction(cheerBtn, '', () =>
+                    Social.sendCheer(questId)
+                        .then(() => { _socialNotice = 'Encouragement sent.'; return _refreshSocial(host); })
+                        .catch(err => _setSocialNotice(err.message || 'Could not send encouragement.'))
+                );
                 return;
             }
 

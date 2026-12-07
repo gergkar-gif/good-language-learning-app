@@ -23,6 +23,7 @@ const EXTRA_RUNTIME_FILES = [
     'imports/dictionary/hungarian-en.json',
     'imports/dictionary/spanish-en.json',
     'imports/dictionary/spanish-verb-homographs.json',
+    'skills/families.json',
 ];
 const SKIP_CONTENT_DIRS = new Set(['schemas', 'guides', 'characters', 'backfill_prompts']);
 const SKIP_CONTENT_FILES = new Set(['frozen-units.json']);
