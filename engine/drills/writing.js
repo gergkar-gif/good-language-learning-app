@@ -39,6 +39,8 @@ const WritingDriller = (function () {
     let _phase = PHASE.PROMPT_SELECT;
     let _promptsData = null;
     let _loadedLang = null;
+    let _promptsLoadError = false;
+    let _exchangesLoadError = false;
     let _selectedPrompt = null;
     // 'all' or a CEFR code -- filters the topic cards below without
     // touching them individually (still full title+description cards, per
@@ -48,6 +50,30 @@ const WritingDriller = (function () {
     let _draftText = '';
     let _assessmentResult = null;
     let _engine = null;
+    let _renderGen = 0;
+    let _gradeGen = 0;
+    let _gradeAbort = null;
+
+    function _targetLangCode() {
+        if (typeof Lang !== 'undefined') {
+            if (typeof Lang.baseCode === 'function') return Lang.baseCode();
+            if (typeof Lang.code === 'function') return String(Lang.code()).split('-')[0];
+        }
+        return 'es';
+    }
+
+    function _abortGrading() {
+        _gradeGen++;
+        if (_gradeAbort) {
+            try { _gradeAbort.abort(); } catch (e) {}
+            _gradeAbort = null;
+        }
+    }
+
+    function _offlineNoticeHtml(result) {
+        if (!result || (result.aiEvaluated !== false && !result.offline)) return '';
+        return '<div class="sp-offline-notice" role="status">Graded offline with basic local checks — reconnect for full AI feedback.</div>';
+    }
 
     function _esc(text) {
         if (typeof UI !== 'undefined' && UI.escape) return UI.escape(text);
@@ -63,23 +89,18 @@ const WritingDriller = (function () {
 
     async function _loadPrompts() {
         const lang = (typeof Lang !== 'undefined') ? Lang.code() : 'es';
-        if (_promptsData && _promptsData.length > 0 && _loadedLang === lang) return;
+        if (_promptsData && _promptsData.length > 0 && !_promptsLoadError && _loadedLang === lang) return;
         try {
             const data = await Content.json(Lang.content('writing-prompts.json'));
+            if (typeof Lang !== 'undefined' && Lang.code() !== lang) return;
             _promptsData = data && data.prompts ? data.prompts : [];
             _loadedLang = lang;
+            _promptsLoadError = false;
         } catch (e) {
-            const sibling = (typeof Lang !== 'undefined' && typeof Lang.contentFallback === 'function') ? Lang.contentFallback() : null;
-            const fallbackPath = sibling ? 'content/' + sibling + '/writing-prompts.json' : null;
-            if (fallbackPath) {
-                try {
-                    const fallback = await Content.json(fallbackPath);
-                    _promptsData = fallback && fallback.prompts ? fallback.prompts : [];
-                    _loadedLang = lang;
-                    return;
-                } catch (e2) {}
-            }
-            _promptsData = [];
+            if (typeof Lang !== 'undefined' && Lang.code() !== lang) return;
+            _promptsData = null;
+            _loadedLang = null;
+            _promptsLoadError = true;
         }
     }
 
@@ -88,13 +109,19 @@ const WritingDriller = (function () {
         if (typeof TaughtWords !== 'undefined' && TaughtWords.load) {
             await TaughtWords.load().catch(() => {});
         }
-        if (_exchanges && _exchanges.length > 0 && _exchangesLoadedLang === lang) return;
+        if (typeof Lang !== 'undefined' && Lang.code() !== lang) return;
+        if (_exchanges && _exchanges.length > 0 && !_exchangesLoadError && _exchangesLoadedLang === lang) return;
         try {
             const data = await Content.json(Lang.content('writing-exchanges.json'));
+            if (typeof Lang !== 'undefined' && Lang.code() !== lang) return;
             _exchanges = (data && data.scenarios) ? data.scenarios : [];
             _exchangesLoadedLang = lang;
+            _exchangesLoadError = false;
         } catch (e) {
-            _exchanges = [];
+            if (typeof Lang !== 'undefined' && Lang.code() !== lang) return;
+            _exchanges = null;
+            _exchangesLoadedLang = null;
+            _exchangesLoadError = true;
         }
     }
 
@@ -125,10 +152,26 @@ const WritingDriller = (function () {
 
     if (typeof document !== 'undefined') {
         document.addEventListener('language-changed', () => {
+            _abortGrading();
+            _renderGen++;
             _promptsData = null;
             _loadedLang = null;
+            _promptsLoadError = false;
             _exchanges = null;
             _exchangesLoadedLang = null;
+            _exchangesLoadError = false;
+            _phase = PHASE.PROMPT_SELECT;
+            _exchangePhase = EXCHANGE_PHASE.SELECT;
+            _selectedPrompt = null;
+            _selectedExchange = null;
+            _promptLevelFilter = 'all';
+            _exchangeLevelFilter = 'all';
+            _completedTurns = [];
+            _currentTurnIndex = 0;
+            _draftText = '';
+            _exchangeDraftText = '';
+            _assessmentResult = null;
+            _exchangeAssessmentResult = null;
         });
     }
 
@@ -152,7 +195,7 @@ const WritingDriller = (function () {
 
         _container.innerHTML = `
             <div class="sp-studio-wrap">
-                <div class="sp-studio-nav" role="tablist">
+                <div class="sp-studio-nav" role="tablist" aria-label="Writing Studio sections">
                     <button type="button" class="sp-studio-tab ${_activeStudioTab === STUDIO_TAB.COMPOSITION ? 'active' : ''}" data-studio-tab="composition" role="tab" aria-selected="${_activeStudioTab === STUDIO_TAB.COMPOSITION}">
                         Written Production
                     </button>
@@ -163,7 +206,7 @@ const WritingDriller = (function () {
                         Sentence Translation
                     </button>
                 </div>
-                <div class="sp-studio-body" id="wr-studio-body"></div>
+                <div class="sp-studio-body" id="wr-studio-body" role="tabpanel"></div>
             </div>
         `;
 
@@ -190,7 +233,7 @@ const WritingDriller = (function () {
     }
 
     function _renderActiveTab() {
-        const body = document.getElementById('wr-studio-body');
+        const body = (_container && _container.querySelector('#wr-studio-body')) || document.getElementById('wr-studio-body');
         if (!body) return;
 
         if (_activeStudioTab === STUDIO_TAB.TRANSLATION) {
@@ -215,6 +258,7 @@ const WritingDriller = (function () {
     // ----------------------------------------
 
     async function _renderPromptSelect(body) {
+        const gen = _renderGen;
         const langName = (typeof Lang !== 'undefined') ? Lang.name() : 'the target language';
         const prompts = _promptsData || [];
 
@@ -224,8 +268,28 @@ const WritingDriller = (function () {
                 unverifiedList = await LearnerModel.unverifiedCompetencies();
             } catch (e) { unverifiedList = []; }
         }
+        if (gen !== _renderGen || _activeStudioTab !== STUDIO_TAB.COMPOSITION || _phase !== PHASE.PROMPT_SELECT) return;
 
-        const CEFR_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+        if (_promptsLoadError && prompts.length === 0) {
+            body.innerHTML = `
+                <div class="sp-driller-wrap">
+                    <div class="sp-setup-head">
+                        <h2 class="sp-setup-title">Written Production</h2>
+                        <p class="sp-setup-sub">Could not load writing prompts right now. Check your connection and try again.</p>
+                    </div>
+                    <button type="button" class="vbtn vbtn-primary" data-action="retry-prompts">Retry</button>
+                </div>
+            `;
+            const retryBtn = body.querySelector('[data-action="retry-prompts"]');
+            if (retryBtn) {
+                retryBtn.addEventListener('click', async () => {
+                    await _loadPrompts();
+                    _renderActiveTab();
+                });
+            }
+            return;
+        }
+
         const availableLevels = Array.from(new Set(prompts.map(p => p.cefrLevel).filter(Boolean)))
             .sort((a, b) => CEFR_ORDER.indexOf(a) - CEFR_ORDER.indexOf(b));
         const filteredPrompts = _promptLevelFilter === 'all'
@@ -247,7 +311,7 @@ const WritingDriller = (function () {
         let promptsHtml = '';
         if (filteredPrompts.length > 0) {
             promptsHtml = filteredPrompts.map(p => `
-                <div class="wk-card sp-card-clickable" data-select-prompt="${_esc(p.id)}">
+                <div class="wk-card sp-card-clickable" data-select-prompt="${_esc(p.id)}" role="button" tabindex="0">
                     <div class="sp-prompt-card-head">
                         <span class="sp-level-pill">${_esc(p.cefrLevel)}</span>
                         <span class="sp-words-target">${_esc(p.targetWords)} words</span>
@@ -267,13 +331,13 @@ const WritingDriller = (function () {
                 </div>
 
                 ${unverifiedList.length > 0 ? `
-                    <div class="sp-unverified-section" style="margin-bottom: 24px;">
-                        <h3 class="sp-section-heading" style="margin-bottom: 12px; font-size: 15px; color: var(--accent-dark);">
+                    <div class="sp-unverified-section wr-unverified-section">
+                        <h3 class="sp-section-heading wr-unverified-heading">
                             Target Unverified Goals (${unverifiedList.length})
                         </h3>
                         <div class="sp-prompt-grid">
                             ${unverifiedList.slice(0, 3).map(c => `
-                                <div class="wk-card sp-card-clickable sp-card-competency" data-select-comp="${_esc(c.text)}">
+                                <div class="wk-card sp-card-clickable sp-card-competency" data-select-comp="${_esc(c.text)}" role="button" tabindex="0">
                                     <div class="sp-prompt-card-head">
                                         <span class="sp-level-pill">${_esc(c.level || 'A1')}</span>
                                         <span class="sp-words-target">Can-Do Goal</span>
@@ -290,7 +354,7 @@ const WritingDriller = (function () {
 
                 <div class="sp-prompt-grid">
                     ${promptsHtml}
-                    <div class="wk-card sp-card-clickable sp-card-custom" data-select-custom="1">
+                    <div class="wk-card sp-card-clickable sp-card-custom" data-select-custom="1" role="button" tabindex="0">
                         <div class="sp-prompt-card-head">
                             <span class="sp-level-pill">Free Topic</span>
                         </div>
@@ -303,6 +367,16 @@ const WritingDriller = (function () {
 
         if (typeof DrillInfo !== 'undefined') DrillInfo.attach(body);
 
+        const _bindCardActivation = (el, fn) => {
+            el.addEventListener('click', fn);
+            el.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    fn();
+                }
+            });
+        };
+
         body.querySelectorAll('[data-prompt-level-filter]').forEach(el => {
             el.addEventListener('click', () => {
                 _promptLevelFilter = el.getAttribute('data-prompt-level-filter');
@@ -311,7 +385,7 @@ const WritingDriller = (function () {
         });
 
         body.querySelectorAll('[data-select-comp]').forEach(el => {
-            el.addEventListener('click', () => {
+            _bindCardActivation(el, () => {
                 const text = el.getAttribute('data-select-comp');
                 const found = unverifiedList.find(c => c.text === text);
                 const langName = (typeof Lang !== 'undefined') ? Lang.name() : 'the language';
@@ -342,12 +416,12 @@ const WritingDriller = (function () {
         });
 
         body.querySelectorAll('[data-select-prompt]').forEach(el => {
-            el.addEventListener('click', () => {
+            _bindCardActivation(el, () => {
                 const id = el.getAttribute('data-select-prompt');
                 const found = (_promptsData || []).find(p => p.id === id);
                 if (found) {
                     _selectedPrompt = found;
-                    _draftText = localStorage.getItem(_draftKey(found.id)) || '';
+                    try { _draftText = localStorage.getItem(_draftKey(found.id)) || ''; } catch (e) { _draftText = ''; }
                     _phase = PHASE.WRITING;
                     _renderActiveTab();
                 }
@@ -356,7 +430,7 @@ const WritingDriller = (function () {
 
         const customBtn = body.querySelector('[data-select-custom]');
         if (customBtn) {
-            customBtn.addEventListener('click', () => {
+            _bindCardActivation(customBtn, () => {
                 _phase = PHASE.CUSTOM_TASK;
                 _renderActiveTab();
             });
@@ -373,7 +447,7 @@ const WritingDriller = (function () {
     function _renderCustomTask(body) {
         body.innerHTML = `
             <div class="sp-driller-wrap">
-                <button class="vbtn vbtn-secondary sp-back-btn" data-action="back-to-prompts">← Back</button>
+                <button type="button" class="vbtn vbtn-secondary sp-back-btn" data-action="back-to-prompts">← Back</button>
                 <div class="sp-setup-head">
                     <h2 class="sp-setup-title">Set Your Own Task</h2>
                     <p class="sp-setup-sub">Describe what you want to write about, and how much. You'll be graded against exactly this.</p>
@@ -381,7 +455,7 @@ const WritingDriller = (function () {
 
                 <div class="wk-config-group">
                     <label class="wk-config-label" for="wr-custom-task-input">Task</label>
-                    <input type="text" id="wr-custom-task-input" class="review-input" style="width:100%;"
+                    <input type="text" id="wr-custom-task-input" class="review-input wr-custom-task-input"
                         placeholder="e.g. Describe your hobbies" maxlength="200">
                 </div>
 
@@ -447,6 +521,7 @@ const WritingDriller = (function () {
     function _renderWriting(body) {
         if (!_selectedPrompt) return;
         const p = _selectedPrompt;
+        const targetLang = _targetLangCode();
 
         const skillsPills = (p.targetSkills || []).map(s => {
             const label = typeof s === 'string' ? s : (s.description || s.id);
@@ -456,7 +531,7 @@ const WritingDriller = (function () {
         body.innerHTML = `
             <div class="sp-driller-wrap sp-writing-wrap">
                 <div class="sp-writing-header">
-                    <button class="vbtn vbtn-secondary sp-back-btn" data-action="back-prompts">← Back</button>
+                    <button type="button" class="vbtn vbtn-secondary sp-back-btn" data-action="back-prompts">← Back</button>
                     <div class="sp-header-info">
                         <span class="sp-level-pill">${_esc(p.cefrLevel)}</span>
                         <span class="sp-words-target">Target: ~${_esc(p.targetWords)} words</span>
@@ -465,13 +540,13 @@ const WritingDriller = (function () {
 
                 <div class="sp-prompt-detail-card">
                     <h3 class="sp-prompt-detail-title">${_esc(p.title)}</h3>
-                    ${p.scenario ? `<p class="sp-prompt-detail-scenario" style="margin: 4px 0 8px 0; font-size: 0.9rem; color: var(--text-muted); font-style: italic;">${_esc(p.scenario)}</p>` : ''}
+                    ${p.scenario ? `<p class="sp-prompt-detail-scenario wr-prompt-scenario">${_esc(p.scenario)}</p>` : ''}
                     <p class="sp-prompt-detail-desc">${_esc(p.prompt)}</p>
                     ${p.cues && p.cues.length ? `
-                        <div class="sp-prompt-cues" style="margin-top: 10px; padding: 8px 12px; background: var(--wash); border: 1px solid var(--border-light); border-radius: var(--radius-sm); text-align: left;">
-                            <span style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: var(--text-muted); letter-spacing: 0.04em; display: block; margin-bottom: 2px;">Points to include:</span>
-                            <ul style="margin: 2px 0 0 0; padding-left: 18px; font-size: 0.88rem; color: var(--text);">
-                                ${p.cues.map(c => `<li style="margin-bottom: 2px;">${_esc(c)}</li>`).join('')}
+                        <div class="sp-prompt-cues wr-prompt-cues">
+                            <span class="wr-cues-label">Points to include:</span>
+                            <ul class="wr-cues-list">
+                                ${p.cues.map(c => `<li>${_esc(c)}</li>`).join('')}
                             </ul>
                         </div>
                     ` : ''}
@@ -479,15 +554,16 @@ const WritingDriller = (function () {
                 </div>
 
                 <div class="sp-editor-area">
-                    <textarea class="sp-writing-textarea" placeholder="Start writing here..." rows="12">${_esc(_draftText)}</textarea>
+                    ${typeof UI !== 'undefined' && UI.diacriticsBarHtml ? UI.diacriticsBarHtml('.sp-writing-textarea') : ''}
+                    <textarea class="sp-writing-textarea" lang="${_esc(targetLang)}" aria-label="Your written response" placeholder="Start writing here..." rows="12">${_esc(_draftText)}</textarea>
                     <div class="sp-editor-footer">
                         <div class="sp-counter-box">
                             <span class="sp-word-count">0 words</span>
                             <span class="sp-sentence-count">· 0 sentences</span>
                         </div>
                         <div class="sp-editor-actions">
-                            <button class="vbtn vbtn-secondary" data-action="clear-draft">Clear</button>
-                            <button class="vbtn vbtn-primary" data-action="submit-grade">Submit for Evaluation</button>
+                            <button type="button" class="vbtn vbtn-secondary" data-action="clear-draft">Clear</button>
+                            <button type="button" class="vbtn vbtn-primary" data-action="submit-grade">Submit for Evaluation</button>
                         </div>
                     </div>
                 </div>
@@ -525,12 +601,29 @@ const WritingDriller = (function () {
 
         const clearBtn = body.querySelector('[data-action="clear-draft"]');
         if (clearBtn) {
+            let confirmPending = false;
+            let confirmTimer = null;
+            const resetClearBtn = () => {
+                confirmPending = false;
+                if (confirmTimer) { clearTimeout(confirmTimer); confirmTimer = null; }
+                clearBtn.textContent = 'Clear';
+                clearBtn.removeAttribute('data-confirm');
+            };
             clearBtn.addEventListener('click', () => {
-                if (confirm('Clear your current draft?')) {
-                    textarea.value = '';
-                    _updateCounts();
+                if (!textarea.value.trim()) return;
+                if (!confirmPending) {
+                    confirmPending = true;
+                    clearBtn.textContent = 'Confirm clear?';
+                    clearBtn.setAttribute('data-confirm', '1');
+                    confirmTimer = setTimeout(resetClearBtn, 4000);
+                    return;
                 }
+                resetClearBtn();
+                textarea.value = '';
+                _updateCounts();
+                textarea.focus();
             });
+            clearBtn.addEventListener('blur', resetClearBtn);
         }
 
         const submitBtn = body.querySelector('[data-action="submit-grade"]');
@@ -539,7 +632,7 @@ const WritingDriller = (function () {
                 const text = textarea.value.trim();
                 if (!text) {
                     if (typeof UI !== 'undefined' && UI.toast) UI.toast('Please write something before submitting.', 'warning');
-                    else alert('Please write something before submitting.');
+                    textarea.focus();
                     return;
                 }
                 _submitForGrading(text);
@@ -560,60 +653,89 @@ const WritingDriller = (function () {
     }
 
     async function _submitForGrading(text) {
+        _abortGrading();
+        const gen = _gradeGen;
+        const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        _gradeAbort = controller;
+
         _phase = PHASE.ASSESSING;
         _renderActiveTab();
 
         const engine = _getEngine();
-        const p = _selectedPrompt;
+        const p = _selectedPrompt || {};
         const lang = (typeof Lang !== 'undefined') ? Lang.code() : 'es';
 
+        const context = {
+            cefrLevel: p.cefrLevel || 'B2',
+            taskType: p.taskType || 'written_production',
+            taskInstructions: p.prompt || '',
+            targetSkills: p.targetSkills || [],
+            taskCompletionPrimary: !!p.taskCompletionPrimary,
+            language: lang,
+            modality: 'written-production',
+            title: p.title || 'Writing Production'
+        };
+
+        let result = null;
         try {
-            const context = {
-                cefrLevel: p.cefrLevel || 'B2',
-                taskType: p.taskType || 'written_production',
-                taskInstructions: p.prompt || '',
-                targetSkills: p.targetSkills || [],
-                taskCompletionPrimary: !!p.taskCompletionPrimary,
-                language: lang,
-                modality: 'written-production',
-                title: p.title || 'Writing Production'
-            };
-
-            const result = await engine.grade(text, context);
-            _assessmentResult = result;
-
-            // Ingest into LearnerModel
-            if (typeof LearnerModel !== 'undefined' && LearnerModel.recordAssessment) {
-                LearnerModel.recordAssessment(result, context);
+            if (engine) {
+                result = await engine.grade(text, context, controller ? { signal: controller.signal } : undefined);
+            } else if (typeof LocalGrader !== 'undefined' && LocalGrader.grade) {
+                result = LocalGrader.grade(text, context);
+                result.aiEvaluated = false;
+                result.offline = true;
             }
-            if (p.targetCompetency && (result.overallScore || 0) >= 75) {
-                if (typeof LearnerModel !== 'undefined' && typeof LearnerModel.verifyCompetency === 'function') {
-                    LearnerModel.verifyCompetency(p.targetCompetency, result.overallScore, 'writing-studio');
-                }
-            }
-
-            // Award XP
-            if (typeof XP !== 'undefined') {
-                const earnedXP = Math.max(10, Math.round(result.overallScore / 5));
-                XP.award(earnedXP, 'writing-driller');
-            }
-            if (typeof DrillHistory !== 'undefined' && DrillHistory.record) {
-                const passed = (result.overallScore || 0) >= 65;
-                DrillHistory.record('writing', { correct: passed ? 1 : 0, wrong: passed ? 0 : 1 });
-            }
-
-            // Clear draft
-            try { localStorage.removeItem(_draftKey(p.id)); } catch (e) {}
-
-            _phase = PHASE.RESULTS;
-            _renderActiveTab();
         } catch (error) {
-            console.error('Assessment failed:', error);
-            if (typeof UI !== 'undefined' && UI.toast) UI.toast('Could not complete evaluation: ' + error.message, 'error');
-            else alert('Could not complete evaluation: ' + error.message);
+            if (gen !== _gradeGen || (controller && controller.signal && controller.signal.aborted)) return;
+            console.warn('Writing assessment failed, falling back to LocalGrader:', error);
+            if (typeof LocalGrader !== 'undefined' && LocalGrader.grade) {
+                result = LocalGrader.grade(text, context);
+                result.aiEvaluated = false;
+                result.offline = true;
+            } else {
+                if (typeof UI !== 'undefined' && UI.toast) UI.toast('Could not complete evaluation: ' + error.message, 'error');
+                _phase = PHASE.WRITING;
+                _renderActiveTab();
+                return;
+            }
+        } finally {
+            if (_gradeAbort === controller) _gradeAbort = null;
+        }
+
+        if (gen !== _gradeGen || _activeStudioTab !== STUDIO_TAB.COMPOSITION) return;
+        if (!result) {
             _phase = PHASE.WRITING;
             _renderActiveTab();
+            return;
         }
+
+        _assessmentResult = result;
+
+        // Ingest into LearnerModel
+        if (typeof LearnerModel !== 'undefined' && LearnerModel.recordAssessment) {
+            LearnerModel.recordAssessment(result, context);
+        }
+        if (p.targetCompetency && (result.overallScore || 0) >= 75) {
+            if (typeof LearnerModel !== 'undefined' && typeof LearnerModel.verifyCompetency === 'function') {
+                LearnerModel.verifyCompetency(p.targetCompetency, result.overallScore, 'writing-studio');
+            }
+        }
+
+        // Award XP
+        if (typeof XP !== 'undefined' && typeof XP.award === 'function') {
+            const earnedXP = Math.max(10, Math.round((result.overallScore || 0) / 5));
+            XP.award(earnedXP, 'writing-driller');
+        }
+        if (typeof DrillHistory !== 'undefined' && DrillHistory.record) {
+            const passed = (result.overallScore || 0) >= 65;
+            DrillHistory.record('writing', { correct: passed ? 1 : 0, wrong: passed ? 0 : 1 });
+        }
+
+        // Clear draft
+        try { localStorage.removeItem(_draftKey(p.id)); } catch (e) {}
+
+        _phase = PHASE.RESULTS;
+        _renderActiveTab();
     }
 
     function _cleanFragment(str) {
@@ -738,6 +860,7 @@ const WritingDriller = (function () {
         if (score < 60) scoreColor = 'var(--danger)';
         else if (score < 80) scoreColor = 'var(--accent)';
 
+        const targetLang = _targetLangCode();
         const isShortProd = !!p.taskCompletionPrimary;
         if (isShortProd) {
             const tip = _shortTaskTip(res, p);
@@ -755,6 +878,8 @@ const WritingDriller = (function () {
                         </div>
                     </div>
 
+                    ${_offlineNoticeHtml(res)}
+
                     ${p.targetCompetency && score >= 75 ? `
                         <div class="sp-competency-verified-banner">
                             <span class="sp-verified-check"><svg class="sp-verified-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
@@ -762,28 +887,28 @@ const WritingDriller = (function () {
                         </div>
                     ` : ''}
 
-                    <div class="sp-challenge-feedback-card" style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 18px; margin: 16px 0;">
-                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-                            <span style="font-weight: 700; font-size: 0.92rem; color: var(--text-heading);">Writing Coach</span>
-                            <span class="cando-badge ${score >= 60 ? 'cando-badge-verified' : 'cando-badge-gap'}" style="font-size: 0.8rem; border-radius: var(--radius-sm);">${score}%</span>
+                    <div class="sp-challenge-feedback-card wr-coach-card">
+                        <div class="wr-coach-card-head">
+                            <span class="wr-coach-card-title">Writing Coach</span>
+                            <span class="cando-badge wr-coach-badge ${score >= 60 ? 'cando-badge-verified' : 'cando-badge-gap'}">${score}%</span>
                         </div>
-                        <p style="margin: 0; font-size: 0.98rem; color: var(--text); line-height: 1.45;">${_esc(tip)}</p>
+                        <p class="wr-coach-card-tip">${_esc(tip)}</p>
                     </div>
 
                     ${_draftText && _draftText.trim() ? `
-                        <div class="sp-prod-transcript-preview" style="margin-top: 12px; padding: 10px 14px; background: var(--wash); border: 1px solid var(--border-light); border-radius: var(--radius-sm); font-size: 0.92rem; color: var(--text);">
-                            <span style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: var(--text-muted); letter-spacing: 0.04em; display: block; margin-bottom: 4px;">What you wrote:</span>
-                            <p style="margin: 0; font-style: italic;">“${_esc(_draftText.trim())}”</p>
+                        <div class="sp-prod-transcript-preview wr-transcript-preview">
+                            <span class="wr-transcript-label">What you wrote:</span>
+                            <p class="wr-transcript-body" lang="${_esc(targetLang)}">“${_esc(_draftText.trim())}”</p>
                         </div>
                     ` : ''}
 
-                    <div class="sp-local-metrics" style="margin-top: 14px;">
+                    <div class="sp-local-metrics wr-local-metrics-spaced">
                         <span><strong>${stats.wordCount || 0}</strong> words</span>
                         <span><strong>${stats.sentenceCount || 0}</strong> sentences</span>
                         <span><strong>CEFR ${_esc(p.cefrLevel || 'A1')}</strong> target</span>
                     </div>
 
-                    <div class="vspeed-results-actions" style="margin-top: 1.5rem; display: flex; gap: 12px; flex-wrap: wrap;">
+                    <div class="vspeed-results-actions wr-results-actions">
                         <button type="button" class="vbtn vbtn-primary" data-action="practice-again">Revise &amp; Try Again</button>
                         <button type="button" class="vbtn vbtn-secondary" data-action="write-another">Choose Another Topic</button>
                     </div>
@@ -852,7 +977,7 @@ const WritingDriller = (function () {
                                             <span class="sp-severity-tag sp-severity-${_esc(err.severity)}">${_esc(err.severity)}</span>
                                             ${err.skillId ? `<span class="sp-skill-tag">${_esc(err.skillId)}</span>` : ''}
                                         </div>
-                                        <p class="sp-error-quote">"${_esc(err.text)}"</p>
+                                        <p class="sp-error-quote" lang="${_esc(targetLang)}">"${_esc(err.text)}"</p>
                                         <p class="sp-error-expl">${_esc(err.explanation)}</p>
                                     </div>
                                 `).join('')}
@@ -876,6 +1001,8 @@ const WritingDriller = (function () {
                         <p class="sp-score-sub">${_esc(p.title || 'Writing Production')} · CEFR ${_esc(p.cefrLevel || 'B2')}</p>
                     </div>
                 </div>
+
+                ${_offlineNoticeHtml(res)}
 
                 ${p.targetCompetency && score >= 75 ? `
                     <div class="sp-competency-verified-banner">
@@ -913,7 +1040,7 @@ const WritingDriller = (function () {
                     <span><strong>${stats.avgSentenceLength || 0}</strong> avg words/sentence</span>
                 </div>
 
-                <div class="vspeed-results-actions" style="margin-top: 2rem; display: flex; gap: 12px; flex-wrap: wrap;">
+                <div class="vspeed-results-actions wr-results-actions">
                     <button type="button" class="vbtn vbtn-primary" data-action="practice-again">Revise &amp; Try Again</button>
                     <button type="button" class="vbtn vbtn-secondary" data-action="write-another">Choose Another Topic</button>
                 </div>
@@ -969,6 +1096,26 @@ const WritingDriller = (function () {
     function _renderExchangeSelect(body) {
         const langName = (typeof Lang !== 'undefined') ? Lang.name() : 'the language';
         const exchanges = _exchanges || [];
+
+        if (_exchangesLoadError && exchanges.length === 0) {
+            body.innerHTML = `
+                <div class="sp-driller-wrap">
+                    <div class="sp-setup-head">
+                        <h2 class="sp-setup-title">Written Exchanges</h2>
+                        <p class="sp-setup-sub">Could not load written exchanges right now. Check your connection and try again.</p>
+                    </div>
+                    <button type="button" class="vbtn vbtn-primary" data-action="retry-exchanges">Retry</button>
+                </div>
+            `;
+            const retryBtn = body.querySelector('[data-action="retry-exchanges"]');
+            if (retryBtn) {
+                retryBtn.addEventListener('click', async () => {
+                    await _loadExchanges();
+                    _renderActiveTab();
+                });
+            }
+            return;
+        }
 
         const availableLevels = Array.from(new Set(exchanges.map(s => s.cefrLevel || 'A1')))
             .sort((a, b) => CEFR_ORDER.indexOf(a) - CEFR_ORDER.indexOf(b));
@@ -1028,7 +1175,7 @@ const WritingDriller = (function () {
 
                 ${levelFilterHtml}
 
-                <div class="sp-scenarios-grid" style="margin-top: 20px;">
+                <div class="sp-scenarios-grid wr-scenarios-grid">
                     ${exchangesHtml}
                 </div>
             </div>
@@ -1092,10 +1239,10 @@ const WritingDriller = (function () {
                     </div>
 
                     <div class="sp-briefing-flow-box">
-                        <h4 style="margin: 0 0 8px; font-size: 0.9rem; color: var(--muted); text-transform: uppercase;">Message Outline (${turnsCount} Messages)</h4>
-                        <ol style="margin: 0; padding-left: 20px; font-size: 0.9rem; line-height: 1.5;">
+                        <h4 class="wr-briefing-flow-title">Message Outline (${turnsCount} Messages)</h4>
+                        <ol class="wr-briefing-flow-list">
                             ${(s.turns || []).map(t => `
-                                <li style="margin-bottom: 6px;">${_esc(_scenarioText(t, 'learnerCue', s) || '')}</li>
+                                <li>${_esc(_scenarioText(t, 'learnerCue', s) || '')}</li>
                             `).join('')}
                         </ol>
                     </div>
@@ -1106,8 +1253,8 @@ const WritingDriller = (function () {
                         </div>
                     ` : ''}
 
-                    <div style="margin-top: 24px; text-align: center;">
-                        <button type="button" class="wk-primary-btn sp-start-scenario-btn" data-action="start-exchange" style="min-width: 200px; font-size: 1rem; padding: 12px 24px;">
+                    <div class="wr-briefing-cta">
+                        <button type="button" class="wk-primary-btn sp-start-scenario-btn wr-start-exchange-btn" data-action="start-exchange">
                             Start Written Exchange →
                         </button>
                     </div>
@@ -1146,6 +1293,7 @@ const WritingDriller = (function () {
         const turns = s.turns || [];
         const currentTurn = turns[_currentTurnIndex] || {};
         const langCode = (typeof Lang !== 'undefined') ? Lang.code() : 'es';
+        const targetLang = _targetLangCode();
         const langName = (typeof Lang !== 'undefined') ? Lang.name() : 'the language';
         const interlocutorName = s.roleplay ? _scenarioText(s.roleplay, 'interlocutorRole', s) : 'Partner';
         const learnerName = s.roleplay ? _scenarioText(s.roleplay, 'learnerRole', s) : 'You';
@@ -1159,13 +1307,13 @@ const WritingDriller = (function () {
             <div class="sp-driller-wrap sp-scenario-chat-wrap">
                 <div class="sp-prod-header">
                     <button type="button" class="sp-btn-link" data-action="back-exchanges-select">← Written Exchanges</button>
-                    <div style="font-size: 0.85rem; font-weight: 600; color: var(--muted);">
+                    <div class="wr-exchange-progress">
                         Message ${_currentTurnIndex + 1} of ${turns.length}
                     </div>
                 </div>
 
-                <div class="sp-scenario-banner" style="margin-bottom: 16px; padding: 8px 12px; background: var(--wash, #f8f9fa); border-radius: var(--radius-sm, 6px); display: flex; justify-content: space-between; align-items: center;">
-                    <span style="font-weight: 600; font-size: 0.95rem;">${_esc(_scenarioText(s, 'title', s) || 'Written Exchange')}</span>
+                <div class="sp-scenario-banner wr-exchange-banner">
+                    <span class="wr-exchange-banner-title">${_esc(_scenarioText(s, 'title', s) || 'Written Exchange')}</span>
                     <span class="sp-level-pill">${_esc(s.cefrLevel || 'A1')}</span>
                 </div>
 
@@ -1176,14 +1324,14 @@ const WritingDriller = (function () {
                                 <div class="sp-chat-header">
                                     <strong>${_esc(interlocutorName)}</strong>
                                 </div>
-                                <div class="sp-chat-body">${_clickableText(t.interlocutorPrompt)}</div>
+                                <div class="sp-chat-body" lang="${_esc(targetLang)}">${_clickableText(t.interlocutorPrompt)}</div>
                             </div>
                             <div class="sp-chat-bubble learner">
                                 <div class="sp-chat-header">
                                     <strong>${_esc(learnerName)}</strong>
                                     ${t.validation && t.validation.valid ? `<span class="sp-chat-check"><svg class="sp-icon-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>` : ''}
                                 </div>
-                                <div class="sp-chat-body">${_esc(t.learnerTranscript)}</div>
+                                <div class="sp-chat-body" lang="${_esc(targetLang)}">${_esc(t.learnerTranscript)}</div>
                             </div>
                         </div>
                     `).join('')}
@@ -1193,13 +1341,13 @@ const WritingDriller = (function () {
                             <div class="sp-chat-header">
                                 <strong>${_esc(interlocutorName)}</strong>
                             </div>
-                            <div class="sp-chat-body" style="font-size: 1.05rem; font-weight: 500;">
+                            <div class="sp-chat-body wr-chat-body-current" lang="${_esc(targetLang)}">
                                 ${_clickableText(currentTurn.interlocutorPrompt || '')}
                             </div>
                             ${currentTurn.interlocutorTranslation ? `
-                                <details class="sp-chat-trans-toggle" style="margin-top: 6px; font-size: 0.85rem; color: var(--muted);">
-                                    <summary style="cursor: pointer;">Translate</summary>
-                                    <p style="margin: 4px 0 0; font-style: italic;">${_esc(currentTurn.interlocutorTranslation)}</p>
+                                <details class="sp-chat-trans-toggle wr-chat-trans-toggle">
+                                    <summary>Translate</summary>
+                                    <p>${_esc(currentTurn.interlocutorTranslation)}</p>
                                 </details>
                             ` : ''}
                         </div>
@@ -1207,18 +1355,18 @@ const WritingDriller = (function () {
                 </div>
 
                 <div class="wr-exchange-dock">
-                    <div class="sp-turn-objective-card" style="padding: 12px 16px; background: var(--surface, #fff); border: 1px solid var(--border, #ddd); border-radius: var(--radius);">
-                        <div style="font-size: 0.8rem; text-transform: uppercase; font-weight: 700; color: var(--accent); margin-bottom: 4px;">Your Goal</div>
-                        <div style="font-size: 0.95rem; font-weight: 600; color: var(--text);">${_esc(_scenarioText(currentTurn, 'learnerCue', s) || '')}</div>
+                    <div class="sp-turn-objective-card wr-objective-card">
+                        <div class="wr-objective-label">Your Goal</div>
+                        <div class="wr-objective-text">${_esc(_scenarioText(currentTurn, 'learnerCue', s) || '')}</div>
 
                         ${((currentTurn.vocabularyHints && currentTurn.vocabularyHints.length) || (currentTurn.suggestedPhrases && currentTurn.suggestedPhrases.length)) ? `
-                            <details class="sp-phrases-drawer" style="margin-top: 8px; font-size: 0.85rem;">
+                            <details class="sp-phrases-drawer wr-phrases-drawer">
                                 <summary class="sp-phrases-summary">
                                     <svg class="sp-icon-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                                     <span>Useful phrasing</span>
                                 </summary>
-                                <ul style="margin: 6px 0 0; padding-left: 18px; color: var(--text);">
-                                    ${(currentTurn.vocabularyHints || currentTurn.suggestedPhrases).map(item => `<li>${_esc(item)}</li>`).join('')}
+                                <ul class="wr-phrases-list">
+                                    ${(currentTurn.vocabularyHints || currentTurn.suggestedPhrases).map(item => `<li lang="${_esc(targetLang)}">${_esc(item)}</li>`).join('')}
                                 </ul>
                             </details>
                         ` : ''}
@@ -1231,7 +1379,7 @@ const WritingDriller = (function () {
                             `).join('')}
                         </div>
 
-                        <textarea class="wr-exchange-textarea" id="wr-exchange-input" placeholder="Write your reply in ${_esc(langName)}... (Press Enter or Send)" aria-label="Your response">${_esc(_exchangeDraftText)}</textarea>
+                        <textarea class="wr-exchange-textarea" id="wr-exchange-input" lang="${_esc(targetLang)}" placeholder="Write your reply in ${_esc(langName)}... (Press Enter or Send)" aria-label="Your response">${_esc(_exchangeDraftText)}</textarea>
 
                         <div class="wr-exchange-dock-footer">
                             <div class="wr-exchange-counter ${isMet ? 'met' : ''}" id="wr-word-counter">
@@ -1360,14 +1508,43 @@ const WritingDriller = (function () {
         `;
     }
 
+    function _recordExchangeResult(result, sc, context) {
+        if (!result) return;
+        if (typeof LearnerModel !== 'undefined' && LearnerModel.recordAssessment) {
+            LearnerModel.recordAssessment(result, context);
+        }
+        if (sc.targetSkills && typeof LearnerModel !== 'undefined' && LearnerModel.recordProduction) {
+            const isPass = (result.overallScore || 0) >= 60;
+            LearnerModel.recordProduction(sc.targetSkills, isPass, result.overallScore || 0, 'written');
+        }
+        if (sc.targetCompetency && (result.overallScore || 0) >= 75) {
+            if (typeof LearnerModel !== 'undefined' && typeof LearnerModel.verifyCompetency === 'function') {
+                LearnerModel.verifyCompetency(sc.targetCompetency, result.overallScore, 'writing-studio');
+            }
+        }
+        if (typeof XP !== 'undefined' && XP.award) {
+            const earnedXP = Math.max(15, Math.round((result.overallScore || 75) / 3));
+            XP.award(earnedXP, 'writing-studio');
+        }
+        if (typeof DrillHistory !== 'undefined' && DrillHistory.record) {
+            const passed = (result.overallScore || 0) >= 65;
+            DrillHistory.record('writing', { correct: passed ? 1 : 0, wrong: passed ? 0 : 1 });
+        }
+    }
+
     async function _finishExchangeAndDebrief() {
+        _abortGrading();
+        const gen = _gradeGen;
+        const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        _gradeAbort = controller;
+
         _exchangePhase = EXCHANGE_PHASE.ASSESSING;
         _renderActiveTab();
 
         const sc = _selectedExchange || {};
         const lang = (typeof Lang !== 'undefined') ? Lang.code() : 'es';
 
-        let engine = _getEngine();
+        const engine = _getEngine();
 
         const dialogueTranscript = _completedTurns.map((t, idx) =>
             `Message ${idx + 1}:\n${sc.roleplay ? sc.roleplay.interlocutorRole : 'Interlocutor'}: ${t.interlocutorPrompt}\n${sc.roleplay ? sc.roleplay.learnerRole : 'Learner'}: ${t.learnerTranscript}`
@@ -1383,10 +1560,10 @@ const WritingDriller = (function () {
             title: sc.title || 'Written Exchange'
         };
 
+        let result = null;
         try {
-            let result = null;
             if (engine) {
-                result = await engine.grade(dialogueTranscript, context);
+                result = await engine.grade(dialogueTranscript, context, controller ? { signal: controller.signal } : undefined);
                 if (result && result.aiEvaluated === false && typeof LocalGrader !== 'undefined' && LocalGrader.gradeConversation) {
                     const localResult = LocalGrader.gradeConversation(_completedTurns, sc, { modality: 'written', taskType: 'written_exchange' });
                     localResult.aiEvaluated = false;
@@ -1396,45 +1573,34 @@ const WritingDriller = (function () {
                 }
             } else if (typeof LocalGrader !== 'undefined' && LocalGrader.gradeConversation) {
                 result = LocalGrader.gradeConversation(_completedTurns, sc, { modality: 'written', taskType: 'written_exchange' });
+                result.aiEvaluated = false;
+                result.offline = true;
             }
-            _exchangeAssessmentResult = result;
-
-            if (typeof LearnerModel !== 'undefined' && LearnerModel.recordAssessment) {
-                LearnerModel.recordAssessment(result, context);
-            }
-            if (sc.targetSkills && typeof LearnerModel !== 'undefined' && LearnerModel.recordProduction) {
-                const isPass = (result.overallScore || 0) >= 60;
-                LearnerModel.recordProduction(sc.targetSkills, isPass, result.overallScore || 0, 'written');
-            }
-            if (sc.targetCompetency && (result.overallScore || 0) >= 75) {
-                if (typeof LearnerModel !== 'undefined' && typeof LearnerModel.verifyCompetency === 'function') {
-                    LearnerModel.verifyCompetency(sc.targetCompetency, result.overallScore, 'writing-studio');
-                }
-            }
-            if (typeof XP !== 'undefined' && XP.award) {
-                const earnedXP = Math.max(15, Math.round((result.overallScore || 75) / 3));
-                XP.award(earnedXP, 'writing-studio');
-            }
-            if (typeof DrillHistory !== 'undefined' && DrillHistory.record) {
-                const passed = (result.overallScore || 0) >= 65;
-                DrillHistory.record('writing', { correct: passed ? 1 : 0, wrong: passed ? 0 : 1 });
-            }
-
-            _exchangePhase = EXCHANGE_PHASE.DEBRIEF;
-            _renderActiveTab();
         } catch (error) {
+            if (gen !== _gradeGen || (controller && controller.signal && controller.signal.aborted)) return;
             console.warn('AI Written Exchange evaluation failed, falling back to LocalGrader:', error);
             if (typeof LocalGrader !== 'undefined' && LocalGrader.gradeConversation) {
-                _exchangeAssessmentResult = LocalGrader.gradeConversation(_completedTurns, sc, { modality: 'written', taskType: 'written_exchange' });
+                result = LocalGrader.gradeConversation(_completedTurns, sc, { modality: 'written', taskType: 'written_exchange' });
+                result.aiEvaluated = false;
+                result.offline = true;
             }
-            _exchangePhase = EXCHANGE_PHASE.DEBRIEF;
-            _renderActiveTab();
+        } finally {
+            if (_gradeAbort === controller) _gradeAbort = null;
         }
+
+        if (gen !== _gradeGen || _activeStudioTab !== STUDIO_TAB.EXCHANGES) return;
+
+        _exchangeAssessmentResult = result;
+        _recordExchangeResult(result, sc, context);
+
+        _exchangePhase = EXCHANGE_PHASE.DEBRIEF;
+        _renderActiveTab();
     }
 
     function _renderExchangeDebrief(body) {
         const sc = _selectedExchange || {};
         const result = _exchangeAssessmentResult || {};
+        const targetLang = _targetLangCode();
         const score = typeof result.overallScore === 'number' ? result.overallScore : 80;
         const isPass = score >= 60;
         const verified = score >= 75 && sc.targetCompetency;
@@ -1466,18 +1632,20 @@ const WritingDriller = (function () {
                         </div>
                     </div>
 
+                    ${_offlineNoticeHtml(result)}
+
                     ${verified ? `
-                        <div class="sp-verified-badge" style="margin: 16px 0; padding: 10px 14px; background: var(--success-bg); border-left: 4px solid var(--success); border-radius: 4px; display: flex; align-items: center; gap: 10px;">
+                        <div class="sp-verified-badge wr-verified-badge">
                             <svg class="sp-icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                             <div>
-                                <strong style="color: var(--success); font-size: 0.9rem;">CEFR Competency Demonstrated:</strong>
-                                <div style="font-size: 0.85rem; color: var(--text);">${_esc(sc.targetCompetency)}</div>
+                                <strong class="wr-verified-title">CEFR Competency Demonstrated:</strong>
+                                <div class="wr-verified-text">${_esc(sc.targetCompetency)}</div>
                             </div>
                         </div>
                     ` : ''}
 
-                    <div class="sp-chat-review-wrap" style="margin-top: 20px;">
-                        <h4 style="margin: 0 0 12px; font-size: 0.95rem; font-weight: 600;">Exchange Transcript</h4>
+                    <div class="sp-chat-review-wrap wr-chat-review-wrap">
+                        <h4 class="wr-chat-review-title">Exchange Transcript</h4>
                         <div class="sp-chat-timeline">
                             ${_completedTurns.map((t, idx) => {
                                 const note = (typeof LocalGrader !== 'undefined' && LocalGrader.turnFeedbackNote)
@@ -1489,16 +1657,16 @@ const WritingDriller = (function () {
                                         <div class="sp-chat-header">
                                             <strong>${_esc(sc.roleplay ? _scenarioText(sc.roleplay, 'interlocutorRole', sc) : 'Partner')}</strong>
                                         </div>
-                                        <div class="sp-chat-body">${_clickableText(t.interlocutorPrompt)}</div>
+                                        <div class="sp-chat-body" lang="${_esc(targetLang)}">${_clickableText(t.interlocutorPrompt)}</div>
                                     </div>
                                     <div class="sp-chat-bubble learner">
                                         <div class="sp-chat-header">
                                             <strong>You (${_esc(sc.roleplay ? _scenarioText(sc.roleplay, 'learnerRole', sc) : 'You')})</strong>
                                             ${t.validation && t.validation.valid ? `<span class="sp-chat-check"><svg class="sp-icon-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>` : ''}
                                         </div>
-                                        <div class="sp-chat-body">${_esc(t.learnerTranscript)}</div>
+                                        <div class="sp-chat-body" lang="${_esc(targetLang)}">${_esc(t.learnerTranscript)}</div>
                                         ${note ? `
-                                            <div class="sp-turn-note" style="margin-top:6px; padding:6px 10px; background:var(--border-subtle); border-left:3px solid var(--primary); border-radius:4px; font-size:0.82rem; color:var(--text);">
+                                            <div class="sp-turn-note wr-turn-note">
                                                 ${_esc(note.text)}
                                             </div>
                                         ` : ''}
@@ -1510,19 +1678,19 @@ const WritingDriller = (function () {
                     </div>
 
                     ${(result.feedback && ((result.feedback.strengths && result.feedback.strengths.length) || (result.feedback.priorities && result.feedback.priorities.length))) ? `
-                        <div class="sp-feedback-sections" style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                        <div class="sp-feedback-cols wr-debrief-feedback">
                             ${(result.feedback.strengths && result.feedback.strengths.length) ? `
-                                <div class="sp-feedback-col" style="padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);">
-                                    <h5 style="margin: 0 0 8px; color: var(--success); font-size: 0.85rem; text-transform: uppercase; font-weight: 700;">Strengths</h5>
-                                    <ul style="margin: 0; padding-left: 18px; font-size: 0.85rem; color: var(--text);">
+                                <div class="sp-feedback-col sp-strengths">
+                                    <h4>Strengths</h4>
+                                    <ul>
                                         ${result.feedback.strengths.map(s => `<li>${_esc(s)}</li>`).join('')}
                                     </ul>
                                 </div>
                             ` : ''}
                             ${(result.feedback.priorities && result.feedback.priorities.length) ? `
-                                <div class="sp-feedback-col" style="padding: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);">
-                                    <h5 style="margin: 0 0 8px; color: var(--primary); font-size: 0.85rem; text-transform: uppercase; font-weight: 700;">Focus Areas</h5>
-                                    <ul style="margin: 0; padding-left: 18px; font-size: 0.85rem; color: var(--text);">
+                                <div class="sp-feedback-col sp-priorities">
+                                    <h4>Focus Areas</h4>
+                                    <ul>
                                         ${result.feedback.priorities.map(p => `<li>${_esc(p)}</li>`).join('')}
                                     </ul>
                                 </div>
@@ -1530,12 +1698,12 @@ const WritingDriller = (function () {
                         </div>
                     ` : ''}
 
-                    <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px;">
+                    <div class="wr-debrief-actions">
                         <button type="button" class="wk-secondary-btn" data-action="retry-exchange">Retry Exchange</button>
                         <button type="button" class="wk-primary-btn" data-action="exchanges-list">Choose Another Exchange →</button>
                     </div>
 
-                    <div class="vspeed-results-actions" style="margin-top: 24px;"></div>
+                    <div class="vspeed-results-actions wr-results-actions"></div>
                 </div>
             </div>
         `;
@@ -1570,8 +1738,10 @@ const WritingDriller = (function () {
 
     async function render(container, options = {}) {
         _container = container;
+        const gen = ++_renderGen;
         await _loadPrompts();
         await _loadExchanges();
+        if (gen !== _renderGen || _container !== container) return;
 
         if (options && options.scenarioId) {
             _activeStudioTab = STUDIO_TAB.EXCHANGES;
@@ -1629,8 +1799,39 @@ const WritingDriller = (function () {
         _renderStudioShell();
     }
 
+    function handleBack() {
+        if (_activeStudioTab === STUDIO_TAB.TRANSLATION) {
+            if (typeof TranslationDriller !== 'undefined' && typeof TranslationDriller.handleBack === 'function') {
+                return TranslationDriller.handleBack();
+            }
+            return false;
+        }
+        if (_activeStudioTab === STUDIO_TAB.EXCHANGES) {
+            if (_exchangePhase !== EXCHANGE_PHASE.SELECT) {
+                _abortGrading();
+                _exchangePhase = EXCHANGE_PHASE.SELECT;
+                _selectedExchange = null;
+                _exchangeAssessmentResult = null;
+                _renderActiveTab();
+                return true;
+            }
+            return false;
+        }
+        if (_phase !== PHASE.PROMPT_SELECT) {
+            _abortGrading();
+            _phase = PHASE.PROMPT_SELECT;
+            _selectedPrompt = null;
+            _assessmentResult = null;
+            _renderActiveTab();
+            return true;
+        }
+        return false;
+    }
+
     function stop() {
-        if (_activeStudioTab === STUDIO_TAB.TRANSLATION && typeof TranslationDriller !== 'undefined') {
+        _abortGrading();
+        _renderGen++;
+        if (typeof TranslationDriller !== 'undefined' && typeof TranslationDriller.stop === 'function') {
             try { TranslationDriller.stop(); } catch (e) {}
         }
     }
@@ -1638,6 +1839,7 @@ const WritingDriller = (function () {
     return {
         render,
         stop,
+        handleBack,
         _shortTaskTip
     };
 })();

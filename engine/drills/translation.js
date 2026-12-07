@@ -57,6 +57,11 @@ const TranslationDriller = (function () {
     let _timerInterval = null;
     let _endTime = 0;
     let _timeRemaining = 0;
+    let _pausedRemaining = null;
+    let _visibilityWired = false;
+    let _renderGen = 0;
+    let _loadError = false;
+    const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 
     // ---- Helpers ----
     function _shuffled(list) {
@@ -82,16 +87,60 @@ const TranslationDriller = (function () {
 
     // ---- Data loading (per language) ----
     async function _load() {
-        if (_pairs && _loadedLang === Lang.code()) return;
-        const index = await Content.json(Lang.content('indexes/translation-index.json')).catch(() => ({ pairs: [] }));
-        _pairs = index.pairs || [];
-        _loadedLang = Lang.code();
+        const lang = Lang.code();
+        if (_pairs && !_loadError && _loadedLang === lang) return;
+        try {
+            const index = await Content.json(Lang.content('indexes/translation-index.json'));
+            if (Lang.code() !== lang) return;
+            _pairs = (index && Array.isArray(index.pairs)) ? index.pairs : [];
+            _loadedLang = lang;
+            _loadError = false;
+        } catch (e) {
+            if (Lang.code() !== lang) return;
+            _pairs = null;
+            _loadedLang = null;
+            _loadError = true;
+        }
     }
 
-    document.addEventListener('language-changed', () => {
-        _pairs = null;
-        _loadedLang = null;
-    });
+    function _wireVisibility() {
+        if (_visibilityWired || typeof document === 'undefined') return;
+        _visibilityWired = true;
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                if (_phase === PHASE.SESSION && _mode === MODE.TIMED && _timerInterval) {
+                    clearInterval(_timerInterval);
+                    _timerInterval = null;
+                    _pausedRemaining = Math.max(1, Math.ceil((_endTime - Date.now()) / 1000));
+                }
+            } else if (_pausedRemaining != null && _phase === PHASE.SESSION && _mode === MODE.TIMED) {
+                _endTime = Date.now() + _pausedRemaining * 1000;
+                _pausedRemaining = null;
+                _timerInterval = setInterval(_tick, 250);
+            }
+        });
+    }
+
+    if (typeof document !== 'undefined') {
+        document.addEventListener('language-changed', () => {
+            if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+            _pausedRemaining = null;
+            _pairs = null;
+            _loadedLang = null;
+            _loadError = false;
+            _phase = PHASE.SETTINGS;
+            _level = 'all';
+            _topic = 'all';
+            _track = TRACK.CORE;
+            _queue = [];
+            _queueIndex = 0;
+            _seen = 0;
+            _correct = 0;
+            _missedDetails = [];
+            _renderGen++;
+            if (typeof TranslationRunner !== 'undefined' && TranslationRunner.stop) TranslationRunner.stop();
+        });
+    }
 
     function _byLevel(level) {
         if (!level || level === 'all') return _pairs;
@@ -190,9 +239,26 @@ const TranslationDriller = (function () {
     //  RENDERING — Settings
     // ================================================================
     function _renderSettings() {
-        const totalA1 = _pairs.filter(p => p.level === 'A1').length;
-        const totalA2 = _pairs.filter(p => p.level === 'A2').length;
-        const totalB1 = _pairs.filter(p => p.level === 'B1').length;
+        if (_loadError || !_pairs) {
+            _container.innerHTML = `
+                <div class="gd-settings">
+                    <h2 class="gd-title">Translation Driller</h2>
+                    <div class="gd-empty">Could not load translation sentences right now. Check your connection and try again.</div>
+                    <button type="button" class="vbtn vbtn-primary" data-action="retry-load">Retry</button>
+                </div>
+            `;
+            const retryBtn = _container.querySelector('[data-action="retry-load"]');
+            if (retryBtn) retryBtn.addEventListener('click', () => render(_container));
+            return;
+        }
+
+        const levelCounts = CEFR_LEVELS.map(lvl => ({
+            level: lvl,
+            count: _pairs.filter(p => p.level && p.level.toUpperCase() === lvl).length
+        })).filter(entry => entry.count > 0);
+        if (_level !== 'all' && !levelCounts.some(e => e.level === _level.toUpperCase())) {
+            _level = 'all';
+        }
         const secondTrack = _secondTrack(_level);
         const topics = _topicsFor(_level, _track);
         // The level select above can leave _topic pointing at a topic that
@@ -207,10 +273,10 @@ const TranslationDriller = (function () {
                 <h2 class="gd-title">Translation Driller</h2>
                 ${DrillInfo.buttonHtml('translation')}
 
-                <div class="vb-mode-switcher" role="tablist">
-                    <button class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
+                <div class="vb-mode-switcher" role="tablist" aria-label="Practice mode">
+                    <button type="button" class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
                         data-mode="${MODE.COUNT}" role="tab" aria-selected="${_mode === MODE.COUNT}">By Count</button>
-                    <button class="vb-mode-btn${_mode === MODE.TIMED ? ' active' : ''}"
+                    <button type="button" class="vb-mode-btn${_mode === MODE.TIMED ? ' active' : ''}"
                         data-mode="${MODE.TIMED}" role="tab" aria-selected="${_mode === MODE.TIMED}">Timed</button>
                 </div>
 
@@ -228,19 +294,19 @@ const TranslationDriller = (function () {
                     <label for="td-level">Level</label>
                     <select id="td-level" class="vb-select">
                         <option value="all">All levels (${_pairs.length} sentences)</option>
-                        <option value="A1">A1 (${totalA1} sentences)</option>
-                        <option value="A2">A2 (${totalA2} sentences)</option>
-                        <option value="B1">B1 (${totalB1} sentences)</option>
+                        ${levelCounts.map(e => `
+                            <option value="${e.level}">${e.level} (${e.count} sentences)</option>
+                        `).join('')}
                     </select>
                 </div>
 
                 ${secondTrack ? `
                     <div class="gd-setting">
                         <label>Track</label>
-                        <div class="vb-mode-switcher" role="tablist">
-                            <button class="vb-mode-btn${_track === TRACK.CORE ? ' active' : ''}"
+                        <div class="vb-mode-switcher" role="tablist" aria-label="Course track">
+                            <button type="button" class="vb-mode-btn${_track === TRACK.CORE ? ' active' : ''}"
                                 data-track="${TRACK.CORE}" role="tab" aria-selected="${_track === TRACK.CORE}">Core</button>
-                            <button class="vb-mode-btn${_track === secondTrack ? ' active' : ''}"
+                            <button type="button" class="vb-mode-btn${_track === secondTrack ? ' active' : ''}"
                                 data-track="${secondTrack}" role="tab" aria-selected="${_track === secondTrack}">${_esc(_trackLabel(secondTrack))}</button>
                         </div>
                     </div>
@@ -276,7 +342,7 @@ const TranslationDriller = (function () {
                     </div>
                 `}
 
-                <button class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>
+                <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>
             </div>
         `;
 
@@ -330,7 +396,7 @@ const TranslationDriller = (function () {
             _phase = PHASE.SETTINGS;
             _container.innerHTML = `
                 <div class="gd-empty">No sentences found for this level/topic yet.</div>
-                <button class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
+                <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
             `;
             _container.querySelector('[data-action="change-settings"]').addEventListener('click', _abortSession);
             return;
@@ -365,7 +431,7 @@ const TranslationDriller = (function () {
 
     function _progressPercent() {
         if (_mode === MODE.COUNT) {
-            return Math.min(100, Math.round((_queueIndex / Math.max(1, _queue.length)) * 100));
+            return Math.min(100, Math.round((_seen / Math.max(1, _queue.length)) * 100));
         }
         const total = _timerMinutes * 60;
         const elapsed = Math.max(0, total - _timeRemaining);
@@ -380,7 +446,7 @@ const TranslationDriller = (function () {
             <div class="gd-hud">
                 <span class="gd-hud-score">${_scoreLabel()}</span>
                 ${_mode === MODE.TIMED ? `<span class="vspeed-timer-display">${_formatTime(_timeRemaining)}</span>` : ''}
-                <button class="gd-change-skill" data-action="change-settings">← Settings</button>
+                <button type="button" class="gd-change-skill" data-action="change-settings">← Settings</button>
             </div>
             <div class="gd-exercise"></div>
         `;
@@ -398,7 +464,8 @@ const TranslationDriller = (function () {
                     _missedDetails.push({
                         question: (details && details.question) || (cur ? cur.prompt : 'Sentence'),
                         correct: (details && details.correct) || (cur ? cur.model : ''),
-                        user: (details && details.user) || ''
+                        user: (details && details.user) || '',
+                        direction: cur ? cur.direction : 'en-es'
                     });
                 }
                 const score = _container.querySelector('.gd-hud-score');
@@ -443,6 +510,9 @@ const TranslationDriller = (function () {
 
     function _renderResults() {
         const accuracy = _seen ? Math.round((_correct / _seen) * 100) : 0;
+        const targetLang = (typeof Lang !== 'undefined' && typeof Lang.baseCode === 'function')
+            ? Lang.baseCode()
+            : ((typeof Lang !== 'undefined' && typeof Lang.code === 'function') ? String(Lang.code()).split('-')[0] : 'es');
 
         _container.innerHTML = `
             <div class="vspeed-results">
@@ -469,22 +539,25 @@ const TranslationDriller = (function () {
                     <div class="gd-missed-recap">
                         <h4 class="gd-missed-title">Review Missed Items</h4>
                         <div class="gd-missed-list">
-                            ${_missedDetails.map(item => `
+                            ${_missedDetails.map(item => {
+                                const qLang = item.direction === 'es-en' ? targetLang : 'en';
+                                const aLang = item.direction === 'es-en' ? 'en' : targetLang;
+                                return `
                                 <div class="gd-missed-card">
-                                    <div class="gd-missed-q">${_esc(item.question)}</div>
+                                    <div class="gd-missed-q" lang="${_esc(qLang)}">${_esc(item.question)}</div>
                                     <div class="gd-missed-answers">
-                                        ${item.user ? `<div class="gd-missed-user"><span class="gd-badge-wrong">Your answer:</span> ${_esc(item.user)}</div>` : ''}
-                                        <div class="gd-missed-correct"><span class="gd-badge-correct">Correct:</span> <strong>${_esc(item.correct)}</strong></div>
+                                        ${item.user ? `<div class="gd-missed-user"><span class="gd-badge-wrong">Your answer:</span> <span lang="${_esc(aLang)}">${_esc(item.user)}</span></div>` : ''}
+                                        <div class="gd-missed-correct"><span class="gd-badge-correct">Correct:</span> <strong lang="${_esc(aLang)}">${_esc(item.correct)}</strong></div>
                                     </div>
-                                </div>
-                            `).join('')}
+                                </div>`;
+                            }).join('')}
                         </div>
                     </div>
                 ` : ''}
                 <div class="vspeed-results-actions">
-                    <button class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
-                    <button class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>
-                    <button class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
+                    <button type="button" class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
                 </div>
             </div>
         `;
@@ -501,6 +574,8 @@ const TranslationDriller = (function () {
 
     function _abortSession() {
         if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _pausedRemaining = null;
+        if (typeof TranslationRunner !== 'undefined' && TranslationRunner.stop) TranslationRunner.stop();
         _phase = PHASE.SETTINGS;
         _renderSettings();
     }
@@ -510,17 +585,21 @@ const TranslationDriller = (function () {
     // ================================================================
     async function render(root, options) {
         _container = root;
+        _wireVisibility();
         _ready = options ? !!options.autoStart : (_phase === PHASE.SETTINGS ? false : _ready);
 
         if (options && (options.autoStart || options.count)) {
             if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+            _pausedRemaining = null;
             _phase = PHASE.SETTINGS;
         }
 
         if (_phase === PHASE.SETTINGS) {
+            const gen = ++_renderGen;
             _container.innerHTML = `<div class="gd-loading">Loading…</div>`;
             await _load();
-            if (options && (options.autoStart || options.count)) {
+            if (gen !== _renderGen || _container !== root) return;
+            if (!_loadError && _pairs && options && (options.autoStart || options.count)) {
                 if (options.count) {
                     _mode = MODE.COUNT;
                     _questionCount = options.count;
@@ -538,6 +617,14 @@ const TranslationDriller = (function () {
         }
     }
 
+    function handleBack() {
+        if (_phase === PHASE.SESSION || _phase === PHASE.RESULTS) {
+            _abortSession();
+            return true;
+        }
+        return false;
+    }
+
     // Called when the learner leaves this driller mid-session via the main
     // nav rather than its own "change settings"/finish controls — without
     // this, a Timed-mode session's setInterval keeps ticking forever
@@ -545,8 +632,11 @@ const TranslationDriller = (function () {
     // to call even when no timer is running.
     function stop() {
         if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _pausedRemaining = null;
+        _renderGen++;
+        if (typeof TranslationRunner !== 'undefined' && TranslationRunner.stop) TranslationRunner.stop();
         _phase = PHASE.SETTINGS;
     }
 
-    return { render, stop };
+    return { render, stop, handleBack };
 })();

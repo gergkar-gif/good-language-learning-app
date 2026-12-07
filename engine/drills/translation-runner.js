@@ -59,6 +59,7 @@ const TranslationRunner = (function () {
         window.addEventListener('keydown', e => {
             if (!_container || !document.body.contains(_container)) return;
             if (_container.offsetParent === null && _container.offsetWidth === 0 && _container.offsetHeight === 0) return;
+            if (document.querySelector('.wp-overlay:not(.hidden), #br-overlay:not(.hidden), .gd-rule-overlay:not(.hidden)')) return;
             if (e.key === 'Enter') {
                 const nextBtn = _container.querySelector('[data-action="next"]:not(.hidden)');
                 if (nextBtn && !nextBtn.disabled) {
@@ -70,36 +71,55 @@ const TranslationRunner = (function () {
         });
     }
 
-    function _reveal(exercise) {
-        if (_solved) return; // one reveal per exercise — repeat clicks are no-ops
+    function _targetLangCode() {
+        if (typeof Lang !== 'undefined') {
+            if (typeof Lang.baseCode === 'function') return Lang.baseCode();
+            if (typeof Lang.code === 'function') return String(Lang.code()).split('-')[0];
+        }
+        return 'es';
+    }
+
+    function _reveal(exercise, modelLang) {
+        if (_solved || !_container) return; // one reveal per exercise — repeat clicks are no-ops
+        if (_container.querySelector('.td-self-rate')) return;
         const input = _container.querySelector('.td-input');
-        input.disabled = true;
+        if (input) input.disabled = true;
 
         _container.querySelector('.td-model-wrap').innerHTML = `
             <p class="td-model-label">Model translation</p>
-            <p class="td-model">${_escapeHtml(exercise.model)}</p>
+            <p class="td-model" lang="${_escapeHtml(modelLang || 'en')}">${_escapeHtml(exercise.model)}</p>
             <div class="td-self-rate">
-                <button class="vbtn vbtn-primary" data-action="got-it">✓ Got it</button>
-                <button class="vbtn vbtn-secondary" data-action="not-quite">✗ Not quite</button>
+                <button type="button" class="vbtn vbtn-primary" data-action="got-it">✓ Got it</button>
+                <button type="button" class="vbtn vbtn-secondary" data-action="not-quite">✗ Not quite</button>
             </div>
         `;
-        _container.querySelector('[data-action="check"]').classList.add('hidden');
+        const checkBtn = _container.querySelector('[data-action="check"]');
+        if (checkBtn) checkBtn.classList.add('hidden');
 
-        _container.querySelector('[data-action="got-it"]').addEventListener('click', () => {
-            _container.querySelector('.td-self-rate').classList.add('td-rated');
+        const gotBtn = _container.querySelector('[data-action="got-it"]');
+        const notBtn = _container.querySelector('[data-action="not-quite"]');
+        const lockRateButtons = () => {
+            const rateWrap = _container && _container.querySelector('.td-self-rate');
+            if (rateWrap) rateWrap.classList.add('td-rated');
+            if (gotBtn) gotBtn.disabled = true;
+            if (notBtn) notBtn.disabled = true;
+        };
+
+        gotBtn.addEventListener('click', () => {
+            lockRateButtons();
             _setFeedback(true, '✓ Good match with the model translation.');
-            _resolve(true, { question: exercise.prompt, correct: exercise.model, user: input.value });
+            _resolve(true, { question: exercise.prompt, correct: exercise.model, user: input ? input.value : '' });
         });
-        _container.querySelector('[data-action="not-quite"]').addEventListener('click', () => {
-            _container.querySelector('.td-self-rate').classList.add('td-rated');
+        notBtn.addEventListener('click', () => {
+            lockRateButtons();
             _setFeedback(false, `✗ Marked for review — compare your attempt with the model: "${exercise.model}".`);
-            _resolve(false, { question: exercise.prompt, correct: exercise.model, user: input.value });
+            _resolve(false, { question: exercise.prompt, correct: exercise.model, user: input ? input.value : '' });
         });
     }
 
     /**
      * @param {HTMLElement} root
-     * @param {{ exercise:{prompt:string, model:string, promptLabel:string},
+     * @param {{ exercise:{prompt:string, model:string, promptLabel:string, direction?:string},
      *          onResult:function(boolean), onNext:function }} options
      */
     function render(root, options) {
@@ -109,30 +129,44 @@ const TranslationRunner = (function () {
         _solved    = false;
 
         const exercise = options.exercise;
-
         const placeholder = exercise.placeholder || 'Type your translation';
+        const targetLang = _targetLangCode();
+        const isToTarget = exercise.direction !== 'es-en';
+        const sourceLang = isToTarget ? 'en' : targetLang;
+        const modelLang  = isToTarget ? targetLang : 'en';
 
         _container.innerHTML = `
             <p class="td-source-label">${_escapeHtml(exercise.promptLabel)}</p>
-            <p class="td-source">${_escapeHtml(exercise.prompt)}</p>
-            <input class="td-input" type="text" placeholder="${_escapeHtml(placeholder)}"
+            <p class="td-source" lang="${_escapeHtml(sourceLang)}">${_escapeHtml(exercise.prompt)}</p>
+            <input class="td-input" type="text" lang="${_escapeHtml(modelLang)}" aria-label="${_escapeHtml(placeholder)}"
+                placeholder="${_escapeHtml(placeholder)}"
                 autocomplete="off" autocapitalize="off" spellcheck="false">
-            ${typeof UI !== 'undefined' && UI.diacriticsBarHtml ? UI.diacriticsBarHtml('.td-input') : ''}
+            ${isToTarget && typeof UI !== 'undefined' && UI.diacriticsBarHtml ? UI.diacriticsBarHtml('.td-input') : ''}
             <div class="td-model-wrap"></div>
-            <p class="gd-feedback" aria-live="polite"></p>
+            <p class="gd-feedback" role="status" aria-live="polite"></p>
             <div class="gd-actions">
-                <button class="vbtn vbtn-primary" data-action="check">Check</button>
-                <button class="vbtn vbtn-secondary hidden" data-action="next">Next</button>
+                <button type="button" class="vbtn vbtn-primary" data-action="check">Check</button>
+                <button type="button" class="vbtn vbtn-secondary hidden" data-action="next">Next</button>
             </div>
         `;
 
         _container.querySelector('.td-input').addEventListener('keydown', e => {
-            if (e.key === 'Enter') _reveal(exercise);
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                _reveal(exercise, modelLang);
+            }
         });
-        _container.querySelector('[data-action="check"]').addEventListener('click', () => _reveal(exercise));
+        _container.querySelector('[data-action="check"]').addEventListener('click', () => _reveal(exercise, modelLang));
         _container.querySelector('[data-action="next"]').addEventListener('click', () => _onNext());
         _wireEnter();
     }
 
-    return { render };
+    function stop() {
+        _container = null;
+        _onResult = null;
+        _onNext = null;
+        _solved = false;
+    }
+
+    return { render, stop };
 })();

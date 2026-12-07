@@ -177,6 +177,10 @@ function _handleAppBack() {
             typeof SpeakingDriller.handleBack === 'function' && SpeakingDriller.handleBack()) {
             return true;
         }
+        if (Workshop.activeDriller() === 'writing' && typeof WritingDriller !== 'undefined' &&
+            typeof WritingDriller.handleBack === 'function' && WritingDriller.handleBack()) {
+            return true;
+        }
         if (typeof Workshop.close === 'function') {
             Workshop.close();
             return true;
