@@ -18,6 +18,7 @@ const GlossAI = (function () {
     const DEFAULT_ENDPOINT = 'https://gloss-worker.gergkar.workers.dev/gloss';
     const ENDPOINT_KEY = 'parlour_gloss_endpoint';   // 'none' or 'disabled' switches the feature off
     const CACHE_PREFIX = 'glossAi:';
+    const MAX_CACHE_ENTRIES = 300;
     const TIMEOUT_MS = 8000;
     const NOT_FOUND_DAYS = 7;
     const memory = new Map();
@@ -54,9 +55,34 @@ const GlossAI = (function () {
         }
     }
 
+    function pruneStored() {
+        try {
+            if (typeof localStorage === 'undefined' || typeof localStorage.length !== 'number') return;
+            const entries = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (!k || k.indexOf(CACHE_PREFIX) !== 0) continue;
+                let at = 0;
+                try {
+                    const parsed = JSON.parse(localStorage.getItem(k) || 'null');
+                    at = (parsed && typeof parsed.at === 'number') ? parsed.at : 0;
+                } catch (e) { /* treat unreadable as oldest */ }
+                entries.push({ key: k, at: at });
+            }
+            if (entries.length <= MAX_CACHE_ENTRIES) return;
+            entries.sort((a, b) => a.at - b.at);
+            const drop = entries.length - MAX_CACHE_ENTRIES;
+            for (let i = 0; i < drop; i++) {
+                localStorage.removeItem(entries[i].key);
+                memory.delete(entries[i].key.slice(CACHE_PREFIX.length));
+            }
+        } catch (e) { /* storage blocked */ }
+    }
+
     function writeStored(key, entry) {
         try {
             localStorage.setItem(CACHE_PREFIX + key, JSON.stringify(Object.assign({ at: Date.now() }, entry)));
+            pruneStored();
         } catch (e) { /* storage full or blocked: the answer just isn't remembered */ }
     }
 
@@ -71,6 +97,8 @@ const GlossAI = (function () {
         if (memory.has(key)) return memory.get(key);
         const stored = readStored(key);
         if (stored) { memory.set(key, stored); return stored; }
+
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) return null;
 
         const controller = typeof AbortController === 'function' ? new AbortController() : null;
         const timer = controller ? setTimeout(() => controller.abort(), TIMEOUT_MS) : null;

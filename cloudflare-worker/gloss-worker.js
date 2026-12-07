@@ -39,6 +39,31 @@ const POS_VALUES = ['noun', 'verb', 'adjective', 'adverb', 'pronoun', 'numeral',
     'postposition', 'conjunction', 'interjection', 'particle', 'determiner', 'phrase'];
 const DEFAULT_DAILY_CAP = 600;
 const NOT_FOUND_TTL = 7 * 24 * 3600;   // an "unsure" answer is retried after a week
+const IP_WINDOW_MS = 10 * 60 * 1000;
+const IP_MAX_UNCACHED = 30;
+const ipHits = new Map();
+
+function checkIpRateLimit(request) {
+    const ip = (request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || '').split(',')[0].trim();
+    if (!ip) return true;
+    const now = Date.now();
+    const cutoff = now - IP_WINDOW_MS;
+    const recent = (ipHits.get(ip) || []).filter(t => t > cutoff);
+    if (recent.length >= IP_MAX_UNCACHED) {
+        ipHits.set(ip, recent);
+        return false;
+    }
+    recent.push(now);
+    ipHits.set(ip, recent);
+    if (ipHits.size > 2000) {
+        for (const [k, list] of ipHits.entries()) {
+            const kept = list.filter(t => t > cutoff);
+            if (kept.length) ipHits.set(k, kept);
+            else ipHits.delete(k);
+        }
+    }
+    return true;
+}
 
 function isAllowedOrigin(origin) {
     if (!origin) return false;
@@ -176,6 +201,13 @@ async function handleGloss(request, env, cors) {
     }
     if (!env.AI) return json({ error: 'No AI binding on this worker' }, 503, cors);
 
+    if (!checkIpRateLimit(request)) {
+        return new Response(JSON.stringify({ found: false, code: 'RATE_LIMITED', error: 'Too many requests' }), {
+            status: 429,
+            headers: Object.assign({ 'Content-Type': 'application/json', 'Retry-After': '600' }, cors)
+        });
+    }
+
     if (!(await underDailyCap(env))) {
         return json({ found: false, code: 'DAILY_CAP' }, 200, cors);
     }
@@ -226,7 +258,7 @@ export default {
         if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
 
         if (request.method === 'GET' && url.pathname === '/health') {
-            return json({ status: 'ok', service: 'parlour-gloss', workersAiAvailable: !!(env && env.AI), cacheAvailable: !!(env && env.GLOSS_CACHE), exportEnabled: !!(env && env.EXPORT_TOKEN), exportTokenLength: env && env.EXPORT_TOKEN ? String(env.EXPORT_TOKEN).length : 0 }, 200, cors);
+            return json({ status: 'ok', service: 'parlour-gloss', workersAiAvailable: !!(env && env.AI), cacheAvailable: !!(env && env.GLOSS_CACHE), exportEnabled: !!(env && env.EXPORT_TOKEN) }, 200, cors);
         }
         if (request.method === 'GET' && url.pathname === '/export') {
             return handleExport(request, url, env || {}, cors);

@@ -79,7 +79,7 @@ async function post(e, b, opts) {
 
     console.log('3. validation');
     e = env(REPLY);
-    assert.strictEqual((await post(e, body('elnyomta', 'fr'))).status, 400);
+    assert.strictEqual((await post(e, body('elnyomta', 'de'))).status, 400);
     assert.strictEqual((await post(e, body('a'))).status, 400);
     assert.strictEqual((await post(e, body('x'.repeat(41)))).status, 400);
     assert.strictEqual((await post(e, body('el nyomta'))).status, 400);
@@ -180,7 +180,30 @@ async function post(e, b, opts) {
     e.EXPORT_TOKEN = 'secret \n';   // a secret pasted with a trailing space and newline still matches
     assert.strictEqual((await exp('Bearer secret')).status, 200);
     const health = await (await worker.fetch(request('GET', 'https://x.test/health'), e)).json();
-    assert.deepStrictEqual([health.exportEnabled, health.exportTokenLength], [true, 8]);
+    assert.strictEqual(health.exportEnabled, true);
+    assert.strictEqual('exportTokenLength' in health, false, 'exportTokenLength must not be leaked publicly');
+
+    console.log('11. per-IP rate limit protects global daily cap while allowing KV cache hits');
+    e = env(REPLY, { GLOSS_DAILY_CAP: '100' });
+    const ipReq = (w) => new Request('https://x.test/gloss', {
+        method: 'POST',
+        headers: {
+            'Origin': 'https://parlour.me.uk',
+            'Content-Type': 'application/json',
+            'CF-Connecting-IP': '198.51.100.42'
+        },
+        body: typeof body(w) === 'string' ? body(w) : JSON.stringify(body(w))
+    });
+    for (let i = 0; i < 30; i++) {
+        const resIp = await worker.fetch(ipReq('szoval' + String.fromCharCode(97 + (i % 26)) + String.fromCharCode(97 + Math.floor(i / 26))), e);
+        assert.strictEqual(resIp.status, 200, 'request ' + (i + 1) + ' should succeed');
+    }
+    const blockedRes = await worker.fetch(ipReq('harmadikszoval'), e);
+    assert.strictEqual(blockedRes.status, 429);
+    const blockedData = await blockedRes.json();
+    assert.strictEqual(blockedData.code, 'RATE_LIMITED');
+    const cachedHitRes = await worker.fetch(ipReq('szovalaa'), e);
+    assert.strictEqual(cachedHitRes.status, 200, 'KV cache hits must still succeed when IP is rate-limited');
 
     console.log('\nALL GLOSS WORKER TESTS PASSED');
 })().catch(err => { console.error('FAILED:', err); process.exit(1); });

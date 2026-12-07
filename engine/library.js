@@ -318,7 +318,7 @@ const Library = (function () {
 
         return `
             <div class="story-card lt-saved-card">
-                <button class="story-card-open" data-saved-open="${esc(story.id)}">
+                <button type="button" class="story-card-open" data-saved-open="${esc(story.id)}">
                     <div class="story-card-cover">
                         ${art}
                         ${isRead ? '<span class="story-card-read-badge" title="Read">✓</span>' : ''}
@@ -331,7 +331,7 @@ const Library = (function () {
                         </div>
                     </div>
                 </button>
-                <button class="lt-saved-remove" data-saved-remove="${esc(story.id)}">Remove from Saved</button>
+                <button type="button" class="lt-saved-remove" data-saved-remove="${esc(story.id)}">Remove from Saved</button>
             </div>
         `;
     }
@@ -463,7 +463,9 @@ const Library = (function () {
     function openFromSearch(id) {
         activeSection = 'mytexts';
         document.querySelectorAll('#lib-subnav [data-lib-tab]').forEach(btn => {
-            btn.classList.toggle('active', btn.getAttribute('data-lib-tab') === 'mytexts');
+            const isActive = btn.getAttribute('data-lib-tab') === 'mytexts';
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-selected', String(isActive));
         });
         Object.keys(PANES).forEach(key => {
             const el = document.getElementById(PANES[key]);
@@ -1351,7 +1353,16 @@ const Library = (function () {
         if (typeof Lexicon !== 'undefined' && !Lexicon.isLoaded()) {
             const btn = document.querySelector('[data-text-analyse]');
             if (btn) { btn.disabled = true; btn.textContent = 'Analysing…'; }
-            await Lexicon.load();
+            try {
+                await Lexicon.load();
+            } catch (e) {
+                if (btn) { btn.disabled = false; btn.textContent = 'Analyse text'; }
+                const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+                if (typeof UI !== 'undefined' && UI.toast) {
+                    UI.toast(offline ? 'You are offline and the dictionary isn\'t cached yet.' : 'Could not load the dictionary right now.', 'warning');
+                }
+                return;
+            }
             if (!textDraft) return;
         }
         if (!hasImportedChapters) {
@@ -1386,7 +1397,9 @@ const Library = (function () {
         }
 
         if (!draft.analysis) {
-            if (typeof Lexicon !== 'undefined' && !Lexicon.isLoaded()) await Lexicon.load();
+            if (typeof Lexicon !== 'undefined' && !Lexicon.isLoaded()) {
+                try { await Lexicon.load(); } catch (e) { /* allow saving offline without dictionary */ }
+            }
             if (textDraft !== draft) return;
             draft.analysis = analyseText(draftPlainText(draft));
         }
@@ -1516,6 +1529,11 @@ const Library = (function () {
             ).join('') +
         '</div>';
 
+        const targetLang = (typeof Lang !== 'undefined' && Lang.baseCode)
+            ? Lang.baseCode()
+            : ((typeof Lang !== 'undefined' && Lang.code) ? String(Lang.code() || 'es').split('-')[0] : 'es');
+        const langAttr = targetLang ? ` lang="${esc(targetLang)}"` : '';
+
         const listHtml = visible.length
             ? `<ul class="lt-vocab-list">${visible.map(item => {
                 const checked = vocabPanelState.selected.has(item.lemma) ? ' checked' : '';
@@ -1525,7 +1543,7 @@ const Library = (function () {
                             <input type="checkbox" data-vocab-lemma="${esc(item.lemma)}"
                                 data-vocab-en="${esc(item.translation || '')}"
                                 data-vocab-pos="${esc(item.pos || '')}"${checked}>
-                            <span class="lt-vocab-es">${esc(withArticle(item.lemma))}</span>
+                            <span class="lt-vocab-es"${langAttr}>${esc(withArticle(item.lemma))}</span>
                             <span class="lt-vocab-en">${esc(item.translation || '—')}</span>
                         </label>
                     </li>
@@ -1546,7 +1564,7 @@ const Library = (function () {
 
         return `
             <div class="dk-group lt-vocab-group">
-                <button class="dk-group-header" data-group-toggle="lt-vocab" aria-expanded="false">
+                <button type="button" class="dk-group-header" data-group-toggle="lt-vocab" aria-expanded="false">
                     <span>
                         <span class="dk-group-title">Inspect vocabulary</span>
                         <span class="dk-group-count">${lemmas.length}</span>
@@ -1558,7 +1576,7 @@ const Library = (function () {
                         placeholder="Filter words…" value="${esc(vocabPanelState.query || '')}" aria-label="Filter vocabulary">
                     <div id="lt-vocab-dynamic">${_renderVocabListInner(a)}</div>
                     <div class="lt-vocab-actions">
-                        <button class="dk-secondary" data-vocab-add-selected="1">Add selected words to deck${vocabPanelState.selected.size ? ' (' + vocabPanelState.selected.size + ')' : ''}</button>
+                        <button type="button" class="dk-secondary" data-vocab-add-selected="1">Add selected words to deck${vocabPanelState.selected.size ? ' (' + vocabPanelState.selected.size + ')' : ''}</button>
                     </div>
                 </div>
             </div>
@@ -1699,8 +1717,15 @@ const Library = (function () {
         const chCount = Array.isArray(textDraft.chapters) ? textDraft.chapters.length : 0;
         const isImportedMulti = chCount > 1 || textDraft.sourceType === 'epub' || textDraft.sourceType === 'docx';
 
+        const baseLang = (typeof Lang !== 'undefined' && Lang.baseCode)
+            ? Lang.baseCode()
+            : ((typeof Lang !== 'undefined' && Lang.code) ? String(Lang.code() || 'es').split('-')[0] : 'es');
+        const titlePlaceholder = baseLang === 'hu'
+            ? 'e.g. Az arany ember'
+            : (baseLang === 'es' ? 'e.g. Cien años de soledad' : 'e.g. My reading');
+
         return `
-            <button class="dk-back" data-text-cancel="1">← My Texts</button>
+            <button type="button" class="dk-back" data-text-cancel="1">← My Texts</button>
             <div class="dk-editor">
                 <h3 class="dk-editor-title">${isNew ? 'Add text or book' : 'Edit text'}</h3>
 
@@ -1717,7 +1742,7 @@ const Library = (function () {
 
                 <label class="dk-editor-label" for="lt-text-title">Title</label>
                 <input id="lt-text-title" class="dk-editor-input" type="text"
-                    placeholder="e.g. Cien años de soledad" value="${esc(textDraft.title)}" maxlength="120">
+                    placeholder="${esc(titlePlaceholder)}" value="${esc(textDraft.title)}" maxlength="120">
 
                 ${isImportedMulti ? `
                     <div class="lt-imported-summary">
@@ -1741,16 +1766,16 @@ const Library = (function () {
                         placeholder="Paste any ${Lang.name()} text here — an article, an essay, or a full book…">${esc(textDraft.text)}</textarea>
 
                     <div class="dk-actions lt-analyse-row">
-                        <button class="dk-secondary" data-text-analyse="1">Analyse text</button>
+                        <button type="button" class="dk-secondary" data-text-analyse="1">Analyse text</button>
                     </div>
                 `}
 
                 ${a ? textAnalysisHtml(a, chCount) : ''}
 
                 <div class="dk-actions dk-editor-actions">
-                    <button class="btn-primary" data-text-save="1">Save</button>
-                    <button class="dk-secondary" data-text-save-read="1">Save &amp; read</button>
-                    ${!isNew ? '<button class="dk-danger" data-text-delete="1">Delete text</button>' : ''}
+                    <button type="button" class="btn-primary" data-text-save="1">Save</button>
+                    <button type="button" class="dk-secondary" data-text-save-read="1">Save &amp; read</button>
+                    ${!isNew ? '<button type="button" class="dk-danger" data-text-delete="1">Delete text</button>' : ''}
                 </div>
             </div>
         `;
@@ -1798,7 +1823,7 @@ const Library = (function () {
 
         return `
             <div class="lt-card">
-                <button class="lt-card-main" data-text-open="${esc(t.id)}">
+                <button type="button" class="lt-card-main" data-text-open="${esc(t.id)}">
                     <span class="lt-card-title">${esc(t.title)}${t.author ? ` <span class="lt-card-author">by ${esc(t.author)}</span>` : ''}</span>
                     <span class="lt-card-meta">${esc(meta)}</span>
                     <span class="lt-card-badges">
@@ -1807,8 +1832,8 @@ const Library = (function () {
                     </span>
                 </button>
                 <div class="lt-card-actions">
-                    <button class="lt-card-action" data-text-edit="${esc(t.id)}">Edit</button>
-                    <button class="lt-card-action lt-card-action-danger" data-text-quick-delete="${esc(t.id)}">Delete</button>
+                    <button type="button" class="lt-card-action" data-text-edit="${esc(t.id)}">Edit</button>
+                    <button type="button" class="lt-card-action lt-card-action-danger" data-text-quick-delete="${esc(t.id)}">Delete</button>
                 </div>
             </div>
         `;
@@ -1851,7 +1876,7 @@ const Library = (function () {
         return `
             <div class="lt-index-head">
                 <p class="dk-group-blurb">Bring in any ${Lang.name()} book (.epub, .docx, .txt) or paste text to read it chapter by chapter with full tap-to-translate.</p>
-                <button class="btn-primary" data-text-add="1">+ Add text or book</button>
+                <button type="button" class="btn-primary" data-text-add="1">+ Add text or book</button>
             </div>
             ${uninstalledFeatured.length ? `
                 <div class="lt-featured-shelf">
@@ -1870,7 +1895,9 @@ const Library = (function () {
             ${buildMyTextsContinueHtml(texts)}
             ${texts.length
                 ? `<div class="lt-list">${texts.map(myTextCardHtml).join('')}</div>`
-                : '<p class="dk-empty">No texts yet. Import an EPUB/DOCX, select a starter classic above, or paste text to get started.</p>'}
+                : `<p class="dk-empty">${uninstalledFeatured.length
+                    ? 'No texts yet. Import an EPUB/DOCX, select a starter classic above, or paste text to get started.'
+                    : 'No texts yet. Import an EPUB, DOCX, or text file, or paste text to get started.'}</p>`}
         `;
     }
 
@@ -2449,14 +2476,19 @@ const Library = (function () {
             }
         }
 
+        const targetLang = (typeof Lang !== 'undefined' && Lang.baseCode)
+            ? Lang.baseCode()
+            : ((typeof Lang !== 'undefined' && Lang.code) ? String(Lang.code() || 'es').split('-')[0] : 'es');
+        const langAttr = targetLang ? ' lang="' + esc(targetLang) + '"' : '';
+
         let headerTitlesHtml = '';
         if (topChapterLabel && mainChapterTitle) {
             headerTitlesHtml = '<div class="lt-chapter-top-label">' + esc(topChapterLabel) + '</div>' +
-                '<h3 class="story-title' + (isBookFormat ? ' lt-chapter-heading' : '') + '">' + Reader.makeClickable(mainChapterTitle) + '</h3>';
+                '<h3 class="story-title' + (isBookFormat ? ' lt-chapter-heading' : '') + '"' + langAttr + '>' + Reader.makeClickable(mainChapterTitle) + '</h3>';
         } else if (topChapterLabel && !mainChapterTitle) {
-            headerTitlesHtml = '<h3 class="story-title lt-chapter-top-label' + (isBookFormat ? ' lt-chapter-heading' : '') + '">' + esc(topChapterLabel) + '</h3>';
+            headerTitlesHtml = '<h3 class="story-title lt-chapter-top-label' + (isBookFormat ? ' lt-chapter-heading' : '') + '"' + langAttr + '>' + esc(topChapterLabel) + '</h3>';
         } else {
-            headerTitlesHtml = '<h3 class="story-title' + (isBookFormat ? ' lt-chapter-heading' : '') + '">' + Reader.makeClickable(mainChapterTitle) + '</h3>';
+            headerTitlesHtml = '<h3 class="story-title' + (isBookFormat ? ' lt-chapter-heading' : '') + '"' + langAttr + '>' + Reader.makeClickable(mainChapterTitle) + '</h3>';
         }
 
         const tappedBtnHtml = (typeof Reader !== 'undefined' && typeof Reader.tappedWordsButtonHtml === 'function')
@@ -2509,7 +2541,7 @@ const Library = (function () {
                 type: isDialogue ? 'dialogue' : 'narration'
             });
 
-            html += '<p class="' + paraClasses.join(' ') + '" data-para-index="' + playableIdx + '">' +
+            html += '<p class="' + paraClasses.join(' ') + '" data-para-index="' + playableIdx + '"' + langAttr + '>' +
                 Reader.makeClickable(p) +
             '</p>';
         }
@@ -2664,6 +2696,10 @@ const Library = (function () {
         if (typeof StoryAudioPlayer !== 'undefined' && StoryAudioPlayer.teardown) {
             StoryAudioPlayer.teardown();
         }
+        if (typeof closePopup === 'function') closePopup();
+        if (typeof Reader !== 'undefined' && typeof Reader.closeTappedWordsDrawer === 'function') {
+            Reader.closeTappedWordsDrawer();
+        }
         if (window._storyScrollListener && typeof window.removeEventListener === 'function') {
             window.removeEventListener('scroll', window._storyScrollListener);
             window._storyScrollListener = null;
@@ -2687,7 +2723,9 @@ const Library = (function () {
         activeSection = PANES[section] ? section : 'parlour';
 
         document.querySelectorAll('#lib-subnav [data-lib-tab]').forEach(btn => {
-            btn.classList.toggle('active', btn.getAttribute('data-lib-tab') === activeSection);
+            const isActive = btn.getAttribute('data-lib-tab') === activeSection;
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-selected', String(isActive));
         });
         Object.keys(PANES).forEach(key => {
             const el = document.getElementById(PANES[key]);

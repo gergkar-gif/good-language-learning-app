@@ -70,7 +70,7 @@
 
     <link rel="stylesheet" href="styles/base.css?v=2026-12-03audit">
     <link rel="stylesheet" href="styles/geometry.css?v=2026-09-30merged">
-    <link rel="stylesheet" href="styles/components.css?v=2026-12-07f7">
+    <link rel="stylesheet" href="styles/components.css?v=2026-12-07f8">
     <link rel="stylesheet" href="styles/layout.css?v=2026-12-07f1">
     <link rel="stylesheet" href="styles/utilities.css?v=2026-09-30merged">
     <link rel="stylesheet" href="styles/verbs.css?v=2026-09-30merged">
@@ -169,10 +169,10 @@
         <section id="reader" class="tab hidden">
             <div id="reader-root">
                 <!-- Parlour | Saved | My Texts â€” engine/library.js owns switching -->
-                <nav class="lt-subnav" id="lib-subnav">
-                    <button class="lt-subnav-btn active" data-lib-tab="parlour">Parlour</button>
-                    <button class="lt-subnav-btn" data-lib-tab="saved">Saved</button>
-                    <button class="lt-subnav-btn" data-lib-tab="mytexts">My Texts</button>
+                <nav class="lt-subnav" id="lib-subnav" role="tablist" aria-label="Library sections">
+                    <button type="button" class="lt-subnav-btn active" role="tab" aria-selected="true" data-lib-tab="parlour">Parlour</button>
+                    <button type="button" class="lt-subnav-btn" role="tab" aria-selected="false" data-lib-tab="saved">Saved</button>
+                    <button type="button" class="lt-subnav-btn" role="tab" aria-selected="false" data-lib-tab="mytexts">My Texts</button>
                 </nav>
 
                 <div id="reader-library"></div>
@@ -402,8 +402,8 @@
 <script src="engine/speech-input.js?v=2026-12-07f3"></script>
 
 <!-- Engine: reader (depends on Content) -->
-<script src="engine/gloss-ai.js?v=2026-10-02b"></script>
-<script src="engine/reader.js?v=2026-12-05progress"></script>
+<script src="engine/gloss-ai.js?v=2026-12-07f8"></script>
+<script src="engine/reader.js?v=2026-12-07f8"></script>
 
 <!-- Engine: driller session-accuracy signal (only depends on Lang) — loaded
      before every driller that writes to it: verbs/speed, translation,
@@ -524,7 +524,7 @@
 <script src="engine/curriculum.js?v=2026-12-07f5"></script>
 
 <!-- Engine: library (depends on Reader, Decks, Lexicon) -->
-<script src="engine/library.js?v=2026-11-26onboarding"></script>
+<script src="engine/library.js?v=2026-12-07f8"></script>
 
 <!-- Engine: guide & encounter coach (philosophy, room overviews, tips) -->
 <script src="engine/guide.js?v=2026-12-07f7"></script>

@@ -100,7 +100,7 @@ function _ensureWordPopup() {
     popup.id = 'word-popup';
     popup.innerHTML = `
         <div id="popup-overlay" class="wp-overlay">
-            <div class="wp-sheet">
+            <div class="wp-sheet" role="dialog" aria-modal="true" aria-labelledby="popup-word">
                 <div class="wp-header">
                     <div>
                         <h2 id="popup-word" class="wp-word"></h2>
@@ -108,13 +108,13 @@ function _ensureWordPopup() {
                                 aria-label="Listen" hidden>${Art.icon('listening')}</button>
                         <p id="popup-analysis" class="wp-analysis"></p>
                     </div>
-                    <button class="wp-close" onclick="closePopup()" aria-label="Close">×</button>
+                    <button type="button" class="wp-close" onclick="closePopup()" aria-label="Close">×</button>
                 </div>
                 <div id="popup-body"></div>
-                <button id="popup-lesson-link" class="dk-link-btn wp-lesson-link" hidden></button>
+                <button type="button" id="popup-lesson-link" class="dk-link-btn wp-lesson-link" hidden></button>
                 <div class="wp-actions">
-                    <button id="popup-add-btn" class="wp-add" onclick="addToSRS()">+ Add to review</button>
-                    <button id="popup-add-to-deck-btn" class="wp-add-to-deck" onclick="openWordDeckPicker()">+ Add to a deck</button>
+                    <button type="button" id="popup-add-btn" class="wp-add" onclick="addToSRS()">+ Add to review</button>
+                    <button type="button" id="popup-add-to-deck-btn" class="wp-add-to-deck" onclick="openWordDeckPicker()">+ Add to a deck</button>
                 </div>
             </div>
         </div>
@@ -281,7 +281,7 @@ function _renderWordReadings(tappedWord, readings, phrase, ladder, looksLikeName
 
     let html = phraseHtml;
     if (phrase) {
-        html += `<p class="wp-alts-title" style="margin-top:16px">${Reader.escapeHtml(tappedWord)} on its own</p>`;
+        html += `<p class="wp-alts-title wp-alts-title--spaced">${Reader.escapeHtml(tappedWord)} on its own</p>`;
     }
     if (compoundHtml) {
         html += compoundHtml;
@@ -407,7 +407,12 @@ let _wordPopupTapId = 0;
 async function showWord(spanish, contextTokens, tokenIndex, looksLikeName, contextText) {
     const tapId = ++_wordPopupTapId;
     const popup = _ensureWordPopup();
-    document.getElementById('popup-word').textContent = spanish;
+    const wordHeading = document.getElementById('popup-word');
+    wordHeading.textContent = spanish;
+    if (typeof Lang !== 'undefined' && (Lang.baseCode || Lang.code)) {
+        const targetLang = Lang.baseCode ? Lang.baseCode() : String(Lang.code() || '').split('-')[0];
+        if (targetLang) wordHeading.setAttribute('lang', targetLang);
+    }
     _setSpeakTarget(spanish);
     popup.style.display = 'block';
 
@@ -526,6 +531,7 @@ async function _showLessonLink(lemma, tapId) {
 }
 
 function closePopup() {
+    _wordPopupTapId++;
     if (typeof _srsClosePopupTimer !== 'undefined' && _srsClosePopupTimer) {
         clearTimeout(_srsClosePopupTimer);
         _srsClosePopupTimer = null;
@@ -926,8 +932,16 @@ const StoryAudioPlayer = {
 
         this._onOnline = () => this.updateOnlineState();
         this._onOffline = () => this.updateOnlineState();
+        this._onVisibility = () => {
+            if (typeof document !== 'undefined' && document.hidden && this.isPlaying) {
+                this.pause();
+            }
+        };
         window.addEventListener('online', this._onOnline);
         window.addEventListener('offline', this._onOffline);
+        if (typeof document !== 'undefined' && document.addEventListener) {
+            document.addEventListener('visibilitychange', this._onVisibility);
+        }
 
         const playBtn = document.getElementById('story-audio-play-btn');
         const slider = document.getElementById('story-audio-slider');
@@ -1156,6 +1170,10 @@ const StoryAudioPlayer = {
         this.currentParaIndex = 0;
         if (this._onOnline) window.removeEventListener('online', this._onOnline);
         if (this._onOffline) window.removeEventListener('offline', this._onOffline);
+        if (this._onVisibility && typeof document !== 'undefined' && document.removeEventListener) {
+            document.removeEventListener('visibilitychange', this._onVisibility);
+            this._onVisibility = null;
+        }
     }
 };
 
@@ -1300,80 +1318,87 @@ window.Reader = {
 
             // Event delegation, attached once — buildLibraryUI() replaces the
             // container's innerHTML on every re-render (e.g. after closing a
-            // story), but this listener on the container itself survives that.
-            const self = this;
-            libraryEl.addEventListener('click', function(e) {
-                const clearBtn = e.target.closest('#library-search-clear');
-                if (clearBtn) {
-                    const input = document.getElementById('library-universal-search');
-                    if (input) {
-                        input.value = '';
-                        input.focus();
+            // story or switching courses), so guard against stacking duplicate
+            // listeners on #reader-library.
+            if (!libraryEl._readerDelegated) {
+                libraryEl._readerDelegated = true;
+                const self = this;
+                libraryEl.addEventListener('click', function(e) {
+                    const clearBtn = e.target.closest('#library-search-clear');
+                    if (clearBtn) {
+                        const input = document.getElementById('library-universal-search');
+                        if (input) {
+                            input.value = '';
+                            input.focus();
+                        }
+                        self._filterUniversalSearch('', libraryEl);
+                        return;
                     }
-                    self._filterUniversalSearch('', libraryEl);
-                    return;
-                }
 
-                const roomToggle = e.target.closest('[data-room-toggle]');
-                if (roomToggle) {
-                    const levelId = roomToggle.getAttribute('data-room-toggle');
-                    const body = document.getElementById('reading-room-body-' + levelId);
-                    const arrow = document.getElementById('reading-room-arrow-' + levelId);
-                    if (!body) return;
-                    const nowOpen = body.classList.toggle('hidden') === false;
-                    roomToggle.setAttribute('aria-expanded', String(nowOpen));
-                    if (arrow) arrow.textContent = nowOpen ? '▼' : '▶';
-                    return;
-                }
+                    const roomToggle = e.target.closest('[data-room-toggle]');
+                    if (roomToggle) {
+                        const levelId = roomToggle.getAttribute('data-room-toggle');
+                        const body = document.getElementById('reading-room-body-' + levelId);
+                        const arrow = document.getElementById('reading-room-arrow-' + levelId);
+                        if (!body) return;
+                        const nowOpen = body.classList.toggle('hidden') === false;
+                        roomToggle.setAttribute('aria-expanded', String(nowOpen));
+                        if (arrow) arrow.textContent = nowOpen ? '▼' : '▶';
+                        return;
+                    }
 
-                const shelfToggle = e.target.closest('[data-shelf-toggle]');
-                if (shelfToggle) {
-                    const shelfId = shelfToggle.getAttribute('data-shelf-toggle');
-                    const body = document.getElementById('story-shelf-body-' + shelfId);
-                    const arrow = document.getElementById('story-shelf-arrow-' + shelfId);
-                    if (!body) return;
-                    const nowOpen = body.classList.toggle('hidden') === false;
-                    shelfToggle.setAttribute('aria-expanded', String(nowOpen));
-                    if (arrow) arrow.textContent = nowOpen ? '▼' : '▶';
-                    return;
-                }
+                    const shelfToggle = e.target.closest('[data-shelf-toggle]');
+                    if (shelfToggle) {
+                        const shelfId = shelfToggle.getAttribute('data-shelf-toggle');
+                        const body = document.getElementById('story-shelf-body-' + shelfId);
+                        const arrow = document.getElementById('story-shelf-arrow-' + shelfId);
+                        if (!body) return;
+                        const nowOpen = body.classList.toggle('hidden') === false;
+                        shelfToggle.setAttribute('aria-expanded', String(nowOpen));
+                        if (arrow) arrow.textContent = nowOpen ? '▼' : '▶';
+                        return;
+                    }
 
-                const recCard = e.target.closest('[data-rec-story]');
-                if (recCard) {
-                    const storyId = recCard.getAttribute('data-rec-story');
+                    const recCard = e.target.closest('[data-rec-story]');
+                    if (recCard) {
+                        const storyId = recCard.getAttribute('data-rec-story');
+                        if (storyId) {
+                            recCard.classList.add('is-loading');
+                            self.loadStory(storyId);
+                        }
+                        return;
+                    }
+
+                    const myTextHit = e.target.closest('[data-search-mytext]');
+                    if (myTextHit) {
+                        const textId = myTextHit.getAttribute('data-search-mytext');
+                        if (textId && typeof Library !== 'undefined' && typeof Library.openFromSearch === 'function') {
+                            Library.openFromSearch(textId);
+                        }
+                        return;
+                    }
+
+                    const card = e.target.closest('.story-card');
+                    if (!card) return;
+                    const storyId = card.getAttribute('data-story-id');
                     if (storyId) {
-                        recCard.classList.add('is-loading');
+                        card.classList.add('is-loading');
                         self.loadStory(storyId);
                     }
-                    return;
-                }
+                });
 
-                const myTextHit = e.target.closest('[data-search-mytext]');
-                if (myTextHit) {
-                    const textId = myTextHit.getAttribute('data-search-mytext');
-                    if (textId && typeof Library !== 'undefined' && typeof Library.openFromSearch === 'function') {
-                        Library.openFromSearch(textId);
+                libraryEl.addEventListener('input', function(e) {
+                    const universalInput = e.target.closest('#library-universal-search');
+                    if (universalInput) {
+                        self._filterUniversalSearch(universalInput.value, libraryEl);
                     }
-                    return;
-                }
-
-                const card = e.target.closest('.story-card');
-                if (!card) return;
-                const storyId = card.getAttribute('data-story-id');
-                if (storyId) {
-                    card.classList.add('is-loading');
-                    self.loadStory(storyId);
-                }
-            });
-
-            libraryEl.addEventListener('input', function(e) {
-                const universalInput = e.target.closest('#library-universal-search');
-                if (universalInput) {
-                    self._filterUniversalSearch(universalInput.value, libraryEl);
-                }
-            });
+                });
+            }
         } catch (e) {
-            libraryEl.innerHTML = '<p class="text-muted">No stories found. Run build-manifest.py</p>';
+            const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+            libraryEl.innerHTML = '<p class="text-muted">' +
+                (offline ? 'You are offline. Connect to load the Library.' : 'Could not load stories right now. Please try again.') +
+                '</p>';
             console.error('Reader: failed to load manifest', e);
         }
     },
@@ -1523,7 +1548,6 @@ window.Reader = {
                         if (!existingTag) {
                             const newTag = document.createElement('span');
                             newTag.className = 'story-card-topic-match';
-                            newTag.classList.add('story-card-topic-match');
                             newTag.textContent = matchTagText;
                             const target = card.querySelector('.story-card-meta') || card;
                             target.appendChild(newTag);
@@ -1541,6 +1565,15 @@ window.Reader = {
                     }
                 });
                 shelf.classList.toggle('hidden', shelfMatches === 0);
+                if (shelfMatches > 0) {
+                    const shelfToggle = shelf.querySelector('[data-shelf-toggle]');
+                    const shelfId = shelfToggle ? shelfToggle.getAttribute('data-shelf-toggle') : null;
+                    const shelfBody = shelfId ? document.getElementById('story-shelf-body-' + shelfId) : null;
+                    const shelfArrow = shelfId ? document.getElementById('story-shelf-arrow-' + shelfId) : null;
+                    if (shelfBody) shelfBody.classList.remove('hidden');
+                    if (shelfToggle) shelfToggle.setAttribute('aria-expanded', 'true');
+                    if (shelfArrow) shelfArrow.textContent = '▼';
+                }
             });
 
             const roomHasMatches = roomMatches > 0;
@@ -1896,7 +1929,7 @@ window.Reader = {
                 : readCount + ' / ' + roomStories.length + ' read' + (isHere ? ' · you’re here' : '');
             html += '<div class="reading-room' + (roomStories.length ? '' : ' is-empty') + '"' +
                     (isHere ? ' data-default-open' : '') + '>' +
-                '<button class="reading-room-header" data-room-toggle="' + levelId + '" aria-expanded="' + isHere + '">' +
+                '<button type="button" class="reading-room-header" data-room-toggle="' + levelId + '" aria-expanded="' + isHere + '">' +
                     ((typeof Art !== 'undefined' && Art.levelMark) ? Art.levelMark(level, isHere ? 'now' : 'todo', 'reading-room-mark') : '') +
                     '<div class="reading-room-head-text">' +
                         '<h3 class="reading-room-title">' + self.escapeHtml(level) + '</h3>' +
@@ -1932,7 +1965,7 @@ window.Reader = {
                     // in here"; collapsing is for putting away a shelf you've
                     // decided you don't want, not the default first view.
                     html += '<div class="story-shelf">' +
-                        '<button class="story-shelf-header" data-shelf-toggle="' + shelfId + '" aria-expanded="true">' +
+                        '<button type="button" class="story-shelf-header" data-shelf-toggle="' + shelfId + '" aria-expanded="true">' +
                             '<h4 class="story-shelf-title">' +
                                 self.escapeHtml(STORY_TYPE_LABELS[type] || TRACK_SHELF_LABELS[type.replace('track-', '')] || type) +
                                 ' <span class="story-shelf-count">(' + shelfCount + ')</span>' +
@@ -2149,7 +2182,7 @@ window.Reader = {
         const comp = this.getComprehension(story.id);
         const compBadge = comp ? '<span class="story-card-comp-badge" title="Quiz: ' + comp.correct + '/' + comp.total + '">Quiz ' + comp.correct + '/' + comp.total + ' ✓</span>' : '';
 
-        return '<button class="story-card" data-story-id="' + this.escapeHtml(story.id) + '" ' +
+        return '<button type="button" class="story-card" data-story-id="' + this.escapeHtml(story.id) + '" ' +
             'data-title="' + this.escapeHtml((story.title || '').toLowerCase()) + '" ' +
             'data-author="' + this.escapeHtml((story.author || '').toLowerCase()) + '" ' +
             'data-level="' + this.escapeHtml((story.level || '').toLowerCase()) + '">' +
@@ -2178,9 +2211,17 @@ window.Reader = {
     },
 
     async loadStory(storyId) {
+        if (!this.stories || !this.stories.length) {
+            try { await this.ensureStories(); } catch (e) { /* handled below */ }
+        }
         const storyMeta = this.stories.find(s => s.id === storyId);
         if (!storyMeta) {
+            const libEl = typeof document !== 'undefined' ? document.getElementById('reader-library') : null;
+            if (libEl) libEl.querySelectorAll('.is-loading').forEach(el => el.classList.remove('is-loading'));
             console.error('Reader: unknown story id', storyId);
+            if (typeof navigator !== 'undefined' && navigator.onLine === false && typeof UI !== 'undefined' && UI.toast) {
+                UI.toast('You are offline. Connect to open this story.', 'warning');
+            }
             return;
         }
 
@@ -2213,9 +2254,15 @@ window.Reader = {
             this.renderStory(story);
         } catch (e) {
             console.error('Reader: failed to load story file', storyMeta.path, e);
-            if (typeof UI !== 'undefined' && UI.toast) UI.toast('Failed to load story: ' + (storyMeta.title || storyMeta.path), 'error');
-            else alert('Failed to load story: ' + storyMeta.path);
+            const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+            const msg = offline
+                ? 'You are offline and this story isn\'t cached yet.'
+                : ('Failed to load story: ' + (storyMeta.title || storyMeta.path));
+            if (typeof UI !== 'undefined' && UI.toast) UI.toast(msg, offline ? 'warning' : 'error');
+            else alert(msg);
         } finally {
+            const libEl = typeof document !== 'undefined' ? document.getElementById('reader-library') : null;
+            if (libEl) libEl.querySelectorAll('.is-loading').forEach(el => el.classList.remove('is-loading'));
             if (typeof UI !== 'undefined') UI.hideLoading();
         }
     },
@@ -2415,6 +2462,11 @@ window.Reader = {
         const hasNarration = !!(story.paragraphs && story.paragraphs.length);
         const substackPlayerHtml = hasNarration ? this.buildAudioPlayerHtml(story.paragraphs.length) : '';
 
+        const targetLang = (typeof Lang !== 'undefined' && Lang.baseCode)
+            ? Lang.baseCode()
+            : ((typeof Lang !== 'undefined' && Lang.code) ? String(Lang.code() || 'es').split('-')[0] : 'es');
+        const langAttr = targetLang ? ' lang="' + this.escapeHtml(targetLang) + '"' : '';
+
         // One slim bar above the title: where you came from on the left, Tapped Words + Save on
         // the right. The title and its level sit beneath it, on their own.
         let html = '<div class="story-bar">' +
@@ -2426,7 +2478,7 @@ window.Reader = {
         '</div>' +
         '<div class="story-header">' +
             '<div class="story-header-left">' +
-                '<h3 class="story-title">' + this.escapeHtml(story.title) + '</h3>' +
+                '<h3 class="story-title"' + langAttr + '>' + this.escapeHtml(story.title) + '</h3>' +
                 '<span class="story-level-badge">' + this.escapeHtml(story.level) + '</span>' +
             '</div>' +
         '</div>' +
@@ -2459,8 +2511,9 @@ window.Reader = {
                 // hearing it read in the Hungarian voice would be too.
                 // Absent `lang`, a paragraph is the course's own
                 // language, matching every existing (monolingual) story.
-                const isTargetLanguage = !para.lang || (typeof Lang !== 'undefined' && para.lang === Lang.code());
+                const isTargetLanguage = !para.lang || (typeof Lang !== 'undefined' && (para.lang === Lang.code() || (Lang.baseCode && para.lang === Lang.baseCode())));
                 const bodyHtml = isTargetLanguage ? self.makeClickable(para.text) : self.escapeHtml(para.text);
+                const paraLangAttr = para.lang ? ' lang="' + self.escapeHtml(para.lang) + '"' : langAttr;
                 
                 let speechHtml = '';
                 if (hasNarration) {
@@ -2469,13 +2522,13 @@ window.Reader = {
                     speechHtml = (typeof ParlourTTS !== 'undefined') ? ParlourTTS.button(para.text, { type: 'story', label: 'Listen to this paragraph' }) : '';
                 }
 
-                html += '<p class="' + paraClass + '" data-para-index="' + idx + '">' +
+                html += '<p class="' + paraClass + '" data-para-index="' + idx + '"' + paraLangAttr + '>' +
                     speakerHtml + bodyHtml + speechHtml +
                 '</p>';
             });
         } else if (story.text) {
             // Fallback: single text field
-            html += '<p class="story-paragraph narration">' +
+            html += '<p class="story-paragraph narration"' + langAttr + '>' +
                 self.makeClickable(story.text) + (typeof ParlourTTS !== 'undefined' ? ParlourTTS.button(story.text, { type: 'story' }) : '') +
             '</p>';
         }
@@ -2548,12 +2601,12 @@ window.Reader = {
                             en: hasEnglish ? q.optionsEnglish[oIdx] : '' }));
                         const shuffledOpts = _shuffled(indexedOptions);
                         return '<div class="story-comp-item" data-comp-idx="' + qIdx + '">' +
-                            '<p class="story-comp-q">' + self.escapeHtml(q.question) +
+                            '<p class="story-comp-q"' + (hasEnglish ? langAttr : '') + '>' + self.escapeHtml(q.question) +
                                 (hasEnglish ? '<span class="story-comp-en" lang="en">' + self.escapeHtml(q.questionEnglish) + '</span>' : '') +
                             '</p>' +
                             '<div class="story-comp-options">' +
                                 shuffledOpts.map(item =>
-                                    '<button type="button" class="story-comp-opt" data-q="' + qIdx + '" data-opt="' + item.originalIdx + '" data-correct="' + q.correctIndex + '">' +
+                                    '<button type="button" class="story-comp-opt"' + (hasEnglish ? langAttr : '') + ' data-q="' + qIdx + '" data-opt="' + item.originalIdx + '" data-correct="' + q.correctIndex + '">' +
                                         self.escapeHtml(item.text) +
                                         (item.en ? '<span class="story-comp-en" lang="en">' + self.escapeHtml(item.en) + '</span>' : '') +
                                     '</button>'
@@ -2573,7 +2626,7 @@ window.Reader = {
         // opening a story says nothing about having read it.
         const alreadyRead = hasReadStory(this.currentStoryId);
         html += '<div class="story-finish">' +
-            '<button class="btn-primary" id="reader-finish-btn">' +
+            '<button type="button" class="btn-primary" id="reader-finish-btn">' +
                 (alreadyRead ? 'Finished again ✓' : 'I finished this story ✓') +
             '</button>' +
         '</div>';
@@ -2786,7 +2839,9 @@ window.Reader = {
         if (typeof StoryAudioPlayer !== 'undefined' && StoryAudioPlayer.pause) {
             StoryAudioPlayer.pause();
         }
-        if (typeof Lexicon !== 'undefined' && !Lexicon.isLoaded()) await Lexicon.load();
+        if (typeof Lexicon !== 'undefined' && !Lexicon.isLoaded()) {
+            try { await Lexicon.load(); } catch (e) { console.warn('Reader: lexicon unavailable for word review', e); }
+        }
 
         const deck = (typeof srsDeck !== 'undefined' && Array.isArray(srsDeck)) ? srsDeck : [];
         const hasCard = lemma => deck.some(c => ((typeof Lang !== 'undefined' && Lang.targetLemma) ? Lang.targetLemma(c) : c.spanish) === lemma);
@@ -2818,11 +2873,16 @@ window.Reader = {
         // Neutral by default: never pre-select every word to flood SRS.
         this._reviewChoices = {};
 
+        const targetLang = (typeof Lang !== 'undefined' && Lang.baseCode)
+            ? Lang.baseCode()
+            : ((typeof Lang !== 'undefined' && Lang.code) ? String(Lang.code() || 'es').split('-')[0] : 'es');
+        const langAttr = targetLang ? ' lang="' + self.escapeHtml(targetLang) + '"' : '';
+
         const rowHtml = (w, i) => {
             const settled = (typeof isKnown === 'function' && isKnown(w.lemma)) ? 'already known'
                 : (w.familiar || w.inDeck) ? 'already reviewing' : null;
             return '<div class="lsn-vocab-row lsn-srs-row">' +
-                '<div><div class="lsn-es">' + self.escapeHtml(w.lemma) + '</div>' +
+                '<div><div class="lsn-es"' + langAttr + '>' + self.escapeHtml(w.lemma) + '</div>' +
                     '<div class="lsn-pos">' + self.escapeHtml(w.pos || '') + '</div></div>' +
                 '<div class="lsn-en">' + self.escapeHtml(w.translation || '') + '</div>' +
                 (settled
@@ -2840,7 +2900,7 @@ window.Reader = {
 
         const extraOffset = tappedWords.length;
         const extraHtml = extraUnfamiliar.length
-            ? '<div class="dk-group lt-vocab-group" style="margin-top:16px">' +
+            ? '<div class="dk-group lt-vocab-group lt-vocab-group--spaced">' +
                 '<button type="button" class="dk-group-header" id="reader-review-all-toggle" aria-expanded="false">' +
                     '<span><span class="dk-group-title">Show all unfamiliar words</span> <span class="dk-group-count">' + extraUnfamiliar.length + '</span></span>' +
                     '<span class="dk-group-arrow" id="reader-review-all-arrow" aria-hidden="true">▶</span>' +
@@ -2988,8 +3048,8 @@ window.Reader = {
                 '<h3 class="story-next-title">' + this.escapeHtml(n.title) + '</h3>' +
                 '<p class="story-next-meta">' + this.escapeHtml(n.level || '') + minutes + '</p>' +
                 '<div class="lesson-footer">' +
-                    '<button class="btn-back" id="reader-next-back-btn">Back to Library</button>' +
-                    '<button class="btn-primary" id="reader-next-read-btn">Read next →</button>' +
+                    '<button type="button" class="btn-back" id="reader-next-back-btn">Back to Library</button>' +
+                    '<button type="button" class="btn-primary" id="reader-next-read-btn">Read next →</button>' +
                 '</div>' +
             '</div>';
         window.scrollTo(0, 0);
@@ -3000,6 +3060,8 @@ window.Reader = {
 
     closeStory() {
         StoryAudioPlayer.teardown();
+        if (typeof closePopup === 'function') closePopup();
+        if (typeof this.closeTappedWordsDrawer === 'function') this.closeTappedWordsDrawer();
 
         if (window._storyScrollListener) {
             window.removeEventListener('scroll', window._storyScrollListener);
@@ -3104,7 +3166,11 @@ document.addEventListener('click', function (e) {
 })();
 
 document.addEventListener('language-changed', () => {
+    if (typeof closePopup === 'function') closePopup();
     if (window.Reader) {
+        if (typeof window.Reader.closeTappedWordsDrawer === 'function') {
+            window.Reader.closeTappedWordsDrawer();
+        }
         if (window.Reader.currentStoryId) {
             window.Reader.closeStory();
         }
