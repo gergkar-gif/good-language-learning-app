@@ -1052,8 +1052,8 @@ function updateXPHeader() {
 
     const navXpEl = document.getElementById('nav-xp');
     if (navXpEl) {
-        const r = getRank();
-        navXpEl.textContent = `Rank ${r.rank} · ${xpData.total.toLocaleString()} XP`;
+        const r = getRank(activeCourseCode());
+        navXpEl.textContent = `Rank ${r.rank} · ${r.xp.toLocaleString()} XP`;
     }
 
     const navStreakEl = document.getElementById('nav-streak');
