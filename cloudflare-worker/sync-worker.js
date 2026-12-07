@@ -17,7 +17,7 @@
 
 // Shown by GET /health so a dashboard paste can be checked against the repo.
 // Change it whenever this file changes.
-const WORKER_VERSION = '2026-12-05a';
+const WORKER_VERSION = '2026-12-07a';
 const ALLOWED_ORIGINS = [
     'https://gergkar-gif.github.io',
     'https://parlour.me.uk',
