@@ -55,7 +55,13 @@ const GrammarRunner = (function () {
     function _normalise(text) {
         return String(text || '').toLowerCase().trim()
             .replace(/[.,!?¡¿;:]/g, '')
+            .replace(/\s+/g, ' ')
             .normalize('NFC');
+    }
+
+    function _targetLangAttr() {
+        const code = (typeof Lang !== 'undefined' && typeof Lang.baseCode === 'function') ? Lang.baseCode() : '';
+        return code ? ` lang="${code}"` : '';
     }
 
     function _shuffled(list) {
@@ -112,8 +118,9 @@ const GrammarRunner = (function () {
     // wants the fuller rule rather than just this one word's answer.
     function _moreInfoHtml(moreInfo) {
         if (!moreInfo || !moreInfo.explanation) return '';
-        const example = moreInfo.example
-            ? `<p class="gd-more-info-example">${_escapeHtml(moreInfo.example.hu)} — <em>${_escapeHtml(moreInfo.example.en)}</em></p>`
+        const exTarget = moreInfo.example && (moreInfo.example.hu || moreInfo.example.target || moreInfo.example.es || '');
+        const example = (moreInfo.example && exTarget)
+            ? `<p class="gd-more-info-example"><span${_targetLangAttr()}>${_escapeHtml(exTarget)}</span> — <em>${_escapeHtml(moreInfo.example.en || '')}</em></p>`
             : '';
         return `
             <details class="gd-more-info">
@@ -132,8 +139,8 @@ const GrammarRunner = (function () {
     function _actionsHtml() {
         return `
             <div class="gd-actions">
-                <button class="vbtn vbtn-primary" data-action="check">Check</button>
-                <button class="vbtn vbtn-secondary hidden" data-action="next">Next</button>
+                <button type="button" class="vbtn vbtn-primary" data-action="check">Check</button>
+                <button type="button" class="vbtn vbtn-secondary hidden" data-action="next">Next</button>
             </div>
         `;
     }
@@ -150,7 +157,6 @@ const GrammarRunner = (function () {
                 if (audioBtn) {
                     const wrap = document.createElement('span');
                     wrap.className = 'gd-feedback-audio';
-                    wrap.style.marginLeft = '8px';
                     wrap.innerHTML = audioBtn;
                     fb.appendChild(wrap);
                 }
@@ -187,7 +193,7 @@ const GrammarRunner = (function () {
             ${multiHint}
             <div class="gd-options">
                 ${pick.options.map((option, i) => `
-                    <button class="gd-option" data-index="${i}"><span class="lsn-key-hint">${i + 1}</span>${_escapeHtml(option)}</button>
+                    <button type="button" class="gd-option" data-index="${i}"><span class="lsn-key-hint">${i + 1}</span>${_escapeHtml(option)}</button>
                 `).join('')}
             </div>
             ${_feedbackHtml()}
@@ -230,14 +236,14 @@ const GrammarRunner = (function () {
                 ${(ex.prompt || []).map(line => `
                     <div class="gd-dialogue-line">
                         <span class="gd-dialogue-speaker">${_escapeHtml(line.speaker)}</span>
-                        <span>${_escapeHtml(line.text)}</span>
+                        <span class="gd-dialogue-text"${_targetLangAttr()}>${_escapeHtml(line.text)}</span>
                     </div>
                 `).join('')}
             </div>
             <p class="gd-question">Choose the missing line:${isMulti ? ' <span class="gd-multi-hint">(more than one answer is acceptable — pick any)</span>' : ''}</p>
             <div class="gd-options">
                 ${pick.options.map((option, i) => `
-                    <button class="gd-option" data-index="${i}"><span class="lsn-key-hint">${i + 1}</span>${_escapeHtml(option)}</button>
+                    <button type="button" class="gd-option" data-index="${i}"><span class="lsn-key-hint">${i + 1}</span>${_escapeHtml(option)}</button>
                 `).join('')}
             </div>
             ${_feedbackHtml()}
@@ -279,13 +285,13 @@ const GrammarRunner = (function () {
         _container.innerHTML = `
             <p class="gd-question">${_escapeHtml(ex.sentence).replace(/_{2,}/, '<span class="gd-blank">?</span>'
                 + (ex.hint ? ` <span class="gd-blank-hint">(${_escapeHtml(ex.hint)})</span>` : ''))}</p>
-            <input class="gd-input" type="text" placeholder="Type the missing word"
+            <input class="gd-input" type="text" placeholder="Type the missing word" aria-label="Type the missing word"
                 autocomplete="off" autocapitalize="off" spellcheck="false">
             ${typeof UI !== 'undefined' && UI.diacriticsBarHtml ? UI.diacriticsBarHtml('.gd-input') : ''}
             <div class="lsn-hint-action">
                 <button type="button" class="lsn-hint-btn gd-hint-btn">Need a hint?</button>
             </div>
-            <div class="lsn-hint-area gd-hint-area" style="display:none;"></div>
+            <div class="lsn-hint-area gd-hint-area hidden"></div>
             ${_feedbackHtml()}
             ${_actionsHtml()}
         `;
@@ -305,7 +311,7 @@ const GrammarRunner = (function () {
                 const firstChar = match ? match[0] : raw.charAt(0);
 
                 if (hintLevel === 1) {
-                    hintArea.style.display = 'block';
+                    hintArea.classList.remove('hidden');
                     hintArea.innerHTML = `
                         <div class="lsn-hint-box">
                             <span class="lsn-hint-label">Hint:</span>
@@ -319,10 +325,10 @@ const GrammarRunner = (function () {
                         hintBtn.disabled = true;
                     }
                 } else if (hintLevel >= 2) {
-                    hintArea.style.display = 'block';
+                    hintArea.classList.remove('hidden');
                     hintArea.innerHTML = `
                         <div class="lsn-hint-box">
-                            <div style="margin-bottom: 4px;">
+                            <div class="gd-hint-row">
                                 <span class="lsn-hint-label">Hint:</span>
                                 <span>Starts with <strong>"${_escapeHtml(firstChar)}"</strong></span>
                             </div>
@@ -346,8 +352,8 @@ const GrammarRunner = (function () {
             const ok = acceptable.some(a => _normalise(userVal) === _normalise(a));
             input.classList.toggle('gd-correct', ok);
             input.classList.toggle('gd-wrong', !ok);
-            if (hintBtn) hintBtn.style.display = 'none';
-            if (hintArea) hintArea.style.display = 'none';
+            if (hintBtn) hintBtn.classList.add('hidden');
+            if (hintArea) hintArea.classList.add('hidden');
             if (!ok) input.value = ex.answer;
             _setFeedback(ok, ok ? '✓ Correct!' : `✗ The correct answer is "${ex.answer}".`, true);
             if (ex.explanation) _container.insertAdjacentHTML('beforeend', _explanationHtml(ex.explanation));
@@ -359,8 +365,8 @@ const GrammarRunner = (function () {
     function _renderErrorCorrection(ex) {
         _container.innerHTML = `
             <p class="gd-question">Fix the mistake:</p>
-            <p class="gd-broken-sentence">${_escapeHtml(ex.sentence)}</p>
-            <input class="gd-input" type="text" placeholder="Type the corrected sentence"
+            <p class="gd-broken-sentence"${_targetLangAttr()}>${_escapeHtml(ex.sentence)}</p>
+            <input class="gd-input" type="text" placeholder="Type the corrected sentence" aria-label="Type the corrected sentence"
                 autocomplete="off" autocapitalize="off" spellcheck="false">
             ${typeof UI !== 'undefined' && UI.diacriticsBarHtml ? UI.diacriticsBarHtml('.gd-input') : ''}
             ${_feedbackHtml()}
@@ -393,13 +399,13 @@ const GrammarRunner = (function () {
         function bankHtml() {
             return tiles.map(t => {
                 const used = built.includes(t.i);
-                return `<button class="gd-tile${used ? ' used' : ''}" data-add="${t.i}"${used ? ' disabled' : ''}>${_escapeHtml(t.text)}</button>`;
+                return `<button type="button" class="gd-tile${used ? ' used' : ''}" data-add="${t.i}"${used ? ' disabled' : ''}>${_escapeHtml(t.text)}</button>`;
             }).join('');
         }
 
         function targetHtml() {
             if (!built.length) return '<span class="gd-target-empty">Tap the words below.</span>';
-            return built.map((i, pos) => `<button class="gd-tile" data-remove="${pos}">${_escapeHtml(tileText(i))}</button>`).join('');
+            return built.map((i, pos) => `<button type="button" class="gd-tile" data-remove="${pos}">${_escapeHtml(tileText(i))}</button>`).join('');
         }
 
         function redraw() {
@@ -461,24 +467,49 @@ const GrammarRunner = (function () {
             <p class="gd-question">Tap the sentences in the right order.</p>
             <div class="gd-options">
                 ${_shuffled((ex.sentences || []).map((text, i) => ({ text, i }))).map(item => `
-                    <button class="gd-option" data-index="${item.i}">${_escapeHtml(item.text)}</button>
+                    <button type="button" class="gd-option" data-index="${item.i}" data-orig-text="${_escapeHtml(item.text)}">${_escapeHtml(item.text)}</button>
                 `).join('')}
             </div>
             ${_feedbackHtml()}
             ${_actionsHtml()}
         `;
 
+        function syncLabels() {
+            _container.querySelectorAll('.gd-option').forEach(btn => {
+                const idx = Number(btn.dataset.index);
+                const pos = order.indexOf(idx);
+                const orig = btn.dataset.origText || '';
+                if (pos >= 0) {
+                    btn.classList.add('used');
+                    btn.textContent = (pos + 1) + '. ' + orig;
+                } else {
+                    btn.classList.remove('used');
+                    btn.textContent = orig;
+                }
+            });
+        }
+
         _container.querySelectorAll('.gd-option').forEach(btn => {
             btn.addEventListener('click', () => {
-                if (_solved || btn.classList.contains('used')) return;
-                btn.classList.add('used');
-                order.push(Number(btn.dataset.index));
-                btn.textContent = order.length + '. ' + btn.textContent;
+                if (_solved) return;
+                const idx = Number(btn.dataset.index);
+                const pos = order.indexOf(idx);
+                if (pos >= 0) {
+                    order.splice(pos, 1);
+                } else {
+                    order.push(idx);
+                }
+                syncLabels();
             });
         });
 
         _onCheck(() => {
-            const ok = order.length === (ex.solution || []).length
+            const expectedLen = (ex.solution || []).length;
+            if (order.length < expectedLen) {
+                _setFeedback(false, 'Tap all sentences in order first.');
+                return;
+            }
+            const ok = order.length === expectedLen
                 && order.every((v, i) => v === ex.solution[i]);
 
             const correctOrder = (ex.solution || []).map((i, pos) => `${pos + 1}. ${ex.sentences[i]}`).join(' / ');
@@ -523,6 +554,7 @@ const GrammarRunner = (function () {
         window.addEventListener('keydown', e => {
             if (!_container || !document.body.contains(_container)) return;
             if (_container.offsetParent === null && _container.offsetWidth === 0 && _container.offsetHeight === 0) return;
+            if (document.querySelector('.wp-overlay, .gd-rule-overlay')) return;
 
             const isInput = e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA');
 

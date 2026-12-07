@@ -86,6 +86,43 @@ const VocabularyDriller = (function () {
     let _timerInterval = null;
     let _endTime = 0;
     let _timeRemaining = 0;
+    let _pausedByVisibility = false;
+    let _visibilityListener = null;
+
+    function _clearTimer() {
+        if (_timerInterval) {
+            clearInterval(_timerInterval);
+            _timerInterval = null;
+        }
+        _pausedByVisibility = false;
+        if (_visibilityListener && typeof document !== 'undefined') {
+            document.removeEventListener('visibilitychange', _visibilityListener);
+            _visibilityListener = null;
+        }
+    }
+
+    function _startTimer() {
+        _clearTimer();
+        _endTime = Date.now() + _timeRemaining * 1000;
+        _timerInterval = setInterval(_tick, 250);
+        if (typeof document !== 'undefined') {
+            _visibilityListener = () => {
+                if (document.hidden) {
+                    if (_timerInterval) {
+                        _timeRemaining = Math.max(0, Math.ceil((_endTime - Date.now()) / 1000));
+                        clearInterval(_timerInterval);
+                        _timerInterval = null;
+                        _pausedByVisibility = true;
+                    }
+                } else if (_pausedByVisibility && _phase === PHASE.SESSION && _mode === MODE.TIMED) {
+                    _pausedByVisibility = false;
+                    _endTime = Date.now() + _timeRemaining * 1000;
+                    _timerInterval = setInterval(_tick, 250);
+                }
+            };
+            document.addEventListener('visibilitychange', _visibilityListener);
+        }
+    }
 
     // ---- Helpers ----
     function _shuffled(list) {
@@ -118,24 +155,46 @@ const VocabularyDriller = (function () {
     }
 
     let _loadedLang = null;
+    let _loadFailed = false;
 
     // ---- Data loading (per language) ----
     async function _load() {
-        if (_words && _pairs && _contextIndex && _loadedLang === Lang.code()) return;
+        const course = Lang.code();
+        if (_words && _pairs && _contextIndex && _loadedLang === course && !_loadFailed) return;
+        let decksOk = true;
+        let transOk = true;
         const [deckData, translationIndex, wordLessonIndex] = await Promise.all([
-            Content.json(Lang.content('decks/decks.json')).catch(() => ({ words: {}, decks: [] })),
-            Content.json(Lang.content('indexes/translation-index.json')).catch(() => ({ pairs: [] })),
+            Content.json(Lang.content('decks/decks.json')).catch(() => { decksOk = false; return null; }),
+            Content.json(Lang.content('indexes/translation-index.json')).catch(() => { transOk = false; return null; }),
             Content.json(Lang.content('indexes/word-lesson-index.json')).catch(() => ({ byLemma: {} })),
-            Lexicon.load()
+            (typeof Lexicon !== 'undefined' && typeof Lexicon.load === 'function')
+                ? Lexicon.load().catch(() => null)
+                : Promise.resolve(null)
         ]);
-        _words = deckData.words || {};
-        _pairs = translationIndex.pairs || [];
-        _wordLessonIndex = wordLessonIndex.byLemma || {};
+
+        if (Lang.code() !== course) return;
+
+        if (!decksOk && !transOk) {
+            _loadFailed = true;
+            _words = null;
+            _pairs = null;
+            _contextIndex = null;
+            _loadedLang = null;
+            return;
+        }
+
+        _loadFailed = false;
+        const safeDecks = deckData || { words: {}, decks: [] };
+        const safeTrans = translationIndex || { pairs: [] };
+        const safeWordLesson = wordLessonIndex || { byLemma: {} };
+        _words = safeDecks.words || {};
+        _pairs = safeTrans.pairs || [];
+        _wordLessonIndex = safeWordLesson.byLemma || {};
         _wordLevels = {};
         _wordTracks = {};
         _levelTracks = {};
         const seenLevels = new Set();
-        (deckData.decks || []).filter(d => d.kind === 'lesson').forEach(d => {
+        (safeDecks.decks || []).filter(d => d.kind === 'lesson').forEach(d => {
             const deckTrack = d.track || TRACK.CORE;
             if (d.level) {
                 seenLevels.add(d.level);
@@ -151,20 +210,25 @@ const VocabularyDriller = (function () {
         });
         _levels = CEFR_ORDER.filter(l => seenLevels.has(l));
         _contextIndex = _buildContextIndex();
-        _loadedLang = Lang.code();
+        _loadedLang = course;
     }
 
     if (typeof document !== 'undefined') {
         document.addEventListener('language-changed', () => {
+            _clearTimer();
             _words = null;
             _pairs = null;
             _contextIndex = null;
+            _wordLessonIndex = null;
             _wordLevels = null;
             _wordTracks = null;
             _levelTracks = null;
             _levels = null;
+            _level = 'all';
             _track = TRACK.CORE;
             _loadedLang = null;
+            _loadFailed = false;
+            _phase = PHASE.SETTINGS;
         });
     }
 
@@ -352,7 +416,8 @@ const VocabularyDriller = (function () {
         }
 
         // 6. Hungarian infinitive fallback (e.g. 'hozni' -> stem 'hoz')
-        if (lower.endsWith('ni')) {
+        const baseLang = (typeof Lang !== 'undefined' && typeof Lang.baseCode === 'function') ? Lang.baseCode() : '';
+        if (baseLang === 'hu' && lower.endsWith('ni')) {
             const stem = lower.slice(0, -2);
             if (_contextIndex[stem] && _contextIndex[stem].length) return _filterByTrack(_contextIndex[stem]);
         }
@@ -408,19 +473,34 @@ const VocabularyDriller = (function () {
     // for what looked like the identical answer.
     function _pickWordDecoys(word, form, n) {
         const formLower = form.toLowerCase();
-        let candidates = Object.keys(_words)
-            .filter(l => CONTENT_POS.has(_words[l].pos) && l !== word.lemma && l.toLowerCase() !== formLower);
-        const narrowed = candidates.filter(l => _words[l].pos === word.pos);
-        if (narrowed.length >= n) candidates = narrowed;
-        return _shuffled(candidates).slice(0, n).map(l => {
+        function _cleanDecoy(l) {
             let clean = l;
             if (clean.includes('/')) {
                 const parts = clean.split('/').map(p => p.trim());
                 clean = parts.find(p => p.slice(-1) === formLower.slice(-1)) || parts[0];
             }
-            clean = clean.replace(/^(el|la|los|las|un|una)\s+/i, '').trim();
+            clean = clean.replace(/^(el|la|los|las|un|una|a|az|le|les|des|du|il|lo|i|gli|uno)\s+|^(l'|un'|d')/i, '').trim();
             return clean;
-        });
+        }
+        function _pickFrom(keys) {
+            const out = [];
+            const seen = new Set([formLower]);
+            for (const l of _shuffled(keys)) {
+                const clean = _cleanDecoy(l);
+                const cleanLower = clean.toLowerCase();
+                if (!clean || seen.has(cleanLower)) continue;
+                seen.add(cleanLower);
+                out.push(clean);
+                if (out.length >= n) break;
+            }
+            return out;
+        }
+        const candidates = Object.keys(_words)
+            .filter(l => CONTENT_POS.has(_words[l].pos) && l !== word.lemma && l.toLowerCase() !== formLower);
+        const narrowed = candidates.filter(l => _words[l].pos === word.pos);
+        const samePosPick = _pickFrom(narrowed);
+        if (samePosPick.length >= n) return samePosPick;
+        return _pickFrom(candidates);
     }
 
     // Some corpus sentences carry no terminal punctuation (fragments pulled
@@ -479,6 +559,7 @@ const VocabularyDriller = (function () {
         return {
             kind: 'fill-blank',
             sentence: `English: ${word.en}. ${blanked}`,
+            english: m.english || '',
             answer: m.form,
             explanation: _translationExplanation(m)
         };
@@ -680,6 +761,24 @@ const VocabularyDriller = (function () {
     //  RENDERING — Settings
     // ================================================================
     function _renderSettings() {
+        if (_loadFailed) {
+            _container.innerHTML = `
+                <div class="gd-settings">
+                    <h2 class="gd-title">Vocabulary Practice</h2>
+                    <div class="gd-clean-state">
+                        <h3 class="gd-clean-title">Vocabulary unavailable offline</h3>
+                        <p class="gd-clean-desc">Could not load vocabulary sentences for this course. Check your connection and try again.</p>
+                        <div class="gd-clean-actions">
+                            <button type="button" class="vbtn vbtn-primary" data-action="retry-load">Retry</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            const retryBtn = _container.querySelector('[data-action="retry-load"]');
+            if (retryBtn) retryBtn.addEventListener('click', () => render(_container));
+            return;
+        }
+
         const secondTrack = _secondTrack(_level);
         if (!secondTrack && _track !== TRACK.CORE) _track = TRACK.CORE;
 
@@ -694,9 +793,9 @@ const VocabularyDriller = (function () {
                 <p class="gd-hint">${available} words with example sentences at this level.</p>
 
                 <div class="vb-mode-switcher" role="tablist">
-                    <button class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
+                    <button type="button" class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
                         data-mode="${MODE.COUNT}" role="tab" aria-selected="${_mode === MODE.COUNT}">By Count</button>
-                    <button class="vb-mode-btn${_mode === MODE.TIMED ? ' active' : ''}"
+                    <button type="button" class="vb-mode-btn${_mode === MODE.TIMED ? ' active' : ''}"
                         data-mode="${MODE.TIMED}" role="tab" aria-selected="${_mode === MODE.TIMED}">Timed</button>
                 </div>
 
@@ -712,9 +811,9 @@ const VocabularyDriller = (function () {
                     <div class="gd-setting">
                         <label>Track</label>
                         <div class="vb-mode-switcher" role="tablist">
-                            <button class="vb-mode-btn${_track === TRACK.CORE ? ' active' : ''}"
+                            <button type="button" class="vb-mode-btn${_track === TRACK.CORE ? ' active' : ''}"
                                 data-track="${TRACK.CORE}" role="tab" aria-selected="${_track === TRACK.CORE}">Core</button>
-                            <button class="vb-mode-btn${_track === secondTrack ? ' active' : ''}"
+                            <button type="button" class="vb-mode-btn${_track === secondTrack ? ' active' : ''}"
                                 data-track="${secondTrack}" role="tab" aria-selected="${_track === secondTrack}">${_trackLabel(secondTrack)}</button>
                         </div>
                     </div>
@@ -740,7 +839,7 @@ const VocabularyDriller = (function () {
                     </div>
                 `}
 
-                <button class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>
+                <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>
             </div>
         `;
 
@@ -790,7 +889,7 @@ const VocabularyDriller = (function () {
             _phase = PHASE.SETTINGS;
             _container.innerHTML = `
                 <div class="gd-empty">No words with example sentences at this level yet.</div>
-                <button class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
+                <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
             `;
             _container.querySelector('[data-action="change-settings"]').addEventListener('click', _abortSession);
             return;
@@ -801,8 +900,7 @@ const VocabularyDriller = (function () {
         } else {
             _queue = _shuffled(pool);
             _timeRemaining = _timerMinutes * 60;
-            _endTime = Date.now() + _timeRemaining * 1000;
-            _timerInterval = setInterval(_tick, 250);
+            _startTimer();
         }
 
         _queueIndex = 0;
@@ -837,8 +935,8 @@ const VocabularyDriller = (function () {
             _container.innerHTML = `
                 <div class="gd-empty">These words don't have example sentences yet, so there's nothing to build a context exercise from.</div>
                 <div class="vspeed-results-actions">
-                    <button class="vbtn vbtn-secondary" data-action="change-settings">Practice other words instead</button>
-                    <button class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Practice other words instead</button>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
                 </div>
             `;
             _container.querySelector('[data-action="change-settings"]').addEventListener('click', _abortSession);
@@ -899,10 +997,10 @@ const VocabularyDriller = (function () {
             <div class="gd-hud">
                 <span class="gd-hud-score">${_scoreLabel()}</span>
                 ${_mode === MODE.TIMED ? `<span class="vspeed-timer-display">${_formatTime(_timeRemaining)}</span>` : ''}
-                <button class="gd-change-skill" data-action="change-settings">← Settings</button>
+                <button type="button" class="gd-change-skill" data-action="change-settings">← Settings</button>
             </div>
             ${lessonInfo ? `
-                <button class="dk-link-btn gd-word-lesson-link" data-open-lesson="${lessonId}">Taught in ${lessonInfo.label}</button>
+                <button type="button" class="dk-link-btn gd-word-lesson-link" data-open-lesson="${_escapeHtml(lessonId)}">Taught in ${_escapeHtml(lessonInfo.label)}</button>
             ` : ''}
             <div class="gd-exercise"></div>
         `;
@@ -982,7 +1080,7 @@ const VocabularyDriller = (function () {
     //  RENDERING — Results
     // ================================================================
     function _finishSession() {
-        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _clearTimer();
         _creditSrs();
         if (_correct > 0 && typeof XP !== 'undefined' && typeof XP.award === 'function') {
             XP.award(_correct * 2, 'vocabulary-driller', 'Vocabulary Practice');
@@ -1032,14 +1130,14 @@ const VocabularyDriller = (function () {
                     </div>
                 ` : ''}
                 ${_missed.length ? `
-                    <button class="vbtn vbtn-secondary vbtn-block" data-action="add-missed">
+                    <button type="button" class="vbtn vbtn-secondary vbtn-block" data-action="add-missed">
                         Add ${_missed.length} missed ${_missed.length === 1 ? 'word' : 'words'} to a deck
                     </button>
                 ` : ''}
                 <div class="vspeed-results-actions">
-                    <button class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
-                    <button class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>
-                    <button class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
+                    <button type="button" class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
                 </div>
             </div>
         `;
@@ -1060,7 +1158,7 @@ const VocabularyDriller = (function () {
     }
 
     function _abortSession() {
-        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _clearTimer();
         _creditSrs();
         _phase = PHASE.SETTINGS;
         _renderSettings();
@@ -1079,13 +1177,17 @@ const VocabularyDriller = (function () {
         _container = root;
 
         if (options && (options.autoStart || options.words || options.count)) {
-            if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+            _clearTimer();
             _phase = PHASE.SETTINGS;
         }
 
         if (_phase === PHASE.SETTINGS) {
             _container.innerHTML = `<div class="gd-loading">Loading…</div>`;
             await _load();
+            if (_loadFailed) {
+                _renderSettings();
+                return;
+            }
             if (options && options.words && options.words.length) {
                 _startSessionFromWords(options.words);
             } else if (options && (options.autoStart || options.count)) {
@@ -1103,6 +1205,8 @@ const VocabularyDriller = (function () {
                     _seen = 0;
                     _correct = 0;
                     _missed = [];
+                    _missedDetails = [];
+                    _srsOutcomes = new Map();
                     _mode = MODE.COUNT;
                     _queue = _shuffled(weakPool);
                     _questionCount = _queue.length;
@@ -1129,7 +1233,8 @@ const VocabularyDriller = (function () {
     // against a container that's already been torn down. Idempotent: safe
     // to call even when no timer is running.
     function stop() {
-        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _clearTimer();
+        _creditSrs();
         _phase = PHASE.SETTINGS;
     }
 

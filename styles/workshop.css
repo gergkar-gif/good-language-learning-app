@@ -56,7 +56,7 @@
     font-weight: 700;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    border-radius: 3px;
+    border-radius: var(--radius-sm);
     background: var(--wash, rgba(16, 42, 71, 0.05));
     color: var(--primary, #102A47);
     border: 1px solid var(--border, rgba(16, 42, 71, 0.18));
@@ -64,8 +64,7 @@
     vertical-align: middle;
 }
 
-[data-theme="dark"] .wk-badge,
-:root:not([data-theme="light"]) .wk-badge {
+[data-theme="dark"] .wk-badge {
     background: rgba(255, 255, 255, 0.06);
     color: var(--primary, #F5F1E8);
     border-color: var(--border, rgba(245, 241, 232, 0.2));
@@ -75,7 +74,7 @@
     padding: 36px 20px;
     text-align: center;
     border: 1px dashed var(--border);
-    border-radius: var(--radius-md, 6px);
+    border-radius: var(--radius-sm);
     margin: 14px 0 24px;
     background: var(--wash, rgba(16, 42, 71, 0.02));
 }
@@ -481,7 +480,7 @@
 .gd-weak-reason {
     font-size: 11px;
     padding: 2px 6px;
-    border-radius: 3px;
+    border-radius: var(--radius-sm);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.03em;
@@ -503,14 +502,14 @@
 }
 
 .gd-weak-reason.is-recent {
-    background: var(--primary-subtle, #eef5f8);
+    background: var(--wash);
     color: var(--primary);
 }
 
 .gd-rule-link-btn {
     background: none;
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
     padding: 3px 8px;
     font-family: inherit;
     font-size: 11px;
@@ -523,7 +522,7 @@
 }
 
 .gd-rule-link-btn:hover {
-    background: var(--primary-subtle, #f0f7f9);
+    background: var(--wash);
     border-color: var(--primary);
 }
 
@@ -672,7 +671,11 @@
 .gd-family-tag {
     background: var(--bg-subtle, #f0f0f0);
     padding: 1px 5px;
-    border-radius: 3px;
+    border-radius: var(--radius-sm);
+}
+
+.gd-untaught-list {
+    margin-top: 8px;
 }
 
 .gd-exercise-count {
@@ -958,6 +961,77 @@
     border-top: 1px solid var(--border);
     display: flex;
     justify-content: flex-end;
+}
+
+.gd-rule-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.gd-rule-empty {
+    padding: 12px 0;
+}
+
+.gd-rule-empty-meta {
+    margin-top: 6px;
+}
+
+.gd-rule-empty-note {
+    margin-top: 10px;
+}
+
+.gd-rule-examples {
+    margin: 12px 0;
+}
+
+.gd-rule-example {
+    margin-bottom: 6px;
+}
+
+.gd-rule-example-target {
+    font-style: italic;
+    font-weight: 600;
+}
+
+.gd-rule-example-en {
+    color: var(--muted);
+    margin-left: 8px;
+}
+
+.gd-skill-breakdown-level {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.gd-missed-skill-tag {
+    margin-right: 6px;
+}
+
+.gd-missed-distractor {
+    font-size: 12px;
+    color: var(--ochre-text);
+    margin-top: 2px;
+}
+
+.gd-results-shell {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.gd-results-actions {
+    margin-top: 24px;
+}
+
+.gd-feedback-audio {
+    margin-left: 8px;
+}
+
+.gd-hint-row {
+    margin-bottom: 4px;
 }
 
 /* Results: Per-Skill Breakdown — open rows on hairlines */

@@ -32,6 +32,8 @@ const GrammarDriller = (function () {
     let _bank = null;     // content/<lang>/drills/grammar/a1-bank.json
     let _aliasMap = {};   // old-slug -> canonical-slug
     let _loadedLang = null;
+    let _loadFailed = false;
+    let _sessionFetchFailed = false;
 
     // Tab 1 state
     let _weakCandidates = [];
@@ -134,18 +136,33 @@ const GrammarDriller = (function () {
 
     // ---- Data Loading ----
     async function _load() {
-        if (_registry && _index && _loadedLang === Lang.code()) return;
+        const course = Lang.code();
+        if (_registry && _index && _loadedLang === course && !_loadFailed) return;
 
+        let regOk = true;
+        let idxOk = true;
         const [regData, indexData, bankData] = await Promise.all([
-            Content.json(Lang.content('indexes/skill-registry.json')).catch(() => ({ skills: {} })),
-            Content.json(Lang.content('indexes/grammar-index.json')).catch(() => ({ bySkill: {}, titles: {} })),
+            Content.json(Lang.content('indexes/skill-registry.json')).catch(() => { regOk = false; return null; }),
+            Content.json(Lang.content('indexes/grammar-index.json')).catch(() => { idxOk = false; return null; }),
             Content.json(Lang.content('drills/grammar/a1-bank.json')).catch(() => ({ modules: [], items: [] }))
         ]);
 
-        _registry = regData;
-        _index = indexData;
-        _bank = bankData;
-        _loadedLang = Lang.code();
+        if (Lang.code() !== course) return;
+
+        if (!regOk && !idxOk) {
+            _loadFailed = true;
+            _registry = null;
+            _index = null;
+            _bank = null;
+            _loadedLang = null;
+            return;
+        }
+
+        _loadFailed = false;
+        _registry = regData || { skills: {} };
+        _index = indexData || { bySkill: {}, titles: {} };
+        _bank = bankData || { modules: [], items: [] };
+        _loadedLang = course;
 
         _aliasMap = {};
         const skObj = (_registry && _registry.skills) || {};
@@ -163,10 +180,14 @@ const GrammarDriller = (function () {
         _bank = null;
         _aliasMap = {};
         _loadedLang = null;
+        _loadFailed = false;
+        _sessionFetchFailed = false;
         _selectedSkill = null;
         _weakCandidates = [];
         _checkedWeakSkills.clear();
         _activeTab = TAB.WEAK;
+        _searchQuery = '';
+        _phase = PHASE.SETTINGS;
         _closeRuleModal();
     });
 
@@ -326,8 +347,11 @@ const GrammarDriller = (function () {
                     kind: 'fill-blank',
                     sentence: ex.sentence,
                     hint: ex.hint,
+                    english: ex.english || '',
                     answer: ex.answer || (ex.answers && ex.answers[0]),
-                    acceptable: ex.answers || [ex.answer],
+                    acceptable: Array.isArray(ex.answers)
+                        ? ex.answers
+                        : [ex.answer].concat(Array.isArray(ex.altAnswers) ? ex.altAnswers : []).filter(Boolean),
                     explanation: ex.explanation,
                     distractor_skills: ex.distractor_skills || null,
                     skillId: canonical,
@@ -368,7 +392,10 @@ const GrammarDriller = (function () {
         const canonical = _canonicalSkill(skillId);
         const refs = [...new Set(entries.map(e => e.ref))];
         const files = await Promise.all(refs.map(ref =>
-            Content.json(Lang.content(ref)).catch(() => ({ exercises: [] }))
+            Content.json(Lang.content(ref)).catch(() => {
+                _sessionFetchFailed = true;
+                return { exercises: [] };
+            })
         ));
         const byRef = {};
         refs.forEach((ref, i) => { byRef[ref] = files[i]; });
@@ -643,13 +670,15 @@ const GrammarDriller = (function () {
                 return `<table class="lsn-table"><tbody>${rows}</tbody></table>`;
             }
             if (part.type === 'examples') {
+                const targetLang = (typeof Lang !== 'undefined' && Lang.baseCode) ? Lang.baseCode() : '';
+                const langAttr = targetLang ? ` lang="${targetLang}"` : '';
                 const items = (part.items || []).map(it => `
-                    <div class="lsn-example" style="margin-bottom:6px;">
-                        <span class="lsn-example-target" style="font-style:italic;font-weight:600;">${_escapeHtml(it.spanish || it.target || it.hu || '')}</span>
-                        <span class="lsn-example-en" style="color:var(--muted);margin-left:8px;">— ${_escapeHtml(it.english || it.en || '')}</span>
+                    <div class="lsn-example gd-rule-example">
+                        <span class="lsn-example-target gd-rule-example-target"${langAttr}>${_escapeHtml(it.spanish || it.target || it.hu || '')}</span>
+                        <span class="lsn-example-en gd-rule-example-en">— ${_escapeHtml(it.english || it.en || '')}</span>
                     </div>
                 `).join('');
-                return `<div class="lsn-examples" style="margin:12px 0;">${items}</div>`;
+                return `<div class="lsn-examples gd-rule-examples">${items}</div>`;
             }
             return '';
         }).join('');
@@ -665,24 +694,19 @@ const GrammarDriller = (function () {
         const ref = `grammar/${level}/${info.taught_in}.json`;
 
         let ruleData = null;
+        let fetchFailed = false;
         try {
             ruleData = await Content.json(Lang.content(ref));
         } catch (e) {
-            if (typeof Lang !== 'undefined' && Lang.code() === 'es-latam') {
-                try {
-                    ruleData = await Content.json('content/es-es/' + ref);
-                } catch (e2) {
-                    ruleData = null;
-                }
-            } else {
-                ruleData = null;
-            }
+            fetchFailed = true;
+            ruleData = null;
         }
 
         const overlay = document.createElement('div');
-        overlay.className = 'gd-rule-overlay';
+        overlay.className = 'wp-overlay gd-rule-overlay';
         overlay.setAttribute('role', 'dialog');
         overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-labelledby', 'gd-rule-title');
 
         let bodyHtml = '';
         if (ruleData && ruleData.sections) {
@@ -692,11 +716,15 @@ const GrammarDriller = (function () {
                 bodyHtml = _renderRuleSectionsFallback(ruleData.sections);
             }
         } else {
+            const isOffline = fetchFailed && typeof navigator !== 'undefined' && navigator.onLine === false;
+            const fallbackNote = isOffline
+                ? 'You are offline and this grammar reference card is not cached yet. Reconnect to view it.'
+                : 'A standalone reference card is not yet authored for this topic. Practice exercises test this structure directly.';
             bodyHtml = `
-                <div style="padding: 12px 0;">
+                <div class="gd-rule-empty">
                     <p class="lsn-text"><strong>${_escapeHtml(info.title)}</strong></p>
-                    <p class="lsn-text text-muted" style="margin-top:6px;">Level ${info.level}</p>
-                    <p class="lsn-text" style="margin-top:10px;">A standalone reference card is not yet authored for this topic. Practice exercises test this structure directly.</p>
+                    <p class="lsn-text text-muted gd-rule-empty-meta">Level ${_escapeHtml(info.level)}</p>
+                    <p class="lsn-text gd-rule-empty-note">${fallbackNote}</p>
                 </div>
             `;
         }
@@ -705,16 +733,16 @@ const GrammarDriller = (function () {
             <div class="gd-rule-modal">
                 <div class="gd-rule-header">
                     <div>
-                        <span class="hm-eyebrow" style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);">${_escapeHtml(info.level)} Grammar Reference</span>
-                        <h3>${_escapeHtml((ruleData && ruleData.title) || info.title)}</h3>
+                        <span class="hm-eyebrow gd-rule-eyebrow">${_escapeHtml(info.level)} Grammar Reference</span>
+                        <h3 id="gd-rule-title">${_escapeHtml((ruleData && ruleData.title) || info.title)}</h3>
                     </div>
-                    <button class="wp-close" data-close-rule="1" aria-label="Close">&times;</button>
+                    <button type="button" class="wp-close" data-close-rule="1" aria-label="Close">&times;</button>
                 </div>
                 <div class="gd-rule-body">
                     ${bodyHtml}
                 </div>
                 <div class="gd-rule-footer">
-                    <button class="vbtn vbtn-primary" data-close-rule="1">Back to Practice</button>
+                    <button type="button" class="vbtn vbtn-primary" data-close-rule="1">Back to Practice</button>
                 </div>
             </div>
         `;
@@ -745,6 +773,27 @@ const GrammarDriller = (function () {
     // ================================================================
     async function _renderSettings() {
         _closeRuleModal();
+
+        if (_loadFailed) {
+            _container.innerHTML = `
+                <div class="gd-settings">
+                    <h2 class="gd-title">Grammar Practice</h2>
+                    <div class="gd-clean-state">
+                        <h3 class="gd-clean-title">Grammar index unavailable offline</h3>
+                        <p class="gd-clean-desc">Could not load grammar skills for this course. Check your connection and try again.</p>
+                        <div class="gd-clean-actions">
+                            <button type="button" class="vbtn vbtn-primary" data-action="retry-load">Retry</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            const retryBtn = _container.querySelector('[data-action="retry-load"]');
+            if (retryBtn) {
+                retryBtn.addEventListener('click', () => render(_container));
+            }
+            return;
+        }
+
         const catalogue = _getCatalogue();
 
         // Default selected skill for Tab 2
@@ -756,9 +805,9 @@ const GrammarDriller = (function () {
         // Render Tab Switcher
         const switcherHtml = `
             <div class="gd-tab-switcher" role="tablist">
-                <button class="gd-tab-btn${_activeTab === TAB.WEAK ? ' active' : ''}"
+                <button type="button" class="gd-tab-btn${_activeTab === TAB.WEAK ? ' active' : ''}"
                     data-tab="${TAB.WEAK}" role="tab" aria-selected="${_activeTab === TAB.WEAK}">Fix weak areas</button>
-                <button class="gd-tab-btn${_activeTab === TAB.SKILL ? ' active' : ''}"
+                <button type="button" class="gd-tab-btn${_activeTab === TAB.SKILL ? ' active' : ''}"
                     data-tab="${TAB.SKILL}" role="tab" aria-selected="${_activeTab === TAB.SKILL}">Practise a skill</button>
             </div>
         `;
@@ -828,8 +877,8 @@ const GrammarDriller = (function () {
                         </div>
                     </div>
                     ${countSelectorHtml}
-                    <button class="vbtn vbtn-primary vbtn-block" data-action="start-weak"
-                        ${_checkedWeakSkills.size === 0 ? 'disabled style="opacity:0.5;"' : ''}>Start Practice</button>
+                    <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start-weak"
+                        ${_checkedWeakSkills.size === 0 ? 'disabled' : ''}>Start Practice</button>
                 `;
             }
         } else {
@@ -892,6 +941,7 @@ const GrammarDriller = (function () {
                 <div class="gd-skill-browser-wrap">
                     <div class="gd-search-wrap">
                         <input type="search" id="gd-skill-search" class="gd-skill-filter"
+                            aria-label="Search grammar skills"
                             placeholder="Search skills by name, concept, or level…" value="${_escapeHtml(_searchQuery)}" autocomplete="off" />
                     </div>
 
@@ -901,7 +951,7 @@ const GrammarDriller = (function () {
                         ${catalogue.untaught.length ? `
                             <details class="gd-untaught-section" ${untaughtOpen ? 'open' : ''}>
                                 <summary class="gd-untaught-summary">${untaughtTitle}</summary>
-                                <div class="gd-untaught-list" style="margin-top:8px;">
+                                <div class="gd-untaught-list">
                                     ${untaughtListHtml}
                                 </div>
                             </details>
@@ -924,8 +974,8 @@ const GrammarDriller = (function () {
                 ` : ''}
 
                 ${countSelectorHtml}
-                <button class="vbtn vbtn-primary vbtn-block" data-action="start-skill"
-                    ${!_selectedSkill ? 'disabled style="opacity:0.5;"' : ''}>Start Practice</button>
+                <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start-skill"
+                    ${!_selectedSkill ? 'disabled' : ''}>Start Practice</button>
             `;
         }
 
@@ -983,7 +1033,6 @@ const GrammarDriller = (function () {
                     const startBtn = _container.querySelector('[data-action="start-weak"]');
                     if (startBtn) {
                         startBtn.disabled = _checkedWeakSkills.size === 0;
-                        startBtn.style.opacity = _checkedWeakSkills.size === 0 ? '0.5' : '1';
                     }
                 });
             });
@@ -1046,6 +1095,7 @@ const GrammarDriller = (function () {
     // ================================================================
     async function _startSession() {
         _closeRuleModal();
+        _sessionFetchFailed = false;
         _container.innerHTML = `<div class="gd-loading">Building practice session…</div>`;
 
         let queue = [];
@@ -1058,12 +1108,17 @@ const GrammarDriller = (function () {
 
         if (!queue.length) {
             _phase = PHASE.SETTINGS;
+            const isOffline = _sessionFetchFailed || (typeof navigator !== 'undefined' && navigator.onLine === false);
+            const emptyTitle = isOffline ? 'Exercises unavailable offline' : 'No exercises available';
+            const emptyDesc = isOffline
+                ? 'These exercises could not be loaded while offline. Reconnect and try again.'
+                : 'No interactive exercises were found for this selection yet.';
             _container.innerHTML = `
                 <div class="gd-settings">
                     <div class="gd-clean-state">
-                        <h3 class="gd-clean-title">No exercises available</h3>
-                        <p class="gd-clean-desc">No interactive exercises were found for this selection yet.</p>
-                        <button class="vbtn vbtn-primary" data-action="back-to-settings">Change Selection</button>
+                        <h3 class="gd-clean-title">${emptyTitle}</h3>
+                        <p class="gd-clean-desc">${emptyDesc}</p>
+                        <button type="button" class="vbtn vbtn-primary" data-action="back-to-settings">Change Selection</button>
                     </div>
                 </div>
             `;
@@ -1101,7 +1156,7 @@ const GrammarDriller = (function () {
     }
 
     function _progressPercent() {
-        return Math.min(100, Math.round((_queueIndex / Math.max(1, _queue.length)) * 100));
+        return Math.min(100, Math.round((_seen / Math.max(1, _queue.length)) * 100));
     }
 
     function _renderSession() {
@@ -1116,7 +1171,7 @@ const GrammarDriller = (function () {
             </div>
             <div class="gd-hud">
                 <span class="gd-hud-score">Question ${_queueIndex + 1} of ${_queue.length}</span>
-                <button class="gd-change-skill" data-action="exit-session">← Exit</button>
+                <button type="button" class="gd-change-skill" data-action="exit-session">← Exit</button>
             </div>
             <div class="gd-hud-subline">
                 <span class="gd-hud-skill-tag">${_escapeHtml(currentItem.skillTitle || currentInfo.title)}</span>
@@ -1254,12 +1309,12 @@ const GrammarDriller = (function () {
                         const stat = _skillStats[sid];
                         const pct = stat.seen ? Math.round((stat.correct / stat.seen) * 100) : 0;
                         const distractorNote = (stat.distractors && stat.distractors.length)
-                            ? `<div class="gd-distractor-note">Tip: You selected a ${stat.distractors[0]} form on this skill.</div>`
+                            ? `<div class="gd-distractor-note">Tip: You selected a ${_escapeHtml(stat.distractors[0])} form on this skill.</div>`
                             : '';
                         return `
                             <div class="gd-skill-breakdown-card">
                                 <div class="gd-skill-breakdown-left">
-                                    <div class="gd-skill-breakdown-name">${_escapeHtml(stat.title)} <span style="font-size:11px;font-weight:700;color:var(--muted);">${stat.level}</span></div>
+                                    <div class="gd-skill-breakdown-name">${_escapeHtml(stat.title)} <span class="gd-skill-breakdown-level">${_escapeHtml(stat.level)}</span></div>
                                     <div class="gd-skill-breakdown-score">${stat.correct}/${stat.seen} correct (${pct}%)</div>
                                     ${distractorNote}
                                 </div>
@@ -1280,13 +1335,13 @@ const GrammarDriller = (function () {
                     ${_missedDetails.map(item => `
                         <div class="gd-missed-card">
                             <div class="gd-missed-q">
-                                <span class="gd-family-tag" style="margin-right:6px;">${_escapeHtml(item.skillTitle)}</span>
+                                <span class="gd-family-tag gd-missed-skill-tag">${_escapeHtml(item.skillTitle)}</span>
                                 ${_escapeHtml(item.question)}
                             </div>
                             <div class="gd-missed-answers">
                                 ${item.user ? `<div class="gd-missed-user"><span class="gd-badge-wrong">Your answer:</span> ${_escapeHtml(item.user)}</div>` : ''}
                                 <div class="gd-missed-correct"><span class="gd-badge-correct">Correct:</span> <strong>${_escapeHtml(item.correct)}</strong></div>
-                                ${item.distractorTitle ? `<div style="font-size:12px;color:var(--ochre-text);margin-top:2px;">(Used a ${item.distractorTitle} form)</div>` : ''}
+                                ${item.distractorTitle ? `<div class="gd-missed-distractor">(Used a ${_escapeHtml(item.distractorTitle)} form)</div>` : ''}
                             </div>
                         </div>
                     `).join('')}
@@ -1295,7 +1350,7 @@ const GrammarDriller = (function () {
         ` : '';
 
         _container.innerHTML = `
-            <div class="vspeed-results" style="max-width:540px;margin:0 auto;padding:16px;">
+            <div class="vspeed-results gd-results-shell">
                 <h3 class="vspeed-results-title">Session Complete</h3>
                 <div class="vspeed-results-grid">
                     <div class="vspeed-stat">
@@ -1319,15 +1374,15 @@ const GrammarDriller = (function () {
                 ${skillBreakdownHtml}
                 ${missedRecapHtml}
 
-                <div class="vspeed-results-actions" style="margin-top:24px;">
-                    <button class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
+                <div class="vspeed-results-actions gd-results-actions">
+                    <button type="button" class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
                     ${_activeTab === TAB.SKILL ? `
-                        <button class="vbtn vbtn-secondary" data-action="go-to-weak">Fix Weak Areas</button>
+                        <button type="button" class="vbtn vbtn-secondary" data-action="go-to-weak">Fix Weak Areas</button>
                     ` : `
-                        <button class="vbtn vbtn-secondary" data-action="browse-skills">Browse Skills</button>
+                        <button type="button" class="vbtn vbtn-secondary" data-action="browse-skills">Browse Skills</button>
                     `}
-                    <button class="vbtn vbtn-secondary" data-action="change-settings">Settings</button>
-                    <button class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Settings</button>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
                 </div>
             </div>
         `;

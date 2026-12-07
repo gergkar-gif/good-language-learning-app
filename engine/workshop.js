@@ -372,7 +372,7 @@ const Workshop = (function () {
 
     function _renderCards(items) {
         return items.map(d => `
-            <button class="wk-card" data-driller="${d.id}">
+            <button type="button" class="wk-card" data-driller="${d.id}">
                 ${_drillerIcon(d.icon)}
                 <span class="wk-card-body">
                     <span class="wk-card-title">${d.level ? `<span class="wk-badge">${_esc(d.level)}</span>` : ''}${_esc(d.title)}</span>
@@ -568,6 +568,7 @@ const Workshop = (function () {
     }
 
     function open(id, options) {
+        _stopActiveDriller();
         // Transparent routing for Hungarian sub-drillers into the unified Verb & Morphology Studio
         if (id === 'hu-verb' || id === 'hu-suffix' || id === 'hu-prefix' || id === 'hu-morphology') {
             if (typeof Lang !== 'undefined' && Lang.code() !== 'hu') {
@@ -636,8 +637,10 @@ const Workshop = (function () {
     }
 
     document.addEventListener('language-changed', () => {
+        const drillsTab = document.getElementById('drills');
+        const isHidden = drillsTab && drillsTab.classList.contains('hidden');
         if (!_active) {
-            render();
+            if (!isHidden) render();
             return;
         }
         _stopActiveDriller();
@@ -646,7 +649,7 @@ const Workshop = (function () {
             _active = null;
             _activeOptions = null;
         }
-        render();
+        if (!isHidden) render();
     });
 
     // Whether a driller can be opened right now (language, minimum level) —

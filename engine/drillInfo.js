@@ -156,7 +156,13 @@ const DrillInfo = (function () {
                 .replace(/"/g, '&quot;');
     }
 
+    let _escHandler = null;
+
     function close() {
+        if (_escHandler) {
+            document.removeEventListener('keydown', _escHandler);
+            _escHandler = null;
+        }
         const existing = document.getElementById('drill-info-overlay');
         if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
     }
@@ -173,7 +179,7 @@ const DrillInfo = (function () {
             <div class="wp-sheet di-sheet" role="dialog" aria-modal="true" aria-labelledby="drill-info-title">
                 <div class="wp-header">
                     <h2 id="drill-info-title" class="di-title">${_escapeHtml(entry.title)}</h2>
-                    <button class="wp-close" data-drill-info-close="1" aria-label="Close">&times;</button>
+                    <button type="button" class="wp-close" data-drill-info-close="1" aria-label="Close">&times;</button>
                 </div>
                 <div class="di-body">
                     ${entry.body.map(p => `<p class="di-p">${_escapeHtml(p)}</p>`).join('')}
@@ -189,13 +195,10 @@ const DrillInfo = (function () {
             if (e.target === overlay) close();
         });
 
-        function _onEsc(e) {
-            if (e.key === 'Escape') {
-                close();
-                document.removeEventListener('keydown', _onEsc);
-            }
-        }
-        document.addEventListener('keydown', _onEsc);
+        _escHandler = function (e) {
+            if (e.key === 'Escape') close();
+        };
+        document.addEventListener('keydown', _escHandler);
     }
 
     // A ready-to-drop "About this drill" link for a settings-screen title
