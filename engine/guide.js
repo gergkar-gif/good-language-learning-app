@@ -107,9 +107,15 @@ const Guide = (function () {
 
     function _removeActive() {
         if (!_active) return;
-        const { el, cleanup } = _active;
+        const { el, anchor, cleanup } = _active;
         _active = null;
         cleanup();
+        if (anchor && anchor.classList && typeof anchor.classList.remove === 'function') {
+            anchor.classList.remove('pl-note-target');
+        }
+        if (typeof document !== 'undefined' && document.body && document.body.classList) {
+            document.body.classList.remove('has-pl-note-docked');
+        }
         if (el.parentNode) el.parentNode.removeChild(el);
     }
 
@@ -127,75 +133,74 @@ const Guide = (function () {
         _removeActive();
     }
 
-    // Fixed to the viewport and re-placed on every scroll, so it follows
-    // its anchor whichever element is doing the scrolling (the page on a
-    // phone, .content on a wide screen). Automatically flips above the
-    // anchor when there isn't room below (accounting for the fixed mobile
-    // bottom nav). Returns:
+    // Pencilled margin note (ROADMAP 161): never covers content.
+    // On desktop (>= 1024px) when the anchor's column leaves >= 260px free to
+    // its right (220px note + 32px gap + 8px edge), places the frameless note
+    // in the right margin beside the anchor. Otherwise docks it as a cream
+    // strip at the bottom of the viewport (above the mobile bottom nav) with
+    // an ochre disc matching the ochre disc on the target.
+    // Returns:
     //   true  — placed on screen
-    //   false — anchor exists but doesn't fit on screen right now
+    //   false — anchor exists but is off-screen right now
     //   null  — anchor is gone or hidden (display: none)
-    function _place(el, anchor, preferAbove) {
+    const MARGIN_NOTE_W = 220;
+    const MARGIN_NOTE_GAP = 32;
+    const MARGIN_EDGE = 8;
+
+    function _columnRight(anchor, aRect) {
+        if (anchor && typeof anchor.closest === 'function') {
+            const col = anchor.closest('.hm-continue, .lesson-card, .story-body, .reader-body, .dk-explainer, .dk-stats-row, .sp-studio-nav, .tab > div, .tab > section');
+            if (col && typeof col.getBoundingClientRect === 'function') {
+                const cr = col.getBoundingClientRect();
+                if (cr && cr.width > 0) return Math.max(aRect.right, cr.right);
+            }
+        }
+        return aRect.right;
+    }
+
+    function _place(el, anchor) {
         if (!anchor || !anchor.isConnected || !anchor.getClientRects().length) {
             return null;
         }
         const a = anchor.getBoundingClientRect();
         const vw = document.documentElement.clientWidth;
         const vh = document.documentElement.clientHeight;
-        // Reserve room for the 62px fixed mobile bottom nav (< 1024px)
         const bottomInset = vw < 1024 ? 72 : 12;
-        const topInset = 8;
-        const gap = 8;
-        const noteH = el.offsetHeight || 56;
         const safeBottom = vh - bottomInset;
 
-        const fitsBelow = a.bottom + gap + noteH <= safeBottom && a.bottom >= topInset;
-        const fitsAbove = a.top - gap - noteH >= topInset && a.top <= safeBottom;
-
-        let placeAbove = false;
-        let top = 0;
-        let onScreen = false;
-
-        if (preferAbove) {
-            if (fitsAbove) {
-                placeAbove = true;
-                top = a.top - gap - noteH;
-                onScreen = true;
-            } else if (fitsBelow) {
-                top = a.bottom + gap;
-                onScreen = true;
-            }
-        } else {
-            if (fitsBelow) {
-                top = a.bottom + gap;
-                onScreen = true;
-            } else if (fitsAbove) {
-                placeAbove = true;
-                top = a.top - gap - noteH;
-                onScreen = true;
-            }
-        }
-
-        if (!onScreen) {
+        if (a.bottom < 0 || a.top > safeBottom) {
             el.style.visibility = 'hidden';
             return false;
         }
 
         el.style.visibility = '';
-        el.classList.toggle('is-above', placeAbove);
-        const maxLeft = Math.max(8, vw - (el.offsetWidth || 280) - 8);
-        el.style.top = Math.round(top) + 'px';
-        el.style.left = Math.round(Math.min(Math.max(8, a.left), maxLeft)) + 'px';
+        const colRight = _columnRight(anchor, a);
+        const marginLeft = Math.round(colRight + MARGIN_NOTE_GAP);
+        const fitsMargin = vw >= 1024 && (marginLeft + MARGIN_NOTE_W + MARGIN_EDGE <= vw);
+
+        el.classList.toggle('is-margin', fitsMargin);
+        if (document.body && document.body.classList) {
+            document.body.classList.toggle('has-pl-note-docked', !fitsMargin);
+        }
+
+        if (fitsMargin) {
+            const noteH = el.offsetHeight || 56;
+            const top = Math.max(8, Math.min(a.top - 2, vh - noteH - 12));
+            el.style.top = Math.round(top) + 'px';
+            el.style.left = marginLeft + 'px';
+        } else {
+            el.style.top = '';
+            el.style.left = '';
+        }
         return true;
     }
 
-    // Shows a one-line note just below (or above, if near the bottom) `anchor`.
+    // Shows a pencilled margin note tied to `anchor` by a small ochre disc.
     // Returns the note element, or null when it isn't shown (already seen,
     // another note is up, the day's note already used, or the anchor isn't
     // visible on screen).
-    //   options.inLesson    — one of the first-lesson basics, not held back by
-    //                         the one-a-day limit.
-    //   options.preferAbove — place above the anchor first (e.g. bottom bars).
+    //   options.inLesson — one of the first-lesson basics, not held back by
+    //                      the one-a-day limit.
     function note(featureId, anchor, text, options) {
         const opts = options || {};
         if (typeof document === 'undefined') return null;
@@ -208,17 +213,25 @@ const Guide = (function () {
         el.className = 'pl-note';
         el.setAttribute('role', 'note');
         el.innerHTML = `
+            <span class="pl-note-disc" aria-hidden="true"></span>
             <p class="pl-note-text">${_esc(text)}</p>
             <button type="button" class="pl-note-close" aria-label="Close note">&times;</button>
         `;
         document.body.appendChild(el);
 
-        // Only keep the note if it actually fits on screen right now —
+        // Only keep the note if the anchor is on screen right now —
         // never hold _active hostage for an off-screen anchor.
-        const placed = _place(el, anchor, !!opts.preferAbove);
+        const placed = _place(el, anchor);
         if (placed !== true) {
+            if (document.body && document.body.classList) {
+                document.body.classList.remove('has-pl-note-docked');
+            }
             if (el.parentNode) el.parentNode.removeChild(el);
             return null;
+        }
+
+        if (anchor.classList && typeof anchor.classList.add === 'function') {
+            anchor.classList.add('pl-note-target');
         }
 
         if (!opts.inLesson) _set(NOTE_DAY_KEY, _today());
@@ -233,7 +246,7 @@ const Guide = (function () {
             if (e.key === 'Escape') _dismiss();
         };
         const onMove = () => {
-            const state = _place(el, anchor, !!opts.preferAbove);
+            const state = _place(el, anchor);
             if (state === null) clearNote();
         };
 
@@ -247,6 +260,7 @@ const Guide = (function () {
         _active = {
             id: featureId,
             el: el,
+            anchor: anchor,
             cleanup: () => {
                 clearTimeout(timer);
                 document.removeEventListener('click', onDocClick, true);
@@ -262,6 +276,8 @@ const Guide = (function () {
     // ABOUT PARLOUR (PHILOSOPHY & ROOMS MODAL)
     // --------------------------------------------
 
+    let _modalEscHandler = null;
+
     function openOverviewModal() {
         closeOverviewModal();
 
@@ -276,7 +292,7 @@ const Guide = (function () {
                         <span class="hm-eyebrow">Guide</span>
                         <h2 id="pl-guide-modal-title" class="pl-guide-title">About Parlour</h2>
                     </div>
-                    <button class="wp-close" data-guide-modal-close="1" aria-label="Close modal">&times;</button>
+                    <button type="button" class="wp-close" data-guide-modal-close="1" aria-label="Close modal">&times;</button>
                 </div>
 
                 <div class="pl-guide-modal-scroll">
@@ -294,36 +310,36 @@ const Guide = (function () {
                         </p>
                     </div>
 
-                    <!-- The 6 Rooms -->
+                    <!-- The 6 Rooms (open rows, ROADMAP 161) -->
                     <div class="pl-guide-section">
                         <h3 class="pl-guide-sec-title">The Six Rooms</h3>
                         <div class="pl-guide-rooms">
-                            <div class="pl-guide-room-card">
+                            <div class="pl-guide-room-row">
                                 <span class="pl-guide-room-tag">Home</span>
                                 <h4>Your Study Desk</h4>
                                 <p>Answers one question when you open the app: <em>&ldquo;What should I do right now?&rdquo;</em> Points you to your next lesson, overdue reviews, or a 5&ndash;30 minute study session.</p>
                             </div>
-                            <div class="pl-guide-room-card">
+                            <div class="pl-guide-room-row">
                                 <span class="pl-guide-room-tag">Lessons</span>
                                 <h4>The Course Workbook</h4>
                                 <p>Structured CEFR courses (A1&ndash;C1 in Spanish and Hungarian) with clear grammar explanations, contextual drills, and speaking tasks. Follow the sequence, jump straight to any unit, or take the placement diagnostic to skip what you already know.</p>
                             </div>
-                            <div class="pl-guide-room-card">
+                            <div class="pl-guide-room-row">
                                 <span class="pl-guide-room-tag">Library</span>
                                 <h4>The Reading Rooms</h4>
                                 <p>Graded stories and classic literature matched to your level. Tap any word for an instant translation (with suffix breakdowns in Hungarian) and save the ones you want to learn. In <em>My Texts</em>, import <code>.epub</code>, <code>.docx</code>, or <code>.txt</code> files &mdash; or paste anything you want to read.</p>
                             </div>
-                            <div class="pl-guide-room-card">
+                            <div class="pl-guide-room-row">
                                 <span class="pl-guide-room-tag">Workshop</span>
                                 <h4>The Practice Studio</h4>
                                 <p>Focused practice outside the lesson path: fast verb conjugations, Grammar &amp; Morphology Studios, Listening with songs and real video, CEFR-graded Speaking &amp; Writing, and official exam prep for DELE, ECL, CCSE, and the Hungarian Cultural Exam.</p>
                             </div>
-                            <div class="pl-guide-room-card">
+                            <div class="pl-guide-room-row">
                                 <span class="pl-guide-room-tag">Decks</span>
                                 <h4>The Memory Box</h4>
                                 <p>Spaced-repetition flashcards alongside Learn, Match, and Blast modes. Vocabulary from your lessons collects here automatically, and you can add words while reading or import sets from Quizlet, Anki, Memrise, or CSV.</p>
                             </div>
-                            <div class="pl-guide-room-card">
+                            <div class="pl-guide-room-row">
                                 <span class="pl-guide-room-tag">Journey</span>
                                 <h4>Your Learning Record</h4>
                                 <p>Milestones, skill breakdowns, a CEFR Can-Do Passport, dark/light theme settings, and optional cloud backup. Switching from another app? Import your existing streak so you don&rsquo;t start from zero.</p>
@@ -348,16 +364,16 @@ const Guide = (function () {
                     </div>
 
                     <!-- Colophon & Contact -->
-                    <div class="pl-guide-section" style="margin-bottom: 0;">
+                    <div class="pl-guide-section pl-guide-section-last">
                         <h3 class="pl-guide-sec-title">Colophon &amp; Contact</h3>
                         <p class="pl-guide-p">
-                            Parlour is an independent, non-commercial project by K&aacute;roly Gergely. Notice an error in a lesson, have feedback, or want to contribute? Use the flag button on any screen, email <a href="mailto:contact@parlour.me.uk" style="color:var(--text); text-decoration:underline;">contact@parlour.me.uk</a>, or open an issue on <a href="https://github.com/gergkar-gif/good-language-learning-app" target="_blank" rel="noopener" style="color:var(--text); text-decoration:underline;">GitHub</a>. &middot; <a href="privacy.html" style="color:var(--text); text-decoration:underline;">Privacy Policy</a> &middot; <a href="terms.html" style="color:var(--text); text-decoration:underline;">Terms</a> &middot; <a href="credits.html" style="color:var(--text); text-decoration:underline;">Credits &amp; Licences</a>
+                            Parlour is an independent, non-commercial project by K&aacute;roly Gergely. Notice an error in a lesson, have feedback, or want to contribute? Use the flag button on any screen, email <a href="mailto:contact@parlour.me.uk" class="pl-guide-link">contact@parlour.me.uk</a>, or open an issue on <a href="https://github.com/gergkar-gif/good-language-learning-app" target="_blank" rel="noopener" class="pl-guide-link">GitHub</a>. &middot; <a href="privacy.html" class="pl-guide-link">Privacy Policy</a> &middot; <a href="terms.html" class="pl-guide-link">Terms</a> &middot; <a href="credits.html" class="pl-guide-link">Credits &amp; Licences</a>
                         </p>
                     </div>
                 </div>
 
                 <div class="pl-guide-modal-footer">
-                    <button class="pl-guide-primary-btn" data-guide-modal-close="1">Close</button>
+                    <button type="button" class="pl-guide-primary-btn" data-guide-modal-close="1">Close</button>
                 </div>
             </div>
         `;
@@ -372,17 +388,17 @@ const Guide = (function () {
             if (e.target === overlay) closeOverviewModal();
         });
 
-        // Trap escape key
-        function _onEsc(e) {
-            if (e.key === 'Escape') {
-                closeOverviewModal();
-                document.removeEventListener('keydown', _onEsc);
-            }
-        }
-        document.addEventListener('keydown', _onEsc);
+        _modalEscHandler = e => {
+            if (e.key === 'Escape') closeOverviewModal();
+        };
+        document.addEventListener('keydown', _modalEscHandler);
     }
 
     function closeOverviewModal() {
+        if (_modalEscHandler) {
+            document.removeEventListener('keydown', _modalEscHandler);
+            _modalEscHandler = null;
+        }
         const existing = document.getElementById('pl-guide-modal-overlay');
         if (existing && existing.parentNode) {
             existing.parentNode.removeChild(existing);

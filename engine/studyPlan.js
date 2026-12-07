@@ -336,6 +336,9 @@ const StudyPlan = (function () {
 
     async function build(minutes) {
         _used = {};
+        if (typeof RecommendationEngine !== 'undefined' && RecommendationEngine.ensureGrammarTitles) {
+            await RecommendationEngine.ensureGrammarTitles();
+        }
         const items = [];
         let remaining = minutes;
         let skipped = null;

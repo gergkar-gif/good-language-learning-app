@@ -7807,51 +7807,126 @@
    (engine/guide.js, engine/home.js; copy in docs/feature-guidance-copy.md)
    ============================================ */
 
-/* Margin note: serif italic with a thin primary top rule on a soft wash
-   panel, no shadow (design principles). Positioned by Guide.note(). */
+/* Pencilled margin note (ROADMAP 161): frameless italic in Parlour's own voice,
+   never a teaching panel and never covering content. The target gets a small
+   ochre disc ("new, waiting for you"); the note sits in the desktop margin when
+   >= 260px is free, or docks as a cream strip at the bottom otherwise. */
+.pl-note-target {
+  position: relative;
+}
+
+.pl-note-target::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ochre);
+  pointer-events: none;
+  animation: plNoteIn 200ms var(--ease-standard) both;
+}
+
+.speak-btn.pl-note-target::after {
+  top: 2px;
+  right: 2px;
+}
+
 .pl-note {
   position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 900;
-  max-width: min(300px, calc(100% - 16px));
-  padding: 12px 38px 12px 14px;
-  background: var(--wash);
+  display: grid;
+  grid-template-columns: 8px 1fr 32px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 12px 12px 20px;
+  background: var(--bg);
   border: 0;
-  border-top: 2px solid var(--primary);
+  border-top: 1px solid var(--border);
   border-radius: 0;
-  animation: plNoteIn var(--dur-base) var(--ease-standard);
+  animation: plNoteIn 200ms var(--ease-standard) both;
   cursor: pointer;
 }
 
-@media (max-width: 639px) {
-  .pl-note {
-    border-top-width: 1.5px;
+@media (max-width: 1023px) {
+  .pl-note:not(.is-margin) {
+    bottom: 62px;
+  }
+  body.in-lesson .pl-note:not(.is-margin) {
+    bottom: 0;
   }
 }
 
+body.has-pl-note-docked {
+  padding-bottom: 60px;
+}
+
+.pl-note-disc {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ochre);
+  align-self: start;
+  margin-top: 0.55em;
+}
+
+.pl-note.is-margin {
+  right: auto;
+  bottom: auto;
+  width: 220px;
+  padding: 0;
+  background: none;
+  border: 0;
+  grid-template-columns: 1fr 24px;
+  gap: 4px;
+  align-items: start;
+}
+
+.pl-note.is-margin .pl-note-disc {
+  display: none;
+}
+
 @keyframes plNoteIn {
-  from { opacity: 0; transform: translateY(-3px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-note,
+  .pl-note-target::after {
+    animation: none;
+  }
 }
 
 .pl-note-text {
   margin: 0;
-  font: italic 400 1rem/1.5 var(--font-display);
-  color: var(--text);
+  font: italic 400 1.02rem/1.45 var(--font-display);
+  color: var(--muted);
+  text-wrap: pretty;
 }
 
 .pl-note-close {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: 0;
   background: none;
   color: var(--muted);
   font-size: 18px;
-  line-height: 34px;
+  line-height: 32px;
   cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.pl-note.is-margin .pl-note-close {
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  margin-top: -2px;
 }
 
 @media (hover: hover) {
@@ -8090,49 +8165,54 @@
   color: var(--text);
 }
 
-.pl-guide-rooms {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 12px;
+.pl-guide-section-last {
+  margin-bottom: 0;
 }
 
-.pl-guide-room-card {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 14px 16px;
+.pl-guide-link {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Open rows on 1px hairlines (ROADMAP 161, DESIGN.md) */
+.pl-guide-rooms {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.pl-guide-room-row {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .pl-guide-room-tag {
   display: inline-block;
   font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--accent);
-  margin-bottom: 4px;
-}
-
-.pl-guide-room-card h4 {
-  margin: 0 0 6px;
-  font-size: 14px;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.pl-guide-room-row h4 {
+  margin: 0 0 4px;
+  font: 400 1.15rem/1.25 var(--font-display);
   color: var(--text);
 }
 
-.pl-guide-room-card p {
+.pl-guide-room-row p {
   margin: 0;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--text);
-  opacity: 0.88;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 .pl-guide-features-box {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px 18px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
 }
 
 .pl-guide-bullets {
@@ -8200,27 +8280,19 @@
   color: var(--secondary);
 }
 
-[data-theme="dark"] .pl-guide-room-card,
-:root:not([data-theme="light"]) .pl-guide-room-card {
-  background: var(--bg);
-  border-color: var(--border);
-}
-
-[data-theme="dark"] .pl-guide-room-card h4,
-:root:not([data-theme="light"]) .pl-guide-room-card h4 {
-  color: var(--primary-dark, #ffffff);
-}
-
-[data-theme="dark"] .pl-guide-room-card p,
-:root:not([data-theme="light"]) .pl-guide-room-card p {
+[data-theme="dark"] .pl-guide-room-row h4,
+:root:not([data-theme="light"]) .pl-guide-room-row h4 {
   color: var(--text);
-  opacity: 0.92;
+}
+
+[data-theme="dark"] .pl-guide-room-row p,
+:root:not([data-theme="light"]) .pl-guide-room-row p {
+  color: var(--muted);
 }
 
 [data-theme="dark"] .pl-guide-features-box,
 :root:not([data-theme="light"]) .pl-guide-features-box {
-  background: var(--bg);
-  border-color: var(--border);
+  border-top-color: var(--border);
 }
 
 [data-theme="dark"] .pl-guide-bullets,

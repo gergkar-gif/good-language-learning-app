@@ -127,9 +127,14 @@ function _handleAppBack() {
         return true;
     }
 
+    const studyPlanTab = document.getElementById('study-plan-screen');
+    if (_isElementVisible(studyPlanTab)) {
+        showTab('home', null, { fromPopstate: true });
+        return true;
+    }
+
     const lessonScreen = document.getElementById('lesson-screen');
-    const isLessonOpen = (document.body && document.body.classList && document.body.classList.contains('in-lesson')) ||
-        _isElementVisible(lessonScreen);
+    const isLessonOpen = _isElementVisible(lessonScreen);
     if (isLessonOpen && typeof closeLesson === 'function') {
         closeLesson({ fromPopstate: true });
         return true;
@@ -144,12 +149,6 @@ function _handleAppBack() {
         } else {
             showTab('learn', null, { fromPopstate: true });
         }
-        return true;
-    }
-
-    const studyPlanTab = document.getElementById('study-plan-screen');
-    if (_isElementVisible(studyPlanTab)) {
-        showTab('home', null, { fromPopstate: true });
         return true;
     }
 

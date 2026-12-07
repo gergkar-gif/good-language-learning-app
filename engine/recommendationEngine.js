@@ -53,7 +53,8 @@ const RecommendationEngine = (function () {
         const path = Lang.content('conversation-scenarios.json');
         if (!_scenariosCache[path]) {
             const data = await Content.json(path).catch(() => null);
-            _scenariosCache[path] = (data && data.scenarios) ? data.scenarios : [];
+            if (!data) return [];
+            _scenariosCache[path] = data.scenarios || [];
         }
         return _scenariosCache[path];
     }
@@ -205,7 +206,8 @@ const RecommendationEngine = (function () {
         const path = Lang.content('writing-exchanges.json');
         if (!_exchangesCache[path]) {
             const data = await Content.json(path).catch(() => null);
-            _exchangesCache[path] = (data && data.scenarios) ? data.scenarios : [];
+            if (!data) return [];
+            _exchangesCache[path] = data.scenarios || [];
         }
         return _exchangesCache[path];
     }
@@ -224,7 +226,9 @@ const RecommendationEngine = (function () {
         if (typeof Content === 'undefined' || typeof Lang === 'undefined') return {};
         const path = Lang.content('indexes/grammar-titles.json');
         if (!_grammarTitlesCache[path]) {
-            _grammarTitlesCache[path] = await Content.json(path).catch(() => ({}));
+            const data = await Content.json(path).catch(() => null);
+            if (!data) return {};
+            _grammarTitlesCache[path] = data;
         }
         return _grammarTitlesCache[path];
     }
@@ -248,12 +252,11 @@ const RecommendationEngine = (function () {
     function _openSrs(candidate) {
         const isMatch = candidate.action === 'match' && typeof DeckMatch !== 'undefined';
         if (typeof showTab === 'function') {
-            // skipReviewReset: for a match, we render DeckMatch into
-            // #decks-root ourselves right below — without this, showTab's own
-            // un-awaited Decks.render() (via endReviewSession) can resolve
-            // afterwards and overwrite the match game with the plain deck
-            // list, landing the learner back on the Decks browser instead.
-            showTab('review', document.querySelector('.nav button[data-tab="review"]'), isMatch ? { skipReviewReset: true } : undefined);
+            // skipReviewReset: we immediately mount DeckMatch or start
+            // Decks.reviewDeck() below — without this, showTab's own
+            // un-awaited Decks.render() can resolve afterwards and overwrite
+            // the session with the plain deck list.
+            showTab('review', document.querySelector('.nav button[data-tab="review"]'), { skipReviewReset: true });
         }
         if (isMatch) {
             const host = document.getElementById('decks-root');
@@ -458,8 +461,15 @@ const RecommendationEngine = (function () {
         if (typeof LearnerModel === 'undefined' || !LearnerModel.weakWords) return [];
         const start = (typeof SRS_CONFIG !== 'undefined') ? SRS_CONFIG.START_EASE : 2.5;
         const now = Date.now();
-        const cardFor = lemma => (typeof srsDeck !== 'undefined' && Array.isArray(srsDeck))
-            ? srsDeck.find(c => c.spanish === lemma) : null;
+        const targetOf = c => (typeof Lang !== 'undefined' && Lang.targetLemma) ? Lang.targetLemma(c) : (c.spanish || c.lemma || c.target);
+        const cardFor = lemma => {
+            if (typeof srsDeck === 'undefined' || !Array.isArray(srsDeck)) return null;
+            const norm = String(lemma || '').trim().toLowerCase();
+            return srsDeck.find(c => {
+                const t = targetOf(c);
+                return t && t.trim().toLowerCase() === norm;
+            }) || null;
+        };
         return LearnerModel.weakWords(100)
             .filter(w => w.ease == null || w.ease < start)
             .filter(w => {
@@ -642,11 +652,30 @@ const RecommendationEngine = (function () {
     const _registryCache = {};
     const _skillUnitCache = {};
 
+    // Lightweight ROADMAP #154 down-ranking: if a learner repeatedly skips a
+    // given offer type (>= 3 skips and < 25% take rate), lower its priority so
+    // other weak candidates surface ahead of it once cooldown expires.
+    const SKIP_DOWNRANK_MIN_SKIPS = 3;
+    const SKIP_DOWNRANK_MAX_TAKE_RATE = 0.25;
+    const SKIP_DOWNRANK_PENALTY = 15;
+
+    function _effectivePriority(candidate, stats) {
+        const type = String(_offerKey(candidate)).split(':')[0];
+        const row = stats && stats[type];
+        if (!row || row.skipped < SKIP_DOWNRANK_MIN_SKIPS) return candidate.priority;
+        const decisions = row.taken + row.skipped;
+        if (decisions > 0 && (row.taken / decisions) < SKIP_DOWNRANK_MAX_TAKE_RATE) {
+            return candidate.priority - SKIP_DOWNRANK_PENALTY;
+        }
+        return candidate.priority;
+    }
+
     async function _skillKind(skillId) {
         const path = Lang.content('indexes/skill-registry.json');
         if (!_registryCache[path]) {
             const data = await Content.json(path).catch(() => null);
-            _registryCache[path] = (data && data.skills) || {};
+            if (!data) return 'grammar';
+            _registryCache[path] = data.skills || {};
         }
         const entry = _registryCache[path][skillId];
         return (entry && entry.kind) || 'grammar';
@@ -656,6 +685,7 @@ const RecommendationEngine = (function () {
         const path = Lang.content('indexes/grammar-index.json');
         if (!_skillUnitCache[path]) {
             const index = await Content.json(path).catch(() => null);
+            if (!index) return null;
             const unitByRef = {};
             const data = window._curriculumData;
             Object.values((data && data.levels) || {}).forEach(level => (level.units || []).forEach(unit =>
@@ -1240,10 +1270,11 @@ const RecommendationEngine = (function () {
         const candidates = await getCandidates({ level, lessonId, weakOnly: true });
 
         const outcomes = _outcomes();
+        const stats = outcomeStats();
         const open = _currentOpen();
         const pick = candidates
             .filter(c => !_coolingDown(c, outcomes, open))
-            .sort((a, b) => b.priority - a.priority)[0];
+            .sort((a, b) => _effectivePriority(b, stats) - _effectivePriority(a, stats))[0];
         if (!pick) return null;
 
         return {
@@ -1447,7 +1478,7 @@ const RecommendationEngine = (function () {
         return `
             <div class="wk-next-action">
                 <span class="wk-next-eyebrow">What's next?</span>
-                <button class="vbtn vbtn-primary wk-next-primary-btn" data-next-action="1">${esc(info.cta)} →</button>
+                <button type="button" class="vbtn vbtn-primary wk-next-primary-btn" data-next-action="1">${esc(info.cta)} →</button>
                 <span class="wk-next-sub">${esc(info.sub)}</span>
             </div>
         `;
@@ -1478,7 +1509,7 @@ const RecommendationEngine = (function () {
             }
         } else if (primary.kind === 'welcome-back') {
             _noteOutcome(primary, 'taken');
-            if (typeof showTab === 'function') showTab('review', document.querySelector('.nav button[data-tab="review"]'));
+            if (typeof showTab === 'function') showTab('review', document.querySelector('.nav button[data-tab="review"]'), { skipReviewReset: true });
             if (typeof Decks !== 'undefined' && Decks.reviewDeck) Decks.reviewDeck('all');
         } else if (primary.kind === 'unit-nudge') {
             dismissUnit(primary.unit.id);
@@ -1502,8 +1533,10 @@ const RecommendationEngine = (function () {
             }
         } else if (primary.kind === 'reading') {
             _noteOutcome(primary, 'taken');
-            if (typeof Reader !== 'undefined' && Reader.openStory) Reader.openStory(primary.storyId);
-            else if (typeof showTab === 'function') showTab('library', document.querySelector('.nav button[data-tab="library"]'));
+            if (typeof showTab === 'function') showTab('reader', document.querySelector('.nav button[data-tab="reader"]'));
+            if (typeof Reader !== 'undefined' && typeof Reader.loadStory === 'function' && primary.storyId) {
+                Reader.loadStory(primary.storyId);
+            }
         } else if (primary.kind === 'speaking-cando') {
             _noteOutcome(primary, 'taken');
             _openWorkshopDriller('speaking', { targetCompetency: primary.text, level: primary.level, maxSeconds: primary.seconds || 40, autoStart: true });
@@ -1562,10 +1595,11 @@ const RecommendationEngine = (function () {
                 ? LearnerPath.currentLevel().toLowerCase() : 'a1';
             const candidates = await getCandidates({ level, excludeDrillerId: opts.excludeDrillerId });
             const outcomes = _outcomes();
+            const stats = outcomeStats();
             const open = _currentOpen();
             const nextCandidate = candidates
                 .filter(c => c.drillerId !== opts.excludeDrillerId && !_coolingDown(c, outcomes, open) && c.priority >= 80)
-                .sort((a, b) => b.priority - a.priority)[0];
+                .sort((a, b) => _effectivePriority(b, stats) - _effectivePriority(a, stats))[0];
 
             if (nextCandidate) {
                 rec = {
@@ -1592,18 +1626,18 @@ const RecommendationEngine = (function () {
         const info = _nextActionInfo(rec.primary);
         if (!info) return;
 
-        const actionsEl = container.querySelector('.vspeed-results-actions');
+        const actionsEl = container.querySelector('.vspeed-results-actions') || container.querySelector('.sp-results-actions') || container.querySelector('.dkm-done-actions');
         if (actionsEl) {
-            const playAgainBtn = actionsEl.querySelector('[data-action="play-again"]');
+            const playAgainBtn = actionsEl.querySelector('[data-action="play-again"]') || actionsEl.querySelector('[data-action="practice-again"]') || actionsEl.querySelector('[data-match-restart]');
             if (playAgainBtn) {
-                playAgainBtn.classList.remove('vbtn-primary');
-                playAgainBtn.classList.add('vbtn-secondary');
+                playAgainBtn.classList.remove('vbtn-primary', 'sp-start-btn', 'btn-primary');
+                playAgainBtn.classList.add('vbtn-secondary', 'dk-secondary');
             }
 
             const slot = document.createElement('div');
             slot.className = 'wk-next-action-slot';
             slot.innerHTML = `
-                <button class="vbtn vbtn-primary wk-next-primary-btn" data-next-action="1">${esc(info.cta)} →</button>
+                <button type="button" class="vbtn vbtn-primary wk-next-primary-btn" data-next-action="1">${esc(info.cta)} →</button>
                 <span class="wk-next-sub">${esc(info.sub)}</span>
             `;
             actionsEl.insertAdjacentElement('afterbegin', slot);
@@ -1633,6 +1667,8 @@ const RecommendationEngine = (function () {
         getCandidates,
         grammarVocabCandidate: _grammarVocabCandidate,
         hasReadyPairs: _hasReadyPairs,
+        humanizeSkill,
+        ensureGrammarTitles: _ensureGrammarTitles,
         scenarioReadiness,
         scenarioReadinessSync,
         _scenarioForUnit,

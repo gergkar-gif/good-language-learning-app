@@ -12,15 +12,12 @@ that makes that area useful.
 **Voice:** understated. Say what it does, in one or two plain sentences.
 No exclamation marks, no jokes, one feature per note.
 
-**Look (live until ROADMAP 161 lands):** Source Serif italic, primary ink, a thin primary top rule (`2px` desktop / `1.5px` mobile), generous muted × close target, on a soft wash panel (`var(--wash)`) with no shadow (design principles). Floats just below its anchor (or automatically flips above when near the bottom of the viewport / mobile bottom nav) rather than pushing content down.
-
-**New look, decided with the user 2026-12-04 (ROADMAP 161, not built yet).** The live panel looks like a lesson TIP box and covers the next row, with nothing tying it to its target. The replacement is a **pencilled margin note**:
-- **Its own voice.** It must never look like teaching content (TIP boxes, answer reveals). No panel, no fill, no frame: Source Serif italic in muted ink on the cream page, with a small ×.
-- **The target gets the mark.** A small **ochre disc** sits just off the target's corner and touches nothing. Ochre means "new, waiting for you", and the user accepted the overlap with due/new markers.
-- **Never over content.** On desktop the note goes in the real margin beside the content column. On a phone it is docked at the bottom on a cream strip with one hairline above, the page reserves that height, and the note opens with the same ochre disc so the eye pairs it with the target. When the margin is too narrow, the docked form is used.
-- **Motion:** disc and note fade in together once (~200ms), then stay still. No pulse. With reduced motion they appear instantly.
-- **Same language elsewhere:** the end-of-lesson invitation uses the ochre disc and italic line too, and the About Parlour modal's boxed room cards become open rows.
-- **Build path:** a margin-note screen in `docs/overhaul-prototype` first (desktop margin and phone dock, light and dark). The user signs it off, then it is ported to the app and recorded in DESIGN.md.
+**Look (live, ROADMAP 161 — shipped 2026-12-07):** **Pencilled margin note** in `engine/guide.js` and `styles/components.css`:
+- **Its own voice.** Never looks like teaching content (TIP boxes, answer reveals). No panel, no fill, no frame in margin mode: Source Serif italic in muted ink (`var(--muted)`) with a small `×`.
+- **The target gets the mark.** A small 8px **ochre disc** (`.pl-note-target::after`, `var(--ochre)`) sits just off the target's corner and touches nothing.
+- **Never over content.** On desktop (`>= 1024px`) when the column leaves at least 260px free to its right, the note sits in the right margin beside the anchor (`.pl-note.is-margin`). On phones and narrow viewports it docks at the bottom on a cream strip (`var(--bg)`) with one hairline above (`body.has-pl-note-docked` reserves the height), leading with the same ochre disc so the eye pairs it with the target.
+- **Motion:** disc and note fade in together once (200ms), then stay still. No pulse. Disabled under `prefers-reduced-motion: reduce`.
+- **Same language elsewhere:** the About Parlour modal's rooms use open rows on 1px hairlines (`.pl-guide-room-row`) instead of boxed cards.
 
 **Form:** small floating notes anchored next to the thing they describe.
 They close on any tap (including on the note itself), on `Escape`, or when the feature is used (using a feature also marks its note seen so it never appears later). Never shown over a question in progress. At most one new note per day, apart from the handful inside the first lesson.

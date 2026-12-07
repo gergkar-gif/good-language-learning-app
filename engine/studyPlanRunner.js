@@ -25,6 +25,10 @@ const StudyPlanRunner = (function () {
     }
 
     function humanize(id) {
+        if (typeof RecommendationEngine !== 'undefined' && typeof RecommendationEngine.humanizeSkill === 'function') {
+            const label = RecommendationEngine.humanizeSkill(id);
+            if (label) return label.charAt(0).toUpperCase() + label.slice(1);
+        }
         return String(id || '').replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
     }
 
@@ -65,9 +69,9 @@ const StudyPlanRunner = (function () {
     // item hands off to a normal tab (review). #study-plan-screen itself has
     // no nav button on purpose (an alternative entry point, not a standing
     // tab), so its own transitions pass a null button deliberately.
-    function goTab(id) {
+    function goTab(id, options) {
         const button = document.querySelector('.nav button[data-tab="' + id + '"]');
-        if (typeof showTab === 'function') showTab(id, button);
+        if (typeof showTab === 'function') showTab(id, button, options);
     }
 
     // ----------------------------------------
@@ -149,9 +153,9 @@ const StudyPlanRunner = (function () {
                 <p class="sp-checklist-eyebrow">${esc(StudyPlan.minutes())}-minute session</p>
                 <ul class="sp-item-list">${rows}</ul>
                 ${skip ? `<p class="sp-skipped">${esc(skipText(skip))}</p>` : ''}
-                <button class="btn-primary" data-sp-go="1">${esc(itemLine(current))} →</button>
-                <div class="sp-activity-bar"><button class="sp-skip-link" data-sp-skip="1">Skip this activity</button></div>
-                <button class="dk-secondary" data-sp-leave="1">Leave session</button>
+                <button type="button" class="btn-primary" data-sp-go="1">${esc(itemLine(current))} →</button>
+                <div class="sp-activity-bar"><button type="button" class="sp-skip-link" data-sp-skip="1">Skip this activity</button></div>
+                <button type="button" class="dk-secondary" data-sp-leave="1">Leave session</button>
             </div>
         `;
 
@@ -181,7 +185,7 @@ const StudyPlanRunner = (function () {
     // above it.
     function _activityShell(host) {
         host.innerHTML = `
-            <div class="sp-activity-bar"><button class="sp-skip-link" data-sp-skip="1">Skip this activity</button></div>
+            <div class="sp-activity-bar"><button type="button" class="sp-skip-link" data-sp-skip="1">Skip this activity</button></div>
             <div id="study-plan-driller"></div>
         `;
         host.querySelector('[data-sp-skip]').addEventListener('click', skipCurrent);
@@ -199,7 +203,7 @@ const StudyPlanRunner = (function () {
             _embeddedDriller = GrammarDriller;
             if (typeof UI !== 'undefined') UI.showLoading('Preparing grammar practice…');
             try {
-                await GrammarDriller.render(document.getElementById('study-plan-driller'), { skill: item.skill, count: item.count });
+                await GrammarDriller.render(document.getElementById('study-plan-driller'), { skill: item.skill, count: item.count, autoStart: true });
             } finally {
                 if (typeof UI !== 'undefined') UI.hideLoading();
             }
@@ -320,7 +324,7 @@ const StudyPlanRunner = (function () {
             // of words (e.g. 9 words for 5 min) so the learner is never trapped
             // in a large backlog during a finite micro-session.
             _leavingForActivity = true;
-            goTab('review');
+            goTab('review', { skipReviewReset: true });
             if (typeof Decks !== 'undefined') Decks.reviewDeck('all', { limit: item.count });
         }
     }
@@ -365,13 +369,13 @@ const StudyPlanRunner = (function () {
             }
             const slot = document.createElement('div');
             slot.className = 'wk-next-action-slot';
-            slot.innerHTML = `<button class="vbtn vbtn-primary wk-next-primary-btn" data-sp-next="1">${esc(label)} →</button>`;
+            slot.innerHTML = `<button type="button" class="vbtn vbtn-primary wk-next-primary-btn" data-sp-next="1">${esc(label)} →</button>`;
             actionsEl.insertAdjacentElement('afterbegin', slot);
         } else {
             container.insertAdjacentHTML('beforeend', `
                 <div class="wk-next-action">
                     <span class="wk-next-eyebrow">Your time-based session</span>
-                    <button class="vbtn vbtn-primary wk-next-primary-btn" data-sp-next="1">${esc(label)} →</button>
+                    <button type="button" class="vbtn vbtn-primary wk-next-primary-btn" data-sp-next="1">${esc(label)} →</button>
                 </div>
             `);
         }
@@ -461,8 +465,8 @@ const StudyPlanRunner = (function () {
                 <p class="sp-complete-summary">
                     You still have ${left} planned ${left === 1 ? 'activity' : 'activities'} — keep going if you like.
                 </p>
-                <button class="btn-primary" data-sp-finish="1">Finish session</button>
-                <button class="dk-secondary" data-sp-more="1">Keep going: ${esc(itemLine(next))} →</button>
+                <button type="button" class="btn-primary" data-sp-finish="1">Finish session</button>
+                <button type="button" class="dk-secondary" data-sp-more="1">Keep going: ${esc(itemLine(next))} →</button>
             </div>
         `;
 
@@ -489,7 +493,7 @@ const StudyPlanRunner = (function () {
                 <p class="sp-complete-summary">
                     ${doneCount} ${doneCount === 1 ? 'thing' : 'things'} done${elapsed ? ` in ${esc(elapsed)}` : ''}.
                 </p>
-                <button class="btn-primary" data-sp-home="1">Back to Home</button>
+                <button type="button" class="btn-primary" data-sp-home="1">Back to Home</button>
             </div>
         `;
 
@@ -536,22 +540,29 @@ const StudyPlanRunner = (function () {
         return el;
     }
 
+    let _pickerEscHandler = null;
+
     function closeBudgetPicker() {
+        if (_pickerEscHandler) {
+            document.removeEventListener('keydown', _pickerEscHandler);
+            _pickerEscHandler = null;
+        }
         const el = document.getElementById('study-plan-picker');
         if (el) el.innerHTML = '';
     }
 
     function openBudgetPicker() {
+        closeBudgetPicker();
         const host = ensureBudgetPicker();
         host.innerHTML = `
             <div class="wp-overlay" id="study-plan-picker-overlay">
-                <div class="wp-sheet sp-budget-sheet">
+                <div class="wp-sheet sp-budget-sheet" role="dialog" aria-modal="true" aria-labelledby="sp-budget-picker-title">
                     <div class="wp-header">
-                        <h2 class="wp-word">How much time do you have?</h2>
-                        <button class="wp-close" data-sp-picker-close="1" aria-label="Close">×</button>
+                        <h2 id="sp-budget-picker-title" class="wp-word">How much time do you have?</h2>
+                        <button type="button" class="wp-close" data-sp-picker-close="1" aria-label="Close">×</button>
                     </div>
                     <div class="sp-budget-grid">
-                        ${BUDGETS.map(m => `<button class="sp-budget-btn" data-sp-budget="${m}">${m} min</button>`).join('')}
+                        ${BUDGETS.map(m => `<button type="button" class="sp-budget-btn" data-sp-budget="${m}">${m} min</button>`).join('')}
                     </div>
                 </div>
             </div>
@@ -560,6 +571,11 @@ const StudyPlanRunner = (function () {
         host.querySelectorAll('[data-sp-picker-close]').forEach(el => { el.onclick = closeBudgetPicker; });
         const overlay = document.getElementById('study-plan-picker-overlay');
         if (overlay) overlay.onclick = function (e) { if (e.target === overlay) closeBudgetPicker(); };
+
+        _pickerEscHandler = e => {
+            if (e.key === 'Escape') closeBudgetPicker();
+        };
+        document.addEventListener('keydown', _pickerEscHandler);
 
         host.querySelectorAll('[data-sp-budget]').forEach(btn => {
             btn.onclick = async function () {
@@ -581,6 +597,7 @@ const StudyPlanRunner = (function () {
         if (scr) scr.classList.remove('hidden');
         document.body.classList.add('in-lesson');
         document.querySelectorAll('.nav button').forEach(btn => btn.classList.remove('active'));
+        if (typeof pushNavState === 'function') pushNavState('study-plan-screen');
         renderChecklist();
     }
 

@@ -89,16 +89,20 @@ const swCode = fs.readFileSync(path.join(__dirname, '../../sw.js'), 'utf8');
 assert(swCode.includes('engine/guide.js'), 'sw.js must precache engine/guide.js');
 console.log('[PASS] App shell and service worker integration verified.');
 
-// 7. Margin note CSS (single source of truth)
+// 7. Margin note CSS (single source of truth, ROADMAP #161 pencilled margin note)
 console.log('\n--- Test 7: Margin Note CSS ---');
 const compCss = fs.readFileSync(path.join(__dirname, '../../styles/components.css'), 'utf8').replace(/\r\n/g, '\n');
 const workshopCss = fs.readFileSync(path.join(__dirname, '../../styles/workshop.css'), 'utf8').replace(/\r\n/g, '\n');
 const noteRule = (compCss.match(/\.pl-note \{[^}]*\}/) || [''])[0];
 assert(noteRule, 'components.css defines .pl-note');
-assert(noteRule.includes('border-top: 2px solid var(--primary)'), 'the note has its primary top rule');
+assert(noteRule.includes('border-top: 1px solid var(--border)'), 'docked note has a 1px hairline top border');
+assert(compCss.includes('.pl-note-target::after') && compCss.includes('var(--ochre)'), 'target gets the ochre disc');
+assert(compCss.includes('.pl-note.is-margin') && compCss.includes('background: none;'), 'desktop margin note is frameless');
 assert(!/margin-top/.test(noteRule), 'no duplicate margin-top offset');
 assert(!/box-shadow/.test(noteRule), 'the note has no shadow (design principles)');
 assert(/\.pl-note-text \{[^}]*font: italic/.test(compCss), 'the note text is italic');
+assert(compCss.includes('.pl-guide-room-row'), 'About Parlour uses open rows instead of boxed cards');
+assert(!compCss.includes('.pl-guide-room-card'), 'boxed About Parlour room cards are gone');
 assert(!compCss.includes('pl-guide-banner'), 'the old banner styles are gone');
 assert(!workshopCss.includes('.pl-note'), 'workshop.css has no conflicting .pl-note overrides');
 console.log('[PASS] Margin note CSS verified as single source of truth.');
@@ -132,9 +136,16 @@ global.window = {
     addEventListener: (ev, fn) => { (winListeners[ev] = winListeners[ev] || []).push(fn); },
     removeEventListener: (ev, fn) => { if (winListeners[ev]) winListeners[ev] = winListeners[ev].filter(f => f !== fn); }
 };
+const bodyClasses = new Set();
 global.document = {
     documentElement: { clientWidth: 390, clientHeight: 700 },
     body: {
+        classList: {
+            add: (c) => bodyClasses.add(c),
+            remove: (c) => bodyClasses.delete(c),
+            toggle: (c, force) => { if (force) bodyClasses.add(c); else bodyClasses.delete(c); },
+            contains: (c) => bodyClasses.has(c)
+        },
         appendChild: (el) => { el.parentNode = global.document.body; bodyChildren.push(el); return el; },
         removeChild: (el) => { const i = bodyChildren.indexOf(el); if (i >= 0) bodyChildren.splice(i, 1); el.parentNode = null; }
     },
@@ -143,33 +154,46 @@ global.document = {
     removeEventListener: (ev, fn) => { if (docListeners[ev]) docListeners[ev] = docListeners[ev].filter(f => f !== fn); }
 };
 function makeAnchor(rect, visible = true) {
+    const aClasses = new Set();
     return {
         isConnected: true,
         _visible: visible,
         _rect: rect,
+        classList: {
+            add: (c) => aClasses.add(c),
+            remove: (c) => aClasses.delete(c),
+            contains: (c) => aClasses.has(c)
+        },
         getClientRects() { return this._visible ? [this._rect] : []; },
         getBoundingClientRect() { return this._visible ? this._rect : { top: 0, bottom: 0, left: 0, right: 0, width: 0, height: 0 }; }
     };
 }
 
-// 8a. Anchor near bottom on mobile flips above instead of clipping behind bottom nav
+// 8a. On phone (390px), note docks at bottom and marks anchor with ochre target class
 const bottomAnchor = makeAnchor({ top: 580, bottom: 620, left: 20, right: 300 });
-const flipped = Guide.note('test-bottom', bottomAnchor, 'Flip above.');
-assert(flipped, 'note near bottom renders');
-assert.strictEqual(flipped.classList.contains('is-above'), true, 'note flips above when near mobile bottom nav');
-assert.strictEqual(parseInt(flipped.style.top, 10), 580 - 8 - 60, 'placed 8px above anchor');
+const docked = Guide.note('test-bottom', bottomAnchor, 'Docked on phone.');
+assert(docked, 'note renders on phone');
+assert.strictEqual(docked.classList.contains('is-margin'), false, 'note uses docked form on phone');
+assert.strictEqual(bottomAnchor.classList.contains('pl-note-target'), true, 'anchor gets ochre disc target class');
+assert.strictEqual(bodyClasses.has('has-pl-note-docked'), true, 'body reserves docked strip space');
 
-// 8b. Escape dismisses and marks seen
+// 8b. Escape dismisses, marks seen, and cleans up target & body classes
 (docListeners.keydown || []).slice().forEach(fn => fn({ key: 'Escape' }));
 assert.strictEqual(bodyChildren.length, 0, 'Escape removes note from DOM');
 assert.strictEqual(Guide.hasSeen('test-bottom'), true, 'Escape marks note seen');
+assert.strictEqual(bottomAnchor.classList.contains('pl-note-target'), false, 'dismissal removes target ochre disc');
+assert.strictEqual(bodyClasses.has('has-pl-note-docked'), false, 'dismissal clears docked body padding');
 
-// 8c. Daily quota blocks a second non-lesson note on the same day, but inLesson bypasses it
-const topAnchor = makeAnchor({ top: 80, bottom: 120, left: 20, right: 300 });
+// 8c. Daily quota blocks a second non-lesson note on the same day, but inLesson bypasses it;
+//     on wide desktop with >= 260px free to the right, note uses frameless margin mode
+global.document.documentElement.clientWidth = 1440;
+const topAnchor = makeAnchor({ top: 80, bottom: 120, left: 260, right: 900 });
 assert.strictEqual(Guide.note('test-second-today', topAnchor, 'Blocked today.'), null, 'daily cap blocks second non-lesson note');
 const inLessonNote = Guide.note('test-in-lesson', topAnchor, 'Allowed in lesson.', { inLesson: true });
 assert(inLessonNote, 'inLesson bypasses daily cap');
-assert.strictEqual(inLessonNote.classList.contains('is-above'), false, 'placed below when space permits');
+assert.strictEqual(inLessonNote.classList.contains('is-margin'), true, 'uses margin form when >= 260px free on desktop');
+assert.strictEqual(parseInt(inLessonNote.style.left, 10), 932, 'placed 32px right of column');
+global.document.documentElement.clientWidth = 390;
 
 // 8d. Hidden anchor (display: none) on scroll auto-clears note instead of snapping to (6px, 8px)
 topAnchor._visible = false;

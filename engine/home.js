@@ -83,6 +83,7 @@ const Home = (function () {
     // (data-rec-open / data-skip-rec), which also log the outcome.
     const dismissMiniGame = RecommendationEngine.dismissMiniGame;
     let _currentPrimaryRec = null;
+    let _renderGen = 0;
 
     // ----------------------------------------
     // PIECES
@@ -105,7 +106,7 @@ const Home = (function () {
 
             if (total === 0) {
                 return `
-                    <button class="hm-continue" data-go="drills">
+                    <button type="button" class="hm-continue" data-go="drills">
                         <span class="hm-eyebrow">${esc(Lang.name())} course</span>
                         <span class="hm-continue-title">Lessons coming soon!</span>
                         <span class="hm-continue-sub">Lessons for ${esc(Lang.name())} are in development. Explore the Workshop, Library, and Decks in the meantime.</span>
@@ -143,7 +144,7 @@ const Home = (function () {
                 : '20 questions · 80% to move on';
 
             return `
-                <button class="hm-continue" data-open-test="${esc(level)}">
+                <button type="button" class="hm-continue" data-open-test="${esc(level)}">
                     <span class="hm-eyebrow">${esc(level)}${levelTitle ? ' · ' + esc(levelTitle) : ''}</span>
                     <span class="hm-continue-title">${esc(level)} level test</span>
                     <span class="hm-continue-sub">${esc(best)}</span>
@@ -162,13 +163,16 @@ const Home = (function () {
         // Bilingual titles read "English - Hungarian". Split them so the second
         // language sits on its own quieter line instead of one long sentence.
         const dash = String(lesson.title || '').indexOf(' - ');
+        const targetLang = (typeof Lang !== 'undefined' && typeof Lang.code === 'function')
+            ? (Lang.code() === 'hu' ? 'hu' : 'es') : '';
+        const altLangAttr = targetLang ? ` lang="${esc(targetLang)}"` : '';
         const titleHtml = dash > 0
             ? esc(lesson.title.slice(0, dash)) +
-              '<span class="hm-title-alt">' + esc(lesson.title.slice(dash + 3)) + '</span>'
+              `<span class="hm-title-alt"${altLangAttr}>` + esc(lesson.title.slice(dash + 3)) + '</span>'
             : esc(lesson.title);
 
         return `
-            <button class="hm-continue" data-start-lesson="${esc(lesson.id)}">
+            <button type="button" class="hm-continue" data-start-lesson="${esc(lesson.id)}">
                 <span class="hm-eyebrow">${esc(level)}${levelTitle ? ' · ' + esc(levelTitle) : ''}</span>
                 <span class="hm-continue-title">${titleHtml}</span>
                 ${sub ? `<span class="hm-continue-sub">${esc(sub)}</span>` : ''}
@@ -200,10 +204,10 @@ const Home = (function () {
                 <span class="hm-continue-title">Put it into conversation</span>
                 <span class="hm-continue-sub">Complete the ${label} "${esc(item.title)}" to put what "${esc(title)}" taught into active practice.</span>
                 <span class="hm-continue-foot">
-                    <button class="hm-cta-btn" data-practice-scenario="${esc(item.id)}"
+                    <button type="button" class="hm-cta-btn" data-practice-scenario="${esc(item.id)}"
                         data-practice-driller="${esc(driller)}"
                         data-unit-id="${esc(nudge.unit.id)}">${esc(cta)}</button>
-                    <button class="dk-link-btn" data-skip-rec="1">Not now</button>
+                    <button type="button" class="dk-link-btn" data-skip-rec="1">Not now</button>
                 </span>
             </section>
         `;
@@ -220,8 +224,8 @@ const Home = (function () {
                 <span class="hm-continue-title">${esc(title)}</span>
                 <span class="hm-continue-sub">${esc(blurb)}</span>
                 <span class="hm-continue-foot">
-                    <button class="hm-cta-btn" data-rec-open="1">${esc(primaryLabel)}</button>
-                    <button class="dk-link-btn" data-skip-rec="1">Not now</button>
+                    <button type="button" class="hm-cta-btn" data-rec-open="1">${esc(primaryLabel)}</button>
+                    <button type="button" class="dk-link-btn" data-skip-rec="1">Not now</button>
                 </span>
             </section>
         `;
@@ -238,8 +242,8 @@ const Home = (function () {
                 <span class="hm-continue-title">${esc(elective.unit.title)}</span>
                 <span class="hm-continue-sub">${esc(elective.trackDescription || `From ${elective.trackTitle}, alongside the main course.`)} Next up: ${esc(elective.lesson.title)}.</span>
                 <span class="hm-continue-foot">
-                    <button class="hm-cta-btn" data-rec-open="1">Start</button>
-                    <button class="dk-link-btn" data-skip-rec="1">Not now</button>
+                    <button type="button" class="hm-cta-btn" data-rec-open="1">Start</button>
+                    <button type="button" class="dk-link-btn" data-skip-rec="1">Not now</button>
                 </span>
             </section>
         `;
@@ -254,8 +258,8 @@ const Home = (function () {
                 <span class="hm-continue-title">Start with a review</span>
                 <span class="hm-continue-sub">It's been ${back.days} days. ${back.due} ${plural(back.due, 'word')} came due while you were away, and going through them first makes the next lesson easier.</span>
                 <span class="hm-continue-foot">
-                    <button class="hm-cta-btn" data-rec-open="1">Review ${back.due} ${plural(back.due, 'word')}</button>
-                    <button class="dk-link-btn" data-skip-rec="1">Not now</button>
+                    <button type="button" class="hm-cta-btn" data-rec-open="1">Review ${back.due} ${plural(back.due, 'word')}</button>
+                    <button type="button" class="dk-link-btn" data-skip-rec="1">Not now</button>
                 </span>
             </section>
         `;
@@ -481,24 +485,6 @@ const Home = (function () {
         `;
     }
 
-    // Dynamic Memory / Review alert — renders ONLY when cards are actually due.
-    // When 0 cards are due, it renders nothing (zero visual clutter).
-    function reviewAlert(deck) {
-        if (!deck || !deck.due) return '';
-        return `
-            <div class="hm-review-alert">
-                <div class="hm-review-alert-body">
-                    <span class="hm-review-alert-badge">${deck.due}</span>
-                    <div class="hm-review-alert-text">
-                        <strong>${deck.due} ${plural(deck.due, 'word')} ready for review</strong>
-                        <span class="hm-review-alert-sub">Scheduled memory review</span>
-                    </div>
-                </div>
-                <button class="vbtn vbtn-primary hm-review-alert-cta" data-review-all="1" type="button">Review now →</button>
-            </div>
-        `;
-    }
-
     // The three doors. Each is a door into the section that owns the work;
     // only Review carries a figure, because a due count is what decides whether
     // it is worth opening. Practise carries none: drill accuracy is never
@@ -618,7 +604,7 @@ const Home = (function () {
                         trio.classList.add('is-loading');
                         startLesson(next.lesson.id);
                     } else {
-                        goTab('lessons');
+                        goTab('learn');
                     }
                 }
                 return;
@@ -719,15 +705,19 @@ const Home = (function () {
     async function render() {
         const host = document.getElementById('home-root');
         if (!host) return;
+        const myGen = ++_renderGen;
 
         if (typeof Reader !== 'undefined' && typeof Reader.ensureStories === 'function') {
             try { await Reader.ensureStories(); } catch (err) {}
         }
+        if (myGen !== _renderGen) return;
 
         const step = LearnerPath.nextStep();
         const deck = deckStanding();
         const rec = await RecommendationEngine.recommend();
-        _currentPrimaryRec = rec ? rec.primary : null;
+        if (myGen !== _renderGen) return;
+        const primary = (rec && rec.primary) ? rec.primary : { kind: 'continue', step };
+        _currentPrimaryRec = primary;
 
         const progress = (typeof getProgress === 'function') ? getProgress() : {};
         const completedCount = Object.keys(progress).length;
@@ -748,11 +738,11 @@ const Home = (function () {
         } catch (err) {}
 
         host.innerHTML = `
-            ${rec.primary.kind === 'welcome-back' ? welcomeBackCard(rec.primary)
-                : rec.primary.kind === 'unit-nudge' ? practiceNudgeCard(rec.primary)
-                : rec.primary.kind === 'mini-game' ? miniGameCard(rec.primary)
-                : rec.primary.kind === 'elective' ? electiveCard(rec.primary)
-                : continueCard(rec.primary.step)}
+            ${primary.kind === 'welcome-back' ? welcomeBackCard(primary)
+                : primary.kind === 'unit-nudge' ? practiceNudgeCard(primary)
+                : primary.kind === 'mini-game' ? miniGameCard(primary)
+                : primary.kind === 'elective' ? electiveCard(primary)
+                : continueCard(primary.step)}
             ${quickBudgetBar()}
             ${exploreRows(deck)}
             ${todayStrip()}
@@ -762,7 +752,7 @@ const Home = (function () {
             </div>
             ${recStatsPanel()}
         `;
-        RecommendationEngine.noteShown(rec.primary);
+        RecommendationEngine.noteShown(primary);
 
         // The streak, the XP and the three activity marks are written by the
         // XP module, which owns them and keeps them right everywhere.
