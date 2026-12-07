@@ -233,23 +233,32 @@ const DeckLearn = (function () {
         `;
     }
 
+    function _targetLangAttr() {
+        if (typeof Lang === 'undefined') return '';
+        const code = Lang.baseCode ? Lang.baseCode() : (Lang.code ? String(Lang.code() || '').split('-')[0] : '');
+        return code ? ` lang="${_escapeHtml(code)}"` : '';
+    }
+
     function _renderChoice(decoys, stage) {
         const promptText = stage.prompt === 'lemma' ? _withArticle(_current.lemma) : _current.translation;
         const correctAnswer = stage.answer === 'lemma' ? _withArticle(_current.lemma) : _current.translation;
         const options = _shuffled([correctAnswer, ...decoys]);
+        const targetLang = _targetLangAttr();
+        const promptLang = stage.prompt === 'lemma' ? targetLang : '';
+        const optLang = stage.answer === 'lemma' ? targetLang : '';
         _container.innerHTML = `
             <div class="dkl">
                 <div class="dkl-head">
-                    <button class="dk-back" data-learn-exit="1">← Back to deck</button>
+                    <button type="button" class="dk-back" data-learn-exit="1">← Back to deck</button>
                 </div>
                 ${_progressHtml()}
-                <p class="dkl-question">${_escapeHtml(promptText)}</p>
+                <p class="dkl-question"${promptLang}>${_escapeHtml(promptText)}</p>
                 <div class="dkl-options">
-                    ${options.map((opt, i) => `<button class="dkl-option" data-learn-option="${i}">${_escapeHtml(opt)}</button>`).join('')}
+                    ${options.map((opt, i) => `<button type="button" class="dkl-option"${optLang} data-learn-option="${i}">${_escapeHtml(opt)}</button>`).join('')}
                 </div>
                 <p class="dkl-feedback" aria-live="polite"></p>
                 <div class="dkl-actions">
-                    <button class="btn-primary hidden" data-learn-next="1">Next</button>
+                    <button type="button" class="btn-primary hidden" data-learn-next="1">Next</button>
                 </div>
             </div>
         `;
@@ -272,13 +281,14 @@ const DeckLearn = (function () {
     function _renderTyped(stage) {
         const promptText = stage.prompt === 'lemma' ? _withArticle(_current.lemma) : _current.translation;
         const placeholder = `Type it in ${_targetLabel()}`;
+        const promptLang = stage.prompt === 'lemma' ? _targetLangAttr() : '';
         _container.innerHTML = `
             <div class="dkl">
                 <div class="dkl-head">
-                    <button class="dk-back" data-learn-exit="1">← Back to deck</button>
+                    <button type="button" class="dk-back" data-learn-exit="1">← Back to deck</button>
                 </div>
                 ${_progressHtml()}
-                <p class="dkl-question">${_escapeHtml(promptText)}</p>
+                <p class="dkl-question"${promptLang}>${_escapeHtml(promptText)}</p>
                 <div class="lsn-input-with-mic">
                     <input class="dkl-input" type="text" placeholder="${_escapeHtml(placeholder)}"
                         autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
@@ -289,8 +299,8 @@ const DeckLearn = (function () {
                 ${typeof UI !== 'undefined' && UI.diacriticsBarHtml ? UI.diacriticsBarHtml('.dkl-input') : ''}
                 <p class="dkl-feedback" aria-live="polite"></p>
                 <div class="dkl-actions">
-                    <button class="btn-primary" data-learn-check="1">Check</button>
-                    <button class="btn-primary hidden" data-learn-next="1">Next</button>
+                    <button type="button" class="btn-primary" data-learn-check="1">Check</button>
+                    <button type="button" class="btn-primary hidden" data-learn-next="1">Next</button>
                 </div>
             </div>
         `;

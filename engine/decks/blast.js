@@ -1496,9 +1496,27 @@ const DeckBlast = (function () {
 
         _state = 'lobby';
 
+        if (typeof document !== 'undefined' && document.addEventListener) {
+            _onVisibility = () => {
+                if (_state !== 'playing') return;
+                if (document.hidden) {
+                    if (_animId) {
+                        cancelAnimationFrame(_animId);
+                        _animId = null;
+                    }
+                } else if (!_animId) {
+                    _lastFrameTime = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+                    _animId = requestAnimationFrame(_loop);
+                }
+            };
+            document.addEventListener('visibilitychange', _onVisibility);
+        }
+
         _preloadAudio();
         _render();
     }
+
+    let _onVisibility = null;
 
     function stop() {
         if (_animId) {
@@ -1508,6 +1526,10 @@ const DeckBlast = (function () {
         if (_preloadTimer) {
             clearInterval(_preloadTimer);
             _preloadTimer = null;
+        }
+        if (_onVisibility && typeof document !== 'undefined' && document.removeEventListener) {
+            document.removeEventListener('visibilitychange', _onVisibility);
+            _onVisibility = null;
         }
         _state = 'lobby';
         _activeTargets = [];

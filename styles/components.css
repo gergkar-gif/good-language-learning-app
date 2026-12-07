@@ -2903,8 +2903,7 @@
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 3px;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius-sm);
 }
 
 .review-type-input .review-type-check-btn {
@@ -2948,7 +2947,7 @@
   align-items: center;
   gap: 4px;
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -2991,7 +2990,7 @@
   display: inline-flex;
   align-items: center;
   padding: 2px 7px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -4142,7 +4141,7 @@
   background: rgba(16, 42, 71, 0.05);
   border: 1px solid rgba(16, 42, 71, 0.12);
   padding: 6px 14px;
-  border-radius: 16px;
+  border-radius: var(--radius-sm);
   margin: 4px auto 20px;
   display: inline-block;
 }
@@ -4693,7 +4692,7 @@
 
 .dk-num {
   font-variant-numeric: tabular-nums;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   flex: 0 0 auto;
   border: 0;
   padding: 0;

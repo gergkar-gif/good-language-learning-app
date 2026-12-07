@@ -239,6 +239,11 @@ function showTab(tabName, button, options) {
         teardownTab(previousTab.id);
     }
 
+    if (previousTab && previousTab.id === 'review' && tabName !== 'review' &&
+        typeof Decks !== 'undefined' && typeof Decks.stopStudyModes === 'function') {
+        Decks.stopStudyModes();
+    }
+
     document.querySelectorAll('.tab').forEach(tab => tab.classList.add('hidden'));
     const tab = document.getElementById(tabName);
     if (tab) tab.classList.remove('hidden');

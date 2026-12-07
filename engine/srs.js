@@ -1215,13 +1215,13 @@ function renderReviewSessionSummary() {
         ${rankedUp ? (typeof renderRankUpCard === 'function' ? renderRankUpCard(rankAfter) : `<p class="review-summary-milestone">Rank up! You're now Rank ${rankAfter}.</p>`) : ''}
         ${milestones.map(m => `<p class="review-summary-milestone">Milestone: ${escFn(m.label)}</p>`).join('')}
         ${missedCount ? `
-            <button class="dk-secondary" data-action="practice-missed">
+            <button type="button" class="dk-secondary" data-action="practice-missed">
                 Practice ${missedCount} missed ${missedCount === 1 ? 'word' : 'words'}
             </button>
         ` : ''}
         ${reviewScope ? '' : backlogNoteHtml()}
         ${(practiceOffer && !inTimedSession) ? practiceOfferHtml() : ''}
-        ${inTimedSession ? '' : '<button class="dk-secondary" onclick="endReviewSession()">Done</button>'}
+        ${inTimedSession ? '' : '<button type="button" class="dk-secondary" onclick="endReviewSession()">Done</button>'}
     `;
     summaryEl.style.display = 'block';
     wirePracticeOffer(summaryEl);
@@ -1247,7 +1247,7 @@ function renderReviewSessionSummary() {
 // leaves every schedule alone.
 function practiceOfferHtml() {
     const n = practiceOffer.words.length;
-    return `<button class="dk-secondary" data-action="practice-rest">Practice the rest (${n} ${n === 1 ? 'word' : 'words'})</button>
+    return `<button type="button" class="dk-secondary" data-action="practice-rest">Practice the rest (${n} ${n === 1 ? 'word' : 'words'})</button>
         <p class="review-empty-text">Practice doesn't change when words come back.</p>`;
 }
 
@@ -2079,8 +2079,13 @@ if (typeof document !== 'undefined') {
     document.addEventListener('language-changed', () => {
         loadDeck();
         loadKnownWords();
+        sessionRelearningQueue = [];
         currentReviewCard = null;
         typedAnswerCorrect = null;
+        const sessionEl = document.getElementById('review-session');
+        if (sessionEl && !sessionEl.classList.contains('hidden')) {
+            endReviewSession();
+        }
         if (typeof updateReaderWordColors === 'function') {
             updateReaderWordColors();
         }

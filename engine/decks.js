@@ -86,15 +86,31 @@ const Decks = (function () {
             if (limit && limit > 0) limits[deckId || '_all'] = limit;
             else delete limits[deckId || '_all'];
             localStorage.setItem(sessionLimitsKey(), JSON.stringify(limits));
+            if (typeof Sync !== 'undefined' && typeof Sync.scheduleAutoSave === 'function') {
+                Sync.scheduleAutoSave();
+            }
         } catch (error) {}
+    }
+
+    function stopStudyModes() {
+        if (typeof DeckBlast !== 'undefined' && typeof DeckBlast.stop === 'function') DeckBlast.stop();
+        if (typeof DeckMatch !== 'undefined' && typeof DeckMatch.stop === 'function') DeckMatch.stop();
     }
 
     if (typeof document !== 'undefined') {
         document.addEventListener('language-changed', () => {
+            stopStudyModes();
+            closePicker();
             catalogue = null;
             openDeck = null;
             draft = null;
             importDraft = null;
+            studyMode = null;
+            studyWords = null;
+            const reviewTab = document.getElementById('review');
+            if (reviewTab && !reviewTab.classList.contains('hidden')) {
+                render();
+            }
         });
     }
 
@@ -105,18 +121,32 @@ const Decks = (function () {
         loadMyDecks();
         // Needed for withArticle() below — without it, article() finds no
         // gender data and every card silently falls back to the bare lemma.
-        if (typeof Lexicon !== 'undefined') await Lexicon.load();
+        // Guarded so offline My Decks / SRS still open when dictionary isn't cached.
+        if (typeof Lexicon !== 'undefined') {
+            try { await Lexicon.load(); } catch (e) { /* offline fallback */ }
+        }
 
-        if (catalogue) return catalogue;
+        if (catalogue && !catalogue._failed) return catalogue;
+        const course = (typeof Lang !== 'undefined' && typeof Lang.code === 'function') ? Lang.code() : null;
         try {
             const res = await fetch(Lang.content('decks/decks.json'));
-            catalogue = res.ok ? await res.json() : { decks: [] };
+            if (!res.ok) {
+                catalogue = { decks: [], _failed: true };
+                return catalogue;
+            }
+            const data = await res.json();
+            if (course && typeof Lang !== 'undefined' && Lang.code() !== course) {
+                return load();
+            }
+            catalogue = data || { decks: [] };
             catalogue.decks = (catalogue.decks || []).filter(d => !d.hidden);   // hidden tracks (build-manifest.py HIDDEN_TRACKS)
+            return catalogue;
         } catch (error) {
             console.warn('Decks: no deck index for this course.', error);
-            catalogue = { decks: [] };
+            // Mark failed so offline render succeeds with [] while reconnect retries work.
+            catalogue = { decks: [], _failed: true };
+            return catalogue;
         }
-        return catalogue;
     }
 
     function cardFor(lemma) {
@@ -891,9 +921,16 @@ const Decks = (function () {
         const words = importDraft.words || [];
         const matchedCount = words.filter(w => w.inLexicon).length;
         const langName = typeof Lang !== 'undefined' ? Lang.name() : 'Target';
+        const baseLang = (typeof Lang !== 'undefined' && Lang.baseCode)
+            ? Lang.baseCode()
+            : ((typeof Lang !== 'undefined' && Lang.code) ? String(Lang.code() || 'es').split('-')[0] : 'es');
+        const langAttr = baseLang ? ` lang="${esc(baseLang)}"` : '';
+        const samplePlaceholder = baseLang === 'hu'
+            ? 'kutya&#9;dog&#10;macska&#9;cat&#10;ház&#9;house'
+            : 'perro&#9;dog&#10;gato&#9;cat&#10;casa&#9;house';
 
         return `
-            <button class="dk-back" data-import-cancel="1">← My Decks</button>
+            <button type="button" class="dk-back" data-import-cancel="1">← My Decks</button>
             <div class="dk-editor dk-importer">
                 <h3 class="dk-editor-title">Import deck</h3>
                 <p class="dk-scope" style="margin-top: -4px; margin-bottom: 14px;">
@@ -913,7 +950,7 @@ const Decks = (function () {
 
                     <label class="dk-editor-label" for="dk-import-textarea" style="margin-top: 14px;">Or paste card list</label>
                     <textarea id="dk-import-textarea" class="dk-editor-input dk-editor-textarea" style="min-height: 120px; font-family: monospace; font-size: 13px;"
-                        placeholder="perro&#9;dog&#10;gato&#9;cat&#10;casa&#9;house">${esc(importDraft.rawText)}</textarea>
+                        placeholder="${samplePlaceholder}">${esc(importDraft.rawText)}</textarea>
                 </div>
 
                 <div class="dk-import-controls">
@@ -953,7 +990,7 @@ const Decks = (function () {
                                     <tbody>
                                         ${words.slice(0, 50).map(w => `
                                             <tr>
-                                                <td class="dk-import-word"><strong>${esc(w.lemma)}</strong></td>
+                                                <td class="dk-import-word"${langAttr}><strong>${esc(w.lemma)}</strong></td>
                                                 <td class="dk-import-trans">${esc(w.translation)}</td>
                                                 <td class="dk-import-status">
                                                     ${w.inLexicon 
@@ -973,10 +1010,10 @@ const Decks = (function () {
                 </div>
 
                 <div class="dk-actions dk-editor-actions" style="margin-top: 24px;">
-                    <button class="btn-primary" data-import-save="1" ${words.length ? '' : 'disabled'}>
+                    <button type="button" class="btn-primary" data-import-save="1" ${words.length ? '' : 'disabled'}>
                         Import ${words.length ? `${words.length} words to My Decks` : 'Deck'}
                     </button>
-                    <button class="dk-secondary" data-import-cancel="1">Cancel</button>
+                    <button type="button" class="dk-secondary" data-import-cancel="1">Cancel</button>
                 </div>
             </div>
         `;
@@ -1003,6 +1040,11 @@ const Decks = (function () {
             return;
         }
 
+        const baseLang = (typeof Lang !== 'undefined' && Lang.baseCode)
+            ? Lang.baseCode()
+            : ((typeof Lang !== 'undefined' && Lang.code) ? String(Lang.code() || 'es').split('-')[0] : 'es');
+        const langAttr = baseLang ? ` lang="${esc(baseLang)}"` : '';
+
         previewWrap.innerHTML = `
             <div class="dk-import-preview-header">
                 <span class="dk-editor-label" style="margin:0;">Preview (${words.length} ${words.length === 1 ? 'word' : 'words'} detected)</span>
@@ -1022,7 +1064,7 @@ const Decks = (function () {
                     <tbody>
                         ${words.slice(0, 50).map(w => `
                             <tr>
-                                <td class="dk-import-word"><strong>${esc(w.lemma)}</strong></td>
+                                <td class="dk-import-word"${langAttr}><strong>${esc(w.lemma)}</strong></td>
                                 <td class="dk-import-trans">${esc(w.translation)}</td>
                                 <td class="dk-import-status">
                                     ${w.inLexicon 
@@ -1145,8 +1187,14 @@ const Decks = (function () {
         return el;
     }
 
+    let _pickerEscHandler = null;
+
     function closePicker() {
-        const el = document.getElementById('deck-picker');
+        if (_pickerEscHandler && typeof window !== 'undefined' && window.removeEventListener) {
+            window.removeEventListener('keydown', _pickerEscHandler);
+            _pickerEscHandler = null;
+        }
+        const el = typeof document !== 'undefined' ? document.getElementById('deck-picker') : null;
         if (el) el.innerHTML = '';
     }
 
@@ -1161,7 +1209,7 @@ const Decks = (function () {
                     const done = isDone(d);
                     return `
                         <li>
-                            <button class="dk-picker-deck" data-picker-add="${esc(d.id)}" ${done ? 'disabled' : ''}>
+                            <button type="button" class="dk-picker-deck" data-picker-add="${esc(d.id)}" ${done ? 'disabled' : ''}>
                                 <span>${esc(d.name)}</span>
                                 <span class="dk-picker-deck-count">${done ? '✓ added' : d.words.length + ' words'}</span>
                             </button>
@@ -1177,22 +1225,25 @@ const Decks = (function () {
     // decides when a deck row shows as already satisfied; `onPick`/`onCreate`
     // do the actual adding for a chosen (or newly created) deck.
     function openPicker(titleHtml, isDone, onPick, onCreate) {
+        closePicker();
         loadMyDecks();
-        if (typeof Lexicon !== 'undefined') Lexicon.load();
+        if (typeof Lexicon !== 'undefined' && typeof Lexicon.load === 'function') {
+            Promise.resolve(Lexicon.load()).catch(() => {});
+        }
 
         const host = ensurePicker();
         host.innerHTML = `
             <div class="wp-overlay" id="deck-picker-overlay">
-                <div class="wp-sheet dk-picker-sheet">
+                <div class="wp-sheet dk-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="deck-picker-title">
                     <div class="wp-header">
-                        <h2 class="wp-word">${titleHtml}</h2>
-                        <button class="wp-close" data-picker-close="1" aria-label="Close">×</button>
+                        <h2 id="deck-picker-title" class="wp-word">${titleHtml}</h2>
+                        <button type="button" class="wp-close" data-picker-close="1" aria-label="Close">×</button>
                     </div>
                     <div id="deck-picker-list">${pickerListHtml(isDone)}</div>
                     <div class="dk-picker-create">
                         <input id="deck-picker-new-name" class="dk-editor-input" type="text"
-                            placeholder="New deck name" maxlength="60">
-                        <button class="dk-secondary" data-picker-create="1">+ Create &amp; add</button>
+                            placeholder="New deck name" aria-label="New deck name" maxlength="60">
+                        <button type="button" class="dk-secondary" data-picker-create="1">+ Create &amp; add</button>
                     </div>
                 </div>
             </div>
@@ -1217,21 +1268,36 @@ const Decks = (function () {
         const overlay = document.getElementById('deck-picker-overlay');
         if (overlay) overlay.onclick = function (e) { if (e.target === overlay) closePicker(); };
 
+        const createFromInput = () => {
+            const input = document.getElementById('deck-picker-new-name');
+            const name = (input && input.value || '').trim();
+            if (!name) { if (input) input.focus(); return; }
+            myDecks.push({
+                id: genId(), kind: 'custom', name, description: '',
+                created: new Date().toISOString(), words: []
+            });
+            saveMyDecks();
+            onCreate(myDecks[myDecks.length - 1].id);
+            input.value = '';
+            refreshList();
+        };
+
         host.querySelectorAll('[data-picker-create]').forEach(el => {
-            el.onclick = function () {
-                const input = document.getElementById('deck-picker-new-name');
-                const name = (input.value || '').trim();
-                if (!name) { input.focus(); return; }
-                myDecks.push({
-                    id: genId(), kind: 'custom', name, description: '',
-                    created: new Date().toISOString(), words: []
-                });
-                saveMyDecks();
-                onCreate(myDecks[myDecks.length - 1].id);
-                input.value = '';
-                refreshList();
-            };
+            el.onclick = createFromInput;
         });
+        const newNameInput = document.getElementById('deck-picker-new-name');
+        if (newNameInput) {
+            newNameInput.onkeydown = e => {
+                if (e.key === 'Enter') { e.preventDefault(); createFromInput(); }
+            };
+        }
+
+        if (typeof window !== 'undefined' && window.addEventListener) {
+            _pickerEscHandler = e => {
+                if (e.key === 'Escape') closePicker();
+            };
+            window.addEventListener('keydown', _pickerEscHandler);
+        }
 
         wireList();
     }
@@ -1888,12 +1954,14 @@ const Decks = (function () {
         }
 
         if (importDraft) {
+            stopStudyModes();
             host.innerHTML = importHtml();
             wireImport(host);
             return;
         }
 
         if (draft) {
+            stopStudyModes();
             host.innerHTML = editorHtml();
             wireEditor(host);
             return;
@@ -1939,6 +2007,7 @@ const Decks = (function () {
             studyMode = null; // module missing/unknown — fall through to the deck screen rather than a blank one
         }
 
+        stopStudyModes();
         host.innerHTML = deck ? detailHtml(deck) : indexHtml();
 
         // The new-learner introduction: what the deck is, on the first
@@ -2105,7 +2174,7 @@ const Decks = (function () {
         openAddToDeckPicker, openBulkAddPicker, allMyDeckLemmas,
         openImportDeck, parseImportLines,
         prioritizeWords, selectSessionWords, reviewPlan, getStoredSessionLimit, setStoredSessionLimit,
-        recordDeckReview, openDeckById
+        recordDeckReview, openDeckById, stopStudyModes
     };
 })();
 

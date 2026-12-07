@@ -197,26 +197,41 @@ const DeckMatch = (function () {
             ({ id: 't' + w.uid, uid: w.uid, text: w.translation || '—', matched: false }));
     }
 
+    let _sessionGen = 0;
+    let _pausedAt = null;
+    let _pausedTotalMs = 0;
+    let _onVisibility = null;
+
+    function _elapsedMs() {
+        if (_startTime === null) return 0;
+        const now = _pausedAt !== null ? _pausedAt : Date.now();
+        return Math.max(0, now - _startTime - _pausedTotalMs);
+    }
+
     function _startTimerIfNeeded() {
         if (_startTime !== null) return;
         _startTime = Date.now();
+        _pausedAt = null;
+        _pausedTotalMs = 0;
         _elapsedInterval = setInterval(() => {
+            if (_pausedAt !== null) return;
             const el = _container && _container.querySelector('.dkm-timer');
+            const elapsed = _elapsedMs();
             if (_timeLimitSeconds) {
-                const remainingSec = Math.max(0, _timeLimitSeconds - (Date.now() - _startTime) / 1000);
+                const remainingSec = Math.max(0, _timeLimitSeconds - elapsed / 1000);
                 if (el) el.textContent = remainingSec.toFixed(1) + 's';
                 if (remainingSec <= 0) {
                     _finish();
                 }
             } else {
-                if (el) el.textContent = _formatSeconds(Date.now() - _startTime);
+                if (el) el.textContent = _formatSeconds(elapsed);
             }
         }, 100);
     }
 
     function _finish() {
         _finished = true;
-        _finishMs = Date.now() - (_startTime || Date.now());
+        _finishMs = _elapsedMs();
         if (_elapsedInterval) { clearInterval(_elapsedInterval); _elapsedInterval = null; }
 
         // Track remaining unmatched words if session ended before all were matched
@@ -280,6 +295,7 @@ const DeckMatch = (function () {
         // no separate "different column" check needed.
         const isMatch = a.uid === b.uid;
 
+        const gen = _sessionGen;
         if (isMatch) {
             a.matched = true;
             b.matched = true;
@@ -290,6 +306,7 @@ const DeckMatch = (function () {
             _busy = true; // lock input for the whole flash + remove/insert + settle sequence below
             _render();
             setTimeout(() => {
+                if (gen !== _sessionGen) return;
                 // Removing/inserting while still "busy" (not the reverse
                 // — see this file's header comment on why a learner's tap
                 // landing right as the board changes used to go to the
@@ -297,7 +314,10 @@ const DeckMatch = (function () {
                 // painted, and has sat still for its own SETTLE_MS beat,
                 // does input come back.
                 _refill(a.uid);
-                setTimeout(() => { _busy = false; }, SETTLE_MS);
+                setTimeout(() => {
+                    if (gen !== _sessionGen) return;
+                    _busy = false;
+                }, SETTLE_MS);
             }, MATCH_FLASH_MS);
         } else {
             _busy = true;
@@ -306,6 +326,7 @@ const DeckMatch = (function () {
             _feedbackMsg = `✗ "${a.text}" does not match "${b.text}"`;
             _render(); // show both as "wrong" briefly
             setTimeout(() => {
+                if (gen !== _sessionGen) return;
                 _busy = false;
                 _selected = [];
                 _render();
@@ -320,8 +341,13 @@ const DeckMatch = (function () {
         if (tile.matched) classes.push('is-matched');
         else if (isWrong) classes.push('is-wrong');
         else if (isSelected) classes.push('is-selected');
+        const isTarget = tile.id && tile.id.charAt(0) === 'l';
+        const baseLang = (isTarget && typeof Lang !== 'undefined' && (Lang.baseCode || Lang.code))
+            ? (Lang.baseCode ? Lang.baseCode() : String(Lang.code() || '').split('-')[0])
+            : '';
+        const langAttr = baseLang ? ` lang="${_escapeHtml(baseLang)}"` : '';
         return `
-            <button class="${classes.join(' ')}" data-match-tile="${tile.id}" ${tile.matched ? 'disabled' : ''}>
+            <button type="button" class="${classes.join(' ')}" data-match-tile="${tile.id}"${langAttr} ${tile.matched ? 'disabled' : ''}>
                 ${_escapeHtml(tile.text)}
             </button>
         `;
@@ -421,6 +447,7 @@ const DeckMatch = (function () {
      * @param {{ words: {lemma:string, translation:string}[], deckId: string, limit: number, timeLimit: number, exitLabel: string, onExit: function, onComplete: function, srsCredit: boolean|'misses' }} options
      */
     function render(root, options) {
+        stop();
         _container = root;
         _deckId = (options && options.deckId) || 'unknown';
         const rawWords = ((options && options.words) || []).filter(w => w && (w.lemma || w.spanish));
@@ -437,12 +464,31 @@ const DeckMatch = (function () {
         _onComplete = (options && options.onComplete) || null;
         _srsCredit = (options && options.srsCredit === 'misses') ? 'misses' : !!(options && options.srsCredit);
         _credited = true; // nothing from a previous render() to send
+        if (typeof document !== 'undefined' && document.addEventListener) {
+            _onVisibility = () => {
+                if (_finished || _startTime === null) return;
+                if (document.hidden) {
+                    if (_pausedAt === null) _pausedAt = Date.now();
+                } else if (_pausedAt !== null) {
+                    _pausedTotalMs += Math.max(0, Date.now() - _pausedAt);
+                    _pausedAt = null;
+                }
+            };
+            document.addEventListener('visibilitychange', _onVisibility);
+        }
         _startSession();
         _render();
     }
 
     function stop() {
+        _sessionGen++;
         if (_elapsedInterval) { clearInterval(_elapsedInterval); _elapsedInterval = null; }
+        if (_onVisibility && typeof document !== 'undefined' && document.removeEventListener) {
+            document.removeEventListener('visibilitychange', _onVisibility);
+            _onVisibility = null;
+        }
+        _pausedAt = null;
+        _pausedTotalMs = 0;
         _busy = false;
         _finished = false;
     }
