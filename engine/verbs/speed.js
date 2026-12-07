@@ -16,6 +16,11 @@ const VerbsSpeed = (function () {
     // ---- Private state ----
     var _phase          = PHASE.SETTINGS;
     var _timerInterval  = null;
+    var _feedbackTimer  = null;
+    var _sessionGen     = 0;
+    var _pausedAt       = 0;
+    var _visHandler     = null;
+    var _consecutiveErrors = 0;
     var _endTime        = 0;
     var _timeRemaining  = 0;
     var _timerMinutes   = 2;
@@ -41,6 +46,62 @@ const VerbsSpeed = (function () {
     var _busy           = false;   // true while feedback is showing
 
     // ---- Helpers ----
+    function _targetLangCode() {
+        if (typeof Lang !== 'undefined' && Lang.baseCode) return Lang.baseCode();
+        if (typeof Lang !== 'undefined' && Lang.code) return String(Lang.code()).split('-')[0];
+        return 'es';
+    }
+
+    function _clearTimers() {
+        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        if (_feedbackTimer) { clearTimeout(_feedbackTimer); _feedbackTimer = null; }
+    }
+
+    function _startTick() {
+        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _timerInterval = setInterval(function () {
+            if (_phase !== PHASE.PLAYING) {
+                _clearTimers();
+                return;
+            }
+            var remaining = Math.max(0, Math.ceil((_endTime - Date.now()) / 1000));
+            _timeRemaining = remaining;
+            var el = _container ? _container.querySelector('.vspeed-timer-display') : null;
+            if (el) el.textContent = _formatTime(remaining);
+            var total = _timerMinutes * 60;
+            var elapsed = Math.max(0, total - remaining);
+            var pct = Math.min(100, Math.round((elapsed / Math.max(1, total)) * 100));
+            var bar = _container ? _container.querySelector('.driller-progress-bar') : null;
+            if (bar) bar.style.width = pct + '%';
+            if (remaining <= 0) _endSession();
+        }, 250);
+    }
+
+    function _detachVisibility() {
+        if (_visHandler && typeof document !== 'undefined' && document.removeEventListener) {
+            document.removeEventListener('visibilitychange', _visHandler);
+        }
+        _visHandler = null;
+        _pausedAt = 0;
+    }
+
+    function _attachVisibility() {
+        _detachVisibility();
+        if (typeof document === 'undefined' || !document.addEventListener) return;
+        _visHandler = function () {
+            if (_phase !== PHASE.PLAYING) return;
+            if (document.hidden) {
+                if (!_pausedAt) _pausedAt = Date.now();
+                if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+            } else if (_pausedAt) {
+                _endTime += (Date.now() - _pausedAt);
+                _pausedAt = 0;
+                _startTick();
+            }
+        };
+        document.addEventListener('visibilitychange', _visHandler);
+    }
+
     function _getPersonLabel(key) {
         var p = (typeof Lang !== 'undefined' && Lang.paradigm) ? Lang.paradigm() : null;
         if (p && p.persons && p.persons[key]) return p.persons[key].label;
@@ -61,7 +122,7 @@ const VerbsSpeed = (function () {
     // _normalise for why (a conjugated form's accent can be the only thing
     // distinguishing it from another person or tense).
     function _normalise(text) {
-        return String(text || '').toLowerCase().trim().normalize('NFC');
+        return String(text || '').toLowerCase().trim().replace(/\s+/g, ' ').normalize('NFC');
     }
 
     function _matchesAnswer(userVal, correctAnswer) {
@@ -117,7 +178,7 @@ const VerbsSpeed = (function () {
             +     '<label for="vspeed-timer">Timer</label>'
             +     '<select id="vspeed-timer" class="vb-select">' + options + '</select>'
             +   '</div>'
-            +   '<button class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>'
+            +   '<button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>'
             + '</div>';
 
         root.querySelector('#vspeed-timer').addEventListener('change', function (e) {
@@ -132,11 +193,15 @@ const VerbsSpeed = (function () {
     //  PHASE — PLAYING
     // ================================================================
     function _startSession() {
+        _clearTimers();
+        _detachVisibility();
+        _sessionGen++;
+        _consecutiveErrors = 0;
         VerbsStats.init();
         _score = 0;
         _missedConjugations = [];
         _conjOutcomes = {};
-        _verbIndex = Math.floor(Math.random() * _verbList.length);
+        _verbIndex = _verbList.length ? Math.floor(Math.random() * _verbList.length) : 0;
         _timeRemaining = _timerMinutes * 60;
         _endTime = Date.now() + _timeRemaining * 1000;
         _busy = false;
@@ -145,19 +210,9 @@ const VerbsSpeed = (function () {
         // Swap the settings view for the playing view (HUD + question area)
         _renderPlaying(_container);
 
-        // Start ticking
-        _timerInterval = setInterval(function () {
-            var remaining = Math.max(0, Math.ceil((_endTime - Date.now()) / 1000));
-            _timeRemaining = remaining;
-            var el = _container.querySelector('.vspeed-timer-display');
-            if (el) el.textContent = _formatTime(remaining);
-            var total = _timerMinutes * 60;
-            var elapsed = Math.max(0, total - remaining);
-            var pct = Math.min(100, Math.round((elapsed / Math.max(1, total)) * 100));
-            var bar = _container.querySelector('.driller-progress-bar');
-            if (bar) bar.style.width = pct + '%';
-            if (remaining <= 0) _endSession();
-        }, 250);
+        // Start ticking & pause cleanly if backgrounded
+        _startTick();
+        _attachVisibility();
 
         _showNextQuestion();
     }
@@ -181,13 +236,33 @@ const VerbsSpeed = (function () {
         }
 
         // Try verbs until we find one that has the required conjugation
+        var gen = _sessionGen;
         var attempts = 0;
         var maxAttempts = _verbList.length;
 
+        function _showLoadFailure() {
+            _clearTimers();
+            _detachVisibility();
+            _phase = PHASE.SETTINGS;
+            var qArea = _container ? _container.querySelector('.vspeed-question') : null;
+            if (!qArea) return;
+            qArea.innerHTML = ''
+                + '<p class="vtable-empty">Could not load verb data. Check your connection and try again.</p>'
+                + '<div class="vtable-actions vtable-retry-actions">'
+                +   '<button type="button" class="vbtn vbtn-primary" data-action="retry-speed">Retry</button>'
+                +   '<button type="button" class="vbtn vbtn-secondary" data-action="back-settings">Settings</button>'
+                + '</div>';
+            var retryBtn = qArea.querySelector('[data-action="retry-speed"]');
+            if (retryBtn) retryBtn.addEventListener('click', function () { _startSession(); });
+            var backBtn = qArea.querySelector('[data-action="back-settings"]');
+            if (backBtn) backBtn.addEventListener('click', function () { _renderSettings(_container); });
+        }
+
         function tryLoad() {
-            if (attempts >= maxAttempts || _phase !== PHASE.PLAYING) {
-                _container.querySelector('.vspeed-question').innerHTML =
-                    '<p class="vtable-empty">No questions available for this combination.</p>';
+            if (gen !== _sessionGen || _phase !== PHASE.PLAYING) return;
+            if (attempts >= maxAttempts) {
+                var qArea = _container ? _container.querySelector('.vspeed-question') : null;
+                if (qArea) qArea.innerHTML = '<p class="vtable-empty">No questions available for this combination.</p>';
                 return;
             }
             attempts++;
@@ -196,7 +271,8 @@ const VerbsSpeed = (function () {
             _verbIndex = (_verbIndex + 1) % _verbList.length;
 
             Content.verb(verbName).then(function (verb) {
-                if (_phase !== PHASE.PLAYING) return;
+                if (gen !== _sessionGen || _phase !== PHASE.PLAYING) return;
+                _consecutiveErrors = 0;
 
                 var tenseData = _getTenseData(verb, tensePath);
                 if (!tenseData) {
@@ -224,6 +300,12 @@ const VerbsSpeed = (function () {
 
                 _renderQuestion(verb.infinitivo.toUpperCase(), tenseLabel, _currentPersonLabel, _currentMeaning);
             }).catch(function () {
+                if (gen !== _sessionGen || _phase !== PHASE.PLAYING) return;
+                _consecutiveErrors++;
+                if (_consecutiveErrors >= 3 || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+                    _showLoadFailure();
+                    return;
+                }
                 tryLoad();
             });
         }
@@ -244,16 +326,18 @@ const VerbsSpeed = (function () {
             ? '<div class="vspeed-meaning">' + _escapeHtml(meaning) + '</div>'
             : '';
 
+        var langCode = _targetLangCode();
         questionArea.innerHTML = ''
-            + '<div class="vspeed-verb">' + _escapeHtml(verbDisplay) + '</div>'
+            + '<div class="vspeed-verb" lang="' + langCode + '">' + _escapeHtml(verbDisplay) + '</div>'
             + meaningHtml
             + tenseHtml
-            + '<div class="vspeed-person">' + _escapeHtml(personLabel) + '</div>'
+            + '<div class="vspeed-person" lang="' + langCode + '">' + _escapeHtml(personLabel) + '</div>'
             + '<div class="vspeed-input-row">'
             +   '<input id="vspeed-answer" class="vtable-input" type="text"'
             +     ' autocomplete="off" autocapitalize="off" spellcheck="false"'
+            +     ' lang="' + langCode + '"'
             +     ' aria-label="Conjugation input">'
-            +   '<button class="vbtn vbtn-primary" data-action="submit">Submit</button>'
+            +   '<button type="button" class="vbtn vbtn-primary" data-action="submit">Submit</button>'
             + '</div>'
             + (typeof UI !== 'undefined' && UI.diacriticsBarHtml ? UI.diacriticsBarHtml('#vspeed-answer') : '')
             + '<div class="vspeed-feedback" aria-live="polite"></div>';
@@ -318,9 +402,12 @@ const VerbsSpeed = (function () {
         var submitBtn = _container.querySelector('[data-action="submit"]');
         if (submitBtn) submitBtn.disabled = true;
 
+        var gen = _sessionGen;
         var delay = isCorrect ? FEEDBACK_MS : Math.max(FEEDBACK_MS, 1200);
-        setTimeout(function () {
-            if (_phase !== PHASE.PLAYING) return;
+        if (_feedbackTimer) { clearTimeout(_feedbackTimer); _feedbackTimer = null; }
+        _feedbackTimer = setTimeout(function () {
+            _feedbackTimer = null;
+            if (gen !== _sessionGen || _phase !== PHASE.PLAYING) return;
             _busy = false;
             _showNextQuestion();
         }, delay);
@@ -350,7 +437,8 @@ const VerbsSpeed = (function () {
 
     function _endSession() {
         _phase = PHASE.RESULTS;
-        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _clearTimers();
+        _detachVisibility();
         _creditConjugations();
 
         // Read the previous best before record() folds this session in, so
@@ -426,12 +514,13 @@ const VerbsSpeed = (function () {
                 +   '<h4 class="gd-missed-title">Review Missed Conjugations</h4>'
                 +   '<div class="gd-missed-list">'
                 +   _missedConjugations.map(function (item) {
+                        var langCode = _targetLangCode();
                         var qText = item.verb + ' (' + item.tense + ' \u2014 ' + item.person + ')' + (item.meaning ? ' \u2014 ' + item.meaning : '');
                         return '<div class="gd-missed-card">'
                             +   '<div class="gd-missed-q">' + _escapeHtml(qText) + '</div>'
                             +   '<div class="gd-missed-answers">'
-                            +     (item.user ? '<div class="gd-missed-user"><span class="gd-badge-wrong">Your answer:</span> ' + _escapeHtml(item.user) + '</div>' : '')
-                            +     '<div class="gd-missed-correct"><span class="gd-badge-correct">Correct:</span> <strong>' + _escapeHtml(item.correct) + '</strong></div>'
+                            +     (item.user ? '<div class="gd-missed-user"><span class="gd-badge-wrong">Your answer:</span> <span lang="' + langCode + '">' + _escapeHtml(item.user) + '</span></div>' : '')
+                            +     '<div class="gd-missed-correct"><span class="gd-badge-correct">Correct:</span> <strong lang="' + langCode + '">' + _escapeHtml(item.correct) + '</strong></div>'
                             +   '</div>'
                             + '</div>';
                     }).join('')
@@ -439,9 +528,9 @@ const VerbsSpeed = (function () {
                 + '</div>'
                ) : '')
             +   '<div class="vspeed-results-actions">'
-            +     '<button class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>'
-            +     '<button class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>'
-            +     '<button class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>'
+            +     '<button type="button" class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>'
+            +     '<button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>'
+            +     '<button type="button" class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>'
             +   '</div>'
             + '</div>';
 
@@ -450,7 +539,7 @@ const VerbsSpeed = (function () {
         });
         area.querySelector('[data-action="change-settings"]').addEventListener('click', function () {
             _phase = PHASE.SETTINGS;
-            render(_container);
+            _renderSettings(_container);
         });
         var exitBtn = area.querySelector('[data-action="exit-workshop"]');
         if (exitBtn) {
@@ -491,14 +580,18 @@ const VerbsSpeed = (function () {
      */
     function render(root, options) {
         _container    = root;
-        _tense        = (options && options.tense) || 'indicativo.presente';
-        _tenseLabel   = (options && options.tenseLabel) || '';
-        _tenseOptions = (options && options.tenseOptions) || [];
-        _persons      = (options && options.persons) || [];
-        _verbList     = (options && options.verbList) || [];
-
-        if (options && options.duration) {
-            _timerMinutes = Math.max(1, Math.round(options.duration / 60));
+        if (options) {
+            if (options.tense) _tense = options.tense;
+            else if (!_tense) _tense = 'indicativo.presente';
+            if (typeof options.tenseLabel === 'string') _tenseLabel = options.tenseLabel;
+            if (Array.isArray(options.tenseOptions)) _tenseOptions = options.tenseOptions;
+            if (Array.isArray(options.persons)) _persons = options.persons;
+            if (Array.isArray(options.verbList)) _verbList = options.verbList;
+            if (options.duration) {
+                _timerMinutes = Math.max(1, Math.round(options.duration / 60));
+            }
+        } else if (!_tense) {
+            _tense = 'indicativo.presente';
         }
 
         if (_phase === PHASE.SETTINGS && options && options.autoStart) {
@@ -515,10 +608,13 @@ const VerbsSpeed = (function () {
 
     /** Stop any running timer and go back to settings. */
     function reset() {
-        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _sessionGen++;
+        _clearTimers();
+        _detachVisibility();
         _creditConjugations(); // leaving mid-run still counts what was answered
         _phase = PHASE.SETTINGS;
         _score = 0;
+        _busy = false;
     }
 
     return { render: render, reset: reset };

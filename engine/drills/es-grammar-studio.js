@@ -887,7 +887,7 @@ const EsGrammarStudio = (function () {
         },
         {
             sentence: "Creo firmemente que nosotros ___ suficiente tiempo para terminar.",
-            options: ["tenemos", "tengamos", "tuviéramos", "tengáis"],
+            options: ["tenemos", "tengamos", "tuviéramos", "tendremos"],
             answer: "tenemos",
             translation: "I firmly believe that we have enough time to finish.",
             rule: "Affirmative belief ('creo que') expresses conviction and requires the indicative ('tenemos')."
@@ -1097,6 +1097,7 @@ const EsGrammarStudio = (function () {
     let _idx = 0;
     let _score = 0;
     let _mistakes = [];
+    let _answered = false;
     let _state = 'settings'; // 'settings' | 'quiz' | 'summary'
     let _keyHandlerAttached = false;
 
@@ -1132,6 +1133,7 @@ const EsGrammarStudio = (function () {
         _idx = 0;
         _score = 0;
         _mistakes = [];
+        _answered = false;
     }
 
     function _startSession(count) {
@@ -1142,20 +1144,32 @@ const EsGrammarStudio = (function () {
         _idx = 0;
         _score = 0;
         _mistakes = [];
+        _answered = false;
         _state = 'quiz';
         _render();
     }
 
     function _onAnswer(selected) {
+        if (_answered || _state !== 'quiz' || !_container) return;
         const item = _queue[_idx];
+        if (!item) return;
+        _answered = true;
+
         const isCorrect = (selected.trim() === item.answer.trim());
         if (isCorrect) {
             _score++;
+            const scoreEl = _container.querySelector('.egs-hud-points');
+            if (scoreEl) scoreEl.textContent = `Score: ${_score}`;
         } else {
             _mistakes.push({ item, userAns: selected });
         }
 
-        const feedbackEl = document.getElementById('es-quiz-feedback');
+        const bar = _container.querySelector('.driller-progress-bar');
+        if (bar) {
+            bar.style.width = `${Math.round(((_idx + 1) / Math.max(1, _queue.length)) * 100)}%`;
+        }
+
+        const feedbackEl = _container.querySelector('#es-quiz-feedback');
         if (!feedbackEl) return;
 
         const completedSentence = item.sentence.replace('___', item.answer);
@@ -1164,24 +1178,24 @@ const EsGrammarStudio = (function () {
             : (typeof Speech !== 'undefined' && Speech.button ? Speech.button(completedSentence) : '');
 
         feedbackEl.innerHTML = `
-            <div class="gd-feedback ${isCorrect ? 'gd-feedback-correct' : 'gd-feedback-wrong'}" style="margin-top: 18px; padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid ${isCorrect ? 'var(--success)' : 'var(--danger)'}; background: ${isCorrect ? 'var(--success-bg, rgba(47,122,77,0.08))' : 'var(--danger-bg, rgba(178,58,34,0.08))'};">
-                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;">
-                    <span style="font-weight: 600; font-size: 15px; color: ${isCorrect ? 'var(--success)' : 'var(--danger)'};">
+            <div class="gd-feedback egs-feedback ${isCorrect ? 'gd-feedback-correct egs-feedback--correct' : 'gd-feedback-wrong egs-feedback--wrong'}">
+                <div class="egs-feedback-head">
+                    <span class="egs-feedback-status ${isCorrect ? 'egs-feedback-status--correct' : 'egs-feedback-status--wrong'}">
                         ${isCorrect ? '✓ Correct' : '✗ Not quite'}
                     </span>
                     ${audioBtn}
                 </div>
-                <div style="font-size: 14px; line-height: 1.45; color: var(--text); margin-bottom: 6px;">
+                <div class="egs-feedback-rule">
                     <strong>Rule:</strong> ${_esc(item.rule)}
                 </div>
-                <div style="font-size: 13.5px; font-style: italic; color: var(--muted); margin-bottom: 14px;">
+                <div class="egs-feedback-trans">
                     ${_esc(item.translation)}
                 </div>
-                <button type="button" class="vbtn vbtn-primary" id="es-next-btn" style="min-width: 140px;">Continue</button>
+                <button type="button" class="vbtn vbtn-primary egs-next-btn" id="es-next-btn">Continue</button>
             </div>
         `;
 
-        document.querySelectorAll('.gd-option').forEach(btn => {
+        _container.querySelectorAll('.gd-option').forEach(btn => {
             btn.disabled = true;
             if (btn.dataset.opt === item.answer) {
                 btn.classList.add('correct');
@@ -1190,10 +1204,11 @@ const EsGrammarStudio = (function () {
             }
         });
 
-        const nextBtn = document.getElementById('es-next-btn');
+        const nextBtn = _container.querySelector('#es-next-btn');
         if (nextBtn) {
             nextBtn.focus();
             nextBtn.addEventListener('click', () => {
+                _answered = false;
                 _idx++;
                 if (_idx >= _queue.length) {
                     if (typeof DrillHistory !== 'undefined' && DrillHistory.record) {
@@ -1214,13 +1229,12 @@ const EsGrammarStudio = (function () {
 
     function _renderSettings() {
         const tabMeta = TABS.find(t => t.id === _activeTab) || TABS[0];
-        const pool = _poolFor(_activeTab);
         const drillInfoBtn = (typeof DrillInfo !== 'undefined') ? DrillInfo.buttonHtml('es-grammar-studio') : '';
 
         return `
             <div class="gd-settings">
-                <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px;">
-                    <h2 class="gd-title" style="margin-bottom: 0;">Spanish Grammar Studio</h2>
+                <div class="egs-header">
+                    <h2 class="gd-title egs-title">Spanish Grammar Studio</h2>
                     ${drillInfoBtn}
                 </div>
 
@@ -1232,20 +1246,20 @@ const EsGrammarStudio = (function () {
                     `).join('')}
                 </div>
 
-                <p class="gd-hint" style="margin-bottom: 22px;">${_esc(tabMeta.desc)}</p>
+                <p class="gd-hint egs-hint">${_esc(tabMeta.desc)}</p>
 
                 <div class="gd-setting">
                     <label>Number of questions</label>
                     <div class="gd-count-chips">
                         ${[5, 10, 20, 30].map(n => `
-                            <button type="button" class="gd-chip ${_questionCount === n ? 'active' : ''}" data-count="${n}">
+                            <button type="button" class="gd-chip ${_questionCount === n ? 'active' : ''}" data-count="${n}" aria-pressed="${_questionCount === n}">
                                 ${n === 30 ? 'All (30)' : n}
                             </button>
                         `).join('')}
                     </div>
                 </div>
 
-                <button type="button" class="vbtn vbtn-primary vbtn-block" id="es-start-btn" style="margin-top: 24px;">Start Practice</button>
+                <button type="button" class="vbtn vbtn-primary vbtn-block egs-start-btn" id="es-start-btn">Start Practice</button>
             </div>
         `;
     }
@@ -1255,7 +1269,7 @@ const EsGrammarStudio = (function () {
         const tabMeta = TABS.find(t => t.id === _activeTab) || TABS[0];
         const options = _shuffle(item.options);
         const progressPct = Math.round(((_idx) / Math.max(1, _queue.length)) * 100);
-        const promptSentence = item.sentence.replace('___', '<span class="gd-blank" style="display: inline-block; min-width: 48px; border-bottom: 2px solid var(--primary); color: var(--primary); font-weight: 600; text-align: center; padding: 0 4px;">_____</span>');
+        const promptSentence = item.sentence.split('___').map(_esc).join('<span class="gd-blank egs-blank">_____</span>');
 
         return `
             <div class="driller-progress-track" aria-hidden="true">
@@ -1263,15 +1277,15 @@ const EsGrammarStudio = (function () {
             </div>
             <div class="gd-hud">
                 <span class="gd-hud-score">Question ${_idx + 1} of ${_queue.length}</span>
-                <button class="gd-change-skill" id="es-exit-btn">← Exit</button>
+                <button type="button" class="gd-change-skill" id="es-exit-btn">← Exit</button>
             </div>
             <div class="gd-hud-subline">
                 <span class="gd-hud-skill-tag">${_esc(tabMeta.label)}</span>
-                <span style="font-size: 13px; font-weight: 500; color: var(--secondary); font-variant-numeric: tabular-nums;">Score: ${_score}</span>
+                <span class="egs-hud-points">Score: ${_score}</span>
             </div>
 
-            <div class="gd-exercise" style="max-width: 540px; margin: 0 auto; padding: 0 16px;">
-                <p class="gd-question" style="font-family: var(--font-display, Georgia, serif); font-size: 1.25rem; line-height: 1.5; color: var(--text); margin: 18px 0 22px;">
+            <div class="gd-exercise egs-exercise">
+                <p class="gd-question egs-question" lang="es">
                     ${promptSentence}
                 </p>
 
@@ -1279,48 +1293,50 @@ const EsGrammarStudio = (function () {
                     ${options.map((opt, i) => `
                         <button type="button" class="gd-option" data-opt="${_esc(opt)}">
                             <span class="lsn-key-hint">${i + 1}</span>
-                            <span>${_esc(opt)}</span>
+                            <span lang="es">${_esc(opt)}</span>
                         </button>
                     `).join('')}
                 </div>
 
-                <div id="es-quiz-feedback"></div>
+                <div id="es-quiz-feedback" role="status" aria-live="polite"></div>
             </div>
         `;
     }
 
     function _renderSummary() {
         const total = _queue.length;
-        const pct = Math.round((_score / total) * 100);
+        const pct = Math.round((_score / Math.max(1, total)) * 100);
+        const pctTone = pct >= 80 ? 'egs-summary-pct--high' : (pct >= 50 ? 'egs-summary-pct--mid' : 'egs-summary-pct--low');
 
         return `
             <div class="gd-settings">
-                <div class="gd-clean-state" style="padding: 36px 24px; text-align: center;">
-                    <h3 class="gd-clean-title" style="font-size: 1.4rem; margin-bottom: 8px;">Practice Complete</h3>
-                    <div style="font-size: 2.4rem; font-family: var(--font-display, Georgia, serif); font-weight: 600; color: ${pct >= 80 ? 'var(--success)' : (pct >= 50 ? 'var(--ochre, #855A08)' : 'var(--danger)')}; margin: 12px 0;">
+                <div class="gd-clean-state egs-summary">
+                    <h3 class="gd-clean-title egs-summary-title">Practice Complete</h3>
+                    <div class="egs-summary-pct ${pctTone}">
                         ${pct}%
                     </div>
-                    <p class="gd-clean-desc" style="margin-bottom: 24px;">You answered ${_score} of ${total} questions correctly.</p>
+                    <p class="gd-clean-desc egs-summary-desc">You answered ${_score} of ${total} questions correctly.</p>
 
                     ${_mistakes.length > 0 ? `
-                        <div style="text-align: left; margin: 24px 0 20px; border-top: 1px solid var(--border); padding-top: 18px;">
-                            <h4 style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 12px;">Points to review</h4>
-                            <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <div class="egs-review-section">
+                            <h4 class="egs-review-heading">Points to review</h4>
+                            <div class="egs-review-list">
                                 ${_mistakes.map(m => `
-                                    <div style="padding: 12px 14px; background: var(--wash, rgba(16,42,71,0.03)); border-left: 3px solid var(--danger); border-radius: var(--radius-sm);">
-                                        <div style="font-weight: 500; font-size: 14.5px; color: var(--text); margin-bottom: 4px;">${_esc(m.item.sentence.replace('___', m.item.answer))}</div>
-                                        <div style="font-size: 13px; color: var(--muted);">${_esc(m.item.rule)}</div>
+                                    <div class="egs-review-card">
+                                        <div class="egs-review-sentence" lang="es">${_esc(m.item.sentence.replace('___', m.item.answer))}</div>
+                                        <div class="egs-review-rule">${_esc(m.item.rule)}</div>
                                     </div>
                                 `).join('')}
                             </div>
                         </div>
                     ` : `
-                        <p style="font-weight: 600; color: var(--success); margin-bottom: 20px;">Outstanding! No mistakes made.</p>
+                        <p class="egs-perfect-msg">Outstanding! No mistakes made.</p>
                     `}
 
-                    <div class="gd-clean-actions" style="margin-top: 24px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-                        <button type="button" class="vbtn vbtn-primary" id="es-restart-btn">Practise Again</button>
+                    <div class="gd-clean-actions egs-summary-actions">
+                        <button type="button" class="vbtn vbtn-primary" id="es-restart-btn">Practice Again</button>
                         <button type="button" class="vbtn vbtn-secondary" id="es-choose-tab-btn">Change Topic</button>
+                        <button type="button" class="vbtn vbtn-secondary" id="es-back-workshop-btn">Back to Workshop</button>
                     </div>
                 </div>
             </div>
@@ -1329,9 +1345,16 @@ const EsGrammarStudio = (function () {
 
     function _handleGlobalKey(e) {
         if (!_container || _state !== 'quiz') return;
+        const drillsTab = typeof document !== 'undefined' && document.getElementById ? document.getElementById('drills') : null;
+        if (drillsTab && drillsTab.classList && drillsTab.classList.contains('hidden')) return;
+        if (typeof document !== 'undefined' && document.querySelector) {
+            if (document.querySelector('.wp-overlay, #br-overlay:not(.hidden)')) return;
+        }
+        const tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
 
         // If feedback Continue button is active, Enter or Space advances
-        const nextBtn = document.getElementById('es-next-btn');
+        const nextBtn = _container.querySelector('#es-next-btn');
         if (nextBtn) {
             if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
@@ -1375,7 +1398,11 @@ const EsGrammarStudio = (function () {
             _container.querySelectorAll('.gd-chip').forEach(btn => {
                 btn.addEventListener('click', () => {
                     _questionCount = parseInt(btn.dataset.count, 10);
-                    _container.querySelectorAll('.gd-chip').forEach(b => b.classList.toggle('active', b === btn));
+                    _container.querySelectorAll('.gd-chip').forEach(b => {
+                        const isActive = b === btn;
+                        b.classList.toggle('active', isActive);
+                        b.setAttribute('aria-pressed', String(isActive));
+                    });
                 });
             });
 
@@ -1418,6 +1445,13 @@ const EsGrammarStudio = (function () {
                 chooseTabBtn.addEventListener('click', () => {
                     _state = 'settings';
                     _render();
+                });
+            }
+
+            const backWorkshopBtn = _container.querySelector('#es-back-workshop-btn');
+            if (backWorkshopBtn) {
+                backWorkshopBtn.addEventListener('click', () => {
+                    if (typeof Workshop !== 'undefined' && Workshop.close) Workshop.close();
                 });
             }
         }

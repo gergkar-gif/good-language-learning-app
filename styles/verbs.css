@@ -168,36 +168,58 @@
 }
 }
 
-[data-theme="dark"] .vbtn-primary,
-:root:not([data-theme="light"]) .vbtn-primary {
+[data-theme="dark"] .vbtn-primary {
     background: var(--primary);
     color: var(--bg);
     border-color: var(--primary);
 }
 
 @media (hover: hover) {
-  [data-theme="dark"] .vbtn-primary:hover,
-  :root:not([data-theme="light"]) .vbtn-primary:hover {
+  [data-theme="dark"] .vbtn-primary:hover {
     background: #E5DFD4;
     border-color: #E5DFD4;
     color: var(--bg);
-}
+  }
 }
 
-[data-theme="dark"] .vbtn-secondary,
-:root:not([data-theme="light"]) .vbtn-secondary {
+[data-theme="dark"] .vbtn-secondary {
     background: rgba(245, 241, 232, 0.05);
     color: var(--text);
     border-color: var(--border);
 }
 
 @media (hover: hover) {
-  [data-theme="dark"] .vbtn-secondary:hover,
+  [data-theme="dark"] .vbtn-secondary:hover {
+    background: rgba(245, 241, 232, 0.12);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .vbtn-primary {
+    background: var(--primary);
+    color: var(--bg);
+    border-color: var(--primary);
+  }
+  :root:not([data-theme="light"]) .vbtn-secondary {
+    background: rgba(245, 241, 232, 0.05);
+    color: var(--text);
+    border-color: var(--border);
+  }
+}
+
+@media (prefers-color-scheme: dark) and (hover: hover) {
+  :root:not([data-theme="light"]) .vbtn-primary:hover {
+    background: #E5DFD4;
+    border-color: #E5DFD4;
+    color: var(--bg);
+  }
   :root:not([data-theme="light"]) .vbtn-secondary:hover {
     background: rgba(245, 241, 232, 0.12);
     border-color: var(--primary);
     color: var(--primary);
-}
+  }
 }
 
 .vbtn-block {
@@ -260,8 +282,20 @@
 
 .vtable-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: 8px 12px;
+}
+
+.vtable-row-audio {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.vtable-retry-actions {
+    margin-top: 16px;
+    justify-content: center;
 }
 
 .vtable-label {
@@ -274,6 +308,7 @@
 
 .vtable-input {
     flex: 1;
+    min-width: 140px;
     padding: 12px 4px;
     font-size: 1rem;
     border: none;
@@ -311,10 +346,10 @@
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--success);
-    background: var(--success-bg, rgba(47, 122, 77, 0.08));
+    background: var(--success-bg, var(--wash));
     padding: 2px 8px;
-    border-radius: var(--radius-sm, 3px);
-    white-space: nowrap;
+    border-radius: var(--radius-sm);
+    max-width: 100%;
     margin-left: 4px;
 }
 

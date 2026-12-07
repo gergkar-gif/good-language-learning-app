@@ -6944,4 +6944,171 @@ body:has(.dkb-game) .content, body:has(.dkb-lobby) .content, body:has(.dkb-done)
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* ============================================
+   SPANISH GRAMMAR STUDIO (.egs-*)
+   ============================================ */
+.egs-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.egs-title {
+  margin-bottom: 0;
+}
+.egs-hint {
+  margin-bottom: 22px;
+}
+.egs-start-btn {
+  margin-top: 24px;
+}
+.egs-hud-points {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+.egs-exercise {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.egs-question {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 18px 0 22px;
+}
+.egs-blank {
+  display: inline-block;
+  min-width: 48px;
+  border-bottom: 2px solid var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+  text-align: center;
+  padding: 0 4px;
+}
+.egs-feedback {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--wash);
+}
+.egs-feedback--correct {
+  border-color: var(--success);
+  background: var(--success-bg, var(--wash));
+}
+.egs-feedback--wrong {
+  border-color: var(--danger);
+  background: var(--danger-bg, var(--wash));
+}
+.egs-feedback-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.egs-feedback-status {
+  font-weight: 600;
+  font-size: 15px;
+}
+.egs-feedback-status--correct {
+  color: var(--success);
+}
+.egs-feedback-status--wrong {
+  color: var(--danger);
+}
+.egs-feedback-rule {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.egs-feedback-trans {
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.egs-next-btn {
+  min-width: 140px;
+}
+.egs-summary {
+  padding: 36px 24px;
+  text-align: center;
+}
+.egs-summary-title {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+.egs-summary-pct {
+  font-size: 2.4rem;
+  font-family: var(--font-display, Georgia, serif);
+  font-weight: 600;
+  margin: 12px 0;
+}
+.egs-summary-pct--high {
+  color: var(--success);
+}
+.egs-summary-pct--mid {
+  color: var(--ochre, var(--accent-dark));
+}
+.egs-summary-pct--low {
+  color: var(--danger);
+}
+.egs-summary-desc {
+  margin-bottom: 24px;
+}
+.egs-review-section {
+  text-align: left;
+  margin: 24px 0 20px;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+.egs-review-heading {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.egs-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.egs-review-card {
+  padding: 12px 14px;
+  background: var(--wash);
+  border-left: 3px solid var(--danger);
+  border-radius: var(--radius-sm);
+}
+.egs-review-sentence {
+  font-weight: 500;
+  font-size: 14.5px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.egs-review-rule {
+  font-size: 13px;
+  color: var(--muted);
+}
+.egs-perfect-msg {
+  font-weight: 600;
+  color: var(--success);
+  margin-bottom: 20px;
+}
+.egs-summary-actions {
+  margin-top: 24px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+
 

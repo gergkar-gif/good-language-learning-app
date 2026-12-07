@@ -60,6 +60,9 @@ const VerbsLeaderboard = (function () {
 
         try {
             localStorage.setItem(storageKey(), JSON.stringify(list));
+            if (typeof Sync !== 'undefined' && typeof Sync.scheduleAutoSave === 'function') {
+                Sync.scheduleAutoSave();
+            }
         } catch (error) {
             // Private browsing with storage disabled: the session's own
             // results screen still shows fine, it just won't be remembered.

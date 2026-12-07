@@ -26,6 +26,8 @@ const Verbs = (function () {
 
     // ---- Module state (single owner) ----
     var _activeRenderOptions = null;
+    var _loadError = false;
+    var _loadGen = 0;
     var _state = {
         mode:            'table',
         tense:           'indicativo.presente',
@@ -108,11 +110,17 @@ const Verbs = (function () {
 
     // ---- Verb loading ----
     function _loadVerb(name) {
+        var gen = ++_loadGen;
+        var lang = (typeof Lang !== 'undefined') ? Lang.code() : 'es';
         return Content.verb(name).then(function (data) {
+            if (gen !== _loadGen || (typeof Lang !== 'undefined' && Lang.code() !== lang)) return null;
+            _loadError = false;
             _state.currentVerb = data;
             return data;
         }).catch(function (err) {
+            if (gen !== _loadGen) return null;
             console.error('Failed to load verb:', name, err);
+            _loadError = true;
             _state.currentVerb = null;
             return null;
         });
@@ -149,10 +157,10 @@ const Verbs = (function () {
 
             // Mode switcher
             +   '<div class="vb-mode-switcher" role="tablist">'
-            +     '<button class="vb-mode-btn' + (_state.mode === 'table' ? ' active' : '') + '"'
+            +     '<button type="button" class="vb-mode-btn' + (_state.mode === 'table' ? ' active' : '') + '"'
             +       ' data-action="switch-mode" data-mode="table" role="tab"'
             +       ' aria-selected="' + (_state.mode === 'table') + '">Table</button>'
-            +     '<button class="vb-mode-btn' + (_state.mode === 'speed' ? ' active' : '') + '"'
+            +     '<button type="button" class="vb-mode-btn' + (_state.mode === 'speed' ? ' active' : '') + '"'
             +       ' data-action="switch-mode" data-mode="speed" role="tab"'
             +       ' aria-selected="' + (_state.mode === 'speed') + '">Speed</button>'
             +   '</div>'
@@ -165,7 +173,7 @@ const Verbs = (function () {
             +     '</div>'
             +     '<div class="vb-setting vb-setting-row"' + (_stateHasVosotros() ? '' : ' style="display:none;"') + '>'
             +       '<label id="vb-vosotros-label">Include vosotros</label>'
-            +       '<button class="geo-toggle"'
+            +       '<button type="button" class="geo-toggle"'
             +         ' data-action="toggle-vosotros" role="switch"'
             +         ' aria-checked="' + _state.includeVosotros + '"'
             +         ' aria-labelledby="vb-vosotros-label">'
@@ -176,7 +184,7 @@ const Verbs = (function () {
             +     '</div>'
             +     '<div class="vb-setting vb-setting-row">'
             +       '<label id="vb-known-label">Only verbs from my lessons</label>'
-            +       '<button class="geo-toggle"'
+            +       '<button type="button" class="geo-toggle"'
             +         ' data-action="toggle-known" role="switch"'
             +         ' aria-checked="' + _state.knownOnly + '"'
             +         ' aria-labelledby="vb-known-label">'
@@ -235,7 +243,7 @@ const Verbs = (function () {
                 _state.knownOnly = !_state.knownOnly;
                 this.setAttribute('aria-checked', String(_state.knownOnly));
                 var btn = this;
-                (typeof TaughtWords !== 'undefined' ? TaughtWords.load() : Promise.resolve()).then(function () {
+                (typeof TaughtWords !== 'undefined' && TaughtWords.load ? TaughtWords.load().catch(function () {}) : Promise.resolve()).then(function () {
                     _rebuildVerbList();
                     VerbsSpeed.reset();
                     return _loadRandomVerb();
@@ -262,11 +270,13 @@ const Verbs = (function () {
 
             VerbsTable.render(container, {
                 verb:       _state.currentVerb,
+                loadError:  _loadError,
                 tensePath:  effective.path,
                 tenseLabel: effective.label,
                 persons:    _getPersons(),
                 meaning:    meaning,
-                onNext:     function () { Verbs.nextVerb(); }
+                onNext:     function () { Verbs.nextVerb(); },
+                onRetry:    function () { Verbs.nextVerb(); }
             });
         } else {
             var speedOpts = {
@@ -388,17 +398,21 @@ const Verbs = (function () {
         if (options && typeof options.knownOnly === 'boolean') {
             _state.knownOnly = options.knownOnly;
         }
-        if (langChanged || _state.knownOnly || (options && Array.isArray(options.verbs) && options.verbs.length)) {
-            (typeof TaughtWords !== 'undefined' ? TaughtWords.load() : Promise.resolve()).then(function () {
+        if (langChanged || _state.knownOnly || !_state.currentVerb || (options && Array.isArray(options.verbs) && options.verbs.length)) {
+            var twPromise = (typeof TaughtWords !== 'undefined' && TaughtWords.load)
+                ? TaughtWords.load().catch(function () {})
+                : Promise.resolve();
+            return twPromise.then(function () {
+                if (typeof Lang !== 'undefined' && Lang.code() !== lang) return;
                 _rebuildVerbList();
                 if (_state.mode === 'table') {
                     return _loadRandomVerb().then(function () {
+                        if (typeof Lang !== 'undefined' && Lang.code() !== lang) return;
                         _render();
                     });
                 }
                 _render();
             });
-            return;
         }
         _render();
     }
@@ -453,7 +467,9 @@ const Verbs = (function () {
         reset:      reset,
         // 'indicativo.preterito' -> 'Preterite', for the study plan's label
         tenseLabel: function (path) {
-            var t = TENSE_OPTIONS.filter(function (o) { return o.value === path; })[0];
+            var opts = _getTenseOptions();
+            var t = opts.filter(function (o) { return o.value === path; })[0]
+                || TENSE_OPTIONS.filter(function (o) { return o.value === path; })[0];
             return t ? t.label : path;
         }
     };

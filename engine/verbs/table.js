@@ -14,12 +14,19 @@ const VerbsTable = (function () {
     // ---- Private state ----
     var _container = null;
     var _onNext    = null;
+    var _onRetry   = null;
     var _persons   = [];
     var _tensePath = null;
     var _allCorrect = false;
     var _checkedOnce = false;
 
     // ---- Helpers ----
+    function _targetLangCode() {
+        if (typeof Lang !== 'undefined' && Lang.baseCode) return Lang.baseCode();
+        if (typeof Lang !== 'undefined' && Lang.code) return String(Lang.code()).split('-')[0];
+        return 'es';
+    }
+
     function _getPersonLabel(key) {
         var p = (typeof Lang !== 'undefined' && Lang.paradigm) ? Lang.paradigm() : null;
         if (p && p.persons && p.persons[key]) return p.persons[key].label;
@@ -44,7 +51,7 @@ const VerbsTable = (function () {
     // string-equals a precomposed one, without discarding the accent
     // itself.
     function _normalise(text) {
-        return String(text || '').toLowerCase().trim().normalize('NFC');
+        return String(text || '').toLowerCase().trim().replace(/\s+/g, ' ').normalize('NFC');
     }
 
     function _matchesAnswer(userVal, correctAnswer) {
@@ -72,11 +79,20 @@ const VerbsTable = (function () {
     }
 
     // ---- Rendering ----
-    function _buildHtml(verb, tenseLabel, meaning, persons, tenseData) {
+    function _buildHtml(verb, tenseLabel, meaning, persons, tenseData, loadError) {
         if (!verb) {
-            return '<div class="vtable-empty">Loading verb data…</div>';
+            if (loadError) {
+                return '<div class="vtable-empty">'
+                    + '<p>Could not load verb data. Check your connection and try again.</p>'
+                    + '<div class="vtable-actions vtable-retry-actions">'
+                    +   '<button type="button" class="vbtn vbtn-primary" data-action="retry">Retry</button>'
+                    + '</div>'
+                    + '</div>';
+            }
+            return '<div class="vtable-empty">Loading verb data\u2026</div>';
         }
 
+        var langCode = _targetLangCode();
         var verbAudio = (typeof ParlourTTS !== 'undefined')
             ? ParlourTTS.button(verb.infinitivo, { type: 'vocabulary', label: 'Listen to ' + verb.infinitivo })
             : (typeof Speech !== 'undefined' ? Speech.button(verb.infinitivo) : '');
@@ -84,12 +100,12 @@ const VerbsTable = (function () {
         if (!tenseData) {
             return ''
                 + '<div class="vtable-header">'
-                +   '<div class="vtable-verb">' + _escapeHtml(verb.infinitivo.toUpperCase()) + verbAudio + '</div>'
+                +   '<div class="vtable-verb"><span lang="' + langCode + '">' + _escapeHtml(verb.infinitivo.toUpperCase()) + '</span>' + verbAudio + '</div>'
                 +   (meaning ? '<div class="vtable-meaning">' + _escapeHtml(meaning) + '</div>' : '')
                 + '</div>'
                 + '<div class="vtable-empty">This tense is not available for this verb.</div>'
                 + '<div class="vtable-actions">'
-                +   '<button class="vbtn vbtn-primary" data-action="next">Next Verb</button>'
+                +   '<button type="button" class="vbtn vbtn-primary" data-action="next">Next Verb</button>'
                 + '</div>';
         }
 
@@ -98,44 +114,46 @@ const VerbsTable = (function () {
             var p = persons[i];
             var correct = tenseData[p] || '';
             if (!correct) continue; // omit persons absent in imperative or impersonal tenses
+            var personLbl = _getPersonLabel(p);
             var rowAudio = (typeof ParlourTTS !== 'undefined')
-                ? ParlourTTS.button(correct, { type: 'vocabulary', label: 'Listen to ' + correct })
+                ? ParlourTTS.button(correct, { type: 'vocabulary', label: 'Listen to ' + personLbl + ' form' })
                 : (typeof Speech !== 'undefined' ? Speech.button(correct) : '');
             rows += ''
                 + '<div class="vtable-row">'
-                +   '<label class="vtable-label" for="vtable-' + p + '">' + _getPersonLabel(p) + '</label>'
+                +   '<label class="vtable-label" for="vtable-' + p + '" lang="' + langCode + '">' + _escapeHtml(personLbl) + '</label>'
                 +   '<input id="vtable-' + p + '" class="vtable-input" type="text"'
                 +     ' autocomplete="off" autocapitalize="off" spellcheck="false"'
+                +     ' lang="' + langCode + '"'
                 +     ' data-person="' + p + '" data-correct="' + _escapeHtml(correct) + '"'
-                +     ' aria-label="' + _getPersonLabel(p) + '">'
-                +   '<span class="vtable-correction hidden" aria-live="polite"></span>'
-                +   rowAudio
+                +     ' aria-label="' + _escapeHtml(personLbl) + '">'
+                +   '<span class="vtable-correction hidden" lang="' + langCode + '" aria-live="polite"></span>'
+                +   (rowAudio ? '<span class="vtable-row-audio hidden">' + rowAudio + '</span>' : '')
                 + '</div>';
         }
         if (!rows) {
             return ''
                 + '<div class="vtable-header">'
-                +   '<div class="vtable-verb">' + _escapeHtml(verb.infinitivo.toUpperCase()) + verbAudio + '</div>'
+                +   '<div class="vtable-verb"><span lang="' + langCode + '">' + _escapeHtml(verb.infinitivo.toUpperCase()) + '</span>' + verbAudio + '</div>'
                 +   (meaning ? '<div class="vtable-meaning">' + _escapeHtml(meaning) + '</div>' : '')
                 + '</div>'
                 + '<div class="vtable-empty">This tense is not available for this verb.</div>'
                 + '<div class="vtable-actions">'
-                +   '<button class="vbtn vbtn-primary" data-action="next">Next Verb</button>'
+                +   '<button type="button" class="vbtn vbtn-primary" data-action="next">Next Verb</button>'
                 + '</div>';
         }
 
         return ''
             + '<div class="vtable-header">'
-            +   '<div class="vtable-verb">' + _escapeHtml(verb.infinitivo.toUpperCase()) + verbAudio + '</div>'
+            +   '<div class="vtable-verb"><span lang="' + langCode + '">' + _escapeHtml(verb.infinitivo.toUpperCase()) + '</span>' + verbAudio + '</div>'
             +   (meaning ? '<div class="vtable-meaning">' + _escapeHtml(meaning) + '</div>' : '')
             +   '<div class="vtable-tense">' + _escapeHtml(tenseLabel) + '</div>'
             + '</div>'
             + '<div class="vtable-body">' + rows + '</div>'
             + (typeof UI !== 'undefined' && UI.diacriticsBarHtml ? UI.diacriticsBarHtml('.vtable-input') : '')
             + '<div class="vtable-actions">'
-            +   '<button class="vbtn vbtn-primary" data-action="check">Check</button>'
-            +   '<button class="vbtn vbtn-secondary" data-action="reveal">Show Answers</button>'
-            +   '<button class="vbtn vbtn-secondary" data-action="next" disabled>Next Verb</button>'
+            +   '<button type="button" class="vbtn vbtn-primary" data-action="check">Check</button>'
+            +   '<button type="button" class="vbtn vbtn-secondary" data-action="reveal">Show Answers</button>'
+            +   '<button type="button" class="vbtn vbtn-secondary" data-action="next" disabled>Next Verb</button>'
             + '</div>'
             + '<p class="vtable-feedback" aria-live="polite"></p>';
     }
@@ -145,10 +163,12 @@ const VerbsTable = (function () {
         var checkBtn  = root.querySelector('[data-action="check"]');
         var revealBtn = root.querySelector('[data-action="reveal"]');
         var nextBtn   = root.querySelector('[data-action="next"]');
+        var retryBtn  = root.querySelector('[data-action="retry"]');
 
         if (checkBtn)  checkBtn.addEventListener('click', _handleCheck);
         if (revealBtn) revealBtn.addEventListener('click', _handleReveal);
         if (nextBtn)   nextBtn.addEventListener('click', function () { _onNext(); });
+        if (retryBtn)  retryBtn.addEventListener('click', function () { _onRetry(); });
 
         // Enter key moves focus to next row, or triggers check on the last row / when all are filled
         var inputs = Array.prototype.slice.call(root.querySelectorAll('.vtable-input'));
@@ -173,6 +193,7 @@ const VerbsTable = (function () {
             var row = rows[i];
             var input = row.querySelector('.vtable-input');
             var corr = row.querySelector('.vtable-correction');
+            var audioWrap = row.querySelector('.vtable-row-audio');
             if (!input) continue;
             var correctAnswer = input.dataset.correct;
             if (correctAnswer) {
@@ -181,9 +202,14 @@ const VerbsTable = (function () {
                 input.classList.add('vtable-correct');
                 input.readOnly = true;
                 if (corr) { corr.textContent = ''; corr.classList.add('hidden'); }
+                if (audioWrap) audioWrap.classList.remove('hidden');
             }
         }
         _allCorrect = true;
+        var checkBtn = _container.querySelector('[data-action="check"]');
+        var revealBtn = _container.querySelector('[data-action="reveal"]');
+        if (checkBtn) checkBtn.disabled = true;
+        if (revealBtn) revealBtn.disabled = true;
         var nextBtn = _container.querySelector('[data-action="next"]');
         if (nextBtn) {
             nextBtn.disabled = false;
@@ -210,6 +236,7 @@ const VerbsTable = (function () {
             var row = rows[i];
             var input = row.querySelector('.vtable-input');
             var corr = row.querySelector('.vtable-correction');
+            var audioWrap = row.querySelector('.vtable-row-audio');
             if (!input) continue;
             var correctAnswer = input.dataset.correct;
             if (!correctAnswer) continue; // person not available in this tense
@@ -218,6 +245,7 @@ const VerbsTable = (function () {
             var p = input.dataset.person;
             var userVal = input.value;
             input.classList.remove('vtable-correct', 'vtable-wrong');
+            if (audioWrap) audioWrap.classList.remove('hidden');
 
             if (_matchesAnswer(userVal, correctAnswer)) {
                 input.classList.add('vtable-correct');
@@ -286,6 +314,7 @@ const VerbsTable = (function () {
     function render(root, options) {
         _container   = root;
         _onNext      = options.onNext || function () {};
+        _onRetry     = options.onRetry || _onNext;
         _persons     = options.persons || [];
         _tensePath   = options.tensePath || null;
         _allCorrect  = false;
@@ -298,18 +327,8 @@ const VerbsTable = (function () {
 
         var tenseData = verb ? _getTenseData(verb, tensePath) : null;
 
-        root.innerHTML = _buildHtml(verb, tenseLabel, meaning, _persons, tenseData);
+        root.innerHTML = _buildHtml(verb, tenseLabel, meaning, _persons, tenseData, !!options.loadError);
         _attachEvents(root);
-
-        if (typeof ParlourTTS !== 'undefined' && ParlourTTS.preload && verb) {
-            ParlourTTS.preload({ text: verb.infinitivo, type: 'vocabulary' });
-            if (tenseData) {
-                for (var j = 0; j < _persons.length; j++) {
-                    var form = tenseData[_persons[j]];
-                    if (form) ParlourTTS.preload({ text: form, type: 'vocabulary' });
-                }
-            }
-        }
 
         var firstInput = root.querySelector('.vtable-input');
         if (firstInput && (!window.matchMedia || !window.matchMedia('(max-width: 639px)').matches)) {
