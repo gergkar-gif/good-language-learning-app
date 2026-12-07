@@ -7,10 +7,10 @@
 web
 
 ## Users
-Self-directed adult learners studying alone in short sessions, largely on a phone, who want real CEFR progress (Spanish is DELE-aligned) rather than gamified streaks. The owner is currently the first learner (Spanish and Hungarian); multi-user support is deferred.
+Self-directed adult learners studying alone in short sessions, largely on a phone, who want real CEFR progress (Spanish is DELE-aligned, Hungarian is ECL-aligned) rather than gamified streaks. Optional cloud sync and an opt-in Friends board exist for learners who choose to create an account.
 
 ## Product Purpose
-Parlour ("Free Spanish & Hungarian — no ads, no paywalls, just tools that work") is a modular, content-driven language curriculum covering CEFR A1 to C1. Learners follow lessons, read stories and imported books, practise with purpose and retain what matters. Spanish (Spain and Latin America) is live through B2, and Hungarian is live through C1. Success is measurable progression through CEFR levels and retained vocabulary and grammar, not time-on-app.
+Parlour ("Free Spanish & Hungarian — no ads, no paywalls, just tools that work") is a modular, content-driven language curriculum covering CEFR A1 to C1. Learners follow lessons, read stories and imported books, practise with purpose and retain what matters. Spanish (Spain and Latin America) and Hungarian are live through C1. Success is measurable progression through CEFR levels and retained vocabulary and grammar, not time-on-app.
 
 ## Positioning
 - An advanced speaking and writing engine plus CEFR-exam practice tasks (DELE, ECL, CCSE, Hungarian Cultural Exam) that take learners past beginner phrasebook sentences.

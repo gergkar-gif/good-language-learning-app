@@ -274,6 +274,7 @@ async function runTests() {
     const grContainer = new MockElement('div');
     const grHintBtn = new MockElement('button');
     const grHintArea = new MockElement('div');
+    grHintArea.classList.add('hidden');
     const grInput = new MockElement('input');
     grContainer._hintBtn = grHintBtn;
     grContainer._hintArea = grHintArea;
@@ -295,7 +296,7 @@ async function runTests() {
     assert.ok(hintClick, 'GrammarRunner hint button click listener registered');
     hintClick();
 
-    assert.strictEqual(grHintArea.style.display, 'block');
+    assert.strictEqual(grHintArea.classList.contains('hidden'), false);
     assert.ok(grHintArea.innerHTML.includes('Starts with <strong>"h"</strong>'));
     assert.strictEqual(grHintBtn.textContent, 'Next hint');
 

@@ -2312,10 +2312,15 @@ function markTargetLanguage(container, step) {
     if (optionsAreTarget) optionTexts.forEach(mark);
 
     // The question is the target sentence itself in a gap-fill, and in a
-    // multiple choice whose blank the target options fill.
+    // multiple choice whose blank the target options fill — unless the prompt
+    // carries an English instruction frame (e.g. "Choose the right form: ___").
     const question = container.querySelector('.lsn-question');
-    if (question && (type === 'fill-blank' || (optionsAreTarget && type === 'multiple-choice' && /_{2,}/.test(question.textContent)))) {
-        mark(question);
+    if (question) {
+        const qText = (question.textContent || '').trim();
+        const isEnglishFrame = /^(choose|select|complete|which|fill|what|how|pick|identify|translate|finish|match)\b/i.test(qText);
+        if (type === 'fill-blank' || (optionsAreTarget && type === 'multiple-choice' && /_{2,}/.test(qText) && !isEnglishFrame)) {
+            mark(question);
+        }
     }
 }
 

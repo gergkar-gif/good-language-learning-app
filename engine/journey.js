@@ -262,15 +262,15 @@ const Journey = (function () {
         const rows = Object.keys(d.levels).map(key => {
             const level = d.levels[key];
             return `
-                <li class="jr-row jr-row-clickable" data-jr-level="${esc(key)}" role="button" tabindex="0">
+                <div class="jr-row jr-row-clickable" data-jr-level="${esc(key)}" role="button" tabindex="0">
                     <span class="jr-row-label">${esc(key)} · ${esc(level.title)}</span>
                     <span class="jr-row-meter">${meter(level.percent)}</span>
                     <span class="jr-row-value">${level.done} / ${level.total}</span>
-                </li>
+                </div>
             `;
         }).join('');
         return card('Curriculum', 'Lessons finished, level by level.', `
-            <ul class="jr-list">${rows || '<li class="jr-empty">No course loaded.</li>'}</ul>
+            <div class="jr-list">${rows || '<div class="jr-empty">No course loaded.</div>'}</div>
             <ul class="jr-facts">
                 <li><strong>${d.lessonsComplete}</strong> of ${d.lessonsTotal}
                     ${plural(d.lessonsTotal, 'lesson')} finished</li>
@@ -360,39 +360,39 @@ const Journey = (function () {
                 ? (dest.tab ? `data-jr-tab="${esc(dest.tab)}"` : `data-jr-drill="${esc(dest.drill)}"`) + ' role="button" tabindex="0"'
                 : '';
             return `
-                <li class="jr-row${dest ? ' jr-row-clickable' : ''}" ${attrs}>
+                <div class="jr-row${dest ? ' jr-row-clickable' : ''}" ${attrs}>
                     <span class="jr-row-label">${esc(skill.label)}</span>
                     <span class="jr-row-meter">${meter((done / total) * 100)}</span>
                     <span class="jr-row-value">${done} / ${total}</span>
-                </li>
+                </div>
             `;
         }).join('');
 
         const sp = d.speakingProduction;
         const speakingRow = sp
             ? `
-                <li class="jr-row jr-row-clickable" data-jr-drill="speaking" role="button" tabindex="0">
+                <div class="jr-row jr-row-clickable" data-jr-drill="speaking" role="button" tabindex="0">
                     <span class="jr-row-label">Speaking</span>
                     <span class="jr-row-meter">${meter(sp.avgAccuracy)}</span>
                     <span class="jr-row-value">${sp.avgAccuracy}% over ${sp.attempts} ${plural(sp.attempts, 'attempt')}</span>
-                </li>
+                </div>
             `
             : UNMEASURED.filter(skill => skill.key === 'speaking').map(skill => `
-                <li class="jr-row jr-row-muted">
+                <div class="jr-row jr-row-muted">
                     <span class="jr-row-label">${esc(skill.label)}</span>
                     <span class="jr-row-note">${esc(skill.note)}</span>
-                </li>
+                </div>
             `).join('');
 
         const unmeasured = UNMEASURED.filter(skill => skill.key !== 'speaking').map(skill => `
-            <li class="jr-row jr-row-muted">
+            <div class="jr-row jr-row-muted">
                 <span class="jr-row-label">${esc(skill.label)}</span>
                 <span class="jr-row-note">${esc(skill.note)}</span>
-            </li>
+            </div>
         `).join('');
 
         return card('Skills', 'Exercises completed, by the skill they train.', `
-            <ul class="jr-list">${rows}${speakingRow}${unmeasured}</ul>
+            <div class="jr-list">${rows}${speakingRow}${unmeasured}</div>
         `);
     }
 

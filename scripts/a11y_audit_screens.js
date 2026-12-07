@@ -18,8 +18,8 @@ const AXE = fs.readFileSync(axePath, 'utf8');
 const BASE = process.env.BASE || 'http://localhost:8133';
 let violations = 0;
 const [course, scheme] = process.argv.slice(2);
-const DRILLERS = { hu: ['speaking','writing','hu-verb-studio','hu-cultural-exam','hu-ecl-a1-exam','hu-ecl-b2-exam','verbs','listening','grammar','vocabulary'],
-  'es-latam': ['speaking','writing','es-grammar-studio','es-dele-b1-exam','verbs','listening','grammar','vocabulary'], 'es-es': ['speaking','writing','es-grammar-studio','es-ccse-exam','es-dele-a1-exam','es-dele-b2-exam','verbs','listening','grammar','vocabulary'] };
+const DRILLERS = { hu: ['speaking','writing','hu-verb-studio','hu-cultural-exam','hu-ecl-a1-exam','hu-ecl-b2-exam','hu-ecl-c1-exam','verbs','listening','grammar','vocabulary','translation','music','video'],
+  'es-latam': ['speaking','writing','es-grammar-studio','es-dele-b1-exam','es-dele-c1-exam','verbs','listening','grammar','vocabulary','translation','music','video'], 'es-es': ['speaking','writing','es-grammar-studio','es-ccse-exam','es-dele-a1-exam','es-dele-b2-exam','es-dele-c1-exam','verbs','listening','grammar','vocabulary','translation','music','video'] };
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme });

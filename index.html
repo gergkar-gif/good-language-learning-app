@@ -68,14 +68,14 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 
-    <link rel="stylesheet" href="styles/base.css?v=2026-12-03audit">
+    <link rel="stylesheet" href="styles/base.css?v=2026-12-07f18">
     <link rel="stylesheet" href="styles/geometry.css?v=2026-09-30merged">
-    <link rel="stylesheet" href="styles/components.css?v=2026-12-07f17">
-    <link rel="stylesheet" href="styles/layout.css?v=2026-12-07f1">
+    <link rel="stylesheet" href="styles/components.css?v=2026-12-07f18">
+    <link rel="stylesheet" href="styles/layout.css?v=2026-12-07f18">
     <link rel="stylesheet" href="styles/utilities.css?v=2026-09-30merged">
     <link rel="stylesheet" href="styles/verbs.css?v=2026-12-07f11">
-    <link rel="stylesheet" href="styles/workshop.css?v=2026-12-07f16">
-    <link rel="stylesheet" href="styles/study-plan.css?v=2026-09-30merged">
+    <link rel="stylesheet" href="styles/workshop.css?v=2026-12-07f18">
+    <link rel="stylesheet" href="styles/study-plan.css?v=2026-12-07f18">
     <script>
     (function() {
         try {
@@ -117,12 +117,14 @@
 
 <div class="app">
 
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <!-- Contextual, rendered per section by engine/page-header.js -->
     <header class="page-header" id="page-header"></header>
 
-    <!-- Labels match the page headers. The data-tab ids stay as they are â€”
+    <!-- Labels match the page headers. The data-tab ids stay as they are —
          they key showTab, PageHeader and the tab sections. -->
-    <nav class="nav" id="main-nav">
+    <nav class="nav" id="main-nav" aria-label="Main navigation">
         <button type="button" class="nav-brand" aria-label="Parlour — Home">
             <span class="nav-brand-mark" aria-hidden="true">
                 <svg viewBox="0 0 180 180" class="nav-brand-icon"><circle cx="98" cy="78" r="60" class="mk-sand"/><path d="M46 68A96 96 0 0 1 142 164" class="mk-line" stroke-width="3.2"/><path d="M46 68V164H112Z" class="mk-navy"/><path d="M46 46V164M46 68H142" class="mk-line" stroke-width="5"/><path d="M112 164L35 53" class="mk-line" stroke-width="3.2"/><circle cx="65" cy="139" r="7.5" class="mk-acc"/><path d="M20 164H160" class="mk-line" stroke-width="3.2"/></svg>
@@ -130,12 +132,12 @@
             <span class="nav-brand-name">Parlour</span>
         </button>
         <div class="nav-items">
-            <button class="active" data-tab="home" data-icon="home">Home</button>
-            <button data-tab="learn" data-icon="lessons">Lessons</button>
-            <button data-tab="reader" data-icon="library">Library</button>
-            <button data-tab="drills" data-icon="workshop">Workshop</button>
-            <button data-tab="review" data-icon="decks">Decks</button>
-            <button data-tab="journey" data-icon="journey">Journey</button>
+            <button type="button" class="active" aria-current="page" data-tab="home" data-icon="home">Home</button>
+            <button type="button" data-tab="learn" data-icon="lessons">Lessons</button>
+            <button type="button" data-tab="reader" data-icon="library">Library</button>
+            <button type="button" data-tab="drills" data-icon="workshop">Workshop</button>
+            <button type="button" data-tab="review" data-icon="decks">Decks</button>
+            <button type="button" data-tab="journey" data-icon="journey">Journey</button>
         </div>
         <div class="nav-footer">
             <div class="nav-footer-stats">
@@ -155,7 +157,7 @@
         </div>
     </nav>
 
-    <main class="content">
+    <main class="content" id="main-content" tabindex="-1">
 
         <!-- The landing section. Everything on it is drawn by engine/home.js. -->
         <section id="home" class="tab">
@@ -470,7 +472,7 @@
 <script src="engine/drills/hu-morphology.js?v=2026-12-07f12"></script>
 <script src="engine/drills/hu-verb.js?v=2026-12-07f12"></script>
 <script src="engine/drills/hu-verb-studio.js?v=2026-12-07f12"></script>
-<script src="engine/cultural-exam.js?v=2026-12-07f16"></script>
+<script src="engine/cultural-exam.js?v=2026-12-07f18"></script>
 <script src="engine/ccse-exam.js?v=2026-12-07f16"></script>
 <script src="engine/cefr-exam.js?v=2026-12-07f16"></script>
 
@@ -497,7 +499,7 @@
 
 <!-- Engine: lessons, progress, curriculum -->
 <script src="engine/exercise-audio.js?v=2026-12-07f3"></script>
-<script src="engine/lessons.js?v=2026-12-07f5"></script>
+<script src="engine/lessons.js?v=2026-12-07f18"></script>
 <script src="engine/progress.js?v=2026-12-04known"></script>
 <script src="engine/learnerPath.js?v=2026-12-07f4"></script>
 <script src="engine/recycle.js?v=2026-12-07f5"></script>
@@ -512,7 +514,7 @@
 <script src="engine/studyPlan.js?v=2026-12-07f7"></script>
 
 <script src="engine/skillMap.js?v=2026-12-07f17"></script>
-<script src="engine/journey.js?v=2026-12-07f17"></script>
+<script src="engine/journey.js?v=2026-12-07f18"></script>
 <script src="engine/decks/match.js?v=2026-12-07f9"></script>
 <script src="engine/decks/learn.js?v=2026-12-07f9"></script>
 <script src="engine/decks/blast.js?v=2026-12-07f9"></script>
@@ -540,7 +542,7 @@
 <script src="engine/social.js?v=2026-12-07f17"></script>
 
 <!-- Engine: bootstrap (loads last) -->
-<script src="engine/init.js?v=2026-12-07f16"></script>
+<script src="engine/init.js?v=2026-12-07f18"></script>
 
 <!-- Engine: bug report (independent floating overlay, loads anywhere after Art) -->
 <script src="engine/bugreport.js?v=2026-12-07f2"></script>

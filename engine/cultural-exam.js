@@ -200,7 +200,7 @@ const HuCulturalExam = (function () {
             <button type="button" class="hce-row" ${attrs}>
                 <span class="hce-row-text">
                     <span class="hce-row-name">${_esc(name)}</span>
-                    ${(gloss || value) ? `<span class="hce-row-en">${_esc(gloss || '')}${value ? `<span class="hce-row-inline">${gloss ? ' · ' : ''}${_esc(value)}</span>` : ''}</span>` : ''}
+                    ${(gloss || value) ? `<span class="hce-row-en" lang="en">${_esc(gloss || '')}${value ? `<span class="hce-row-inline">${gloss ? ' · ' : ''}${_esc(value)}</span>` : ''}</span>` : ''}
                 </span>
                 ${value ? `<span class="hce-row-value">${_esc(value)}</span>` : ''}
                 <span class="hce-row-chev" aria-hidden="true"></span>

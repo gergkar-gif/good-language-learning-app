@@ -255,12 +255,18 @@ function showTab(tabName, button, options) {
         pushNavState('tab:' + tabName);
     }
 
-    document.querySelectorAll('.nav button').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.nav button').forEach(btn => {
+        btn.classList.remove('active');
+        btn.removeAttribute('aria-current');
+    });
     const activeBtn = (button && button.matches && button.matches('.nav button[data-tab]'))
         ? button
         : (button && button.closest ? button.closest('.nav button[data-tab]') : null)
         || document.querySelector('.nav button[data-tab="' + tabName + '"]');
-    if (activeBtn) activeBtn.classList.add('active');
+    if (activeBtn) {
+        activeBtn.classList.add('active');
+        activeBtn.setAttribute('aria-current', 'page');
+    }
 
     // The header is contextual — it names the room you just walked into.
     if (typeof PageHeader !== 'undefined') PageHeader.show(tabName);

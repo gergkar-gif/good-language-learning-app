@@ -342,15 +342,13 @@ body, .nav, .page-header, .wp-sheet, .lsn-option, .gd-option, .vspeed-stat {
   font-size: 15px;
   cursor: pointer;
   transition: border-color var(--dur-fast) var(--ease-standard),
-              background var(--dur-fast) var(--ease-standard),
-              transform var(--dur-fast) var(--ease-standard);
+              background var(--dur-fast) var(--ease-standard);
 }
 
 @media (hover: hover) {
   .theme-toggle-btn:hover {
-  border-color: var(--primary);
-  transform: translateY(-1px);
-}
+    border-color: var(--primary);
+  }
 }
 
 .nav-theme-btn {
@@ -457,6 +455,25 @@ option {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 2000;
+  padding: 10px 16px;
+  background: var(--primary);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
 }
 
 /* Animations used by reader popup, XP float, etc. */
