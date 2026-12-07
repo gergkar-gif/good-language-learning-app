@@ -33,11 +33,19 @@ const ListeningRunner = (function () {
         return d.innerHTML;
     }
 
+    function _targetLangAttr() {
+        const base = (typeof Lang !== 'undefined' && Lang.baseCode)
+            ? Lang.baseCode()
+            : String((typeof Lang !== 'undefined' && Lang.code) ? Lang.code() : 'es').toLowerCase().split('-')[0];
+        return _esc(base || 'es');
+    }
+
     // Accents are checked directly (2026-08-27) — see engine/lessons.js's
     // normalise() for why.
     function _normalise(text) {
         return String(text || '').toLowerCase().trim()
             .replace(/[.,!?¡¿;:]/g, '')
+            .replace(/\s+/g, ' ')
             .normalize('NFC');
     }
 
@@ -71,10 +79,11 @@ const ListeningRunner = (function () {
     function _reveal(ex) {
         const el = _container.querySelector('.lr-reveal');
         if (!el) return;
+        const tLang = _targetLangAttr();
         el.classList.remove('hidden');
         el.innerHTML = `
             <div class="lr-reveal-label">Transcript</div>
-            <p class="lr-transcript">${_esc(ex.transcript)}</p>
+            <p class="lr-transcript" lang="${tLang}">${_esc(ex.transcript)}</p>
             <p class="lr-translation">${_esc(ex.translation)}</p>
         `;
     }
@@ -102,11 +111,12 @@ const ListeningRunner = (function () {
     // ---- Renderers, one per kind ----
     function _renderChoice(ex) {
         const pick = _shuffledOptions(ex.options, ex.correct);
+        const optLangAttr = ex.optionsLang ? ` lang="${_esc(ex.optionsLang)}"` : '';
         _container.querySelector('.lr-answer').innerHTML = `
             <p class="gd-question">${_esc(ex.promptText)}</p>
             <div class="gd-options">
                 ${pick.options.map((option, i) => `
-                    <button class="gd-option" data-index="${i}"><span class="lsn-key-hint">${i + 1}</span>${_esc(option)}</button>
+                    <button type="button" class="gd-option" data-index="${i}"><span class="lsn-key-hint">${i + 1}</span><span${optLangAttr}>${_esc(option)}</span></button>
                 `).join('')}
             </div>
         `;
@@ -141,7 +151,7 @@ const ListeningRunner = (function () {
 
     function _renderType(ex) {
         _container.querySelector('.lr-answer').innerHTML = `
-            <input class="gd-input" type="text" placeholder="Type what you heard"
+            <input class="gd-input" type="text" placeholder="Type what you heard" aria-label="Type what you heard"
                 autocomplete="off" autocapitalize="off" spellcheck="false">
             ${typeof UI !== 'undefined' && UI.diacriticsBarHtml ? UI.diacriticsBarHtml('.gd-input') : ''}
         `;
@@ -165,9 +175,10 @@ const ListeningRunner = (function () {
     }
 
     function _renderMissingWord(ex) {
+        const tLang = _targetLangAttr();
         _container.querySelector('.lr-answer').innerHTML = `
-            <p class="gd-question">${_esc(ex.sentence).replace(/_{2,}/, '<span class="gd-blank">?</span>')}</p>
-            <input class="gd-input" type="text" placeholder="Type the missing word"
+            <p class="gd-question" lang="${tLang}">${_esc(ex.sentence).replace(/_{2,}/, '<span class="gd-blank">?</span>')}</p>
+            <input class="gd-input" type="text" placeholder="Type the missing word" aria-label="Type the missing word"
                 autocomplete="off" autocapitalize="off" spellcheck="false">
             ${typeof UI !== 'undefined' && UI.diacriticsBarHtml ? UI.diacriticsBarHtml('.gd-input') : ''}
         `;
@@ -223,7 +234,9 @@ const ListeningRunner = (function () {
             ? 'Listen to the audio and type what you hear'
             : _exercise.kind === 'listen-missing-word'
             ? 'Listen to the audio and fill in the missing word'
-            : 'Listen to the audio and choose what it means';
+            : (_exercise.promptText === 'Which sentence did you hear?'
+                ? 'Listen to the audio and choose the matching sentence'
+                : 'Listen to the audio and choose what it means');
 
         const listenIcon = (typeof Art !== 'undefined') ? Art.icon('listening') : '';
 
@@ -234,11 +247,11 @@ const ListeningRunner = (function () {
                     <span class="lr-stage-sub">${instruction}</span>
                 </div>
                 <div class="lr-audio-wrap lr-stage-controls">
-                    <button class="lr-play-btn" data-action="play" aria-label="Play audio">
+                    <button type="button" class="lr-play-btn" data-action="play" aria-label="Play audio">
                         <span class="lr-play-icon">${listenIcon}</span>
                         <span class="lr-play-label">Play audio</span>
                     </button>
-                    <button class="lr-play-btn lr-play-slow" data-action="play-slow" aria-label="Play audio slow">
+                    <button type="button" class="lr-play-btn lr-play-slow" data-action="play-slow" aria-label="Play audio slow">
                         <span class="lr-play-icon">${listenIcon}</span>
                         <span class="lr-play-label">Slow</span>
                     </button>
@@ -248,8 +261,8 @@ const ListeningRunner = (function () {
             <div class="lr-reveal hidden"></div>
             <p class="gd-feedback" aria-live="polite"></p>
             <div class="gd-actions">
-                <button class="vbtn vbtn-primary" data-action="check">Check</button>
-                <button class="vbtn vbtn-secondary hidden" data-action="next">Next</button>
+                <button type="button" class="vbtn vbtn-primary" data-action="check">Check</button>
+                <button type="button" class="vbtn vbtn-secondary hidden" data-action="next">Next</button>
             </div>
         `;
 
@@ -305,6 +318,9 @@ const ListeningRunner = (function () {
         window.addEventListener('keydown', e => {
             if (!_container || !document.body.contains(_container)) return;
             if (_container.offsetParent === null && _container.offsetWidth === 0 && _container.offsetHeight === 0) return;
+            const modalOpen = Array.from(document.querySelectorAll('.wp-overlay, #br-overlay, .gd-rule-overlay'))
+                .some(el => el.offsetParent !== null && !el.classList.contains('hidden'));
+            if (modalOpen) return;
 
             const isInput = e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA');
 

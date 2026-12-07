@@ -21,7 +21,41 @@ const MusicDriller = (function () {
     let _activeWord = null;
     let _activeDefinition = null;
     let _activePos = null;
+    let _renderGen = 0;
+    let _outsideClickHandler = null;
     const _awardedSongs = new Set();
+
+    function _esc(text) {
+        if (typeof UI !== 'undefined' && UI.escape) return UI.escape(text);
+        return String(text == null ? '' : text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function _targetLangAttr() {
+        const base = (typeof Lang !== 'undefined' && Lang.baseCode)
+            ? Lang.baseCode()
+            : String((typeof Lang !== 'undefined' && Lang.code) ? Lang.code() : 'es').toLowerCase().split('-')[0];
+        return _esc(base || 'es');
+    }
+
+    function _isOffline() {
+        return typeof navigator !== 'undefined' && navigator.onLine === false;
+    }
+
+    if (typeof document !== 'undefined') {
+        document.addEventListener('language-changed', () => {
+            _renderGen++;
+            _songs = [];
+            _currentSongId = null;
+            _activeWord = null;
+            _activeDefinition = null;
+            _activePos = null;
+            stop();
+        });
+    }
 
     // Built-in fallback songs in case of offline / test environments
     const _FALLBACK_SONGS = [
@@ -388,7 +422,8 @@ const MusicDriller = (function () {
             .toLowerCase()
             .normalize("NFD")
             .replace(/[\u0300-\u036f]/g, "")
-            .replace(/[¿¡,.]/g, '');
+            .replace(/[¿¡,.]/g, '')
+            .replace(/\s+/g, ' ');
     }
 
     function _getCurrentSong() {
@@ -398,25 +433,27 @@ const MusicDriller = (function () {
     function _renderBaseHtml() {
         if (!_songs || !_songs.length) {
             return `
-                <div class="wk-music-root" style="padding-top: 16px;">
+                <div class="wk-music-root wk-music-root-empty">
                     <div class="sp-setup-head">
-                        <h3 style="margin-top:0;">No songs available</h3>
-                        <p class="sp-setup-desc" style="color: var(--muted);">There are no song lyrics drills available for this language yet.</p>
+                        <h3 class="wk-music-empty-title">No songs available</h3>
+                        <p class="sp-setup-desc wk-music-desc">There are no song lyrics drills available for this language yet.</p>
                     </div>
                 </div>
             `;
         }
         const current = _getCurrentSong();
+        const tLang = _targetLangAttr();
+        const offline = _isOffline();
         const optionsHtml = _songs.map(s => `
-            <option value="${s.id}" ${s.id === current.id ? 'selected' : ''}>
-                ${s.title} — ${s.artist} (${s.level || 'All'}${s.origin ? ' · ' + s.origin : ''})
+            <option value="${_esc(s.id)}" ${s.id === current.id ? 'selected' : ''}>
+                ${_esc(s.title)} — ${_esc(s.artist)} (${_esc(s.level || 'All')}${s.origin ? ' · ' + _esc(s.origin) : ''})
             </option>
         `).join('');
 
         return `
-            <div class="wk-music-root" style="padding-top: 8px;">
-                <div class="sp-setup-head" style="margin-bottom: 14px;">
-                    <p class="sp-setup-desc" style="margin: 0; color: var(--muted); font-size: 0.92rem;">
+            <div class="wk-music-root">
+                <div class="sp-setup-head wk-music-intro">
+                    <p class="sp-setup-desc wk-music-desc">
                         Poetic lyrics reading and aural Cloze with authentic music. Listen to the track, complete missing phrases, or inspect vocabulary with cultural and grammatical footnotes.
                     </p>
                 </div>
@@ -430,36 +467,44 @@ const MusicDriller = (function () {
                     </div>
 
                     <div class="wk-music-cluster">
-                        <button type="button" class="wk-music-btn ${_showTranslations ? 'is-active' : ''}" id="wk-music-toggle-trans">
+                        <button type="button" class="wk-music-btn ${_showTranslations ? 'is-active' : ''}" id="wk-music-toggle-trans" aria-pressed="${_showTranslations ? 'true' : 'false'}">
                             ${_showTranslations ? 'Translations: On' : 'Translations: Off'}
                         </button>
                     </div>
                 </div>
 
-                <div class="wk-music-tabs">
-                    <button type="button" class="wk-music-tab ${_activeMode === 'easy' ? 'is-active' : ''}" data-mode="easy">Easy</button>
-                    <button type="button" class="wk-music-tab ${_activeMode === 'hard' ? 'is-active' : ''}" data-mode="hard">Hard</button>
-                    <button type="button" class="wk-music-tab ${_activeMode === 'understand' ? 'is-active' : ''}" data-mode="understand">Understand the lyrics</button>
+                <div class="wk-music-tabs" role="tablist" aria-label="Music practice mode">
+                    <button type="button" class="wk-music-tab ${_activeMode === 'easy' ? 'is-active' : ''}" data-mode="easy" role="tab" aria-selected="${_activeMode === 'easy' ? 'true' : 'false'}">Easy</button>
+                    <button type="button" class="wk-music-tab ${_activeMode === 'hard' ? 'is-active' : ''}" data-mode="hard" role="tab" aria-selected="${_activeMode === 'hard' ? 'true' : 'false'}">Hard</button>
+                    <button type="button" class="wk-music-tab ${_activeMode === 'understand' ? 'is-active' : ''}" data-mode="understand" role="tab" aria-selected="${_activeMode === 'understand' ? 'true' : 'false'}">Understand the lyrics</button>
                 </div>
 
                 <div class="wk-music-grid">
                     <aside class="wk-music-player-col">
                         <div class="wk-music-video-wrap">
-                            <iframe id="wk-music-yt-iframe"
-                                    src="https://www.youtube-nocookie.com/embed/${current.youtubeId}?enablejsapi=1&rel=0&modestbranding=1"
-                                    allow="autoplay; encrypted-media"
-                                    allowfullscreen></iframe>
+                            ${offline ? `
+                                <div class="wk-media-offline-notice" role="status">
+                                    <strong>Offline</strong>
+                                    <span>YouTube playback needs an internet connection. Lyrics, word lookup, and Cloze exercises still work offline.</span>
+                                </div>
+                            ` : `
+                                <iframe id="wk-music-yt-iframe"
+                                        title="${_esc(current.title)} — ${_esc(current.artist)}"
+                                        src="https://www.youtube-nocookie.com/embed/${_esc(current.youtubeId)}?enablejsapi=1&rel=0&modestbranding=1"
+                                        allow="autoplay; encrypted-media"
+                                        allowfullscreen></iframe>
+                            `}
                         </div>
 
-                        <div style="margin: 6px 0 10px; display: flex; justify-content: flex-end;">
-                            <a id="wk-music-yt-link" href="https://www.youtube.com/watch?v=${current.youtubeId}" target="_blank" rel="noopener noreferrer" class="wk-music-yt-link" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.8rem; color: var(--primary); text-decoration: none; opacity: 0.85;">
+                        <div class="wk-music-yt-row">
+                            <a id="wk-music-yt-link" href="https://www.youtube.com/watch?v=${_esc(current.youtubeId)}" target="_blank" rel="noopener noreferrer" class="wk-music-yt-link">
                                 Open on YouTube ↗
                             </a>
                         </div>
 
                         <div class="wk-music-status-card">
                             <span id="wk-music-status-mode-label">Easy Mode</span>
-                            <span class="wk-music-badge" id="wk-music-score-readout">0 answered</span>
+                            <span class="wk-music-badge" id="wk-music-score-readout" aria-live="polite">0 answered</span>
                         </div>
 
                         <div class="wk-music-helper" id="wk-music-helper-text">
@@ -468,11 +513,11 @@ const MusicDriller = (function () {
                     </aside>
 
                     <main class="wk-music-lyrics-col">
-                        <div class="wk-music-lyrics-sheet" id="wk-music-lyrics-sheet">
+                        <div class="wk-music-lyrics-sheet" id="wk-music-lyrics-sheet" lang="${tLang}">
                             <!-- Rendered by _renderSheet -->
                         </div>
 
-                        <div class="wk-music-actions" id="wk-music-exercise-actions" style="display:flex;">
+                        <div class="wk-music-actions${_activeMode === 'understand' ? ' hidden' : ''}" id="wk-music-exercise-actions">
                             <button type="button" class="wk-music-btn is-active" id="wk-music-btn-check">Check All</button>
                             <button type="button" class="wk-music-btn" id="wk-music-btn-reveal">Reveal Answers</button>
                             <button type="button" class="wk-music-btn" id="wk-music-btn-reset">Reset</button>
@@ -481,9 +526,9 @@ const MusicDriller = (function () {
                 </div>
 
                 <!-- Lexicon Popup -->
-                <div class="wk-music-lexicon-pop" id="wk-music-lexicon-pop">
+                <div class="wk-music-lexicon-pop" id="wk-music-lexicon-pop" role="dialog" aria-label="Word definition">
                     <div class="wk-music-pop-head">
-                        <span class="wk-music-pop-lemma" id="wk-pop-lemma"></span>
+                        <span class="wk-music-pop-lemma" id="wk-pop-lemma" lang="${tLang}"></span>
                         <span class="wk-music-pop-pos" id="wk-pop-pos"></span>
                     </div>
                     <div class="wk-music-pop-def" id="wk-pop-def"></div>
@@ -496,8 +541,9 @@ const MusicDriller = (function () {
     function _renderSheet() {
         const current = _getCurrentSong();
         const sheetEl = document.getElementById('wk-music-lyrics-sheet');
-        if (!sheetEl) return;
+        if (!sheetEl || !current) return;
         sheetEl.innerHTML = '';
+        let blankCounter = 0;
 
         current.stanzas.forEach(stanza => {
             const stanzaEl = document.createElement('div');
@@ -538,19 +584,21 @@ const MusicDriller = (function () {
                     parts.forEach(part => {
                         if (part.startsWith('[') && part.endsWith(']')) {
                             const targetWord = part.slice(1, -1);
+                            blankCounter++;
 
                             if (_activeMode === 'easy') {
                                 // Easy mode roll-down dropdown
                                 const select = document.createElement('select');
                                 select.className = 'wk-music-blank-select';
                                 select.dataset.answer = targetWord;
+                                select.setAttribute('aria-label', `Missing word ${blankCounter}`);
 
                                 const defOpt = document.createElement('option');
                                 defOpt.value = '';
                                 defOpt.textContent = '— choose —';
                                 select.appendChild(defOpt);
 
-                                const pool = line.options ? [...line.options] : [targetWord, 'otra', 'cosa', 'bien'];
+                                const pool = line.options ? [...line.options] : [targetWord];
                                 pool.sort(() => Math.random() - 0.5);
 
                                 pool.forEach(opt => {
@@ -573,6 +621,7 @@ const MusicDriller = (function () {
                                 input.className = 'wk-music-blank-input';
                                 input.dataset.answer = targetWord;
                                 input.placeholder = '____';
+                                input.setAttribute('aria-label', `Missing word ${blankCounter}`);
                                 input.addEventListener('input', () => {
                                     input.classList.remove('is-correct', 'is-wrong');
                                     _updateAnsweredCount();
@@ -620,7 +669,7 @@ const MusicDriller = (function () {
                 if (_activeMode === 'understand' && line.note) {
                     const noteEl = document.createElement('div');
                     noteEl.className = 'wk-music-line-note';
-                    noteEl.innerHTML = `<span class="wk-note-tag">Note</span> <span class="wk-note-body">${line.note}</span>`;
+                    noteEl.innerHTML = `<span class="wk-note-tag">Note</span> <span class="wk-note-body">${_esc(line.note)}</span>`;
                     lineEl.appendChild(noteEl);
                 }
 
@@ -641,7 +690,9 @@ const MusicDriller = (function () {
         if (!root) return;
 
         root.querySelectorAll('.wk-music-tab').forEach(t => {
-            t.classList.toggle('is-active', t.dataset.mode === mode);
+            const active = t.dataset.mode === mode;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
         });
 
         const actions = document.getElementById('wk-music-exercise-actions');
@@ -650,17 +701,17 @@ const MusicDriller = (function () {
         const score = document.getElementById('wk-music-score-readout');
 
         if (mode === 'easy') {
-            if (actions) actions.style.display = 'flex';
+            if (actions) actions.classList.remove('hidden');
             if (label) label.textContent = 'Easy Mode';
             if (helper) helper.textContent = 'Play the song. Select the missing words from the roll-down choices as you hear them.';
             _updateAnsweredCount();
         } else if (mode === 'hard') {
-            if (actions) actions.style.display = 'flex';
+            if (actions) actions.classList.remove('hidden');
             if (label) label.textContent = 'Hard Mode';
             if (helper) helper.textContent = 'Play the song. Type the missing words into the blanks as you hear them.';
             _updateAnsweredCount();
         } else {
-            if (actions) actions.style.display = 'none';
+            if (actions) actions.classList.add('hidden');
             if (label) label.textContent = 'Understand the lyrics';
             if (score) score.textContent = 'Tap words to inspect';
             if (helper) helper.textContent = 'Read through full lyrics with translations and cultural notes. Tap any word to look up its definition.';
@@ -673,11 +724,12 @@ const MusicDriller = (function () {
         _currentSongId = songId;
         const current = _getCurrentSong();
         const iframe = document.getElementById('wk-music-yt-iframe');
-        if (iframe) {
+        if (iframe && current) {
+            iframe.title = `${current.title || ''} — ${current.artist || ''}`;
             iframe.src = `https://www.youtube-nocookie.com/embed/${current.youtubeId}?enablejsapi=1&rel=0&modestbranding=1`;
         }
         const ytLink = document.getElementById('wk-music-yt-link');
-        if (ytLink) {
+        if (ytLink && current) {
             ytLink.href = `https://www.youtube.com/watch?v=${current.youtubeId}`;
         }
         _renderSheet();
@@ -689,6 +741,7 @@ const MusicDriller = (function () {
         if (btn) {
             btn.textContent = _showTranslations ? 'Translations: On' : 'Translations: Off';
             btn.classList.toggle('is-active', _showTranslations);
+            btn.setAttribute('aria-pressed', _showTranslations ? 'true' : 'false');
         }
         _renderSheet();
     }
@@ -838,14 +891,16 @@ const MusicDriller = (function () {
             if (!alreadyInDeck) {
                 if (typeof clearSrsLemmaReset === 'function') clearSrsLemmaReset(clean);
                 const schedule = typeof newCardSchedule === 'function' ? newCardSchedule() : { interval: 1, ease: 2.5, reps: 0 };
-                srsDeck.push(Object.assign({
+                const isSpanish = typeof Lang !== 'undefined' && Lang.code && String(Lang.code()).startsWith('es');
+                const card = Object.assign({
                     target: clean,
-                    spanish: clean,
                     english: _activeDefinition || clean,
                     type: _activePos || 'vocabulary',
                     source: 'music',
                     added: new Date().toISOString()
-                }, schedule));
+                }, schedule);
+                if (isSpanish) card.spanish = clean;
+                srsDeck.push(card);
 
                 if (typeof saveDeck === 'function') saveDeck();
                 if (typeof updateSRSCounter === 'function') updateSRSCounter();
@@ -912,19 +967,25 @@ const MusicDriller = (function () {
         const srsBtn = root.querySelector('#wk-pop-srs-btn');
         if (srsBtn) srsBtn.addEventListener('click', _addToFlashcards);
 
-        // Close lexicon popup on outside click
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('#wk-music-lexicon-pop') && !e.target.classList.contains('wk-music-word-tap')) {
+        // Close lexicon popup on outside click (single tracked listener, detached in stop())
+        if (_outsideClickHandler) {
+            document.removeEventListener('click', _outsideClickHandler);
+        }
+        _outsideClickHandler = (e) => {
+            if (!e.target || (!e.target.closest('#wk-music-lexicon-pop') && !e.target.classList.contains('wk-music-word-tap'))) {
                 _hideLexiconPop();
             }
-        });
+        };
+        document.addEventListener('click', _outsideClickHandler);
     }
 
     // Public API
     async function render(container, options) {
+        const gen = ++_renderGen;
         _container = container;
         _songs = await _loadSongs();
-        if (!_currentSongId && _songs.length) {
+        if (gen !== _renderGen) return;
+        if ((!_currentSongId || !_songs.some(s => s.id === _currentSongId)) && _songs.length) {
             _currentSongId = _songs[0].id;
         }
 
@@ -934,6 +995,11 @@ const MusicDriller = (function () {
     }
 
     function stop() {
+        _renderGen++;
+        if (_outsideClickHandler) {
+            document.removeEventListener('click', _outsideClickHandler);
+            _outsideClickHandler = null;
+        }
         const iframe = document.getElementById('wk-music-yt-iframe');
         if (iframe) iframe.src = 'about:blank';
         _hideLexiconPop();

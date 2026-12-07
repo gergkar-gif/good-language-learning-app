@@ -173,6 +173,10 @@ function _handleAppBack() {
     const drillsTab = document.getElementById('drills');
     if (_isElementVisible(drillsTab) && typeof Workshop !== 'undefined' &&
         typeof Workshop.activeDriller === 'function' && Workshop.activeDriller()) {
+        if (Workshop.activeDriller() === 'speaking' && typeof SpeakingDriller !== 'undefined' &&
+            typeof SpeakingDriller.handleBack === 'function' && SpeakingDriller.handleBack()) {
+            return true;
+        }
         if (typeof Workshop.close === 'function') {
             Workshop.close();
             return true;

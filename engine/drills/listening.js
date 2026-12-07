@@ -51,6 +51,9 @@ const ListeningDriller = (function () {
 
     let _pairs = null; // content/<lang>/indexes/translation-index.json -> pairs[]
     let _loadedLang = null;
+    let _loadError = false;
+    let _renderGen = 0;
+    let _pausedRemainingMs = 0;
 
     const TRACK = { CORE: 'core' };
     const TRACK_LABELS = { latam: 'Latin America', citizenship: 'Citizenship', cultura: 'Cultura y Ciudadanía' };
@@ -103,15 +106,56 @@ const ListeningDriller = (function () {
 
     // ---- Data loading (per language) ----
     async function _load() {
-        if (_pairs && _loadedLang === Lang.code()) return;
-        const index = await Content.json(Lang.content('indexes/translation-index.json')).catch(() => ({ pairs: [] }));
-        _pairs = index.pairs || [];
-        _loadedLang = Lang.code();
+        const lang = Lang.code();
+        if (_pairs && _loadedLang === lang && !_loadError) return true;
+        try {
+            const index = await Content.json(Lang.content('indexes/translation-index.json'));
+            if (Lang.code() !== lang) return false;
+            if (!index || !Array.isArray(index.pairs)) {
+                _loadError = true;
+                _pairs = null;
+                _loadedLang = null;
+                return false;
+            }
+            _pairs = index.pairs;
+            _loadedLang = lang;
+            _loadError = false;
+            return true;
+        } catch (e) {
+            if (Lang.code() === lang) {
+                _loadError = true;
+                _pairs = null;
+                _loadedLang = null;
+            }
+            return false;
+        }
     }
 
     document.addEventListener('language-changed', () => {
+        _renderGen++;
+        if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _pausedRemainingMs = 0;
         _pairs = null;
         _loadedLang = null;
+        _loadError = false;
+        _phase = PHASE.SETTINGS;
+        _level = 'all';
+        _track = TRACK.CORE;
+    });
+
+    document.addEventListener('visibilitychange', () => {
+        if (_phase !== PHASE.SESSION || _mode !== MODE.TIMED) return;
+        if (document.hidden) {
+            if (_timerInterval) {
+                clearInterval(_timerInterval);
+                _timerInterval = null;
+                _pausedRemainingMs = Math.max(0, _endTime - Date.now());
+            }
+        } else if (!_timerInterval && _pausedRemainingMs > 0) {
+            _endTime = Date.now() + _pausedRemainingMs;
+            _pausedRemainingMs = 0;
+            _timerInterval = setInterval(_tick, 250);
+        }
     });
 
     function _byLevel(level) {
@@ -184,11 +228,13 @@ const ListeningDriller = (function () {
         const decoys = _pickSimilar(pool, pair, 'target', DECOY_COUNT);
         if (decoys.length < DECOY_COUNT) return null;
         const options = _shuffled([targetText, ...decoys]);
+        const baseLang = (typeof Lang !== 'undefined' && Lang.baseCode) ? Lang.baseCode() : '';
         return {
             kind: 'listen-choice',
             audio: targetText,
             promptText: 'Which sentence did you hear?',
             options,
+            optionsLang: baseLang,
             correct: options.indexOf(targetText),
             transcript: targetText,
             translation: pair.english || pair.translation || ''
@@ -264,6 +310,17 @@ const ListeningDriller = (function () {
     //  RENDERING — Settings
     // ================================================================
     function _renderSettings() {
+        if (_loadError || !_pairs) {
+            _container.innerHTML = `
+                <h2 class="gd-title">Listening Practice</h2>
+                <div class="gd-empty">Could not load listening sentences. Check your connection and try again.</div>
+                <button type="button" class="vbtn vbtn-secondary" data-action="retry-load">Retry</button>
+            `;
+            const retryBtn = _container.querySelector('[data-action="retry-load"]');
+            if (retryBtn) retryBtn.addEventListener('click', () => render(_container));
+            return;
+        }
+
         if (!ParlourTTS.available()) {
             _container.innerHTML = `
                 <h2 class="gd-title">Listening Practice</h2>
@@ -287,9 +344,9 @@ const ListeningDriller = (function () {
                     words, all by ear. Play as many times as you like.</p>
 
                 <div class="vb-mode-switcher" role="tablist">
-                    <button class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
+                    <button type="button" class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
                         data-mode="${MODE.COUNT}" role="tab" aria-selected="${_mode === MODE.COUNT}">By Count</button>
-                    <button class="vb-mode-btn${_mode === MODE.TIMED ? ' active' : ''}"
+                    <button type="button" class="vb-mode-btn${_mode === MODE.TIMED ? ' active' : ''}"
                         data-mode="${MODE.TIMED}" role="tab" aria-selected="${_mode === MODE.TIMED}">Timed</button>
                 </div>
 
@@ -307,9 +364,9 @@ const ListeningDriller = (function () {
                     <div class="gd-setting">
                         <label>Track</label>
                         <div class="vb-mode-switcher" role="tablist">
-                            <button class="vb-mode-btn${_track === TRACK.CORE ? ' active' : ''}"
+                            <button type="button" class="vb-mode-btn${_track === TRACK.CORE ? ' active' : ''}"
                                 data-track="${TRACK.CORE}" role="tab" aria-selected="${_track === TRACK.CORE}">Core</button>
-                            <button class="vb-mode-btn${_track === secondTrack ? ' active' : ''}"
+                            <button type="button" class="vb-mode-btn${_track === secondTrack ? ' active' : ''}"
                                 data-track="${secondTrack}" role="tab" aria-selected="${_track === secondTrack}">${_trackLabel(secondTrack)}</button>
                         </div>
                     </div>
@@ -335,7 +392,7 @@ const ListeningDriller = (function () {
                     </div>
                 `}
 
-                <button class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>
+                <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>
             </div>
         `;
 
@@ -374,7 +431,7 @@ const ListeningDriller = (function () {
             _phase = PHASE.SETTINGS;
             _container.innerHTML = `
                 <div class="gd-empty">No listening items found for this level yet.</div>
-                <button class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
+                <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
             `;
             _container.querySelector('[data-action="change-settings"]').addEventListener('click', _abortSession);
             return;
@@ -387,13 +444,14 @@ const ListeningDriller = (function () {
             _phase = PHASE.SETTINGS;
             _container.innerHTML = `
                 <div class="gd-empty">No listening items found for this level yet.</div>
-                <button class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
+                <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
             `;
             _container.querySelector('[data-action="change-settings"]').addEventListener('click', _abortSession);
             return;
         }
 
         if (_mode === MODE.TIMED) {
+            _pausedRemainingMs = 0;
             _timeRemaining = _timerMinutes * 60;
             _endTime = Date.now() + _timeRemaining * 1000;
             _timerInterval = setInterval(_tick, 250);
@@ -419,7 +477,7 @@ const ListeningDriller = (function () {
 
     function _progressPercent() {
         if (_mode === MODE.COUNT) {
-            return Math.min(100, Math.round((_queueIndex / Math.max(1, _queue.length)) * 100));
+            return Math.min(100, Math.round((_seen / Math.max(1, _queue.length)) * 100));
         }
         const total = _timerMinutes * 60;
         const elapsed = Math.max(0, total - _timeRemaining);
@@ -434,7 +492,7 @@ const ListeningDriller = (function () {
             <div class="gd-hud">
                 <span class="gd-hud-score">${_scoreLabel()}</span>
                 ${_mode === MODE.TIMED ? `<span class="vspeed-timer-display">${_formatTime(_timeRemaining)}</span>` : ''}
-                <button class="gd-change-skill" data-action="change-settings">← Settings</button>
+                <button type="button" class="gd-change-skill" data-action="change-settings">← Settings</button>
             </div>
             <div class="gd-exercise"></div>
         `;
@@ -480,7 +538,7 @@ const ListeningDriller = (function () {
 
         _queueIndex++;
         if (_queueIndex >= _queue.length) {
-            const pool = _poolFor(_level);
+            const pool = _poolFor(_level, _track);
             _queue = _takeN(pool, Math.min(30, pool.length));
             _queueIndex = 0;
         }
@@ -543,9 +601,9 @@ const ListeningDriller = (function () {
                     </div>
                 ` : ''}
                 <div class="vspeed-results-actions">
-                    <button class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
-                    <button class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>
-                    <button class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
+                    <button type="button" class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
                 </div>
             </div>
         `;
@@ -562,6 +620,7 @@ const ListeningDriller = (function () {
 
     function _abortSession() {
         if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _pausedRemainingMs = 0;
         _phase = PHASE.SETTINGS;
         _renderSettings();
     }
@@ -570,18 +629,21 @@ const ListeningDriller = (function () {
     //  PUBLIC API
     // ================================================================
     async function render(root, options) {
+        const gen = ++_renderGen;
         _container = root;
         _ready = options ? !!options.autoStart : (_phase === PHASE.SETTINGS ? false : _ready);
 
         if (options && (options.autoStart || options.count)) {
             if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+            _pausedRemainingMs = 0;
             _phase = PHASE.SETTINGS;
         }
 
         if (_phase === PHASE.SETTINGS) {
             _container.innerHTML = `<div class="gd-loading">Loading…</div>`;
-            await _load();
-            if (options && (options.autoStart || options.count)) {
+            const ok = await _load();
+            if (gen !== _renderGen) return;
+            if (ok && options && (options.autoStart || options.count)) {
                 if (options.count) {
                     _mode = MODE.COUNT;
                     _questionCount = options.count;
@@ -604,8 +666,11 @@ const ListeningDriller = (function () {
     // against a container that's already been torn down. Idempotent: safe
     // to call even when no timer is running.
     function stop() {
+        _renderGen++;
         if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+        _pausedRemainingMs = 0;
         _phase = PHASE.SETTINGS;
+        if (typeof ParlourTTS !== 'undefined' && ParlourTTS.stop) ParlourTTS.stop();
     }
 
     return { render, stop, _secondTrack, _poolFor, _load };

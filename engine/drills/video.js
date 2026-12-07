@@ -22,8 +22,70 @@ const VideoDriller = (function () {
     let _clozeSubMode = 'easy'; // 'easy' | 'hard'
     let _showTranslations = false;
     let _quizAnswers = {}; // { [qId]: selectedIndex }
+    let _quizOptionOrder = {}; // { [qId]: [origIdx0, origIdx1, ...] }
     let _clozeChecked = false; // tips/notes revealed only when user checks answers
+    let _renderGen = 0;
     const _awardedVideos = new Set();
+    const _awardedQuizVideos = new Set();
+
+    function _esc(text) {
+        if (typeof UI !== 'undefined' && UI.escape) return UI.escape(text);
+        return String(text == null ? '' : text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function _targetLangAttr() {
+        const base = (typeof Lang !== 'undefined' && Lang.baseCode)
+            ? Lang.baseCode()
+            : String((typeof Lang !== 'undefined' && Lang.code) ? Lang.code() : 'es').toLowerCase().split('-')[0];
+        return _esc(base || 'es');
+    }
+
+    function _isOffline() {
+        return typeof navigator !== 'undefined' && navigator.onLine === false;
+    }
+
+    function _shuffledIndices(n) {
+        const idx = Array.from({ length: n }, (_, i) => i);
+        for (let i = idx.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [idx[i], idx[j]] = [idx[j], idx[i]];
+        }
+        return idx;
+    }
+
+    function _prepareQuizOptionOrder(video) {
+        _quizOptionOrder = {};
+        if (!video || !Array.isArray(video.questions)) return;
+        video.questions.forEach(q => {
+            if (q && Array.isArray(q.options) && q.options.length > 1) {
+                _quizOptionOrder[q.id] = _shuffledIndices(q.options.length);
+            }
+        });
+    }
+
+    function _displayQuizOptions(q) {
+        const opts = (q && Array.isArray(q.options)) ? q.options : [];
+        const order = (_quizOptionOrder[q.id] && _quizOptionOrder[q.id].length === opts.length)
+            ? _quizOptionOrder[q.id]
+            : opts.map((_, i) => i);
+        return order.map(origIdx => ({ origIdx, text: opts[origIdx] }));
+    }
+
+    if (typeof document !== 'undefined') {
+        document.addEventListener('language-changed', () => {
+            _renderGen++;
+            _videos = [];
+            _currentVideoId = null;
+            _quizAnswers = {};
+            _quizOptionOrder = {};
+            _clozeChecked = false;
+            stop();
+        });
+    }
 
     // Built-in fallback video collection in case of offline / test environments
     const _FALLBACK_VIDEOS = [
@@ -231,7 +293,8 @@ const VideoDriller = (function () {
             .toLowerCase()
             .normalize("NFD")
             .replace(/[\u0300-\u036f]/g, "")
-            .replace(/[¿¡,.]/g, '');
+            .replace(/[¿¡,.]/g, '')
+            .replace(/\s+/g, ' ');
     }
 
     function _getCurrentVideo() {
@@ -241,25 +304,27 @@ const VideoDriller = (function () {
     function _renderBaseHtml() {
         if (!_videos || !_videos.length) {
             return `
-                <div class="wk-music-root wk-video-root" style="padding-top: 16px;">
+                <div class="wk-music-root wk-video-root wk-music-root-empty">
                     <div class="sp-setup-head">
-                        <h3 style="margin-top:0;">No videos available</h3>
-                        <p class="sp-setup-desc" style="color: var(--muted);">There are no authentic video listening drills available for this language yet.</p>
+                        <h3 class="wk-music-empty-title">No videos available</h3>
+                        <p class="sp-setup-desc wk-music-desc">There are no authentic video listening drills available for this language yet.</p>
                     </div>
                 </div>
             `;
         }
         const current = _getCurrentVideo();
+        const tLang = _targetLangAttr();
+        const offline = _isOffline();
         const optionsHtml = _videos.map(v => `
-            <option value="${v.id}" ${v.id === current.id ? 'selected' : ''}>
-                ${v.title} — ${v.source} (${v.level || 'B1'}${v.origin ? ' · ' + v.origin : ''})
+            <option value="${_esc(v.id)}" ${v.id === current.id ? 'selected' : ''}>
+                ${_esc(v.title)} — ${_esc(v.source)} (${_esc(v.level || 'B1')}${v.origin ? ' · ' + _esc(v.origin) : ''})
             </option>
         `).join('');
 
         return `
-            <div class="wk-music-root wk-video-root" style="padding-top: 8px;">
-                <div class="sp-setup-head" style="margin-bottom: 14px;">
-                    <p class="sp-setup-desc" style="margin: 0; color: var(--muted); font-size: 0.92rem;">
+            <div class="wk-music-root wk-video-root">
+                <div class="sp-setup-head wk-music-intro">
+                    <p class="sp-setup-desc wk-music-desc">
                         Authentic video listening practice with native reportage and interviews. Watch the video, solve comprehension quizzes, complete Cloze exercises, or read the verified transcript with word lookup.
                     </p>
                 </div>
@@ -273,56 +338,62 @@ const VideoDriller = (function () {
                     </div>
 
                     <div class="wk-music-cluster">
-                        <button type="button" class="wk-music-btn ${_showTranslations ? 'is-active' : ''}" id="wk-video-toggle-trans">
+                        <button type="button" class="wk-music-btn ${_showTranslations ? 'is-active' : ''}" id="wk-video-toggle-trans" aria-pressed="${_showTranslations ? 'true' : 'false'}">
                             ${_showTranslations ? 'Translations: On' : 'Translations: Off'}
                         </button>
                     </div>
                 </div>
 
-                <div class="wk-music-tabs">
-                    <button type="button" class="wk-music-tab ${_activeTab === 'quiz' ? 'is-active' : ''}" data-video-tab="quiz">Comprehension Quiz</button>
-                    <button type="button" class="wk-music-tab ${_activeTab === 'cloze' ? 'is-active' : ''}" data-video-tab="cloze">Fill-in-the-Blank</button>
-                    <button type="button" class="wk-music-tab ${_activeTab === 'transcript' ? 'is-active' : ''}" data-video-tab="transcript">Transcript</button>
+                <div class="wk-music-tabs" role="tablist" aria-label="Video practice mode">
+                    <button type="button" class="wk-music-tab ${_activeTab === 'quiz' ? 'is-active' : ''}" data-video-tab="quiz" role="tab" aria-selected="${_activeTab === 'quiz' ? 'true' : 'false'}">Comprehension Quiz</button>
+                    <button type="button" class="wk-music-tab ${_activeTab === 'cloze' ? 'is-active' : ''}" data-video-tab="cloze" role="tab" aria-selected="${_activeTab === 'cloze' ? 'true' : 'false'}">Fill-in-the-Blank</button>
+                    <button type="button" class="wk-music-tab ${_activeTab === 'transcript' ? 'is-active' : ''}" data-video-tab="transcript" role="tab" aria-selected="${_activeTab === 'transcript' ? 'true' : 'false'}">Transcript</button>
                 </div>
 
                 <div class="wk-music-grid">
                     <aside class="wk-music-player-col">
                         <div class="wk-music-video-wrap">
-                            <iframe id="wk-video-yt-iframe"
-                                    src="https://www.youtube-nocookie.com/embed/${current.youtubeId}?enablejsapi=1&rel=0&modestbranding=1"
-                                    allow="autoplay; encrypted-media"
-                                    allowfullscreen></iframe>
+                            ${offline ? `
+                                <div class="wk-media-offline-notice" role="status">
+                                    <strong>Offline</strong>
+                                    <span>YouTube playback needs an internet connection. The quiz, transcript, word lookup, and Cloze exercises still work offline.</span>
+                                </div>
+                            ` : `
+                                <iframe id="wk-video-yt-iframe"
+                                        title="${_esc(current.title)} — ${_esc(current.source)}"
+                                        src="https://www.youtube-nocookie.com/embed/${_esc(current.youtubeId)}?enablejsapi=1&rel=0&modestbranding=1"
+                                        allow="autoplay; encrypted-media"
+                                        allowfullscreen></iframe>
+                            `}
                         </div>
 
-                        <div style="margin: 6px 0 10px; display: flex; justify-content: flex-end;">
-                            <a id="wk-video-yt-link" href="https://www.youtube.com/watch?v=${current.youtubeId}" target="_blank" rel="noopener noreferrer" class="wk-music-yt-link" style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.8rem; color: var(--primary); text-decoration: none; opacity: 0.85;">
+                        <div class="wk-music-yt-row">
+                            <a id="wk-video-yt-link" href="https://www.youtube.com/watch?v=${_esc(current.youtubeId)}" target="_blank" rel="noopener noreferrer" class="wk-music-yt-link">
                                 Open on YouTube ↗
                             </a>
                         </div>
 
                         <div class="wk-music-status-card">
                             <span id="wk-video-status-mode-label">Comprehension Quiz</span>
-                            <span class="wk-music-badge" id="wk-video-score-readout">0 answered</span>
+                            <span class="wk-music-badge" id="wk-video-score-readout" aria-live="polite">0 answered</span>
                         </div>
 
                         <div class="wk-music-helper" id="wk-video-helper-text">
                             Watch the reportage and answer the comprehension questions based on the video arguments and figures.
                         </div>
 
-                        ${_activeTab === 'cloze' ? `
-                            <div class="wk-video-cloze-submodes" style="margin-top: 12px; display: flex; gap: 8px;">
-                                <button type="button" class="wk-music-btn ${_clozeSubMode === 'easy' ? 'is-active' : ''}" id="wk-video-sub-easy" style="flex: 1; font-size: 0.82rem; padding: 6px 10px;">Easy (Choices)</button>
-                                <button type="button" class="wk-music-btn ${_clozeSubMode === 'hard' ? 'is-active' : ''}" id="wk-video-sub-hard" style="flex: 1; font-size: 0.82rem; padding: 6px 10px;">Hard (Typing)</button>
-                            </div>
-                        ` : ''}
+                        <div class="wk-video-cloze-submodes${_activeTab === 'cloze' ? '' : ' hidden'}" id="wk-video-cloze-submodes">
+                            <button type="button" class="wk-music-btn wk-video-sub-btn ${_clozeSubMode === 'easy' ? 'is-active' : ''}" id="wk-video-sub-easy" aria-pressed="${_clozeSubMode === 'easy' ? 'true' : 'false'}">Easy (Choices)</button>
+                            <button type="button" class="wk-music-btn wk-video-sub-btn ${_clozeSubMode === 'hard' ? 'is-active' : ''}" id="wk-video-sub-hard" aria-pressed="${_clozeSubMode === 'hard' ? 'true' : 'false'}">Hard (Typing)</button>
+                        </div>
                     </aside>
 
                     <main class="wk-music-lyrics-col">
-                        <div class="wk-music-lyrics-sheet" id="wk-video-content-sheet">
+                        <div class="wk-music-lyrics-sheet" id="wk-video-content-sheet" lang="${tLang}">
                             <!-- Rendered by _renderTabBody -->
                         </div>
 
-                        <div class="wk-music-actions" id="wk-video-exercise-actions" style="display: none;">
+                        <div class="wk-music-actions${_activeTab === 'cloze' ? '' : ' hidden'}" id="wk-video-exercise-actions">
                             <button type="button" class="wk-music-btn is-active" id="wk-video-btn-check">Check All</button>
                             <button type="button" class="wk-music-btn" id="wk-video-btn-reveal">Reveal Answers</button>
                             <button type="button" class="wk-music-btn" id="wk-video-btn-reset">Reset</button>
@@ -336,20 +407,23 @@ const VideoDriller = (function () {
     function _renderTabBody() {
         const sheetEl = document.getElementById('wk-video-content-sheet');
         const actionsEl = document.getElementById('wk-video-exercise-actions');
+        const subModesEl = document.getElementById('wk-video-cloze-submodes');
         const modeLabel = document.getElementById('wk-video-status-mode-label');
         const helperText = document.getElementById('wk-video-helper-text');
         const current = _getCurrentVideo();
-        if (!sheetEl) return;
+        if (!sheetEl || !current) return;
 
         sheetEl.innerHTML = '';
 
         if (_activeTab === 'quiz') {
-            if (actionsEl) actionsEl.style.display = 'none';
+            if (actionsEl) actionsEl.classList.add('hidden');
+            if (subModesEl) subModesEl.classList.add('hidden');
             if (modeLabel) modeLabel.textContent = 'Comprehension Quiz';
             if (helperText) helperText.textContent = 'Watch the reportage and answer the comprehension questions based on the video arguments and figures.';
             _renderQuiz(sheetEl, current);
         } else if (_activeTab === 'cloze') {
-            if (actionsEl) actionsEl.style.display = 'flex';
+            if (actionsEl) actionsEl.classList.remove('hidden');
+            if (subModesEl) subModesEl.classList.remove('hidden');
             if (modeLabel) modeLabel.textContent = _clozeSubMode === 'easy' ? 'Listening Cloze (Easy)' : 'Listening Cloze (Hard)';
             if (helperText) {
                 helperText.textContent = _clozeSubMode === 'easy'
@@ -358,7 +432,8 @@ const VideoDriller = (function () {
             }
             _renderCloze(sheetEl, current);
         } else {
-            if (actionsEl) actionsEl.style.display = 'none';
+            if (actionsEl) actionsEl.classList.add('hidden');
+            if (subModesEl) subModesEl.classList.add('hidden');
             if (modeLabel) modeLabel.textContent = 'Authentic Transcript';
             if (helperText) helperText.textContent = 'Follow along with the verified authentic transcript. Tap any word to look up definitions and grammar in the Lexicon.';
             _renderTranscript(sheetEl, current);
@@ -377,68 +452,56 @@ const VideoDriller = (function () {
             return;
         }
 
+        const tLang = _targetLangAttr();
         const wrap = document.createElement('div');
         wrap.className = 'wk-video-quiz-list';
-        wrap.style.display = 'flex';
-        wrap.style.flexDirection = 'column';
-        wrap.style.gap = '18px';
 
         questions.forEach((q, qIdx) => {
             const card = document.createElement('div');
             card.className = 'wk-video-quiz-card';
-            card.style.background = 'var(--panel)';
-            card.style.border = '1px solid var(--border)';
-            card.style.borderRadius = 'var(--radius-md, 8px)';
-            card.style.padding = '14px 16px';
 
             const answeredIndex = _quizAnswers[q.id];
             const isAnswered = typeof answeredIndex === 'number';
 
             const title = document.createElement('div');
             title.className = 'wk-video-quiz-q';
-            title.style.fontWeight = '600';
-            title.style.fontSize = '0.96rem';
-            title.style.marginBottom = '10px';
-            title.style.color = 'var(--ink)';
+            title.setAttribute('lang', tLang);
             title.textContent = `${qIdx + 1}. ${q.question}`;
             card.appendChild(title);
 
             const optList = document.createElement('div');
             optList.className = 'wk-video-quiz-options';
-            optList.style.display = 'flex';
-            optList.style.flexDirection = 'column';
-            optList.style.gap = '6px';
 
-            q.options.forEach((optText, optIdx) => {
+            _displayQuizOptions(q).forEach(({ origIdx, text }) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'wk-video-quiz-opt';
-                btn.style.textAlign = 'left';
-                btn.style.padding = '8px 12px';
-                btn.style.fontSize = '0.9rem';
-                btn.style.border = '1px solid var(--border)';
-                btn.style.borderRadius = 'var(--radius-sm, 6px)';
-                btn.style.background = 'var(--wash)';
-                btn.style.cursor = isAnswered ? 'default' : 'pointer';
-                btn.style.transition = 'all var(--dur-fast, 0.15s)';
-                btn.textContent = optText;
+                btn.setAttribute('lang', tLang);
+                btn.textContent = text;
 
                 if (isAnswered) {
-                    if (optIdx === q.answerIndex) {
-                        btn.style.background = 'rgba(46, 125, 50, 0.15)';
-                        btn.style.borderColor = 'var(--accent, #2e7d32)';
-                        btn.style.color = 'var(--accent, #2e7d32)';
-                        btn.style.fontWeight = '600';
-                    } else if (optIdx === answeredIndex) {
-                        btn.style.background = 'rgba(211, 47, 47, 0.15)';
-                        btn.style.borderColor = '#d32f2f';
-                        btn.style.color = '#d32f2f';
+                    btn.disabled = true;
+                    if (origIdx === q.answerIndex) {
+                        btn.classList.add('is-correct');
+                    } else if (origIdx === answeredIndex) {
+                        btn.classList.add('is-wrong');
                     } else {
-                        btn.style.opacity = '0.6';
+                        btn.classList.add('is-dimmed');
                     }
                 } else {
                     btn.addEventListener('click', () => {
-                        _quizAnswers[q.id] = optIdx;
+                        _quizAnswers[q.id] = origIdx;
+                        const answeredCount = questions.filter(item => typeof _quizAnswers[item.id] === 'number').length;
+                        if (answeredCount === questions.length) {
+                            const correctCount = questions.filter(item => _quizAnswers[item.id] === item.answerIndex).length;
+                            if (typeof DrillHistory !== 'undefined' && DrillHistory.record) {
+                                DrillHistory.record('video', { correct: correctCount, wrong: questions.length - correctCount });
+                            }
+                            if (correctCount > 0 && video.id && !_awardedQuizVideos.has(video.id) && typeof XP !== 'undefined' && typeof XP.award === 'function') {
+                                _awardedQuizVideos.add(video.id);
+                                XP.award(Math.max(5, correctCount * 3), 'video-driller', 'Learn from Video');
+                            }
+                        }
                         _renderTabBody();
                     });
                 }
@@ -449,19 +512,30 @@ const VideoDriller = (function () {
 
             if (isAnswered && q.explanation) {
                 const expl = document.createElement('div');
-                expl.className = 'wk-video-quiz-expl';
-                expl.style.marginTop = '10px';
-                expl.style.padding = '8px 10px';
-                expl.style.borderRadius = 'var(--radius-sm, 6px)';
-                expl.style.fontSize = '0.85rem';
-                expl.style.background = 'var(--wash)';
-                expl.style.borderLeft = `3px solid ${answeredIndex === q.answerIndex ? 'var(--accent, #2e7d32)' : '#d32f2f'}`;
-                expl.innerHTML = `<strong>${answeredIndex === q.answerIndex ? '✓ Correcto:' : '✗ Explicación:'}</strong> ${q.explanation}`;
+                expl.className = `wk-video-quiz-expl ${answeredIndex === q.answerIndex ? 'is-correct' : 'is-wrong'}`;
+                expl.innerHTML = `<strong>${answeredIndex === q.answerIndex ? '✓ Correct:' : '✗ Explanation:'}</strong> <span lang="${tLang}">${_esc(q.explanation)}</span>`;
                 card.appendChild(expl);
             }
 
             wrap.appendChild(card);
         });
+
+        if (Object.keys(_quizAnswers).length > 0) {
+            const resetRow = document.createElement('div');
+            resetRow.className = 'wk-video-quiz-actions';
+            const resetBtn = document.createElement('button');
+            resetBtn.type = 'button';
+            resetBtn.className = 'wk-music-btn';
+            resetBtn.id = 'wk-video-quiz-reset';
+            resetBtn.textContent = 'Reset Quiz';
+            resetBtn.addEventListener('click', () => {
+                _quizAnswers = {};
+                _prepareQuizOptionOrder(video);
+                _renderTabBody();
+            });
+            resetRow.appendChild(resetBtn);
+            wrap.appendChild(resetRow);
+        }
 
         sheetEl.appendChild(wrap);
     }
@@ -486,12 +560,6 @@ const VideoDriller = (function () {
             // Cloze item number badge
             const numBadge = document.createElement('span');
             numBadge.className = 'wk-video-cloze-num';
-            numBadge.style.display = 'inline-block';
-            numBadge.style.minWidth = '22px';
-            numBadge.style.marginRight = '8px';
-            numBadge.style.fontWeight = '700';
-            numBadge.style.fontSize = '0.95rem';
-            numBadge.style.color = 'var(--muted)';
             numBadge.textContent = `${lineIdx + 1}.`;
             lineEl.appendChild(numBadge);
 
@@ -507,6 +575,7 @@ const VideoDriller = (function () {
                         const select = document.createElement('select');
                         select.className = 'wk-music-blank-select';
                         select.dataset.answer = targetWord;
+                        select.setAttribute('aria-label', `Missing word for item ${lineIdx + 1}`);
 
                         const emptyOpt = document.createElement('option');
                         emptyOpt.value = '';
@@ -536,6 +605,7 @@ const VideoDriller = (function () {
                         input.className = 'wk-music-blank-input';
                         input.dataset.answer = targetWord;
                         input.placeholder = '____';
+                        input.setAttribute('aria-label', `Missing word for item ${lineIdx + 1}`);
                         input.addEventListener('input', () => {
                             input.classList.remove('is-correct', 'is-wrong');
                             _updateScoreReadout();
@@ -570,20 +640,15 @@ const VideoDriller = (function () {
 
             if (_showTranslations && line.english) {
                 const transEl = document.createElement('div');
-                transEl.className = 'wk-music-line-trans';
-                transEl.style.paddingLeft = '30px';
+                transEl.className = 'wk-music-line-trans wk-video-line-trans';
                 transEl.textContent = line.english;
                 lineEl.appendChild(transEl);
             }
 
             if (line.note) {
                 const noteEl = document.createElement('div');
-                noteEl.className = 'wk-music-line-note wk-video-line-note';
-                noteEl.style.marginLeft = '30px';
-                if (!_clozeChecked) {
-                    noteEl.style.display = 'none';
-                }
-                noteEl.innerHTML = `<span class="wk-note-tag">Tip</span> <span class="wk-note-body">${line.note}</span>`;
+                noteEl.className = `wk-music-line-note wk-video-line-note${_clozeChecked ? '' : ' hidden'}`;
+                noteEl.innerHTML = `<span class="wk-note-tag">Tip</span> <span class="wk-note-body">${_esc(line.note)}</span>`;
                 lineEl.appendChild(noteEl);
             }
 
@@ -603,26 +668,18 @@ const VideoDriller = (function () {
             return;
         }
 
+        const tLang = _targetLangAttr();
         const wrap = document.createElement('div');
         wrap.className = 'wk-video-transcript-wrap';
-        wrap.style.display = 'flex';
-        wrap.style.flexDirection = 'column';
-        wrap.style.gap = '16px';
 
         paragraphs.forEach((p, idx) => {
             const pBox = document.createElement('div');
             pBox.className = 'wk-video-p-box';
-            pBox.style.padding = '12px 14px';
-            pBox.style.background = 'var(--panel)';
-            pBox.style.border = '1px solid var(--border)';
-            pBox.style.borderRadius = 'var(--radius-md, 8px)';
 
             const targetText = p.target || p.hungarian || p.spanish || p.text || '';
             const textEl = document.createElement('div');
             textEl.className = 'wk-video-spanish-text wk-video-target-text';
-            textEl.style.lineHeight = '1.7';
-            textEl.style.fontSize = '0.96rem';
-            textEl.style.color = 'var(--ink)';
+            textEl.setAttribute('lang', tLang);
 
             if (typeof Reader !== 'undefined' && Reader.makeClickable) {
                 textEl.innerHTML = Reader.makeClickable(targetText);
@@ -634,11 +691,6 @@ const VideoDriller = (function () {
             if (_showTranslations && p.english) {
                 const engP = document.createElement('div');
                 engP.className = 'wk-video-eng-text';
-                engP.style.marginTop = '8px';
-                engP.style.fontSize = '0.88rem';
-                engP.style.color = 'var(--muted)';
-                engP.style.fontStyle = 'italic';
-                engP.style.lineHeight = '1.5';
                 engP.textContent = p.english;
                 pBox.appendChild(engP);
             }
@@ -676,7 +728,7 @@ const VideoDriller = (function () {
         // Reveal tips/notes upon checking answers
         _clozeChecked = true;
         root.querySelectorAll('.wk-video-line-note').forEach(note => {
-            note.style.display = 'inline-flex';
+            note.classList.remove('hidden');
         });
 
         _updateScoreReadout(`${correctCount} of ${blanks.length} correct`);
@@ -703,7 +755,7 @@ const VideoDriller = (function () {
         // Reveal tips/notes upon revealing answers
         _clozeChecked = true;
         root.querySelectorAll('.wk-video-line-note').forEach(note => {
-            note.style.display = 'inline-flex';
+            note.classList.remove('hidden');
         });
 
         _updateScoreReadout(`${blanks.length} of ${blanks.length} correct`);
@@ -721,7 +773,7 @@ const VideoDriller = (function () {
         // Hide tips/notes upon reset
         _clozeChecked = false;
         root.querySelectorAll('.wk-video-line-note').forEach(note => {
-            note.style.display = 'none';
+            note.classList.add('hidden');
         });
 
         _updateScoreReadout();
@@ -802,15 +854,17 @@ const VideoDriller = (function () {
                 _currentVideoId = e.target.value;
                 _quizAnswers = {};
                 _clozeChecked = false;
+                const current = _getCurrentVideo();
+                _prepareQuizOptionOrder(current);
                 _renderTabBody();
 
-                const current = _getCurrentVideo();
                 const iframe = document.getElementById('wk-video-yt-iframe');
-                if (iframe) {
+                if (iframe && current) {
+                    iframe.title = `${current.title || ''} — ${current.source || ''}`;
                     iframe.src = `https://www.youtube-nocookie.com/embed/${current.youtubeId}?enablejsapi=1&rel=0&modestbranding=1`;
                 }
                 const link = document.getElementById('wk-video-yt-link');
-                if (link) {
+                if (link && current) {
                     link.href = `https://www.youtube.com/watch?v=${current.youtubeId}`;
                 }
             });
@@ -823,11 +877,12 @@ const VideoDriller = (function () {
                 _showTranslations = !_showTranslations;
                 toggleBtn.textContent = _showTranslations ? 'Translations: On' : 'Translations: Off';
                 toggleBtn.classList.toggle('is-active', _showTranslations);
+                toggleBtn.setAttribute('aria-pressed', _showTranslations ? 'true' : 'false');
                 _renderTabBody();
             });
         }
 
-        // Tab buttons
+        // Tab buttons (toggle submodes visibility without recreating YouTube iframe)
         _container.querySelectorAll('[data-video-tab]').forEach(btn => {
             btn.addEventListener('click', () => {
                 const target = btn.getAttribute('data-video-tab');
@@ -835,18 +890,10 @@ const VideoDriller = (function () {
                 _activeTab = target;
 
                 _container.querySelectorAll('[data-video-tab]').forEach(b => {
-                    b.classList.toggle('is-active', b.getAttribute('data-video-tab') === _activeTab);
+                    const active = b.getAttribute('data-video-tab') === _activeTab;
+                    b.classList.toggle('is-active', active);
+                    b.setAttribute('aria-selected', active ? 'true' : 'false');
                 });
-
-                // Update submode buttons visibility in sidebar
-                const subWrap = _container.querySelector('.wk-video-cloze-submodes');
-                if (_activeTab === 'cloze' && !subWrap) {
-                    _renderShell();
-                    return;
-                } else if (_activeTab !== 'cloze' && subWrap) {
-                    _renderShell();
-                    return;
-                }
 
                 _renderTabBody();
             });
@@ -861,7 +908,8 @@ const VideoDriller = (function () {
                 _clozeSubMode = 'easy';
                 _clozeChecked = false;
                 subEasy.classList.add('is-active');
-                if (subHard) subHard.classList.remove('is-active');
+                subEasy.setAttribute('aria-pressed', 'true');
+                if (subHard) { subHard.classList.remove('is-active'); subHard.setAttribute('aria-pressed', 'false'); }
                 _renderTabBody();
             });
         }
@@ -871,7 +919,8 @@ const VideoDriller = (function () {
                 _clozeSubMode = 'hard';
                 _clozeChecked = false;
                 subHard.classList.add('is-active');
-                if (subEasy) subEasy.classList.remove('is-active');
+                subHard.setAttribute('aria-pressed', 'true');
+                if (subEasy) { subEasy.classList.remove('is-active'); subEasy.setAttribute('aria-pressed', 'false'); }
                 _renderTabBody();
             });
         }
@@ -898,12 +947,14 @@ const VideoDriller = (function () {
     // PUBLIC INTERFACE
     // ----------------------------------------
     async function render(container, options) {
+        const gen = ++_renderGen;
         _container = container;
         if (!_container) return;
 
         _container.innerHTML = '<div class="gd-loading">Loading authentic video library…</div>';
 
         _videos = await _loadVideos();
+        if (gen !== _renderGen) return;
         if (!_videos || !_videos.length) {
             _container.innerHTML = '<div class="gd-empty">No authentic video drills found for this language.</div>';
             return;
@@ -916,13 +967,16 @@ const VideoDriller = (function () {
         }
 
         _quizAnswers = {};
+        _clozeChecked = false;
+        _prepareQuizOptionOrder(_getCurrentVideo());
         _renderShell();
     }
 
     function stop() {
+        _renderGen++;
         const iframe = document.getElementById('wk-video-yt-iframe');
         if (iframe) {
-            iframe.src = '';
+            iframe.src = 'about:blank';
         }
     }
 

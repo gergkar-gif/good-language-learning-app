@@ -55,12 +55,56 @@ const ListeningStudio = (function () {
     let _playbackSpeed = 1.0;
     let _showTranscriptInResults = true;
     let _showEnglishTranslations = false;
+    let _renderGen = 0;
+    let _optionOrder = {};
 
     function _esc(text) {
         if (typeof UI !== 'undefined' && UI.escape) return UI.escape(text);
         const d = document.createElement('div');
         d.textContent = String(text == null ? '' : text);
         return d.innerHTML;
+    }
+
+    function _targetLangAttr() {
+        const base = (typeof Lang !== 'undefined' && Lang.baseCode)
+            ? Lang.baseCode()
+            : String((typeof Lang !== 'undefined' && Lang.code) ? Lang.code() : 'es').toLowerCase().split('-')[0];
+        return _esc(base || 'es');
+    }
+
+    function _shuffledIndices(n) {
+        const idx = Array.from({ length: n }, (_, i) => i);
+        for (let i = idx.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [idx[i], idx[j]] = [idx[j], idx[i]];
+        }
+        return idx;
+    }
+
+    function _prepareTaskOptionOrder(task) {
+        _optionOrder = {};
+        if (!task || !Array.isArray(task.questions)) return;
+        task.questions.forEach(q => {
+            if (q && q.type === 'listening-mc' && Array.isArray(q.options) && q.options.length > 1) {
+                _optionOrder[q.id] = _shuffledIndices(q.options.length);
+            }
+        });
+    }
+
+    function _displayOptions(q) {
+        const opts = (q && Array.isArray(q.options)) ? q.options : [];
+        const order = (_optionOrder[q.id] && _optionOrder[q.id].length === opts.length)
+            ? _optionOrder[q.id]
+            : opts.map((_, i) => i);
+        return order.map(origIdx => ({ origIdx, text: opts[origIdx] }));
+    }
+
+    function _audioUnavailableNoticeHtml() {
+        if (typeof ParlourTTS === 'undefined' || typeof ParlourTTS.available !== 'function' || ParlourTTS.available()) {
+            return '';
+        }
+        const courseName = (typeof Lang !== 'undefined' && Lang.name) ? Lang.name() : 'course';
+        return `<div class="ls-offline-audio-notice" role="alert">Audio is unavailable right now — you are offline and this device has no ${_esc(courseName)} voice installed. Reconnect to play the recording.</div>`;
     }
 
     function _getTfnsLabels(lang) {
@@ -242,6 +286,10 @@ const ListeningStudio = (function () {
         }
 
         if (base === 'es') {
+            const isLatam = String(lang || '').toLowerCase() === 'es-latam';
+            const server = isLatam ? 'Mesero' : 'Camarero';
+            const city = isLatam ? 'Ciudad de México' : 'Madrid';
+            const juice = isLatam ? 'jugo' : 'zumo';
             return [
             {
                 id: 'ls-es-fallback-01',
@@ -249,17 +297,17 @@ const ListeningStudio = (function () {
                 title: 'En la cafetería',
                 topic: 'Pedir comida y bebida',
                 format: 'dialogue',
-                context: 'Vas a escuchar una conversación entre una clienta (Elena) y un camarero en una cafetería en Madrid.',
+                context: `Vas a escuchar una conversación entre una clienta (Elena) y un ${server.toLowerCase()} en una cafetería en ${city}.`,
                 previewSeconds: 30,
                 audio: {
                     turns: [
-                        { speaker: 'Camarero', gender: 'male', text: '¡Hola! Buenas tardes. ¿Qué le pongo?', textEn: 'Hello! Good afternoon. What can I get you?' },
+                        { speaker: server, gender: 'male', text: isLatam ? '¡Hola! Buenas tardes. ¿Qué le sirvo?' : '¡Hola! Buenas tardes. ¿Qué le pongo?', textEn: 'Hello! Good afternoon. What can I get you?' },
                         { speaker: 'Elena', gender: 'female', text: 'Hola. Para mí un café con leche y una tostada con aceite y tomate, por favor.', textEn: 'Hello. For me, a white coffee and toast with olive oil and tomato, please.' },
-                        { speaker: 'Camarero', gender: 'male', text: 'Muy bien. ¿El café con azúcar o sin azúcar?', textEn: 'Very well. Coffee with sugar or without sugar?' },
+                        { speaker: server, gender: 'male', text: 'Muy bien. ¿El café con azúcar o sin azúcar?', textEn: 'Very well. Coffee with sugar or without sugar?' },
                         { speaker: 'Elena', gender: 'female', text: 'Con azúcar, gracias. ¿Y cuánto cuesta todo?', textEn: 'With sugar, thank you. And how much is everything?' },
-                        { speaker: 'Camarero', gender: 'male', text: 'Son tres euros con cincuenta céntimos.', textEn: 'It is three euros and fifty cents.' },
-                        { speaker: 'Elena', gender: 'female', text: 'Aquí tiene cuatro euros. Quédese con el cambio.', textEn: 'Here is four euros. Keep the change.' },
-                        { speaker: 'Camarero', gender: 'male', text: 'Muchas gracias. Ahora mismo se lo traigo a la mesa tres.', textEn: 'Thank you very much. I will bring it right away to table three.' }
+                        { speaker: server, gender: 'male', text: isLatam ? 'Son tres dólares con cincuenta centavos.' : 'Son tres euros con cincuenta céntimos.', textEn: isLatam ? 'It is three dollars and fifty cents.' : 'It is three euros and fifty cents.' },
+                        { speaker: 'Elena', gender: 'female', text: isLatam ? 'Aquí tiene cuatro dólares. Quédese con el cambio.' : 'Aquí tiene cuatro euros. Quédese con el cambio.', textEn: isLatam ? 'Here is four dollars. Keep the change.' : 'Here is four euros. Keep the change.' },
+                        { speaker: server, gender: 'male', text: 'Muchas gracias. Ahora mismo se lo traigo a la mesa tres.', textEn: 'Thank you very much. I will bring it right away to table three.' }
                     ]
                 },
                 questions: [
@@ -267,7 +315,7 @@ const ListeningStudio = (function () {
                         id: 'q1',
                         type: 'listening-mc',
                         question: '¿Qué pide Elena para desayunar?',
-                        options: ['Un café con leche y una tostada', 'Un té verde y un cruasán', 'Un zumo y un bocadillo'],
+                        options: ['Un café con leche y una tostada', 'Un té verde y un cruasán', `Un ${juice} y un sándwich`],
                         correct: 0,
                         evidence: 'Para mí un café con leche y una tostada con aceite y tomate, por favor.',
                         explanation: 'Elena pide directamente un café con leche y una tostada.'
@@ -279,16 +327,18 @@ const ListeningStudio = (function () {
                         options: ['Con azúcar', 'Sin azúcar', 'Con hielo'],
                         correct: 0,
                         evidence: 'Con azúcar, gracias.',
-                        explanation: 'Elena contesta afirmativamente cuando el camarero pregunta si desea azúcar.'
+                        explanation: `Elena contesta afirmativamente cuando el ${server.toLowerCase()} pregunta si desea azúcar.`
                     },
                     {
                         id: 'q3',
                         type: 'listening-mc',
                         question: '¿Cuánto cuesta el desayuno en total?',
-                        options: ['Tres euros con cincuenta', 'Cuatro euros', 'Dos euros con cincuenta'],
+                        options: isLatam
+                            ? ['Tres dólares con cincuenta', 'Cuatro dólares', 'Dos dólares con cincuenta']
+                            : ['Tres euros con cincuenta', 'Cuatro euros', 'Dos euros con cincuenta'],
                         correct: 0,
-                        evidence: 'Son tres euros con cincuenta céntimos.',
-                        explanation: 'El camarero confirma que la cuenta total asciende a 3,50 €.'
+                        evidence: isLatam ? 'Son tres dólares con cincuenta centavos.' : 'Son tres euros con cincuenta céntimos.',
+                        explanation: `El ${server.toLowerCase()} confirma el total de la cuenta.`
                     },
                     {
                         id: 'q4',
@@ -297,7 +347,7 @@ const ListeningStudio = (function () {
                         options: ['En la mesa tres', 'En la barra', 'En la terraza'],
                         correct: 0,
                         evidence: 'Ahora mismo se lo traigo a la mesa tres.',
-                        explanation: 'El camarero indica que le servirá el pedido en la mesa número tres.'
+                        explanation: `El ${server.toLowerCase()} indica que le servirá el pedido en la mesa número tres.`
                     }
                 ]
             }
@@ -309,10 +359,21 @@ const ListeningStudio = (function () {
 
     if (typeof document !== 'undefined') {
         document.addEventListener('language-changed', () => {
+            _renderGen++;
             _tasksData = null;
             _loadedLang = null;
             _selectedTask = null;
+            _levelFilter = 'all';
+            _phase = PHASE.PICKER;
+            _userAnswers = {};
+            _optionOrder = {};
             _stopAudio();
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && (_isPlaying || _intermissionTimer)) {
+                _stopAudio();
+                _updateAudioConsole();
+            }
         });
     }
 
@@ -530,9 +591,12 @@ const ListeningStudio = (function () {
 
     // 1. Task Picker Screen
     async function _renderTaskPicker(mount) {
+        const gen = ++_renderGen;
         mount.innerHTML = '<div class="gd-loading">Loading listening passages…</div>';
         const tasks = await _loadTasks();
+        if (gen !== _renderGen) return;
 
+        const tLang = _targetLangAttr();
         const CEFR_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
         const availableLevels = Array.from(new Set(tasks.map(t => t.level).filter(Boolean)))
             .sort((a, b) => CEFR_ORDER.indexOf(a) - CEFR_ORDER.indexOf(b));
@@ -550,6 +614,8 @@ const ListeningStudio = (function () {
                     </p>
                 </div>
 
+                ${_audioUnavailableNoticeHtml()}
+
                 ${availableLevels.length > 1 ? `
                     <div class="wk-config-group">
                         <label class="wk-config-label">Level</label>
@@ -564,25 +630,25 @@ const ListeningStudio = (function () {
 
                 <div class="sp-scenarios-grid ls-tasks-grid">
                     ${filteredTasks.length === 0 ? `
-                        <div class="sp-empty-state" style="padding: 40px 20px; text-align: center; color: var(--text-muted);">
+                        <div class="sp-empty-state ls-empty-state">
                             No listening tasks available yet for this course.
                         </div>
                     ` : filteredTasks.map(task => {
                         const turnsCount = (task.audio && task.audio.turns) ? task.audio.turns.length : 0;
                         const questionsCount = (task.questions) ? task.questions.length : 0;
                         return `
-                            <div class="sp-scenario-card ls-task-card" data-select-task="${_esc(task.id)}">
+                            <button type="button" class="sp-scenario-card ls-task-card" data-select-task="${_esc(task.id)}">
                                 <div class="sp-scenario-card-header">
                                     <span class="sp-level-pill">${_esc(task.level)}</span>
                                     <span class="sp-turns-pill">${turnsCount} turns · ${questionsCount} questions</span>
                                 </div>
-                                <h3 class="wk-card-title">${_esc(task.title)}</h3>
-                                <p class="wk-card-sub">${_esc(task.context || task.topic || 'Audio comprehension task')}</p>
+                                <h3 class="wk-card-title" lang="${tLang}">${_esc(task.title)}</h3>
+                                <p class="wk-card-sub" lang="${tLang}">${_esc(task.context || task.topic || 'Audio comprehension task')}</p>
                                 <div class="ls-task-card-footer">
                                     <span class="ls-format-badge">${_esc(task.format || 'dialogue')}</span>
                                     <span class="ls-task-arrow">Start task →</span>
                                 </div>
-                            </div>
+                            </button>
                         `;
                     }).join('')}
                 </div>
@@ -602,6 +668,7 @@ const ListeningStudio = (function () {
                 _selectedTask = tasks.find(t => t.id === id);
                 if (_selectedTask) {
                     _userAnswers = {};
+                    _prepareTaskOptionOrder(_selectedTask);
                     _phase = PHASE.PREVIEW;
                     _renderComprehension(mount);
                 }
@@ -613,6 +680,7 @@ const ListeningStudio = (function () {
     function _renderTaskPreview(mount) {
         if (!_selectedTask) { _phase = PHASE.PICKER; return _renderComprehension(mount); }
 
+        const tLang = _targetLangAttr();
         const questions = _selectedTask.questions || [];
 
         mount.innerHTML = `
@@ -623,13 +691,15 @@ const ListeningStudio = (function () {
                 </button>
 
                 <div class="sp-setup-head">
-                    <div class="sp-prompt-card-head" style="margin-bottom:8px;">
+                    <div class="sp-prompt-card-head ls-preview-head-row">
                         <span class="sp-level-pill">${_esc(_selectedTask.level)}</span>
-                        <span class="sp-words-target">${_selectedTask.format || 'Dialogue'}</span>
+                        <span class="sp-words-target">${_esc(_selectedTask.format || 'Dialogue')}</span>
                     </div>
-                    <h2 class="sp-setup-title">${_esc(_selectedTask.title)}</h2>
-                    <p class="sp-setup-desc">${_esc(_selectedTask.context)}</p>
+                    <h2 class="sp-setup-title" lang="${tLang}">${_esc(_selectedTask.title)}</h2>
+                    <p class="sp-setup-desc" lang="${tLang}">${_esc(_selectedTask.context)}</p>
                 </div>
+
+                ${_audioUnavailableNoticeHtml()}
 
                 <div class="ls-exam-protocol-banner">
                     <div class="ls-protocol-badge">CEFR 2-Pass Protocol</div>
@@ -646,10 +716,10 @@ const ListeningStudio = (function () {
                             <div class="ls-preview-q-item">
                                 <span class="ls-preview-num">${idx + 1}.</span>
                                 <div class="ls-preview-text">
-                                    <div class="ls-q-title">${_esc(q.question || q.statement)}</div>
+                                    <div class="ls-q-title" lang="${tLang}">${_esc(q.question || q.statement)}</div>
                                     ${q.options ? `
                                         <div class="ls-preview-options-row">
-                                            ${q.options.map(opt => `<span class="ls-preview-opt-chip">${_esc(opt)}</span>`).join('')}
+                                            ${_displayOptions(q).map(opt => `<span class="ls-preview-opt-chip" lang="${tLang}">${_esc(opt.text)}</span>`).join('')}
                                         </div>
                                     ` : ''}
                                 </div>
@@ -658,7 +728,7 @@ const ListeningStudio = (function () {
                     </div>
                 </div>
 
-                <div class="sp-action-row" style="margin-top:24px;">
+                <div class="sp-action-row ls-action-row-top">
                     <button type="button" class="btn btn-primary ls-start-btn" data-action="start-listening">
                         ▶ Begin Listening (Pass 1 of 2)
                     </button>
@@ -700,13 +770,14 @@ const ListeningStudio = (function () {
                 </div>
 
                 <!-- Audio Console Box -->
+                ${_audioUnavailableNoticeHtml()}
                 <div class="lt-audio-console" id="ls-audio-console"></div>
 
                 <!-- Questions List -->
                 <div class="ls-questions-container" id="ls-questions-list"></div>
 
                 <!-- Submission Controls -->
-                <div class="sp-action-row" style="margin-top:24px;">
+                <div class="sp-action-row ls-action-row-top">
                     <button type="button" class="btn btn-primary" id="ls-submit-answers-btn" data-action="submit-answers">
                         Check Answers & Review Evidence
                     </button>
@@ -797,7 +868,7 @@ const ListeningStudio = (function () {
         consoleEl.innerHTML = `
             <div class="lt-audio-console-top">
                 <div class="lt-audio-icon ${_isPlaying ? 'is-playing' : ''}" aria-hidden="true">${audioIconHtml}</div>
-                <div class="lt-audio-status-wrap">
+                <div class="lt-audio-status-wrap" role="status" aria-live="polite">
                     <span class="lt-audio-status-label">${_esc(statusTitle)}</span>
                     <span class="lt-audio-status-detail">${_esc(statusSub)}</span>
                 </div>
@@ -832,6 +903,7 @@ const ListeningStudio = (function () {
         const listEl = document.getElementById('ls-questions-list');
         if (!listEl || !_selectedTask) return;
 
+        const tLang = _targetLangAttr();
         const questions = _selectedTask.questions || [];
 
         listEl.innerHTML = questions.map((q, qIndex) => {
@@ -843,10 +915,10 @@ const ListeningStudio = (function () {
                 return `
                     <div class="lt-question-card" data-qid="${_esc(q.id)}">
                         <div class="lt-q-num">Question ${qIndex + 1}</div>
-                        <div class="lt-q-text">${_esc(q.statement)}</div>
-                        <div class="lt-options-row">
+                        <div class="lt-q-text" lang="${tLang}">${_esc(q.statement)}</div>
+                        <div class="lt-options-row" role="radiogroup" aria-label="Question ${qIndex + 1} choices">
                             ${labels.map((lbl, idx) => `
-                                <button type="button" class="lt-opt-btn ${userAns === idx ? 'selected' : ''}" data-ans="${idx}">
+                                <button type="button" class="lt-opt-btn ${userAns === idx ? 'selected' : ''}" role="radio" aria-checked="${userAns === idx ? 'true' : 'false'}" data-ans="${idx}" lang="${tLang}">
                                     ${_esc(lbl)}
                                 </button>
                             `).join('')}
@@ -855,16 +927,17 @@ const ListeningStudio = (function () {
                 `;
             }
 
-            // listening-mc
+            // listening-mc (shuffled per task start)
+            const displayOpts = _displayOptions(q);
             return `
                 <div class="lt-question-card" data-qid="${_esc(q.id)}">
                     <div class="lt-q-num">Question ${qIndex + 1}</div>
-                    <div class="lt-q-text">${_esc(q.question)}</div>
-                    <div class="lt-options-col">
-                        ${(q.options || []).map((opt, idx) => `
-                            <button type="button" class="lt-opt-btn ${userAns === idx ? 'selected' : ''}" data-ans="${idx}">
-                                <span class="lt-opt-bullet">${String.fromCharCode(65 + idx)}.</span>
-                                <span class="lt-opt-label">${_esc(opt)}</span>
+                    <div class="lt-q-text" lang="${tLang}">${_esc(q.question)}</div>
+                    <div class="lt-options-col" role="radiogroup" aria-label="Question ${qIndex + 1} choices">
+                        ${displayOpts.map((opt, dispIdx) => `
+                            <button type="button" class="lt-opt-btn ${userAns === opt.origIdx ? 'selected' : ''}" role="radio" aria-checked="${userAns === opt.origIdx ? 'true' : 'false'}" data-ans="${opt.origIdx}">
+                                <span class="lt-opt-bullet">${String.fromCharCode(65 + dispIdx)}.</span>
+                                <span class="lt-opt-label" lang="${tLang}">${_esc(opt.text)}</span>
                             </button>
                         `).join('')}
                     </div>
@@ -872,14 +945,18 @@ const ListeningStudio = (function () {
             `;
         }).join('');
 
-        // Attach option selection events
+        // Attach option selection events (update in-place to preserve keyboard focus)
         listEl.querySelectorAll('.lt-opt-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const card = btn.closest('.lt-question-card');
                 const qid = card.getAttribute('data-qid');
                 const ansIdx = parseInt(btn.getAttribute('data-ans'), 10);
                 _userAnswers[qid] = ansIdx;
-                _renderQuestionsList();
+                card.querySelectorAll('.lt-opt-btn').forEach(sibling => {
+                    const isSelected = sibling === btn;
+                    sibling.classList.toggle('selected', isSelected);
+                    sibling.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+                });
             });
         });
     }
@@ -888,6 +965,7 @@ const ListeningStudio = (function () {
     function _renderResults(mount) {
         if (!_selectedTask) { _phase = PHASE.PICKER; return _renderComprehension(mount); }
 
+        const tLang = _targetLangAttr();
         const questions = _selectedTask.questions || [];
         let score = 0;
         questions.forEach(q => {
@@ -901,7 +979,7 @@ const ListeningStudio = (function () {
             <div class="sp-driller-wrap">
                 <div class="sp-setup-head">
                     <h2 class="sp-setup-title">Task Results</h2>
-                    <p class="sp-setup-desc">${_esc(_selectedTask.level)} · ${_esc(_selectedTask.title)}</p>
+                    <p class="sp-setup-desc">${_esc(_selectedTask.level)} · <span lang="${tLang}">${_esc(_selectedTask.title)}</span></p>
                 </div>
 
                 <div class="ls-results-banner ${passed ? 'ls-banner-pass' : 'ls-banner-retry'}">
@@ -914,7 +992,7 @@ const ListeningStudio = (function () {
                     </div>
                 </div>
 
-                <div class="sp-action-row" style="margin-bottom:20px;">
+                <div class="sp-action-row ls-action-row-bottom">
                     <button type="button" class="btn btn-secondary" data-action="toggle-transcript">
                         ${_showTranscriptInResults ? 'Hide Transcript' : 'Show Full Audio Transcript'}
                     </button>
@@ -933,7 +1011,7 @@ const ListeningStudio = (function () {
                                     <span class="lt-turn-speaker">${_esc(t.speaker)}:</span>
                                     <button type="button" class="lt-audio-btn-sm" data-play-turn="${idx}">▶ Replay</button>
                                 </div>
-                                <span class="lt-turn-text">${_esc(t.text)}</span>
+                                <span class="lt-turn-text" lang="${tLang}">${_esc(t.text)}</span>
                                 ${_showEnglishTranslations && t.textEn ? `
                                     <div class="lt-turn-translation">${_esc(t.textEn)}</div>
                                 ` : ''}
@@ -962,17 +1040,17 @@ const ListeningStudio = (function () {
                                         ${isCorrect ? '✓ Correct' : '✗ Incorrect'}
                                     </span>
                                 </div>
-                                <div class="lt-q-text">${_esc(q.question || q.statement)}</div>
+                                <div class="lt-q-text" lang="${tLang}">${_esc(q.question || q.statement)}</div>
 
                                 <div class="lt-review-answers-box">
                                     <div class="lt-ans-row">
                                         <span class="lt-ans-lbl">Your Answer:</span>
-                                        <span class="lt-ans-val ${isCorrect ? 'lt-ans-correct' : 'lt-ans-wrong'}">${_esc(userLabel)}</span>
+                                        <span class="lt-ans-val ${isCorrect ? 'lt-ans-correct' : 'lt-ans-wrong'}"${userAns != null ? ` lang="${tLang}"` : ''}>${_esc(userLabel)}</span>
                                     </div>
                                     ${!isCorrect ? `
                                         <div class="lt-ans-row">
                                             <span class="lt-ans-lbl">Correct Answer:</span>
-                                            <span class="lt-ans-val lt-ans-correct">${_esc(correctLabel)}</span>
+                                            <span class="lt-ans-val lt-ans-correct" lang="${tLang}">${_esc(correctLabel)}</span>
                                         </div>
                                     ` : ''}
                                 </div>
@@ -980,13 +1058,13 @@ const ListeningStudio = (function () {
                                 ${q.evidence ? `
                                     <div class="lt-evidence-box">
                                         <span class="lt-evidence-title">Spoken Evidence in Audio:</span>
-                                        <blockquote class="lt-evidence-quote">“${_esc(q.evidence)}”</blockquote>
+                                        <blockquote class="lt-evidence-quote" lang="${tLang}">“${_esc(q.evidence)}”</blockquote>
                                     </div>
                                 ` : ''}
 
                                 ${q.explanation ? `
                                     <div class="lt-explanation-box">
-                                        <strong>Why this is correct:</strong> ${_esc(q.explanation)}
+                                        <strong>Why this is correct:</strong> <span lang="${tLang}">${_esc(q.explanation)}</span>
                                     </div>
                                 ` : ''}
                             </div>
@@ -994,7 +1072,7 @@ const ListeningStudio = (function () {
                     }).join('')}
                 </div>
 
-                <div class="sp-action-row" style="margin-top:28px;">
+                <div class="sp-action-row ls-action-row-top-lg">
                     <button type="button" class="btn btn-secondary" data-action="retake-task">↺ Retake Passage</button>
                     <button type="button" class="btn btn-primary" data-action="all-tasks">Choose Another Passage →</button>
                 </div>
@@ -1020,6 +1098,7 @@ const ListeningStudio = (function () {
 
         mount.querySelector('[data-action="retake-task"]').addEventListener('click', () => {
             _userAnswers = {};
+            _prepareTaskOptionOrder(_selectedTask);
             _phase = PHASE.PREVIEW;
             _renderComprehension(mount);
         });
@@ -1040,6 +1119,7 @@ const ListeningStudio = (function () {
     // PUBLIC API
     // ----------------------------------------
     function stop() {
+        _renderGen++;
         _stopAudio();
         if (typeof ListeningDriller !== 'undefined' && typeof ListeningDriller.stop === 'function') {
             try { ListeningDriller.stop(); } catch (e) {}

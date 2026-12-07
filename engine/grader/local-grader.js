@@ -47,7 +47,7 @@
         // Split on ., !, ?, or newlines followed by whitespace/capital letter
         const cleaned = text.trim();
         if (!cleaned) return [];
-        const raw = cleaned.split(/(?<=[.!?¿¡])\s+|\n+/);
+        const raw = cleaned.split(/(?<=[.!?])\s+|\n+/);
         return raw.map(s => s.trim()).filter(s => s.length > 0 && /[\p{L}\p{N}]/u.test(s));
     }
 
@@ -72,16 +72,23 @@
         const paragraphs = tokenizeParagraphs(text);
 
         const wordCount = words.length;
-        const sentenceCount = Math.max(1, sentences.length);
-        const paragraphCount = Math.max(1, paragraphs.length);
-        const avgSentenceLength = Math.round((wordCount / sentenceCount) * 10) / 10;
+        const sentenceCount = wordCount === 0 ? 0 : Math.max(1, sentences.length);
+        const paragraphCount = wordCount === 0 ? 0 : Math.max(1, paragraphs.length);
+        const avgSentenceLength = sentenceCount > 0 ? Math.round((wordCount / sentenceCount) * 10) / 10 : 0;
 
         // Lexical diversity: Type-Token Ratio (unique lemmas/words / total words)
         const uniqueWords = new Set(words.map(w => w.toLowerCase()));
         const ttr = wordCount > 0 ? Math.round((uniqueWords.size / wordCount) * 100) / 100 : 0;
 
-        // Target length compliance
-        const target = CEFR_TARGET_RANGES[cefrLevel] || CEFR_TARGET_RANGES.B2;
+        // Target length compliance (scale down by 0.7 for agglutinative Hungarian)
+        const baseTarget = CEFR_TARGET_RANGES[cefrLevel] || CEFR_TARGET_RANGES.B2;
+        const isAgglutinative = /^hu\b/i.test(String(opts.language || ''));
+        const target = isAgglutinative ? {
+            min: Math.round(baseTarget.min * 0.7),
+            idealMin: Math.round(baseTarget.idealMin * 0.7),
+            idealMax: Math.round(baseTarget.idealMax * 0.7),
+            max: Math.round(baseTarget.max * 0.7)
+        } : baseTarget;
         let targetWordCountMet = true;
         let lengthFeedback = 'Length is appropriate for the target level.';
 
@@ -96,7 +103,7 @@
 
         // Structural checks (irrelevant for oral transcripts produced by ASR)
         const isOral = opts.modality === 'oral';
-        const startsWithCapital = /^\p{Lu}/u.test(text);
+        const startsWithCapital = /^[¿¡"'(«\s]*\p{Lu}/u.test(text);
         const endsWithPunctuation = /[.!?]$/.test(text);
 
         return {
@@ -143,8 +150,11 @@
 
         const matchedKeywords = [];
         for (const kw of targetKeywords) {
-            const normKw = String(kw).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-            if (normalisedText.includes(normKw)) {
+            const normKw = String(kw).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+            if (!normKw) continue;
+            const escaped = normKw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const boundaryRe = new RegExp(`(?:^|[^\\p{L}\\p{N}])${escaped}(?:$|[^\\p{L}\\p{N}])`, 'u');
+            if (boundaryRe.test(normalisedText)) {
                 matchedKeywords.push(kw);
             }
         }
@@ -183,7 +193,7 @@
         const turns = Array.isArray(completedTurns) ? completedTurns : [];
         const errs = Array.isArray(errors) ? errors : [];
         const normalize = s => String(s || '').toLowerCase()
-            .normalize('NFD').replace(/[̀-ͯ]/g, '');
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
         const byTurn = turns.map(() => []);
         const unmatched = [];
@@ -255,6 +265,30 @@
             }
         }
 
+        if (turns.length === 0 || totalWords === 0) {
+            const emptyNote = isWritten
+                ? 'No written replies were recorded for this exchange.'
+                : 'No spoken replies were recorded for this conversation.';
+            return {
+                overallScore: 0,
+                cefrLevel: level,
+                taskCompletion: 0,
+                dimensions: { grammar: 0, vocabulary: 0, coherence: 0, complexity: 0, naturalness: 0 },
+                dimensionScores: { taskCompletion: 0, fluency: 0, vocabulary: 0, grammar: 0, coherence: 0, naturalness: 0 },
+                strengths: [],
+                priorities: [emptyNote],
+                feedback: { strengths: [], priorities: [emptyNote] },
+                errors: [],
+                demonstratedSkills: [],
+                weakSkills: [],
+                examinerFeedback: emptyNote,
+                _prodOneLineTip: emptyNote,
+                aiEvaluated: false,
+                offline: true,
+                isOfflineFallback: true
+            };
+        }
+
         const totalTurns = Math.max(1, turns.length);
         const turnCompletionRate = validTurns / totalTurns;
 
@@ -300,6 +334,13 @@
             overallScore: score,
             cefrLevel: level,
             taskCompletion: taskComp,
+            dimensions: {
+                grammar: grammarScore,
+                vocabulary: vocabScore,
+                coherence: 0.8,
+                complexity: fluency,
+                naturalness: 0.8
+            },
             dimensionScores: {
                 taskCompletion: taskComp,
                 fluency,
@@ -319,6 +360,8 @@
             weakSkills: turnCompletionRate < 0.7 ? [{ skillId: targetSkills[0] || (isWritten ? 'written_interaction' : 'oral_interaction'), confidence: 0.6 }] : [],
             examinerFeedback: `In this ${level} ${isWritten ? 'written exchange' : 'oral roleplay'} (${sc.title || (isWritten ? 'Written Exchange' : 'Conversation Scenario')}), the ${isWritten ? 'writer' : 'speaker'} completed ${validTurns}/${totalTurns} turns with an average of ${Math.round(totalWords / totalTurns)} words per turn. ${oneLineCoachNote}`,
             _prodOneLineTip: oneLineCoachNote,
+            aiEvaluated: false,
+            offline: true,
             isOfflineFallback: true
         };
     }

@@ -41,8 +41,14 @@
                 this.model = opts.model || process.env.GRADER_MODEL || 'auto';
             } else {
                 // In browser
-                const devOverride = (typeof localStorage !== 'undefined') ? localStorage.getItem('grader_endpoint') : null;
-                const devKey = (typeof localStorage !== 'undefined') ? localStorage.getItem('grader_api_key') : null;
+                let devOverride = null;
+                let devKey = null;
+                try {
+                    if (typeof localStorage !== 'undefined') {
+                        devOverride = localStorage.getItem('grader_endpoint');
+                        devKey = localStorage.getItem('grader_api_key');
+                    }
+                } catch (e) {}
 
                 this.endpoint = opts.endpoint || devOverride || DEFAULT_PROD_ENDPOINT;
                 this.apiKey = opts.apiKey || devKey || (this.isLocalDev() ? 'parlour-local' : null);
@@ -107,8 +113,18 @@
 
             // 1. Instant deterministic local analysis
             const localStats = LocalGrader
-                ? LocalGrader.analyze(productionText, { cefrLevel, modality })
-                : { wordCount: productionText.split(/\s+/).length, targetWordCountMet: true };
+                ? LocalGrader.analyze(productionText, { cefrLevel, modality, language })
+                : { wordCount: productionText.trim() ? productionText.trim().split(/\s+/).length : 0, sentenceCount: 0, targetWordCountMet: true };
+
+            // Short-circuit empty production before calling AI (saves free-tier neurons)
+            if (!String(productionText || '').trim()) {
+                return this._fallbackAssessment('', cefrLevel, localStats, 'No response provided.');
+            }
+
+            // Fast-fail when offline in browser (no wasted fetch/retry stall)
+            if (!isNode && !context.throwOnError && typeof navigator !== 'undefined' && navigator.onLine === false) {
+                return this._fallbackAssessment(productionText, cefrLevel, localStats, 'Offline — local assessment used.');
+            }
 
             // 2. Perform AI formative evaluation
             try {
@@ -122,7 +138,8 @@
                     modality,
                     taskCompletionPrimary,
                     retryCount,
-                    localStats
+                    localStats,
+                    signal: context.signal || null
                 });
 
                 // Attach deterministic metrics & metadata
@@ -160,7 +177,8 @@
                 modality,
                 taskCompletionPrimary,
                 retryCount,
-                localStats
+                localStats,
+                signal
             } = params;
 
             let prompt = GraderPrompt.buildGraderPrompt(
@@ -179,9 +197,20 @@
             const isChatCompletions = this.endpoint.endsWith('/chat/completions') || this.isLocalDev();
             let response;
             let timeoutId;
+            let onExternalAbort = null;
 
             try {
                 const controller = new AbortController();
+                if (signal) {
+                    if (signal.aborted) {
+                        const abortErr = new Error('Grader request aborted');
+                        abortErr.name = 'AbortError';
+                        abortErr.externalAbort = true;
+                        throw abortErr;
+                    }
+                    onExternalAbort = () => controller.abort();
+                    signal.addEventListener('abort', onExternalAbort, { once: true });
+                }
                 timeoutId = setTimeout(() => controller.abort(), this.timeout);
 
                 const headers = { 'Content-Type': 'application/json' };
@@ -225,6 +254,12 @@
                     signal: controller.signal
                 });
             } catch (networkError) {
+                if (networkError.externalAbort || (signal && signal.aborted)) {
+                    const abortErr = new Error('Grader request aborted');
+                    abortErr.name = 'AbortError';
+                    abortErr.externalAbort = true;
+                    throw abortErr;
+                }
                 if (networkError.name === 'AbortError') {
                     throw new Error(`Grader request timed out after ${this.timeout}ms`);
                 }
@@ -235,11 +270,15 @@
                 throw networkError;
             } finally {
                 clearTimeout(timeoutId);
+                if (signal && onExternalAbort) {
+                    try { signal.removeEventListener('abort', onExternalAbort); } catch (e) {}
+                }
             }
 
             if (!response.ok) {
                 const errorText = await response.text().catch(() => '');
-                if ((response.status === 429 || response.status >= 500) && retryCount < this.maxRetries) {
+                // Never retry 429 (QUOTA_EXHAUSTED / RATE_LIMITED) — fall back immediately
+                if (response.status >= 500 && retryCount < this.maxRetries) {
                     await this._sleep(this._backoff(retryCount));
                     return this._callAiGrader(Object.assign({}, params, { retryCount: retryCount + 1 }));
                 }
@@ -374,11 +413,72 @@
 
                 return line;
             });
-            return fixedLines.join('\n');
+            const joined = fixedLines.join('\n');
+            if (joined !== String(jsonStr || '')) return joined;
+            // Fallback for compact single-line JSON: replace unescaped internal quotes inside string values
+            const src = String(jsonStr || '');
+            let out = '';
+            let inStr = false;
+            for (let i = 0; i < src.length; i++) {
+                const ch = src[i];
+                if (ch === '\\' && inStr && i + 1 < src.length) {
+                    out += ch + src[i + 1];
+                    i++;
+                    continue;
+                }
+                if (ch === '"') {
+                    if (!inStr) {
+                        inStr = true;
+                        out += ch;
+                    } else {
+                        // Look ahead to the next non-whitespace character
+                        let j = i + 1;
+                        while (j < src.length && /\s/.test(src[j])) j++;
+                        const next = src[j];
+                        if (next === ':' || next === ',' || next === '}' || next === ']' || next === undefined) {
+                            inStr = false;
+                            out += ch;
+                        } else {
+                            out += "'";
+                        }
+                    }
+                    continue;
+                }
+                out += ch;
+            }
+            return out;
         }
 
         _fallbackAssessment(productionText, cefrLevel, localStats, reason) {
-            const hasMinWords = localStats.wordCount >= (localStats.targetRange ? localStats.targetRange.min : 30);
+            const wordCount = localStats ? (localStats.wordCount || 0) : 0;
+            if (wordCount === 0) {
+                return {
+                    overallScore: 0,
+                    taskCompletion: 0,
+                    dimensions: {
+                        grammar: 0,
+                        vocabulary: 0,
+                        coherence: 0,
+                        complexity: 0,
+                        naturalness: 0
+                    },
+                    errors: [],
+                    demonstratedSkills: [],
+                    weakSkills: [],
+                    feedback: {
+                        strengths: [],
+                        priorities: [
+                            'No response was captured. Try speaking clearly or typing your answer.'
+                        ]
+                    },
+                    localStats,
+                    aiEvaluated: false,
+                    offline: true,
+                    warning: reason
+                };
+            }
+
+            const hasMinWords = wordCount >= (localStats.targetRange ? localStats.targetRange.min : 30);
             const baseScore = hasMinWords ? 70 : 50;
 
             return {

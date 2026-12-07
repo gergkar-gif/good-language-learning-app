@@ -22,6 +22,7 @@
     ];
 
     function clampNumber(value, min, max, defaultValue) {
+        if (value === null || value === undefined || value === '') return defaultValue;
         if (typeof value !== 'number' || !Number.isFinite(value)) {
             const parsed = Number(value);
             if (!Number.isFinite(parsed)) return defaultValue;
@@ -55,7 +56,7 @@
         if (!text) return false;
         const match = String(text).match(/[`"']([^`"']+)[`"']\s*(?:instead of|rather than)\s*[`"']([^`"']+)[`"']/i);
         if (!match) return false;
-        const normalize = s => s.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+        const normalize = s => s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         return normalize(match[1]) === normalize(match[2]);
     }
 
@@ -83,8 +84,14 @@
             throw new Error('Grader result must be a JSON object');
         }
 
-        // Clean and clamp overallScore (0-100)
-        const overallScore = Math.round(clampNumber(raw.overallScore, 0, 100, 70));
+        // Clean and clamp overallScore (0-100); rescue 0.0-1.0 fraction if model forgot the scale rule
+        const rawScoreNum = (raw.overallScore !== null && raw.overallScore !== undefined && raw.overallScore !== '')
+            ? Number(raw.overallScore)
+            : NaN;
+        const scaledScore = Number.isFinite(rawScoreNum) && rawScoreNum > 0 && rawScoreNum < 1
+            ? rawScoreNum * 100
+            : raw.overallScore;
+        const overallScore = Math.round(clampNumber(scaledScore, 0, 100, 70));
 
         // Clean and clamp taskCompletion (0.0-1.0)
         const taskCompletion = Math.round(clampNumber(raw.taskCompletion, 0, 1, overallScore / 100) * 100) / 100;
@@ -149,9 +156,10 @@
         if (!strengths.length) {
             strengths.push('Demonstrates communicative ability in the target language');
         }
+        const explicitlyEmptyPriorities = Array.isArray(rawFeedback.priorities) && rawFeedback.priorities.length === 0;
         if (!priorities.length && errors.length) {
             priorities.push((errors[0].explanation || '').replace(/[.;,:!]+$/, ''));
-        } else if (!priorities.length && !(localStats && localStats.wordCount < 15 && overallScore >= 75)) {
+        } else if (!priorities.length && !(explicitlyEmptyPriorities && overallScore >= 80) && !(localStats && localStats.wordCount < 15 && overallScore >= 75)) {
             priorities.push(buildFallbackPriority(localStats));
         }
 

@@ -22,6 +22,26 @@ const SpeakingRunner = (function () {
     let _evalResult = null;
     let _userAudioPlayer = null;
     let _capturedTranscript = '';
+    let _renderGen = 0;
+
+    function _targetLang() {
+        return (typeof Lang !== 'undefined' && typeof Lang.baseCode === 'function') ? Lang.baseCode() : 'es';
+    }
+
+    function stop() {
+        _renderGen++;
+        if (_isRecording) {
+            _isRecording = false;
+            try { if (typeof SpeechInput !== 'undefined' && SpeechInput.stopListening) SpeechInput.stopListening(); } catch (e) {}
+        }
+        if (_userAudioPlayer) {
+            try { _userAudioPlayer.pause(); } catch (e) {}
+            _userAudioPlayer = null;
+        }
+        if (typeof ParlourTTS !== 'undefined' && typeof ParlourTTS.stop === 'function') {
+            ParlourTTS.stop();
+        }
+    }
 
     function _target(ex) {
         if (!ex) return '';
@@ -68,12 +88,14 @@ const SpeakingRunner = (function () {
         const isPromptSpeak = _exercise.kind === 'prompt-speak';
 
         // Word-by-word pills breakdown
+        const langAttr = _esc(_targetLang());
         let wordsHtml = '';
         if (evalResult && evalResult.words && evalResult.words.length) {
             wordsHtml = `
                 <div class="sp-word-breakdown" aria-label="Word pronunciation breakdown">
                     ${evalResult.words.map(w => `
                         <span class="sp-word-pill ${w.status === 'matched' ? 'sp-word-matched' : 'sp-word-missed'}"
+                              lang="${langAttr}"
                               title="${w.status === 'matched' ? 'Clearly recognized' : 'Mispronounced or omitted'}">
                             ${_esc(w.word)}
                         </span>
@@ -100,12 +122,12 @@ const SpeakingRunner = (function () {
         revealEl.innerHTML = `
             ${isPromptSpeak ? `
                 <div class="sp-target-text">
-                    <p class="sp-es-lead">${_esc(_target(_exercise))}</p>
+                    <p class="sp-es-lead" lang="${langAttr}">${_esc(_target(_exercise))}</p>
                 </div>
             ` : ''}
             ${wordsHtml}
             ${evalResult && evalResult.transcript ? `
-                <p class="sp-transcript-note">Heard: <em>"${_esc(evalResult.transcript)}"</em></p>
+                <p class="sp-transcript-note">Heard: <em lang="${langAttr}">"${_esc(evalResult.transcript)}"</em></p>
             ` : ''}
             ${compareHtml}
         `;
@@ -246,20 +268,25 @@ const SpeakingRunner = (function () {
             liveText.classList.add('hidden');
         }
 
+        const gen = _renderGen;
         SpeechInput.startListening({
             target: _target(_exercise),
+            lang: (typeof Lang !== 'undefined' && Lang.code) ? Lang.code() : undefined,
             preferRecording: true,
             onInterim: interim => {
+                if (gen !== _renderGen || !_container) return;
                 _capturedTranscript = interim;
                 // Defer displaying transcribed text until speaker finishes
             },
             onStatusChange: status => {
+                if (gen !== _renderGen || !_container) return;
                 const micLabel = _container.querySelector('.sp-mic-status');
                 if (micLabel && status === 'analyzing') {
                     micLabel.textContent = 'Analyzing speech…';
                 }
             },
             onFinal: transcript => {
+                if (gen !== _renderGen || !_container || _solved) return;
                 const text = (transcript || _capturedTranscript || '').trim();
                 _stopRecording();
                 const micLabel = _container.querySelector('.sp-mic-status');
@@ -276,10 +303,12 @@ const SpeakingRunner = (function () {
                 _finishEvaluation(evalResult);
             },
             onAudioReady: url => {
+                if (gen !== _renderGen || !_container) return;
                 _userAudioUrl = url;
                 _updateUserAudioButton();
             },
             onAudioLevel: (level, meta) => {
+                if (gen !== _renderGen || !_container) return;
                 const waveContainer = _container.querySelector('.sp-voice-wave');
                 const micLabel = _container.querySelector('.sp-mic-status');
                 const bars = _container.querySelectorAll('.sp-wave-bar');
@@ -307,6 +336,7 @@ const SpeakingRunner = (function () {
                 }
             },
             onError: err => {
+                if (gen !== _renderGen || !_container || _solved) return;
                 console.warn('SpeakingRunner error:', err);
                 _stopRecording();
                 const micLabel = _container.querySelector('.sp-mic-status');
@@ -384,6 +414,7 @@ const SpeakingRunner = (function () {
 
     // ---- Render Exercise ----
     function render(container, exercise, options = {}) {
+        stop();
         _container = container;
         _exercise = exercise; // { kind, spanish, english, level, topic }
         _onResult = options.onResult || null;
@@ -395,8 +426,8 @@ const SpeakingRunner = (function () {
         _capturedTranscript = '';
 
         const isPromptSpeak = exercise.kind === 'prompt-speak';
-        const hasSTT = SpeechInput.isRecognitionSupported();
         const langName = (typeof Lang !== 'undefined') ? Lang.name() : 'the target language';
+        const langAttr = _esc(_targetLang());
         let instruction = exercise.prompt || `Translate and say this out loud in ${langName}:`;
         if (typeof Lang !== 'undefined' && !Lang.code().startsWith('es')) {
             instruction = instruction.replace(/in Spanish/gi, `in ${langName}`);
@@ -412,7 +443,7 @@ const SpeakingRunner = (function () {
                         <p class="sp-instruction">${_esc(instruction)}</p>
                     ` : `
                         <div class="sp-target-lead">
-                            <p class="sp-es-text">${_esc(_target(exercise))}</p>
+                            <p class="sp-es-text" lang="${langAttr}">${_esc(_target(exercise))}</p>
                             <button type="button" class="sp-listen-btn" data-action="listen-lead" aria-label="Listen to model pronunciation">
                                 ${typeof Art !== 'undefined' ? Art.icon('listening') : ''} Listen
                             </button>
@@ -429,7 +460,7 @@ const SpeakingRunner = (function () {
                         </span>
                         <span class="sp-mic-stop-cue hidden">Tap to finish</span>
                     </button>
-                    <span class="sp-mic-status">Tap to speak</span>
+                    <span class="sp-mic-status" role="status" aria-live="polite">Tap to speak</span>
 
                     <!-- Voice wave equalizer -->
                     <div class="sp-voice-wave" aria-hidden="true">
@@ -446,7 +477,7 @@ const SpeakingRunner = (function () {
                     </button>
 
                     <!-- Live transcription bubble -->
-                    <div class="sp-live-transcript hidden" aria-live="polite"></div>
+                    <div class="sp-live-transcript hidden" lang="${langAttr}" aria-live="polite"></div>
                 </div>
 
                 <!-- Self-evaluation fallback (shown if STT unavailable or manual check requested) -->
@@ -462,7 +493,7 @@ const SpeakingRunner = (function () {
                 <div class="sp-reveal hidden"></div>
 
                 <!-- Feedback row -->
-                <div class="sp-feedback"></div>
+                <div class="sp-feedback" role="status" aria-live="polite"></div>
 
                 <!-- Footer Action Buttons -->
                 <div class="sp-footer">
@@ -539,8 +570,8 @@ const SpeakingRunner = (function () {
                 } else if (typeof showToast === 'function') {
                     showToast('Understood — speaking exercises disabled for 10 minutes', 'info');
                 }
-                _evalResult = { isCorrect: true, accuracy: 100, isSnoozed: true, words: [], transcript: '(Skipped)' };
-                _resolve(true);
+                _evalResult = { isCorrect: false, accuracy: 0, isSnoozed: true, words: [], transcript: '(Skipped)' };
+                _resolve(false);
                 if (_userAudioPlayer) {
                     _userAudioPlayer.pause();
                     _userAudioPlayer = null;
@@ -563,7 +594,8 @@ const SpeakingRunner = (function () {
     }
 
     return {
-        render
+        render,
+        stop
     };
 })();
 

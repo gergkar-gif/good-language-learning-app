@@ -33,6 +33,38 @@ const ALLOWED_ORIGINS = [
 ];
 
 const MAX_PROMPT_CHARS = 16000;
+const MAX_BODY_BYTES = 32768;
+const MAX_MESSAGES = 8;
+const ALLOWED_ROLES = new Set(['system', 'user', 'assistant']);
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX_REQ = 20;
+const UPSTREAM_TIMEOUT_MS = 25000;
+
+const ipBuckets = new Map();
+
+function checkIpRateLimit(request, env) {
+    const maxReq = Number(env && env.GRADER_IP_WINDOW_LIMIT) || RATE_LIMIT_MAX_REQ;
+    const ip = request.headers.get('cf-connecting-ip')
+        || (request.headers.get('x-forwarded-for') || '').split(',')[0].trim()
+        || 'unknown';
+    const now = Date.now();
+    const cutoff = now - RATE_LIMIT_WINDOW_MS;
+    if (ipBuckets.size > 500) {
+        for (const [k, list] of ipBuckets.entries()) {
+            const kept = list.filter(t => t > cutoff);
+            if (kept.length) ipBuckets.set(k, kept);
+            else ipBuckets.delete(k);
+        }
+    }
+    const hits = (ipBuckets.get(ip) || []).filter(t => t > cutoff);
+    if (hits.length >= maxReq) {
+        ipBuckets.set(ip, hits);
+        return false;
+    }
+    hits.push(now);
+    ipBuckets.set(ip, hits);
+    return true;
+}
 
 const CANDIDATE_MODELS = [
     '@cf/mistralai/mistral-small-3.1-24b-instruct',
@@ -87,10 +119,18 @@ export default {
             return json({ error: 'Origin not allowed' }, 403, cors);
         }
 
+        const contentLength = Number(request.headers.get('content-length') || 0);
+        if (contentLength > MAX_BODY_BYTES) {
+            return json({ error: 'Request body exceeds maximum length' }, 413, cors);
+        }
+
         let payload;
         try {
             payload = await request.json();
         } catch {
+            return json({ error: 'Invalid JSON body' }, 400, cors);
+        }
+        if (!payload || typeof payload !== 'object') {
             return json({ error: 'Invalid JSON body' }, 400, cors);
         }
 
@@ -99,8 +139,16 @@ export default {
         let messages = [];
 
         if (payload.messages && Array.isArray(payload.messages)) {
-            messages = payload.messages;
-        } else if (payload.prompt) {
+            if (payload.messages.length === 0 || payload.messages.length > MAX_MESSAGES) {
+                return json({ error: 'Invalid messages array length' }, 400, cors);
+            }
+            for (const m of payload.messages) {
+                if (!m || typeof m !== 'object' || !ALLOWED_ROLES.has(m.role) || typeof m.content !== 'string') {
+                    return json({ error: 'Invalid message entry' }, 400, cors);
+                }
+            }
+            messages = payload.messages.map(m => ({ role: m.role, content: m.content }));
+        } else if (typeof payload.prompt === 'string' && payload.prompt.length > 0) {
             prompt = payload.prompt;
             messages = [
                 { role: 'system', content: 'You are an expert CEFR-aligned language-learning grader. Return only valid JSON. Never use unescaped double quotes inside JSON string values; use single quotes for quotes, words, or grammatical terms.' },
@@ -113,6 +161,13 @@ export default {
         const totalChars = messages.reduce((sum, m) => sum + String((m && m.content) || '').length, 0);
         if (totalChars > MAX_PROMPT_CHARS) {
             return json({ error: 'Prompt exceeds maximum length' }, 413, cors);
+        }
+
+        if (!checkIpRateLimit(request, env)) {
+            return json({
+                error: 'Too many grading requests. Please wait a few minutes or continue with local assessment.',
+                code: 'RATE_LIMITED'
+            }, 429, cors);
         }
 
         // Check if Cloudflare Workers AI is available in environment
@@ -130,7 +185,9 @@ export default {
                         max_tokens: 1500
                     });
 
-                    const rawContent = aiResult.response != null ? aiResult.response : (aiResult.content != null ? aiResult.content : '');
+                    const rawContent = aiResult && aiResult.response != null
+                        ? aiResult.response
+                        : (aiResult && aiResult.content != null ? aiResult.content : '');
                     const content = typeof rawContent === 'string' ? rawContent : JSON.stringify(rawContent);
                     return json({
                         model: m,
@@ -145,8 +202,9 @@ export default {
                     }, 200, cors);
                 } catch (aiError) {
                     lastAiError = aiError;
+                    const errText = String(aiError).toLowerCase();
                     // If quota exhausted (rate limit / daily neurons exceeded)
-                    if (String(aiError).includes('quota') || String(aiError).includes('limit') || String(aiError).includes('429')) {
+                    if (errText.includes('quota') || errText.includes('rate limit') || errText.includes('daily limit') || errText.includes('neurons') || errText.includes('429')) {
                         return json({
                             error: 'Daily AI grading quota exceeded. Local deterministic assessment remains active.',
                             code: 'QUOTA_EXHAUSTED'
@@ -174,8 +232,7 @@ export default {
             try {
                 const upstreamUrl = env.AI_GATEWAY_URL || env.OPENAI_COMPATIBLE_URL;
                 const apiKey = env.UPSTREAM_API_KEY || '';
-
-                const upstreamRes = await fetch(upstreamUrl, {
+                const fetchOpts = {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -188,12 +245,21 @@ export default {
                         max_tokens: 3000,
                         response_format: { type: 'json_object' }
                     })
-                });
-
-                const data = await upstreamRes.json();
+                };
+                if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+                    fetchOpts.signal = AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
+                }
+                const upstreamRes = await fetch(upstreamUrl, fetchOpts);
+                let data;
+                try {
+                    data = await upstreamRes.json();
+                } catch {
+                    return json({ error: 'Upstream gateway returned invalid response' }, 502, cors);
+                }
                 return json(data, upstreamRes.status, cors);
             } catch (upstreamErr) {
-                return json({ error: 'Upstream gateway error', details: String(upstreamErr) }, 502, cors);
+                console.error('Upstream gateway error:', upstreamErr);
+                return json({ error: 'Upstream gateway error' }, 502, cors);
             }
         }
 

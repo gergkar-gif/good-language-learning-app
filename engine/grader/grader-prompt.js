@@ -28,7 +28,21 @@
 
     function buildGraderPrompt(cefrLevel, taskType, taskInstructions, targetSkills, learnerProduction, options) {
         const opts = options || {};
+        const rawLang = String(opts.language || '').toLowerCase();
         const language = opts.language ? opts.language.toUpperCase() : 'THE TARGET LANGUAGE';
+        const isHu = rawLang === 'hu' || rawLang.startsWith('hu-');
+        const isEsLatam = rawLang === 'es-latam';
+        const isEsEs = rawLang === 'es-es';
+        const variantNote = isEsLatam
+            ? '\nREGIONAL VARIANT (Latin American Spanish): Accept Latin American vocabulary and grammar (ustedes for plural you; jugo, carro, computadora, celular, papa, boleto, mesero, departamento/apartamento). NEVER suggest vosotros forms or Peninsular-only corrections.'
+            : (isEsEs
+                ? '\nREGIONAL VARIANT (Peninsular Spanish): Accept Peninsular Spanish forms including vosotros and Spain vocabulary (zumo, coche, ordenador, móvil, patata, billete, camarero, piso).'
+                : (isHu
+                    ? '\nLANGUAGE NOTE (Hungarian): Hungarian is agglutinative with vowel harmony, definite/indefinite verb conjugation, and no grammatical gender. Never comment on grammatical gender or Spanish/Romance tense splits.'
+                    : ''));
+        const priorityExamples = isHu
+            ? "'Practice definite vs. indefinite verb conjugation' or 'Check vowel harmony in case suffixes'"
+            : "'Practice first-person preterite verb endings' or 'Remember adjective gender agreement'";
         const formattedSkills = formatSkills(targetSkills);
         const isWrittenExchange = opts.taskType === 'written_exchange' || taskType === 'written_exchange' ||
             opts.taskType === 'texting_scenario' || taskType === 'texting_scenario' ||
@@ -47,7 +61,7 @@ Task type: Interactive Written Exchange (Situational Messaging & Correspondence)
 Modality: Multi-turn written digital text correspondence
 
 SCENARIO & ROLEPLAY OBJECTIVES:
-${taskInstructions}
+${taskInstructions}${variantNote}
 
 TARGET SKILLS:
 ${formattedSkills}
@@ -164,7 +178,7 @@ Task type: ${isConversation ? 'Interactive Conversation Scenario (Oral Roleplay)
 Modality: ${isConversation ? 'Multi-turn spoken dialogue transcribed via automated speech recognition (ASR)' : 'Spoken speech transcribed via automated speech recognition (ASR)'}
 
 ${isConversation ? 'SCENARIO & ROLEPLAY OBJECTIVES:' : 'TASK:'}
-${taskInstructions}
+${taskInstructions}${variantNote}
 
 TARGET SKILLS:
 ${formattedSkills}
@@ -175,7 +189,7 @@ ${learnerProduction}
 IMPORTANT ORAL SCORING PRINCIPLES:
 1. SPOKEN MODALITY & ASR LENIENCY: This text is an automated speech-to-text transcript of real-time learner speech. Do NOT evaluate it purely as formal written text.
 2. PUNCTUATION & CAPITALIZATION: 0% penalty. Do not penalise for missing, incomplete, or erratic punctuation or capitalization. Punctuation in ASR is an automated software artefact, not a learner error.
-3. SPELLING & HOMOPHONES: 0% penalty. Spoken speech has no spelling. Do NOT penalise orthographic spelling errors, missing accents, or homophones (e.g. "haber" vs "a ver" in Spanish, or short vs long vowels in Hungarian). Never flag spelling or punctuation errors.
+3. SPELLING & HOMOPHONES: 0% penalty. Spoken speech has no spelling. Do NOT penalise orthographic spelling errors, missing accents, or homophones (e.g. "haber" vs "a ver" in Spanish, or ASR-dropped accent marks on long vowels in Hungarian unless the resulting word clearly breaks meaning). Never flag spelling or punctuation errors.
 4. CONVERSATIONAL FILLERS & DISCOURSE MARKERS: Spoken discourse markers and conversational fillers (such as "bueno", "pues", "o sea", "a ver", "entonces" in Spanish, or "hát", "szóval", "nos" in Hungarian) are natural, authentic hallmarks of spoken fluency. Treat them as positive or neutral features of spoken flow, not errors or verbosity.
 5. SELF-REPAIRS & FALSE STARTS: Spoken false starts, mid-sentence adjustments, and self-repairs (e.g. "ayer fui... digo, iba...") demonstrate positive metacognitive monitoring and real-time self-correction. Do NOT penalise them as grammatical or syntactic errors.
 6. COMMUNICATIVE INTELLIGIBILITY: Prioritise communicative effectiveness, intelligibility, and task fulfilment over pedantic formal syntax. In natural spoken language, coordination, parataxis, ellipsis, and short clauses are completely standard.
@@ -244,7 +258,7 @@ Give 2-3 concrete strengths and 2-3 actionable priorities focused on conversatio
 Priorities should be based on actual spoken weaknesses found in the production, not generic advice.
 Never output a generic catch-all like "expand vocabulary" or "practice more grammar" — if there is genuinely nothing to flag, name what the learner did well instead of inventing a vague priority.
 Never suggest "speaking in more complex sentences", "using connectors", or "longer responses" for short phrases or when the speech is brief but accurate for the task/level. If there are no genuine errors or weaknesses, return an empty priorities array [].
-Keep each priority a concise, action-oriented phrase (e.g. 'Practice first-person preterite verb endings' or 'Remember adjective gender agreement') without trailing periods.
+Keep each priority a concise, action-oriented phrase (e.g. ${priorityExamples}) without trailing periods.
 GROUNDING CHECK: Before writing a priority, re-read the actual transcript and confirm the issue is really there. Never advise practicing something the learner's speech already does correctly — check the whole transcript, not just the start. If you cannot point to a specific place where it's missing or wrong, do not mention it.
 
 Return ONLY valid JSON. No Markdown fences. No introductory or trailing text.
@@ -305,7 +319,7 @@ CEFR level: ${cefrLevel}
 Task type: ${taskType}
 
 TASK:
-${taskInstructions}
+${taskInstructions}${variantNote}
 
 TARGET SKILLS:
 ${formattedSkills}
@@ -382,7 +396,7 @@ Give 2-3 concrete strengths and 2-3 actionable priorities.
 Priorities should be based on actual weaknesses found in the production, not generic advice.
 Never output a generic catch-all like "expand vocabulary" or "practice more grammar" — if there is genuinely nothing to flag, name what the learner did well instead of inventing a vague priority.
 Never suggest "writing more complex sentences", "using connectors", or "longer responses" for short phrases or when the production is brief but accurate for the task/level. If there are no genuine errors or weaknesses, return an empty priorities array [].
-Keep each priority a concise, action-oriented phrase (e.g. 'Practice first-person preterite verb endings' or 'Remember adjective gender agreement') without trailing periods.
+Keep each priority a concise, action-oriented phrase (e.g. ${priorityExamples}) without trailing periods.
 GROUNDING CHECK: Before writing a priority, re-read the learner's actual text and confirm the issue is really there. Never advise practicing something (a connector, a verb form, a structure) that the learner's text already does correctly — check the whole production first, not just the first sentence. If you cannot point to a specific place where it's missing or wrong, do not mention it.
 
 Return ONLY valid JSON. No Markdown fences. No introductory or trailing text.
