@@ -463,6 +463,12 @@ const SkGrammarStudio = (function () {
 
         const pool = _poolFor(_activeTab);
         if (_currentIndex >= pool.length) {
+            if (typeof DrillHistory !== 'undefined' && DrillHistory.record) {
+                DrillHistory.record('sk-grammar-studio', { correct: _score, wrong: pool.length - _score });
+            }
+            if (_score > 0 && typeof XP !== 'undefined' && typeof XP.award === 'function') {
+                XP.award(_score * 2, 'sk-grammar-studio', 'Slovak Grammar Studio');
+            }
             mount.innerHTML = `
                 <div class="grammar-completion-card">
                     <h3>Výborne! Modul dokončený!</h3>

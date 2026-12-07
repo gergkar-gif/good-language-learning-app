@@ -78,10 +78,15 @@ const DiagnosticTest = (function () {
             takenAt: now,
             takenAtOpen: (typeof AppOpens !== 'undefined') ? AppOpens.current() : null
         };
+        let firstTime = true;
         try {
+            firstTime = !localStorage.getItem(_storageKey());
             localStorage.setItem(_storageKey(), JSON.stringify(payload));
         } catch (e) {
             console.warn('Could not save diagnostic result:', e);
+        }
+        if (firstTime && typeof XP !== 'undefined' && typeof XP.recordExam === 'function') {
+            try { XP.recordExam(25, 'Placement Diagnostic'); } catch (e) {}
         }
         dismissOnboarding();
         if (typeof document !== 'undefined') {

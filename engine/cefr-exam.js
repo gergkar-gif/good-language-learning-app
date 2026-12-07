@@ -387,9 +387,10 @@ const CefrExam = (function () {
                 }
                 localStorage.setItem(_storageKey, JSON.stringify(prog));
             } catch (e) {}
-            if (maxScore > 0 && typeof XP !== 'undefined' && typeof XP.award === 'function') {
-                const earned = Math.max(10, Math.round((score / maxScore) * 25));
-                XP.award(earned, 'exam-prep', 'CEFR Exam Prep');
+            if (maxScore > 0 && typeof XP !== 'undefined') {
+                const earned = Math.max(15, Math.round((score / maxScore) * 40));
+                if (typeof XP.recordExam === 'function') XP.recordExam(earned, 'CEFR Exam Prep');
+                else if (typeof XP.award === 'function') XP.award(earned, 'exam', 'CEFR Exam Prep');
             }
         }
 

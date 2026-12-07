@@ -2433,10 +2433,10 @@ async function finishLesson() {
         // Fixed reward: a long lesson isn't worth more than a short one, and
         // scaling by step count rewarded lesson length rather than learning.
         let firstTime = true;
+        const firstTryAcc = lessonStats.total > 0
+            ? Math.round((lessonStats.correctFirstTry / lessonStats.total) * 100)
+            : null;
         try {
-            const firstTryAcc = lessonStats.total > 0
-                ? Math.round((lessonStats.correctFirstTry / lessonStats.total) * 100)
-                : null;
             if (typeof markLessonComplete === 'function') firstTime = markLessonComplete(lessonId, firstTryAcc);
         } catch (error) {
             console.error('Marking lesson complete failed:', error);
@@ -2446,8 +2446,9 @@ async function finishLesson() {
         // the summary can tell whether finishing THIS lesson is what pushed
         // the rank over a threshold — recordLessonCompleted() already updates
         // the shared xpData by the time renderLessonSummary() reads it.
+        const courseCode = (typeof Lang !== 'undefined' && typeof Lang.code === 'function') ? Lang.code() : null;
         let rankBefore = null;
-        try { rankBefore = (typeof getRank === 'function') ? getRank().rank : null; }
+        try { rankBefore = (typeof getRank === 'function') ? getRank(courseCode).rank : null; }
         catch (error) { rankBefore = null; }
 
         // Stories inside lessons count as daily reading: learners who read the
@@ -2472,14 +2473,15 @@ async function finishLesson() {
             }
         }
 
+        let xpResult = null;
         try {
-            if (typeof recordLessonCompleted === 'function') recordLessonCompleted(firstTime);
+            if (typeof recordLessonCompleted === 'function') xpResult = recordLessonCompleted(firstTime, firstTryAcc);
         } catch (error) {
             console.error('Recording lesson XP failed:', error);
         }
 
         try {
-            await renderLessonSummary(firstTime, rankBefore);
+            await renderLessonSummary(firstTime, rankBefore, xpResult);
         } catch (error) {
             console.error('Lesson summary failed:', error);
             renderLessonSummaryFallback();
@@ -2653,7 +2655,7 @@ function summaryGoalsHtml(checklistResults) {
 // Single clean celebration/stats recap screen at the end of a lesson.
 // "Continue" closes the lesson and returns to Home (or the active Study
 // Plan), where RecommendationEngine presents the single recommended next step.
-async function renderLessonSummary(firstTime, rankBefore) {
+async function renderLessonSummary(firstTime, rankBefore, xpResult) {
     const container = document.getElementById('lesson-content');
     if (!container) return;
 
@@ -2672,12 +2674,17 @@ async function renderLessonSummary(firstTime, rankBefore) {
         ? Math.round((lessonStats.correctFirstTry / lessonStats.total) * 100)
         : null;
     const numberLabel = lessonNumberLabel();
-    const xpEarned = (firstTime && typeof GRAMMAR_XP === 'number') ? GRAMMAR_XP : null;
+    const baseAwarded = xpResult && typeof xpResult.amount === 'number'
+        ? xpResult.amount
+        : (firstTime && typeof GRAMMAR_XP === 'number' ? GRAMMAR_XP : 0);
+    const bonusAwarded = (xpResult && xpResult.bonusAwarded) ? xpResult.bonusAwarded : 0;
+    const xpEarned = baseAwarded + bonusAwarded > 0 ? (baseAwarded + bonusAwarded) : null;
 
     const words = await collectLessonVocabulary(lesson);
     const milestones = firstTime ? newlyReachedMilestones() : [];
-    const rankAfter = (typeof getRank === 'function') ? getRank().rank : null;
-    const rankedUp = firstTime && rankBefore != null && rankAfter != null && rankAfter > rankBefore;
+    const courseCode = (typeof Lang !== 'undefined' && typeof Lang.code === 'function') ? Lang.code() : null;
+    const rankAfter = (typeof getRank === 'function') ? getRank(courseCode).rank : null;
+    const rankedUp = rankBefore != null && rankAfter != null && rankAfter > rankBefore;
 
     const statsHtml = (accuracy === null && !elapsed && !xpEarned) ? '' : `
         <div class="lsn-summary-stats">

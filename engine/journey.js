@@ -176,13 +176,18 @@ const Journey = (function () {
             doneSkills: doneSkills,
             totalSkills: totalSkills,
             totalXP: stats.totalXP || 0,
+            courseXP: stats.courseXP || 0,
             reviews: stats.reviewsCompleted || 0,
             lessonsDone: stats.lessonsCompleted || 0,
+            drillsDone: stats.drillsCompleted || 0,
             newWordsLearned: stats.newWordsLearned || 0,
             streak: stats.currentStreak || 0,
             bestStreak: bestStreak(),
             perfectDays: stats.perfectDays || 0,
-            consistency: stats.monthlyConsistency || { activeDays: 0, windowDays: 30, percent: 0 }
+            consistency: stats.monthlyConsistency || { activeDays: 0, windowDays: 30, percent: 0 },
+            weekly: stats.weekly || ((typeof getWeeklyProgress === 'function') ? getWeeklyProgress() : null),
+            restDays: stats.restDays || ((typeof getRestDays === 'function') ? getRestDays() : { available: 0, max: 2, usedDates: [] }),
+            sources: stats.sources || ((typeof getSourceBreakdown === 'function') ? getSourceBreakdown() : {})
         };
     }
 
@@ -398,20 +403,42 @@ const Journey = (function () {
     // alongside reviews/stories rather than dropped — see engine/xp.js's
     // getRank() for why this is deliberately not called a "level."
     function xpBlock(d) {
-        const rank = (typeof getRank === 'function') ? getRank() : null;
+        const courseCode = (typeof Lang !== 'undefined' && typeof Lang.code === 'function') ? Lang.code() : null;
+        const rank = (typeof getRank === 'function') ? getRank(courseCode) : null;
+        const tierHtml = rank && rank.tier ? `<span class="jr-of">· ${esc(rank.tier)}</span>` : '';
         const headline = rank ? `
-            <p class="jr-big">Rank ${rank.rank}</p>
+            <p class="jr-big">Rank ${rank.rank}${tierHtml}</p>
             ${meter(rank.percent)}
             <p class="jr-next">${rank.xpIntoRank} / ${rank.xpForNextRank} XP to Rank ${rank.rank + 1}</p>
-        ` : `<p class="jr-big">${d.totalXP.toLocaleString()}<span class="jr-of"> XP</span></p>`;
+        ` : `<p class="jr-big">${d.courseXP.toLocaleString()}<span class="jr-of"> XP</span></p>`;
 
-        return card('XP', 'Earned for reviews, reading and lessons.', `
+        const courseMap = (typeof getCourseXPMap === 'function') ? getCourseXPMap() : {};
+        const multiCourse = Object.keys(courseMap).length > 1;
+        const src = d.sources || {};
+        const srcLabels = [
+            ['grammar', 'Lessons'],
+            ['reading', 'Reading'],
+            ['review', 'Reviews'],
+            ['practice', 'Practice'],
+            ['exam', 'Exams'],
+            ['bonus', 'Daily bonuses']
+        ].filter(([k]) => (src[k] || 0) > 0);
+
+        const sourceList = srcLabels.length
+            ? `<ul class="jr-facts jr-xp-sources">${srcLabels.map(([k, label]) =>
+                `<li><strong>${src[k].toLocaleString()}</strong> XP from ${esc(label)}</li>`
+            ).join('')}</ul>`
+            : '';
+
+        return card('XP', 'Earned for lessons, reading, reviews, practice, and exams.', `
             ${headline}
             <ul class="jr-facts">
-                <li><strong>${d.totalXP.toLocaleString()}</strong> XP earned</li>
+                <li><strong>${d.courseXP.toLocaleString()}</strong> XP in this course${multiCourse ? ` · <strong>${d.totalXP.toLocaleString()}</strong> across all courses` : ''}</li>
                 <li><strong>${d.reviews}</strong> ${plural(d.reviews, 'review')} completed</li>
                 <li><strong>${d.storiesRead}</strong> ${plural(d.storiesRead, 'story', 'stories')} read</li>
+                ${d.drillsDone ? `<li><strong>${d.drillsDone}</strong> ${plural(d.drillsDone, 'practice session')} finished</li>` : ''}
             </ul>
+            ${sourceList}
         `);
     }
 
@@ -441,12 +468,15 @@ const Journey = (function () {
         for (let i = 29; i >= 0; i--) {
             const day = new Date(today);
             day.setDate(day.getDate() - i);
-            const key = day.toISOString().slice(0, 10);
+            const key = (typeof dateString === 'function') ? dateString(day) : day.toISOString().slice(0, 10);
             const active = (typeof isStreakDay === 'function') && isStreakDay(key);
+            const rested = (typeof isRestDay === 'function') && isRestDay(key);
             const entry = (typeof xpData !== 'undefined' && xpData.history) ? xpData.history[key] : null;
             const earned = entry ? (entry.total || 0) : 0;
+            const cls = rested ? ' is-rest' : (active ? ' is-active' : '');
+            const title = rested ? `${key}: Rest day` : `${key}: ${earned} XP`;
             cells.push(
-                `<span class="jr-day${active ? ' is-active' : ''}" title="${key}: ${earned} XP"></span>`
+                `<span class="jr-day${cls}" title="${title}"></span>`
             );
         }
         return card('Activity', 'The last thirty days.', `
@@ -657,13 +687,16 @@ const Journey = (function () {
         for (let i = 29; i >= 0; i--) {
             const day = new Date(today);
             day.setDate(day.getDate() - i);
-            const key = day.toISOString().slice(0, 10);
+            const key = (typeof dateString === 'function') ? dateString(day) : day.toISOString().slice(0, 10);
             const active = (typeof isStreakDay === 'function') && isStreakDay(key);
-            cells.push(`<i class="${active ? 'on' : ''}${i === 0 ? ' is-today' : ''}"></i>`);
+            const rested = (typeof isRestDay === 'function') && isRestDay(key);
+            const cls = (rested ? 'is-rest' : (active ? 'on' : '')) + (i === 0 ? ' is-today' : '');
+            cells.push(`<i class="${cls.trim()}"></i>`);
         }
-        const rank = (typeof getRank === 'function') ? getRank() : null;
-        const side = ['Best ' + d.bestStreak + (d.bestStreak === 1 ? ' day' : ' days')]
-            .concat(rank ? ['Rank ' + rank.rank] : []).join(' · ');
+        const restAvail = d.restDays ? (d.restDays.available || 0) : 0;
+        const sideParts = ['Best ' + d.bestStreak + (d.bestStreak === 1 ? ' day' : ' days')];
+        if (restAvail > 0) sideParts.push(`${restAvail} rest ${plural(restAvail, 'day')} banked`);
+        const side = sideParts.join(' · ');
         const imported = (typeof getImportedStreak === 'function') ? getImportedStreak() : 0;
         return `
             <section class="jr-consistency">
@@ -674,6 +707,56 @@ const Journey = (function () {
                 <div class="jr-dgrid" role="img" aria-label="${d.consistency.activeDays} active days of the last ${d.consistency.windowDays}">${cells.join('')}</div>
                 <p class="jr-next">${d.consistency.activeDays} active of the last ${d.consistency.windowDays} days.
                     <button class="jr-link" data-jr-import-streak="1">${imported ? 'Update imported streak' : 'Import a streak'}</button></p>
+            </section>
+        `;
+    }
+
+    function xpSummaryHtml(d) {
+        const courseCode = (typeof Lang !== 'undefined' && typeof Lang.code === 'function') ? Lang.code() : null;
+        const rank = (typeof getRank === 'function') ? getRank(courseCode) : null;
+        const weekly = d.weekly;
+        if (!rank && !weekly) return '';
+
+        const courseMap = (typeof getCourseXPMap === 'function') ? getCourseXPMap() : {};
+        const multiCourse = Object.keys(courseMap).length > 1;
+        const totalMeta = multiCourse
+            ? `${rank.xp.toLocaleString()} XP · ${d.totalXP.toLocaleString()} across courses`
+            : `${rank.xp.toLocaleString()} XP`;
+
+        const paceOptions = [
+            { id: 'casual', label: 'Casual', target: 250 },
+            { id: 'steady', label: 'Steady', target: 500 },
+            { id: 'serious', label: 'Serious', target: 1000 }
+        ];
+        const weeklyHtml = weekly ? `
+            <div class="jr-pace-row">
+                <div class="jr-cline">
+                    <span class="jr-pace-label">Weekly pace</span>
+                    <span class="jr-cside">${weekly.earned.toLocaleString()} / ${weekly.target.toLocaleString()} XP${weekly.met ? ' · Goal met' : ''}</span>
+                </div>
+                ${meter(weekly.percent)}
+                <div class="jr-pace-toggle" role="radiogroup" aria-label="Weekly XP goal">
+                    ${paceOptions.map(p => `
+                        <button type="button" class="jr-pace-btn${weekly.preset === p.id ? ' is-active' : ''}"
+                            data-jr-weekly-goal="${p.id}" role="radio" aria-checked="${weekly.preset === p.id}">
+                            ${p.label} (${p.target})
+                        </button>
+                    `).join('')}
+                </div>
+            </div>
+        ` : '';
+
+        return `
+            <section class="jr-xp-strip">
+                ${rank ? `
+                    <div class="jr-cline">
+                        <p class="jr-xp-rank">Rank ${rank.rank}<span class="jr-of">· ${esc(rank.tier || '')}</span></p>
+                        <span class="jr-cside">${esc(totalMeta)}</span>
+                    </div>
+                    ${meter(rank.percent)}
+                    <p class="jr-next">${rank.xpIntoRank} / ${rank.xpForNextRank} XP to Rank ${rank.rank + 1}</p>
+                ` : ''}
+                ${weeklyHtml}
             </section>
         `;
     }
@@ -1043,7 +1126,7 @@ const Journey = (function () {
         const d = collect();
 
         host.innerHTML = _view === 'main'
-            ? `${consistencyHtml(d)}${mountainHtml(d)}${rowsHtml(d)}`
+            ? `${consistencyHtml(d)}${xpSummaryHtml(d)}${mountainHtml(d)}${rowsHtml(d)}`
             : detailHtml(_view, d);
         _wireClicks(host);
         if (_view === 'account') _refreshAccountStatus(host);
@@ -1436,6 +1519,13 @@ const Journey = (function () {
             if (e.target.closest('[data-jr-import-streak]')) {
                 if (typeof Guide !== 'undefined') Guide.markSeen('journey-streak');
                 showImportStreakModal();
+                return;
+            }
+
+            const goalBtn = e.target.closest('[data-jr-weekly-goal]');
+            if (goalBtn && typeof setWeeklyGoal === 'function') {
+                setWeeklyGoal(goalBtn.getAttribute('data-jr-weekly-goal'));
+                _draw();
                 return;
             }
 

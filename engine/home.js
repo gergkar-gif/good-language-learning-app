@@ -543,7 +543,7 @@ const Home = (function () {
                 <div class="today-head">
                     <span id="daily-trio-status" class="daily-trio-status">Daily Trio: 0 of 3</span>
                     <span id="header-streak" class="today-streak"></span>
-                    <span id="header-xp" style="display:none;"></span>
+                    <span id="header-xp" class="today-xp"></span>
                 </div>
                 <div id="daily-activities" class="daily-activities"></div>
             </div>

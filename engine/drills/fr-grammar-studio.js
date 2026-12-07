@@ -835,6 +835,12 @@ const FrGrammarStudio = (function () {
                 _idx++;
                 if (_idx >= _queue.length) {
                     _state = 'summary';
+                    if (typeof DrillHistory !== 'undefined' && DrillHistory.record) {
+                        DrillHistory.record('fr-grammar-studio', { correct: _score, wrong: _queue.length - _score });
+                    }
+                    if (_score > 0 && typeof XP !== 'undefined' && typeof XP.award === 'function') {
+                        XP.award(_score * 2, 'fr-grammar-studio', 'French Grammar Studio');
+                    }
                 }
                 _render();
             });

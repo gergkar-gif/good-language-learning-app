@@ -837,6 +837,12 @@ const ItGrammarStudio = (function () {
                 _idx++;
                 if (_idx >= _queue.length) {
                     _state = 'summary';
+                    if (typeof DrillHistory !== 'undefined' && DrillHistory.record) {
+                        DrillHistory.record('it-grammar-studio', { correct: _score, wrong: _queue.length - _score });
+                    }
+                    if (_score > 0 && typeof XP !== 'undefined' && typeof XP.award === 'function') {
+                        XP.award(_score * 2, 'it-grammar-studio', 'Italian Grammar Studio');
+                    }
                 }
                 _render();
             });

@@ -107,9 +107,15 @@ const LevelTest = (function () {
         // Keep the best attempt: a learner who passes and then tries again out
         // of curiosity should not lose the pass.
         const previous = all[level];
+        const firstPass = Boolean(result && result.passed && !(previous && previous.passed));
         if (!previous || result.score > previous.score) {
             all[level] = result;
             localStorage.setItem(resultsKey(), JSON.stringify(all));
+        }
+        if (typeof XP !== 'undefined' && typeof XP.recordExam === 'function') {
+            try {
+                XP.recordExam(firstPass ? 35 : 15, `${level} Level Test${firstPass ? ' passed' : ''}`);
+            } catch (e) {}
         }
     }
 

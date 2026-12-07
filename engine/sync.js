@@ -303,7 +303,7 @@ const Sync = (function () {
         // Never interrupt a brand new user on their very first visit before they even know what Parlour is.
         const progress = (typeof getProgress === 'function') ? getProgress() : {};
         const completedCount = Object.keys(progress).length;
-        const xp = (typeof xpData !== 'undefined' && xpData && xpData.xp) ? xpData.xp : 0;
+        const xp = (typeof xpData !== 'undefined' && xpData) ? (xpData.total || xpData.xp || 0) : 0;
         if (completedCount === 0 && xp === 0) return;
 
         try {
@@ -677,6 +677,9 @@ const Sync = (function () {
         }
         if (typeof loadXP === 'function') {
             try { loadXP(); } catch (e) {}
+        }
+        if (typeof XP !== 'undefined' && typeof XP.updateHeader === 'function') {
+            try { XP.updateHeader(); } catch (e) {}
         }
         if (typeof Library !== 'undefined' && typeof Library.reloadFromStorage === 'function') {
             try { Library.reloadFromStorage(); } catch (e) {}
@@ -1188,32 +1191,125 @@ const Sync = (function () {
     function mergeXP(localRaw, cloudRaw) {
         const lXP = safeJsonParse(localRaw, {});
         const cXP = safeJsonParse(cloudRaw, {});
-        const mXP = {
-            xp: Math.max(lXP.xp || 0, cXP.xp || 0),
-            dailyNewWords: mergeDailyCounts(lXP.dailyNewWords, cXP.dailyNewWords),
-            history: {},
-            streak: Math.max(lXP.streak || 0, cXP.streak || 0),
-            streakFreezeAvailable: lXP.streakFreezeAvailable !== false && cXP.streakFreezeAvailable !== false,
-            lastPracticeDate: (lXP.lastPracticeDate > (cXP.lastPracticeDate || ''))
-                ? lXP.lastPracticeDate
-                : (cXP.lastPracticeDate || lXP.lastPracticeDate || '')
-        };
-        const lHist = lXP.history || {};
-        const cHist = cXP.history || {};
+
+        const lHist = (lXP.history && typeof lXP.history === 'object') ? lXP.history : {};
+        const cHist = (cXP.history && typeof cXP.history === 'object') ? cXP.history : {};
         const allDates = new Set([...Object.keys(lHist), ...Object.keys(cHist)]);
+
+        const history = {};
+        const courseFromHistory = {};
+        let historyTotalSum = 0;
+
         allDates.forEach(d => {
-            const lh = lHist[d] || {};
-            const ch = cHist[d] || {};
-            mXP.history[d] = {
-                total: Math.max(lh.total || 0, ch.total || 0),
-                lessons: Math.max(lh.lessons || 0, ch.lessons || 0),
-                drills: Math.max(lh.drills || 0, ch.drills || 0),
-                stories: Math.max(lh.stories || 0, ch.stories || 0),
-                verbs: Math.max(lh.verbs || 0, ch.verbs || 0),
-                bonus: Math.max(lh.bonus || 0, ch.bonus || 0),
-                newWords: Math.max(lh.newWords || 0, ch.newWords || 0)
+            const lh = typeof lHist[d] === 'number' ? { total: lHist[d] } : (lHist[d] || {});
+            const ch = typeof cHist[d] === 'number' ? { total: cHist[d] } : (cHist[d] || {});
+
+            const review = Math.max(lh.review || 0, ch.review || 0);
+            const reading = Math.max(lh.reading || 0, ch.reading || 0);
+            const grammar = Math.max(lh.grammar || 0, ch.grammar || 0);
+            const practice = Math.max(lh.practice || 0, ch.practice || 0);
+            const exam = Math.max(lh.exam || 0, ch.exam || 0);
+            const bonus = Math.max(lh.bonus || 0, ch.bonus || 0);
+            const catSum = review + reading + grammar + practice + exam + bonus;
+            const dayTotal = Math.max(lh.total || 0, ch.total || 0, catSum);
+
+            const byCourse = {};
+            const lbc = (lh.byCourse && typeof lh.byCourse === 'object') ? lh.byCourse : {};
+            const cbc = (ch.byCourse && typeof ch.byCourse === 'object') ? ch.byCourse : {};
+            new Set([...Object.keys(lbc), ...Object.keys(cbc)]).forEach(code => {
+                const v = Math.max(Number(lbc[code]) || 0, Number(cbc[code]) || 0);
+                if (v > 0) {
+                    byCourse[code] = v;
+                    courseFromHistory[code] = (courseFromHistory[code] || 0) + v;
+                }
+            });
+
+            const entry = {
+                total: dayTotal,
+                review,
+                reading,
+                grammar,
+                practice,
+                exam,
+                bonus,
+                reviewsDone: Math.max(lh.reviewsDone || 0, ch.reviewsDone || 0),
+                newWords: Math.max(lh.newWords || 0, ch.newWords || 0),
+                storiesDone: Math.max(lh.storiesDone || 0, ch.storiesDone || 0),
+                lessonsDone: Math.max(lh.lessonsDone || 0, ch.lessonsDone || 0),
+                drillsDone: Math.max(lh.drillsDone || 0, ch.drillsDone || 0),
+                replayXP: Math.max(lh.replayXP || 0, ch.replayXP || 0),
+                byCourse
             };
+            if (lh.reviewGoal != null || ch.reviewGoal != null) {
+                entry.reviewGoal = lh.reviewGoal != null && ch.reviewGoal != null
+                    ? Math.max(lh.reviewGoal, ch.reviewGoal)
+                    : (lh.reviewGoal != null ? lh.reviewGoal : ch.reviewGoal);
+            }
+            if (lh.reviewGoalMet || ch.reviewGoalMet) entry.reviewGoalMet = true;
+            if (lh.trioBonusAwarded || ch.trioBonusAwarded) entry.trioBonusAwarded = true;
+            if (lh.perfectBonusAwarded || ch.perfectBonusAwarded) entry.perfectBonusAwarded = true;
+
+            history[d] = entry;
+            historyTotalSum += dayTotal;
         });
+
+        const lCourses = (lXP.courses && typeof lXP.courses === 'object') ? lXP.courses : {};
+        const cCourses = (cXP.courses && typeof cXP.courses === 'object') ? cXP.courses : {};
+        const allCourses = new Set([
+            ...Object.keys(lCourses),
+            ...Object.keys(cCourses),
+            ...Object.keys(courseFromHistory)
+        ]);
+        const courses = {};
+        let coursesTotalSum = 0;
+        allCourses.forEach(code => {
+            const lc = lCourses[code] || {};
+            const cc = cCourses[code] || {};
+            const recovered = Math.max(Number(lc.recovered) || 0, Number(cc.recovered) || 0);
+            const total = Math.max(
+                Number(lc.total) || 0,
+                Number(cc.total) || 0,
+                (courseFromHistory[code] || 0) + recovered
+            );
+            courses[code] = { total, recovered };
+            coursesTotalSum += total;
+        });
+
+        const lTotal = Math.max(0, Number(lXP.total) || Number(lXP.xp) || 0);
+        const cTotal = Math.max(0, Number(cXP.total) || Number(cXP.xp) || 0);
+        const total = Math.max(lTotal, cTotal, coursesTotalSum, historyTotalSum);
+
+        const lImp = lXP.importedStreak && typeof lXP.importedStreak === 'object' ? lXP.importedStreak : null;
+        const cImp = cXP.importedStreak && typeof cXP.importedStreak === 'object' ? cXP.importedStreak : null;
+        let importedStreak = null;
+        if (lImp && cImp) {
+            importedStreak = (Number(lImp.days) || 0) >= (Number(cImp.days) || 0) ? lImp : cImp;
+        } else {
+            importedStreak = lImp || cImp;
+        }
+
+        const lRest = (lXP.restDays && typeof lXP.restDays === 'object') ? lXP.restDays : {};
+        const cRest = (cXP.restDays && typeof cXP.restDays === 'object') ? cXP.restDays : {};
+        const usedDates = Array.from(new Set([
+            ...(Array.isArray(lRest.usedDates) ? lRest.usedDates : []),
+            ...(Array.isArray(cRest.usedDates) ? cRest.usedDates : [])
+        ])).sort();
+        const restDays = {
+            available: Math.max(0, Math.min(2, Math.max(Number(lRest.available) || 0, Number(cRest.available) || 0))),
+            usedDates,
+            lastEarnedStreak: Math.max(Number(lRest.lastEarnedStreak) || 0, Number(cRest.lastEarnedStreak) || 0)
+        };
+
+        const mXP = {
+            version: 2,
+            total,
+            courses,
+            history,
+            dailyNewWords: mergeDailyCounts(lXP.dailyNewWords, cXP.dailyNewWords),
+            importedStreak,
+            weeklyGoal: lXP.weeklyGoal || cXP.weeklyGoal || 'steady',
+            restDays
+        };
         return JSON.stringify(mXP);
     }
 
@@ -1554,7 +1650,7 @@ const Sync = (function () {
             if (Object.keys(prog).length > 0) return true;
         }
         const xp = safeJsonParse(snapshot._global?.spanishApp_xp, {});
-        if ((xp.xp || 0) > 0) return true;
+        if ((xp.total || xp.xp || 0) > 0) return true;
         return false;
     }
 

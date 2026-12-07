@@ -9061,7 +9061,17 @@
 .jr-dgrid { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 5px; margin: 14px 0 0 -4px; padding: 4px; max-width: calc(30em + 4px); box-sizing: border-box; }
 .jr-dgrid i { width: 100%; height: auto; aspect-ratio: 1; min-width: 0; display: block; background: var(--border); border-radius: 1px; }
 .jr-dgrid i.on { background: var(--primary); }
+.jr-dgrid i.is-rest { background: var(--muted); opacity: 0.45; }
 .jr-dgrid i.is-today { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--accent); }
+.jr-xp-strip { margin: 20px 0 0; padding: 16px 0 4px; border-top: 1px solid var(--border); }
+.jr-xp-rank { margin: 0; font: 600 1.25rem/1.2 var(--font-display, var(--font-ui)); color: var(--text); }
+.jr-pace-row { margin-top: 14px; }
+.jr-pace-label { font-size: 13px; font-weight: 600; color: var(--text); }
+.jr-pace-toggle { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.jr-pace-btn { background: var(--surface, #fff); border: 1px solid var(--border); border-radius: var(--radius-sm, 2px); padding: 4px 10px; font: 500 12px/1.3 var(--font-ui); color: var(--muted); cursor: pointer; }
+.jr-pace-btn.is-active { border-color: var(--text); color: var(--text); }
+.jr-xp-sources { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+.today-xp { font-size: 12px; color: var(--muted); white-space: nowrap; }
 .jr-link { background: none; border: 0; padding: 0; font: inherit; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer; }
 @media (hover: hover) {
   .jr-link:hover { color: var(--text); }

@@ -237,11 +237,20 @@ console.log('\n--- Test 6: XP & Daily History Deep Merge ---');
     const localSnapshot = {
         _global: {
             spanishApp_xp: JSON.stringify({
-                xp: 150,
-                streak: 3,
+                version: 2,
+                total: 150,
+                courses: { 'es-latam': { total: 150, recovered: 0 } },
                 dailyNewWords: { '2026-09-20': 5, '2026-09-19': 7 },
+                importedStreak: { days: 12, importedAt: '2026-09-01' },
+                weeklyGoal: 'serious',
+                restDays: { available: 1, usedDates: ['2026-09-18'], lastEarnedStreak: 7 },
                 history: {
-                    '2026-09-20': { total: 50, lessons: 50 }
+                    '2026-09-20': {
+                        total: 50, grammar: 30, reading: 15, review: 5,
+                        lessonsDone: 1, storiesDone: 1, reviewsDone: 3,
+                        reviewGoal: 20, reviewGoalMet: false,
+                        byCourse: { 'es-latam': 50 }
+                    }
                 }
             })
         }
@@ -249,12 +258,22 @@ console.log('\n--- Test 6: XP & Daily History Deep Merge ---');
     const cloudSnapshot = {
         _global: {
             spanishApp_xp: JSON.stringify({
-                xp: 220,
-                streak: 5,
+                version: 2,
+                total: 220,
+                courses: { 'es-latam': { total: 140, recovered: 0 }, hu: { total: 80, recovered: 0 } },
                 dailyNewWords: { '2026-09-20': 20 },
+                restDays: { available: 2, usedDates: ['2026-09-19'], lastEarnedStreak: 14 },
                 history: {
-                    '2026-09-20': { total: 40, lessons: 40 },
-                    '2026-09-21': { total: 80, lessons: 80 }
+                    '2026-09-20': {
+                        total: 40, grammar: 20, review: 20,
+                        lessonsDone: 1, reviewsDone: 12, reviewGoal: 12, reviewGoalMet: true,
+                        byCourse: { 'es-latam': 40 }
+                    },
+                    '2026-09-21': {
+                        total: 80, grammar: 30, practice: 15, exam: 35,
+                        lessonsDone: 1, drillsDone: 1,
+                        byCourse: { hu: 80 }
+                    }
                 }
             })
         }
@@ -262,12 +281,30 @@ console.log('\n--- Test 6: XP & Daily History Deep Merge ---');
 
     const merged = Sync.mergeSnapshots(localSnapshot, cloudSnapshot);
     const mergedXP = JSON.parse(merged._global.spanishApp_xp);
-    assert.strictEqual(mergedXP.xp, 220, 'Total XP must take maximum');
-    assert.strictEqual(mergedXP.streak, 5, 'Streak must take maximum');
-    assert.strictEqual(mergedXP.history['2026-09-20'].total, 50, 'Daily history must take max for overlapping days');
+    assert.strictEqual(mergedXP.total, 230, 'Total XP must reconcile per-course totals (150 + 80)');
+    assert.strictEqual(mergedXP.courses['es-latam'].total, 150, 'Course es-latam keeps max');
+    assert.strictEqual(mergedXP.courses.hu.total, 80, 'Course hu preserved from cloud');
+    assert.strictEqual(mergedXP.history['2026-09-20'].total, 65, 'Overlapping day reconciles category sums (30+15+20)');
+    assert.strictEqual(mergedXP.history['2026-09-20'].lessonsDone, 1, 'lessonsDone preserved');
+    assert.strictEqual(mergedXP.history['2026-09-20'].storiesDone, 1, 'storiesDone preserved');
+    assert.strictEqual(mergedXP.history['2026-09-20'].reviewsDone, 12, 'reviewsDone takes max');
+    assert.strictEqual(mergedXP.history['2026-09-20'].reviewGoalMet, true, 'reviewGoalMet OR-merged');
     assert.strictEqual(mergedXP.history['2026-09-21'].total, 80, 'Must include unique cloud days');
+    assert.strictEqual(mergedXP.history['2026-09-21'].exam, 35, 'Exam XP preserved');
     assert.deepStrictEqual(mergedXP.dailyNewWords, { '2026-09-20': 20, '2026-09-19': 7 }, 'New words a day: the higher count wins');
-    console.log('[PASS] XP and daily stats merged without losing points.');
+    assert.strictEqual(mergedXP.importedStreak.days, 12, 'importedStreak preserved');
+    assert.strictEqual(mergedXP.weeklyGoal, 'serious', 'Local weeklyGoal preserved');
+    assert.deepStrictEqual(mergedXP.restDays.usedDates, ['2026-09-18', '2026-09-19'], 'Rest day usedDates unioned');
+    assert.strictEqual(mergedXP.restDays.available, 2, 'Rest day available takes max up to 2');
+
+    // Legacy corrupted snapshot rescue (.xp -> .total)
+    const legacyMerged = Sync.mergeSnapshots(
+        { _global: { spanishApp_xp: JSON.stringify({ xp: 180, history: {} }) } },
+        { _global: { spanishApp_xp: JSON.stringify({ total: 0, history: {} }) } }
+    );
+    const legacyXP = JSON.parse(legacyMerged._global.spanishApp_xp);
+    assert.strictEqual(legacyXP.total, 180, 'Must rescue legacy .xp field into .total');
+    console.log('[PASS] XP v2 and daily stats merged without losing points, counters, or streak state.');
 }
 
 console.log('\n--- Test 7: Startup Sync Automatic Pull & Apply ---');

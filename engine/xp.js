@@ -1,43 +1,98 @@
 // ============================================
-// XP SYSTEM
+// XP SYSTEM (v2)
 // ============================================
-// XP is deliberately small. A normal day lands around 30-100 and a heavy
-// day around 150 — see the calibration note above DAILY_GOALS. Nothing is
-// paid for time spent, and nothing is paid for adding a word: a new word
-// earns its keep only when it is successfully reviewed.
+// XP measures real study across lessons, reading, spaced repetition, Workshop
+// drills, and exams. Per-course XP powers each language's Journey Rank, while
+// an account-wide total drives the sidebar and weekly board. Daily caps keep
+// review-tapping and replay-farming from dwarfing actual learning.
 let xpData = {
+    version: 2,
     total: 0,
-    // date -> { total, review, reading, grammar, reviewsDone, newWords,
-    //           storiesDone, lessonsDone }
+    // courseCode -> { total, recovered }
+    courses: {},
+    // local YYYY-MM-DD -> { total, review, reading, grammar, practice, exam, bonus,
+    //   reviewsDone, newWords, storiesDone, lessonsDone, drillsDone, replayXP,
+    //   reviewGoal, reviewGoalMet, trioBonusAwarded, perfectBonusAwarded, byCourse }
     history: {},
-    // date -> words added that day, which is what the cap below limits
+    // local YYYY-MM-DD -> words first reviewed that day (capped at NEW_WORDS_DAILY_CAP)
     dailyNewWords: {},
     // Imported streak from previous app (e.g. Duolingo)
-    importedStreak: null
+    importedStreak: null,
+    // 'casual' | 'steady' | 'serious'
+    weeklyGoal: 'steady',
+    // Earned streak buffer: 1 earned per 7 consecutive real streak days, max 2 banked
+    restDays: {
+        available: 0,
+        usedDates: [],
+        lastEarnedStreak: 0
+    }
 };
 
 // New words introduced in review per day (docs/srs-spec.md).
 const NEW_WORDS_DAILY_CAP = 20;
 
-const REVIEW_XP = { again: 0, hard: 1, good: 2, easy: 3 };
+// Base XP values
+const REVIEW_XP = { again: 0, hard: 1, good: 2, easy: 2 };
 const READING_XP = 15;
 const GRAMMAR_XP = 20;
+const LESSON_ACCURACY_85_BONUS = 5;
+const LESSON_ACCURACY_100_BONUS = 10;
+const REPLAY_XP = 5;
+const DAILY_TRIO_BONUS_XP = 10;
+const PERFECT_DAY_BONUS_XP = 15;
 
-// Doing exactly the three daily activities is 20 reviews (~40 XP at a
-// typical mix of ratings) + one story (15) + one lesson (20) = ~75 XP.
-// Reviews only, or a lighter day, sits near 30-40; a heavy day of 40
-// reviews plus a story and two lessons reaches ~150.
+// Anti-farming daily caps (activities past the cap still count for FSRS/stats/streak)
+const DAILY_REVIEW_XP_CAP = 40;
+const DAILY_PRACTICE_XP_CAP = 40;
+const DAILY_REPLAY_XP_CAP = 15;
+const DAILY_EXAM_XP_CAP = 60;
+
 const DAILY_GOALS = { reviews: 20, stories: 1, lessons: 1 };
 const STREAK_ACTIVITIES_REQUIRED = 2;
 
+const WEEKLY_GOALS = {
+    casual: 250,
+    steady: 500,
+    serious: 1000
+};
+
+const REST_DAY_EARN_EVERY = 7;
+const REST_DAY_MAX = 2;
+
+const RANK_TIERS = [
+    { min: 25, label: 'Scholar' },
+    { min: 20, label: 'Craftsman' },
+    { min: 15, label: 'Fluent Habit' },
+    { min: 10, label: 'Conversant' },
+    { min: 5,  label: 'Steady Hand' },
+    { min: 1,  label: 'Foundations' }
+];
+
 const RATING_LABELS = { hard: 'Hard review', good: 'Good review', easy: 'Easy review' };
 
+function activeCourseCode() {
+    if (typeof Lang !== 'undefined' && typeof Lang.code === 'function') {
+        return Lang.code() || 'es-latam';
+    }
+    return 'es-latam';
+}
+
+// Local calendar date (YYYY-MM-DD), never UTC — evening/morning study stays
+// on the learner's own day rather than splitting across UTC midnight.
 function dateString(date) {
-    return date.toISOString().split('T')[0];
+    const d = date instanceof Date ? date : new Date(date);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
 }
 
 function getTodayString() {
     return dateString(new Date());
+}
+
+function defaultRestDays() {
+    return { available: 0, usedDates: [], lastEarnedStreak: 0 };
 }
 
 function emptyDay() {
@@ -46,16 +101,34 @@ function emptyDay() {
         review: 0,
         reading: 0,
         grammar: 0,
+        practice: 0,
+        exam: 0,
+        bonus: 0,
         reviewsDone: 0,
         newWords: 0,
         storiesDone: 0,
-        lessonsDone: 0
+        lessonsDone: 0,
+        drillsDone: 0,
+        replayXP: 0,
+        byCourse: {}
     };
+}
+
+function ensureCourseEntry(code) {
+    const c = code || activeCourseCode();
+    if (!xpData.courses || typeof xpData.courses !== 'object') xpData.courses = {};
+    if (!xpData.courses[c] || typeof xpData.courses[c] !== 'object') {
+        xpData.courses[c] = { total: 0, recovered: 0 };
+    }
+    return xpData.courses[c];
 }
 
 // Read-write: creates the day if it doesn't exist yet.
 function dayEntry(dateStr) {
     if (!xpData.history[dateStr]) xpData.history[dateStr] = emptyDay();
+    if (!xpData.history[dateStr].byCourse || typeof xpData.history[dateStr].byCourse !== 'object') {
+        xpData.history[dateStr].byCourse = {};
+    }
     return xpData.history[dateStr];
 }
 
@@ -64,48 +137,169 @@ function getDay(dateStr) {
     return xpData.history[dateStr] || emptyDay();
 }
 
+function _normalizeLoadedXP(parsed) {
+    // Rescue legacy `.xp` field if a corrupted sync snapshot dropped `.total`.
+    const rawTotal = Math.max(0, Number(parsed.total) || Number(parsed.xp) || 0);
+    const courses = {};
+    if (parsed.courses && typeof parsed.courses === 'object') {
+        Object.keys(parsed.courses).forEach(code => {
+            const c = parsed.courses[code];
+            if (c && typeof c === 'object') {
+                courses[code] = {
+                    total: Math.max(0, Number(c.total) || 0),
+                    recovered: Math.max(0, Number(c.recovered) || 0)
+                };
+            }
+        });
+    }
+
+    const history = {};
+    Object.keys(parsed.history || {}).forEach(date => {
+        const value = parsed.history[date];
+        if (typeof value === 'number') {
+            history[date] = Object.assign(emptyDay(), { total: value });
+        } else if (value && typeof value === 'object') {
+            const d = Object.assign(emptyDay(), value);
+            d.byCourse = (value.byCourse && typeof value.byCourse === 'object')
+                ? Object.assign({}, value.byCourse)
+                : {};
+            history[date] = d;
+        }
+    });
+
+    const rd = parsed.restDays && typeof parsed.restDays === 'object' ? parsed.restDays : {};
+    const restDays = {
+        available: Math.max(0, Math.min(REST_DAY_MAX, Number(rd.available) || 0)),
+        usedDates: Array.isArray(rd.usedDates) ? Array.from(new Set(rd.usedDates)).sort() : [],
+        lastEarnedStreak: Math.max(0, Number(rd.lastEarnedStreak) || 0)
+    };
+
+    const weeklyGoal = WEEKLY_GOALS[parsed.weeklyGoal] ? parsed.weeklyGoal : 'steady';
+
+    const out = {
+        version: 2,
+        total: rawTotal,
+        courses: courses,
+        history: history,
+        dailyNewWords: (parsed.dailyNewWords && typeof parsed.dailyNewWords === 'object') ? parsed.dailyNewWords : {},
+        importedStreak: parsed.importedStreak || null,
+        weeklyGoal: weeklyGoal,
+        restDays: restDays
+    };
+
+    // Migrate v1 total into active course if courses map is empty.
+    if (out.total > 0 && Object.keys(out.courses).length === 0) {
+        out.courses[activeCourseCode()] = { total: out.total, recovered: 0 };
+    }
+
+    return out;
+}
+
 function loadXP() {
     const saved = localStorage.getItem('spanishApp_xp');
     if (!saved) {
         xpData = {
+            version: 2,
             total: 0,
+            courses: {},
             history: {},
             dailyNewWords: {},
-            importedStreak: null
+            importedStreak: null,
+            weeklyGoal: 'steady',
+            restDays: defaultRestDays()
         };
-        return;
+    } else {
+        try {
+            const parsed = JSON.parse(saved);
+            if (parsed && typeof parsed === 'object') {
+                xpData = _normalizeLoadedXP(parsed);
+            }
+        } catch (error) {
+            console.warn('Corrupted XP storage, resetting to defaults:', error);
+        }
     }
 
-    try {
-        const parsed = JSON.parse(saved);
-        if (!parsed || typeof parsed !== 'object') return;
-        xpData = {
-            total: parsed.total || 0,
-            history: {},
-            dailyNewWords: parsed.dailyNewWords || {},
-            importedStreak: parsed.importedStreak || null
-        };
+    reconcileRecoveredXP();
+    evaluateRestDays();
+}
 
-        // The first version stored a bare XP number per day. Keep the total and
-        // leave the breakdown at zero — it was never recorded, so inventing a
-        // split would be worse than admitting we don't have one.
-        Object.keys(parsed.history || {}).forEach(date => {
-            const value = parsed.history[date];
-            xpData.history[date] = typeof value === 'number'
-                ? Object.assign(emptyDay(), { total: value })
-                : Object.assign(emptyDay(), value);
-        });
-    } catch (error) {
-        console.warn('Corrupted XP storage, resetting to defaults:', error);
+function saveXP(opts) {
+    try {
+        localStorage.setItem('spanishApp_xp', JSON.stringify(xpData));
+    } catch (e) {}
+    updateXPHeader();
+    if (!(opts && opts.skipSync) && typeof Sync !== 'undefined' && Sync.scheduleAutoSave) {
+        Sync.scheduleAutoSave();
     }
 }
 
-function saveXP() {
-    localStorage.setItem('spanishApp_xp', JSON.stringify(xpData));
-    updateXPHeader();
-    if (typeof Sync !== 'undefined' && Sync.scheduleAutoSave) {
-        Sync.scheduleAutoSave();
+// ============================================
+// IDEMPOTENT FLOOR RECOVERY
+// ============================================
+// Restores baseline XP for learners whose total was zeroed by the legacy
+// sync merge bug. Computes a floor from completed lessons (20 XP) + read
+// stories (15 XP) per course and tops up only if recorded course XP is lower.
+function _courseStorageItem(courseCode, name) {
+    const active = activeCourseCode();
+    if (courseCode === active && typeof Lang !== 'undefined' && typeof Lang.key === 'function') {
+        const v = localStorage.getItem(Lang.key(name));
+        if (v !== null) return v;
     }
+    return localStorage.getItem(`${courseCode}:${name}`);
+}
+
+function _knownCoursesForRecovery() {
+    const set = new Set([activeCourseCode()]);
+    if (typeof Lang !== 'undefined' && typeof Lang.available === 'function') {
+        (Lang.available() || []).forEach(c => { if (c) set.add(c); });
+    }
+    Object.keys(xpData.courses || {}).forEach(c => { if (c) set.add(c); });
+    return Array.from(set);
+}
+
+function reconcileRecoveredXP() {
+    if (typeof localStorage === 'undefined') return 0;
+    let totalDelta = 0;
+
+    _knownCoursesForRecovery().forEach(course => {
+        let completedLessons = 0;
+        let readStories = 0;
+
+        try {
+            const progRaw = _courseStorageItem(course, 'progress');
+            if (progRaw) {
+                const prog = JSON.parse(progRaw);
+                if (prog && typeof prog === 'object' && !Array.isArray(prog)) {
+                    completedLessons = Object.keys(prog).filter(k => prog[k]).length;
+                }
+            }
+        } catch (e) {}
+
+        try {
+            const storiesRaw = _courseStorageItem(course, 'readStories');
+            if (storiesRaw) {
+                const stories = JSON.parse(storiesRaw);
+                if (Array.isArray(stories)) readStories = stories.length;
+            }
+        } catch (e) {}
+
+        const floor = completedLessons * GRAMMAR_XP + readStories * READING_XP;
+        if (floor <= 0) return;
+
+        const entry = ensureCourseEntry(course);
+        if (entry.total < floor) {
+            const delta = floor - entry.total;
+            entry.total += delta;
+            entry.recovered = (entry.recovered || 0) + delta;
+            xpData.total += delta;
+            totalDelta += delta;
+        }
+    });
+
+    if (totalDelta > 0) {
+        saveXP();
+    }
+    return totalDelta;
 }
 
 // ============================================
@@ -127,28 +321,13 @@ function recordNewWord() {
 }
 
 // ============================================
-// RANK
+// RANK & TIERS
 // ============================================
-// A cosmetic reading of the same XP total, not a second currency — nothing
-// unlocks at a rank, it's a different lens on the one honest number this
-// app already keeps. Escalating thresholds (100, 300, 600, 1000, 1500...)
-// rather than a flat "every 100 XP": early ranks come in a couple of days
-// at the normal-day pace this file's own calibration comment describes,
-// later ones take real sustained effort, so the count never turns into
-// daily noise once totals get large. Purely numeric ("Rank 4") rather than
-// named tiers — naming dozens of tiers would be more decoration than the
-// rest of this app allows itself, and the number already carries the
-// meaning on its own.
-//
-// Deliberately distinct from this app's other "level" — A1/A2/B1/B2/C1,
-// the CEFR course levels shown throughout Lessons. Those measure what a
-// learner knows; Rank measures how much they've shown up. Never call this
-// a "level" anywhere in the UI, for exactly that reason.
-const RANK_STEP = 100; // threshold(n) - threshold(n-1) grows by this each rank
+// Escalating thresholds (100, 300, 600, 1000, 1500...): early ranks arrive
+// within days, later ones reward sustained study. Never called a "level" in
+// the UI so it stays distinct from CEFR A1-C1.
+const RANK_STEP = 100;
 
-// XP total required to REACH a given rank. Rank 1 needs 0 — everyone
-// starts there. threshold(2) = 100, threshold(3) = 300, threshold(4) =
-// 600, threshold(5) = 1000 ...
 function rankThreshold(rank) {
     const n = rank - 1;
     return RANK_STEP * n * (n + 1) / 2;
@@ -160,16 +339,38 @@ function rankForXP(xp) {
     return rank;
 }
 
-// Everything a screen needs about the current rank in one call: the rank
-// itself, and how far into it the learner is, for a progress meter toward
-// the next one.
-function getRank() {
-    const xp = xpData.total;
+function getRankTier(rank) {
+    const r = Math.max(1, Number(rank) || 1);
+    for (let i = 0; i < RANK_TIERS.length; i++) {
+        if (r >= RANK_TIERS[i].min) return RANK_TIERS[i].label;
+    }
+    return RANK_TIERS[RANK_TIERS.length - 1].label;
+}
+
+function getCourseXP(courseCode) {
+    const c = courseCode || activeCourseCode();
+    return (xpData.courses && xpData.courses[c]) ? (xpData.courses[c].total || 0) : 0;
+}
+
+function getCourseXPMap() {
+    const out = {};
+    Object.keys(xpData.courses || {}).forEach(c => {
+        const val = xpData.courses[c] ? (xpData.courses[c].total || 0) : 0;
+        if (val > 0) out[c] = val;
+    });
+    return out;
+}
+
+// Pass a courseCode for course-specific Rank (Journey), or omit / pass 'all'
+// for account-wide Rank (sidebar & weekly board).
+function getRank(courseCode) {
+    const xp = (courseCode && courseCode !== 'all') ? getCourseXP(courseCode) : xpData.total;
     const rank = rankForXP(xp);
     const floor = rankThreshold(rank);
     const ceiling = rankThreshold(rank + 1);
     return {
         rank: rank,
+        tier: getRankTier(rank),
         xp: xp,
         xpIntoRank: xp - floor,
         xpForNextRank: ceiling - floor,
@@ -178,37 +379,138 @@ function getRank() {
 }
 
 // ============================================
+// WEEKLY GOAL
+// ============================================
+function getWeeklyGoalPreset() {
+    return WEEKLY_GOALS[xpData.weeklyGoal] ? xpData.weeklyGoal : 'steady';
+}
+
+function setWeeklyGoal(preset) {
+    if (!WEEKLY_GOALS[preset]) return false;
+    xpData.weeklyGoal = preset;
+    saveXP();
+    return true;
+}
+
+function getWeeklyProgress(nowDate) {
+    const today = nowDate instanceof Date ? new Date(nowDate) : new Date();
+    // Monday-start local week (getDay(): Sun=0, Mon=1 .. Sat=6)
+    const dow = today.getDay();
+    const daysSinceMonday = dow === 0 ? 6 : dow - 1;
+    let earned = 0;
+    for (let i = 0; i <= daysSinceMonday; i++) {
+        const d = new Date(today);
+        d.setDate(d.getDate() - i);
+        const rec = xpData.history[dateString(d)];
+        if (rec) earned += rec.total || 0;
+    }
+    const preset = getWeeklyGoalPreset();
+    const target = WEEKLY_GOALS[preset];
+    return {
+        earned: earned,
+        target: target,
+        preset: preset,
+        percent: Math.min(100, Math.round((earned / target) * 100)),
+        met: earned >= target
+    };
+}
+
+// ============================================
 // AWARDING
 // ============================================
-function awardXP(amount, source, reason) {
-    if (!amount) return null;
+const VALID_SOURCES = new Set(['review', 'reading', 'grammar', 'practice', 'exam', 'bonus']);
 
-    const rankBefore = rankForXP(xpData.total);
+function _normalizeSource(source) {
+    if (VALID_SOURCES.has(source)) return source;
+    if (source === 'exam-prep' || source === 'ccse-exam' || source === 'cultural-exam' || source === 'level-test' || source === 'diagnostic') {
+        return 'exam';
+    }
+    return 'practice';
+}
+
+function awardXP(amount, source, reason, opts) {
+    if (!amount || amount <= 0) return null;
+    const options = opts || {};
+    const course = options.course || activeCourseCode();
+    const bucket = _normalizeSource(source);
 
     const day = dayEntry(getTodayString());
-    day.total += amount;
-    if (typeof day[source] === 'number') day[source] += amount;
-    xpData.total += amount;
+    let granted = amount;
+    if (bucket === 'practice') {
+        if (!options.skipDrillCount) day.drillsDone = (day.drillsDone || 0) + 1;
+        const room = Math.max(0, DAILY_PRACTICE_XP_CAP - (day.practice || 0));
+        granted = Math.min(amount, room);
+        if (granted <= 0) {
+            saveXP();
+            return null;
+        }
+    } else if (bucket === 'exam') {
+        const room = Math.max(0, DAILY_EXAM_XP_CAP - (day.exam || 0));
+        granted = Math.min(amount, room);
+        if (granted <= 0) return null;
+    }
+
+    const rankBefore = rankForXP(xpData.total);
+    const courseRankBefore = rankForXP(getCourseXP(course));
+
+    day.total += granted;
+    if (typeof day[bucket] === 'number') day[bucket] += granted;
+    day.byCourse[course] = (day.byCourse[course] || 0) + granted;
+
+    const courseEntry = ensureCourseEntry(course);
+    courseEntry.total += granted;
+    xpData.total += granted;
 
     const rankInfo = getRank();
+    const courseRankInfo = getRank(course);
     const rankedUp = rankInfo.rank > rankBefore;
+    const courseRankedUp = courseRankInfo.rank > courseRankBefore;
 
     saveXP();
     const displayReason = reason || (typeof source === 'string' ? source.replace(/[-_]/g, ' ') : 'Practice');
 
-    if (rankedUp) {
-        // Lesson summary already plays Sound.complete() on arrival; trigger
-        // it here for reviews, stories, and any other XP source.
-        if (source !== 'grammar' && typeof Sound !== 'undefined' && typeof Sound.complete === 'function') {
-            Sound.complete();
+    if (!options.silent) {
+        if (rankedUp || courseRankedUp) {
+            if (bucket !== 'grammar' && typeof Sound !== 'undefined' && typeof Sound.complete === 'function') {
+                Sound.complete();
+            }
+            pulseRankBadges();
+            showRankUpNotification(courseRankedUp ? courseRankInfo : rankInfo, granted, displayReason);
+        } else {
+            showXPNotification(granted, displayReason);
         }
-        pulseRankBadges();
-        showRankUpNotification(rankInfo, amount, displayReason);
-    } else {
-        showXPNotification(amount, displayReason);
     }
 
-    return { rankedUp, rankBefore, rankAfter: rankInfo.rank, rankInfo };
+    return {
+        amount: granted,
+        source: bucket,
+        rankedUp: rankedUp || courseRankedUp,
+        rankBefore,
+        rankAfter: rankInfo.rank,
+        rankInfo,
+        courseRankInfo
+    };
+}
+
+function _checkDailyBonuses() {
+    const today = getTodayString();
+    const day = dayEntry(today);
+    const activities = getDailyActivities(today);
+    let bonusAwarded = 0;
+
+    if (activities.keepsStreak && !day.trioBonusAwarded) {
+        day.trioBonusAwarded = true;
+        awardXP(DAILY_TRIO_BONUS_XP, 'bonus', 'Daily Trio complete');
+        bonusAwarded += DAILY_TRIO_BONUS_XP;
+    }
+    if (activities.perfect && !day.perfectBonusAwarded) {
+        day.perfectBonusAwarded = true;
+        awardXP(PERFECT_DAY_BONUS_XP, 'bonus', 'Perfect day');
+        bonusAwarded += PERFECT_DAY_BONUS_XP;
+    }
+
+    evaluateRestDays();
+    return bonusAwarded;
 }
 
 // Call before the card is rescheduled — "new" means it has no reviews yet.
@@ -220,32 +522,112 @@ function recordReview(card, rating) {
     // was added to the deck.
     if (!card.reviews && rating !== 'again') day.newWords++;
 
-    const amount = REVIEW_XP[rating] || 0;
-    if (amount) {
-        return awardXP(amount, 'review', RATING_LABELS[rating]);
+    const base = REVIEW_XP[rating] || 0;
+    const remainingCap = Math.max(0, DAILY_REVIEW_XP_CAP - (day.review || 0));
+    const amount = Math.min(base, remainingCap);
+
+    let res = null;
+    if (amount > 0) {
+        res = awardXP(amount, 'review', RATING_LABELS[rating]);
+    } else {
+        saveXP();
     }
-    saveXP();
-    return null;
+    _checkDailyBonuses();
+    return res;
 }
 
-// isFirstTime is false when the learner is re-reading or replaying: the
-// activity still counts towards the streak, but the XP is not paid twice.
 function recordStoryCompleted(isFirstTime) {
-    dayEntry(getTodayString()).storiesDone++;
+    const day = dayEntry(getTodayString());
+    day.storiesDone++;
+    let res = null;
     if (isFirstTime) {
-        return awardXP(READING_XP, 'reading', 'Story complete');
+        res = awardXP(READING_XP, 'reading', 'Story complete');
+    } else {
+        const room = Math.max(0, DAILY_REPLAY_XP_CAP - (day.replayXP || 0));
+        const amt = Math.min(REPLAY_XP, room);
+        if (amt > 0) {
+            day.replayXP = (day.replayXP || 0) + amt;
+            res = awardXP(amt, 'reading', 'Story re-read');
+        } else {
+            saveXP();
+        }
     }
-    saveXP();
-    return null;
+    const bonusAwarded = _checkDailyBonuses();
+    if (res) res.bonusAwarded = bonusAwarded;
+    return res;
 }
 
-function recordLessonCompleted(isFirstTime) {
-    dayEntry(getTodayString()).lessonsDone++;
+function recordLessonCompleted(isFirstTime, accuracy) {
+    const day = dayEntry(getTodayString());
+    day.lessonsDone++;
+    let res = null;
+    let accuracyBonus = 0;
+
     if (isFirstTime) {
-        return awardXP(GRAMMAR_XP, 'grammar', 'Lesson complete');
+        if (typeof accuracy === 'number') {
+            if (accuracy >= 100) accuracyBonus = LESSON_ACCURACY_100_BONUS;
+            else if (accuracy >= 85) accuracyBonus = LESSON_ACCURACY_85_BONUS;
+        }
+        const totalAmt = GRAMMAR_XP + accuracyBonus;
+        const label = accuracyBonus >= LESSON_ACCURACY_100_BONUS
+            ? 'Lesson complete · 100%'
+            : accuracyBonus > 0
+                ? 'Lesson complete · high accuracy'
+                : 'Lesson complete';
+        res = awardXP(totalAmt, 'grammar', label);
+    } else {
+        const room = Math.max(0, DAILY_REPLAY_XP_CAP - (day.replayXP || 0));
+        const amt = Math.min(REPLAY_XP, room);
+        if (amt > 0) {
+            day.replayXP = (day.replayXP || 0) + amt;
+            res = awardXP(amt, 'grammar', 'Lesson review');
+        } else {
+            saveXP();
+        }
     }
-    saveXP();
-    return null;
+
+    const bonusAwarded = _checkDailyBonuses();
+    if (res) {
+        res.accuracyBonus = accuracyBonus;
+        res.bonusAwarded = bonusAwarded;
+    } else if (bonusAwarded > 0) {
+        res = { amount: 0, accuracyBonus: 0, bonusAwarded };
+    }
+    return res;
+}
+
+// Workshop drills (called from DrillHistory.record and other drillers).
+function recordPractice(drillerId, correct, total) {
+    if (!total || total < 5) return null;
+    const day = dayEntry(getTodayString());
+    day.drillsDone = (day.drillsDone || 0) + 1;
+
+    const acc = Math.max(0, Math.min(1, (correct || 0) / total));
+    const raw = Math.min(15, Math.max(6, Math.round(total * 0.6 + acc * 6)));
+    const room = Math.max(0, DAILY_PRACTICE_XP_CAP - (day.practice || 0));
+    const amt = Math.min(raw, room);
+
+    let res = null;
+    if (amt > 0) {
+        const label = drillerId ? `Practice · ${String(drillerId).replace(/[-_]/g, ' ')}` : 'Workshop practice';
+        res = awardXP(amt, 'practice', label, { skipDrillCount: true });
+    } else {
+        saveXP();
+    }
+    _checkDailyBonuses();
+    return res;
+}
+
+// Exams, Level Tests, Placement Diagnostic — routed into `exam` bucket with daily cap.
+function recordExam(amount, reason) {
+    if (!amount || amount <= 0) return null;
+    const day = dayEntry(getTodayString());
+    const room = Math.max(0, DAILY_EXAM_XP_CAP - (day.exam || 0));
+    const amt = Math.min(amount, room);
+    if (amt <= 0) return null;
+    const res = awardXP(amt, 'exam', reason || 'Exam practice');
+    _checkDailyBonuses();
+    return res;
 }
 
 function showXPNotification(amount, reason) {
@@ -269,10 +651,11 @@ function showRankUpNotification(rankInfo, amount, reason) {
         ? `<span class="xp-toast-rank-icon">${Art.icon('flag')}</span>`
         : '';
     const xpRemaining = Math.max(0, rankInfo.xpForNextRank - rankInfo.xpIntoRank);
+    const tierSuffix = rankInfo.tier ? ` · ${rankInfo.tier}` : '';
     notif.innerHTML = `
         ${iconHtml}
         <span class="xp-toast-rank-body">
-            <strong>Rank ${rankInfo.rank} reached!</strong>
+            <strong>Rank ${rankInfo.rank} reached${tierSuffix}</strong>
             <span class="xp-toast-rank-sub">${sign}${amount} XP · ${cleanReason} · ${xpRemaining} XP to Rank ${rankInfo.rank + 1}</span>
         </span>
     `;
@@ -286,7 +669,6 @@ function pulseRankBadges() {
         const el = document.getElementById(id);
         if (!el) return;
         el.classList.remove('is-rank-up');
-        // Force reflow so back-to-back rank-ups restart the animation cleanly
         void el.offsetWidth;
         el.classList.add('is-rank-up');
         setTimeout(() => el.classList.remove('is-rank-up'), 1800);
@@ -294,21 +676,22 @@ function pulseRankBadges() {
 }
 
 function renderRankUpCard(rankAfter) {
-    const info = (typeof getRank === 'function') ? getRank() : null;
+    const info = (typeof getRank === 'function') ? getRank(activeCourseCode()) : null;
     const rankNum = rankAfter != null ? rankAfter : (info ? info.rank : 1);
+    const tier = getRankTier(rankNum);
     const iconHtml = (typeof Art !== 'undefined' && typeof Art.icon === 'function')
         ? `<div class="rank-up-card-icon">${Art.icon('flag')}</div>`
         : '';
     const xpRemaining = info ? Math.max(0, info.xpForNextRank - info.xpIntoRank) : null;
     const metaHtml = info
-        ? `<p class="rank-up-card-meta">${info.xp.toLocaleString()} XP total · ${xpRemaining} XP to Rank ${rankNum + 1}</p>`
+        ? `<p class="rank-up-card-meta">${info.xp.toLocaleString()} XP · ${xpRemaining} XP to Rank ${rankNum + 1}</p>`
         : '';
     return `
         <div class="rank-up-card lsn-summary-milestone review-summary-milestone" role="status">
             ${iconHtml}
             <div class="rank-up-card-content">
-                <p class="rank-up-card-eyebrow">New milestone</p>
-                <p class="rank-up-card-title">Rank up! You're now Rank ${rankNum}.</p>
+                <p class="rank-up-card-eyebrow">${tier}</p>
+                <p class="rank-up-card-title">Rank ${rankNum} reached.</p>
                 ${metaHtml}
             </div>
         </div>
@@ -316,9 +699,8 @@ function renderRankUpCard(rankAfter) {
 }
 
 // ============================================
-// DAILY ACTIVITIES & STREAK
+// DAILY ACTIVITIES, REST DAYS & STREAK
 // ============================================
-// Count due cards across the entire SRS deck.
 function getCardsDueCount() {
     if (typeof countDueToday === 'function') return countDueToday();
     const deck = (typeof srsDeck !== 'undefined' && Array.isArray(srsDeck)) ? srsDeck : [];
@@ -333,11 +715,6 @@ function getCardsDueCount() {
     return due;
 }
 
-// The streak is about showing up, not about points — two of the three
-// activities keeps it, all three makes the day perfect.
-// Review goal dynamically adjusts to "20 or everything due, whichever is
-// smaller", so users with small decks or empty review queues aren't forced
-// to over-read just to keep their streak.
 function getDailyActivities(dateStr) {
     const isToday = !dateStr || dateStr === getTodayString();
     const day = isToday ? dayEntry(getTodayString()) : getDay(dateStr);
@@ -351,7 +728,7 @@ function getDailyActivities(dateStr) {
         reviewGoal = Math.min(DAILY_GOALS.reviews, reviewsDone + remainingDue);
         reviewDone = !!day.reviewGoalMet || (reviewsDone >= reviewGoal);
         day.reviewGoal = reviewGoal;
-        if (reviewDone) day.reviewGoalMet = true;
+        if (reviewDone && reviewGoal > 0) day.reviewGoalMet = true;
     } else {
         if (day.reviewGoalMet !== undefined) {
             reviewDone = !!day.reviewGoalMet;
@@ -366,10 +743,6 @@ function getDailyActivities(dateStr) {
         ? Reader.allStoriesReadInCurrentLevel()
         : false;
 
-    // Icons name a section of the app, so they are ids in the art registry
-    // rather than emoji: the three chips sit on Home now, next to the same
-    // marks drawn in the nav, and a colour emoji beside them reads as a
-    // different app.
     const list = [
         {
             key: 'review',
@@ -409,8 +782,89 @@ function getDailyActivities(dateStr) {
     };
 }
 
+function isRestDay(dateStr) {
+    const rd = xpData && xpData.restDays;
+    return !!(rd && Array.isArray(rd.usedDates) && rd.usedDates.includes(dateStr));
+}
+
 function isStreakDay(dateStr) {
-    return getDailyActivities(dateStr).keepsStreak;
+    return getDailyActivities(dateStr).keepsStreak || isRestDay(dateStr);
+}
+
+function getRestDays() {
+    if (!xpData.restDays || typeof xpData.restDays !== 'object') {
+        xpData.restDays = defaultRestDays();
+    }
+    return {
+        available: xpData.restDays.available || 0,
+        max: REST_DAY_MAX,
+        usedDates: (xpData.restDays.usedDates || []).slice(),
+        earnEvery: REST_DAY_EARN_EVERY
+    };
+}
+
+// Auto-bridges yesterday with a banked rest day if the learner missed only
+// yesterday after an active day, and awards +1 rest day (up to REST_DAY_MAX)
+// each time the learner's consecutive real-study streak crosses a 7-day mark.
+function evaluateRestDays(nowDate) {
+    if (!xpData.restDays || typeof xpData.restDays !== 'object') {
+        xpData.restDays = defaultRestDays();
+    }
+    const rd = xpData.restDays;
+    const today = nowDate instanceof Date ? new Date(nowDate) : new Date();
+    let changed = false;
+
+    const yesterdayDate = new Date(today);
+    yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+    const yesterdayStr = dateString(yesterdayDate);
+
+    const dayBeforeDate = new Date(today);
+    dayBeforeDate.setDate(dayBeforeDate.getDate() - 2);
+    const dayBeforeStr = dateString(dayBeforeDate);
+
+    if (
+        rd.available > 0 &&
+        !getDailyActivities(yesterdayStr).keepsStreak &&
+        !rd.usedDates.includes(yesterdayStr) &&
+        isStreakDay(dayBeforeStr)
+    ) {
+        rd.usedDates.push(yesterdayStr);
+        rd.usedDates.sort();
+        rd.available = Math.max(0, rd.available - 1);
+        changed = true;
+    }
+
+    // Count real (non-rest) streak days in the current unbroken run.
+    let offset = isStreakDay(dateString(today)) ? 0 : 1;
+    let realDays = 0;
+    for (;;) {
+        const d = new Date(today);
+        d.setDate(d.getDate() - offset);
+        const key = dateString(d);
+        if (getDailyActivities(key).keepsStreak) {
+            realDays++;
+        } else if (!isRestDay(key)) {
+            break;
+        }
+        offset++;
+        if (offset > 3650) break;
+    }
+
+    if (realDays === 0 && rd.lastEarnedStreak > 0) {
+        rd.lastEarnedStreak = 0;
+        changed = true;
+    } else {
+        const milestone = Math.floor(realDays / REST_DAY_EARN_EVERY) * REST_DAY_EARN_EVERY;
+        if (milestone > rd.lastEarnedStreak) {
+            const newlyEarned = Math.floor((milestone - rd.lastEarnedStreak) / REST_DAY_EARN_EVERY);
+            rd.available = Math.min(REST_DAY_MAX, rd.available + newlyEarned);
+            rd.lastEarnedStreak = milestone;
+            changed = true;
+        }
+    }
+
+    if (changed) saveXP({ skipSync: false });
+    return changed;
 }
 
 function getImportedStreak() {
@@ -430,10 +884,8 @@ function importStreak(days) {
     return true;
 }
 
-function getStreak() {
-    const today = new Date();
-    // A day still in progress shouldn't read as a broken streak, so if today
-    // hasn't qualified yet the count starts from yesterday.
+function getStreak(nowDate) {
+    const today = nowDate instanceof Date ? new Date(nowDate) : new Date();
     let offset = isStreakDay(dateString(today)) ? 0 : 1;
     let streak = 0;
 
@@ -443,14 +895,13 @@ function getStreak() {
         if (!isStreakDay(dateString(day))) break;
         streak++;
         offset++;
+        if (offset > 3650) break;
     }
 
     const imported = getImportedStreak();
     if (imported > 0 && xpData.importedStreak) {
         const importedDate = xpData.importedStreak.importedAt || xpData.importedStreak.date;
         const todayStr = dateString(today);
-        // If imported today, give full credit immediately so switching friction is zero;
-        // if after import day, maintain imported streak as long as Parlour habit is active.
         if (importedDate === todayStr) {
             streak += imported;
         } else if (streak > 0) {
@@ -467,11 +918,30 @@ function getPerfectDays() {
         .length;
 }
 
-// Deliberately separate numbers rather than one blended score.
+function getSourceBreakdown(windowDays) {
+    const totals = { grammar: 0, reading: 0, review: 0, practice: 0, exam: 0, bonus: 0 };
+    const cutoff = windowDays ? (() => {
+        const d = new Date();
+        d.setDate(d.getDate() - (windowDays - 1));
+        return dateString(d);
+    })() : null;
+
+    Object.keys(xpData.history).forEach(date => {
+        if (cutoff && date < cutoff) return;
+        const day = xpData.history[date];
+        if (!day || typeof day !== 'object') return;
+        Object.keys(totals).forEach(k => {
+            totals[k] += Number(day[k]) || 0;
+        });
+    });
+    return totals;
+}
+
 function getStats() {
     let reviewsCompleted = 0;
     let storiesCompleted = 0;
     let lessonsCompleted = 0;
+    let drillsCompleted = 0;
     let newWordsLearned = 0;
 
     Object.keys(xpData.history).forEach(date => {
@@ -479,18 +949,24 @@ function getStats() {
         reviewsCompleted += day.reviewsDone || 0;
         storiesCompleted += day.storiesDone || 0;
         lessonsCompleted += day.lessonsDone || 0;
+        drillsCompleted += day.drillsDone || 0;
         newWordsLearned += day.newWords || 0;
     });
 
     return {
         totalXP: xpData.total,
+        courseXP: getCourseXP(activeCourseCode()),
         reviewsCompleted: reviewsCompleted,
         storiesCompleted: storiesCompleted,
         lessonsCompleted: lessonsCompleted,
+        drillsCompleted: drillsCompleted,
         newWordsLearned: newWordsLearned,
         perfectDays: getPerfectDays(),
         currentStreak: getStreak(),
-        monthlyConsistency: getConsistency(30)
+        monthlyConsistency: getConsistency(30),
+        weekly: getWeeklyProgress(),
+        restDays: getRestDays(),
+        sources: getSourceBreakdown()
     };
 }
 
@@ -517,8 +993,13 @@ function getConsistency(windowDays) {
 // ============================================
 function updateXPHeader() {
     if (typeof document === 'undefined') return;
+    const todayXP = getDay(getTodayString()).total || 0;
+    const weekly = getWeeklyProgress();
+
     const xpEl = document.getElementById('header-xp');
-    if (xpEl) xpEl.textContent = `Rank ${getRank().rank} · ${xpData.total} XP`;
+    if (xpEl) {
+        xpEl.textContent = `+${todayXP} XP today · ${weekly.earned} / ${weekly.target} wk`;
+    }
 
     const activities = getDailyActivities();
 
@@ -536,8 +1017,6 @@ function updateXPHeader() {
     const listEl = document.getElementById('daily-activities');
     if (listEl) {
         listEl.innerHTML = activities.list.map(activity => {
-            // A partial count is more use than a cross, but only where the
-            // goal is big enough for progress to mean anything.
             const mark = activity.done ? '✓'
                 : activity.goal > 1 ? activity.count + '/' + activity.goal
                 : '✗';
@@ -564,21 +1043,18 @@ function updateXPHeader() {
         const perfect = getPerfectDays();
         const parts = [];
 
-        // No flame, no star: the words already say it, and this line now sits
-        // on Home among line-drawn marks where a colour emoji is the loudest
-        // thing on the screen.
         parts.push(streak > 0 ? streak + '-day streak' : 'No streak yet');
         if (perfect > 0) parts.push(perfect + ' perfect');
 
-        // Ink, not accent. On Home the accent already marks the one live
-        // thing — the lesson to continue — and a second one here would make
-        // the learner choose between two claims on the same signal.
         streakEl.textContent = parts.join(' · ');
         streakEl.style.color = streak > 0 ? 'var(--text)' : 'var(--muted)';
     }
 
     const navXpEl = document.getElementById('nav-xp');
-    if (navXpEl) navXpEl.textContent = `Rank ${getRank().rank} · ${xpData.total} XP`;
+    if (navXpEl) {
+        const r = getRank();
+        navXpEl.textContent = `Rank ${r.rank} · ${xpData.total.toLocaleString()} XP`;
+    }
 
     const navStreakEl = document.getElementById('nav-streak');
     if (navStreakEl) {
@@ -588,11 +1064,25 @@ function updateXPHeader() {
 }
 
 const XP = {
-    award: (amount, source, reason) => awardXP(amount, source, reason),
+    award: (amount, source, reason, opts) => awardXP(amount, source, reason, opts),
+    recordPractice,
+    recordExam,
     getRank,
+    getRankTier,
+    getCourseXP,
+    getCourseXPMap,
+    getWeeklyProgress,
+    setWeeklyGoal,
+    getRestDays,
+    evaluateRestDays,
+    reconcileRecoveredXP,
+    getSourceBreakdown,
     getStreak,
+    isRestDay,
+    dateString,
     renderRankUpCard,
     updateHeader: updateXPHeader,
+    WEEKLY_GOALS,
     data: () => xpData
 };
 
@@ -605,7 +1095,20 @@ if (typeof module !== 'undefined' && module.exports) {
         XP,
         awardXP,
         getRank,
+        getRankTier,
+        getCourseXP,
+        getCourseXPMap,
+        getWeeklyProgress,
+        setWeeklyGoal,
+        getRestDays,
+        evaluateRestDays,
+        reconcileRecoveredXP,
+        getSourceBreakdown,
         getStreak,
+        isStreakDay,
+        isRestDay,
+        dateString,
+        getTodayString,
         renderRankUpCard,
         updateXPHeader,
         getDailyActivities,
@@ -613,8 +1116,12 @@ if (typeof module !== 'undefined' && module.exports) {
         recordLessonCompleted,
         recordStoryCompleted,
         recordReview,
+        recordPractice,
+        recordExam,
         loadXP,
         saveXP,
+        getStats,
+        WEEKLY_GOALS,
         xpData: () => xpData
     };
 }

@@ -832,6 +832,12 @@ const PlGrammarStudio = (function () {
                     _render();
                 } else {
                     _state = 'summary';
+                    if (typeof DrillHistory !== 'undefined' && DrillHistory.record) {
+                        DrillHistory.record('pl-grammar-studio', { correct: _score, wrong: _queue.length - _score });
+                    }
+                    if (_score > 0 && typeof XP !== 'undefined' && typeof XP.award === 'function') {
+                        XP.award(_score * 2, 'pl-grammar-studio', 'Polish Grammar Studio');
+                    }
                     _render();
                 }
             });

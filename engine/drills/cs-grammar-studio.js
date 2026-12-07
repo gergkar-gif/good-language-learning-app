@@ -832,6 +832,14 @@ const CsGrammarStudio = (function () {
                 const isCorrect = chosen === item.answer;
                 _score.total++;
                 if (isCorrect) _score.correct++;
+                if (_score.total % 5 === 0) {
+                    if (typeof DrillHistory !== 'undefined' && DrillHistory.record) {
+                        DrillHistory.record('cs-grammar-studio', { correct: _score.correct, wrong: _score.total - _score.correct });
+                    }
+                    if (_score.correct > 0 && typeof XP !== 'undefined' && typeof XP.award === 'function') {
+                        XP.award(10, 'cs-grammar-studio', 'Czech Grammar Studio');
+                    }
+                }
 
                 optBtns.forEach(b => {
                     b.disabled = true;

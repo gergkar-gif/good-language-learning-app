@@ -696,29 +696,41 @@ function extractCompletedSets(state) {
 
 function extractXpState(state) {
     if (!state || typeof state !== 'object' || !state._global) {
-        return { total: 0, history: {} };
+        return { total: 0, history: {}, restUsedDates: [] };
     }
     const parsed = parseJsonSafe(state._global.spanishApp_xp, null);
     if (!parsed || typeof parsed !== 'object') {
-        return { total: 0, history: {} };
+        return { total: 0, history: {}, restUsedDates: [] };
     }
+    const rd = parsed.restDays && typeof parsed.restDays === 'object' ? parsed.restDays : {};
     return {
-        total: Math.max(0, Number(parsed.total) || 0),
-        history: (parsed.history && typeof parsed.history === 'object') ? parsed.history : {}
+        total: Math.max(0, Number(parsed.total) || Number(parsed.xp) || 0),
+        history: (parsed.history && typeof parsed.history === 'object') ? parsed.history : {},
+        restUsedDates: Array.isArray(rd.usedDates) ? rd.usedDates : []
     };
 }
 
-function computeStreakDays(history, nowMs) {
+function computeStreakDays(history, nowMs, restUsedDates) {
     if (!history || typeof history !== 'object') return 0;
+    const restSet = new Set(Array.isArray(restUsedDates) ? restUsedDates : []);
     let streak = 0;
     for (let offset = 0; offset < 365; offset++) {
         const d = utcDateString(nowMs - offset * 86400000);
         const rec = history[d];
-        const hasActivity = rec && (
-            (typeof rec === 'number' && rec > 0) ||
-            (typeof rec === 'object' && ((Number(rec.total) || 0) > 0 || (Number(rec.reviewsDone) || 0) > 0 || (Number(rec.lessonsDone) || 0) > 0 || (Number(rec.storiesDone) || 0) > 0))
-        );
-        if (hasActivity) {
+        let qualifies = restSet.has(d);
+        if (!qualifies && rec) {
+            if (typeof rec === 'number') {
+                qualifies = rec > 0;
+            } else if (typeof rec === 'object') {
+                const reviewGoal = rec.reviewGoal != null ? Number(rec.reviewGoal) : 20;
+                const reviewDone = Boolean(rec.reviewGoalMet) || (Number(rec.reviewsDone) || 0) >= reviewGoal;
+                const readDone = (Number(rec.storiesDone) || 0) >= 1;
+                const learnDone = (Number(rec.lessonsDone) || 0) >= 1;
+                const doneCount = (reviewDone ? 1 : 0) + (readDone ? 1 : 0) + (learnDone ? 1 : 0);
+                qualifies = doneCount >= 2;
+            }
+        }
+        if (qualifies) {
             streak++;
         } else if (offset === 0) {
             // Today not yet completed does not break yesterday's streak
@@ -743,7 +755,7 @@ async function updateSocialStatsFromSync(env, userId, prevState, nextState, nowM
 
     const nextXp = extractXpState(nextState);
     const rank = rankForXP(nextXp.total);
-    const streakDays = computeStreakDays(nextXp.history, nowMs);
+    const streakDays = computeStreakDays(nextXp.history, nowMs, nextXp.restUsedDates);
 
     const existingStats = await env.DB.prepare(
         'SELECT * FROM user_weekly_stats WHERE user_id = ? AND week_key = ?'
@@ -976,7 +988,7 @@ async function handlePostSocialProfile(request, env, cors) {
             const xp = extractXpState(parsedState);
             await env.DB.prepare(
                 'INSERT INTO user_weekly_stats (user_id, week_key, capped_xp, active_days_json, daily_xp_json, lessons_done, stories_done, rank, streak_days, updated_at) VALUES (?, ?, 0, \'[]\', \'{}\', 0, 0, ?, ?, ?)'
-            ).bind(session.sub, weekKey, rankForXP(xp.total), computeStreakDays(xp.history, nowMs), nowMs).run();
+            ).bind(session.sub, weekKey, rankForXP(xp.total), computeStreakDays(xp.history, nowMs, xp.restUsedDates), nowMs).run();
         }
     }
 
