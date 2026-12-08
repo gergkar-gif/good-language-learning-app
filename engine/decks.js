@@ -1796,7 +1796,7 @@ const Decks = (function () {
 
                 ${deck.id === 'mine' ? `
                     <div class="dk-dictionary-add">
-                        <input type="text" id="dict-add-input" class="lsn-input" placeholder="Mark a word known, e.g. vivir">
+                        <input type="text" id="dict-add-input" class="lsn-input" placeholder="Mark a word known…">
                         <button class="dk-secondary" id="dict-add-btn">+ Add</button>
                     </div>
                     <p id="dict-add-feedback" class="dk-meta-line"></p>

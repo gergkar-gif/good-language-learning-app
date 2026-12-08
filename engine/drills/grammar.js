@@ -942,7 +942,7 @@ const GrammarDriller = (function () {
                     <div class="gd-search-wrap">
                         <input type="search" id="gd-skill-search" class="gd-skill-filter"
                             aria-label="Search grammar skills"
-                            placeholder="Search skills by name, concept, or level…" value="${_escapeHtml(_searchQuery)}" autocomplete="off" />
+                            placeholder="Search skills by name or level…" value="${_escapeHtml(_searchQuery)}" autocomplete="off" />
                     </div>
 
                     <div class="gd-skill-browser" id="gd-skill-browser">

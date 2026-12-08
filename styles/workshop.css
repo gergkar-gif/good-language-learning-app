@@ -5257,6 +5257,18 @@ body:has(.dkb-game) .content, body:has(.dkb-lobby) .content, body:has(.dkb-done)
   .lsn-input.wrong { box-shadow: inset 0 0 0 1.5px var(--danger); }
   .dkb-best-pill, .dk-study-tab-badge, .lt-chip, .hce-points-badge, .hce-filter-chip { box-shadow: inset 0 0 0 1px var(--border); }
   .hce-filter-chip.is-active, .hce-filter-chip.active { box-shadow: inset 0 0 0 1.5px var(--primary); }
+  .sp-studio-nav:not(.ls-studio-nav) {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 4px 18px;
+    padding-bottom: 6px;
+  }
+  .sp-studio-nav:not(.ls-studio-nav) .sp-studio-tab {
+    margin-right: 0;
+    margin-bottom: 0;
+    padding: 6px 0 8px;
+    font-size: 0.98rem;
+  }
   .sp-studio-tab { border-bottom: 1.5px solid transparent; }
   .wk-pill, [data-theme="dark"] .wk-pill{ box-shadow: inset 0 0 0 1px var(--border); }
   .wk-pill.active, [data-theme="dark"] .wk-pill.active{ box-shadow: inset 0 0 0 1.5px var(--primary); font-weight: 500; }
