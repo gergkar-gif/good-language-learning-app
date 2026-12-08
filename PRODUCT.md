@@ -31,7 +31,7 @@ Static site served as a PWA (service worker, manifest, custom domain via CNAME).
 - Cache changes require both a `?v=` bump and a `sw.js` CACHE_VERSION bump.
 
 ## Brand Commitments
-Name: Parlour. Tagline: "Read, practise, and learn a language." Voice is understated and slightly tongue-in-cheek ("we get it, here's what's different"). Never invent quotes or attributions for placeholder copy.
+Name: Parlour. Tagline: "Learn a language properly." Voice is understated and slightly tongue-in-cheek ("we get it, here's what's different"). Never invent quotes or attributions for placeholder copy.
 
 ## Evidence on Hand
 Real curriculum and exercise content in `content/`; ROADMAP.md and ACHIEVED.md; feature-guidance copy in `docs/feature-guidance-copy.md`. No testimonials, user metrics or press exist; do not fabricate them.

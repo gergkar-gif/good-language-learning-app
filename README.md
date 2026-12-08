@@ -6,7 +6,7 @@
 
 # Parlour
 
-*Read, practise, and learn a language.*
+*Learn a language properly.*
 
 No owl. No streak guilt. No paywalled hearts. **Parlour** is a free, non-commercial language-learning web app for self-directed adults who want real CEFR progress—built around explicit grammar, graded stories, an interactive EPUB reader, spaced repetition, and official-format exam prep.
 

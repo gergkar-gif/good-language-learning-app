@@ -1,6 +1,6 @@
 ---
 name: Parlour
-description: Read, practise, and learn a language. Cream paper, ink navy, sand discs, and geometry as composition, with colours that each mean one thing.
+description: Learn a language properly. Cream paper, ink navy, sand discs, and geometry as composition, with colours that each mean one thing.
 colors:
   cream-paper: "#F5F1E8"
   ink-navy: "#102A47"
@@ -191,14 +191,14 @@ Flat by default. `--shadow` exists but is unused. Depth comes from hairlines, a 
 
 Sharp and architectural: 2px on controls, 4px only where a container needs a corner. **No pill, no capsule, no chip-shaped primary control.**
 
-### The door (the app's mark)
-The Home hero and the Home nav icon are the app's open door, deconstructed into Kandinsky and Klutsis parts: a free navy **wedge** for the leaf, a **hinge line** standing beside it, a short **lintel** line, a hairline **swing arc** sweeping out from the hinge, a **sand disc** behind as light, a diagonal axis running on from the wedge's hypotenuse, a baseline, and one vermilion **knob** on the wedge. Same parts in the nav icon at 30px, without the disc. The knob turns vermilion only when Home is active or hovered.
+### The Arched Parlour (the app's mark)
+The brand mark, the Home hero, and the Home nav icon share **The Arched Parlour** (6A-1): a flat architectural arch framing a warm sand opening, a sweeping left drapery curve (overlapped 2–3px into the arch frame to prevent subpixel anti-aliasing seams), a hanging vermilion pendant orb, and a ground sill. The Home hero (`engine/art.js`, `HEROES.home`) anchors the arch on the `y=170` ground line with the pendant inside `<g class="rise">`. The Home nav icon (`NAV_ICONS.home`, 30px) renders the arch outline, curtain sweep, sill, and orb — turning the orb vermilion only when Home is active or hovered.
 
-**Brand assets (`assets/icons/`, 2026-11-25).** App and Play icons (`icon-192/512`, `icon-maskable-512`) use the full door on the dark tile (Night Bg ground, Night Wash disc, cream wedge and lines, vermilion knob); the maskable one sits inside the central safe zone. `logo-light.svg` and `logo-dark.svg` are the full-detail masters. The favicon is a reduced mark (wedge, knob and disc on the dark tile, no hairlines), because the arc, diagonal and baseline blur below 32px. The hinge and lintel use butt caps, so the hinge never pokes past the baseline. After changing an icon, bump its `?v=` and `sw.js` CACHE_VERSION.
+**Brand assets (`assets/icons/` & Android mipmaps, 2026-12-08).** `logo-light.svg` (Cream Paper ground, Ink Navy arch/drapery/sill, Sand Tone opening, Vermilion orb) and `logo-dark.svg` (Night Bg ground, Cream arch/drapery/sill, Night Wash opening, Vermilion orb) are the full-detail masters. App and Play icons (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`) and Android launcher mipmaps (`android/app/src/main/res/mipmap-*/ic_launcher*.png`, background `#0C1B2B`) render the dark tile; `icon-maskable-512.png` and `ic_launcher_foreground.png` scale the mark inside their circular safe zones. `favicon.svg` uses slightly heavier arch/sill/orb proportions on the rounded dark tile and omits the 3.2px pendant cord so it stays legible at 16–32px. The desktop sidebar brand button (`index.html`, `.nav-brand-icon`) renders the same arch using `.mk-navy`, `.mk-sand`, `.mk-line`, and `.mk-acc`. After changing an icon, bump its `?v=` and `sw.js` CACHE_VERSION.
 
 ### Page heroes
-Each page has its own single composition, built from sand disc, navy shapes, hairlines and one vermilion accent:
-- Home: the door (above).
+Each page has its own single composition, built from sand disc/opening, navy shapes, hairlines and one vermilion accent:
+- Home: The Arched Parlour (above).
 - Lessons: a navy half-disc on a baseline, hairlines rising to a vermilion point.
 - Library: bars of unequal height, one outlined, with a vermilion circle.
 - Workshop: a pivoting beam, a navy circle, a vermilion square.
@@ -228,7 +228,7 @@ Each unit, and each library story cover, gets its own composition generated from
 Tabs are type on a rule: serif labels on a 1px hairline, the selected one navy with a 3px navy underline. Segments (time picker) are rectangular outlined options; the selected one fills navy.
 
 ### Navigation
-- Six sections: Home, Lessons, Library, Workshop, Decks, Journey. Each has its own icon at 30px, a small composition of navy shapes plus one accent: Home the door, Lessons a half-disc with lines rising to a point, Library bars with a circle, Workshop a pivoting beam with a square, Decks layered cards with a coloured edge, Journey a path to a square.
+- Six sections: Home, Lessons, Library, Workshop, Decks, Journey. Each has its own icon at 30px, a small composition of navy shapes plus one accent: Home the arched parlour, Lessons a half-disc with lines rising to a point, Library bars with a circle, Workshop a pivoting beam with a square, Decks layered cards with a coloured edge, Journey a path to a square.
 - Only the active or hovered item shows its accent in vermilion; the rest are single-colour. The active item takes a vermilion bar on the rule (2px on top on phone, 6px at the left on desktop) and its accent nudges 2px. Labels 10.5px (phone) or 15px (desktop).
 
 ### Rows
