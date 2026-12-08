@@ -281,9 +281,12 @@ async function main() {
             assert(cardIds.includes('writing'), `[${lang}] Missing card writing`);
             assert(cardIds.includes('speaking'), `[${lang}] Missing card speaking`);
 
-            await cdp.eval(`document.querySelector('#drills [data-wk-tab="exams"]').click();`);
-            await cdp.waitFor(`document.querySelector('#drills [data-driller="' + ${JSON.stringify(exam)} + '"]') !== null`, 5000);
-            await cdp.eval(`document.querySelector('#drills [data-wk-tab="practice"]').click();`);
+            const hasExamsTab = await cdp.eval(`return document.querySelector('#drills [data-wk-tab="exams"]') !== null;`);
+            if (hasExamsTab) {
+                await cdp.eval(`document.querySelector('#drills [data-wk-tab="exams"]').click();`);
+                await cdp.waitFor(`document.querySelector('#drills [data-driller="' + ${JSON.stringify(exam)} + '"]') !== null`, 5000);
+                await cdp.eval(`document.querySelector('#drills [data-wk-tab="practice"]').click();`);
+            }
 
             // 4a. Grammar Studio
             await cdp.eval(`Workshop.open(${JSON.stringify(studio)});`);
@@ -325,19 +328,21 @@ async function main() {
             await cdp.waitFor(`document.getElementById('speaking-driller-root').innerText.trim().length > 40`, 10000);
             await cdp.eval(`Workshop.close();`);
 
-            // 4e. CEFR B1 Exam Prep
-            await cdp.eval(`Workshop.open(${JSON.stringify(exam)});`);
-            await cdp.waitFor(`(() => {
-                const el = document.querySelector('#drills-root .tab-panel:not(.hidden), [id$="-exam-root"]');
-                return !!(el && el.innerText.trim().length > 60);
-            })()`, 10000);
-            const examText = await cdp.eval(`
-                const roots = Array.from(document.querySelectorAll('[id$="-exam-root"]'));
-                const active = roots.find(r => r.innerText.trim().length > 0);
-                return active ? active.innerText : '';
-            `);
-            assert(examText.length > 60 && !examText.includes('undefined'), `[${lang}] CEFR exam rendered badly`);
-            await cdp.eval(`Workshop.close();`);
+            // 4e. CEFR B1 Exam Prep (only when Exam Prep is enabled in Workshop)
+            if (hasExamsTab) {
+                await cdp.eval(`Workshop.open(${JSON.stringify(exam)});`);
+                await cdp.waitFor(`(() => {
+                    const el = document.querySelector('#drills-root .tab-panel:not(.hidden), [id$="-exam-root"]');
+                    return !!(el && el.innerText.trim().length > 60);
+                })()`, 10000);
+                const examText = await cdp.eval(`
+                    const roots = Array.from(document.querySelectorAll('[id$="-exam-root"]'));
+                    const active = roots.find(r => r.innerText.trim().length > 0);
+                    return active ? active.innerText : '';
+                `);
+                assert(examText.length > 60 && !examText.includes('undefined'), `[${lang}] CEFR exam rendered badly`);
+                await cdp.eval(`Workshop.close();`);
+            }
 
             console.log(`[PASS] Browser smoke check passed for ${lang}: Home, Library+Lookup, Decks, Journey, Grammar Studio, Verbs Table/Speed, Listening/Music/Video, Writing, Speaking, ${exam}.`);
         }

@@ -33,7 +33,7 @@ exception.
 
 ## 2. Next, after launch (ranked)
 
-*(Empty — item 131 Skill Map shipped in F17 on 2026-12-07; see `ACHIEVED.md`.)*
+165. **Exam Prep post-launch review & re-enable (added 2026-12-08).** Exam Prep is hidden in Workshop pre-launch (`SHOW_EXAMS = false` in `engine/workshop.js`; DELE/ECL/CCSE/Cultural Exam modules and content files remain in place, copy trimmed from `index.html`, `engine/home.js`, `engine/guide.js`). Audit DELE A1–C1, ECL A1–C1, CCSE, and the Hungarian Cultural Exam end-to-end before flipping `SHOW_EXAMS = true` and restoring the public copy.
 
 ---
 

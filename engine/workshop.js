@@ -10,6 +10,9 @@
 const Workshop = (function () {
     'use strict';
 
+    // Hidden pre-launch; flip to true after post-launch Exam Prep review (ROADMAP 165).
+    const SHOW_EXAMS = false;
+
     // `langs` is omitted where a driller is genuinely language-agnostic
     // (drawn from generated indexes that, once HUNGARIAN_READER_IMPLEMENTATION_BRIEF.md's
     // language-scoping fix lands, resolve per course) — those fail gracefully
@@ -316,6 +319,7 @@ const Workshop = (function () {
     ];
 
     function _available(driller) {
+        if (!SHOW_EXAMS && _isExam(driller)) return false;
         if (driller.langs) {
             const currentLang = typeof Lang !== 'undefined' ? Lang.code() : 'es-latam';
             if (!driller.langs.some(l => l === currentLang || currentLang.startsWith(l + '-'))) return false;
@@ -417,6 +421,18 @@ const Workshop = (function () {
             if (aIdx !== bIdx) return aIdx - bIdx;
             return a.title.localeCompare(b.title);
         });
+
+        if (!SHOW_EXAMS) {
+            return `
+                <div class="wk-picker">
+                    <div class="wk-tab-content">
+                        <div class="wk-cards-list">
+                            ${_renderCards(practiceItems)}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
 
         let contentHtml = '';
         if (_activeTab === 'exams') {
@@ -623,7 +639,7 @@ const Workshop = (function () {
 
         if (id === 'exam-prep' || id === 'exams') {
             _active = null;
-            _activeTab = 'exams';
+            _activeTab = SHOW_EXAMS ? 'exams' : 'practice';
             render();
             return;
         }
@@ -708,6 +724,7 @@ const Workshop = (function () {
     }
 
     function setTab(tab) {
+        if (tab === 'exams' && !SHOW_EXAMS) return;
         if (tab === 'practice' || tab === 'exams') {
             _activeTab = tab;
             if (!_active) render();

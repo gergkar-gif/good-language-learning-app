@@ -332,7 +332,7 @@ const Guide = (function () {
                             <div class="pl-guide-room-row">
                                 <span class="pl-guide-room-tag">Workshop</span>
                                 <h4>The Practice Studio</h4>
-                                <p>Focused practice outside the lesson path: fast verb conjugations, Grammar &amp; Morphology Studios, Listening with songs and real video, CEFR-graded Speaking &amp; Writing, and official exam prep for DELE, ECL, CCSE, and the Hungarian Cultural Exam.</p>
+                                <p>Focused practice outside the lesson path: fast verb conjugations, Grammar &amp; Morphology Studios, Listening with songs and real video, and CEFR-graded Speaking &amp; Writing.</p>
                             </div>
                             <div class="pl-guide-room-row">
                                 <span class="pl-guide-room-tag">Decks</span>
