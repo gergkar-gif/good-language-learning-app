@@ -496,6 +496,7 @@
     padding: 0 40px;
     display: grid;
     grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
     column-gap: 60px;
     grid-template-areas:
       "sidebar header"
@@ -781,9 +782,8 @@ body.in-lesson .content {
   margin-top: 26px;
 }
 
-/* The tool rows above already end on a hairline; a second one here read as a
-   double rule. The gap separates the two groups. */
-.curriculum-top-actions + .level-list { border-top: 0; }
+/* The tool strip above already ends on a hairline; let A1 flow directly beneath it. */
+.curriculum-top-actions + .level-list { border-top: 0; margin-top: 0; }
 
 /* An archive of open rows on cream, divided by hairlines — not a stack of
    lifted white cards. No spine bar either: it was a fixed navy accent
@@ -1854,6 +1854,62 @@ button.is-loading,
     right: 0;
     width: 266px;
     height: 194px;
+  }
+}
+/* Unified hero horizon: anchor the y=170 ground baseline of Home, Lessons, Library,
+   and Decks flush onto one full-width navy rule (hiding the redundant local SVG stub). */
+.page-header[data-section="home"],
+.page-header[data-section="library"],
+.page-header[data-section="decks"] {
+  border-bottom: 1.5px solid var(--primary);
+}
+.page-header[data-section="home"] .page-header-art,
+.page-header[data-section="library"] .page-header-art,
+.page-header[data-section="decks"] .page-header-art,
+body:has(#learn:not(.hidden) .curriculum-top-actions) .page-header[data-section="lessons"] .page-header-art {
+  top: auto;
+  bottom: 0;
+  right: 0;
+  transform: translateY(7.61%);
+  pointer-events: none;
+}
+.page-header[data-section="home"] .mk-hero-ground,
+.page-header[data-section="library"] .mk-hero-ground,
+.page-header[data-section="decks"] .mk-hero-ground,
+body:has(#learn:not(.hidden) .curriculum-top-actions) .page-header[data-section="lessons"] .mk-hero-ground {
+  display: none;
+}
+body:has(#learn:not(.hidden) .curriculum-top-actions) .content,
+body:has(#reader:not(.hidden) #lib-subnav:not(.hidden)) .content {
+  padding-top: 0;
+}
+@media (max-width: 639px) {
+  .page-header[data-section="home"],
+  .page-header[data-section="library"],
+  .page-header[data-section="decks"] {
+    border-bottom-width: 1.25px;
+  }
+  #lib-subnav {
+    margin-top: 0;
+    padding-top: 12px;
+  }
+}
+@media (min-width: 640px) {
+  body:has(#reader:not(.hidden) #lib-subnav:not(.hidden)) .content {
+    overflow: visible;
+  }
+  #lib-subnav {
+    height: 40px;
+    align-items: flex-end;
+    margin: -40px 0 18px;
+    border-bottom: 0;
+    position: relative;
+    z-index: 2;
+    max-width: calc(100% - 270px);
+  }
+  #lib-subnav .lt-subnav-btn {
+    margin-bottom: 0;
+    padding: 0 0 10px;
   }
 }
 .nav-icon {

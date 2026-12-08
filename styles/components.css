@@ -7060,24 +7060,47 @@
    CEFR LEVEL DIAGNOSTIC TEST & ONBOARDING
    ============================================ */
 
-/* Curriculum Top Actions */
+/* Curriculum Top Actions — 2-column strip anchored to the Lessons hero horizon */
 .curriculum-top-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: var(--space-4, 16px);
-  margin-top: 26px;
-  border-top: 1px solid var(--primary);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  border-top: 1.5px solid var(--primary);
+  border-bottom: 1px solid var(--border);
+}
+
+.curriculum-top-actions .ud-grammar-guide-row {
+  padding: 14px 20px 14px 0;
+  border-bottom: 0;
+}
+
+.curriculum-top-actions .ud-grammar-guide-row + .ud-grammar-guide-row {
+  padding: 14px 0 14px 20px;
+  border-left: 1px solid var(--border);
 }
 
 .ud-diagnostic-row {
   border-color: var(--border);
 }
 
-@media (hover: hover) {
-  .ud-diagnostic-row:hover {
-  border-color: var(--accent);
-}
+@media (max-width: 639px) {
+  .curriculum-top-actions {
+    grid-template-columns: 1fr;
+    border-top-width: 1.25px;
+    border-bottom: 0;
+  }
+
+  .curriculum-top-actions .ud-grammar-guide-row {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .curriculum-top-actions .ud-grammar-guide-row + .ud-grammar-guide-row {
+    padding: 13px 0;
+    border-left: 0;
+  }
 }
 
 /* Diagnostic Test Container */

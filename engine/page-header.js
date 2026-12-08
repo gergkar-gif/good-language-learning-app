@@ -65,6 +65,8 @@ const PageHeader = {
         const title = (typeof config.title === 'function') ? config.title() : config.title;
         const subtitle = (typeof config.subtitle === 'function') ? config.subtitle() : config.subtitle;
 
+        host.dataset.section = config.illustration || '';
+
         host.innerHTML = `
             <div class="page-header-text">
                 <h1 class="page-header-title">${UI.escape(title)}</h1>
