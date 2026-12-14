@@ -1379,7 +1379,9 @@ const stepRenderers = {
                     } else if (step.audioCol === 0) {
                         audio0 = cellAudio(col0);
                     } else if (step.audioCol === 'both' || isConjugation) {
-                        audio0 = cellAudio(col0);
+                        // Bare 1-2 letter cells without a recording return silence or letter names from TTS (#241).
+                        const isBareLetter = step.bothAudible && !audioMap[col0] && /^\p{L}{1,2}$/u.test(cleanCol0);
+                        if (!isBareLetter) audio0 = cellAudio(col0);
                         audio1 = cellAudio(col1);
                     } else if (col0IsLabel) {
                         audio1 = cellAudio(col1);
