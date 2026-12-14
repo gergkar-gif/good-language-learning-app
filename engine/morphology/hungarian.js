@@ -2991,6 +2991,34 @@ const HungarianMorphology = (function () {
         return Object.values(IRREGULAR_VERBS).some(tags => tags[0] === lemma && tags[1] === tense);
     }
 
+    // Strictly intransitive verb patterns and high-frequency intransitive
+    // lemmas that never take a direct accusative object, so definite
+    // conjugation ("kapcsolódja", "sérülöd", "történik" -> *"történi") is
+    // ungrammatical. Productive mediopassive/reflexive suffixes (-ódik/-ődik,
+    // -kodik/-kedik/-ködik, -kozik/-kezik/-közik) are unconditionally
+    // intransitive in Hungarian; the explicit set covers common non-suffixed
+    // intransitives (and their safe prefixed forms) without catching
+    // verbs whose prefixed forms can be transitive (e.g. átlép, kiáll, megél).
+    const INTRANSITIVE_SUFFIX = /(ódik|ődik|kodik|kedik|ködik|kozik|kezik|közik)$/;
+    const INTRANSITIVE_VERBS = new Set([
+        'sérül', 'megsérül', 'születik', 'megszületik', 'történik', 'megtörténik',
+        'marad', 'megmarad', 'létezik', 'fáj', 'tűnik', 'eltűnik', 'jelenik', 'megjelenik',
+        'örül', 'megörül', 'fél', 'bízik', 'megbízik', 'tartozik', 'válik', 'változik', 'megváltozik',
+        'fekszik', 'lefekszik', 'ül', 'leül', 'feláll', 'megáll', 'indul', 'elindul',
+        'érkezik', 'megérkezik', 'utazik', 'elutazik', 'sétál', 'elfut', 'úszik', 'repül', 'elrepül',
+        'esik', 'leesik', 'elesik', 'hal', 'meghal', 'nő', 'megnő', 'épül', 'felépül',
+        'készül', 'elkészül', 'teljesül', 'telik', 'múlik', 'elmúlik', 'sikerül',
+        'kerül', 'bekerül', 'kikerül', 'omlik', 'összeomlik', 'forog', 'mozog', 'rezeg',
+        'ragyog', 'világít', 'fő', 'forr', 'ég', 'szárad', 'hízik', 'fogy',
+        'gyógyul', 'meggyógyul', 'romlik', 'megromlik', 'javul', 'megjavul',
+        'lassul', 'gyorsul', 'csökken', 'növekszik', 'bővül', 'szűkül',
+        'alakul', 'kialakul', 'fordul', 'megfordul', 'ájul', 'elájul', 'sír', 'mosolyog', 'kiabál'
+    ]);
+
+    function _isIntransitiveForDefinite(lemma) {
+        return INTRANSITIVE_SUFFIX.test(lemma) || INTRANSITIVE_VERBS.has(lemma);
+    }
+
     // conjugate(lemma, {tense, person, number, definite}) -> surface form,
     // or null for a combination this scope doesn't cover (see the scope
     // note above this section, and each helper's own comment).
@@ -3000,6 +3028,8 @@ const HungarianMorphology = (function () {
         const number = (opts && opts.number) || 'sg';
         const definite = !!(opts && opts.definite);
         if (tense !== 'pres' && tense !== 'past' && tense !== 'cond' && tense !== 'imp') return null;
+
+        if (definite && _isIntransitiveForDefinite(lemma)) return null;
 
         // Universal, true for every verb regardless of regularity: present
         // indefinite 3sg is just the bare lemma, no suffix at all. Checked

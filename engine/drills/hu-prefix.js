@@ -303,7 +303,16 @@ const HuPrefixDriller = (function () {
     // ================================================================
     //  RENDERING — Settings
     // ================================================================
+    function _matchingCount() {
+        let pool = _pairs || [];
+        if (_knownOnly && typeof TaughtWords !== 'undefined') {
+            pool = pool.filter(p => TaughtWords.isReached(p.bareLemma));
+        }
+        return pool.length;
+    }
+
     function _renderSettings() {
+        const matchCount = _matchingCount();
         _container.innerHTML = `
             <div class="gd-settings">
                 <h2 class="gd-title">Prefix Driller</h2>
@@ -312,7 +321,7 @@ const HuPrefixDriller = (function () {
                     (<span lang="hu">meg-, el-, ki-, be-</span>, ...). Draws from the full dictionary — prefixes get only light
                     coverage in the early lessons, so this runs ahead of the curriculum.</p>
 
-                <div class="vb-setting vb-setting-row">
+                <div class="vb-setting vb-setting-row${_knownOnly ? ' hv-setting-open' : ''}">
                     <label id="hp-known-label">Only verbs from my lessons</label>
                     <button type="button" class="geo-toggle" data-action="toggle-known" role="switch"
                         aria-checked="${_knownOnly}" aria-labelledby="hp-known-label">
@@ -321,6 +330,9 @@ const HuPrefixDriller = (function () {
                         <span class="geo-toggle-shape geo-toggle-shape--on"></span>
                     </button>
                 </div>
+                ${_knownOnly ? `<p class="gd-hint hv-info">${matchCount
+                    ? `${matchCount} verb pairs match — only bare verbs already met in a completed lesson.`
+                    : 'No verbs from your completed lessons match yet — complete a lesson or turn this off to drill the full dictionary.'}</p>` : ''}
 
                 <div class="vb-mode-switcher" role="tablist">
                     <button type="button" class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
@@ -349,7 +361,7 @@ const HuPrefixDriller = (function () {
                     </div>
                 `}
 
-                <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>
+                <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start"${!matchCount ? ' disabled' : ''}>Start</button>
             </div>
         `;
 
@@ -415,8 +427,10 @@ const HuPrefixDriller = (function () {
         if (!pool.length) {
             _phase = PHASE.SETTINGS;
             _container.innerHTML = `
-                <div class="gd-empty">No verbs available yet.</div>
-                <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
+                <div class="gd-empty">
+                    <p>No verbs available yet.</p>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
+                </div>
             `;
             _container.querySelector('[data-action="change-settings"]').addEventListener('click', _abortSession);
             return;
@@ -570,7 +584,7 @@ const HuPrefixDriller = (function () {
                 <div class="vspeed-results-actions">
                     <button type="button" class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
                     <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>
-                    <button type="button" class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
+                    <button type="button" class="sp-btn-link hu-results-exit" data-action="exit-workshop">Back to Workshop</button>
                 </div>
             </div>
         `;

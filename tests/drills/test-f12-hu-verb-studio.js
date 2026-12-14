@@ -47,6 +47,15 @@ const HM = hmCtx.HM;
 const prefRef = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/hu/reference/prefixes.json'), 'utf8'));
 const allPrefixes = HM.prefixList();
 check('HungarianMorphology.prefixList() has 21 entries', allPrefixes.length === 21);
+
+// Strictly intransitive verbs must return null for definite conjugation across all tenses
+for (const verb of ['kapcsolódik', 'sérül', 'kezdődik', 'gondolkodik', 'találkozik', 'történik']) {
+    for (const tense of ['pres', 'past', 'cond', 'imp']) {
+        check(`${verb} returns null for definite ${tense}`, HM.conjugate(verb, { tense, person: 3, number: 'sg', definite: true }) === null);
+    }
+    check(`${verb} still conjugates indefinite pres 1sg`, Boolean(HM.conjugate(verb, { tense: 'pres', person: 1, number: 'sg', definite: false })));
+}
+check('transitive verb olvas still conjugates definite pres 3sg', HM.conjugate('olvas', { tense: 'pres', person: 3, number: 'sg', definite: true }) === 'olvassa');
 for (const p of allPrefixes) {
     check(`prefixes.json covers ${p.prefix}`, Boolean(prefRef[p.prefix] && prefRef[p.prefix].explanation && prefRef[p.prefix].example));
 }

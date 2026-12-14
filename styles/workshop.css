@@ -8197,6 +8197,235 @@ body:has(.dkb-game) .content, body:has(.dkb-lobby) .content, body:has(.dkb-done)
   }
 }
 
+/* ============================================
+   VERB & MORPHOLOGY PRACTICE (Composed Room polish)
+   ============================================ */
+
+.hu-verb-studio-wrap {
+  max-width: 720px;
+  margin: 0;
+  padding: 8px 0 48px;
+  overflow-x: hidden;
+}
+
+.hu-studio-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 24px;
+  padding: 4px 2px 0;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hu-studio-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.hu-studio-nav .sp-studio-tab {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  margin-right: 0;
+  margin-bottom: 0;
+  padding: 10px 0 11px;
+}
+
+.hu-studio-body .gd-settings,
+.hu-studio-body .gd-hud,
+.hu-studio-body .gd-exercise,
+.hu-studio-body .vspeed-results {
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.hu-studio-body .gd-settings {
+  max-width: 540px;
+}
+
+.hu-studio-body .gd-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 36px 0;
+}
+
+.hu-studio-body .gd-empty p {
+  margin: 0;
+}
+
+.hu-studio-body .vb-setting-row.hv-setting-open {
+  border-bottom: none;
+  padding-bottom: 6px;
+}
+
+.hu-studio-body .gd-setting.hv-setting-open {
+  margin-bottom: 8px;
+}
+
+.hu-studio-body .hv-info {
+  margin: 0 0 18px;
+  padding: 6px 0 14px;
+  border-top: none;
+  border-left: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.hu-studio-body .vb-mode-switcher {
+  margin-top: 8px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hu-studio-body .vb-mode-btn {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.05rem;
+  margin-bottom: -1px;
+}
+
+.hu-studio-body .vb-mode-btn.active {
+  color: var(--text);
+  font-weight: 500;
+  border-bottom: 2px solid var(--primary);
+}
+
+.hu-studio-body .gd-feedback-audio button,
+.hu-studio-body .gd-feedback-audio .tts-btn {
+  color: var(--text);
+  opacity: 1;
+}
+
+.hu-studio-body .vspeed-results {
+  text-align: left;
+  max-width: 640px;
+}
+
+.hu-studio-body .vspeed-results-title {
+  font-weight: 400;
+  font-size: 1.7rem;
+  letter-spacing: -0.01em;
+}
+
+.hu-studio-body .vspeed-results-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 16px;
+  border-top: 1.5px solid var(--primary);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 600px) {
+  .hu-studio-body .vspeed-results-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.hu-studio-body .vspeed-stat {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 8px 4px;
+  align-items: flex-start;
+}
+
+.hu-studio-body .vspeed-stat-value {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.85rem;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.hu-studio-body .gd-missed-list {
+  gap: 0;
+  border-top: 1px solid var(--primary);
+}
+
+.hu-studio-body .gd-missed-card {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 14px 0;
+}
+
+.hu-studio-body .vspeed-results-actions {
+  margin: 24px 0 0;
+  max-width: 360px;
+}
+
+.hu-studio-body .hu-results-exit {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 8px 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.hu-studio-body .vb-select:focus-visible,
+.hu-studio-body .geo-toggle:focus-visible,
+.hu-studio-body .vb-mode-btn:focus-visible,
+.hu-studio-body .hv-info-link:focus-visible,
+.hu-studio-body .gd-change-skill:focus-visible,
+.hu-studio-body .gd-option:focus-visible,
+.hu-studio-body .gd-input:focus-visible,
+.hu-studio-body .gd-more-info summary:focus-visible,
+.hu-studio-body .hu-results-exit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+  .hu-verb-studio-wrap {
+    padding: 4px 0 calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .sp-studio-nav.hu-studio-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 18px;
+    padding: 4px 0 0;
+  }
+
+  .hu-studio-body .gd-change-skill,
+  .hu-studio-body .di-info-btn,
+  .hu-studio-body .vb-mode-btn,
+  .wk-back {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .hu-studio-body .hv-info-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 4px 0;
+  }
+
+  .hu-studio-body .vspeed-results-grid {
+    border-top-width: 1px;
+  }
+
+  .hu-studio-body .vb-mode-btn.active {
+    border-bottom-width: 1.5px;
+  }
+}
+
+
 
 
 

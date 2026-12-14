@@ -285,7 +285,16 @@ const HuMorphologyDriller = (function () {
     // ================================================================
     //  RENDERING — Settings
     // ================================================================
+    function _matchingCount() {
+        let source = (_stacked || []).concat(_single || []);
+        if (_knownOnly && typeof TaughtWords !== 'undefined') {
+            source = source.filter(entry => TaughtWords.isReached(entry.lemma));
+        }
+        return source.length;
+    }
+
     function _renderSettings() {
+        const matchCount = _matchingCount();
         _container.innerHTML = `
             <div class="gd-settings">
                 <h2 class="gd-title">Morphology Driller</h2>
@@ -294,7 +303,7 @@ const HuMorphologyDriller = (function () {
                     step-by-step breakdown the Reader shows when you tap a word. Runs on the full
                     dictionary, so it can go beyond your lessons so far.</p>
 
-                <div class="vb-setting vb-setting-row">
+                <div class="vb-setting vb-setting-row${_knownOnly ? ' hv-setting-open' : ''}">
                     <label id="hm-known-label">Only words from my lessons</label>
                     <button type="button" class="geo-toggle" data-action="toggle-known" role="switch"
                         aria-checked="${_knownOnly}" aria-labelledby="hm-known-label">
@@ -303,6 +312,9 @@ const HuMorphologyDriller = (function () {
                         <span class="geo-toggle-shape geo-toggle-shape--on"></span>
                     </button>
                 </div>
+                ${_knownOnly ? `<p class="gd-hint hv-info">${matchCount
+                    ? `${matchCount} words match — only ones already met in a completed lesson.`
+                    : 'No words from your completed lessons match yet — complete a lesson or turn this off to drill the full dictionary.'}</p>` : ''}
 
                 <div class="vb-mode-switcher" role="tablist">
                     <button type="button" class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
@@ -331,7 +343,7 @@ const HuMorphologyDriller = (function () {
                     </div>
                 `}
 
-                <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>
+                <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start"${!matchCount ? ' disabled' : ''}>Start</button>
             </div>
         `;
 
@@ -397,8 +409,10 @@ const HuMorphologyDriller = (function () {
         if (!pool.length) {
             _phase = PHASE.SETTINGS;
             _container.innerHTML = `
-                <div class="gd-empty">No decomposable words available yet.</div>
-                <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
+                <div class="gd-empty">
+                    <p>No decomposable words available yet.</p>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
+                </div>
             `;
             _container.querySelector('[data-action="change-settings"]').addEventListener('click', _abortSession);
             return;
@@ -552,7 +566,7 @@ const HuMorphologyDriller = (function () {
                 <div class="vspeed-results-actions">
                     <button type="button" class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
                     <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>
-                    <button type="button" class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
+                    <button type="button" class="sp-btn-link hu-results-exit" data-action="exit-workshop">Back to Workshop</button>
                 </div>
             </div>
         `;

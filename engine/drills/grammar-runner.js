@@ -140,7 +140,7 @@ const GrammarRunner = (function () {
         return `
             <div class="gd-actions">
                 <button type="button" class="vbtn vbtn-primary" data-action="check">Check</button>
-                <button type="button" class="vbtn vbtn-secondary hidden" data-action="next">Next</button>
+                <button type="button" class="vbtn vbtn-primary hidden" data-action="next">Next</button>
             </div>
         `;
     }
@@ -202,12 +202,15 @@ const GrammarRunner = (function () {
         `;
 
         let picked = null;
+        const checkBtn = _container.querySelector('[data-action="check"]');
+        if (checkBtn) checkBtn.disabled = true;
         _container.querySelectorAll('.gd-option').forEach(btn => {
             btn.addEventListener('click', () => {
                 if (_solved) return;
                 _container.querySelectorAll('.gd-option').forEach(b => b.classList.remove('selected'));
                 btn.classList.add('selected');
                 picked = Number(btn.dataset.index);
+                if (checkBtn) checkBtn.disabled = false;
             });
         });
 
@@ -252,12 +255,15 @@ const GrammarRunner = (function () {
         `;
 
         let picked = null;
+        const checkBtn = _container.querySelector('[data-action="check"]');
+        if (checkBtn) checkBtn.disabled = true;
         _container.querySelectorAll('.gd-option').forEach(btn => {
             btn.addEventListener('click', () => {
                 if (_solved) return;
                 _container.querySelectorAll('.gd-option').forEach(b => b.classList.remove('selected'));
                 btn.classList.add('selected');
                 picked = Number(btn.dataset.index);
+                if (checkBtn) checkBtn.disabled = false;
             });
         });
 

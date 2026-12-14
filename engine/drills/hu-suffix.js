@@ -380,21 +380,23 @@ const HuSuffixDriller = (function () {
     // ================================================================
     //  RENDERING — Settings
     // ================================================================
+    function _matchingCount() {
+        let pool = _poolFor(_type) || [];
+        if (_knownOnly && typeof TaughtWords !== 'undefined') {
+            pool = pool.filter(entry => TaughtWords.isReached(entry.lemma));
+        }
+        return pool.length;
+    }
+
     function _renderSettings() {
         _restrictAutoMixed = false; // manual entry to this screen — no longer an unattended autoStart launch
+        const matchCount = _knownOnly ? _matchingCount() : (_poolFor(_type) || []).length;
         _container.innerHTML = `
             <div class="gd-settings">
                 <h2 class="gd-title">Suffix Driller</h2>
                 ${DrillInfo.buttonHtml('hu-suffix')}
                 <p class="gd-hint">Plurals, possession and case — attach the right ending. Draws from the
                     full Hungarian word index, so this can run ahead of what your lessons have covered so far.</p>
-
-                <div class="vb-mode-switcher" role="tablist">
-                    <button type="button" class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
-                        data-mode="${MODE.COUNT}" role="tab" aria-selected="${_mode === MODE.COUNT}">By Count</button>
-                    <button type="button" class="vb-mode-btn${_mode === MODE.TIMED ? ' active' : ''}"
-                        data-mode="${MODE.TIMED}" role="tab" aria-selected="${_mode === MODE.TIMED}">Timed</button>
-                </div>
 
                 <div class="gd-setting">
                     <label for="hs-type">Type</label>
@@ -406,7 +408,7 @@ const HuSuffixDriller = (function () {
                     </select>
                 </div>
 
-                <div class="vb-setting vb-setting-row">
+                <div class="vb-setting vb-setting-row${_knownOnly ? ' hv-setting-open' : ''}">
                     <label id="hs-known-label">Only words from my lessons</label>
                     <button type="button" class="geo-toggle" data-action="toggle-known" role="switch"
                         aria-checked="${_knownOnly}" aria-labelledby="hs-known-label">
@@ -414,6 +416,16 @@ const HuSuffixDriller = (function () {
                         <span class="geo-toggle-shape geo-toggle-shape--off"></span>
                         <span class="geo-toggle-shape geo-toggle-shape--on"></span>
                     </button>
+                </div>
+                ${_knownOnly ? `<p class="gd-hint hv-info">${matchCount
+                    ? `${matchCount} forms match — only words already met in a completed lesson.`
+                    : 'No words from your completed lessons match yet — complete a lesson or turn this off to drill the full index.'}</p>` : ''}
+
+                <div class="vb-mode-switcher" role="tablist">
+                    <button type="button" class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
+                        data-mode="${MODE.COUNT}" role="tab" aria-selected="${_mode === MODE.COUNT}">By Count</button>
+                    <button type="button" class="vb-mode-btn${_mode === MODE.TIMED ? ' active' : ''}"
+                        data-mode="${MODE.TIMED}" role="tab" aria-selected="${_mode === MODE.TIMED}">Timed</button>
                 </div>
 
                 ${_mode === MODE.COUNT ? `
@@ -436,7 +448,7 @@ const HuSuffixDriller = (function () {
                     </div>
                 `}
 
-                <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>
+                <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start"${!matchCount ? ' disabled' : ''}>Start</button>
             </div>
         `;
 
@@ -448,7 +460,10 @@ const HuSuffixDriller = (function () {
 
         const typeSelect = _container.querySelector('#hs-type');
         typeSelect.value = _type;
-        typeSelect.addEventListener('change', e => { _type = e.target.value; });
+        typeSelect.addEventListener('change', e => {
+            _type = e.target.value;
+            if (_knownOnly) _renderSettings();
+        });
 
         _container.querySelector('[data-action="toggle-known"]').addEventListener('click', function () {
             _knownOnly = !_knownOnly;
@@ -506,8 +521,10 @@ const HuSuffixDriller = (function () {
         if (!pool.length) {
             _phase = PHASE.SETTINGS;
             _container.innerHTML = `
-                <div class="gd-empty">No entries of this type yet.</div>
-                <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
+                <div class="gd-empty">
+                    <p>No entries of this type yet.</p>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
+                </div>
             `;
             _container.querySelector('[data-action="change-settings"]').addEventListener('click', _abortSession);
             return;
@@ -660,7 +677,7 @@ const HuSuffixDriller = (function () {
                 <div class="vspeed-results-actions">
                     <button type="button" class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
                     <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>
-                    <button type="button" class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
+                    <button type="button" class="sp-btn-link hu-results-exit" data-action="exit-workshop">Back to Workshop</button>
                 </div>
             </div>
         `;

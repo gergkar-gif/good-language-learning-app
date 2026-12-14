@@ -218,9 +218,6 @@ const HuVerbDriller = (function () {
 
             _verbs.push({ lemma, gloss: sense.en, forms });
         }
-        if (filterKnown && !_verbs.length) {
-            _buildVerbs(true);
-        }
     }
 
     // ---- Exercise builders -> GrammarRunner shapes ----
@@ -269,7 +266,7 @@ const HuVerbDriller = (function () {
         const options = _shuffled([target, ...decoys]).map(f => f.form);
         return {
             kind: 'multiple-choice',
-            question: `${target.pronoun} ___.`,
+            question: `"${verb.lemma}" (${verb.gloss}) — ${target.pronoun} ___.`,
             options,
             optionsLang: 'hu',
             correct: options.indexOf(target.form),
@@ -341,9 +338,9 @@ const HuVerbDriller = (function () {
                     rather than just your lessons so far — ${_verbs.length} verbs available for this combination.
                     ${_availablePersons().length < PERSONS.length ? ' Singular persons (I/you/he-she) only, until a later lesson introduces the plural endings.' : ''}</p>
 
-                <div class="gd-setting">
+                <div class="gd-setting${_showTenseInfo ? ' hv-setting-open' : ''}">
                     <label for="hv-tense">Tense / Mood
-                        <button class="hv-info-link" type="button" data-action="toggle-tense-info">What's this?</button>
+                        <button class="hv-info-link" type="button" data-action="toggle-tense-info" aria-expanded="${_showTenseInfo}">What's this?</button>
                     </label>
                     <select id="hv-tense" class="vb-select">
                         ${TENSE_OPTIONS.map(opt => `
@@ -353,9 +350,9 @@ const HuVerbDriller = (function () {
                 </div>
                 ${_showTenseInfo ? `<p class="gd-hint hv-info">${TENSE_INFO[_tense] || ''}</p>` : ''}
 
-                <div class="vb-setting vb-setting-row">
+                <div class="vb-setting vb-setting-row${_showDefiniteInfo ? ' hv-setting-open' : ''}">
                     <label id="hv-definite-label">Definite conjugation
-                        <button class="hv-info-link" type="button" data-action="toggle-definite-info">What's this?</button>
+                        <button class="hv-info-link" type="button" data-action="toggle-definite-info" aria-expanded="${_showDefiniteInfo}">What's this?</button>
                     </label>
                     <button type="button" class="geo-toggle" data-action="toggle-definite" role="switch"
                         aria-checked="${_definite}" aria-labelledby="hv-definite-label">
@@ -366,7 +363,7 @@ const HuVerbDriller = (function () {
                 </div>
                 ${_showDefiniteInfo ? `<p class="gd-hint hv-info">${DEFINITE_INFO}</p>` : ''}
 
-                <div class="vb-setting vb-setting-row">
+                <div class="vb-setting vb-setting-row${_knownOnly ? ' hv-setting-open' : ''}">
                     <label id="hv-known-label">Only verbs from my lessons</label>
                     <button type="button" class="geo-toggle" data-action="toggle-known" role="switch"
                         aria-checked="${_knownOnly}" aria-labelledby="hv-known-label">
@@ -375,7 +372,9 @@ const HuVerbDriller = (function () {
                         <span class="geo-toggle-shape geo-toggle-shape--on"></span>
                     </button>
                 </div>
-                ${_knownOnly ? `<p class="gd-hint hv-info">${_verbs.length} verbs match — only ones already met in a completed lesson.</p>` : ''}
+                ${_knownOnly ? `<p class="gd-hint hv-info">${_verbs.length
+                    ? `${_verbs.length} verbs match — only ones already met in a completed lesson.`
+                    : 'No verbs from your completed lessons match yet — complete a lesson or turn this off to drill the full dictionary.'}</p>` : ''}
 
                 <div class="vb-mode-switcher" role="tablist">
                     <button type="button" class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
@@ -404,7 +403,7 @@ const HuVerbDriller = (function () {
                     </div>
                 `}
 
-                <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>
+                <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start"${!_verbs.length ? ' disabled' : ''}>Start</button>
             </div>
         `;
 
@@ -501,8 +500,10 @@ const HuVerbDriller = (function () {
         if (!pool.length) {
             _phase = PHASE.SETTINGS;
             _container.innerHTML = `
-                <div class="gd-empty">No verbs available yet.</div>
-                <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
+                <div class="gd-empty">
+                    <p>No verbs available for this combination yet.</p>
+                    <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change settings</button>
+                </div>
             `;
             _container.querySelector('[data-action="change-settings"]').addEventListener('click', _abortSession);
             return;
@@ -664,7 +665,7 @@ const HuVerbDriller = (function () {
                 <div class="vspeed-results-actions">
                     <button type="button" class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
                     <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>
-                    <button type="button" class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
+                    <button type="button" class="sp-btn-link hu-results-exit" data-action="exit-workshop">Back to Workshop</button>
                 </div>
             </div>
         `;

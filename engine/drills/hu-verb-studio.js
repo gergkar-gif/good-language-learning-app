@@ -14,10 +14,10 @@ const HuVerbStudio = (function () {
     'use strict';
 
     const TABS = [
-        { id: 'verb', label: 'Conjugation', desc: 'Present/past tense, definite & indefinite forms' },
-        { id: 'suffix', label: 'Suffixes', desc: 'Plurals, possession, and case endings' },
-        { id: 'prefix', label: 'Prefixes', desc: 'Verbal prefixes and directional meanings' },
-        { id: 'morphology', label: 'Decomposition', desc: 'Word analysis and morphological synthesis' }
+        { id: 'verb', label: 'Conjugation', shortLabel: 'Verbs', desc: 'Present/past tense, definite & indefinite forms' },
+        { id: 'suffix', label: 'Suffixes', shortLabel: 'Suffixes', desc: 'Plurals, possession, and case endings' },
+        { id: 'prefix', label: 'Prefixes', shortLabel: 'Prefixes', desc: 'Verbal prefixes and directional meanings' },
+        { id: 'morphology', label: 'Decomposition', shortLabel: 'Decompose', desc: 'Word analysis and morphological synthesis' }
     ];
 
     let _container = null;
@@ -72,12 +72,12 @@ const HuVerbStudio = (function () {
             <div class="sp-studio-wrap hu-verb-studio-wrap">
                 <div class="sp-studio-nav hu-studio-nav" role="tablist" aria-label="Hungarian Verb and Morphology Studio">
                     ${TABS.map(tab => `
-                        <button type="button" class="sp-studio-tab ${_activeTabId === tab.id ? 'active' : ''}" data-hu-tab="${tab.id}" role="tab" aria-selected="${_activeTabId === tab.id}">
-                            ${tab.label}
+                        <button type="button" id="hu-tab-${tab.id}" class="sp-studio-tab ${_activeTabId === tab.id ? 'active' : ''}" data-hu-tab="${tab.id}" role="tab" aria-selected="${_activeTabId === tab.id}" aria-controls="hu-studio-sub-mount">
+                            <span class="sp-tab-full">${tab.label}</span><span class="sp-tab-short">${tab.shortLabel}</span>
                         </button>
                     `).join('')}
                 </div>
-                <div class="hu-studio-body" id="hu-studio-sub-mount" role="tabpanel"></div>
+                <div class="hu-studio-body" id="hu-studio-sub-mount" role="tabpanel" aria-labelledby="hu-tab-${_activeTabId}"></div>
             </div>
         `;
 
