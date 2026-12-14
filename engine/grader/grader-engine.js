@@ -76,7 +76,7 @@
         /**
          * Universal grading method.
          * Accepts:
-         *   grade(productionText, context)
+         *   grade(productionText, context[, options])
          * or prototype signature:
          *   grade(cefrLevel, taskType, taskInstructions, targetSkills, learnerProduction, retryCount)
          */
@@ -85,10 +85,10 @@
             let context = {};
             let retryCount = 0;
 
-            if (typeof arg1 === 'string' && (arg2 && typeof arg2 === 'object') && !arg3) {
-                // Modern API: grade(productionText, context)
+            if (typeof arg1 === 'string' && arg2 && typeof arg2 === 'object' && (!arg3 || (typeof arg3 === 'object' && arg4 === undefined))) {
+                // Modern API: grade(productionText, context[, options])
                 productionText = arg1;
-                context = Object.assign({}, arg2);
+                context = Object.assign({}, arg2, (arg3 && typeof arg3 === 'object') ? arg3 : null);
                 retryCount = context.retryCount || 0;
             } else {
                 // Prototype / positional signature:

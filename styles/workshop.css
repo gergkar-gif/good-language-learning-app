@@ -5083,14 +5083,14 @@ body:has(.dkb-game) .content, body:has(.dkb-lobby) .content, body:has(.dkb-done)
   letter-spacing: -0.01em;
   color: var(--text);
 }
-.sp-chat-timeline { background: none; border: 0; border-radius: 0; padding: 0; margin: 0 0 8px; }
+.sp-chat-timeline { background: none; border: 0; border-radius: 0; padding: 0 12px 0 0; margin: 0 0 8px; }
 .sp-chat-bubble {
   background: none;
   border: 0;
   border-top: 1.5px solid var(--primary);
   border-radius: 0;
   box-shadow: none;
-  padding: 14px 0 6px;
+  padding: 12px 14px;
 }
 .sp-chat-bubble.current { border: 0; border-top: 3px solid var(--primary); box-shadow: none; }
 .sp-chat-bubble.learner { margin-left: 28px; border-top: 1.5px solid var(--border); color: var(--text); }
@@ -5207,6 +5207,10 @@ body:has(.dkb-game) .content, body:has(.dkb-lobby) .content, body:has(.dkb-done)
   background: none; border: 0; border-radius: 0; box-shadow: none;
 }
 .sp-results-score-card, .sp-prod-results-card { border-top: 3px solid var(--primary); padding: 18px 0 8px; }
+.sp-prod-score-badge { width: 76px; height: 76px; }
+.sp-prod-score-badge .sp-prod-score-num { font-size: 1.5rem; line-height: 1; }
+.sp-prod-score-badge .sp-prod-score-max,
+.sp-prod-score-badge .sp-prod-score-pct { font-size: 0.75rem; margin-left: 1px; }
 .sp-score-num, .sp-prod-score-num { font: 400 3rem/1 var(--font-display); letter-spacing: -0.02em; color: var(--text); }
 .sp-score-max, .sp-prod-score-max, .sp-score-sub, .sp-prod-score-sub, .sp-score-meta, .sp-prod-score-meta { color: var(--muted); }
 .sp-score-title, .sp-prod-score-title, .sp-section-heading, .sp-error-group-title { font: 400 1.35rem/1.2 var(--font-display); letter-spacing: -0.005em; color: var(--text); text-transform: none; }
