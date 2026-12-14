@@ -34,6 +34,15 @@ async function testJsonRepair() {
     assert.strictEqual(parsed4.feedback.strengths[0], "You said 'bueno' naturally.", 'Should sanitize array inner quotes');
     console.log('✓ Unescaped internal double quote repair in string values');
 
+    // 4b. Single-quoted JSON string values (e.g. Mistral outputting 'Esto es el coche')
+    const singleQuotedValues = '{\n  "overallScore": 82,\n  "taskCompletion": 0.9,\n  "dimensions": {"grammar": 0.8, "vocabulary": 0.8, "coherence": 0.9, "complexity": 0.7, "naturalness": 0.9},\n  "errors": [\n    {\n      "category": "grammar",\n      "severity": "minor",\n      "text": \'Esto es el coche\',\n      "explanation": "The demonstrative \'esto\' should agree with \'coche\'.",\n      "skillId": "demonstratives"\n    },\n    {\n      "category": "spelling",\n      "severity": "minor",\n      "text": \'don\\\'t use "pantilla"\',\n      "explanation": "Use "pantalla" instead.",\n      "skillId": null\n    }\n  ],\n  "demonstratedSkills": [],\n  "weakSkills": [],\n  "feedback": {"strengths": ["Clear"], "priorities": ["Check spelling"]}\n}';
+    const parsed4b = engine._parseJson(singleQuotedValues);
+    assert.strictEqual(parsed4b.overallScore, 82, 'Should repair single-quoted JSON values');
+    assert.strictEqual(parsed4b.errors[0].text, 'Esto es el coche');
+    assert.strictEqual(parsed4b.errors[0].explanation, "The demonstrative 'esto' should agree with 'coche'.", 'Should preserve single quotes inside double-quoted strings');
+    assert.strictEqual(parsed4b.errors[1].text, 'don\'t use "pantilla"', 'Should escape internal double quotes and unescape apostrophes');
+    console.log('✓ Single-quoted JSON string value repair');
+
     // 5. Already-parsed object (Cloudflare Workers AI auto-parses JSON responses for some models)
     const preParsedObj = {
         overallScore: 85,

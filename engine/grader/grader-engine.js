@@ -352,12 +352,22 @@
                 candidates.push(cleaned.slice(firstBrace, lastBrace + 1).replace(/,\s*([}\]])/g, '$1'));
             }
 
-            // Also generate repaired versions for unescaped quotes inside JSON string values
+            // Also generate repaired versions for unescaped quotes and single-quoted JSON strings
             const repaired = [];
             for (const cand of candidates) {
-                const fixed = this._repairUnescapedQuotes(cand);
-                if (fixed !== cand) {
-                    repaired.push(fixed);
+                const fixedQuotes = this._repairUnescapedQuotes(cand);
+                if (fixedQuotes !== cand) {
+                    repaired.push(fixedQuotes);
+                }
+                const fixedSingle = this._repairSingleQuotedStrings(cand);
+                if (fixedSingle !== cand) {
+                    repaired.push(fixedSingle);
+                }
+                if (fixedQuotes !== cand) {
+                    const fixedBoth = this._repairSingleQuotedStrings(fixedQuotes);
+                    if (fixedBoth !== fixedQuotes) {
+                        repaired.push(fixedBoth);
+                    }
                 }
             }
             candidates.push(...repaired);
@@ -445,6 +455,63 @@
                     continue;
                 }
                 out += ch;
+            }
+            return out;
+        }
+
+        /**
+         * Converts single-quoted JSON string literals ('value') to double-quoted ("value")
+         * without altering apostrophes or single quotes inside existing double-quoted strings.
+         */
+        _repairSingleQuotedStrings(jsonStr) {
+            const src = String(jsonStr || '');
+            let out = '';
+            let inDouble = false;
+            let inSingle = false;
+            for (let i = 0; i < src.length; i++) {
+                const ch = src[i];
+                if (inDouble) {
+                    if (ch === '\\' && i + 1 < src.length) {
+                        out += ch + src[i + 1];
+                        i++;
+                        continue;
+                    }
+                    if (ch === '"') inDouble = false;
+                    out += ch;
+                } else if (inSingle) {
+                    if (ch === '\\' && i + 1 < src.length) {
+                        out += src[i + 1] === "'" ? "'" : ch + src[i + 1];
+                        i++;
+                        continue;
+                    }
+                    if (ch === '"') {
+                        out += '\\"';
+                        continue;
+                    }
+                    if (ch === "'") {
+                        let j = i + 1;
+                        while (j < src.length && /\s/.test(src[j])) j++;
+                        const next = src[j];
+                        if (next === ':' || next === ',' || next === '}' || next === ']' || next === undefined) {
+                            inSingle = false;
+                            out += '"';
+                        } else {
+                            out += "'";
+                        }
+                        continue;
+                    }
+                    out += ch;
+                } else {
+                    if (ch === '"') {
+                        inDouble = true;
+                        out += ch;
+                    } else if (ch === "'") {
+                        inSingle = true;
+                        out += '"';
+                    } else {
+                        out += ch;
+                    }
+                }
             }
             return out;
         }
