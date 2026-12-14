@@ -96,9 +96,9 @@
 }
 }
 
-.vb-select:focus {
-    outline: 2px solid var(--primary);
-    outline-offset: 1px;
+.vb-select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 [data-theme="dark"] .vb-select {
@@ -152,8 +152,14 @@
 }
 
 .vbtn:focus-visible {
-    outline: 2px solid var(--primary);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vbtn:active {
+        transform: none;
+    }
 }
 
 @media (hover: hover) {
@@ -320,8 +326,12 @@
 }
 
 .vtable-input:focus {
-    outline: none;
     border-bottom-color: var(--primary, #1B4B5A);
+}
+
+.vtable-input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 .vtable-input[readonly] {
@@ -376,7 +386,7 @@
 }
 
 .vtable-feedback-error {
-    color: var(--accent-dark);
+    color: var(--danger);
 }
 
 .vtable-empty {

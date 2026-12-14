@@ -786,16 +786,18 @@ const VocabularyDriller = (function () {
 
         _container.innerHTML = `
             <div class="gd-settings">
-                <h2 class="gd-title">Vocabulary Practice</h2>
-                ${DrillInfo.buttonHtml('vocabulary')}
+                <div class="gd-settings-head">
+                    <h2 class="gd-title">Vocabulary Practice</h2>
+                    ${typeof DrillInfo !== 'undefined' ? DrillInfo.buttonHtml('vocabulary') : ''}
+                </div>
                 <p class="gd-hint">Recognise, infer and retrieve vocabulary from real ${Lang.name()} sentences —
                     not bare flashcards. Direct recall lives in My Decks.</p>
-                <p class="gd-hint">${available} words with example sentences at this level.</p>
+                <p class="gd-hint gd-hint-count">${available} words with example sentences at this level.</p>
 
-                <div class="vb-mode-switcher" role="tablist">
-                    <button type="button" class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
+                <div class="vb-mode-switcher" role="tablist" aria-label="Vocabulary practice mode">
+                    <button type="button" id="vd-tab-count" class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
                         data-mode="${MODE.COUNT}" role="tab" aria-selected="${_mode === MODE.COUNT}">By Count</button>
-                    <button type="button" class="vb-mode-btn${_mode === MODE.TIMED ? ' active' : ''}"
+                    <button type="button" id="vd-tab-timed" class="vb-mode-btn${_mode === MODE.TIMED ? ' active' : ''}"
                         data-mode="${MODE.TIMED}" role="tab" aria-selected="${_mode === MODE.TIMED}">Timed</button>
                 </div>
 
@@ -809,45 +811,67 @@ const VocabularyDriller = (function () {
 
                 ${secondTrack ? `
                     <div class="gd-setting">
-                        <label>Track</label>
-                        <div class="vb-mode-switcher" role="tablist">
-                            <button type="button" class="vb-mode-btn${_track === TRACK.CORE ? ' active' : ''}"
-                                data-track="${TRACK.CORE}" role="tab" aria-selected="${_track === TRACK.CORE}">Core</button>
-                            <button type="button" class="vb-mode-btn${_track === secondTrack ? ' active' : ''}"
-                                data-track="${secondTrack}" role="tab" aria-selected="${_track === secondTrack}">${_trackLabel(secondTrack)}</button>
+                        <span class="gd-setting-label" id="vd-track-label">Track</span>
+                        <div class="gd-count-chips" role="group" aria-labelledby="vd-track-label">
+                            <button type="button" class="gd-chip${_track === TRACK.CORE ? ' active' : ''}"
+                                data-track="${TRACK.CORE}" aria-pressed="${_track === TRACK.CORE}">Core</button>
+                            <button type="button" class="gd-chip${_track === secondTrack ? ' active' : ''}"
+                                data-track="${secondTrack}" aria-pressed="${_track === secondTrack}">${_trackLabel(secondTrack)}</button>
                         </div>
                     </div>
                 ` : ''}
 
                 ${_mode === MODE.COUNT ? `
                     <div class="gd-setting">
-                        <label for="vd-count">Number of words</label>
-                        <select id="vd-count" class="vb-select">
+                        <span class="gd-setting-label" id="vd-count-label">Number of words</span>
+                        <div class="gd-count-chips" role="group" aria-labelledby="vd-count-label">
                             ${COUNT_OPTIONS.map(n => `
-                                <option value="${n}"${n === _questionCount ? ' selected' : ''}>${n} words</option>
+                                <button type="button" class="gd-chip${n === _questionCount ? ' active' : ''}"
+                                    data-count="${n}" aria-pressed="${n === _questionCount}">${n}</button>
                             `).join('')}
-                        </select>
+                        </div>
                     </div>
                 ` : `
                     <div class="gd-setting">
-                        <label for="vd-timer">Timer</label>
-                        <select id="vd-timer" class="vb-select">
+                        <span class="gd-setting-label" id="vd-timer-label">Timer</span>
+                        <div class="gd-count-chips" role="group" aria-labelledby="vd-timer-label">
                             ${TIMER_PRESETS.map(v => `
-                                <option value="${v}"${v === _timerMinutes ? ' selected' : ''}>${v === 1 ? '1 minute' : v + ' minutes'}</option>
+                                <button type="button" class="gd-chip${v === _timerMinutes ? ' active' : ''}"
+                                    data-timer="${v}" aria-pressed="${v === _timerMinutes}">${v} min</button>
                             `).join('')}
-                        </select>
+                        </div>
                     </div>
                 `}
 
-                <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>
+                <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start">Start Practice</button>
             </div>
         `;
 
         if (typeof DrillInfo !== 'undefined') DrillInfo.attach(_container);
 
-        _container.querySelectorAll('[data-mode]').forEach(btn => {
+        const modeBtns = Array.from(_container.querySelectorAll('[data-mode]'));
+        modeBtns.forEach(btn => {
             btn.addEventListener('click', () => { _mode = btn.dataset.mode; _renderSettings(); });
         });
+        const modeList = _container.querySelector('.vb-mode-switcher');
+        if (modeList && modeBtns.length) {
+            modeList.addEventListener('keydown', e => {
+                const idx = modeBtns.indexOf(e.target);
+                if (idx < 0) return;
+                let nextIdx = -1;
+                if (e.key === 'ArrowRight') nextIdx = (idx + 1) % modeBtns.length;
+                else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + modeBtns.length) % modeBtns.length;
+                else if (e.key === 'Home') nextIdx = 0;
+                else if (e.key === 'End') nextIdx = modeBtns.length - 1;
+                if (nextIdx >= 0 && modeBtns[nextIdx]) {
+                    e.preventDefault();
+                    _mode = modeBtns[nextIdx].dataset.mode;
+                    _renderSettings();
+                    const focused = _container.querySelector(`[data-mode="${_mode}"]`);
+                    if (focused && focused.focus) focused.focus();
+                }
+            });
+        }
 
         _container.querySelectorAll('[data-track]').forEach(btn => {
             btn.addEventListener('click', () => { _track = btn.dataset.track; _renderSettings(); });
@@ -861,11 +885,27 @@ const VocabularyDriller = (function () {
             _renderSettings();
         });
 
-        const countSelect = _container.querySelector('#vd-count');
-        if (countSelect) countSelect.addEventListener('change', e => { _questionCount = Number(e.target.value); });
+        _container.querySelectorAll('[data-count]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                _questionCount = Number(btn.dataset.count);
+                _container.querySelectorAll('[data-count]').forEach(b => {
+                    const active = b === btn;
+                    b.classList.toggle('active', active);
+                    b.setAttribute('aria-pressed', String(active));
+                });
+            });
+        });
 
-        const timerSelect = _container.querySelector('#vd-timer');
-        if (timerSelect) timerSelect.addEventListener('change', e => { _timerMinutes = Number(e.target.value); });
+        _container.querySelectorAll('[data-timer]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                _timerMinutes = Number(btn.dataset.timer);
+                _container.querySelectorAll('[data-timer]').forEach(b => {
+                    const active = b === btn;
+                    b.classList.toggle('active', active);
+                    b.setAttribute('aria-pressed', String(active));
+                });
+            });
+        });
 
         _container.querySelector('[data-action="start"]').addEventListener('click', _startSession);
     }
@@ -1136,8 +1176,10 @@ const VocabularyDriller = (function () {
                 ` : ''}
                 <div class="vspeed-results-actions">
                     <button type="button" class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>
-                    <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>
-                    <button type="button" class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
+                    <div class="gd-results-secondary-links">
+                        <button type="button" class="gd-results-link" data-action="change-settings">Change Settings</button>
+                        <button type="button" class="gd-results-link" data-action="exit-workshop">Back to Workshop</button>
+                    </div>
                 </div>
             </div>
         `;

@@ -163,30 +163,41 @@ const VerbsSpeed = (function () {
     //  PHASE — SETTINGS
     // ================================================================
     function _renderSettings(root) {
-        var options = '';
         var presets = [1, 2, 3, 4, 5];
+        var chips = '';
         for (var i = 0; i < presets.length; i++) {
             var v = presets[i];
-            var label = v === 1 ? '1 minute' : v + ' minutes';
-            var sel = v === _timerMinutes ? ' selected' : '';
-            options += '<option value="' + v + '"' + sel + '>' + label + '</option>';
+            var active = v === _timerMinutes;
+            chips += '<button type="button" class="gd-chip' + (active ? ' active' : '') + '"'
+                + ' data-timer="' + v + '" aria-pressed="' + active + '">' + v + ' min</button>';
         }
 
         root.innerHTML = ''
             + '<div class="vspeed-settings">'
             +   '<div class="vb-setting">'
-            +     '<label for="vspeed-timer">Timer</label>'
-            +     '<select id="vspeed-timer" class="vb-select">' + options + '</select>'
+            +     '<span class="gd-setting-label" id="vspeed-timer-label">Timer</span>'
+            +     '<div class="gd-count-chips" role="group" aria-labelledby="vspeed-timer-label">' + chips + '</div>'
             +   '</div>'
-            +   '<button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>'
+            +   '<button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start">Start Speed Drill</button>'
             + '</div>';
 
-        root.querySelector('#vspeed-timer').addEventListener('change', function (e) {
-            _timerMinutes = parseInt(e.target.value, 10);
-        });
-        root.querySelector('[data-action="start"]').addEventListener('click', function () {
-            _startSession();
-        });
+        var chipBtns = root.querySelectorAll ? root.querySelectorAll('[data-timer]') : [];
+        for (var j = 0; j < chipBtns.length; j++) {
+            chipBtns[j].addEventListener('click', function () {
+                _timerMinutes = parseInt(this.dataset.timer, 10);
+                for (var k = 0; k < chipBtns.length; k++) {
+                    var isAct = chipBtns[k] === this;
+                    chipBtns[k].classList.toggle('active', isAct);
+                    chipBtns[k].setAttribute('aria-pressed', String(isAct));
+                }
+            });
+        }
+        var startBtn = root.querySelector('[data-action="start"]');
+        if (startBtn) {
+            startBtn.addEventListener('click', function () {
+                _startSession();
+            });
+        }
     }
 
     // ================================================================
@@ -529,8 +540,10 @@ const VerbsSpeed = (function () {
                ) : '')
             +   '<div class="vspeed-results-actions">'
             +     '<button type="button" class="vbtn vbtn-primary" data-action="play-again">Practice Again</button>'
-            +     '<button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Change Settings</button>'
-            +     '<button type="button" class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>'
+            +     '<div class="gd-results-secondary-links">'
+            +       '<button type="button" class="gd-results-link" data-action="change-settings">Change Settings</button>'
+            +       '<button type="button" class="gd-results-link" data-action="exit-workshop">Back to Workshop</button>'
+            +     '</div>'
             +   '</div>'
             + '</div>';
 
@@ -565,9 +578,17 @@ const VerbsSpeed = (function () {
             +   '<div class="vspeed-hud">'
             +     '<div class="vspeed-timer-display">' + _formatTime(_timeRemaining) + '</div>'
             +     '<div class="vspeed-score">Score <span class="vspeed-score-value">' + _score + '</span></div>'
+            +     '<button type="button" class="gd-change-skill vspeed-exit-btn" data-action="exit-speed">\u2190 Exit</button>'
             +   '</div>'
             +   '<div class="vspeed-question"></div>'
             + '</div>';
+        var exitBtn = root.querySelector('[data-action="exit-speed"]');
+        if (exitBtn) {
+            exitBtn.addEventListener('click', function () {
+                reset();
+                _renderSettings(root);
+            });
+        }
     }
 
     // ================================================================

@@ -8884,6 +8884,408 @@ body:has(.dkb-game) .content, body:has(.dkb-lobby) .content, body:has(.dkb-done)
   }
 }
 
+/* ============================================
+   VOCABULARY PRACTICE & VERB PRACTICE (Composed Room polish)
+   ============================================ */
+
+#vocabulary-driller-root .gd-settings,
+#vocabulary-driller-root .gd-hud,
+#vocabulary-driller-root .gd-exercise,
+#vocabulary-driller-root .vspeed-results,
+#vocabulary-driller-root .driller-progress-track,
+#vocabulary-driller-root .gd-word-lesson-link {
+  max-width: 640px;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+#vocabulary-driller-root .gd-settings,
+#vocabulary-driller-root .vspeed-results {
+  padding-top: 8px;
+  padding-bottom: 48px;
+  text-align: left;
+}
+
+#vocabulary-driller-root .gd-settings-head,
+#verb-driller-root .vb-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+#vocabulary-driller-root .gd-settings-head .gd-title,
+#verb-driller-root .vb-head .vb-title {
+  margin-bottom: 0;
+}
+
+#vocabulary-driller-root .gd-hint-count {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+#vocabulary-driller-root .vb-mode-switcher,
+#verb-driller-root .vb-mode-switcher {
+  border-bottom: 1px solid var(--border);
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+#vocabulary-driller-root .vb-mode-btn,
+#verb-driller-root .vb-mode-btn {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.05rem;
+  min-height: 44px;
+  padding: 10px 0 11px;
+  margin-bottom: -1px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+#vocabulary-driller-root .vb-mode-btn.active,
+#verb-driller-root .vb-mode-btn.active {
+  color: var(--text);
+  font-weight: 500;
+  border-bottom: 2px solid var(--primary);
+}
+
+#vocabulary-driller-root .gd-setting-label,
+#verb-driller-root .gd-setting-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+#vocabulary-driller-root .gd-count-chips,
+#verb-driller-root .gd-count-chips {
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+#vocabulary-driller-root .gd-chip,
+#verb-driller-root .gd-chip {
+  min-height: 44px;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--muted);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+#vocabulary-driller-root .gd-chip.active,
+#verb-driller-root .gd-chip.active {
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  border-bottom-color: var(--primary);
+}
+
+#vocabulary-driller-root .gd-clean-state {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 28px 0;
+  text-align: left;
+}
+
+#vocabulary-driller-root .gd-word-lesson-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 8px;
+}
+
+#vocabulary-driller-root .gd-change-skill,
+#vocabulary-driller-root .di-info-btn,
+#verb-driller-root .di-info-btn,
+#verb-driller-root .vspeed-exit-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+#vocabulary-driller-root .gd-question,
+#vocabulary-driller-root .gd-input,
+#vocabulary-driller-root .gd-missed-q,
+#vocabulary-driller-root .gd-missed-correct strong {
+  font-family: var(--font-display);
+}
+
+#vocabulary-driller-root .vspeed-results-title,
+#verb-driller-root .vspeed-results-title {
+  font-weight: 400;
+  font-size: 1.7rem;
+  letter-spacing: -0.01em;
+}
+
+#vocabulary-driller-root .vspeed-results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 16px;
+  border-top: 1.5px solid var(--primary);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 600px) {
+  #vocabulary-driller-root .vspeed-results-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+#vocabulary-driller-root .vspeed-stat,
+#verb-driller-root .vspeed-stat {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 8px 4px;
+  align-items: flex-start;
+}
+
+#vocabulary-driller-root .vspeed-stat-value,
+#verb-driller-root .vspeed-stat-value {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.75rem;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+#vocabulary-driller-root .gd-missed-list,
+#verb-driller-root .gd-missed-list {
+  gap: 0;
+  border-top: 1px solid var(--primary);
+}
+
+#vocabulary-driller-root .gd-missed-card,
+#verb-driller-root .gd-missed-card {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 14px 0;
+}
+
+#vocabulary-driller-root .vspeed-results-actions,
+#verb-driller-root .vspeed-results-actions {
+  margin: 24px 0 0;
+  max-width: 360px;
+}
+
+/* Verb Practice (#verb-driller-root) */
+#verb-driller-root .vb {
+  max-width: 640px;
+  margin: 0;
+  padding: 8px 0 48px;
+}
+
+#verb-driller-root .vb-title {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+#verb-driller-root .vb-setting-row {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+#verb-driller-root .vtable-header {
+  text-align: left;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--primary);
+  margin-bottom: 20px;
+}
+
+#verb-driller-root .vtable-verb {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.85rem;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+#verb-driller-root .vtable-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-top: 4px;
+}
+
+#verb-driller-root .vtable-meaning {
+  font-style: italic;
+  color: var(--muted);
+  margin-top: 0;
+}
+
+#verb-driller-root .vtable-tense {
+  display: inline;
+  margin-top: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+#verb-driller-root .vtable-label {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--muted);
+}
+
+#verb-driller-root .vtable-input {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+#verb-driller-root .vtable-correction {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--success);
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+#verb-driller-root .vtable-actions {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+#verb-driller-root .vtable-reveal-link {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+#verb-driller-root .vtable-feedback {
+  text-align: left;
+}
+
+/* Verb Speed mode */
+#verb-driller-root .driller-progress-track,
+#verb-driller-root .vspeed-results {
+  max-width: 640px;
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+
+#verb-driller-root .vspeed-hud {
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+#verb-driller-root .vspeed-timer-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.9rem;
+  color: var(--text);
+}
+
+#verb-driller-root .vspeed-score-value {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+#verb-driller-root .vspeed-question {
+  text-align: left;
+}
+
+#verb-driller-root .vspeed-verb {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2rem;
+  color: var(--text);
+}
+
+#verb-driller-root .vspeed-person {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+#verb-driller-root .vspeed-input-row {
+  margin: 0;
+  max-width: 420px;
+}
+
+#verb-driller-root .vspeed-feedback {
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+#verb-driller-root .vspeed-results-grid {
+  border-top: 1.5px solid var(--primary);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  gap: 8px 16px;
+}
+
+#vocabulary-driller-root .vb-mode-btn:focus-visible,
+#verb-driller-root .vb-mode-btn:focus-visible,
+#vocabulary-driller-root .gd-chip:focus-visible,
+#verb-driller-root .gd-chip:focus-visible,
+#vocabulary-driller-root .gd-word-lesson-link:focus-visible,
+#verb-driller-root .geo-toggle:focus-visible,
+#verb-driller-root .vspeed-exit-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  #vocabulary-driller-root .gd-chip:hover,
+  #verb-driller-root .gd-chip:hover,
+  #vocabulary-driller-root .vb-mode-btn:hover,
+  #verb-driller-root .vb-mode-btn:hover {
+    color: var(--text);
+  }
+}
+
+@media (max-width: 639px) {
+  #vocabulary-driller-root .gd-settings,
+  #vocabulary-driller-root .vspeed-results,
+  #verb-driller-root .vb {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+
+  #vocabulary-driller-root .vspeed-results-grid,
+  #verb-driller-root .vspeed-results-grid {
+    border-top-width: 1px;
+  }
+
+  #vocabulary-driller-root .vb-mode-btn.active,
+  #verb-driller-root .vb-mode-btn.active {
+    border-bottom-width: 1.5px;
+  }
+}
+
+
 
 
 

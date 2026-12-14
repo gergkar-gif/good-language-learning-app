@@ -145,15 +145,17 @@ const VerbsTable = (function () {
         return ''
             + '<div class="vtable-header">'
             +   '<div class="vtable-verb"><span lang="' + langCode + '">' + _escapeHtml(verb.infinitivo.toUpperCase()) + '</span>' + verbAudio + '</div>'
-            +   (meaning ? '<div class="vtable-meaning">' + _escapeHtml(meaning) + '</div>' : '')
-            +   '<div class="vtable-tense">' + _escapeHtml(tenseLabel) + '</div>'
+            +   '<div class="vtable-meta">'
+            +     (meaning ? '<span class="vtable-meaning">' + _escapeHtml(meaning) + '</span>' : '')
+            +     '<span class="vtable-tense">' + _escapeHtml(tenseLabel) + '</span>'
+            +   '</div>'
             + '</div>'
             + '<div class="vtable-body">' + rows + '</div>'
             + (typeof UI !== 'undefined' && UI.diacriticsBarHtml ? UI.diacriticsBarHtml('.vtable-input') : '')
             + '<div class="vtable-actions">'
             +   '<button type="button" class="vbtn vbtn-primary" data-action="check">Check</button>'
-            +   '<button type="button" class="vbtn vbtn-secondary" data-action="reveal">Show Answers</button>'
             +   '<button type="button" class="vbtn vbtn-secondary" data-action="next" disabled>Next Verb</button>'
+            +   '<button type="button" class="gd-results-link vtable-reveal-link" data-action="reveal">Show Answers</button>'
             + '</div>'
             + '<p class="vtable-feedback" aria-live="polite"></p>';
     }

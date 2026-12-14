@@ -152,11 +152,13 @@ const Verbs = (function () {
 
         return ''
             + '<div class="vb">'
-            +   '<h2 class="vb-title">Verb Drills</h2>'
-            +   (typeof DrillInfo !== 'undefined' ? DrillInfo.buttonHtml('verbs') : '')
+            +   '<div class="vb-head">'
+            +     '<h2 class="vb-title">Verb Practice</h2>'
+            +     (typeof DrillInfo !== 'undefined' ? DrillInfo.buttonHtml('verbs') : '')
+            +   '</div>'
 
             // Mode switcher
-            +   '<div class="vb-mode-switcher" role="tablist">'
+            +   '<div class="vb-mode-switcher" role="tablist" aria-label="Verb practice mode">'
             +     '<button type="button" class="vb-mode-btn' + (_state.mode === 'table' ? ' active' : '') + '"'
             +       ' data-action="switch-mode" data-mode="table" role="tab"'
             +       ' aria-selected="' + (_state.mode === 'table') + '">Table</button>'
@@ -203,11 +205,30 @@ const Verbs = (function () {
     function _attachShellEvents(root) {
         if (typeof DrillInfo !== 'undefined') DrillInfo.attach(root);
 
-        // Mode switcher
-        var modeBtns = root.querySelectorAll('[data-action="switch-mode"]');
+        // Mode switcher (click + arrow-key tablist navigation)
+        var modeBtns = Array.prototype.slice.call(root.querySelectorAll('[data-action="switch-mode"]'));
         for (var i = 0; i < modeBtns.length; i++) {
             modeBtns[i].addEventListener('click', function () {
                 Verbs.switchMode(this.dataset.mode);
+            });
+        }
+        var modeList = root.querySelector('.vb-mode-switcher');
+        if (modeList && modeBtns.length) {
+            modeList.addEventListener('keydown', function (e) {
+                var idx = modeBtns.indexOf(e.target);
+                if (idx < 0) return;
+                var nextIdx = -1;
+                if (e.key === 'ArrowRight') nextIdx = (idx + 1) % modeBtns.length;
+                else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + modeBtns.length) % modeBtns.length;
+                else if (e.key === 'Home') nextIdx = 0;
+                else if (e.key === 'End') nextIdx = modeBtns.length - 1;
+                if (nextIdx >= 0 && modeBtns[nextIdx]) {
+                    e.preventDefault();
+                    var nextMode = modeBtns[nextIdx].dataset.mode;
+                    Verbs.switchMode(nextMode);
+                    var focused = root.querySelector('[data-action="switch-mode"][data-mode="' + nextMode + '"]');
+                    if (focused && focused.focus) focused.focus();
+                }
             });
         }
 
