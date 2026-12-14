@@ -68,6 +68,15 @@ const TranslationRunner = (function () {
                     return;
                 }
             }
+            const tag = (document.activeElement && document.activeElement.tagName) || '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+            if (e.key === '1' || e.key === 'y' || e.key === 'Y') {
+                const gotBtn = _container.querySelector('[data-action="got-it"]');
+                if (gotBtn && !gotBtn.disabled) { e.preventDefault(); gotBtn.click(); }
+            } else if (e.key === '2' || e.key === 'n' || e.key === 'N') {
+                const notBtn = _container.querySelector('[data-action="not-quite"]');
+                if (notBtn && !notBtn.disabled) { e.preventDefault(); notBtn.click(); }
+            }
         });
     }
 
@@ -115,6 +124,7 @@ const TranslationRunner = (function () {
             _setFeedback(false, `✗ Marked for review — compare your attempt with the model: "${exercise.model}".`);
             _resolve(false, { question: exercise.prompt, correct: exercise.model, user: input ? input.value : '' });
         });
+        try { gotBtn.focus(); } catch (e) {}
     }
 
     /**

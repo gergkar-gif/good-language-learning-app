@@ -268,79 +268,97 @@ const TranslationDriller = (function () {
         // silently filtering to nothing.
         if (_topic !== 'all' && !topics.some(([name]) => name === _topic)) _topic = 'all';
 
+        const langName = (typeof Lang !== 'undefined' && Lang.name) ? Lang.name() : 'Target';
+        const directionChoices = [
+            { val: DIRECTION.ALTERNATE, label: 'Alternating' },
+            { val: DIRECTION.EN_ES, label: `EN → ${langName}` },
+            { val: DIRECTION.ES_EN, label: `${langName} → EN` },
+            { val: DIRECTION.MIXED, label: 'Mixed' }
+        ];
+        const topicSummary = _topic === 'all' ? 'All topics' : _topic;
+
         _container.innerHTML = `
-            <div class="gd-settings">
-                <h2 class="gd-title">Translation Driller</h2>
-                ${DrillInfo.buttonHtml('translation')}
-
-                <div class="vb-mode-switcher" role="tablist" aria-label="Practice mode">
-                    <button type="button" class="vb-mode-btn${_mode === MODE.COUNT ? ' active' : ''}"
-                        data-mode="${MODE.COUNT}" role="tab" aria-selected="${_mode === MODE.COUNT}">By Count</button>
-                    <button type="button" class="vb-mode-btn${_mode === MODE.TIMED ? ' active' : ''}"
-                        data-mode="${MODE.TIMED}" role="tab" aria-selected="${_mode === MODE.TIMED}">Timed</button>
+            <div class="gd-settings td-settings">
+                <div class="sp-setup-head">
+                    <h2 class="sp-setup-title">Sentence Translation</h2>
+                    ${typeof DrillInfo !== 'undefined' ? DrillInfo.buttonHtml('translation') : ''}
+                    <p class="sp-setup-sub">Translate curriculum sentences both ways and compare against a natural model.</p>
                 </div>
 
-                <div class="gd-setting">
-                    <label for="td-direction">Direction</label>
-                    <select id="td-direction" class="vb-select">
-                        <option value="${DIRECTION.ALTERNATE}">Alternating (English ↔ ${Lang.name()})</option>
-                        <option value="${DIRECTION.EN_ES}">English → ${Lang.name()}</option>
-                        <option value="${DIRECTION.ES_EN}">${Lang.name()} → English</option>
-                        <option value="${DIRECTION.MIXED}">Mixed (Random)</option>
-                    </select>
+                <div class="wk-config-group">
+                    <label class="wk-config-label">Mode</label>
+                    <div class="wk-pill-row" role="group" aria-label="Practice mode">
+                        <button type="button" class="wk-pill${_mode === MODE.COUNT ? ' active' : ''}" data-mode="${MODE.COUNT}" aria-pressed="${_mode === MODE.COUNT}">By Count</button>
+                        <button type="button" class="wk-pill${_mode === MODE.TIMED ? ' active' : ''}" data-mode="${MODE.TIMED}" aria-pressed="${_mode === MODE.TIMED}">Timed</button>
+                    </div>
                 </div>
 
-                <div class="gd-setting">
-                    <label for="td-level">Level</label>
-                    <select id="td-level" class="vb-select">
-                        <option value="all">All levels (${_pairs.length} sentences)</option>
-                        ${levelCounts.map(e => `
-                            <option value="${e.level}">${e.level} (${e.count} sentences)</option>
+                <div class="wk-config-group">
+                    <label class="wk-config-label">Direction</label>
+                    <div class="wk-pill-row" role="group" aria-label="Translation direction">
+                        ${directionChoices.map(d => `
+                            <button type="button" class="wk-pill${_direction === d.val ? ' active' : ''}" data-direction="${d.val}" aria-pressed="${_direction === d.val}">${_esc(d.label)}</button>
                         `).join('')}
-                    </select>
+                    </div>
+                </div>
+
+                <div class="wk-config-group">
+                    <label class="wk-config-label">Level</label>
+                    <div class="wk-pill-row" role="group" aria-label="Difficulty level">
+                        <button type="button" class="wk-pill${_level === 'all' ? ' active' : ''}" data-level="all" aria-pressed="${_level === 'all'}">All</button>
+                        ${levelCounts.map(e => `
+                            <button type="button" class="wk-pill${_level === e.level ? ' active' : ''}" data-level="${_esc(e.level)}" aria-pressed="${_level === e.level}">${_esc(e.level)}</button>
+                        `).join('')}
+                    </div>
                 </div>
 
                 ${secondTrack ? `
-                    <div class="gd-setting">
-                        <label>Track</label>
-                        <div class="vb-mode-switcher" role="tablist" aria-label="Course track">
-                            <button type="button" class="vb-mode-btn${_track === TRACK.CORE ? ' active' : ''}"
-                                data-track="${TRACK.CORE}" role="tab" aria-selected="${_track === TRACK.CORE}">Core</button>
-                            <button type="button" class="vb-mode-btn${_track === secondTrack ? ' active' : ''}"
-                                data-track="${secondTrack}" role="tab" aria-selected="${_track === secondTrack}">${_esc(_trackLabel(secondTrack))}</button>
+                    <div class="wk-config-group">
+                        <label class="wk-config-label">Track</label>
+                        <div class="wk-pill-row" role="group" aria-label="Course track">
+                            <button type="button" class="wk-pill${_track === TRACK.CORE ? ' active' : ''}" data-track="${TRACK.CORE}" aria-pressed="${_track === TRACK.CORE}">Core</button>
+                            <button type="button" class="wk-pill${_track === secondTrack ? ' active' : ''}" data-track="${_esc(secondTrack)}" aria-pressed="${_track === secondTrack}">${_esc(_trackLabel(secondTrack))}</button>
                         </div>
                     </div>
                 ` : ''}
 
-                <div class="gd-setting">
-                    <label for="td-topic">Topic</label>
-                    <select id="td-topic" class="vb-select">
-                        <option value="all">All topics</option>
-                        ${topics.map(([name, count]) => `
-                            <option value="${_esc(name)}">${_esc(name)} (${count})</option>
-                        `).join('')}
-                    </select>
-                </div>
-
                 ${_mode === MODE.COUNT ? `
-                    <div class="gd-setting">
-                        <label for="td-count">Number of sentences</label>
-                        <select id="td-count" class="vb-select">
+                    <div class="wk-config-group">
+                        <label class="wk-config-label">Sentences</label>
+                        <div class="wk-pill-row" role="group" aria-label="Number of sentences">
                             ${COUNT_OPTIONS.map(n => `
-                                <option value="${n}"${n === _questionCount ? ' selected' : ''}>${n} sentences</option>
+                                <button type="button" class="wk-pill${n === _questionCount ? ' active' : ''}" data-count="${n}" aria-pressed="${n === _questionCount}">${n}</button>
                             `).join('')}
-                        </select>
+                        </div>
                     </div>
                 ` : `
-                    <div class="gd-setting">
-                        <label for="td-timer">Timer</label>
-                        <select id="td-timer" class="vb-select">
+                    <div class="wk-config-group">
+                        <label class="wk-config-label">Timer</label>
+                        <div class="wk-pill-row" role="group" aria-label="Timer duration">
                             ${TIMER_PRESETS.map(v => `
-                                <option value="${v}"${v === _timerMinutes ? ' selected' : ''}>${v === 1 ? '1 minute' : v + ' minutes'}</option>
+                                <button type="button" class="wk-pill${v === _timerMinutes ? ' active' : ''}" data-timer="${v}" aria-pressed="${v === _timerMinutes}">${v} min</button>
                             `).join('')}
-                        </select>
+                        </div>
                     </div>
                 `}
+
+                <details class="sp-options-disclosure"${_topic !== 'all' ? ' open' : ''}>
+                    <summary class="sp-options-summary">
+                        <span>More options</span>
+                        <span class="sp-options-summary-meta">${_esc(topicSummary)}</span>
+                    </summary>
+                    <div class="sp-options-body">
+                        <div class="gd-setting">
+                            <label for="td-topic">Topic</label>
+                            <select id="td-topic" class="vb-select">
+                                <option value="all">All topics</option>
+                                ${topics.map(([name, count]) => `
+                                    <option value="${_esc(name)}">${_esc(name)} (${count})</option>
+                                `).join('')}
+                            </select>
+                        </div>
+                    </div>
+                </details>
 
                 <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start">Start</button>
             </div>
@@ -352,33 +370,59 @@ const TranslationDriller = (function () {
             btn.addEventListener('click', () => { _mode = btn.dataset.mode; _renderSettings(); });
         });
 
-        const directionSelect = _container.querySelector('#td-direction');
-        directionSelect.value = _direction;
-        directionSelect.addEventListener('change', e => { _direction = e.target.value; });
+        _container.querySelectorAll('[data-direction]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                _direction = btn.dataset.direction;
+                _container.querySelectorAll('[data-direction]').forEach(b => {
+                    const active = b.dataset.direction === _direction;
+                    b.classList.toggle('active', active);
+                    b.setAttribute('aria-pressed', String(active));
+                });
+            });
+        });
 
-        const levelSelect = _container.querySelector('#td-level');
-        levelSelect.value = _level;
-        // Full re-render, not just updating _level, since the topic list
-        // below is scoped to whichever level is selected, and the Track tab
-        // itself only appears for a level that actually has a second track
-        // — picking a new level needs to refresh both.
-        levelSelect.addEventListener('change', e => { _level = e.target.value; _renderSettings(); });
+        _container.querySelectorAll('[data-level]').forEach(btn => {
+            // Full re-render, since the topic list below is scoped to whichever
+            // level is selected, and the Track row only appears when a level has
+            // a second track — picking a new level needs to refresh both.
+            btn.addEventListener('click', () => { _level = btn.dataset.level; _renderSettings(); });
+        });
 
         _container.querySelectorAll('[data-track]').forEach(btn => {
-            // Full re-render, same reason as the level select above: the
-            // topic list is scoped to the current track too.
             btn.addEventListener('click', () => { _track = btn.dataset.track; _renderSettings(); });
         });
 
+        _container.querySelectorAll('[data-count]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                _questionCount = Number(btn.dataset.count);
+                _container.querySelectorAll('[data-count]').forEach(b => {
+                    const active = Number(b.dataset.count) === _questionCount;
+                    b.classList.toggle('active', active);
+                    b.setAttribute('aria-pressed', String(active));
+                });
+            });
+        });
+
+        _container.querySelectorAll('[data-timer]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                _timerMinutes = Number(btn.dataset.timer);
+                _container.querySelectorAll('[data-timer]').forEach(b => {
+                    const active = Number(b.dataset.timer) === _timerMinutes;
+                    b.classList.toggle('active', active);
+                    b.setAttribute('aria-pressed', String(active));
+                });
+            });
+        });
+
         const topicSelect = _container.querySelector('#td-topic');
-        topicSelect.value = _topic;
-        topicSelect.addEventListener('change', e => { _topic = e.target.value; });
-
-        const countSelect = _container.querySelector('#td-count');
-        if (countSelect) countSelect.addEventListener('change', e => { _questionCount = Number(e.target.value); });
-
-        const timerSelect = _container.querySelector('#td-timer');
-        if (timerSelect) timerSelect.addEventListener('change', e => { _timerMinutes = Number(e.target.value); });
+        const summaryMeta = _container.querySelector('.sp-options-summary-meta');
+        if (topicSelect) {
+            topicSelect.value = _topic;
+            topicSelect.addEventListener('change', e => {
+                _topic = e.target.value;
+                if (summaryMeta) summaryMeta.textContent = _topic === 'all' ? 'All topics' : _topic;
+            });
+        }
 
         _container.querySelector('[data-action="start"]').addEventListener('click', _startSession);
     }

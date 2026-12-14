@@ -7912,5 +7912,291 @@ body:has(.dkb-game) .content, body:has(.dkb-lobby) .content, body:has(.dkb-done)
   }
 }
 
+/* ---- Writing Practice & Sentence Translation (Composed Room Polish) ---- */
+#wr-studio-body .sp-driller-wrap {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.sp-studio-tab[data-confirm-leave] {
+  color: var(--danger);
+}
+
+@keyframes spSpin {
+  to { transform: rotate(360deg); }
+}
+
+.sp-spinner {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 16px;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spSpin 0.8s linear infinite;
+}
+
+.sp-editor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.sp-counter-box {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.sp-offline-notice {
+  margin: 12px 0;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* Paper Rule & No Side Bars on legacy Writing/Translation containers */
+.wr-coach-card,
+.wr-prompt-cues,
+.wr-transcript-preview,
+.wr-exchange-banner,
+.wr-objective-card,
+.wr-verified-badge,
+.wr-turn-note,
+.sp-briefing-goal,
+.gd-missed-card,
+.wr-exchange-input-container {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.wr-exchange-banner,
+.wr-objective-card,
+.wr-verified-badge {
+  border-bottom: 1px solid var(--border);
+}
+
+.wr-exchange-input-container {
+  padding-top: 12px;
+}
+
+.wr-turn-note {
+  margin-top: 8px;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--border-light);
+  color: var(--muted);
+}
+
+/* One Meaning Rule — replace decorative vermilion with ink navy / ochre / brick */
+.sp-chat-bubble.partner,
+.sp-chat-bubble.partner.current {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.wr-unverified-heading {
+  color: var(--ochre-text, #855A08);
+}
+[data-theme="dark"] .wr-unverified-heading {
+  color: var(--ochre, #E3A72F);
+}
+
+.wr-objective-label,
+.sp-priorities h4 {
+  color: var(--muted);
+}
+
+.sp-prod-score-badge.needs-work {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.sp-error-card.sp-severity-minor,
+.sp-error-card.sp-severity-moderate,
+.sp-error-card.sp-severity-major {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding: 12px 0;
+}
+
+.sp-severity-tag.sp-severity-minor {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.sp-severity-tag.sp-severity-moderate {
+  background: transparent;
+  color: var(--ochre-text, #855A08);
+  border: 1px solid var(--ochre, #E3A72F);
+}
+[data-theme="dark"] .sp-severity-tag.sp-severity-moderate {
+  color: var(--ochre, #E3A72F);
+}
+
+.sp-severity-tag.sp-severity-major {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+/* Serif-for-Content & Learner Text Feedback (DESIGN.md:164, 267, 293) */
+.sp-writing-textarea,
+.wr-exchange-textarea,
+.td-input,
+.td-source,
+.td-model,
+.wr-transcript-body {
+  font-family: var(--font-display);
+}
+
+.wr-exchange-textarea:focus {
+  border-color: var(--primary);
+}
+
+.sp-error-quote {
+  font-family: var(--font-display);
+  color: var(--danger);
+  text-decoration: line-through;
+  text-decoration-color: var(--danger);
+  margin: 6px 0 4px;
+}
+
+.sp-error-correction {
+  font-family: var(--font-display);
+  color: var(--success);
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.wr-submitted-text {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+  margin: 16px 0;
+}
+
+.wr-submitted-summary {
+  cursor: pointer;
+  font: 500 14px/1.3 var(--font-ui);
+  color: var(--text);
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.wr-transcript-body {
+  margin: 8px 0 0;
+  line-height: 1.6;
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+.wr-minwords-warn {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--ochre-text, #855A08);
+}
+[data-theme="dark"] .wr-minwords-warn {
+  color: var(--ochre, #E3A72F);
+}
+
+.td-settings .sp-setup-head {
+  margin-bottom: 18px;
+}
+
+/* Mouse-only hover on clickable studio cards (DESIGN.md:188) */
+@media (hover: hover) {
+  #wr-studio-body .wk-card.sp-card-clickable:hover,
+  #wr-studio-body .wr-exchange-card:hover {
+    border-color: var(--primary);
+  }
+}
+
+/* Restore 2px vermilion :focus-visible ring everywhere (DESIGN.md:296) */
+.sp-writing-textarea:focus-visible,
+.wr-exchange-textarea:focus-visible,
+.td-input:focus-visible,
+.wk-pill:focus-visible,
+.wr-diacritic-btn:focus-visible,
+.wr-submitted-summary:focus-visible,
+.sp-options-summary:focus-visible,
+.sp-studio-tab:focus-visible,
+.sp-card-clickable:focus-visible,
+.wr-exchange-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 44px minimum touch targets & Phone-Weight step-downs (DESIGN.md:180) */
+.wk-pill {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 8px;
+}
+
+.wr-diacritic-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+@media (max-width: 639px) {
+  .sp-studio-tab {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  #wr-studio-body .sp-btn-link,
+  #wr-studio-body .di-info-btn,
+  #wr-studio-body .gd-change-skill,
+  #wr-studio-body .sp-back-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .wr-exchange-banner-title,
+  .wr-objective-text,
+  .sp-score-num,
+  .sp-prod-score-num {
+    font-weight: 500;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wr-diacritic-btn:active {
+    transform: none;
+  }
+}
+
+
 
 
