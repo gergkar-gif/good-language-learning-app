@@ -106,13 +106,25 @@ def _norm(text):
     return " ".join(re.sub(r"[^\w\s]", " ", text).split())
 
 
-def add_term_synonyms(lang, title, keywords):
-    haystack = " " + _norm(title + " " + keywords)
+def add_term_synonyms(lang, title, keywords, extra_text=""):
+    haystack = " " + _norm(title + " " + keywords + " " + extra_text)
     extra = []
     for group in GRAMMAR_TERM_SYNONYMS.get(lang.split("-")[0], []):
         if any(" " + _norm(t) in haystack for t in group):
-            extra += [t for t in group if " " + _norm(t) not in haystack]
+            extra += [t for t in group if " " + _norm(t) not in (" " + _norm(title + " " + keywords))]
     return " · ".join([keywords] + extra if keywords else extra)
+
+
+def topic_extra_text(grammar):
+    parts = []
+    for section in grammar.get("sections", []):
+        if isinstance(section.get("content"), str):
+            parts.append(section["content"])
+        if section.get("type") == "table":
+            for row in section.get("rows", []):
+                if isinstance(row, list):
+                    parts.extend(str(c) for c in row)
+    return " ".join(parts)
 
 
 def topic_keywords(grammar):
@@ -165,11 +177,13 @@ def build_index(lang, curriculum):
                     gf = Path(f"content/{lang}") / section["ref"]
                     title = section.get("title", "Grammar")
                     keywords = ""
+                    extra_text = ""
                     if gf.is_file():
                         try:
                             grammar = json.loads(gf.read_text(encoding="utf-8"))
                             title = grammar.get("title") or title
                             keywords = topic_keywords(grammar)
+                            extra_text = topic_extra_text(grammar)
                         except (json.JSONDecodeError, OSError):
                             stats["grammar_missing"] += 1
                     else:
@@ -180,7 +194,7 @@ def build_index(lang, curriculum):
                         "unitId": unit["id"],
                         "unitTitle": unit.get("title", ""),
                         "title": title,
-                        "keywords": add_term_synonyms(lang, title, keywords)
+                        "keywords": add_term_synonyms(lang, title, keywords, extra_text)
                     })
 
     return index, stats

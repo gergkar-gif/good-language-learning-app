@@ -690,11 +690,14 @@ function renderLessonResumePrompt(saved) {
     });
 }
 
+let _lessonCompletedThisRun = false;
+
 // Pure state reset — no DOM/tab navigation — so it's safe to call from
 // anywhere a lesson is being abandoned, including from showTab() when the
 // learner leaves via the main nav instead of the lesson's own close button.
 // closeLesson() below calls this too, then handles the navigation part.
 function teardownLesson() {
+    _lessonCompletedThisRun = false;
     if (typeof Guide !== 'undefined') Guide.clearNote();
     document.body.classList.remove('in-lesson');
     currentLesson = null;
@@ -730,6 +733,7 @@ function teardownLesson() {
 }
 
 function closeLesson(options) {
+    const completedThisRun = _lessonCompletedThisRun;
     teardownLesson();
     document.getElementById('lesson-screen').classList.add('hidden');
 
@@ -743,6 +747,10 @@ function closeLesson(options) {
     // the way in: a lesson just finished is the moment its level list and
     // Home are both out of date.
     showTab(lessonReturnTab, document.querySelector('.nav button[data-tab="' + lessonReturnTab + '"]'));
+
+    if (completedThisRun && typeof Sync !== 'undefined' && typeof Sync.maybeShowFirstVisitPrompt === 'function') {
+        Sync.maybeShowFirstVisitPrompt();
+    }
 }
 
 // ============================================
@@ -1339,10 +1347,18 @@ const stepRenderers = {
     table(step) {
         const PRONOUN_PART = '(yo|tú|tu|usted|ud\\.?|él|el|ella|nosotros|nosotras|nosotros/as|vosotros|vosotras|vosotros/as|ustedes|uds\\.?|ellos|ellas|én|te|ő|ön|mi|ti|ők|önök|a\\s+mí|a\\s+ti|a\\s+él|a\\s+ella|a\\s+usted)';
         const PRONOUN_RE = new RegExp(`^${PRONOUN_PART}(\\s*[/,]\\s*${PRONOUN_PART})*$`, 'i');
+        const EN_LABEL_RE = /\b(the|to|i|you|he|she|we|they|my|your|what|where|when|is|are|please|thank|good|hello|how|do|have|rest|drink|want|subject|subjects|infinitive|subjunctive|indicative|location|existence|singular|plural|formal|informal|masculine|feminine|affirmative|negative|adjective|adjectives|example|meaning|pattern|rule|past|present|future|trigger|wish|emotion|doubt|comparison|contrast)\b/i;
+        const TARGET_CHAR_RE = /[áéíóúüñ¿¡őű]/i;
         const audioMap = step.audioMap || {};
-        const cellAudio = text => step.audioOnly
-            ? (audioMap[text] && typeof Speech !== 'undefined' ? Speech.audioButton(audioMap[text], text) : '')
-            : sayOrPlay(text, audioMap[text]);
+        // Strip trailing parenthetical English glosses (e.g. "Necesito descansar. (I need to rest.)") before TTS.
+        const speakText = text => text.replace(/\s*\([^)]*\)\s*$/, '').trim() || text;
+        const cellAudio = text => {
+            if (!text) return '';
+            if (step.audioOnly) {
+                return (audioMap[text] && typeof Speech !== 'undefined') ? Speech.audioButton(audioMap[text], text) : '';
+            }
+            return sayOrPlay(speakText(text), audioMap[text]);
+        };
         return `
             <table class="lsn-table">
                 ${(step.rows || []).map(row => {
@@ -1350,18 +1366,31 @@ const stepRenderers = {
                     const col1 = row[1] || '';
                     const cleanCol0 = col0.replace(/[*_()]/g, '').trim();
                     const isConjugation = step.bothAudible || PRONOUN_RE.test(cleanCol0);
-                    // If a table row was authored in [English, Target] order rather than standard [Target, English],
-                    // swap on render so the target language is primary, bold, and voiced, never the English gloss.
-                    const col0IsEnglish = !isConjugation && /^[a-z\s.,'?!-]*$/i.test(col0) && /\b(the|to|i|you|he|she|we|they|my|your|what|where|when|is|are|please|thank|good|hello|how|do|have|rest|drink|want)\b/i.test(col0);
-                    const primaryText = col0IsEnglish ? col1 : col0;
-                    const secondaryText = col0IsEnglish ? col0 : col1;
-                    const primaryAudio = cellAudio(primaryText);
-                    const secondaryAudio = (isConjugation && !col0IsEnglish) ? cellAudio(secondaryText) : '';
+                    const col1NoParens = col1.replace(/\([^)]*\)/g, '');
+                    const col1LooksEnglish = EN_LABEL_RE.test(col1NoParens) && !TARGET_CHAR_RE.test(col1NoParens);
+                    const col0IsLabel = !isConjugation && !TARGET_CHAR_RE.test(col0) && !col1LooksEnglish
+                        && (EN_LABEL_RE.test(col0) || /^\d+$/.test(col0.trim()) || TARGET_CHAR_RE.test(col1));
+
+                    let audio0 = '', audio1 = '';
+                    if (step.audioCol === 'none') {
+                        // Explicit opt-out
+                    } else if (step.audioCol === 1) {
+                        audio1 = cellAudio(col1);
+                    } else if (step.audioCol === 0) {
+                        audio0 = cellAudio(col0);
+                    } else if (step.audioCol === 'both' || isConjugation) {
+                        audio0 = cellAudio(col0);
+                        audio1 = cellAudio(col1);
+                    } else if (col0IsLabel) {
+                        audio1 = cellAudio(col1);
+                    } else {
+                        audio0 = cellAudio(col0);
+                    }
 
                     return `
                     <tr>
-                        <td><strong>${esc(primaryText)}</strong>${primaryAudio}</td>
-                        <td>${esc(secondaryText)}${secondaryAudio}</td>
+                        <td><strong>${esc(col0)}</strong>${audio0}</td>
+                        <td>${esc(col1)}${audio1}</td>
                     </tr>
                 `;
                 }).join('')}
@@ -2462,6 +2491,7 @@ async function finishLesson() {
             : null;
         try {
             if (typeof markLessonComplete === 'function') firstTime = markLessonComplete(lessonId, firstTryAcc);
+            _lessonCompletedThisRun = true;
         } catch (error) {
             console.error('Marking lesson complete failed:', error);
         }
