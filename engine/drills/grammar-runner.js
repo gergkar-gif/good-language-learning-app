@@ -194,7 +194,7 @@ const GrammarRunner = (function () {
             ${multiHint}
             <div class="gd-options">
                 ${pick.options.map((option, i) => `
-                    <button type="button" class="gd-option" data-index="${i}"${optLangAttr}><span class="lsn-key-hint">${i + 1}</span>${_escapeHtml(option)}</button>
+                    <button type="button" class="gd-option" data-index="${i}" aria-pressed="false"${optLangAttr}><span class="lsn-key-hint">${i + 1}</span>${_escapeHtml(option)}</button>
                 `).join('')}
             </div>
             ${_feedbackHtml()}
@@ -207,8 +207,12 @@ const GrammarRunner = (function () {
         _container.querySelectorAll('.gd-option').forEach(btn => {
             btn.addEventListener('click', () => {
                 if (_solved) return;
-                _container.querySelectorAll('.gd-option').forEach(b => b.classList.remove('selected'));
+                _container.querySelectorAll('.gd-option').forEach(b => {
+                    b.classList.remove('selected');
+                    b.setAttribute('aria-pressed', 'false');
+                });
                 btn.classList.add('selected');
+                btn.setAttribute('aria-pressed', 'true');
                 picked = Number(btn.dataset.index);
                 if (checkBtn) checkBtn.disabled = false;
             });
@@ -247,7 +251,7 @@ const GrammarRunner = (function () {
             <p class="gd-question">Choose the missing line:${isMulti ? ' <span class="gd-multi-hint">(more than one answer is acceptable — pick any)</span>' : ''}</p>
             <div class="gd-options">
                 ${pick.options.map((option, i) => `
-                    <button type="button" class="gd-option" data-index="${i}"><span class="lsn-key-hint">${i + 1}</span>${_escapeHtml(option)}</button>
+                    <button type="button" class="gd-option" data-index="${i}" aria-pressed="false"><span class="lsn-key-hint">${i + 1}</span>${_escapeHtml(option)}</button>
                 `).join('')}
             </div>
             ${_feedbackHtml()}
@@ -260,8 +264,12 @@ const GrammarRunner = (function () {
         _container.querySelectorAll('.gd-option').forEach(btn => {
             btn.addEventListener('click', () => {
                 if (_solved) return;
-                _container.querySelectorAll('.gd-option').forEach(b => b.classList.remove('selected'));
+                _container.querySelectorAll('.gd-option').forEach(b => {
+                    b.classList.remove('selected');
+                    b.setAttribute('aria-pressed', 'false');
+                });
                 btn.classList.add('selected');
+                btn.setAttribute('aria-pressed', 'true');
                 picked = Number(btn.dataset.index);
                 if (checkBtn) checkBtn.disabled = false;
             });

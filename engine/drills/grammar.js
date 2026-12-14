@@ -54,6 +54,7 @@ const GrammarDriller = (function () {
 
     // Active modal cleanup
     let _activeRuleModal = null;
+    let _ruleModalGen = 0;
 
     // ---- Helpers ----
     function _escapeHtml(text) {
@@ -686,6 +687,8 @@ const GrammarDriller = (function () {
 
     async function _openRuleModal(skillId) {
         _closeRuleModal();
+        const gen = ++_ruleModalGen;
+        const opener = (typeof document !== 'undefined' && document.activeElement) ? document.activeElement : null;
 
         const info = _skillInfo(skillId);
         if (!info.taught_in) return;
@@ -701,6 +704,7 @@ const GrammarDriller = (function () {
             fetchFailed = true;
             ruleData = null;
         }
+        if (gen !== _ruleModalGen) return;
 
         const overlay = document.createElement('div');
         overlay.className = 'wp-overlay gd-rule-overlay';
@@ -732,39 +736,51 @@ const GrammarDriller = (function () {
         overlay.innerHTML = `
             <div class="gd-rule-modal">
                 <div class="gd-rule-header">
-                    <div>
-                        <span class="hm-eyebrow gd-rule-eyebrow">${_escapeHtml(info.level)} Grammar Reference</span>
+                    <div class="gd-rule-header-text">
                         <h3 id="gd-rule-title">${_escapeHtml((ruleData && ruleData.title) || info.title)}</h3>
+                        <p class="gd-rule-meta">Level ${_escapeHtml(info.level)} · Grammar Reference</p>
                     </div>
-                    <button type="button" class="wp-close" data-close-rule="1" aria-label="Close">&times;</button>
+                    <button type="button" class="wp-close" data-close-rule="1" aria-label="Close grammar reference">&times;</button>
                 </div>
                 <div class="gd-rule-body">
                     ${bodyHtml}
                 </div>
                 <div class="gd-rule-footer">
-                    <button type="button" class="vbtn vbtn-primary" data-close-rule="1">Back to Practice</button>
+                    <button type="button" class="gd-results-link" data-close-rule="1">Close</button>
                 </div>
             </div>
         `;
 
         const closeModal = () => _closeRuleModal();
-        overlay.querySelectorAll('[data-close-rule]').forEach(btn => btn.addEventListener('click', closeModal));
-        overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+        overlay.addEventListener('click', e => {
+            if (e.target === overlay || (e.target && e.target.closest && e.target.closest('[data-close-rule]'))) {
+                closeModal();
+            }
+        });
 
         const onKeyDown = e => { if (e.key === 'Escape') closeModal(); };
         document.addEventListener('keydown', onKeyDown);
 
-        _activeRuleModal = { overlay, onKeyDown };
+        _activeRuleModal = { overlay, onKeyDown, opener };
         document.body.appendChild(overlay);
+        const closeBtn = overlay.querySelector && overlay.querySelector('.wp-close');
+        if (closeBtn && typeof closeBtn.focus === 'function') {
+            try { closeBtn.focus(); } catch (e) {}
+        }
     }
 
     function _closeRuleModal() {
+        _ruleModalGen++;
         if (_activeRuleModal) {
-            document.removeEventListener('keydown', _activeRuleModal.onKeyDown);
-            if (_activeRuleModal.overlay) {
-                _activeRuleModal.overlay.remove();
+            const { overlay, onKeyDown, opener } = _activeRuleModal;
+            document.removeEventListener('keydown', onKeyDown);
+            if (overlay) {
+                overlay.remove();
             }
             _activeRuleModal = null;
+            if (opener && typeof opener.focus === 'function' && (!document.body || !document.body.contains || document.body.contains(opener))) {
+                try { opener.focus(); } catch (e) {}
+            }
         }
     }
 
@@ -804,21 +820,21 @@ const GrammarDriller = (function () {
 
         // Render Tab Switcher
         const switcherHtml = `
-            <div class="gd-tab-switcher" role="tablist">
-                <button type="button" class="gd-tab-btn${_activeTab === TAB.WEAK ? ' active' : ''}"
-                    data-tab="${TAB.WEAK}" role="tab" aria-selected="${_activeTab === TAB.WEAK}">Fix weak areas</button>
-                <button type="button" class="gd-tab-btn${_activeTab === TAB.SKILL ? ' active' : ''}"
-                    data-tab="${TAB.SKILL}" role="tab" aria-selected="${_activeTab === TAB.SKILL}">Practise a skill</button>
+            <div class="gd-tab-switcher" role="tablist" aria-label="Grammar practice modes">
+                <button type="button" id="gd-tab-weak" class="gd-tab-btn${_activeTab === TAB.WEAK ? ' active' : ''}"
+                    data-tab="${TAB.WEAK}" role="tab" aria-selected="${_activeTab === TAB.WEAK}" aria-controls="gd-tab-panel">Fix weak areas</button>
+                <button type="button" id="gd-tab-skill" class="gd-tab-btn${_activeTab === TAB.SKILL ? ' active' : ''}"
+                    data-tab="${TAB.SKILL}" role="tab" aria-selected="${_activeTab === TAB.SKILL}" aria-controls="gd-tab-panel">Practise a skill</button>
             </div>
         `;
 
         // Render Question Count selector chips
         const countSelectorHtml = `
             <div class="gd-setting">
-                <label>Number of questions</label>
-                <div class="gd-count-chips">
+                <span class="gd-setting-label" id="gd-count-label">Number of questions</span>
+                <div class="gd-count-chips" role="group" aria-labelledby="gd-count-label">
                     ${COUNT_OPTIONS.map(n => `
-                        <button type="button" class="gd-chip${n === _questionCount ? ' active' : ''}" data-count="${n}">${n}</button>
+                        <button type="button" class="gd-chip${n === _questionCount ? ' active' : ''}" data-count="${n}" aria-pressed="${n === _questionCount}">${n}</button>
                     `).join('')}
                 </div>
             </div>
@@ -885,14 +901,6 @@ const GrammarDriller = (function () {
             // Tab 2: Practise a skill
             const selectedInfo = catalogue.all.find(s => s.id === _selectedSkill) || catalogue.all[0];
 
-            // Filter skills by search query
-            const q = _searchQuery.toLowerCase().trim();
-            const filterFn = s => !q || s.title.toLowerCase().includes(q) || s.family.toLowerCase().includes(q) || s.level.toLowerCase().includes(q);
-
-            const filteredTaught = catalogue.taught.filter(filterFn);
-            const filteredUntaught = catalogue.untaught.filter(filterFn);
-
-            // Group taught skills by level
             const renderSkillGroup = (skills) => {
                 const byLevel = {};
                 skills.forEach(s => {
@@ -907,7 +915,7 @@ const GrammarDriller = (function () {
                         <div class="gd-level-header">Level ${lvl}</div>
                         ${group.map(s => `
                             <button type="button" class="gd-skill-row${s.id === _selectedSkill ? ' is-selected' : ''}"
-                                data-skill-id="${s.id}">
+                                data-skill-id="${s.id}" aria-pressed="${s.id === _selectedSkill}">
                                 <div class="gd-skill-row-main">
                                     <span class="gd-skill-row-title">${_escapeHtml(s.title)}</span>
                                     <div class="gd-skill-row-meta">
@@ -923,19 +931,52 @@ const GrammarDriller = (function () {
                 }).join('');
             };
 
-            const isNewLearner = catalogue.taught.length === 0;
-            const taughtListHtml = filteredTaught.length
-                ? renderSkillGroup(filteredTaught)
-                : (isNewLearner && !q ? '' : '<div class="gd-skill-empty">No matching taught skills.</div>');
+            const renderBrowserInner = () => {
+                const q = _searchQuery.toLowerCase().trim();
+                const filterFn = s => !q || s.title.toLowerCase().includes(q) || s.family.toLowerCase().includes(q) || s.level.toLowerCase().includes(q);
+                const filteredTaught = catalogue.taught.filter(filterFn);
+                const filteredUntaught = catalogue.untaught.filter(filterFn);
+                const isNewLearner = catalogue.taught.length === 0;
 
-            const untaughtListHtml = filteredUntaught.length
-                ? renderSkillGroup(filteredUntaught)
-                : '<div class="gd-skill-empty">No matching untaught skills.</div>';
+                const taughtListHtml = filteredTaught.length
+                    ? renderSkillGroup(filteredTaught)
+                    : (isNewLearner ? '' : '<div class="gd-skill-empty">No matching taught skills.</div>');
 
-            const untaughtOpen = q || isNewLearner;
-            const untaughtTitle = isNewLearner
-                ? `All skills (${catalogue.untaught.length} skills)`
-                : `Not taught yet (${catalogue.untaught.length} skills)`;
+                const untaughtListHtml = filteredUntaught.length
+                    ? renderSkillGroup(filteredUntaught)
+                    : '<div class="gd-skill-empty">No matching skills found.</div>';
+
+                const untaughtOpen = q || isNewLearner;
+                const untaughtTitle = isNewLearner
+                    ? `All skills (${catalogue.untaught.length} skills)`
+                    : `Not taught yet (${catalogue.untaught.length} skills)`;
+
+                return `
+                    ${taughtListHtml}
+                    ${catalogue.untaught.length ? `
+                        <details class="gd-untaught-section" ${untaughtOpen ? 'open' : ''}>
+                            <summary class="gd-untaught-summary">${untaughtTitle}</summary>
+                            <div class="gd-untaught-list">
+                                ${untaughtListHtml}
+                            </div>
+                        </details>
+                    ` : ''}
+                `;
+            };
+
+            const renderSelectedSummary = (info) => info ? `
+                <div class="gd-selected-summary">
+                    <div class="gd-selected-summary-left">
+                        <div class="gd-selected-skill-name">${_escapeHtml(info.title)}</div>
+                        <div class="gd-selected-skill-info">
+                            Level ${info.level} · ${info.poolSize} ${info.poolSize === 1 ? 'exercise' : 'exercises'} available
+                        </div>
+                    </div>
+                    ${info.taught_in ? `
+                        <button type="button" class="gd-rule-link-btn" data-rule-skill="${info.id}">Review rule</button>
+                    ` : ''}
+                </div>
+            ` : '';
 
             tabContentHtml = `
                 <div class="gd-skill-browser-wrap">
@@ -946,45 +987,31 @@ const GrammarDriller = (function () {
                     </div>
 
                     <div class="gd-skill-browser" id="gd-skill-browser">
-                        ${taughtListHtml}
-
-                        ${catalogue.untaught.length ? `
-                            <details class="gd-untaught-section" ${untaughtOpen ? 'open' : ''}>
-                                <summary class="gd-untaught-summary">${untaughtTitle}</summary>
-                                <div class="gd-untaught-list">
-                                    ${untaughtListHtml}
-                                </div>
-                            </details>
-                        ` : ''}
+                        ${renderBrowserInner()}
                     </div>
                 </div>
 
-                ${selectedInfo ? `
-                    <div class="gd-selected-summary">
-                        <div class="gd-selected-summary-left">
-                            <div class="gd-selected-skill-name">${_escapeHtml(selectedInfo.title)}</div>
-                            <div class="gd-selected-skill-info">
-                                Level ${selectedInfo.level} · ${selectedInfo.poolSize} exercises available
-                            </div>
-                        </div>
-                        ${selectedInfo.taught_in ? `
-                            <button type="button" class="gd-rule-link-btn" data-rule-skill="${selectedInfo.id}">Review rule</button>
-                        ` : ''}
-                    </div>
-                ` : ''}
+                <div id="gd-selected-summary-slot">
+                    ${renderSelectedSummary(selectedInfo)}
+                </div>
 
                 ${countSelectorHtml}
                 <button type="button" class="vbtn vbtn-primary vbtn-block" data-action="start-skill"
                     ${!_selectedSkill ? 'disabled' : ''}>Start Practice</button>
             `;
+
+            _container._gdRenderBrowserInner = renderBrowserInner;
+            _container._gdRenderSelectedSummary = renderSelectedSummary;
         }
 
         _container.innerHTML = `
             <div class="gd-settings">
-                <h2 class="gd-title">Grammar Practice</h2>
-                ${(typeof DrillInfo !== 'undefined') ? DrillInfo.buttonHtml('grammar') : ''}
+                <div class="gd-settings-head">
+                    <h2 class="gd-title">Grammar Practice</h2>
+                    ${(typeof DrillInfo !== 'undefined') ? DrillInfo.buttonHtml('grammar') : ''}
+                </div>
                 ${switcherHtml}
-                <div class="gd-tab-panel">
+                <div class="gd-tab-panel" id="gd-tab-panel" role="tabpanel" aria-labelledby="gd-tab-${_activeTab}">
                     ${tabContentHtml}
                 </div>
             </div>
@@ -992,19 +1019,44 @@ const GrammarDriller = (function () {
 
         if (typeof DrillInfo !== 'undefined') DrillInfo.attach(_container);
 
-        // Attach Switcher Events
-        _container.querySelectorAll('.gd-tab-btn').forEach(btn => {
+        // Attach Switcher Events (click on tabs + arrow-key navigation on tablist)
+        const tabBtns = Array.from(_container.querySelectorAll('.gd-tab-btn'));
+        tabBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 _activeTab = btn.dataset.tab;
                 _renderSettings();
             });
         });
+        const tabList = _container.querySelector('.gd-tab-switcher');
+        if (tabList && tabBtns.length) {
+            tabList.addEventListener('keydown', e => {
+                if (!e) return;
+                const idx = tabBtns.indexOf(e.target);
+                if (idx < 0) return;
+                let targetIdx = -1;
+                if (e.key === 'ArrowRight') targetIdx = (idx + 1) % tabBtns.length;
+                else if (e.key === 'ArrowLeft') targetIdx = (idx - 1 + tabBtns.length) % tabBtns.length;
+                else if (e.key === 'Home') targetIdx = 0;
+                else if (e.key === 'End') targetIdx = tabBtns.length - 1;
+                if (targetIdx >= 0 && tabBtns[targetIdx]) {
+                    e.preventDefault();
+                    _activeTab = tabBtns[targetIdx].dataset.tab;
+                    _renderSettings();
+                    const focused = _container.querySelector(`#gd-tab-${_activeTab}`);
+                    if (focused && typeof focused.focus === 'function') focused.focus();
+                }
+            });
+        }
 
         // Attach Count Chips Events
         _container.querySelectorAll('.gd-chip').forEach(btn => {
             btn.addEventListener('click', () => {
                 _questionCount = Number(btn.dataset.count);
-                _container.querySelectorAll('.gd-chip').forEach(b => b.classList.toggle('active', b === btn));
+                _container.querySelectorAll('.gd-chip').forEach(b => {
+                    const isActive = b === btn;
+                    b.classList.toggle('active', isActive);
+                    b.setAttribute('aria-pressed', String(isActive));
+                });
             });
         });
 
@@ -1060,26 +1112,48 @@ const GrammarDriller = (function () {
                 });
             }
         } else {
-            // Tab 2 Events
+            // Tab 2 Events — update list and summary in place to preserve input focus & scroll position
+            const bindSkillRowClicks = () => {
+                _container.querySelectorAll('.gd-skill-row').forEach(row => {
+                    row.addEventListener('click', () => {
+                        _selectedSkill = row.dataset.skillId;
+                        _container.querySelectorAll('.gd-skill-row').forEach(r => {
+                            const sel = r.dataset.skillId === _selectedSkill;
+                            r.classList.toggle('is-selected', sel);
+                            r.setAttribute('aria-pressed', String(sel));
+                        });
+                        const summarySlot = _container.querySelector('#gd-selected-summary-slot');
+                        if (summarySlot && _container._gdRenderSelectedSummary) {
+                            const info = catalogue.all.find(s => s.id === _selectedSkill) || null;
+                            summarySlot.innerHTML = _container._gdRenderSelectedSummary(info);
+                            summarySlot.querySelectorAll('[data-rule-skill]').forEach(btn => {
+                                btn.addEventListener('click', ev => {
+                                    ev.stopPropagation();
+                                    _openRuleModal(btn.dataset.ruleSkill);
+                                });
+                            });
+                        }
+                        const startBtn = _container.querySelector('[data-action="start-skill"]');
+                        if (startBtn) startBtn.disabled = !_selectedSkill;
+                    });
+                });
+            };
+
             const searchInput = _container.querySelector('#gd-skill-search');
             if (searchInput) {
                 searchInput.addEventListener('input', e => {
                     _searchQuery = e.target.value;
-                    _renderSettings();
-                    const nextInput = _container.querySelector('#gd-skill-search');
-                    if (nextInput) {
-                        nextInput.focus();
-                        nextInput.setSelectionRange(nextInput.value.length, nextInput.value.length);
+                    const browser = _container.querySelector('#gd-skill-browser');
+                    if (browser && _container._gdRenderBrowserInner) {
+                        browser.innerHTML = _container._gdRenderBrowserInner();
+                        bindSkillRowClicks();
+                    } else {
+                        _renderSettings();
                     }
                 });
             }
 
-            _container.querySelectorAll('.gd-skill-row').forEach(row => {
-                row.addEventListener('click', () => {
-                    _selectedSkill = row.dataset.skillId;
-                    _renderSettings();
-                });
-            });
+            bindSkillRowClicks();
 
             const startSkillBtn = _container.querySelector('[data-action="start-skill"]');
             if (startSkillBtn) {
@@ -1262,11 +1336,12 @@ const GrammarDriller = (function () {
         _renderSession();
     }
 
-    function _abortSession() {
+    async function _abortSession() {
         _creditRecycle();
         _closeRuleModal();
         _phase = PHASE.SETTINGS;
-        _renderSettings();
+        await _loadWeakAreas();
+        await _renderSettings();
     }
 
     // ================================================================
@@ -1381,8 +1456,10 @@ const GrammarDriller = (function () {
                     ` : `
                         <button type="button" class="vbtn vbtn-secondary" data-action="browse-skills">Browse Skills</button>
                     `}
-                    <button type="button" class="vbtn vbtn-secondary" data-action="change-settings">Settings</button>
-                    <button type="button" class="vbtn vbtn-secondary" data-action="exit-workshop">Back to Workshop</button>
+                    <div class="gd-results-secondary-links">
+                        <button type="button" class="gd-results-link" data-action="change-settings">Settings</button>
+                        <button type="button" class="gd-results-link" data-action="exit-workshop">Back to Workshop</button>
+                    </div>
                 </div>
             </div>
         `;

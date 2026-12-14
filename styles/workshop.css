@@ -8425,6 +8425,466 @@ body:has(.dkb-game) .content, body:has(.dkb-lobby) .content, body:has(.dkb-done)
   }
 }
 
+/* ============================================
+   GRAMMAR PRACTICE (Composed Room polish)
+   ============================================ */
+
+#grammar-driller-root .gd-settings,
+#grammar-driller-root .gd-hud,
+#grammar-driller-root .gd-hud-subline,
+#grammar-driller-root .gd-exercise,
+#grammar-driller-root .gd-results-shell,
+#grammar-driller-root .driller-progress-track {
+  max-width: 640px;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+#grammar-driller-root .gd-settings {
+  padding-top: 8px;
+  padding-bottom: 48px;
+}
+
+#grammar-driller-root .gd-settings-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+#grammar-driller-root .gd-settings-head .gd-title {
+  margin-bottom: 0;
+}
+
+#grammar-driller-root .gd-tab-switcher {
+  border-bottom: 1px solid var(--border);
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+#grammar-driller-root .gd-tab-btn {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.05rem;
+  min-height: 44px;
+  padding: 10px 0 11px;
+  margin-bottom: -1px;
+  display: inline-flex;
+  align-items: center;
+}
+
+#grammar-driller-root .gd-tab-btn.active {
+  color: var(--text);
+  font-weight: 500;
+  border-bottom: 2px solid var(--primary);
+}
+
+#grammar-driller-root .gd-setting-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+#grammar-driller-root .gd-count-chips {
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+#grammar-driller-root .gd-chip {
+  min-height: 44px;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--muted);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+#grammar-driller-root .gd-chip.active {
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  border-bottom-color: var(--primary);
+}
+
+/* Paper Rule: open cream + 1px hairlines instead of boxed cards */
+#grammar-driller-root .gd-focus-card {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding: 16px 0 0;
+  margin-bottom: 22px;
+}
+
+#grammar-driller-root .gd-weak-list {
+  gap: 0;
+  border-top: 1px solid var(--border);
+}
+
+#grammar-driller-root .gd-weak-item {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 12px 0;
+}
+
+#grammar-driller-root .gd-clean-state {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 28px 0;
+  text-align: left;
+}
+
+#grammar-driller-root .gd-clean-desc {
+  margin: 0 0 18px;
+  max-width: 52ch;
+}
+
+#grammar-driller-root .gd-clean-actions {
+  justify-content: flex-start;
+}
+
+#grammar-driller-root .gd-skill-filter {
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--border);
+  border-radius: 0;
+  padding: 10px 2px;
+  min-height: 44px;
+}
+
+#grammar-driller-root .gd-skill-filter:focus {
+  border-bottom-color: var(--primary);
+}
+
+#grammar-driller-root .gd-skill-browser {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 4px 0;
+  max-height: 340px;
+}
+
+#grammar-driller-root .gd-level-header {
+  padding: 12px 0 6px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+}
+
+#grammar-driller-root .gd-skill-row {
+  border: none;
+  border-bottom: 1px solid var(--border-subtle, var(--border));
+  border-radius: 0;
+  padding: 11px 6px;
+  margin-bottom: 0;
+  min-height: 48px;
+}
+
+#grammar-driller-root .gd-skill-row.is-selected {
+  background: var(--wash);
+  border-bottom-color: var(--primary);
+}
+
+#grammar-driller-root .gd-skill-row-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+#grammar-driller-root .gd-untaught-section {
+  border-top: 1px solid var(--border);
+  margin-top: 10px;
+  padding-top: 4px;
+}
+
+#grammar-driller-root .gd-untaught-summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 6px 0;
+}
+
+#grammar-driller-root .gd-selected-summary {
+  background: transparent;
+  border: none;
+  border-top: 1.5px solid var(--primary);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 14px 0;
+  margin-bottom: 20px;
+}
+
+#grammar-driller-root .gd-selected-skill-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+/* Session HUD & Exercise */
+#grammar-driller-root .gd-hud {
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+#grammar-driller-root .gd-hud-subline {
+  margin: 0 0 18px;
+  align-items: center;
+}
+
+#grammar-driller-root .gd-hud-skill-tag {
+  background: transparent;
+  padding: 0;
+  color: var(--muted);
+  font-weight: 500;
+  max-width: none;
+  flex: 1;
+  min-width: 0;
+}
+
+#grammar-driller-root .gd-hud-rule-btn,
+#grammar-driller-root .gd-rule-link-btn {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 6px 2px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#grammar-driller-root .gd-change-skill,
+#grammar-driller-root .di-info-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+#grammar-driller-root .gd-question,
+#grammar-driller-root .gd-broken-sentence,
+#grammar-driller-root .gd-input,
+#grammar-driller-root .gd-dialogue-text,
+#grammar-driller-root .gd-built {
+  font-family: var(--font-display);
+}
+
+#grammar-driller-root .gd-dialogue {
+  background: transparent;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 12px 0;
+}
+
+/* Results screen: left-aligned, 4-col desktop / 2-col mobile hairline stats */
+#grammar-driller-root .gd-results-shell {
+  text-align: left;
+  padding-top: 8px;
+  padding-bottom: 48px;
+}
+
+#grammar-driller-root .vspeed-results-title {
+  font-weight: 400;
+  font-size: 1.7rem;
+  letter-spacing: -0.01em;
+}
+
+#grammar-driller-root .vspeed-results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 16px;
+  border-top: 1.5px solid var(--primary);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 600px) {
+  #grammar-driller-root .vspeed-results-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+#grammar-driller-root .vspeed-stat {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 8px 4px;
+  align-items: flex-start;
+}
+
+#grammar-driller-root .vspeed-stat-value {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.85rem;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+#grammar-driller-root .gd-missed-list {
+  gap: 0;
+  border-top: 1px solid var(--primary);
+}
+
+#grammar-driller-root .gd-missed-card {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 14px 0;
+}
+
+#grammar-driller-root .gd-missed-q,
+#grammar-driller-root .gd-missed-correct strong {
+  font-family: var(--font-display);
+}
+
+#grammar-driller-root .gd-results-actions {
+  margin: 24px 0 0;
+  max-width: 360px;
+}
+
+.gd-results-secondary-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 4px;
+}
+
+.gd-results-link {
+  background: none;
+  border: none;
+  padding: 8px 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* Rule Reference Bottom Sheet (DESIGN.md:290) */
+.gd-rule-overlay {
+  align-items: flex-end;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .gd-rule-overlay {
+    align-items: flex-end;
+    padding: 0 24px;
+  }
+  .gd-rule-modal {
+    outline: none;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+}
+
+.gd-rule-header {
+  align-items: flex-start;
+}
+
+.gd-rule-header-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.gd-rule-header h3 {
+  margin: 0;
+  font-weight: 400;
+}
+
+.gd-rule-meta {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.gd-rule-modal .wp-close {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: -8px -10px -8px 0;
+}
+
+/* Hover states gated to hover-capable pointers */
+@media (hover: hover) {
+  #grammar-driller-root .gd-tab-btn:hover,
+  #grammar-driller-root .gd-chip:hover,
+  .gd-results-link:hover,
+  .gd-rule-modal .wp-close:hover {
+    color: var(--text);
+  }
+  #grammar-driller-root .gd-hud-rule-btn:hover,
+  #grammar-driller-root .gd-rule-link-btn:hover {
+    background: transparent;
+    color: var(--text);
+  }
+}
+
+/* Restore 2px vermilion :focus-visible ring everywhere (DESIGN.md:296) */
+.gd-skill-filter:focus-visible,
+.gd-input:focus-visible,
+.gd-tab-btn:focus-visible,
+.gd-chip:focus-visible,
+.gd-skill-row:focus-visible,
+.gd-rule-link-btn:focus-visible,
+.gd-hud-rule-btn:focus-visible,
+.gd-change-skill:focus-visible,
+.gd-untaught-summary:focus-visible,
+.gd-weak-checkbox:focus-visible,
+.gd-option:focus-visible,
+.gd-tile:focus-visible,
+.gd-results-link:focus-visible,
+.gd-rule-modal .wp-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+  #grammar-driller-root .gd-settings,
+  #grammar-driller-root .gd-results-shell {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+
+  #grammar-driller-root .vspeed-results-grid {
+    border-top-width: 1px;
+  }
+
+  #grammar-driller-root .gd-tab-btn.active {
+    border-bottom-width: 1.5px;
+  }
+}
+
+
 
 
 
