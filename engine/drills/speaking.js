@@ -111,7 +111,8 @@ const SpeakingDriller = (function () {
     }
 
     // ---- Verbal Production State ----
-    const PROD_PHASE = { PROMPT_SELECT: 1, RECORDING: 2, REVIEW: 3, ASSESSING: 4, RESULTS: 5, CUSTOM_TASK: 6 };
+    const PROD_PHASE = { PROMPT_SELECT: 1, RECORDING: 2, REVIEW: 3, ASSESSING: 4, RESULTS: 5, CUSTOM_TASK: 6, READY: 7 };
+    let _optionsOpen = false;
     const CUSTOM_TIME_OPTIONS = [1, 2, 3, 5]; // minutes
     // Below this cap a task is graded task-completion-primary and shown the
     // one-line coaching result instead of the full CEFR dimensions/errors
@@ -306,13 +307,13 @@ const SpeakingDriller = (function () {
             <div class="sp-studio-wrap">
                 <div class="sp-studio-nav" role="tablist" aria-label="Speaking Studio modes">
                     <button type="button" id="sp-tab-drills" class="sp-studio-tab ${_activeStudioTab === STUDIO_TAB.DRILLS ? 'active' : ''}" data-studio-tab="drills" role="tab" aria-selected="${_activeStudioTab === STUDIO_TAB.DRILLS}" aria-controls="sp-studio-body">
-                        Sentence Drills
+                        <span class="sp-tab-full">Sentence Drills</span><span class="sp-tab-short" aria-hidden="true">Drills</span>
                     </button>
                     <button type="button" id="sp-tab-production" class="sp-studio-tab ${_activeStudioTab === STUDIO_TAB.PRODUCTION ? 'active' : ''}" data-studio-tab="production" role="tab" aria-selected="${_activeStudioTab === STUDIO_TAB.PRODUCTION}" aria-controls="sp-studio-body">
-                        Verbal Production
+                        <span class="sp-tab-full">Verbal Production</span><span class="sp-tab-short" aria-hidden="true">Production</span>
                     </button>
                     <button type="button" id="sp-tab-scenarios" class="sp-studio-tab ${_activeStudioTab === STUDIO_TAB.SCENARIOS ? 'active' : ''}" data-studio-tab="scenarios" role="tab" aria-selected="${_activeStudioTab === STUDIO_TAB.SCENARIOS}" aria-controls="sp-studio-body">
-                        Conversation Scenarios
+                        <span class="sp-tab-full">Conversation Scenarios</span><span class="sp-tab-short" aria-hidden="true">Scenarios</span>
                     </button>
                 </div>
                 <div class="sp-studio-body" id="sp-studio-body" role="tabpanel" aria-labelledby="${activeTabId}"></div>
@@ -364,6 +365,7 @@ const SpeakingDriller = (function () {
         } else if (_activeStudioTab === STUDIO_TAB.PRODUCTION) {
             if (_prodPhase === PROD_PHASE.PROMPT_SELECT) _renderProdPromptSelect(body);
             else if (_prodPhase === PROD_PHASE.CUSTOM_TASK) _renderProdCustomTask(body);
+            else if (_prodPhase === PROD_PHASE.READY) _renderProdReady(body);
             else if (_prodPhase === PROD_PHASE.RECORDING) _renderProdRecording(body);
             else if (_prodPhase === PROD_PHASE.REVIEW) _renderProdReview(body);
             else if (_prodPhase === PROD_PHASE.ASSESSING) _renderProdAssessing(body);
@@ -578,42 +580,50 @@ const SpeakingDriller = (function () {
                     </div>
                 ` : ''}
 
-                <div class="wk-config-group">
-                    <span class="wk-config-label">Practice Style</span>
-                    <div class="wk-pill-row">
-                        <button type="button" class="wk-pill ${(_drillType === DRILL_TYPE.ALL ? 'active' : '')}" aria-pressed="${_drillType === DRILL_TYPE.ALL}" data-type="all">Mixed</button>
-                        <button type="button" class="wk-pill ${(_drillType === DRILL_TYPE.READ_REPEAT ? 'active' : '')}" aria-pressed="${_drillType === DRILL_TYPE.READ_REPEAT}" data-type="read-repeat">Read & Repeat</button>
-                        <button type="button" class="wk-pill ${(_drillType === DRILL_TYPE.PROMPT_SPEAK ? 'active' : '')}" aria-pressed="${_drillType === DRILL_TYPE.PROMPT_SPEAK}" data-type="prompt-speak">Prompt & Speak</button>
-                    </div>
-                </div>
-
-                <div class="wk-config-group">
-                    <span class="wk-config-label">Session Mode</span>
-                    <div class="wk-pill-row">
-                        <button type="button" class="wk-pill ${(_mode === MODE.COUNT ? 'active' : '')}" aria-pressed="${_mode === MODE.COUNT}" data-mode="count">Questions</button>
-                        <button type="button" class="wk-pill ${(_mode === MODE.TIMED ? 'active' : '')}" aria-pressed="${_mode === MODE.TIMED}" data-mode="timed">Timed</button>
-                    </div>
-                </div>
-
-                ${_mode === MODE.COUNT ? `
-                    <div class="wk-config-group">
-                        <span class="wk-config-label">Number of Sentences</span>
-                        <div class="wk-pill-row">
-                            ${COUNT_OPTIONS.map(cnt => `
-                                <button type="button" class="wk-pill ${(_questionCount === cnt ? 'active' : '')}" aria-pressed="${_questionCount === cnt}" data-count="${cnt}">${cnt}</button>
-                            `).join('')}
+                <details class="sp-options-disclosure" ${_optionsOpen ? 'open' : ''}>
+                    <summary class="sp-options-summary">
+                        <span>Options</span>
+                        <span class="sp-options-summary-meta">${_drillType === DRILL_TYPE.READ_REPEAT ? 'Read & Repeat' : (_drillType === DRILL_TYPE.PROMPT_SPEAK ? 'Prompt & Speak' : 'Mixed')} · ${_mode === MODE.COUNT ? `${_questionCount} sentences` : `${_timerMinutes} min timed`}</span>
+                    </summary>
+                    <div class="sp-options-body">
+                        <div class="wk-config-group">
+                            <span class="wk-config-label">Practice Style</span>
+                            <div class="wk-pill-row">
+                                <button type="button" class="wk-pill ${(_drillType === DRILL_TYPE.ALL ? 'active' : '')}" aria-pressed="${_drillType === DRILL_TYPE.ALL}" data-type="all">Mixed</button>
+                                <button type="button" class="wk-pill ${(_drillType === DRILL_TYPE.READ_REPEAT ? 'active' : '')}" aria-pressed="${_drillType === DRILL_TYPE.READ_REPEAT}" data-type="read-repeat">Read & Repeat</button>
+                                <button type="button" class="wk-pill ${(_drillType === DRILL_TYPE.PROMPT_SPEAK ? 'active' : '')}" aria-pressed="${_drillType === DRILL_TYPE.PROMPT_SPEAK}" data-type="prompt-speak">Prompt & Speak</button>
+                            </div>
                         </div>
-                    </div>
-                ` : `
-                    <div class="wk-config-group">
-                        <span class="wk-config-label">Time</span>
-                        <div class="wk-pill-row">
-                            ${TIMER_PRESETS.map(mins => `
-                                <button type="button" class="wk-pill ${(_timerMinutes === mins ? 'active' : '')}" aria-pressed="${_timerMinutes === mins}" data-minutes="${mins}">${mins} min</button>
-                            `).join('')}
+
+                        <div class="wk-config-group">
+                            <span class="wk-config-label">Session Mode</span>
+                            <div class="wk-pill-row">
+                                <button type="button" class="wk-pill ${(_mode === MODE.COUNT ? 'active' : '')}" aria-pressed="${_mode === MODE.COUNT}" data-mode="count">Questions</button>
+                                <button type="button" class="wk-pill ${(_mode === MODE.TIMED ? 'active' : '')}" aria-pressed="${_mode === MODE.TIMED}" data-mode="timed">Timed</button>
+                            </div>
                         </div>
+
+                        ${_mode === MODE.COUNT ? `
+                            <div class="wk-config-group">
+                                <span class="wk-config-label">Number of Sentences</span>
+                                <div class="wk-pill-row">
+                                    ${COUNT_OPTIONS.map(cnt => `
+                                        <button type="button" class="wk-pill ${(_questionCount === cnt ? 'active' : '')}" aria-pressed="${_questionCount === cnt}" data-count="${cnt}">${cnt}</button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : `
+                            <div class="wk-config-group">
+                                <span class="wk-config-label">Time</span>
+                                <div class="wk-pill-row">
+                                    ${TIMER_PRESETS.map(mins => `
+                                        <button type="button" class="wk-pill ${(_timerMinutes === mins ? 'active' : '')}" aria-pressed="${_timerMinutes === mins}" data-minutes="${mins}">${mins} min</button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `}
                     </div>
-                `}
+                </details>
 
                 <div class="sp-settings-start">
                     <button type="button" class="sp-start-btn" data-action="start-session">
@@ -628,6 +638,13 @@ const SpeakingDriller = (function () {
 
     function _attachSettingsEvents(body) {
         if (typeof DrillInfo !== 'undefined') DrillInfo.attach(body);
+
+        const optionsDetails = body.querySelector('.sp-options-disclosure');
+        if (optionsDetails) {
+            optionsDetails.addEventListener('toggle', () => {
+                _optionsOpen = optionsDetails.open;
+            });
+        }
 
         body.querySelectorAll('[data-level]').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -753,22 +770,24 @@ const SpeakingDriller = (function () {
                     ${earnedXP > 0 ? `<p class="sp-results-xp">+${earnedXP} XP earned</p>` : ''}
                 </div>
 
-                <div class="sp-recap-list">
-                    <h4 class="sp-recap-title">Session Review</h4>
-                    ${_recap.map(item => `
-                        <div class="sp-recap-row ${item.isCorrect ? 'sp-recap-ok' : 'sp-recap-miss'}">
-                            <span class="sp-recap-indicator" aria-hidden="true">${item.isCorrect ? '✓' : '✗'}</span>
-                            <div class="sp-recap-content">
-                                <span class="sp-recap-es" lang="${langAttr}">${_esc(item.spanish)}</span>
-                                <span class="sp-recap-en">${_esc(item.english)}</span>
+                ${_recap.length > 0 ? `
+                    <div class="sp-recap-list">
+                        <h4 class="sp-recap-title">Session Review</h4>
+                        ${_recap.map(item => `
+                            <div class="sp-recap-row ${item.isCorrect ? 'sp-recap-ok' : 'sp-recap-miss'}">
+                                <span class="sp-recap-indicator" aria-hidden="true">${item.isCorrect ? '✓' : '✗'}</span>
+                                <div class="sp-recap-content">
+                                    <span class="sp-recap-es" lang="${langAttr}">${_esc(item.spanish)}</span>
+                                    <span class="sp-recap-en">${_esc(item.english)}</span>
+                                </div>
                             </div>
-                        </div>
-                    `).join('')}
-                </div>
+                        `).join('')}
+                    </div>
+                ` : ''}
 
                 <div class="sp-results-actions">
-                    <button type="button" class="sp-start-btn" data-action="practice-again">
-                        Practice Again
+                    <button type="button" class="vbtn vbtn-secondary" data-action="practice-again">
+                        Practise Again
                     </button>
                 </div>
 
@@ -950,7 +969,8 @@ const SpeakingDriller = (function () {
                     taskCompletionPrimary: true
                 };
                 _prodMaxSeconds = SHORT_TASK_MAX_SECONDS;
-                _startProdRecording();
+                _prodPhase = PROD_PHASE.READY;
+                _renderActiveTab();
             });
         });
 
@@ -959,7 +979,8 @@ const SpeakingDriller = (function () {
                 const pid = el.getAttribute('data-select-prod-prompt');
                 _selectedProdPrompt = prompts.find(p => p.id === pid) || null;
                 _prodMaxSeconds = (_selectedProdPrompt && _selectedProdPrompt.maxSeconds) || 300;
-                _startProdRecording();
+                _prodPhase = PROD_PHASE.READY;
+                _renderActiveTab();
             });
         });
 
@@ -997,7 +1018,7 @@ const SpeakingDriller = (function () {
                     <label class="wk-config-label">Time Limit</label>
                     <div class="wk-pill-row">
                         ${CUSTOM_TIME_OPTIONS.map(mins => `
-                            <button type="button" class="wk-pill ${_customTaskMinutes === mins ? 'active' : ''}" data-custom-minutes="${mins}">${mins} min</button>
+                            <button type="button" class="wk-pill ${_customTaskMinutes === mins ? 'active' : ''}" aria-pressed="${_customTaskMinutes === mins}" data-custom-minutes="${mins}">${mins} min</button>
                         `).join('')}
                     </div>
                 </div>
@@ -1028,7 +1049,11 @@ const SpeakingDriller = (function () {
         body.querySelectorAll('[data-custom-minutes]').forEach(el => {
             el.addEventListener('click', () => {
                 _customTaskMinutes = Number(el.getAttribute('data-custom-minutes'));
-                body.querySelectorAll('[data-custom-minutes]').forEach(p => p.classList.toggle('active', Number(p.getAttribute('data-custom-minutes')) === _customTaskMinutes));
+                body.querySelectorAll('[data-custom-minutes]').forEach(p => {
+                    const isActive = Number(p.getAttribute('data-custom-minutes')) === _customTaskMinutes;
+                    p.classList.toggle('active', isActive);
+                    p.setAttribute('aria-pressed', String(isActive));
+                });
             });
         });
 
@@ -1043,8 +1068,60 @@ const SpeakingDriller = (function () {
                 targetSkills: ['extended_speech', 'fluency', 'communicative_effectiveness']
             };
             _prodMaxSeconds = _customTaskMinutes * 60;
-            _startProdRecording();
+            _prodPhase = PROD_PHASE.READY;
+            _renderActiveTab();
         });
+    }
+
+    function _renderProdReady(body) {
+        const p = _selectedProdPrompt || {};
+        const langName = (typeof Lang !== 'undefined') ? Lang.name() : 'the language';
+
+        body.innerHTML = `
+            <div class="sp-driller-wrap sp-prod-recording-wrap">
+                <div class="sp-prod-header">
+                    <button type="button" class="sp-btn-link" data-action="back-prompts">← Choose another topic</button>
+                    <span class="sp-prod-timer-text">Up to ${_formatTime(_prodMaxSeconds)}</span>
+                </div>
+
+                <div class="sp-prod-prompt-banner">
+                    <span class="sp-level-pill">${_esc(p.cefrLevel || 'B1')}</span>
+                    <h3 class="sp-prod-prompt-title">${_esc(p.title || 'Verbal Production')}</h3>
+                    ${p.scenario ? `<p class="sp-prod-prompt-scenario">${_esc(p.scenario)}</p>` : ''}
+                    <p class="sp-prod-prompt-desc">${_esc(p.prompt || '')}</p>
+                    ${p.cues && p.cues.length ? `
+                        <div class="sp-prod-prompt-cues">
+                            <span class="sp-prod-cues-label">Points to include:</span>
+                            <ul class="sp-prod-cues-list">
+                                ${p.cues.map(c => `<li>${_esc(c)}</li>`).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+                </div>
+
+                <div class="sp-prod-stage">
+                    <button type="button" class="sp-record-disc" data-action="start-prod-record" aria-label="Start recording in ${langName}">
+                        <span class="sp-record-disc-inner" aria-hidden="true"></span>
+                    </button>
+                    <div class="sp-prod-status-line">
+                        <span>Take a moment to read the prompt, then tap to record in ${langName}.</span>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const backBtn = body.querySelector('[data-action="back-prompts"]');
+        if (backBtn) {
+            backBtn.addEventListener('click', () => {
+                _prodPhase = PROD_PHASE.PROMPT_SELECT;
+                _renderActiveTab();
+            });
+        }
+
+        const startBtn = body.querySelector('[data-action="start-prod-record"]');
+        if (startBtn) {
+            startBtn.addEventListener('click', _startProdRecording);
+        }
     }
 
     function _startProdRecording() {
@@ -1133,11 +1210,12 @@ const SpeakingDriller = (function () {
                 },
                 onAudioLevel: (level, meta) => {
                     if (recGen !== _recGen) return;
+                    const reducedMotion = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                     const ring = document.querySelector('.sp-mic-pulse-ring');
-                    if (ring) {
-                        const scale = 1 + (level * 0.45);
+                    if (ring && !reducedMotion) {
+                        const scale = 1 + (level * 0.25);
                         ring.style.transform = `scale(${scale.toFixed(2)})`;
-                        ring.style.opacity = Math.min(1, 0.4 + level).toFixed(2);
+                        ring.style.opacity = Math.min(1, 0.35 + level * 0.5).toFixed(2);
                     }
                     if (!_prodTranscript) {
                         const wordCountEl = document.querySelector('.sp-prod-word-count');
@@ -1213,24 +1291,24 @@ const SpeakingDriller = (function () {
                 <div class="sp-prod-stage">
                     <div class="sp-mic-pulse-container">
                         <div class="sp-mic-pulse-ring"></div>
-                        <div class="sp-mic-pulse-center">
-                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
-                        </div>
+                        <button type="button" class="sp-record-disc is-recording" data-action="finish-recording" aria-label="Stop recording and review">
+                            <span class="sp-record-disc-inner" aria-hidden="true"></span>
+                        </button>
                     </div>
                     <div class="sp-prod-status-line">
                         <span class="sp-recording-dot" aria-hidden="true"></span>
-                        <span>Recording live... Speak naturally in ${langName}</span>
+                        <span>Recording live — tap the disc when finished</span>
                     </div>
                     <span class="sp-prod-word-count" role="status" aria-live="polite">0 words captured</span>
                 </div>
 
-                <div class="sp-prod-quiet-hint">
+                <p class="sp-prod-quiet-hint">
                     Transcribing your speech in the background — you can review and edit your words after speaking.
-                </div>
+                </p>
 
                 <div class="sp-prod-actions">
                     <button type="button" class="vbtn vbtn-primary sp-finish-btn" data-action="finish-recording">
-                        Finish Speaking & Review
+                        Finish &amp; Review
                     </button>
                     <button type="button" class="vbtn vbtn-secondary" data-action="restart-recording">
                         Restart
@@ -1248,10 +1326,9 @@ const SpeakingDriller = (function () {
             });
         }
 
-        const finishBtn = body.querySelector('[data-action="finish-recording"]');
-        if (finishBtn) {
-            finishBtn.addEventListener('click', _finishProdRecording);
-        }
+        body.querySelectorAll('[data-action="finish-recording"]').forEach(btn => {
+            btn.addEventListener('click', _finishProdRecording);
+        });
 
         const restartBtn = body.querySelector('[data-action="restart-recording"]');
         if (restartBtn) {
@@ -1290,7 +1367,7 @@ const SpeakingDriller = (function () {
                         </div>
                     </div>
                     ${audioUrl ? `
-                        <audio controls class="sp-own-voice-player" src="${_esc(audioUrl)}"></audio>
+                        ${_customAudioPlayerHtml(audioUrl, 'sp-own-voice-player')}
                     ` : `
                         <p class="sp-audio-empty-note">${_prodTranscribing ? 'Finalizing your audio recording…' : 'Your recording wasn\'t captured for playback this time — your answer was still recognised and graded normally.'}</p>
                     `}
@@ -1298,9 +1375,9 @@ const SpeakingDriller = (function () {
 
                 <div class="sp-prod-edit-card">
                     <label class="sp-edit-label" for="sp-transcript-input">
-                        Transcribed Speech (Honour System)
+                        Your Transcript
                         <span class="sp-edit-hint">${transcriptMissing
-                            ? 'Your recording came through fine, but the phone couldn\'t transcribe it automatically this time (this happens on some Android phones). Listen back above and type what you said — it still counts:'
+                            ? 'Your recording came through fine, but automatic transcription wasn\'t available this time. Listen back above and type what you said — it still counts:'
                             : 'Speech-to-text preview — feel free to fix any words misheard by the microphone before submitting:'
                         }</span>
                     </label>
@@ -1321,6 +1398,8 @@ const SpeakingDriller = (function () {
                 </div>
             </div>
         `;
+
+        _mountCustomAudioPlayers(body);
 
         const reviewTextarea = body.querySelector('#sp-transcript-input');
         if (reviewTextarea && typeof UI !== 'undefined' && typeof UI.attachDiacriticsBar === 'function') {
@@ -1369,9 +1448,18 @@ const SpeakingDriller = (function () {
                     <div class="sp-spinner" aria-hidden="true"></div>
                     <h3 class="sp-assessing-title">Evaluating Spoken Production</h3>
                     <p class="sp-assessing-sub">Analyzing fluency, coherence, grammatical accuracy, and lexical range against CEFR standards...</p>
+                    <button type="button" class="vbtn vbtn-secondary sp-cancel-assess-btn" data-action="cancel-prod-assess">Cancel</button>
                 </div>
             </div>
         `;
+        const cancelBtn = body.querySelector('[data-action="cancel-prod-assess"]');
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', () => {
+                stop();
+                _prodPhase = PROD_PHASE.REVIEW;
+                _renderActiveTab();
+            });
+        }
     }
 
     function _localProdFallback(text, cefrLevel, lang, reason) {
@@ -1591,7 +1679,7 @@ const SpeakingDriller = (function () {
 
         let scoreColor = 'var(--success)';
         if (score < 60) scoreColor = 'var(--danger)';
-        else if (score < 80) scoreColor = 'var(--accent)';
+        else if (score < 80) scoreColor = 'var(--ochre, #E3A72F)';
 
         const isShortProd = (_prodMaxSeconds <= SHORT_TASK_MAX_SECONDS) || !!p.taskCompletionPrimary;
 
@@ -1632,7 +1720,7 @@ const SpeakingDriller = (function () {
                     ${audioUrl ? `
                         <div class="sp-prod-audio-replay-card">
                             <span class="sp-replay-label">Your Spoken Recording:</span>
-                            <audio controls class="sp-own-voice-player" src="${_esc(audioUrl)}"></audio>
+                            ${_customAudioPlayerHtml(audioUrl, 'sp-own-voice-player')}
                         </div>
                     ` : ''}
 
@@ -1650,11 +1738,13 @@ const SpeakingDriller = (function () {
                     </div>
 
                     <div class="vspeed-results-actions sp-results-actions-row">
-                        <button type="button" class="vbtn vbtn-primary" data-action="practice-again">Practice Again</button>
+                        <button type="button" class="vbtn vbtn-primary" data-action="practice-again">Practise Again</button>
                         <button type="button" class="vbtn vbtn-secondary" data-action="speak-another">Choose Another Topic</button>
                     </div>
                 </div>
             `;
+
+            _mountCustomAudioPlayers(body);
 
             const againBtn = body.querySelector('[data-action="practice-again"]') || body.querySelector('[data-action="speak-again"]');
             if (againBtn) {
@@ -1794,11 +1884,13 @@ const SpeakingDriller = (function () {
                 </div>
 
                 <div class="vspeed-results-actions sp-results-actions-row--lg">
-                    <button type="button" class="vbtn vbtn-primary" data-action="practice-again">Practice Again</button>
+                    <button type="button" class="vbtn vbtn-primary" data-action="practice-again">Practise Again</button>
                     <button type="button" class="vbtn vbtn-secondary" data-action="speak-another">Choose Another Topic</button>
                 </div>
             </div>
         `;
+
+        _mountCustomAudioPlayers(body);
 
         const againBtn = body.querySelector('[data-action="practice-again"]') || body.querySelector('[data-action="speak-again"]');
         if (againBtn) {
@@ -1926,6 +2018,7 @@ const SpeakingDriller = (function () {
             <div class="sp-scenarios-select-wrap">
                 <div class="sp-prod-intro">
                     <h2 class="sp-prod-title">Interactive Conversation Scenarios</h2>
+                    ${typeof DrillInfo !== 'undefined' ? DrillInfo.buttonHtml('speaking') : ''}
                     <p class="sp-prod-lead">
                         Step into real-world spoken roleplays and oral exam scenarios in ${langName}. Listen to your conversational partner, speak your replies, and receive comprehensive CEFR formative feedback.
                     </p>
@@ -1938,6 +2031,8 @@ const SpeakingDriller = (function () {
                 </div>
             </div>
         `;
+
+        if (typeof DrillInfo !== 'undefined') DrillInfo.attach(body);
 
         body.querySelectorAll('[data-scenario-level-filter]').forEach(el => {
             el.addEventListener('click', () => {
@@ -2201,6 +2296,12 @@ const SpeakingDriller = (function () {
         _completedTurns = [];
         _scenarioTranscript = '';
         _scenarioAudioUrl = null;
+        if (_prodPhase === PROD_PHASE.ASSESSING) {
+            _prodPhase = PROD_PHASE.REVIEW;
+        }
+        if (_scenarioPhase === SCENARIO_PHASE.ASSESSING) {
+            _scenarioPhase = SCENARIO_PHASE.SELECT;
+        }
         _scenarioIsRecording = false;
         _turnTextRevealed = false;
         _scenarioPhase = SCENARIO_PHASE.INTERLOCUTOR;
@@ -2317,10 +2418,10 @@ const SpeakingDriller = (function () {
 
                     ${_scenarioPhase === SCENARIO_PHASE.INTERLOCUTOR ? `
                         <div class="sp-turn-cta-row">
-                            <button type="button" class="sp-scenario-record-cta" data-action="start-turn-record">
-                                <svg class="sp-icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-                                <span>Record Spoken Turn</span>
+                            <button type="button" class="sp-record-disc" data-action="start-turn-record" aria-label="Record spoken turn">
+                                <span class="sp-record-disc-inner" aria-hidden="true"></span>
                             </button>
+                            <span class="sp-turn-record-hint">Tap to speak</span>
                             <button type="button" class="wk-secondary-btn sp-type-reply-btn" data-action="type-turn-reply">
                                 Type Your Reply
                             </button>
@@ -2329,18 +2430,15 @@ const SpeakingDriller = (function () {
 
                     ${isRecording ? `
                         <div class="sp-turn-recording-panel">
-                            <div class="sp-mic-visualizer">
-                                <div class="sp-mic-pulse-ring sp-mic-pulse-ring--turn">
-                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-                                </div>
+                            <div class="sp-mic-pulse-container">
+                                <div class="sp-mic-pulse-ring sp-mic-pulse-ring--turn"></div>
+                                <button type="button" class="sp-record-disc is-recording" data-action="stop-turn-record" aria-label="Stop recording and review">
+                                    <span class="sp-record-disc-inner" aria-hidden="true"></span>
+                                </button>
                             </div>
                             <div class="sp-turn-live-transcript" role="status" aria-live="polite" lang="${langAttr}">
-                                Listening in ${langName}... Speak naturally.
+                                Listening in ${langName}… Tap the disc when done.
                             </div>
-                            <button type="button" class="sp-scenario-stop-btn" data-action="stop-turn-record">
-                                <svg class="sp-icon-svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
-                                <span>Stop &amp; Review</span>
-                            </button>
                         </div>
                     ` : ''}
 
@@ -2384,6 +2482,9 @@ const SpeakingDriller = (function () {
         const backBtn = body.querySelector('[data-action="back-scenarios"]');
         if (backBtn) {
             backBtn.addEventListener('click', () => {
+                if (_completedTurns.length > 0 && typeof window !== 'undefined' && typeof window.confirm === 'function') {
+                    if (!window.confirm('Leave this conversation? Your progress in this scenario will be discarded.')) return;
+                }
                 stop();
                 _scenarioPhase = SCENARIO_PHASE.SELECT;
                 _selectedScenario = null;
@@ -2424,7 +2525,13 @@ const SpeakingDriller = (function () {
         if (typeReplyBtn) {
             typeReplyBtn.addEventListener('click', () => {
                 _stopAllPlayback();
-                _scenarioIsRecording = false;
+                if (_prodPhase === PROD_PHASE.ASSESSING) {
+            _prodPhase = PROD_PHASE.REVIEW;
+        }
+        if (_scenarioPhase === SCENARIO_PHASE.ASSESSING) {
+            _scenarioPhase = SCENARIO_PHASE.SELECT;
+        }
+        _scenarioIsRecording = false;
                 _scenarioPhase = SCENARIO_PHASE.RECORDING;
                 _renderActiveTab();
                 const field = _container && _container.querySelector('#sp-turn-edit-field');
@@ -2486,7 +2593,13 @@ const SpeakingDriller = (function () {
                     if (text) {
                         _scenarioTranscript = text;
                     }
-                    _scenarioIsRecording = false;
+                    if (_prodPhase === PROD_PHASE.ASSESSING) {
+            _prodPhase = PROD_PHASE.REVIEW;
+        }
+        if (_scenarioPhase === SCENARIO_PHASE.ASSESSING) {
+            _scenarioPhase = SCENARIO_PHASE.SELECT;
+        }
+        _scenarioIsRecording = false;
                     if (_scenarioPhase === SCENARIO_PHASE.RECORDING) {
                         const textarea = document.querySelector('.sp-turn-edit-field');
                         if (textarea && textarea.value.trim() && !_scenarioTranscript) {
@@ -2509,9 +2622,10 @@ const SpeakingDriller = (function () {
                 },
                 onAudioLevel: (level, meta) => {
                     if (recGen !== _recGen) return;
+                    const reducedMotion = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                     const ring = document.querySelector('.sp-mic-pulse-ring');
-                    if (ring) {
-                        const scale = 1 + (level * 0.45);
+                    if (ring && !reducedMotion) {
+                        const scale = 1 + (level * 0.25);
                         ring.style.transform = `scale(${scale.toFixed(2)})`;
                     }
                     const liveEl = document.querySelector('.sp-turn-live-transcript');
@@ -2526,7 +2640,13 @@ const SpeakingDriller = (function () {
                 onError: (err) => {
                     if (recGen !== _recGen) return;
                     console.warn('Scenario SpeechInput error:', err);
-                    _scenarioIsRecording = false;
+                    if (_prodPhase === PROD_PHASE.ASSESSING) {
+            _prodPhase = PROD_PHASE.REVIEW;
+        }
+        if (_scenarioPhase === SCENARIO_PHASE.ASSESSING) {
+            _scenarioPhase = SCENARIO_PHASE.SELECT;
+        }
+        _scenarioIsRecording = false;
                     if (typeof UI !== 'undefined' && UI.toast) {
                         UI.toast('Microphone unavailable — type your reply below or tap Re-record.', 'warning');
                     }
@@ -2539,6 +2659,12 @@ const SpeakingDriller = (function () {
     }
 
     function _finishTurnRecording() {
+        if (_prodPhase === PROD_PHASE.ASSESSING) {
+            _prodPhase = PROD_PHASE.REVIEW;
+        }
+        if (_scenarioPhase === SCENARIO_PHASE.ASSESSING) {
+            _scenarioPhase = SCENARIO_PHASE.SELECT;
+        }
         _scenarioIsRecording = false;
         if (typeof SpeechInput !== 'undefined') {
             SpeechInput.stopListening();
@@ -2589,10 +2715,19 @@ const SpeakingDriller = (function () {
                 <div class="sp-assessing-card" role="status" aria-live="polite">
                     <div class="sp-spinner" aria-hidden="true"></div>
                     <h3 class="sp-assessing-title">Evaluating Conversation Scenario</h3>
-                    <p class="sp-assessing-sub">Analyzing multi-turn communicative task achievement, interactional appropriateness, and spoken fluency against CEFR oral standards...</p>
+                    <p class="sp-assessing-sub">Analyzing your conversation against CEFR speaking standards...</p>
+                    <button type="button" class="vbtn vbtn-secondary sp-cancel-assess-btn" data-action="cancel-scenario-assess">Cancel</button>
                 </div>
             </div>
         `;
+        const cancelBtn = body.querySelector('[data-action="cancel-scenario-assess"]');
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', () => {
+                stop();
+                _scenarioPhase = SCENARIO_PHASE.SELECT;
+                _renderActiveTab();
+            });
+        }
     }
 
     function _persistScenarioOutcome(result, sc, context) {
@@ -2773,7 +2908,7 @@ const SpeakingDriller = (function () {
                     </div>
 
                     <div class="vspeed-results-actions sp-results-actions-row">
-                        <button type="button" class="wk-primary-btn" data-action="restart-scenario">Practice Again</button>
+                        <button type="button" class="wk-primary-btn" data-action="restart-scenario">Practise Again</button>
                         <button type="button" class="wk-secondary-btn" data-action="scenarios-list">${backLabel}</button>
                     </div>
                     <div id="sp-scenario-next-action-slot" class="sp-scenario-next-slot"></div>
@@ -2838,6 +2973,12 @@ const SpeakingDriller = (function () {
         if (_prodTimerInterval) {
             clearInterval(_prodTimerInterval);
             _prodTimerInterval = null;
+        }
+        if (_prodPhase === PROD_PHASE.ASSESSING) {
+            _prodPhase = PROD_PHASE.REVIEW;
+        }
+        if (_scenarioPhase === SCENARIO_PHASE.ASSESSING) {
+            _scenarioPhase = SCENARIO_PHASE.SELECT;
         }
         _scenarioIsRecording = false;
         _prodTranscribing = false;
@@ -2965,9 +3106,8 @@ const SpeakingDriller = (function () {
             // fluency topic, so it stays short unless a caller (e.g.
             // Time-Based Sessions) passes its own maxSeconds.
             _prodMaxSeconds = options.maxSeconds || SHORT_TASK_MAX_SECONDS;
-            _prodPhase = PROD_PHASE.RECORDING;
+            _prodPhase = PROD_PHASE.READY;
             _renderStudioShell();
-            _startProdRecording();
             return;
         }
 

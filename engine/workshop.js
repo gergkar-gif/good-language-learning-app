@@ -50,54 +50,54 @@ const Workshop = (function () {
         },
         {
             id: 'fr-grammar-studio',
-            icon: 'grammar',
+            icon: 'grammar-studio',
             title: 'French Grammar Studio',
-            sub: 'Passé composé vs imparfait, partitives, clitic pronouns, agreement & subjunctive.',
+            sub: 'Contrastive topics: passé composé vs imparfait, partitives, clitic pronouns, agreement & subjunctive.',
             containerId: 'fr-grammar-studio-root',
             langs: ['fr'],
             category: 'studios'
         },
         {
             id: 'it-grammar-studio',
-            icon: 'grammar',
+            icon: 'grammar-studio',
             title: 'Italian Grammar Studio',
-            sub: 'Preposizioni articolate, essere vs avere, pronomi combinati, ci & ne, and congiuntivo triggers.',
+            sub: 'Contrastive topics: preposizioni articolate, essere vs avere, pronomi combinati, ci & ne & congiuntivo.',
             containerId: 'it-grammar-studio-root',
             langs: ['it'],
             category: 'studios'
         },
         {
             id: 'pl-grammar-studio',
-            icon: 'grammar',
+            icon: 'grammar-studio',
             title: 'Polish Grammar Studio',
-            sub: 'Biernik vs Dopełniacz negation, Narzędnik & Miejscownik, aspect pairs, virile plurals & clitic pronouns.',
+            sub: 'Contrastive topics: Biernik vs Dopełniacz, Narzędnik & Miejscownik, aspect pairs, virile plurals & clitics.',
             containerId: 'pl-grammar-studio-root',
             langs: ['pl'],
             category: 'studios'
         },
         {
             id: 'cs-grammar-studio',
-            icon: 'grammar',
+            icon: 'grammar-studio',
             title: 'Czech Grammar Studio',
-            sub: '7 Czech cases & Vocative, verbal aspect, motion verbs with prefixes, past auxiliary clitics & spoken Czech.',
+            sub: 'Contrastive topics: 7 cases & Vocative, verbal aspect, motion prefixes, past clitics & spoken Czech.',
             containerId: 'cs-grammar-studio-root',
             langs: ['cs'],
             category: 'studios'
         },
         {
             id: 'sk-grammar-studio',
-            icon: 'grammar',
+            icon: 'grammar-studio',
             title: 'Slovak Grammar Studio',
-            sub: '6 Slovak cases, rhythmic law & diphthongs, aspect pairs & motion prefixes, unified past clitics & softening.',
+            sub: 'Contrastive topics: 6 cases, rhythmic law & diphthongs, aspect pairs, motion prefixes & past clitics.',
             containerId: 'sk-grammar-studio-root',
             langs: ['sk'],
             category: 'studios'
         },
         {
             id: 'es-grammar-studio',
-            icon: 'grammar',
+            icon: 'grammar-studio',
             title: 'Spanish Grammar Studio',
-            sub: 'Ser vs estar, por vs para, preterite vs imperfect, clitic pronouns, and subjunctive triggers.',
+            sub: 'Contrastive topics: ser vs estar, por vs para, preterite vs imperfect, clitic pronouns & subjunctive.',
             containerId: 'es-grammar-studio-root',
             langs: ['es', 'es-latam', 'es-es'],
             category: 'studios'
@@ -294,7 +294,7 @@ const Workshop = (function () {
             id: 'grammar',
             icon: 'grammar',
             title: 'Grammar Practice',
-            sub: 'Practice by skill, drawn from every lesson.',
+            sub: 'Skill-by-skill drills linked directly to your lessons.',
             containerId: 'grammar-driller-root',
             langs: ['es', 'es-latam', 'es-es', 'hu'],
             category: 'foundations'
@@ -384,6 +384,27 @@ const Workshop = (function () {
         return `<svg class="wk-card-icon" viewBox="0 0 100 100" aria-hidden="true">${DRILLER_ICONS[id] || ''}</svg>`;
     }
 
+    const RECENT_KEY = 'parlour.workshop.recent';
+
+    function _getRecent() {
+        try {
+            const raw = localStorage.getItem(RECENT_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+            return [];
+        }
+    }
+
+    function _recordRecent(id) {
+        if (!id) return;
+        try {
+            const list = _getRecent().filter(item => item !== id);
+            list.unshift(id);
+            localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 20)));
+        } catch (_) {}
+    }
+
     let _active = null; // null | 'verbs' | 'grammar'
     let _activeOptions = null; // passed through to the open driller's render(), e.g. { skill }
     let _activeTab = 'practice'; // 'practice' | 'exams'
@@ -402,7 +423,6 @@ const Workshop = (function () {
                     <span class="wk-card-title">${d.level ? `<span class="wk-badge">${_esc(d.level)}</span>` : ''}${_esc(d.title)}</span>
                     <span class="wk-card-sub">${_esc(typeof d.sub === 'function' ? d.sub() : d.sub)}</span>
                 </span>
-                <span class="wk-card-arrow geo-triangle" aria-hidden="true"></span>
             </button>
         `).join('');
     }
@@ -413,7 +433,23 @@ const Workshop = (function () {
 
     function _pickerHtml() {
         const available = DRILLERS.filter(_available);
-        const practiceItems = available.filter(d => !_isExam(d)).sort((a, b) => a.title.localeCompare(b.title));
+        const recent = _getRecent();
+        const catRank = { studios: 0, foundations: 1 };
+        const practiceItems = available
+            .filter(d => !_isExam(d))
+            .sort((a, b) => {
+                const aRec = recent.indexOf(a.id);
+                const bRec = recent.indexOf(b.id);
+                if (aRec !== -1 || bRec !== -1) {
+                    if (aRec === -1) return 1;
+                    if (bRec === -1) return -1;
+                    return aRec - bRec;
+                }
+                const aCat = catRank[a.category] ?? 2;
+                const bCat = catRank[b.category] ?? 2;
+                if (aCat !== bCat) return aCat - bCat;
+                return DRILLERS.indexOf(a) - DRILLERS.indexOf(b);
+            });
         const examItems = available.filter(d => _isExam(d)).sort((a, b) => {
             const levelOrder = ['a1', 'a2', 'b1', 'b2', 'c1'];
             const aIdx = a.level ? levelOrder.indexOf(a.level.toLowerCase()) : 99;
@@ -614,6 +650,7 @@ const Workshop = (function () {
             }
             _active = 'hu-verb-studio';
             _activeOptions = Object.assign({ activeTab: id }, options);
+            _recordRecent(_active);
             return _renderAndHideLoader('Verb & Morphology Practice');
         }
 
@@ -621,6 +658,7 @@ const Workshop = (function () {
         if (id === 'translation') {
             _active = 'writing';
             _activeOptions = Object.assign({ activeTab: 'translation' }, options);
+            _recordRecent(_active);
             return _renderAndHideLoader('Writing Practice');
         }
 
@@ -628,11 +666,13 @@ const Workshop = (function () {
         if (id === 'listening-driller' || id === 'listening-decoding') {
             _active = 'listening';
             _activeOptions = Object.assign({ activeTab: 'decoding' }, options);
+            _recordRecent(_active);
             return _renderAndHideLoader('Listening Practice');
         }
         if (id === 'listening-comprehension' || id === 'listening-studio') {
             _active = 'listening';
             _activeOptions = Object.assign({ activeTab: 'comprehension' }, options);
+            _recordRecent(_active);
             return _renderAndHideLoader('Listening Practice');
         }
 
@@ -654,6 +694,7 @@ const Workshop = (function () {
         }
         _active = id;
         _activeOptions = options || null;
+        if (driller) _recordRecent(id);
         return _renderAndHideLoader(driller ? driller.title : null);
     }
 

@@ -129,7 +129,7 @@ Every colour has one meaning, everywhere in the app. State is never carried by c
 
 | Colour | Meaning | Examples |
 |---|---|---|
-| Vermilion | Here and now: the one thing you are on or should do next | Current unit and its ring, the Continue line and dot, the active nav tab, focus rings, primary-button hover, a track's progress marker, your true position on the Journey mountain, the record disc |
+| Vermilion | Here and now: the one thing you are on or should do next | Current unit and its ring, the Continue line and dot, the active nav tab, focus rings, primary-button hover, a track's progress marker, your true position on the Journey mountain, the live recording stop square and outer ring |
 | Pine green | Finished or right | Completed unit or level accent, full progress line, correct answer, completed stretch of the Journey, Easy grade, a passed test, a met keyword, "Complete" |
 | Brick red | Wrong or needs redoing | Incorrect answer, the Again grade, marks in a learner's own text, error messages |
 | Ochre | Waiting for you: due or new | Review door, due counts, new-story markers, not-yet-reviewed deck words in the Reader (when marks are on), confidence gaps, the Hard grade |
@@ -253,7 +253,7 @@ A 3px hairline track with a navy fill and a vermilion marker at the current posi
 - **Answer options:** bordered rectangles (2px radius) with a letter key. Neutral 1.5px hairline outline; hover navy outline; selected 2px navy outline on a light sand fill. Correct: pine outline, pine tint, drawn tick. Incorrect: brick outline, brick tint, drawn cross; the correct answer also shows pine. Correctness is always a mark and a word too.
 - **Feedback strip** sticks to the bottom: 3px pine or brick top rule, tint fill, serif title with drawn mark ("Correct", "Not quite"), one line of explanation, Continue in pine or brick.
 - **Typed answers:** a 1.5px field, accent keys (á é í ó ú ñ ¿ ¡) as 38px squares beneath.
-- **Listen:** a 96px navy disc with a cream play triangle. **Speak:** a 96px vermilion disc with a ring (record), a stop square when live, a timer and waveform (navy where recorded, hairline ahead).
+- **Listen:** a 96px navy disc with a cream play triangle. **Speak:** a 96px navy disc with a quiet hairline ring at rest (cream inner dot); while live, the disc stays navy and vermilion appears as punctuation (the inner stop square and outer hairline ring), alongside a timer and navy waveform.
 - **Match pairs:** two columns of options; matched pairs pine.
 - **Dialogue:** speaker label in small caps sans, line in serif; the learner's lines indented; reply options as answer options.
 - **Keyword chips** (writing, tests): outlined rectangles, turning pine with a tick as the learner uses each word. Word counter below the field.
