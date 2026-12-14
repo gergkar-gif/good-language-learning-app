@@ -1228,7 +1228,6 @@ const EsGrammarStudio = (function () {
     }
 
     function _renderSettings() {
-        const tabMeta = TABS.find(t => t.id === _activeTab) || TABS[0];
         const drillInfoBtn = (typeof DrillInfo !== 'undefined') ? DrillInfo.buttonHtml('es-grammar-studio') : '';
 
         return `
@@ -1238,15 +1237,23 @@ const EsGrammarStudio = (function () {
                     ${drillInfoBtn}
                 </div>
 
-                <div class="gd-tab-switcher" role="tablist" aria-label="Spanish grammar topics">
-                    ${TABS.map(tab => `
-                        <button type="button" id="egs-tab-${tab.id}" class="gd-tab-btn ${_activeTab === tab.id ? 'active' : ''}" data-es-tab="${tab.id}" role="tab" aria-selected="${_activeTab === tab.id}">
-                            ${tab.label}
-                        </button>
-                    `).join('')}
+                <div class="gd-setting">
+                    <span class="gd-setting-label" id="egs-topic-label">Topic</span>
+                    <div class="egs-topic-list" role="radiogroup" aria-labelledby="egs-topic-label">
+                        ${TABS.map(tab => {
+                            const selected = _activeTab === tab.id;
+                            return `
+                                <button type="button" id="egs-tab-${tab.id}" class="egs-topic-row ${selected ? 'is-selected' : ''}" data-es-tab="${tab.id}" role="radio" aria-checked="${selected}" tabindex="${selected ? '0' : '-1'}">
+                                    <span class="egs-topic-mark" aria-hidden="true">${selected ? '✓' : ''}</span>
+                                    <span class="egs-topic-body">
+                                        <span class="egs-topic-name">${_esc(tab.label)}</span>
+                                        <span class="egs-topic-desc">${_esc(tab.desc)}</span>
+                                    </span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
                 </div>
-
-                <p class="gd-hint egs-hint">${_esc(tabMeta.desc)}</p>
 
                 <div class="gd-setting">
                     <span class="gd-setting-label" id="egs-count-label">Number of questions</span>
@@ -1395,14 +1402,14 @@ const EsGrammarStudio = (function () {
                     _render();
                 });
             });
-            const tabList = _container.querySelector('.gd-tab-switcher');
+            const tabList = _container.querySelector('.egs-topic-list');
             if (tabList && tabBtns.length) {
                 tabList.addEventListener('keydown', e => {
                     const idx = tabBtns.indexOf(e.target);
                     if (idx < 0) return;
                     let nextIdx = -1;
-                    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabBtns.length;
-                    else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabBtns.length) % tabBtns.length;
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextIdx = (idx + 1) % tabBtns.length;
+                    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabBtns.length) % tabBtns.length;
                     else if (e.key === 'Home') nextIdx = 0;
                     else if (e.key === 'End') nextIdx = tabBtns.length - 1;
                     if (nextIdx >= 0 && tabBtns[nextIdx]) {
