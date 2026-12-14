@@ -4919,7 +4919,7 @@ body:has(#review-session:not(.hidden)) .page-header,
 body:has(#leveltest:not(.hidden)) .page-header { display: none !important; }
 body:has(.wk-back) .app,
 body:has(#review-session:not(.hidden)) .app,
-body:has(#leveltest:not(.hidden)) .app { display: block !important; max-width: 680px; margin: 0 auto; padding: 0 20px; }
+body:has(#leveltest:not(.hidden)) .app { display: block !important; max-width: 680px; margin: 0 auto; padding: env(safe-area-inset-top, 0px) 20px 0; }
 body:has(.wk-back) .content,
 body:has(#review-session:not(.hidden)) .content,
 body:has(#leveltest:not(.hidden)) .content { padding-bottom: 96px; max-width: 100%; }
@@ -5020,7 +5020,7 @@ body:has(#leveltest:not(.hidden)) .content { padding-bottom: 96px; max-width: 10
 /* TOKENS THE OLD CSS EXPECTED */
 body:has(.dkb-game) .nav, body:has(.dkb-lobby) .nav, body:has(.dkb-done) .nav { display: none !important; }
 body:has(.dkb-game) .page-header, body:has(.dkb-lobby) .page-header, body:has(.dkb-done) .page-header { display: none !important; }
-body:has(.dkb-game) .app, body:has(.dkb-lobby) .app, body:has(.dkb-done) .app { display: block !important; max-width: 680px; margin: 0 auto; padding: 0 20px; }
+body:has(.dkb-game) .app, body:has(.dkb-lobby) .app, body:has(.dkb-done) .app { display: block !important; max-width: 680px; margin: 0 auto; padding: env(safe-area-inset-top, 0px) 20px 0; }
 body:has(.dkb-game) .content, body:has(.dkb-lobby) .content, body:has(.dkb-done) .content { padding-bottom: 96px; }
 @media (max-width: 1023px) {
   body:has(.dkb-game) .br-flag-btn, body:has(.dkb-lobby) .br-flag-btn, body:has(.dkb-done) .br-flag-btn { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }

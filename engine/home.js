@@ -337,13 +337,55 @@ const Home = (function () {
 
     let _welcomeCode = null;
     let _welcomeLangLabel = null;
+    let _welcomeStreakOpen = false;
+    let _welcomeStreakDays = 0;
+
+    function _welcomeHasVariants() {
+        return _welcomeLangLabel ? _getWelcomeVariants(_welcomeLangLabel).length > 1 : false;
+    }
+
+    function _welcomeProgressLabel(step) {
+        if (step === 'language') return 'Step 1';
+        const hasVariants = _welcomeHasVariants();
+        const total = hasVariants ? 4 : 3;
+        const map = hasVariants
+            ? { variant: 2, pace: 3, start: 4 }
+            : { pace: 2, start: 3 };
+        const current = map[step] || 1;
+        return `Step ${current} of ${total}`;
+    }
+
+    function _welcomeStreakHtml() {
+        if (_welcomeStreakDays > 0 && !_welcomeStreakOpen) {
+            return `
+                <div class="pl-welcome-streak-row">
+                    <span class="pl-welcome-streak-saved">${_welcomeStreakDays}-day streak added</span>
+                    <button type="button" class="pl-welcome-streak-change" data-welcome-streak-toggle="1">Change</button>
+                </div>
+            `;
+        }
+        if (_welcomeStreakOpen) {
+            const val = _welcomeStreakDays > 0 ? String(_welcomeStreakDays) : '';
+            return `
+                <form class="pl-welcome-streak-form" data-welcome-streak-form="1">
+                    <label class="sr-only" for="pl-welcome-streak-input">Current streak in days</label>
+                    <input id="pl-welcome-streak-input" class="pl-welcome-streak-input" type="number"
+                        min="1" max="3650" inputmode="numeric" placeholder="Current streak (days)" value="${esc(val)}">
+                    <button type="submit" class="pl-welcome-streak-apply">Apply</button>
+                </form>
+            `;
+        }
+        return `<button type="button" class="pl-welcome-streak-toggle" data-welcome-streak-toggle="1">Switching from another app? Bring your streak</button>`;
+    }
 
     function _welcomeStepHtml(step) {
+        const progress = `<p class="pl-welcome-progress">${esc(_welcomeProgressLabel(step))}</p>`;
         if (step === 'language') {
             const choices = _getWelcomeLanguages()
                 .map(l => `<button type="button" class="pl-welcome-choice" data-welcome-language="${esc(l.label)}">${esc(l.label)}</button>`)
                 .join('');
             return `
+                ${progress}
                 <p class="pl-welcome-question">What would you like to learn?</p>
                 <div class="pl-welcome-choices">${choices}</div>
             `;
@@ -354,18 +396,52 @@ const Home = (function () {
                 .join('');
             const q = _welcomeLangLabel ? `Which ${_welcomeLangLabel}?` : 'Which variety?';
             return `
+                ${progress}
                 <p class="pl-welcome-question">${esc(q)}</p>
                 <div class="pl-welcome-choices">${choices}</div>
                 <button type="button" class="pl-welcome-back" data-welcome-step="language">← Back</button>
             `;
         }
-        const hasVariants = _getWelcomeVariants(_welcomeLangLabel).length > 1;
+        if (step === 'pace') {
+            const hasVariants = _welcomeHasVariants();
+            return `
+                ${progress}
+                <p class="pl-welcome-question">How much time do you have?</p>
+                <div class="pl-welcome-choices">
+                    <button type="button" class="pl-welcome-choice" data-welcome-pace="casual">
+                        Casual
+                        <span class="pl-welcome-choice-sub">~5–10 min a day · 10 new words</span>
+                    </button>
+                    <button type="button" class="pl-welcome-choice" data-welcome-pace="steady">
+                        Steady
+                        <span class="pl-welcome-choice-sub">~15 min a day · 20 new words</span>
+                    </button>
+                    <button type="button" class="pl-welcome-choice" data-welcome-pace="serious">
+                        Serious
+                        <span class="pl-welcome-choice-sub">~25+ min a day · 30 new words</span>
+                    </button>
+                </div>
+                ${_welcomeStreakHtml()}
+                <button type="button" class="pl-welcome-back" data-welcome-step="${hasVariants ? 'variant' : 'language'}">← Back</button>
+            `;
+        }
         return `
+            ${progress}
+            <p class="pl-welcome-question">Where would you like to begin?</p>
             <div class="pl-welcome-choices">
-                <button type="button" class="pl-welcome-choice" data-welcome-start="start">Start from the beginning</button>
-                <button type="button" class="pl-welcome-choice" data-welcome-start="placement">Find my level</button>
+                <button type="button" class="pl-welcome-choice" data-welcome-start="start">
+                    Start from the beginning
+                    <span class="pl-welcome-choice-sub">Lesson 1, from scratch</span>
+                </button>
+                <button type="button" class="pl-welcome-choice" data-welcome-start="placement">
+                    Find my level
+                    <span class="pl-welcome-choice-sub">Quick adaptive placement test</span>
+                </button>
             </div>
-            <button type="button" class="pl-welcome-back" data-welcome-step="${hasVariants ? 'variant' : 'language'}">← Back</button>
+            <div class="pl-welcome-foot-actions">
+                <button type="button" class="pl-welcome-back" data-welcome-step="pace">← Back</button>
+                <button type="button" class="pl-welcome-explore" data-welcome-start="explore">Explore Home first</button>
+            </div>
         `;
     }
 
@@ -376,6 +452,8 @@ const Home = (function () {
 
     function showWelcome() {
         if (document.getElementById('pl-welcome')) return;
+        _welcomeStreakOpen = false;
+        _welcomeStreakDays = (typeof getImportedStreak === 'function') ? getImportedStreak() : 0;
         const el = document.createElement('div');
         el.id = 'pl-welcome';
         el.className = 'pl-welcome';
@@ -395,6 +473,22 @@ const Home = (function () {
         document.body.appendChild(el);
         _showWelcomeStep('language');
 
+        el.addEventListener('submit', e => {
+            const streakForm = e.target.closest('[data-welcome-streak-form]');
+            if (!streakForm) return;
+            e.preventDefault();
+            const input = streakForm.querySelector('#pl-welcome-streak-input');
+            const days = input ? parseInt(input.value, 10) : NaN;
+            if (isNaN(days) || days < 1 || days > 3650) {
+                if (input) input.focus();
+                return;
+            }
+            if (typeof importStreak === 'function') importStreak(days);
+            _welcomeStreakDays = days;
+            _welcomeStreakOpen = false;
+            _showWelcomeStep('pace');
+        });
+
         el.addEventListener('click', e => {
             if (e.target.closest('[data-welcome-signin]')) {
                 if (typeof Sync !== 'undefined' && Sync.openSignInModal) Sync.openSignInModal();
@@ -411,7 +505,7 @@ const Home = (function () {
                     _showWelcomeStep('variant');
                 } else {
                     _welcomeCode = codes[0];
-                    _showWelcomeStep('start');
+                    _showWelcomeStep('pace');
                 }
                 return;
             }
@@ -419,6 +513,22 @@ const Home = (function () {
             const variant = e.target.closest('[data-welcome-code]');
             if (variant) {
                 _welcomeCode = variant.getAttribute('data-welcome-code');
+                _showWelcomeStep('pace');
+                return;
+            }
+
+            if (e.target.closest('[data-welcome-streak-toggle]')) {
+                _welcomeStreakOpen = true;
+                _showWelcomeStep('pace');
+                const input = el.querySelector('#pl-welcome-streak-input');
+                if (input) input.focus();
+                return;
+            }
+
+            const pace = e.target.closest('[data-welcome-pace]');
+            if (pace) {
+                const preset = pace.getAttribute('data-welcome-pace');
+                if (typeof setWeeklyGoal === 'function') setWeeklyGoal(preset);
                 _showWelcomeStep('start');
                 return;
             }
@@ -452,14 +562,18 @@ const Home = (function () {
         if (el && el.parentNode) el.parentNode.removeChild(el);
     }
 
-    // 'placement' opens the short placement test; 'start' goes straight
-    // into the first lesson.
+    // 'placement' opens the short placement test; 'explore' lands on Home;
+    // 'start' goes straight into the first lesson.
     function _startFrom(action) {
         if (action === 'placement' && typeof DiagnosticTest !== 'undefined') {
             DiagnosticTest.open({ onExit: () => render() });
             return;
         }
         if (typeof DiagnosticTest !== 'undefined') DiagnosticTest.dismissOnboarding();
+        if (action === 'explore') {
+            render();
+            return;
+        }
         const next = (typeof LearnerPath !== 'undefined') ? LearnerPath.nextStep() : null;
         if (next && next.kind === 'lesson' && typeof startLesson === 'function') {
             startLesson(next.lesson.id);

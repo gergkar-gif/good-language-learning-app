@@ -56,6 +56,12 @@ const WEEKLY_GOALS = {
     serious: 1000
 };
 
+const DAILY_NEW_WORD_CAPS = {
+    casual: 10,
+    steady: 20,
+    serious: 30
+};
+
 const REST_DAY_EARN_EVERY = 7;
 const REST_DAY_MAX = 2;
 
@@ -383,6 +389,11 @@ function getRank(courseCode) {
 // ============================================
 function getWeeklyGoalPreset() {
     return WEEKLY_GOALS[xpData.weeklyGoal] ? xpData.weeklyGoal : 'steady';
+}
+
+function getDailyNewWordCap() {
+    const preset = getWeeklyGoalPreset();
+    return DAILY_NEW_WORD_CAPS[preset] || NEW_WORDS_DAILY_CAP;
 }
 
 function setWeeklyGoal(preset) {
@@ -1085,6 +1096,9 @@ const XP = {
     getCourseXPMap,
     getWeeklyProgress,
     setWeeklyGoal,
+    getDailyNewWordCap,
+    importStreak,
+    getImportedStreak,
     getRestDays,
     evaluateRestDays,
     reconcileRecoveredXP,
@@ -1095,6 +1109,7 @@ const XP = {
     renderRankUpCard,
     updateHeader: updateXPHeader,
     WEEKLY_GOALS,
+    DAILY_NEW_WORD_CAPS,
     data: () => xpData
 };
 
@@ -1112,6 +1127,9 @@ if (typeof module !== 'undefined' && module.exports) {
         getCourseXPMap,
         getWeeklyProgress,
         setWeeklyGoal,
+        getDailyNewWordCap,
+        importStreak,
+        getImportedStreak,
         getRestDays,
         evaluateRestDays,
         reconcileRecoveredXP,
@@ -1134,6 +1152,7 @@ if (typeof module !== 'undefined' && module.exports) {
         saveXP,
         getStats,
         WEEKLY_GOALS,
+        DAILY_NEW_WORD_CAPS,
         xpData: () => xpData
     };
 }

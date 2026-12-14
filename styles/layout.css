@@ -470,7 +470,7 @@
 @media (min-width: 640px) and (max-width: 1023px) {
   .app {
     max-width: 680px;
-    padding: 0 24px;
+    padding: env(safe-area-inset-top, 0px) 24px 0;
   }
 
   .nav {
@@ -493,7 +493,7 @@
 @media (min-width: 1024px) {
   .app {
     max-width: 1180px;
-    padding: 0 40px;
+    padding: env(safe-area-inset-top, 0px) 40px 0;
     display: grid;
     grid-template-columns: 240px minmax(0, 1fr);
     grid-template-rows: auto 1fr;
@@ -742,11 +742,11 @@ body.in-lesson .app {
   display: flex !important;
   max-width: 680px !important;
   margin: 0 auto !important;
-  padding: 0 20px !important;
+  padding: env(safe-area-inset-top, 0px) 20px 0 !important;
 }
 
 body.in-lesson .content {
-  padding-bottom: 0 !important;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
   max-width: 100% !important;
 }
 

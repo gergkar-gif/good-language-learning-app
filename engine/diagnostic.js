@@ -1398,6 +1398,9 @@ const DiagnosticTest = (function () {
             _exitCallback();
             _exitCallback = null;
         }
+        if (hasTaken() && typeof Sync !== 'undefined' && typeof Sync.maybeShowFirstVisitPrompt === 'function') {
+            Sync.maybeShowFirstVisitPrompt();
+        }
     }
 
     function stop() {

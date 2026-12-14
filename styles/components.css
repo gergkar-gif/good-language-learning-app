@@ -8013,6 +8013,14 @@ body.has-pl-note-docked {
   margin-bottom: 32px;
 }
 
+.pl-welcome-progress {
+  margin: 0 0 8px;
+  font: 600 12px/1 var(--font-sans, Inter, sans-serif);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 .pl-welcome-question {
   margin: 0 0 16px;
   color: var(--text);
@@ -8041,6 +8049,84 @@ body.has-pl-note-docked {
   position: relative;
 }
 
+.pl-welcome-choice-sub {
+  display: block;
+  margin-top: 4px;
+  font: 400 13px/1.35 var(--font-sans, Inter, sans-serif);
+  color: var(--muted);
+}
+
+.pl-welcome-streak-toggle,
+.pl-welcome-streak-change,
+.pl-welcome-explore {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.pl-welcome-streak-toggle {
+  display: inline-block;
+  margin-top: 18px;
+}
+
+.pl-welcome-streak-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.pl-welcome-streak-saved {
+  color: var(--success, #2C744A);
+  font-weight: 600;
+}
+
+.pl-welcome-streak-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.pl-welcome-streak-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 2px);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.pl-welcome-streak-apply {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: var(--radius-sm, 2px);
+  background: var(--primary);
+  color: var(--card-white, #FFFFFF);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pl-welcome-foot-actions {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.pl-welcome-foot-actions .pl-welcome-back {
+  margin-top: 0;
+}
+
 .pl-welcome-back {
   margin-top: 20px;
   padding: 0;
@@ -8052,9 +8138,15 @@ body.has-pl-note-docked {
 }
 
 @media (hover: hover) {
-  .pl-welcome-back:hover {
-  color: var(--text);
-}
+  .pl-welcome-back:hover,
+  .pl-welcome-streak-toggle:hover,
+  .pl-welcome-streak-change:hover,
+  .pl-welcome-explore:hover {
+    color: var(--text);
+  }
+  .pl-welcome-streak-apply:hover {
+    background: var(--accent, #E94B16);
+  }
 }
 
 .pl-welcome-signin {

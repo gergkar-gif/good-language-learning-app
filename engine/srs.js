@@ -568,9 +568,12 @@ function newWordsPaused(at) {
 // A word's first production review is not a new word.
 function newCardsLeftToday() {
     if (newWordsPaused()) return 0;
-    if (typeof NEW_WORDS_DAILY_CAP === 'undefined' || typeof getDailyNewWords !== 'function'
+    const cap = (typeof getDailyNewWordCap === 'function')
+        ? getDailyNewWordCap()
+        : (typeof NEW_WORDS_DAILY_CAP !== 'undefined' ? NEW_WORDS_DAILY_CAP : Infinity);
+    if (!isFinite(cap) || typeof getDailyNewWords !== 'function'
         || typeof getTodayString !== 'function') return Infinity;
-    return Math.max(0, NEW_WORDS_DAILY_CAP - getDailyNewWords(getTodayString()));
+    return Math.max(0, cap - getDailyNewWords(getTodayString()));
 }
 
 // What a review should serve now: { card, dir } items. Due reviews first,
