@@ -47,6 +47,7 @@ const TranslationDriller = (function () {
     let _track = TRACK.CORE;
     let _questionCount = 10;
     let _timerMinutes = 2;
+    let _optionsOpen = false;
 
     let _queue = [];
     let _queueIndex = 0;
@@ -275,7 +276,12 @@ const TranslationDriller = (function () {
             { val: DIRECTION.ES_EN, label: `${langName} → EN` },
             { val: DIRECTION.MIXED, label: 'Mixed' }
         ];
-        const topicSummary = _topic === 'all' ? 'All topics' : _topic;
+        const _optionsSummaryText = () => {
+            const dir = directionChoices.find(d => d.val === _direction);
+            const dirLabel = dir ? dir.label : 'Alternating';
+            const pace = _mode === MODE.COUNT ? `${_questionCount} sentences` : `${_timerMinutes} min timed`;
+            return _topic === 'all' ? `${dirLabel} · ${pace}` : `${dirLabel} · ${pace} · ${_topic}`;
+        };
 
         _container.innerHTML = `
             <div class="gd-settings td-settings">
@@ -283,23 +289,6 @@ const TranslationDriller = (function () {
                     <h2 class="sp-setup-title">Sentence Translation</h2>
                     ${typeof DrillInfo !== 'undefined' ? DrillInfo.buttonHtml('translation') : ''}
                     <p class="sp-setup-sub">Translate curriculum sentences both ways and compare against a natural model.</p>
-                </div>
-
-                <div class="wk-config-group">
-                    <label class="wk-config-label">Mode</label>
-                    <div class="wk-pill-row" role="group" aria-label="Practice mode">
-                        <button type="button" class="wk-pill${_mode === MODE.COUNT ? ' active' : ''}" data-mode="${MODE.COUNT}" aria-pressed="${_mode === MODE.COUNT}">By Count</button>
-                        <button type="button" class="wk-pill${_mode === MODE.TIMED ? ' active' : ''}" data-mode="${MODE.TIMED}" aria-pressed="${_mode === MODE.TIMED}">Timed</button>
-                    </div>
-                </div>
-
-                <div class="wk-config-group">
-                    <label class="wk-config-label">Direction</label>
-                    <div class="wk-pill-row" role="group" aria-label="Translation direction">
-                        ${directionChoices.map(d => `
-                            <button type="button" class="wk-pill${_direction === d.val ? ' active' : ''}" data-direction="${d.val}" aria-pressed="${_direction === d.val}">${_esc(d.label)}</button>
-                        `).join('')}
-                    </div>
                 </div>
 
                 <div class="wk-config-group">
@@ -322,32 +311,49 @@ const TranslationDriller = (function () {
                     </div>
                 ` : ''}
 
-                ${_mode === MODE.COUNT ? `
-                    <div class="wk-config-group">
-                        <label class="wk-config-label">Sentences</label>
-                        <div class="wk-pill-row" role="group" aria-label="Number of sentences">
-                            ${COUNT_OPTIONS.map(n => `
-                                <button type="button" class="wk-pill${n === _questionCount ? ' active' : ''}" data-count="${n}" aria-pressed="${n === _questionCount}">${n}</button>
-                            `).join('')}
-                        </div>
-                    </div>
-                ` : `
-                    <div class="wk-config-group">
-                        <label class="wk-config-label">Timer</label>
-                        <div class="wk-pill-row" role="group" aria-label="Timer duration">
-                            ${TIMER_PRESETS.map(v => `
-                                <button type="button" class="wk-pill${v === _timerMinutes ? ' active' : ''}" data-timer="${v}" aria-pressed="${v === _timerMinutes}">${v} min</button>
-                            `).join('')}
-                        </div>
-                    </div>
-                `}
-
-                <details class="sp-options-disclosure"${_topic !== 'all' ? ' open' : ''}>
+                <details class="sp-options-disclosure"${_optionsOpen ? ' open' : ''}>
                     <summary class="sp-options-summary">
-                        <span>More options</span>
-                        <span class="sp-options-summary-meta">${_esc(topicSummary)}</span>
+                        <span>Options</span>
+                        <span class="sp-options-summary-meta">${_esc(_optionsSummaryText())}</span>
                     </summary>
                     <div class="sp-options-body">
+                        <div class="wk-config-group">
+                            <label class="wk-config-label">Direction</label>
+                            <div class="wk-pill-row" role="group" aria-label="Translation direction">
+                                ${directionChoices.map(d => `
+                                    <button type="button" class="wk-pill${_direction === d.val ? ' active' : ''}" data-direction="${d.val}" aria-pressed="${_direction === d.val}">${_esc(d.label)}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="wk-config-group">
+                            <label class="wk-config-label">Mode</label>
+                            <div class="wk-pill-row" role="group" aria-label="Practice mode">
+                                <button type="button" class="wk-pill${_mode === MODE.COUNT ? ' active' : ''}" data-mode="${MODE.COUNT}" aria-pressed="${_mode === MODE.COUNT}">By Count</button>
+                                <button type="button" class="wk-pill${_mode === MODE.TIMED ? ' active' : ''}" data-mode="${MODE.TIMED}" aria-pressed="${_mode === MODE.TIMED}">Timed</button>
+                            </div>
+                        </div>
+
+                        ${_mode === MODE.COUNT ? `
+                            <div class="wk-config-group">
+                                <label class="wk-config-label">Sentences</label>
+                                <div class="wk-pill-row" role="group" aria-label="Number of sentences">
+                                    ${COUNT_OPTIONS.map(n => `
+                                        <button type="button" class="wk-pill${n === _questionCount ? ' active' : ''}" data-count="${n}" aria-pressed="${n === _questionCount}">${n}</button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : `
+                            <div class="wk-config-group">
+                                <label class="wk-config-label">Timer</label>
+                                <div class="wk-pill-row" role="group" aria-label="Timer duration">
+                                    ${TIMER_PRESETS.map(v => `
+                                        <button type="button" class="wk-pill${v === _timerMinutes ? ' active' : ''}" data-timer="${v}" aria-pressed="${v === _timerMinutes}">${v} min</button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `}
+
                         <div class="gd-setting">
                             <label for="td-topic">Topic</label>
                             <select id="td-topic" class="vb-select">
@@ -366,6 +372,13 @@ const TranslationDriller = (function () {
 
         if (typeof DrillInfo !== 'undefined') DrillInfo.attach(_container);
 
+        const optionsDetails = _container.querySelector('.sp-options-disclosure');
+        if (optionsDetails) {
+            optionsDetails.addEventListener('toggle', () => { _optionsOpen = optionsDetails.open; });
+        }
+        const summaryMeta = _container.querySelector('.sp-options-summary-meta');
+        const refreshSummary = () => { if (summaryMeta) summaryMeta.textContent = _optionsSummaryText(); };
+
         _container.querySelectorAll('[data-mode]').forEach(btn => {
             btn.addEventListener('click', () => { _mode = btn.dataset.mode; _renderSettings(); });
         });
@@ -378,6 +391,7 @@ const TranslationDriller = (function () {
                     b.classList.toggle('active', active);
                     b.setAttribute('aria-pressed', String(active));
                 });
+                refreshSummary();
             });
         });
 
@@ -400,6 +414,7 @@ const TranslationDriller = (function () {
                     b.classList.toggle('active', active);
                     b.setAttribute('aria-pressed', String(active));
                 });
+                refreshSummary();
             });
         });
 
@@ -411,16 +426,16 @@ const TranslationDriller = (function () {
                     b.classList.toggle('active', active);
                     b.setAttribute('aria-pressed', String(active));
                 });
+                refreshSummary();
             });
         });
 
         const topicSelect = _container.querySelector('#td-topic');
-        const summaryMeta = _container.querySelector('.sp-options-summary-meta');
         if (topicSelect) {
             topicSelect.value = _topic;
             topicSelect.addEventListener('change', e => {
                 _topic = e.target.value;
-                if (summaryMeta) summaryMeta.textContent = _topic === 'all' ? 'All topics' : _topic;
+                refreshSummary();
             });
         }
 

@@ -332,8 +332,8 @@ function loadScript(sandbox, relPath, exportName) {
             assert.ok(retryBtn, 'Expected offline Retry button');
             retryBtn.click();
             await new Promise(r => setTimeout(r, 15));
-            assert.ok(root.innerHTML.includes('value="B2"'), 'Expected B2 option in #td-level');
-            assert.ok(root.innerHTML.includes('value="C1"'), 'Expected C1 option in #td-level');
+            assert.ok(root.innerHTML.includes('data-level="B2"'), 'Expected B2 pill in level picker');
+            assert.ok(root.innerHTML.includes('data-level="C1"'), 'Expected C1 pill in level picker');
             assert.strictEqual(sandbox.TranslationDriller.handleBack(), false);
         });
 
@@ -341,7 +341,7 @@ function loadScript(sandbox, relPath, exportName) {
             root.querySelector('[data-action="start"]').click();
             assert.ok(root.querySelector('.gd-exercise'));
             assert.strictEqual(sandbox.TranslationDriller.handleBack(), true);
-            assert.ok(root.querySelector('#td-level'), 'handleBack should return to Settings');
+            assert.ok(root.querySelector('[data-level="all"]'), 'handleBack should return to Settings');
             document.dispatchEvent({ type: 'language-changed' });
             assert.strictEqual(sandbox.TranslationDriller.handleBack(), false);
         });

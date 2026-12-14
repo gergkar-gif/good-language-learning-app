@@ -520,7 +520,7 @@ const ListeningStudio = (function () {
                         <span class="sp-tab-full">Exam</span><span class="sp-tab-short">Exam</span>
                     </button>
                     <button type="button" class="sp-studio-tab ${_activeStudioTab === STUDIO_TAB.DECODING ? 'active' : ''}" data-studio-tab="decoding" role="tab" aria-selected="${_activeStudioTab === STUDIO_TAB.DECODING}">
-                        <span class="sp-tab-full">Ear Training</span><span class="sp-tab-short">Ear</span>
+                        <span class="sp-tab-full">Drills</span><span class="sp-tab-short">Drills</span>
                     </button>
                     <button type="button" class="sp-studio-tab ${_activeStudioTab === STUDIO_TAB.MUSIC ? 'active' : ''}" data-studio-tab="music" role="tab" aria-selected="${_activeStudioTab === STUDIO_TAB.MUSIC}">
                         <span class="sp-tab-full">Music</span><span class="sp-tab-short">Music</span>

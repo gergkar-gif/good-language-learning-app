@@ -139,6 +139,7 @@ check(wrapBlock && !wrapBlock[0].includes('box-shadow'), 'workshop.css .wk-music
         querySelector: () => null,
         querySelectorAll: () => []
     };
+    const esSongs = JSON.parse(read('content/es-es/songs.json'));
     const musicCtx = {
         window: {},
         navigator: { onLine: false },
@@ -150,11 +151,11 @@ check(wrapBlock && !wrapBlock[0].includes('box-shadow'), 'workshop.css .wk-music
             createTextNode: () => ({})
         },
         Lang: { code: () => 'es-es', baseCode: () => 'es', content: r => r },
-        Content: { json: async () => JSON.parse(read('content/es-es/songs.json')) },
+        Content: { json: async () => esSongs },
         UI: { escape: s => String(s == null ? '' : s), toast: () => {} }
     };
     vm.runInNewContext(musicSrc, musicCtx);
-    await musicCtx.window.MusicDriller.render(musicContainer);
+    await musicCtx.window.MusicDriller.render(musicContainer, { songId: esSongs.songs[0].id });
     check(musicContainer.innerHTML.includes('wk-media-offline-notice'), 'MusicDriller offline must render wk-media-offline-notice');
     check(!musicContainer.innerHTML.includes('<iframe'), 'MusicDriller offline must not render broken YouTube iframe');
     check(clickAdded === 1, 'MusicDriller must attach one document click listener');
@@ -168,6 +169,7 @@ check(wrapBlock && !wrapBlock[0].includes('box-shadow'), 'workshop.css .wk-music
         querySelector: () => null,
         querySelectorAll: () => []
     };
+    const huVideos = JSON.parse(read('content/hu/videos.json'));
     const videoCtx = {
         window: {},
         navigator: { onLine: false },
@@ -178,15 +180,15 @@ check(wrapBlock && !wrapBlock[0].includes('box-shadow'), 'workshop.css .wk-music
             createTextNode: () => ({})
         },
         Lang: { code: () => 'hu', baseCode: () => 'hu', content: r => r },
-        Content: { json: async () => JSON.parse(read('content/hu/videos.json')) },
+        Content: { json: async () => huVideos },
         UI: { escape: s => String(s == null ? '' : s), toast: () => {} }
     };
     vm.runInNewContext(videoSrc, videoCtx);
-    await videoCtx.window.VideoDriller.render(videoContainer);
+    await videoCtx.window.VideoDriller.render(videoContainer, { videoId: huVideos.videos[0].id });
     check(videoContainer.innerHTML.includes('wk-media-offline-notice'), 'VideoDriller offline must render wk-media-offline-notice');
     check(!videoContainer.innerHTML.includes('<iframe'), 'VideoDriller offline must not render broken YouTube iframe');
     videoCtx.navigator.onLine = true;
-    await videoCtx.window.VideoDriller.render(videoContainer);
+    await videoCtx.window.VideoDriller.render(videoContainer, { videoId: huVideos.videos[0].id });
     check(videoContainer.innerHTML.includes('<iframe') && videoContainer.innerHTML.includes('title="'), 'VideoDriller online must render iframe with title');
     videoCtx.window.VideoDriller.stop();
     check(mockIframe.src === 'about:blank', 'VideoDriller.stop() must clear iframe to about:blank');
