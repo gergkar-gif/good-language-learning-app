@@ -1238,9 +1238,9 @@ const EsGrammarStudio = (function () {
                     ${drillInfoBtn}
                 </div>
 
-                <div class="gd-tab-switcher" role="tablist">
+                <div class="gd-tab-switcher" role="tablist" aria-label="Spanish grammar topics">
                     ${TABS.map(tab => `
-                        <button type="button" class="gd-tab-btn ${_activeTab === tab.id ? 'active' : ''}" data-es-tab="${tab.id}" role="tab" aria-selected="${_activeTab === tab.id}">
+                        <button type="button" id="egs-tab-${tab.id}" class="gd-tab-btn ${_activeTab === tab.id ? 'active' : ''}" data-es-tab="${tab.id}" role="tab" aria-selected="${_activeTab === tab.id}">
                             ${tab.label}
                         </button>
                     `).join('')}
@@ -1249,8 +1249,8 @@ const EsGrammarStudio = (function () {
                 <p class="gd-hint egs-hint">${_esc(tabMeta.desc)}</p>
 
                 <div class="gd-setting">
-                    <label>Number of questions</label>
-                    <div class="gd-count-chips">
+                    <span class="gd-setting-label" id="egs-count-label">Number of questions</span>
+                    <div class="gd-count-chips" role="group" aria-labelledby="egs-count-label">
                         ${[5, 10, 20, 30].map(n => `
                             <button type="button" class="gd-chip ${_questionCount === n ? 'active' : ''}" data-count="${n}" aria-pressed="${_questionCount === n}">
                                 ${n === 30 ? 'All (30)' : n}
@@ -1330,13 +1330,13 @@ const EsGrammarStudio = (function () {
                             </div>
                         </div>
                     ` : `
-                        <p class="egs-perfect-msg">Outstanding! No mistakes made.</p>
+                        <p class="egs-perfect-msg">No mistakes in this round.</p>
                     `}
 
                     <div class="gd-clean-actions egs-summary-actions">
                         <button type="button" class="vbtn vbtn-primary" id="es-restart-btn">Practice Again</button>
                         <button type="button" class="vbtn vbtn-secondary" id="es-choose-tab-btn">Change Topic</button>
-                        <button type="button" class="vbtn vbtn-secondary" id="es-back-workshop-btn">Back to Workshop</button>
+                        <button type="button" class="gd-results-link" id="es-back-workshop-btn">Back to Workshop</button>
                     </div>
                 </div>
             </div>
@@ -1388,12 +1388,32 @@ const EsGrammarStudio = (function () {
 
         // Settings events
         if (_state === 'settings') {
-            _container.querySelectorAll('[data-es-tab]').forEach(btn => {
+            const tabBtns = Array.from(_container.querySelectorAll('[data-es-tab]'));
+            tabBtns.forEach(btn => {
                 btn.addEventListener('click', () => {
                     _activeTab = btn.dataset.esTab;
                     _render();
                 });
             });
+            const tabList = _container.querySelector('.gd-tab-switcher');
+            if (tabList && tabBtns.length) {
+                tabList.addEventListener('keydown', e => {
+                    const idx = tabBtns.indexOf(e.target);
+                    if (idx < 0) return;
+                    let nextIdx = -1;
+                    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabBtns.length;
+                    else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabBtns.length) % tabBtns.length;
+                    else if (e.key === 'Home') nextIdx = 0;
+                    else if (e.key === 'End') nextIdx = tabBtns.length - 1;
+                    if (nextIdx >= 0 && tabBtns[nextIdx]) {
+                        e.preventDefault();
+                        _activeTab = tabBtns[nextIdx].dataset.esTab;
+                        _render();
+                        const focused = _container.querySelector(`#egs-tab-${_activeTab}`);
+                        if (focused && focused.focus) focused.focus();
+                    }
+                });
+            }
 
             _container.querySelectorAll('.gd-chip').forEach(btn => {
                 btn.addEventListener('click', () => {

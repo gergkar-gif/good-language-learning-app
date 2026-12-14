@@ -9285,6 +9285,204 @@ body:has(.dkb-game) .content, body:has(.dkb-lobby) .content, body:has(.dkb-done)
   }
 }
 
+/* ============================================
+   SPANISH GRAMMAR STUDIO (Composed Room polish)
+   ============================================ */
+
+#es-grammar-studio-root .gd-settings,
+#es-grammar-studio-root .gd-hud,
+#es-grammar-studio-root .gd-hud-subline,
+#es-grammar-studio-root .gd-exercise,
+#es-grammar-studio-root .driller-progress-track {
+  max-width: 640px;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+#es-grammar-studio-root .gd-settings {
+  padding-top: 8px;
+  padding-bottom: 48px;
+}
+
+#es-grammar-studio-root .egs-header {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#es-grammar-studio-root .gd-tab-switcher {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  gap: 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+#es-grammar-studio-root .gd-tab-switcher::-webkit-scrollbar {
+  display: none;
+}
+
+#es-grammar-studio-root .gd-tab-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.05rem;
+  min-height: 44px;
+  padding: 10px 0 11px;
+  margin-bottom: -1px;
+  display: inline-flex;
+  align-items: center;
+}
+
+#es-grammar-studio-root .gd-tab-btn.active {
+  color: var(--text);
+  font-weight: 500;
+  border-bottom: 2px solid var(--primary);
+}
+
+#es-grammar-studio-root .gd-setting-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+#es-grammar-studio-root .gd-count-chips {
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+#es-grammar-studio-root .gd-chip {
+  min-height: 44px;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--muted);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+#es-grammar-studio-root .gd-chip.active {
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  border-bottom-color: var(--primary);
+}
+
+#es-grammar-studio-root .gd-hud-skill-tag {
+  background: transparent;
+  padding: 0;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+#es-grammar-studio-root .gd-change-skill,
+#es-grammar-studio-root .di-info-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Paper Rule: open cream feedback & summary (no boxed slabs or left accent bars) */
+#es-grammar-studio-root .egs-feedback {
+  background: transparent;
+  border: none;
+  border-top: 1.5px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 16px 0;
+}
+
+#es-grammar-studio-root .egs-feedback--correct {
+  border-top-color: var(--success);
+}
+
+#es-grammar-studio-root .egs-feedback--wrong {
+  border-top-color: var(--danger);
+}
+
+#es-grammar-studio-root .egs-summary {
+  background: transparent;
+  border: none;
+  border-top: 1.5px solid var(--primary);
+  border-radius: 0;
+  padding: 24px 0 0;
+  text-align: left;
+}
+
+#es-grammar-studio-root .egs-summary-title {
+  font-weight: 400;
+  font-size: 1.7rem;
+}
+
+#es-grammar-studio-root .egs-summary-pct {
+  font-weight: 400;
+  font-size: 2.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#es-grammar-studio-root .egs-summary-pct--mid {
+  color: var(--ochre-text, #855A08);
+}
+
+[data-theme="dark"] #es-grammar-studio-root .egs-summary-pct--mid {
+  color: var(--ochre, #E3A72F);
+}
+
+#es-grammar-studio-root .egs-summary-desc {
+  margin: 0 0 20px;
+}
+
+#es-grammar-studio-root .egs-review-list {
+  gap: 0;
+  border-top: 1px solid var(--primary);
+}
+
+#es-grammar-studio-root .egs-review-card {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 14px 0;
+}
+
+#es-grammar-studio-root .egs-review-sentence {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.02rem;
+}
+
+#es-grammar-studio-root .egs-summary-actions {
+  justify-content: flex-start;
+  align-items: center;
+}
+
+@media (hover: hover) {
+  #es-grammar-studio-root .gd-tab-btn:hover,
+  #es-grammar-studio-root .gd-chip:hover {
+    color: var(--text);
+  }
+}
+
+@media (max-width: 639px) {
+  #es-grammar-studio-root .gd-settings {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+  #es-grammar-studio-root .gd-tab-btn.active {
+    border-bottom-width: 1.5px;
+  }
+}
+
+
 
 
 
