@@ -307,13 +307,13 @@ const SpeakingDriller = (function () {
             <div class="sp-studio-wrap">
                 <div class="sp-studio-nav" role="tablist" aria-label="Speaking Studio modes">
                     <button type="button" id="sp-tab-drills" class="sp-studio-tab ${_activeStudioTab === STUDIO_TAB.DRILLS ? 'active' : ''}" data-studio-tab="drills" role="tab" aria-selected="${_activeStudioTab === STUDIO_TAB.DRILLS}" aria-controls="sp-studio-body">
-                        <span class="sp-tab-full">Sentence Drills</span><span class="sp-tab-short" aria-hidden="true">Drills</span>
+                        <span class="sp-tab-full">Sentence Drills</span><span class="sp-tab-short">Drills</span>
                     </button>
                     <button type="button" id="sp-tab-production" class="sp-studio-tab ${_activeStudioTab === STUDIO_TAB.PRODUCTION ? 'active' : ''}" data-studio-tab="production" role="tab" aria-selected="${_activeStudioTab === STUDIO_TAB.PRODUCTION}" aria-controls="sp-studio-body">
-                        <span class="sp-tab-full">Verbal Production</span><span class="sp-tab-short" aria-hidden="true">Production</span>
+                        <span class="sp-tab-full">Verbal Production</span><span class="sp-tab-short">Production</span>
                     </button>
                     <button type="button" id="sp-tab-scenarios" class="sp-studio-tab ${_activeStudioTab === STUDIO_TAB.SCENARIOS ? 'active' : ''}" data-studio-tab="scenarios" role="tab" aria-selected="${_activeStudioTab === STUDIO_TAB.SCENARIOS}" aria-controls="sp-studio-body">
-                        <span class="sp-tab-full">Conversation Scenarios</span><span class="sp-tab-short" aria-hidden="true">Scenarios</span>
+                        <span class="sp-tab-full">Conversation Scenarios</span><span class="sp-tab-short">Scenarios</span>
                     </button>
                 </div>
                 <div class="sp-studio-body" id="sp-studio-body" role="tabpanel" aria-labelledby="${activeTabId}"></div>

@@ -427,7 +427,8 @@ const MusicDriller = (function () {
     }
 
     function _getCurrentSong() {
-        return _songs.find(s => s.id === _currentSongId) || _songs[0];
+        if (!_currentSongId) return null;
+        return _songs.find(s => s.id === _currentSongId) || null;
     }
 
     function _renderBaseHtml() {
@@ -444,39 +445,56 @@ const MusicDriller = (function () {
         const current = _getCurrentSong();
         const tLang = _targetLangAttr();
         const offline = _isOffline();
-        const optionsHtml = _songs.map(s => `
-            <option value="${_esc(s.id)}" ${s.id === current.id ? 'selected' : ''}>
-                ${_esc(s.title)} — ${_esc(s.artist)} (${_esc(s.level || 'All')}${s.origin ? ' · ' + _esc(s.origin) : ''})
-            </option>
-        `).join('');
+
+        if (!current) {
+            return `
+                <div class="wk-music-root">
+                    <div class="sp-setup-head wk-music-intro">
+                        <h2 class="sp-setup-title">Learn from Music</h2>
+                        <p class="sp-setup-desc wk-music-desc">
+                            Listen to authentic songs, fill in missing lyrics, and tap any word for definitions and notes.
+                        </p>
+                    </div>
+                    <div class="ls-task-list">
+                        ${_songs.map(s => `
+                            <button type="button" class="ls-task-card" data-pick-song="${_esc(s.id)}">
+                                <div class="ls-task-meta">
+                                    <span class="sp-level-pill">${_esc(s.level || 'All')}</span>
+                                    ${s.origin ? `<span class="ls-format-tag">${_esc(s.origin)}</span>` : ''}
+                                </div>
+                                <div class="ls-task-title" lang="${tLang}">${_esc(s.title)}</div>
+                                <div class="ls-task-context">${_esc(s.artist || '')}</div>
+                                <span class="ls-task-cta">Open →</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
 
         return `
             <div class="wk-music-root">
-                <div class="sp-setup-head wk-music-intro">
-                    <p class="sp-setup-desc wk-music-desc">
-                        Poetic lyrics reading and aural Cloze with authentic music. Listen to the track, complete missing phrases, or inspect vocabulary with cultural and grammatical footnotes.
-                    </p>
-                </div>
-
                 <div class="wk-music-shelf">
                     <div class="wk-music-cluster">
-                        <label for="wk-music-song-picker" class="wk-music-shelf-label">Song:</label>
-                        <select id="wk-music-song-picker" class="wk-music-song-select">
-                            ${optionsHtml}
-                        </select>
+                        <button type="button" class="sp-btn-link" data-action="back-to-songs">← All songs</button>
                     </div>
 
                     <div class="wk-music-cluster">
-                        <button type="button" class="wk-music-btn ${_showTranslations ? 'is-active' : ''}" id="wk-music-toggle-trans" aria-pressed="${_showTranslations ? 'true' : 'false'}">
+                        <button type="button" class="wk-music-toggle-btn ${_showTranslations ? 'is-on' : ''}" id="wk-music-toggle-trans" aria-pressed="${_showTranslations ? 'true' : 'false'}">
                             ${_showTranslations ? 'Translations: On' : 'Translations: Off'}
                         </button>
                     </div>
                 </div>
 
+                <div class="wk-music-header">
+                    <h2 class="wk-music-title" lang="${tLang}">${_esc(current.title)}</h2>
+                    <p class="wk-music-lede">${_esc(current.artist || '')}${current.level ? ' · ' + _esc(current.level) : ''}${current.origin ? ' · ' + _esc(current.origin) : ''}</p>
+                </div>
+
                 <div class="wk-music-tabs" role="tablist" aria-label="Music practice mode">
                     <button type="button" class="wk-music-tab ${_activeMode === 'easy' ? 'is-active' : ''}" data-mode="easy" role="tab" aria-selected="${_activeMode === 'easy' ? 'true' : 'false'}">Easy</button>
                     <button type="button" class="wk-music-tab ${_activeMode === 'hard' ? 'is-active' : ''}" data-mode="hard" role="tab" aria-selected="${_activeMode === 'hard' ? 'true' : 'false'}">Hard</button>
-                    <button type="button" class="wk-music-tab ${_activeMode === 'understand' ? 'is-active' : ''}" data-mode="understand" role="tab" aria-selected="${_activeMode === 'understand' ? 'true' : 'false'}">Understand the lyrics</button>
+                    <button type="button" class="wk-music-tab ${_activeMode === 'understand' ? 'is-active' : ''}" data-mode="understand" role="tab" aria-selected="${_activeMode === 'understand' ? 'true' : 'false'}">Lyrics</button>
                 </div>
 
                 <div class="wk-music-grid">
@@ -485,7 +503,7 @@ const MusicDriller = (function () {
                             ${offline ? `
                                 <div class="wk-media-offline-notice" role="status">
                                     <strong>Offline</strong>
-                                    <span>YouTube playback needs an internet connection. Lyrics, word lookup, and Cloze exercises still work offline.</span>
+                                    <span>YouTube playback needs an internet connection. Lyrics, word lookup, and fill-in-the-blank exercises still work offline.</span>
                                 </div>
                             ` : `
                                 <iframe id="wk-music-yt-iframe"
@@ -508,11 +526,11 @@ const MusicDriller = (function () {
                         </div>
 
                         <div class="wk-music-helper" id="wk-music-helper-text">
-                            Play the song. Select the missing words from the roll-down choices as you hear them.
+                            Play the song and choose the missing words as you hear them.
                         </div>
                     </aside>
 
-                    <main class="wk-music-lyrics-col">
+                    <section class="wk-music-lyrics-col" aria-label="Song lyrics and exercises">
                         <div class="wk-music-lyrics-sheet" id="wk-music-lyrics-sheet" lang="${tLang}">
                             <!-- Rendered by _renderSheet -->
                         </div>
@@ -522,7 +540,7 @@ const MusicDriller = (function () {
                             <button type="button" class="wk-music-btn" id="wk-music-btn-reveal">Reveal Answers</button>
                             <button type="button" class="wk-music-btn" id="wk-music-btn-reset">Reset</button>
                         </div>
-                    </main>
+                    </section>
                 </div>
 
                 <!-- Lexicon Popup -->
@@ -924,7 +942,7 @@ const MusicDriller = (function () {
         if (!toastEl) {
             toastEl = document.createElement('div');
             toastEl.id = 'wk-music-toast';
-            toastEl.style.cssText = 'position:fixed;bottom:20px;right:20px;background:#102A47;color:#fff;padding:8px 14px;border-radius:2px;font-size:12px;z-index:3000;';
+            toastEl.style.cssText = 'position:fixed;bottom:20px;right:20px;background:#102A47;color:#fff;padding:8px 14px;border-radius:2px;font-size:13px;z-index:3000;';
             document.body.appendChild(toastEl);
         }
         toastEl.textContent = msg;
@@ -936,16 +954,37 @@ const MusicDriller = (function () {
         const root = _container;
         if (!root) return;
 
-        // Song picker select
-        const picker = root.querySelector('#wk-music-song-picker');
-        if (picker) {
-            picker.addEventListener('change', (e) => _loadSong(e.target.value));
+        // Open-row catalog picker
+        root.querySelectorAll('[data-pick-song]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                _currentSongId = btn.getAttribute('data-pick-song');
+                _container.innerHTML = _renderBaseHtml();
+                _attachEvents();
+                _renderSheet();
+            });
+        });
+
+        // Back to songs catalog
+        const backBtn = root.querySelector('[data-action="back-to-songs"]');
+        if (backBtn) {
+            backBtn.addEventListener('click', () => {
+                const iframe = document.getElementById('wk-music-yt-iframe');
+                if (iframe) iframe.src = 'about:blank';
+                _hideLexiconPop();
+                _currentSongId = null;
+                _container.innerHTML = _renderBaseHtml();
+                _attachEvents();
+            });
         }
 
         // Translations toggle
         const toggleBtn = root.querySelector('#wk-music-toggle-trans');
         if (toggleBtn) {
-            toggleBtn.addEventListener('click', _toggleTranslations);
+            toggleBtn.addEventListener('click', () => {
+                _toggleTranslations();
+                toggleBtn.classList.toggle('is-on', _showTranslations);
+                toggleBtn.classList.remove('is-active');
+            });
         }
 
         // Mode tabs
@@ -983,15 +1022,18 @@ const MusicDriller = (function () {
     async function render(container, options) {
         const gen = ++_renderGen;
         _container = container;
+        container.innerHTML = '<div class="gd-loading">Loading songs…</div>';
         _songs = await _loadSongs();
         if (gen !== _renderGen) return;
-        if ((!_currentSongId || !_songs.some(s => s.id === _currentSongId)) && _songs.length) {
-            _currentSongId = _songs[0].id;
+        if (options && options.songId && _songs.some(s => s.id === options.songId)) {
+            _currentSongId = options.songId;
+        } else {
+            _currentSongId = null;
         }
 
         container.innerHTML = _renderBaseHtml();
         _attachEvents();
-        _renderSheet();
+        if (_currentSongId) _renderSheet();
     }
 
     function stop() {

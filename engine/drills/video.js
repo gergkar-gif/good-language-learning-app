@@ -298,7 +298,8 @@ const VideoDriller = (function () {
     }
 
     function _getCurrentVideo() {
-        return _videos.find(v => v.id === _currentVideoId) || _videos[0];
+        if (!_currentVideoId) return null;
+        return _videos.find(v => v.id === _currentVideoId) || null;
     }
 
     function _renderBaseHtml() {
@@ -315,38 +316,55 @@ const VideoDriller = (function () {
         const current = _getCurrentVideo();
         const tLang = _targetLangAttr();
         const offline = _isOffline();
-        const optionsHtml = _videos.map(v => `
-            <option value="${_esc(v.id)}" ${v.id === current.id ? 'selected' : ''}>
-                ${_esc(v.title)} — ${_esc(v.source)} (${_esc(v.level || 'B1')}${v.origin ? ' · ' + _esc(v.origin) : ''})
-            </option>
-        `).join('');
+
+        if (!current) {
+            return `
+                <div class="wk-music-root wk-video-root">
+                    <div class="sp-setup-head wk-music-intro">
+                        <h2 class="sp-setup-title">Learn from Video</h2>
+                        <p class="sp-setup-desc wk-music-desc">
+                            Watch authentic news and interviews, answer comprehension questions, fill in the blanks, or read the transcript with word lookup.
+                        </p>
+                    </div>
+                    <div class="ls-task-list">
+                        ${_videos.map(v => `
+                            <button type="button" class="ls-task-card" data-pick-video="${_esc(v.id)}">
+                                <div class="ls-task-meta">
+                                    <span class="sp-level-pill">${_esc(v.level || 'B1')}</span>
+                                    ${v.origin ? `<span class="ls-format-tag">${_esc(v.origin)}</span>` : ''}
+                                </div>
+                                <div class="ls-task-title" lang="${tLang}">${_esc(v.title)}</div>
+                                <div class="ls-task-context">${_esc(v.source || '')}</div>
+                                <span class="ls-task-cta">Open →</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
 
         return `
             <div class="wk-music-root wk-video-root">
-                <div class="sp-setup-head wk-music-intro">
-                    <p class="sp-setup-desc wk-music-desc">
-                        Authentic video listening practice with native reportage and interviews. Watch the video, solve comprehension quizzes, complete Cloze exercises, or read the verified transcript with word lookup.
-                    </p>
-                </div>
-
                 <div class="wk-music-shelf">
                     <div class="wk-music-cluster">
-                        <label for="wk-video-picker" class="wk-music-shelf-label">Video:</label>
-                        <select id="wk-video-picker" class="wk-music-song-select">
-                            ${optionsHtml}
-                        </select>
+                        <button type="button" class="sp-btn-link" data-action="back-to-videos">← All videos</button>
                     </div>
 
                     <div class="wk-music-cluster">
-                        <button type="button" class="wk-music-btn ${_showTranslations ? 'is-active' : ''}" id="wk-video-toggle-trans" aria-pressed="${_showTranslations ? 'true' : 'false'}">
+                        <button type="button" class="wk-music-toggle-btn ${_showTranslations ? 'is-on' : ''}" id="wk-video-toggle-trans" aria-pressed="${_showTranslations ? 'true' : 'false'}">
                             ${_showTranslations ? 'Translations: On' : 'Translations: Off'}
                         </button>
                     </div>
                 </div>
 
+                <div class="wk-music-header">
+                    <h2 class="wk-music-title" lang="${tLang}">${_esc(current.title)}</h2>
+                    <p class="wk-music-lede">${_esc(current.source || '')}${current.level ? ' · ' + _esc(current.level) : ''}${current.origin ? ' · ' + _esc(current.origin) : ''}</p>
+                </div>
+
                 <div class="wk-music-tabs" role="tablist" aria-label="Video practice mode">
-                    <button type="button" class="wk-music-tab ${_activeTab === 'quiz' ? 'is-active' : ''}" data-video-tab="quiz" role="tab" aria-selected="${_activeTab === 'quiz' ? 'true' : 'false'}">Comprehension Quiz</button>
-                    <button type="button" class="wk-music-tab ${_activeTab === 'cloze' ? 'is-active' : ''}" data-video-tab="cloze" role="tab" aria-selected="${_activeTab === 'cloze' ? 'true' : 'false'}">Fill-in-the-Blank</button>
+                    <button type="button" class="wk-music-tab ${_activeTab === 'quiz' ? 'is-active' : ''}" data-video-tab="quiz" role="tab" aria-selected="${_activeTab === 'quiz' ? 'true' : 'false'}">Quiz</button>
+                    <button type="button" class="wk-music-tab ${_activeTab === 'cloze' ? 'is-active' : ''}" data-video-tab="cloze" role="tab" aria-selected="${_activeTab === 'cloze' ? 'true' : 'false'}">Blanks</button>
                     <button type="button" class="wk-music-tab ${_activeTab === 'transcript' ? 'is-active' : ''}" data-video-tab="transcript" role="tab" aria-selected="${_activeTab === 'transcript' ? 'true' : 'false'}">Transcript</button>
                 </div>
 
@@ -356,7 +374,7 @@ const VideoDriller = (function () {
                             ${offline ? `
                                 <div class="wk-media-offline-notice" role="status">
                                     <strong>Offline</strong>
-                                    <span>YouTube playback needs an internet connection. The quiz, transcript, word lookup, and Cloze exercises still work offline.</span>
+                                    <span>YouTube playback needs an internet connection. The quiz, transcript, word lookup, and fill-in-the-blank exercises still work offline.</span>
                                 </div>
                             ` : `
                                 <iframe id="wk-video-yt-iframe"
@@ -374,12 +392,12 @@ const VideoDriller = (function () {
                         </div>
 
                         <div class="wk-music-status-card">
-                            <span id="wk-video-status-mode-label">Comprehension Quiz</span>
+                            <span id="wk-video-status-mode-label">Quiz</span>
                             <span class="wk-music-badge" id="wk-video-score-readout" aria-live="polite">0 answered</span>
                         </div>
 
                         <div class="wk-music-helper" id="wk-video-helper-text">
-                            Watch the reportage and answer the comprehension questions based on the video arguments and figures.
+                            Watch the video and answer the comprehension questions below.
                         </div>
 
                         <div class="wk-video-cloze-submodes${_activeTab === 'cloze' ? '' : ' hidden'}" id="wk-video-cloze-submodes">
@@ -388,7 +406,7 @@ const VideoDriller = (function () {
                         </div>
                     </aside>
 
-                    <main class="wk-music-lyrics-col">
+                    <section class="wk-music-lyrics-col" aria-label="Video exercises and transcript">
                         <div class="wk-music-lyrics-sheet" id="wk-video-content-sheet" lang="${tLang}">
                             <!-- Rendered by _renderTabBody -->
                         </div>
@@ -398,7 +416,7 @@ const VideoDriller = (function () {
                             <button type="button" class="wk-music-btn" id="wk-video-btn-reveal">Reveal Answers</button>
                             <button type="button" class="wk-music-btn" id="wk-video-btn-reset">Reset</button>
                         </div>
-                    </main>
+                    </section>
                 </div>
             </div>
         `;
@@ -418,24 +436,24 @@ const VideoDriller = (function () {
         if (_activeTab === 'quiz') {
             if (actionsEl) actionsEl.classList.add('hidden');
             if (subModesEl) subModesEl.classList.add('hidden');
-            if (modeLabel) modeLabel.textContent = 'Comprehension Quiz';
-            if (helperText) helperText.textContent = 'Watch the reportage and answer the comprehension questions based on the video arguments and figures.';
+            if (modeLabel) modeLabel.textContent = 'Quiz';
+            if (helperText) helperText.textContent = 'Watch the video and answer the comprehension questions below.';
             _renderQuiz(sheetEl, current);
         } else if (_activeTab === 'cloze') {
             if (actionsEl) actionsEl.classList.remove('hidden');
             if (subModesEl) subModesEl.classList.remove('hidden');
-            if (modeLabel) modeLabel.textContent = _clozeSubMode === 'easy' ? 'Listening Cloze (Easy)' : 'Listening Cloze (Hard)';
+            if (modeLabel) modeLabel.textContent = _clozeSubMode === 'easy' ? 'Fill in the Blanks (Easy)' : 'Fill in the Blanks (Hard)';
             if (helperText) {
                 helperText.textContent = _clozeSubMode === 'easy'
-                    ? 'Listen to the video sentences and select the missing word from the roll-down choices.'
-                    : 'Listen to the video sentences and type the exact missing word into each blank.';
+                    ? 'Listen to the video and choose the missing word for each blank.'
+                    : 'Listen to the video and type the exact missing word into each blank.';
             }
             _renderCloze(sheetEl, current);
         } else {
             if (actionsEl) actionsEl.classList.add('hidden');
             if (subModesEl) subModesEl.classList.add('hidden');
-            if (modeLabel) modeLabel.textContent = 'Authentic Transcript';
-            if (helperText) helperText.textContent = 'Follow along with the verified authentic transcript. Tap any word to look up definitions and grammar in the Lexicon.';
+            if (modeLabel) modeLabel.textContent = 'Transcript';
+            if (helperText) helperText.textContent = 'Follow along with the transcript. Tap any word for definitions and notes.';
             _renderTranscript(sheetEl, current);
         }
 
@@ -448,7 +466,7 @@ const VideoDriller = (function () {
     function _renderQuiz(sheetEl, video) {
         const questions = video.questions || [];
         if (!questions.length) {
-            sheetEl.innerHTML = '<div class="gd-loading">No questions available for this video.</div>';
+            sheetEl.innerHTML = '<div class="gd-empty">No questions available for this video.</div>';
             return;
         }
 
@@ -489,8 +507,28 @@ const VideoDriller = (function () {
                         btn.classList.add('is-dimmed');
                     }
                 } else {
+                    btn.dataset.origIdx = String(origIdx);
                     btn.addEventListener('click', () => {
+                        if (typeof _quizAnswers[q.id] === 'number') return;
                         _quizAnswers[q.id] = origIdx;
+                        // Update this card in-place so keyboard focus is preserved
+                        optList.querySelectorAll('.wk-video-quiz-opt').forEach(optBtn => {
+                            const oIdx = Number(optBtn.dataset.origIdx);
+                            optBtn.disabled = true;
+                            if (oIdx === q.answerIndex) {
+                                optBtn.classList.add('is-correct');
+                            } else if (oIdx === origIdx) {
+                                optBtn.classList.add('is-wrong');
+                            } else {
+                                optBtn.classList.add('is-dimmed');
+                            }
+                        });
+                        if (q.explanation) {
+                            const expl = document.createElement('div');
+                            expl.className = `wk-video-quiz-expl ${origIdx === q.answerIndex ? 'is-correct' : 'is-wrong'}`;
+                            expl.textContent = q.explanation;
+                            card.appendChild(expl);
+                        }
                         const answeredCount = questions.filter(item => typeof _quizAnswers[item.id] === 'number').length;
                         if (answeredCount === questions.length) {
                             const correctCount = questions.filter(item => _quizAnswers[item.id] === item.answerIndex).length;
@@ -502,7 +540,7 @@ const VideoDriller = (function () {
                                 XP.award(Math.max(5, correctCount * 3), 'video-driller', 'Learn from Video');
                             }
                         }
-                        _renderTabBody();
+                        _updateScoreReadout();
                     });
                 }
 
@@ -546,7 +584,7 @@ const VideoDriller = (function () {
     function _renderCloze(sheetEl, video) {
         const clozeLines = video.cloze || [];
         if (!clozeLines.length) {
-            sheetEl.innerHTML = '<div class="gd-loading">No Cloze exercises available for this video.</div>';
+            sheetEl.innerHTML = '<div class="gd-empty">No fill-in-the-blank exercises available for this video.</div>';
             return;
         }
 
@@ -664,7 +702,7 @@ const VideoDriller = (function () {
     function _renderTranscript(sheetEl, video) {
         const paragraphs = video.paragraphs || [];
         if (!paragraphs.length) {
-            sheetEl.innerHTML = '<div class="gd-loading">No transcript available for this video.</div>';
+            sheetEl.innerHTML = '<div class="gd-empty">No transcript available for this video.</div>';
             return;
         }
 
@@ -822,8 +860,8 @@ const VideoDriller = (function () {
         t.style.background = 'var(--ink, #102a47)';
         t.style.color = '#fff';
         t.style.padding = '8px 16px';
-        t.style.borderRadius = '20px';
-        t.style.fontSize = '0.85rem';
+        t.style.borderRadius = '2px';
+        t.style.fontSize = '13px';
         t.style.zIndex = '9999';
         t.textContent = msg;
         document.body.appendChild(t);
@@ -847,26 +885,26 @@ const VideoDriller = (function () {
     function _attachEvents() {
         if (!_container) return;
 
-        // Video picker
-        const picker = document.getElementById('wk-video-picker');
-        if (picker) {
-            picker.addEventListener('change', (e) => {
-                _currentVideoId = e.target.value;
+        // Open-row catalog picker
+        _container.querySelectorAll('[data-pick-video]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                _currentVideoId = btn.getAttribute('data-pick-video');
                 _quizAnswers = {};
                 _clozeChecked = false;
-                const current = _getCurrentVideo();
-                _prepareQuizOptionOrder(current);
-                _renderTabBody();
+                _prepareQuizOptionOrder(_getCurrentVideo());
+                _renderShell();
+            });
+        });
 
+        // Back to videos catalog
+        const backBtn = _container.querySelector('[data-action="back-to-videos"]');
+        if (backBtn) {
+            backBtn.addEventListener('click', () => {
                 const iframe = document.getElementById('wk-video-yt-iframe');
-                if (iframe && current) {
-                    iframe.title = `${current.title || ''} — ${current.source || ''}`;
-                    iframe.src = `https://www.youtube-nocookie.com/embed/${current.youtubeId}?enablejsapi=1&rel=0&modestbranding=1`;
-                }
-                const link = document.getElementById('wk-video-yt-link');
-                if (link && current) {
-                    link.href = `https://www.youtube.com/watch?v=${current.youtubeId}`;
-                }
+                if (iframe) iframe.src = 'about:blank';
+                _currentVideoId = null;
+                _container.innerHTML = _renderBaseHtml();
+                _attachEvents();
             });
         }
 
@@ -876,7 +914,7 @@ const VideoDriller = (function () {
             toggleBtn.addEventListener('click', () => {
                 _showTranslations = !_showTranslations;
                 toggleBtn.textContent = _showTranslations ? 'Translations: On' : 'Translations: Off';
-                toggleBtn.classList.toggle('is-active', _showTranslations);
+                toggleBtn.classList.toggle('is-on', _showTranslations);
                 toggleBtn.setAttribute('aria-pressed', _showTranslations ? 'true' : 'false');
                 _renderTabBody();
             });
@@ -962,14 +1000,17 @@ const VideoDriller = (function () {
 
         if (options && options.videoId && _videos.some(v => v.id === options.videoId)) {
             _currentVideoId = options.videoId;
-        } else if (!_currentVideoId || !_videos.some(v => v.id === _currentVideoId)) {
-            _currentVideoId = _videos[0].id;
+            _quizAnswers = {};
+            _clozeChecked = false;
+            _prepareQuizOptionOrder(_getCurrentVideo());
+            _renderShell();
+        } else {
+            _currentVideoId = null;
+            _quizAnswers = {};
+            _clozeChecked = false;
+            _container.innerHTML = _renderBaseHtml();
+            _attachEvents();
         }
-
-        _quizAnswers = {};
-        _clozeChecked = false;
-        _prepareQuizOptionOrder(_getCurrentVideo());
-        _renderShell();
     }
 
     function stop() {

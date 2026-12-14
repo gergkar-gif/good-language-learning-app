@@ -238,22 +238,16 @@ const ListeningRunner = (function () {
                 ? 'Listen to the audio and choose the matching sentence'
                 : 'Listen to the audio and choose what it means');
 
-        const listenIcon = (typeof Art !== 'undefined') ? Art.icon('listening') : '';
-
         _container.innerHTML = `
             <div class="lr-stage">
-                <div class="lr-stage-meta">
-                    <span class="lr-stage-badge">Listening drill</span>
-                    <span class="lr-stage-sub">${instruction}</span>
-                </div>
+                <p class="lr-stage-sub">${instruction}</p>
                 <div class="lr-audio-wrap lr-stage-controls">
-                    <button type="button" class="lr-play-btn" data-action="play" aria-label="Play audio">
-                        <span class="lr-play-icon">${listenIcon}</span>
-                        <span class="lr-play-label">Play audio</span>
+                    <button type="button" class="ls-listen-disc lr-play-btn" data-action="play" aria-label="Play audio">
+                        <span class="ls-listen-disc-inner" aria-hidden="true"></span>
                     </button>
-                    <button type="button" class="lr-play-btn lr-play-slow" data-action="play-slow" aria-label="Play audio slow">
-                        <span class="lr-play-icon">${listenIcon}</span>
-                        <span class="lr-play-label">Slow</span>
+                    <span class="lr-play-label">Tap to listen</span>
+                    <button type="button" class="lr-play-slow-btn" data-action="play-slow" aria-label="Play audio slowly">
+                        Play slowly (0.75×)
                     </button>
                 </div>
             </div>
@@ -282,8 +276,8 @@ const ListeningRunner = (function () {
                 _played = true;
                 _container.querySelector('.lr-answer').classList.remove('hidden');
             }
-            const label = playBtn.querySelector('.lr-play-label');
-            if (label) label.textContent = 'Replay audio';
+            const label = _container.querySelector('.lr-play-label');
+            if (label) label.textContent = 'Tap to replay';
         });
 
         const playSlowBtn = _container.querySelector('[data-action="play-slow"]');

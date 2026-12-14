@@ -515,18 +515,18 @@ const ListeningStudio = (function () {
 
         _container.innerHTML = `
             <div class="sp-studio-wrap ls-studio-wrap">
-                <div class="sp-studio-nav ls-studio-nav" role="tablist">
+                <div class="sp-studio-nav ls-studio-nav" role="tablist" aria-label="Listening Studio modes">
                     <button type="button" class="sp-studio-tab ${_activeStudioTab === STUDIO_TAB.COMPREHENSION ? 'active' : ''}" data-studio-tab="comprehension" role="tab" aria-selected="${_activeStudioTab === STUDIO_TAB.COMPREHENSION}">
-                        Exam-Style Listening
+                        <span class="sp-tab-full">Exam</span><span class="sp-tab-short">Exam</span>
                     </button>
                     <button type="button" class="sp-studio-tab ${_activeStudioTab === STUDIO_TAB.DECODING ? 'active' : ''}" data-studio-tab="decoding" role="tab" aria-selected="${_activeStudioTab === STUDIO_TAB.DECODING}">
-                        Train Your Ear
+                        <span class="sp-tab-full">Ear Training</span><span class="sp-tab-short">Ear</span>
                     </button>
                     <button type="button" class="sp-studio-tab ${_activeStudioTab === STUDIO_TAB.MUSIC ? 'active' : ''}" data-studio-tab="music" role="tab" aria-selected="${_activeStudioTab === STUDIO_TAB.MUSIC}">
-                        Learn from Music
+                        <span class="sp-tab-full">Music</span><span class="sp-tab-short">Music</span>
                     </button>
                     <button type="button" class="sp-studio-tab ${_activeStudioTab === STUDIO_TAB.VIDEO ? 'active' : ''}" data-studio-tab="video" role="tab" aria-selected="${_activeStudioTab === STUDIO_TAB.VIDEO}">
-                        Learn from Video
+                        <span class="sp-tab-full">Video</span><span class="sp-tab-short">Video</span>
                     </button>
                 </div>
                 <div class="sp-studio-body ls-studio-body" id="ls-studio-mount"></div>
@@ -702,10 +702,10 @@ const ListeningStudio = (function () {
                 ${_audioUnavailableNoticeHtml()}
 
                 <div class="ls-exam-protocol-banner">
-                    <div class="ls-protocol-badge">CEFR 2-Pass Protocol</div>
+                    <div class="ls-protocol-badge">Two-Pass Listening</div>
                     <p>
-                        In this task, you will hear the recording <strong>twice</strong>. There will be a short pause between the two listenings.
-                        Before listening, review the questions below so you know what details to focus on.
+                        You will hear the recording <strong>twice</strong>, with a short pause in between.
+                        Read the questions below first so you know what to listen for.
                     </p>
                 </div>
 
@@ -729,8 +729,8 @@ const ListeningStudio = (function () {
                 </div>
 
                 <div class="sp-action-row ls-action-row-top">
-                    <button type="button" class="btn btn-primary ls-start-btn" data-action="start-listening">
-                        ▶ Begin Listening (Pass 1 of 2)
+                    <button type="button" class="btn btn-primary ls-start-btn" data-action="start-listening" ${(typeof ParlourTTS !== 'undefined' && typeof ParlourTTS.available === 'function' && !ParlourTTS.available()) ? 'disabled' : ''}>
+                        Begin Listening (Pass 1 of 2)
                     </button>
                 </div>
             </div>
@@ -777,9 +777,10 @@ const ListeningStudio = (function () {
                 <div class="ls-questions-container" id="ls-questions-list"></div>
 
                 <!-- Submission Controls -->
-                <div class="sp-action-row ls-action-row-top">
+                <div class="sp-action-row ls-action-row-top ls-submit-row">
+                    <span class="ls-answered-count" id="ls-answered-count" aria-live="polite">${(_selectedTask.questions || []).filter(q => _userAnswers[q.id] !== undefined).length} of ${(_selectedTask.questions || []).length} answered</span>
                     <button type="button" class="btn btn-primary" id="ls-submit-answers-btn" data-action="submit-answers">
-                        Check Answers & Review Evidence
+                        Check Answers &amp; Review
                     </button>
                 </div>
             </div>
@@ -797,9 +798,13 @@ const ListeningStudio = (function () {
         const submitBtn = mount.querySelector('[data-action="submit-answers"]');
         if (submitBtn) {
             submitBtn.addEventListener('click', () => {
+                const questions = (_selectedTask && _selectedTask.questions) || [];
+                const answeredCount = questions.filter(q => _userAnswers[q.id] !== undefined).length;
+                if (questions.length > 0 && answeredCount < questions.length && typeof window !== 'undefined' && typeof window.confirm === 'function') {
+                    if (!window.confirm(`You have answered ${answeredCount} of ${questions.length} questions. Submit anyway?`)) return;
+                }
                 _stopAudio();
                 if (_selectedTask) {
-                    const questions = _selectedTask.questions || [];
                     const correct = questions.filter(q => _userAnswers[q.id] === q.correct).length;
                     if (questions.length > 0 && typeof DrillHistory !== 'undefined' && DrillHistory.record) {
                         DrillHistory.record('listening', { correct, wrong: questions.length - correct });
@@ -823,58 +828,52 @@ const ListeningStudio = (function () {
 
         let statusTitle = '';
         let statusSub = '';
-        let controlsHtml = '';
+        let discAction = 'audio-play';
+        let discLabel = `Play Pass ${_currentPass}`;
+        let extraControlsHtml = '';
 
         if (_isPlaying) {
             const turn = (_selectedTask.audio && _selectedTask.audio.turns && _currentTurnIndex >= 0)
                 ? _selectedTask.audio.turns[_currentTurnIndex]
                 : null;
 
-            statusTitle = `Pass ${_currentPass} of 2: Playing audio`;
-            statusSub = turn ? `Speaking: ${turn.speaker}` : 'Listening attentively...';
-
-            controlsHtml = `
-                <button type="button" class="lt-audio-btn lt-audio-btn-stop" data-action="audio-pause">⏸ Stop Audio</button>
-                <button type="button" class="lt-audio-btn-sm" data-action="toggle-speed">${_playbackSpeed}x Speed</button>
-            `;
+            statusTitle = `Pass ${_currentPass} of 2 · Playing`;
+            statusSub = turn ? `Speaking: ${turn.speaker}` : 'Listening…';
+            discAction = 'audio-pause';
+            discLabel = 'Stop audio';
+            extraControlsHtml = `<button type="button" class="lt-audio-btn-sm" data-action="toggle-speed">${_playbackSpeed}x Speed</button>`;
         } else if (_intermissionTimer) {
-            statusTitle = 'Intermission: Pause between listenings';
-            statusSub = `Second listen begins in ${_countdownSeconds}s — review your answers.`;
-
-            controlsHtml = `
-                <button type="button" class="btn btn-primary lt-audio-btn" data-action="skip-pause">▶ Skip to Second Listen</button>
-            `;
+            statusTitle = 'Pause between listenings';
+            statusSub = `Pass 2 begins in ${_countdownSeconds}s — review your answers.`;
+            discAction = 'skip-pause';
+            discLabel = 'Start Pass 2 now';
+            extraControlsHtml = `<button type="button" class="lt-audio-btn-sm" data-action="skip-pause">Skip pause</button>`;
         } else if (_currentPass === 2 && !_isPlaying) {
-            statusTitle = 'Listening Complete';
-            statusSub = 'Both passes finished. Review your answers below and submit.';
-
-            controlsHtml = `
-                <button type="button" class="lt-audio-btn" data-action="replay-pass-2">↺ Replay Pass 2</button>
-                <button type="button" class="lt-audio-btn-sm" data-action="toggle-speed">${_playbackSpeed}x Speed</button>
-            `;
+            statusTitle = 'Both listenings complete';
+            statusSub = 'Tap the disc to replay Pass 2, or check your answers below.';
+            discAction = 'replay-pass-2';
+            discLabel = 'Replay Pass 2';
+            extraControlsHtml = `<button type="button" class="lt-audio-btn-sm" data-action="toggle-speed">${_playbackSpeed}x Speed</button>`;
         } else {
             statusTitle = `Pass ${_currentPass} of 2 ready`;
-            statusSub = 'Press play when ready.';
-
-            controlsHtml = `
-                <button type="button" class="btn btn-primary lt-audio-btn" data-action="audio-play">▶ Play Pass ${_currentPass}</button>
-            `;
+            statusSub = 'Tap the disc to begin listening.';
+            discAction = 'audio-play';
+            discLabel = `Play Pass ${_currentPass}`;
+            extraControlsHtml = `<button type="button" class="lt-audio-btn-sm" data-action="toggle-speed">${_playbackSpeed}x Speed</button>`;
         }
 
-        const audioIconHtml = (typeof Art !== 'undefined' && Art.icon)
-            ? Art.icon('listening')
-            : '<svg class="art icon" viewBox="0 0 24 24" role="presentation" aria-hidden="true" focusable="false"><line class="ink-line" x1="4" y1="10" x2="4" y2="14"/><line class="ink-line" x1="8" y1="7" x2="8" y2="17"/><line class="ink-line" x1="12" y1="4" x2="12" y2="20"/><line class="ink-line" x1="16" y1="8" x2="16" y2="16"/><line class="ink-line" x1="20" y1="11" x2="20" y2="13"/></svg>';
-
         consoleEl.innerHTML = `
-            <div class="lt-audio-console-top">
-                <div class="lt-audio-icon ${_isPlaying ? 'is-playing' : ''}" aria-hidden="true">${audioIconHtml}</div>
+            <div class="lt-audio-console-stage">
+                <button type="button" class="ls-listen-disc ${_isPlaying ? 'is-playing' : ''}" data-action="${discAction}" aria-label="${_esc(discLabel)}">
+                    <span class="ls-listen-disc-inner" aria-hidden="true"></span>
+                </button>
                 <div class="lt-audio-status-wrap" role="status" aria-live="polite">
                     <span class="lt-audio-status-label">${_esc(statusTitle)}</span>
                     <span class="lt-audio-status-detail">${_esc(statusSub)}</span>
                 </div>
-            </div>
-            <div class="lt-audio-controls">
-                ${controlsHtml}
+                <div class="lt-audio-controls">
+                    ${extraControlsHtml}
+                </div>
             </div>
         `;
 
@@ -957,6 +956,11 @@ const ListeningStudio = (function () {
                     sibling.classList.toggle('selected', isSelected);
                     sibling.setAttribute('aria-checked', isSelected ? 'true' : 'false');
                 });
+                const countEl = document.getElementById('ls-answered-count');
+                if (countEl) {
+                    const answered = questions.filter(q => _userAnswers[q.id] !== undefined).length;
+                    countEl.textContent = `${answered} of ${questions.length} answered`;
+                }
             });
         });
     }
@@ -987,8 +991,8 @@ const ListeningStudio = (function () {
                     <div class="ls-results-pct">${pct}% Correct</div>
                     <div class="ls-results-desc">
                         ${passed
-                            ? 'Excellent CEFR listening comprehension achieved! You retrieved key details and accurately parsed the conversation.'
-                            : 'Good effort. Review the audio transcript and highlighted evidence quotes below to identify where details differed.'}
+                            ? 'Well done — you caught the key details in the recording.'
+                            : 'Good effort. Review the transcript and evidence quotes below to see what you missed.'}
                     </div>
                 </div>
 
