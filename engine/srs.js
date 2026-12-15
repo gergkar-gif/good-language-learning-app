@@ -240,11 +240,9 @@ const GRADUATION_MIN_STABILITY_DAYS = 180;
 
 function maybeGraduate(card) {
     if (!card || card.reviews < GRADUATION_MIN_REVIEWS) return false;
-    // FSRS stability: about half a year before recall drops to 90%, both
-    // ways round (recognition on the card, production in card.prod).
+    // FSRS stability: about half a year before recall drops to 90%.
     const stability = (typeof card.stability === 'number') ? card.stability : card.interval;
     if (stability < GRADUATION_MIN_STABILITY_DAYS) return false;
-    if (!card.prod || !(card.prod.stability >= GRADUATION_MIN_STABILITY_DAYS)) return false;
     const lemma = cardLemma(card);
     if (isKnown(lemma)) return false;
 
@@ -420,39 +418,24 @@ function isNewCard(card) {
     return !card.lastReviewed && !(card.reviews > 0);
 }
 
-// ---- Directions (docs/srs-spec.md, phase 3) ----
-// Every word has two schedules: recognition ('recog': see the word, recall
-// the meaning) on the card itself, and production ('prod': see the
-// English, recall the word) in card.prod, which holds the same schedule
-// fields (reviews, interval, stability, difficulty, lapses, lastReviewed,
-// nextReview). card.prod appears once recognition stability reaches
-// PROD_UNLOCK_STABILITY_DAYS, so a new word costs one card on day one.
-// `ease` stays on the card: one struggle signal for the word.
-const PROD_UNLOCK_STABILITY_DAYS = 3;
-
-function scheduleOf(card, dir) {
-    return dir === 'prod' ? card.prod : card;
-}
-
 function isCardDue(card, now) {
     const at = now || Date.now();
     return !card.nextReview || new Date(card.nextReview).getTime() <= at;
 }
 
-function dueTime(schedule) {
-    return schedule.nextReview ? new Date(schedule.nextReview).getTime() : 0;
+function dueTime(card) {
+    return card.nextReview ? new Date(card.nextReview).getTime() : 0;
 }
 
 // ---- Trouble words (leeches, docs/srs-spec.md phase 3) ----
-// A word missed LEECH_THRESHOLD times in either direction leaves Review:
-// more of the same schedule isn't helping. Decks lists it under "Trouble
-// words" with help (an example sentence, a Learn round, a better
-// translation), and "Back to review" restarts it with a fresh schedule.
-// The review log keeps its history.
+// A word missed LEECH_THRESHOLD times leaves Review: more of the same
+// schedule isn't helping. Decks lists it under "Trouble words" with help
+// (an example sentence, a Learn round, a better translation), and "Back
+// to review" restarts it with a fresh schedule. The review log keeps its
+// history.
 function isTroubleWord(card) {
     if (!card) return false;
-    const prodLapses = card.prod ? (card.prod.lapses || 0) : 0;
-    return Math.max(card.lapses || 0, prodLapses) >= SRS_CONFIG.LEECH_THRESHOLD;
+    return (card.lapses || 0) >= SRS_CONFIG.LEECH_THRESHOLD;
 }
 
 function troubleWords(lemmas) {
@@ -482,19 +465,6 @@ function setCardTranslation(lemma, english) {
     return true;
 }
 
-// Which direction of a word Review should serve now, or null. One per word
-// at a time: when both are due the more overdue goes first, and rating it
-// moves the other to tomorrow (buryOtherDirection()), so a session never
-// asks "perro?" and then "dog?" with the answer still in view.
-function reviewDirFor(card, now) {
-    if (isTroubleWord(card)) return null;
-    const at = now || Date.now();
-    const recogDue = isCardDue(card, at);
-    const prodDue = !!card.prod && isCardDue(card.prod, at);
-    if (recogDue && prodDue) return dueTime(card.prod) < dueTime(card) ? 'prod' : 'recog';
-    return recogDue ? 'recog' : (prodDue ? 'prod' : null);
-}
-
 // ---- The daily ceiling (docs/srs-spec.md phase 3; defaults agreed
 // 2026-12-05) ----
 // Review answers at most REVIEW_DAILY_CEILING due cards a day per course,
@@ -508,11 +478,11 @@ function localDateString(at) {
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
 
-function reviewItemKey(lemma, dir) {
-    return lemma + '|' + (dir === 'prod' ? 'prod' : 'recog');
+function isDoneToday(doneSet, lemma) {
+    return doneSet.has(lemma) || doneSet.has(lemma + '|recog') || doneSet.has(lemma + '|prod');
 }
 
-// Today's answered reviews in this course: { date, done: [key, …] }.
+// Today's answered reviews in this course: { date, done: [lemma, …] }.
 function loadReviewDay(at) {
     const today = localDateString(at);
     let day = null;
@@ -520,11 +490,10 @@ function loadReviewDay(at) {
     return (day && day.date === today && Array.isArray(day.done)) ? day : { date: today, done: [] };
 }
 
-function noteReviewDone(lemma, dir, at) {
+function noteReviewDone(lemma, at) {
     const day = loadReviewDay(at);
-    const key = reviewItemKey(lemma, dir);
-    if (day.done.indexOf(key) !== -1) return;
-    day.done.push(key);
+    if (!lemma || isDoneToday(new Set(day.done), lemma)) return;
+    day.done.push(lemma);
     try { localStorage.setItem(Lang.key('reviewDay'), JSON.stringify(day)); } catch (error) {}
 }
 
@@ -532,32 +501,23 @@ function reviewsLeftToday(at) {
     return Math.max(0, REVIEW_DAILY_CEILING - loadReviewDay(at).done.length);
 }
 
-// Chance of recalling a direction of a card now (FSRS); 1 when it has no
-// memory yet. Most-forgotten-first order sorts by this.
-function recallChance(card, dir, at) {
-    const s = scheduleOf(card, dir);
-    if (!s || !(s.stability > 0) || !s.lastReviewed) return 1;
-    const days = Math.max(0, ((at || Date.now()) - new Date(s.lastReviewed).getTime()) / DAY_MS);
-    return fsrsLib().retrievability(srsWeights(), days, s.stability);
-}
-
-function isNewItem(item) {
-    return item.dir === 'recog' && isNewCard(item.card);
+// Chance of recalling a card now (FSRS); 1 when it has no memory yet.
+// Most-forgotten-first order sorts by this.
+function recallChance(card, at) {
+    const when = (typeof at === 'string') ? arguments[2] : at;
+    if (!card || !(card.stability > 0) || !card.lastReviewed) return 1;
+    const days = Math.max(0, ((when || Date.now()) - new Date(card.lastReviewed).getTime()) / DAY_MS);
+    return fsrsLib().retrievability(srsWeights(), days, card.stability);
 }
 
 function dueItems(cards, at) {
-    return (cards || [])
-        .map(card => {
-            const dir = reviewDirFor(card, at);
-            return dir ? { card: card, dir: dir } : null;
-        })
-        .filter(Boolean);
+    return (cards || []).filter(card => !isTroubleWord(card) && isCardDue(card, at));
 }
 
 // Due reviews (not new words) across the course, one per word.
 function backlogCount(at) {
     return dueItems(typeof srsDeck !== 'undefined' ? srsDeck : [], at || Date.now())
-        .filter(item => !isNewItem(item)).length;
+        .filter(card => !isNewCard(card)).length;
 }
 
 function newWordsPaused(at) {
@@ -568,7 +528,6 @@ function newWordsPaused(at) {
 // added (docs/srs-spec.md): every path may add words freely, and each day
 // introduces at most NEW_WORDS_DAILY_CAP (engine/xp.js) of them, none while
 // the backlog is over the ceiling. The rest wait their turn, oldest first.
-// A word's first production review is not a new word.
 function newCardsLeftToday() {
     if (newWordsPaused()) return 0;
     const cap = (typeof getDailyNewWordCap === 'function')
@@ -579,26 +538,26 @@ function newCardsLeftToday() {
     return Math.max(0, cap - getDailyNewWords(getTodayString()));
 }
 
-// What a review should serve now: { card, dir } items. Due reviews first,
-// closest to being forgotten first, up to what is left of today's ceiling;
-// then today's remaining new words, oldest first.
+// What a review should serve now: due reviews first, closest to being
+// forgotten first, up to what is left of today's ceiling; then today's
+// remaining new words, oldest first.
 function dueQueue(cards, now) {
     const at = now || Date.now();
     const items = dueItems(cards, at);
     const done = new Set(loadReviewDay(at).done);
     let reviewsLeft = reviewsLeftToday(at);
-    const reviews = items.filter(item => !isNewItem(item))
-        .map(item => ({ item: item, r: recallChance(item.card, item.dir, at) }))
-        .sort((a, b) => (a.r - b.r) || (dueTime(scheduleOf(a.item.card, a.item.dir)) - dueTime(scheduleOf(b.item.card, b.item.dir))))
-        .map(entry => entry.item)
-        .filter(item => {
-            if (done.has(reviewItemKey(cardLemma(item.card), item.dir))) return true;
+    const reviews = items.filter(card => !isNewCard(card))
+        .map(card => ({ card: card, r: recallChance(card, at) }))
+        .sort((a, b) => (a.r - b.r) || (dueTime(a.card) - dueTime(b.card)))
+        .map(entry => entry.card)
+        .filter(card => {
+            if (isDoneToday(done, cardLemma(card))) return true;
             if (reviewsLeft > 0) { reviewsLeft--; return true; }
             return false;
         });
     let newLeft = newCardsLeftToday();
-    const fresh = items.filter(isNewItem)
-        .sort((a, b) => dueTime(a.card) - dueTime(b.card))
+    const fresh = items.filter(isNewCard)
+        .sort((a, b) => dueTime(a) - dueTime(b))
         .filter(() => {
             if (newLeft > 0) { newLeft--; return true; }
             return false;
@@ -611,7 +570,7 @@ function reviewsHeldBack(at) {
     const when = at || Date.now();
     const done = new Set(loadReviewDay(when).done);
     const waiting = dueItems(typeof srsDeck !== 'undefined' ? srsDeck : [], when)
-        .filter(item => !isNewItem(item) && !done.has(reviewItemKey(cardLemma(item.card), item.dir))).length;
+        .filter(card => !isNewCard(card) && !isDoneToday(done, cardLemma(card))).length;
     return Math.max(0, waiting - reviewsLeftToday(when));
 }
 
@@ -631,46 +590,6 @@ function backlogNoteHtml() {
 // actually serves.
 function countDueToday() {
     return dueQueue(typeof srsDeck !== 'undefined' ? srsDeck : []).length;
-}
-
-// Start of the learner's next calendar day.
-function startOfTomorrow(now) {
-    const d = new Date(now);
-    return new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime();
-}
-
-function newProdSchedule(dueAt) {
-    return {
-        reviews: 0, interval: 0, lapses: 0,
-        lastReviewed: null,
-        nextReview: new Date(dueAt).toISOString()
-    };
-}
-
-// Once recognition is stable enough, production starts, due tomorrow.
-function unlockProduction(card, now) {
-    if (card.prod || !(card.stability >= PROD_UNLOCK_STABILITY_DAYS)) return;
-    card.prod = newProdSchedule(startOfTomorrow(now));
-}
-
-// After one direction is rated, the other waits for tomorrow if it is due
-// today (Anki's "bury siblings"). Its memory is untouched: FSRS counts
-// elapsed time from its own lastReviewed.
-function buryOtherDirection(card, dir, now) {
-    const other = dir === 'prod' ? card : card.prod;
-    if (!other) return;
-    const tomorrow = startOfTomorrow(now);
-    if (dueTime(other) < tomorrow) other.nextReview = new Date(tomorrow).toISOString();
-}
-
-// The direction cards were reviewed in before directions had schedules of
-// their own: a per-device setting, production ('en-es') by default.
-function legacyReviewedDirection() {
-    try {
-        return localStorage.getItem('app_reviewDirection') === 'es-en' ? 'recog' : 'prod';
-    } catch (error) {
-        return 'prod';
-    }
 }
 
 function clampEase(ease) {
@@ -706,27 +625,25 @@ function normalizeCard(card) {
         }
     }
 
-    // A card from before directions had schedules: its one schedule
-    // stays recognition. Where it was reviewed English-first (the old
-    // default), production had that history, so it gets a copy;
-    // otherwise production starts when recognition is next due.
-    if (!card.prod && !isNewCard(card) && card.stability >= PROD_UNLOCK_STABILITY_DAYS) {
-        if (legacyReviewedDirection() === 'prod') {
-            card.prod = {
-                reviews: card.reviews, interval: card.interval, lapses: card.lapses,
-                stability: card.stability, difficulty: card.difficulty,
-                lastReviewed: card.lastReviewed, nextReview: card.nextReview
-            };
-        } else {
-            card.prod = newProdSchedule(card.nextReview ? new Date(card.nextReview).getTime() : Date.now());
+    // Cards from the Dec 5–15 dual-schedule build may carry a separate
+    // card.prod schedule: fold any fresher progress and lapses back onto
+    // the single card so nothing reviewed in that window is lost.
+    if (card.prod && typeof card.prod === 'object') {
+        const prodLapses = (typeof card.prod.lapses === 'number' && card.prod.lapses >= 0) ? card.prod.lapses : 0;
+        card.lapses = Math.max(card.lapses, prodLapses);
+        const recogAt = card.lastReviewed ? (Date.parse(card.lastReviewed) || 0) : 0;
+        const prodAt = card.prod.lastReviewed ? (Date.parse(card.prod.lastReviewed) || 0) : 0;
+        if (prodAt > recogAt) {
+            if (typeof card.prod.reviews === 'number' && card.prod.reviews >= 0) card.reviews = card.prod.reviews;
+            if (typeof card.prod.interval === 'number' && card.prod.interval >= 0) card.interval = card.prod.interval;
+            if (typeof card.prod.stability === 'number' && isFinite(card.prod.stability)) card.stability = card.prod.stability;
+            if (typeof card.prod.difficulty === 'number' && isFinite(card.prod.difficulty)) card.difficulty = card.prod.difficulty;
+            card.lastReviewed = card.prod.lastReviewed;
+            if (card.prod.nextReview) card.nextReview = card.prod.nextReview;
         }
+        delete card.prod;
     }
-    if (card.prod) {
-        if (typeof card.prod.reviews !== 'number' || !(card.prod.reviews >= 0)) card.prod.reviews = 0;
-        if (typeof card.prod.lapses !== 'number' || !(card.prod.lapses >= 0)) card.prod.lapses = 0;
-        if (typeof card.prod.interval !== 'number' || !(card.prod.interval >= 0)) card.prod.interval = 0;
-    }
-    card.leech = Math.max(card.lapses, card.prod ? card.prod.lapses : 0) >= SRS_CONFIG.LEECH_THRESHOLD;
+    card.leech = card.lapses >= SRS_CONFIG.LEECH_THRESHOLD;
 
     return card;
 }
@@ -745,11 +662,10 @@ function inferInterval(card) {
 // What a rating would do to a card, without touching it. Used both to apply
 // the rating and to label the rating buttons. `weak` (a correct Match or
 // Blast hit, creditPractice()) is graded as FSRS Hard: recognition, not
-// recall. `dir` is 'recog' (default) or 'prod'.
-function previewSchedule(card, rating, now, dir) {
+// recall.
+function previewSchedule(card, rating, now) {
     now = now || new Date();
-    const s = (dir === 'prod' && card.prod) ? card.prod : card;
-    const reviews = (typeof s.reviews === 'number' && s.reviews >= 0) ? s.reviews : 0;
+    const reviews = (typeof card.reviews === 'number' && card.reviews >= 0) ? card.reviews : 0;
     const currentEase = (typeof card.ease === 'number' && isFinite(card.ease))
         ? card.ease
         : SRS_CONFIG.START_EASE;
@@ -757,8 +673,8 @@ function previewSchedule(card, rating, now, dir) {
 
     const w = srsWeights();
     const grade = rating === 'weak' ? fsrsLib().GRADE.hard : (fsrsLib().GRADE[rating] || fsrsLib().GRADE.good);
-    const memory = memoryOf(s);
-    const elapsed = (memory && s.lastReviewed) ? calendarDaysBetween(s.lastReviewed, now) : 0;
+    const memory = memoryOf(card);
+    const elapsed = (memory && card.lastReviewed) ? calendarDaysBetween(card.lastReviewed, now) : 0;
     const next = fsrsLib().nextState(w, memory, elapsed, grade);
 
     if (rating === 'again') {
@@ -768,66 +684,64 @@ function previewSchedule(card, rating, now, dir) {
 
     let interval = Math.min(SRS_CONFIG.MAX_INTERVAL,
         fsrsLib().nextInterval(w, next.stability, SRS_CONFIG.TARGET_RETENTION));
-    interval = fuzzInterval(interval, card, s === card ? rating : 'prod|' + rating);
+    interval = fuzzInterval(interval, card, rating);
 
     return { ease: ease, interval: interval, dueInMinutes: interval * 24 * 60, reviews: reviews + 1,
         stability: next.stability, difficulty: next.difficulty };
 }
 
-function scheduleCard(card, rating, now, dir, weight) {
+function scheduleCard(card, rating, now, weight) {
     now = now || new Date();
+    const effectiveWeight = (typeof weight === 'string') ? arguments[4] : weight;
     normalizeCard(card);
-    const prod = dir === 'prod' && !!card.prod;
-    const s = prod ? card.prod : card;
 
     // A fractional weight on 'again' (e.g. Blast's 0.2 weak signal) nudges
     // stability, difficulty, and ease 20% toward a full lapse without wiping
     // reviews or collapsing a mature card to 1 minute on one clumsy speed tap.
-    if (rating === 'again' && typeof weight === 'number' && weight > 0 && weight < 1) {
-        const full = previewSchedule(card, 'again', now, prod ? 'prod' : 'recog');
-        const mem = memoryOf(s);
+    if (rating === 'again' && typeof effectiveWeight === 'number' && effectiveWeight > 0 && effectiveWeight < 1) {
+        const full = previewSchedule(card, 'again', now);
+        const mem = memoryOf(card);
         const prevS = mem ? mem.stability : full.stability;
         const prevD = mem ? mem.difficulty : full.difficulty;
         const curEase = (typeof card.ease === 'number' && isFinite(card.ease)) ? card.ease : SRS_CONFIG.START_EASE;
-        const nextS = Math.max(0.1, prevS + weight * (full.stability - prevS));
-        const nextD = prevD + weight * (full.difficulty - prevD);
+        const nextS = Math.max(0.1, prevS + effectiveWeight * (full.stability - prevS));
+        const nextD = prevD + effectiveWeight * (full.difficulty - prevD);
         const w = srsWeights();
         const interval = Math.min(SRS_CONFIG.MAX_INTERVAL,
             Math.max(1, fsrsLib().nextInterval(w, nextS, SRS_CONFIG.TARGET_RETENTION)));
         const candidateDueMs = now.getTime() + interval * DAY_MS;
-        const prevDueMs = s.nextReview ? new Date(s.nextReview).getTime() : candidateDueMs;
+        const prevDueMs = card.nextReview ? new Date(card.nextReview).getTime() : candidateDueMs;
 
-        card.ease = clampEase(curEase + weight * (SRS_CONFIG.EASE_DELTA.again || -0.2));
-        s.stability = nextS;
-        s.difficulty = nextD;
-        s.interval = Math.min(s.interval || interval, interval);
-        s.lastReviewed = now.toISOString();
-        s.nextReview = new Date(Math.min(prevDueMs, candidateDueMs)).toISOString();
+        card.ease = clampEase(curEase + effectiveWeight * (SRS_CONFIG.EASE_DELTA.again || -0.2));
+        card.stability = nextS;
+        card.difficulty = nextD;
+        card.interval = Math.min(card.interval || interval, interval);
+        card.lastReviewed = now.toISOString();
+        card.nextReview = new Date(Math.min(prevDueMs, candidateDueMs)).toISOString();
 
-        const acc = (s.weakLapses || 0) + weight;
+        const acc = (card.weakLapses || 0) + effectiveWeight;
         if (acc >= 0.999) {
-            s.lapses = (s.lapses || 0) + Math.floor(acc + 1e-6);
-            s.weakLapses = Number((acc - Math.floor(acc + 1e-6)).toFixed(4));
+            card.lapses = (card.lapses || 0) + Math.floor(acc + 1e-6);
+            card.weakLapses = Number((acc - Math.floor(acc + 1e-6)).toFixed(4));
         } else {
-            s.weakLapses = Number(acc.toFixed(4));
+            card.weakLapses = Number(acc.toFixed(4));
         }
-        card.leech = Math.max(card.lapses || 0, card.prod ? card.prod.lapses || 0 : 0) >= SRS_CONFIG.LEECH_THRESHOLD;
+        card.leech = (card.lapses || 0) >= SRS_CONFIG.LEECH_THRESHOLD;
         return card;
     }
 
-    const next = previewSchedule(card, rating, now, prod ? 'prod' : 'recog');
+    const next = previewSchedule(card, rating, now);
 
     card.ease = next.ease;
-    s.interval = next.interval;
-    s.reviews = next.reviews;
-    s.stability = next.stability;
-    s.difficulty = next.difficulty;
-    s.lastReviewed = now.toISOString();
-    s.nextReview = new Date(now.getTime() + next.dueInMinutes * 60 * 1000).toISOString();
+    card.interval = next.interval;
+    card.reviews = next.reviews;
+    card.stability = next.stability;
+    card.difficulty = next.difficulty;
+    card.lastReviewed = now.toISOString();
+    card.nextReview = new Date(now.getTime() + next.dueInMinutes * 60 * 1000).toISOString();
 
-    if (rating === 'again') s.lapses = (s.lapses || 0) + 1;
-    if (!prod) unlockProduction(card, now);
-    card.leech = Math.max(card.lapses || 0, card.prod ? card.prod.lapses || 0 : 0) >= SRS_CONFIG.LEECH_THRESHOLD;
+    if (rating === 'again') card.lapses = (card.lapses || 0) + 1;
+    card.leech = (card.lapses || 0) >= SRS_CONFIG.LEECH_THRESHOLD;
 
     return card;
 }
@@ -842,8 +756,6 @@ function scheduleCard(card, rating, now, dir, weight) {
 // 'good', 'hard' and 'weak' only count when the card is due, so replaying a deck
 // can't push its intervals out. A word with no card (never taken on, or
 // already known) is left alone — practising a deck doesn't enrol it.
-// Typed answers ('good', 'hard') are production once the word has a
-// production schedule; recognising and missing are recognition.
 function creditPractice(results, now) {
     now = now || new Date();
     let changed = false;
@@ -851,11 +763,10 @@ function creditPractice(results, now) {
         const card = srsDeck.find(c => cardLemma(c) === result.lemma);
         if (!card || isTroubleWord(card)) return;
         normalizeCard(card);
-        const dir = ((result.rating === 'good' || result.rating === 'hard') && card.prod) ? 'prod' : 'recog';
-        const due = isCardDue(scheduleOf(card, dir), now.getTime());
+        const due = isCardDue(card, now.getTime());
         if (result.rating !== 'again' && !due) return;
-        scheduleCard(card, result.rating, now, dir, result.weight);
-        logRating(result.lemma, result.rating, now, 0, 1, dir);
+        scheduleCard(card, result.rating, now, result.weight);
+        logRating(result.lemma, result.rating, now, 0, 1);
         if (result.rating !== 'again') maybeGraduate(card);
         changed = true;
     });
@@ -872,17 +783,13 @@ function logRating(lemma, rating, now, ms, source, dir, first) {
 
 // ---- Progress (docs/srs-spec.md phase 3) ----
 // A word's state comes from FSRS stability, not a review count: new (never
-// rated), learning (under 3 days), young (3–21), mature (21+). A word is
-// as far along as its weaker direction once production has been reviewed.
+// rated), learning (under 3 days), young (3–21), mature (21+).
 // "Mastered" in summaries means mature or known.
 const STATE_YOUNG_DAYS = 3;
 const STATE_MATURE_DAYS = 21;
 
 function wordStability(card) {
-    const recog = (typeof card.stability === 'number') ? card.stability : (card.interval || 0);
-    const prod = card.prod;
-    if (prod && prod.lastReviewed && typeof prod.stability === 'number') return Math.min(recog, prod.stability);
-    return recog;
+    return (typeof card.stability === 'number') ? card.stability : (card.interval || 0);
 }
 
 function wordState(card) {
@@ -894,8 +801,8 @@ function wordState(card) {
 
 // True retention from the review log: the share of reviews in the last
 // `days` days that were remembered. Only Review ratings count, not a
-// word's first rating and not a second rating of the same direction on
-// the same day (relearning after a miss).
+// word's first rating and not a second rating of the same word on the
+// same day (relearning after a miss).
 function retentionStats(days, now) {
     const at = now || Date.now();
     const since = at - (days || 30) * DAY_MS;
@@ -905,10 +812,9 @@ function retentionStats(days, now) {
     const lastDay = new Map();
     let passed = 0, total = 0;
     entries.forEach(e => {
-        const key = reviewItemKey(e.lemma, e.dir);
         const day = localDateString(e.at);
-        if (lastDay.get(key) === day) return;
-        lastDay.set(key, day);
+        if (lastDay.get(e.lemma) === day) return;
+        lastDay.set(e.lemma, day);
         if (e.at < since) return;
         total++;
         if (e.grade > 1) passed++;
@@ -917,16 +823,16 @@ function retentionStats(days, now) {
 }
 
 // Reviews falling due on each of the next `days` days (today includes
-// anything overdue), each direction counted; trouble words and words not
-// yet started are left out. Before the daily ceiling.
+// anything overdue); trouble words and words not yet started are left
+// out. Before the daily ceiling.
 function reviewForecast(days, now) {
     const n = days || 7;
     const at = now || Date.now();
     const today = new Date(at);
     const start = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
     const counts = new Array(n).fill(0);
-    const add = schedule => {
-        const due = schedule.nextReview ? new Date(schedule.nextReview) : new Date(at);
+    const add = card => {
+        const due = card.nextReview ? new Date(card.nextReview) : new Date(at);
         const dayStart = new Date(due.getFullYear(), due.getMonth(), due.getDate()).getTime();
         const index = Math.max(0, Math.round((dayStart - start) / DAY_MS));
         if (index < n) counts[index]++;
@@ -934,7 +840,6 @@ function reviewForecast(days, now) {
     (typeof srsDeck !== 'undefined' ? srsDeck : []).forEach(card => {
         if (isTroubleWord(card) || isNewCard(card)) return;
         add(card);
-        if (card.prod) add(card.prod);
     });
     return counts;
 }
@@ -1046,18 +951,22 @@ let reviewPractice = false;
 let reviewCardShownAt = 0;   // when the current card appeared, for the review log's answer time
 let practiceOffer = null;  // { words, name } offered once the due cards run out, or null
 
-// Which schedule the card on screen is being reviewed for: 'recog' shows
-// the word and asks for the meaning, 'prod' shows the English and asks for
-// the word (docs/srs-spec.md, phase 3). Set per card by showNextCard(); a
-// session mixes both. Replaces the old global direction switch.
-let currentReviewDir = 'recog';
+// Which side of the card shows first: 'es-en' is recognition (see target
+// language, recall the meaning), 'en-es' is production (see English, recall
+// the word). A study-style preference like XP and the streak, not a property
+// of one course, so it uses a plain key rather than Lang.key().
+const REVIEW_DIRECTION_KEY = 'app_reviewDirection';
+let reviewDirection = 'en-es';
+try {
+    const saved = localStorage.getItem(REVIEW_DIRECTION_KEY);
+    reviewDirection = saved === 'es-en' ? 'es-en' : 'en-es';
+} catch (error) {
+    // Private browsing with storage disabled: the default is fine.
+}
 
 // 'flip' is the original self-honesty flashcard (Show Answer). 'type' asks
-// for the answer first — Check reveals whether it was right, then the same
-// rating buttons as flip mode, so scheduling is identical either way;
-// only how the answer gets revealed changes. Typed answers belong to
-// production: a recognition card is always flipped (cardTypeMode()). A
-// study preference, so a plain key rather than one scoped to a course.
+// for the answer first — Check grades speed and accuracy with a one-tap
+// override, and works in both directions.
 const REVIEW_MODE_KEY = 'app_reviewMode';
 let reviewMode = 'flip';
 try {
@@ -1066,11 +975,52 @@ try {
     // Private browsing with storage disabled: the default is fine.
 }
 
+function updateDirectionToggle() {
+    const btn = document.getElementById('dk-direction-toggle');
+    const esLabel = document.getElementById('dk-direction-es');
+    const enLabel = document.getElementById('dk-direction-en');
+    const langName = (typeof Lang !== 'undefined' && Lang.name) ? Lang.name() : 'Spanish';
+    const isEnglishFirst = reviewDirection !== 'es-en';
+
+    if (btn) {
+        btn.setAttribute('data-direction', reviewDirection);
+        btn.setAttribute('aria-checked', String(isEnglishFirst));
+        btn.setAttribute('aria-label', `Toggle review direction (${langName}, English)`);
+    }
+    if (esLabel) {
+        esLabel.textContent = langName;
+        esLabel.title = `${langName} to English`;
+        esLabel.classList.toggle('dk-direction-active', !isEnglishFirst);
+        esLabel.setAttribute('aria-pressed', String(!isEnglishFirst));
+    }
+    if (enLabel) {
+        enLabel.title = `English to ${langName}`;
+        enLabel.classList.toggle('dk-direction-active', isEnglishFirst);
+        enLabel.setAttribute('aria-pressed', String(isEnglishFirst));
+    }
+}
+
+function setReviewDirection(dir) {
+    const next = dir === 'es-en' ? 'es-en' : 'en-es';
+    if (reviewDirection === next) return;
+    reviewDirection = next;
+    try {
+        localStorage.setItem(REVIEW_DIRECTION_KEY, reviewDirection);
+    } catch (error) {
+        // Private browsing with storage disabled: preference won't survive reload.
+    }
+    updateDirectionToggle();
+    if (currentReviewCard) renderCard();
+}
+
+function toggleReviewDirection() {
+    setReviewDirection(reviewDirection === 'es-en' ? 'en-es' : 'es-en');
+}
+
 function updateModeToggle() {
     const btn = document.getElementById('dk-mode-toggle');
     const flipLabel = document.getElementById('dk-mode-flip');
     const typeLabel = document.getElementById('dk-mode-type');
-    const noteEl = document.getElementById('dk-mode-note');
     const typeMode = reviewMode === 'type';
 
     if (btn) btn.setAttribute('aria-checked', String(typeMode));
@@ -1081,16 +1031,6 @@ function updateModeToggle() {
     if (typeLabel) {
         typeLabel.classList.toggle('dk-direction-active', typeMode);
         typeLabel.setAttribute('aria-pressed', String(typeMode));
-    }
-    if (noteEl) {
-        const showRecogNote = typeMode && !!currentReviewCard && currentReviewDir !== 'prod';
-        if (showRecogNote) {
-            const langName = (typeof Lang !== 'undefined' && Lang.name) ? Lang.name() : 'target language';
-            noteEl.textContent = `Type applies to English → ${langName} cards — flip this card.`;
-        } else {
-            noteEl.textContent = '';
-        }
-        noteEl.classList.toggle('hidden', !showRecogNote);
     }
 }
 
@@ -1118,9 +1058,8 @@ function toggleReviewMode() {
     if (currentReviewCard) renderCard();
 }
 
-// Type mode applies to production cards only.
 function cardTypeMode() {
-    return reviewMode === 'type' && currentReviewDir === 'prod';
+    return reviewMode === 'type';
 }
 
 function updateReviewBanner() {
@@ -1161,9 +1100,6 @@ function startReviewSession(lemmas, name, options) {
                 const card = Object.assign({}, existing);
                 card._original = existing;
                 card._seenInSession = false;
-                // The direction that is due; a practice round of words not
-                // due asks for the word once production has started.
-                card._dir = reviewDirFor(existing) || (existing.prod ? 'prod' : 'recog');
                 return card;
             }
             return {
@@ -1174,7 +1110,6 @@ function startReviewSession(lemmas, name, options) {
                 source: name || 'deck',
                 isEphemeral: true,
                 reviews: 0,
-                _dir: 'recog',
                 _seenInSession: false
             };
         });
@@ -1367,17 +1302,19 @@ function inScope(card) {
     return !reviewScope || reviewScope.has(cardLemma(card));
 }
 
-// What the session can still serve, as { card, dir } entries.
+// What the session can still serve.
 function getDueCards() {
     if (scopedSessionCards) {
-        return scopedSessionCards.filter(card => !card._seenInSession)
-            .map(card => ({ card: card, dir: card._dir || 'recog' }));
+        return scopedSessionCards.filter(card => !card._seenInSession);
     }
     return dueQueue(srsDeck.filter(inScope));
 }
 
 function getNewCards() {
-    return getDueCards().filter(item => item.dir === 'recog' && isNewCard(item.card));
+    if (scopedSessionCards) {
+        return scopedSessionCards.filter(card => !card._seenInSession && (card.reviews || 0) === 0);
+    }
+    return getDueCards().filter(isNewCard);
 }
 
 // Fisher-Yates on a copy — the deck itself keeps its order.
@@ -1409,6 +1346,8 @@ function updateReviewStats() {
 }
 
 function showNextCard() {
+    updateDirectionToggle();
+
     const cardEl = document.getElementById('review-card');
     const emptyEl = document.getElementById('review-empty');
     const summaryEl = document.getElementById('review-summary');
@@ -1427,34 +1366,34 @@ function showNextCard() {
     if (limitReached && !hasPendingRelearn) {
         if (cardEl) cardEl.style.display = 'none';
         currentReviewCard = null;
-    cardPausedAt = null;
-    cardPausedTotalMs = 0;
+        cardPausedAt = null;
+        cardPausedTotalMs = 0;
         if (emptyEl) emptyEl.style.display = 'none';
         renderReviewSessionSummary();
         return;
     }
 
-    let next = null;   // { card, dir }
+    let nextCard = null;
     const now = Date.now();
     // 1. Relearning card whose 1-minute interval has arrived takes top priority
-    const readyRelearnIdx = sessionRelearningQueue.findIndex(e => !e.at || e.at <= now);
+    const readyRelearnIdx = sessionRelearningQueue.findIndex(c => !c._relearnAt || c._relearnAt <= now);
 
     if (readyRelearnIdx !== -1) {
-        next = sessionRelearningQueue[readyRelearnIdx];
+        nextCard = sessionRelearningQueue[readyRelearnIdx];
     } else if (dueCards.length > 0 && !limitReached) {
         // 2. Next fresh card from due pool
         const pool = (reviewLimit && dueCards.length > reviewLimit) ? dueCards.slice(0, reviewLimit) : dueCards;
-        next = shuffled(pool)[0];
+        nextCard = shuffled(pool)[0];
     } else if (sessionRelearningQueue.length > 0) {
         // 3. No more fresh cards to show: serve pending relearning cards even before the 1m timer expires
-        next = sessionRelearningQueue[0];
+        nextCard = sessionRelearningQueue[0];
     }
 
-    if (!next) {
+    if (!nextCard) {
         if (cardEl) cardEl.style.display = 'none';
         currentReviewCard = null;
-    cardPausedAt = null;
-    cardPausedTotalMs = 0;
+        cardPausedAt = null;
+        cardPausedTotalMs = 0;
         updateReviewStats();   // the header's Due/New counts, now that the session is over
 
         // A session that actually reviewed something gets the real summary;
@@ -1487,8 +1426,7 @@ function showNextCard() {
     if (emptyEl) emptyEl.style.display = 'none';
     if (summaryEl) summaryEl.style.display = 'none';
 
-    currentReviewCard = next.card;
-    currentReviewDir = next.dir === 'prod' ? 'prod' : 'recog';
+    currentReviewCard = nextCard;
     reviewCardShownAt = Date.now();
     normalizeCard(currentReviewCard);
 
@@ -1530,8 +1468,8 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
     });
 }
 
-// Draws currentReviewCard in the direction it is being reviewed for
-// (currentReviewDir). Split out from showNextCard() so switching Flip/Type
+// Draws currentReviewCard in whichever direction reviewDirection currently
+// asks for. Split out from showNextCard() so toggling direction or Flip/Type
 // mid-review can redraw the same card instead of skipping to a new one.
 function renderCard() {
     if (!currentReviewCard) return;
@@ -1552,7 +1490,7 @@ function renderCard() {
     // show it (Lexicon.withArticle) — silently a no-op for anything that
     // isn't a noun with a known simple gender.
     const spanishDisplay = Lexicon.withArticle(targetWord);
-    const englishFirst = currentReviewDir === 'prod';
+    const englishFirst = reviewDirection === 'en-es';
 
     const spanishHtml = esc(spanishDisplay) + (typeof ParlourTTS !== 'undefined' ? ParlourTTS.button(targetWord, { type: 'vocabulary' }) : '');
     if (typeof ParlourTTS !== 'undefined' && ParlourTTS.preload && targetWord) {
@@ -1600,7 +1538,7 @@ function renderCard() {
     document.getElementById('review-type-input').classList.toggle('hidden', !typeMode);
     const diacriticsEl = document.getElementById('review-type-diacritics');
     if (diacriticsEl) {
-        if (typeMode && typeof UI !== 'undefined' && UI.diacriticsBarHtml) {
+        if (typeMode && englishFirst && typeof UI !== 'undefined' && UI.diacriticsBarHtml) {
             diacriticsEl.innerHTML = UI.diacriticsBarHtml('#review-type-field');
         } else {
             diacriticsEl.innerHTML = '';
@@ -1637,7 +1575,7 @@ function renderCard() {
                 }
             });
         }
-        if (typeMode && (!window.matchMedia || !window.matchMedia('(max-width: 639px)').matches)) {
+        if (typeMode && (typeof window === 'undefined' || !window.matchMedia || !window.matchMedia('(max-width: 639px)').matches)) {
             field.focus({ preventScroll: true });
         }
     }
@@ -1673,6 +1611,7 @@ function renderCard() {
 
     updateRatingLabels();
     updateReviewStats();
+    updateDirectionToggle();
     updateModeToggle();
 
     const cardEl = document.getElementById('review-card');
@@ -1695,7 +1634,7 @@ function updateRatingLabels() {
     ['again', 'hard', 'good', 'easy'].forEach(rating => {
         const label = document.querySelector('.review-rate-' + rating + ' .review-rate-time');
         if (!label) return;
-        label.textContent = formatInterval(previewSchedule(scheduledCardFor(currentReviewCard), rating, now, currentReviewDir).dueInMinutes);
+        label.textContent = formatInterval(previewSchedule(scheduledCardFor(currentReviewCard), rating, now).dueInMinutes);
     });
 }
 
@@ -1901,6 +1840,7 @@ function checkTypedAnswer() {
     const hintEl = document.getElementById('review-type-hint');
     if (hintEl) hintEl.classList.add('hidden');
 
+    const englishFirst = reviewDirection === 'en-es';
     const typed = srsNormalise(rawTyped);
 
     const elapsedMs = getTypedCardElapsedMs();
@@ -1910,36 +1850,45 @@ function checkTypedAnswer() {
 
     let isExact = false;
     let isNearMiss = false;
-
-    // Typed answers are production only (cardTypeMode()): the target word.
-    const acceptableSpanish = new Set([srsNormalise(reviewExpectedSpanish)]);
-    if (typeof Lexicon !== 'undefined' && typeof Lexicon.withArticle === 'function') {
-        const withArt = Lexicon.withArticle(reviewExpectedSpanish);
-        if (withArt) acceptableSpanish.add(srsNormalise(withArt));
-    }
-    const strippedTyped = typed.replace(/^(el|la|los|las|un|una|unos|unas|a|az)\s+/i, '');
-    const strippedExpected = srsNormalise(reviewExpectedSpanish).replace(/^(el|la|los|las|un|una|unos|unas|a|az)\s+/i, '');
-    isExact = acceptableSpanish.has(typed) || (strippedTyped.length > 0 && strippedTyped === strippedExpected);
-
-    // A noun whose gender we know has to be typed with a matching
-    // article — "perro" alone or "la perro" is wrong, not a near miss.
-    const accepted = (typeof Lexicon !== 'undefined' && typeof Lexicon.acceptedArticles === 'function')
-        ? Lexicon.acceptedArticles(strippedExpected) : null;
+    let accepted = null;
     let wrongArticle = false;
-    if (accepted) {
-        const typedArtMatch = typed.match(/^(\S+)\s+/);
-        wrongArticle = !typedArtMatch || !accepted.includes(typedArtMatch[1].toLowerCase());
-        if (wrongArticle) isExact = false;
-    }
 
-    if (!isExact && !wrongArticle) {
-        const accentLessTyped = stripAccents(strippedTyped || typed);
-        for (const acc of acceptableSpanish) {
-            const strippedAcc = acc.replace(/^(el|la|los|las|un|una|unos|unas|a|az)\s+/i, '');
-            if (stripAccents(strippedAcc) === accentLessTyped) {
-                isNearMiss = true;
-                break;
+    if (englishFirst) {
+        const acceptableSpanish = new Set([srsNormalise(reviewExpectedSpanish)]);
+        if (typeof Lexicon !== 'undefined' && typeof Lexicon.withArticle === 'function') {
+            const withArt = Lexicon.withArticle(reviewExpectedSpanish);
+            if (withArt) acceptableSpanish.add(srsNormalise(withArt));
+        }
+        const strippedTyped = typed.replace(/^(el|la|los|las|un|una|unos|unas|a|az)\s+/i, '');
+        const strippedExpected = srsNormalise(reviewExpectedSpanish).replace(/^(el|la|los|las|un|una|unos|unas|a|az)\s+/i, '');
+        isExact = acceptableSpanish.has(typed) || (strippedTyped.length > 0 && strippedTyped === strippedExpected);
+
+        // A noun whose gender we know has to be typed with a matching
+        // article — "perro" alone or "la perro" is wrong, not a near miss.
+        accepted = (typeof Lexicon !== 'undefined' && typeof Lexicon.acceptedArticles === 'function')
+            ? Lexicon.acceptedArticles(strippedExpected) : null;
+        if (accepted) {
+            const typedArtMatch = typed.match(/^(\S+)\s+/);
+            wrongArticle = !typedArtMatch || !accepted.includes(typedArtMatch[1].toLowerCase());
+            if (wrongArticle) isExact = false;
+        }
+
+        if (!isExact && !wrongArticle) {
+            const accentLessTyped = stripAccents(strippedTyped || typed);
+            for (const acc of acceptableSpanish) {
+                const strippedAcc = acc.replace(/^(el|la|los|las|un|una|unos|unas|a|az)\s+/i, '');
+                if (stripAccents(strippedAcc) === accentLessTyped) {
+                    isNearMiss = true;
+                    break;
+                }
             }
+        }
+    } else {
+        const alts = englishAlternatives(reviewExpectedEnglish);
+        isExact = alts.includes(typed);
+        if (!isExact) {
+            const accentLessTyped = stripAccents(typed);
+            isNearMiss = alts.some(alt => stripAccents(alt) === accentLessTyped);
         }
     }
 
@@ -2058,7 +2007,7 @@ function revealTypedResult(bucket, elapsedSec, isNearMiss, expectedArticles, opt
             <span class="review-override-label">Change rating:</span>
             <div class="review-override-row">
                 ${grades.map((g, idx) => {
-                    const intervalText = formatInterval(previewSchedule(scheduled, g.key, now, currentReviewDir).dueInMinutes);
+                    const intervalText = formatInterval(previewSchedule(scheduled, g.key, now).dueInMinutes);
                     const isCurrent = g.key === bucket;
                     return `<button type="button" class="review-rate review-rate-${g.key} review-override-btn${isCurrent ? ' is-assessed' : ''}" onclick="overrideTypedRating('${g.key}')" aria-pressed="${isCurrent}">
                         <span class="review-rate-label">${g.label}</span>
@@ -2154,16 +2103,14 @@ function rateCard(rating) {
         recordReview(currentReviewCard, rating);
     }
 
-    const dir = (currentReviewDir === 'prod' && targetCard && targetCard.prod) ? 'prod' : 'recog';
     if (targetCard) {
-        scheduleCard(targetCard, rating, now, dir);
-        buryOtherDirection(targetCard, dir, now);
-        if (firstRating && dir === 'recog') {
+        scheduleCard(targetCard, rating, now);
+        if (firstRating) {
             if (typeof recordNewWord === 'function') recordNewWord();
         } else {
-            noteReviewDone(cardLemma(targetCard), dir, now.getTime());
+            noteReviewDone(cardLemma(targetCard), now.getTime());
         }
-        logRating(cardLemma(targetCard), rating, now, reviewCardShownAt ? now.getTime() - reviewCardShownAt : 0, 0, dir, firstRating && dir === 'recog');
+        logRating(cardLemma(targetCard), rating, now, reviewCardShownAt ? now.getTime() - reviewCardShownAt : 0, 0, undefined, firstRating);
         if (maybeGraduate(targetCard) && reviewSessionStats) {
             reviewSessionStats.graduated = (reviewSessionStats.graduated || 0) + 1;
         }
@@ -2179,14 +2126,12 @@ function rateCard(rating) {
         Decks.recordDeckReview(cardWord, now.getTime());
     }
 
-    // One entry per word: the other direction waits for tomorrow.
-    sessionRelearningQueue = sessionRelearningQueue.filter(e => cardLemma(e.card) !== cardWord);
+    sessionRelearningQueue = sessionRelearningQueue.filter(c => cardLemma(c) !== cardWord);
     if (rating === 'again') {
-        sessionRelearningQueue.push({
-            card: currentReviewCard,
-            dir: currentReviewDir,
-            at: Date.now() + (SRS_CONFIG.AGAIN_MINUTES * 60 * 1000)
-        });
+        currentReviewCard._relearnAt = Date.now() + (SRS_CONFIG.AGAIN_MINUTES * 60 * 1000);
+        sessionRelearningQueue.push(currentReviewCard);
+    } else {
+        delete currentReviewCard._relearnAt;
     }
 
     if (reviewSessionStats) {
@@ -2260,9 +2205,10 @@ if (typeof document !== 'undefined') {
         loadKnownWords();
         sessionRelearningQueue = [];
         currentReviewCard = null;
-    cardPausedAt = null;
-    cardPausedTotalMs = 0;
+        cardPausedAt = null;
+        cardPausedTotalMs = 0;
         typedAnswerCorrect = null;
+        updateDirectionToggle();
         const sessionEl = document.getElementById('review-session');
         if (sessionEl && !sessionEl.classList.contains('hidden')) {
             endReviewSession();
@@ -2288,6 +2234,8 @@ if (typeof module !== 'undefined' && module.exports) {
         englishAlternatives,
         startReviewSession,
         endReviewSession,
+        setReviewDirection,
+        toggleReviewDirection,
         setReviewMode,
         toggleReviewMode,
         checkTypedAnswer,
@@ -2302,7 +2250,6 @@ if (typeof module !== 'undefined' && module.exports) {
         normalizeCard,
         maybeGraduate,
         isCardDue,
-        reviewDirFor,
         wordState,
         wordStability,
         retentionStats,
@@ -2320,7 +2267,7 @@ if (typeof module !== 'undefined' && module.exports) {
         newCardsLeftToday,
         isPracticeSession: () => reviewPractice,
         getCurrentReviewCard: () => currentReviewCard,
-        getCurrentReviewDir: () => currentReviewDir,
+        getReviewDirection: () => reviewDirection,
         getDeck: () => srsDeck,
         setDeck: (d) => { srsDeck = d; },
         getKnownWords: () => knownWords,

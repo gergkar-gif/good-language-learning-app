@@ -240,18 +240,16 @@ const Decks = (function () {
     function cardIsNew(card) {
         return (typeof isNewCard === 'function') ? isNewCard(card) : (!card.lastReviewed && !(card.reviews > 0));
     }
-    // Due in either direction (recognition, or production in card.prod).
+    // Due on the card's single schedule (trouble words leave Review).
     function cardIsDue(card, now) {
-        if (typeof reviewDirFor === 'function') return reviewDirFor(card, now) !== null;
+        if (typeof isTroubleWord === 'function' && isTroubleWord(card)) return false;
         return (typeof isCardDue === 'function') ? isCardDue(card, now) : (!card.nextReview || new Date(card.nextReview).getTime() <= now);
     }
     // Review order: closest to being forgotten first (engine/srs.js
     // recallChance()), falling back to when it fell due.
     function cardOrderKey(card, now) {
-        const dir = (typeof reviewDirFor === 'function') ? reviewDirFor(card, now) : null;
-        if (typeof recallChance === 'function') return recallChance(card, dir || 'recog', now);
-        const schedule = (dir === 'prod' && card.prod) ? card.prod : card;
-        return schedule.nextReview ? new Date(schedule.nextReview).getTime() : 0;
+        if (typeof recallChance === 'function') return recallChance(card, now);
+        return card.nextReview ? new Date(card.nextReview).getTime() : 0;
     }
     function reviewsLeft() {
         return (typeof reviewsLeftToday === 'function') ? reviewsLeftToday() : Infinity;

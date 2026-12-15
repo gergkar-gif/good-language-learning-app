@@ -178,10 +178,12 @@ assert(blastFileContent.includes('_pickDistractor'), 'blast.js must implement co
 assert(blastFileContent.includes('Math.min(2, window.devicePixelRatio || 1)'), 'blast.js must cap DPR to 2 for mobile performance');
 assert(!blastFileContent.includes('Sound.correct()'), 'blast.js must decouple sound from TTS to prevent mobile audio lockup');
 assert(blastFileContent.includes("rating: 'again', weight: 0.2"), 'blast.js must write missed words as 0.2 weak again signal');
-assert(!blastFileContent.includes('_screenShake'), 'blast.js must not use screen shake');
+assert(blastFileContent.includes('_screenShake') && blastFileContent.includes('!_prefersReducedMotion()'), 'blast.js must restore screen shake gated on prefers-reduced-motion');
 assert(blastFileContent.includes('prefers-reduced-motion: reduce'), 'blast.js must respect prefers-reduced-motion');
 assert(blastFileContent.includes('data-blast-pause'), 'blast.js must provide a Pause control');
-assert(!mockContainer.innerHTML.includes('ARCADE'), 'Blast lobby must omit the 10px ARCADE eyebrow badge');
+assert(mockContainer.innerHTML.includes('ARCADE') && mockContainer.innerHTML.includes('Start Game'), 'Blast lobby must restore arcade badge and Start Game CTA');
+assert(/\.dkb-a11y-targets\s*\{[^}]*position:\s*absolute/.test(componentsCss), 'Blast a11y target tray must be visually hidden under the canvas');
+assert(/\.dkb-canvas\s*\{[^}]*cursor:\s*crosshair/.test(componentsCss), 'Blast canvas must use crosshair cursor');
 assert(/\.dkb-seg-btn\.is-active\s*\{[^}]*color:\s*var\(--bg\)/.test(componentsCss), 'active Blast segmented button must use var(--bg) for dark-mode contrast');
 console.log('[PASS] Anti-overlap lane physics, unpredictable mid-flight targeting, and mobile optimizations verified.');
 

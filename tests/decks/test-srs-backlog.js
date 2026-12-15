@@ -48,8 +48,8 @@ console.log('--- Test 1: at most 150 reviews, most forgotten first ---');
     SRS.setDeck(cards);
     const queue = SRS.dueQueue(cards, NOW);
     assert.strictEqual(queue.length, 150, 'ceiling: ' + queue.length);
-    assert.ok(queue.every(i => i.card.spanish !== 'nuevo'), 'new words paused with 200 due');
-    const chances = queue.map(i => SRS.recallChance(i.card, i.dir, NOW));
+    assert.ok(queue.every(c => c.spanish !== 'nuevo'), 'new words paused with 200 due');
+    const chances = queue.map(c => SRS.recallChance(c, NOW));
     assert.ok(chances.every((r, k) => k === 0 || chances[k - 1] <= r), 'ordered by recall chance, lowest first');
     assert.strictEqual(SRS.countDueToday(), 150);
     assert.ok(SRS.newWordsPaused(NOW));
@@ -64,7 +64,7 @@ console.log('\n--- Test 2: new words come back once the backlog is under the cei
     cards.push(fresh('nuevo'));
     SRS.setDeck(cards);
     assert.ok(!SRS.newWordsPaused(NOW), '150 due is not over the ceiling');
-    assert.ok(SRS.dueQueue(cards, NOW).some(i => i.card.spanish === 'nuevo'));
+    assert.ok(SRS.dueQueue(cards, NOW).some(c => c.spanish === 'nuevo'));
     console.log('[PASS] pause lifts');
 }
 
@@ -82,10 +82,10 @@ console.log('\n--- Test 3: answered reviews use up the day; an Again coming back
     cards.push(fresh('casa'));
     // Fill the rest of the day.
     const day = JSON.parse(localStorage.getItem('es:reviewDay'));
-    for (let i = 0; i < 149; i++) day.done.push('x' + i + '|recog');
+    for (let i = 0; i < 149; i++) day.done.push('x' + i);
     localStorage.setItem('es:reviewDay', JSON.stringify(day));
     assert.strictEqual(SRS.reviewsLeftToday(NOW), 0);
-    const queue = SRS.dueQueue(cards, NOW).map(i => i.card.spanish);
+    const queue = SRS.dueQueue(cards, NOW).map(c => c.spanish);
     assert.ok(queue.includes(first), 'the Again card still comes back');
     assert.ok(!queue.includes(first === 'perro' ? 'gato' : 'perro'), 'no new review past the ceiling');
     assert.ok(queue.includes('casa'), 'new words are separate from the review ceiling');

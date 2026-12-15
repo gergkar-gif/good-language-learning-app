@@ -52,7 +52,7 @@ const DeckBlast = (function () {
         },
         medium: {
             label: 'Medium',
-            hint: 'Steady pace, more targets on screen, and similar-looking distractors. (1.5x score)',
+            hint: 'Brisk arcade pace, more targets on screen, and confusable distractors. (1.5x score)',
             scoreMult: 1.5,
             survivalShields: 3,
             timeLimit: 60,
@@ -71,7 +71,7 @@ const DeckBlast = (function () {
         },
         impossible: {
             label: 'Impossible',
-            hint: 'Fast pace, close distractors, and one miss ends Survival. (3x score)',
+            hint: 'High-velocity meteor storm, deceptive lookalike decoys, and 1-shield sudden death. (3x score)',
             scoreMult: 3,
             survivalShields: 1,
             timeLimit: 45,
@@ -126,6 +126,7 @@ const DeckBlast = (function () {
     let _preloadTimer = null;
     let _lastFrameTime = 0;
     let _spawnAccumMs = 0;
+    let _screenShake = 0;
     let _paused = false;
     let _boundaryDangerFlash = 0;
     let _lastDisplayedSec = '';
@@ -455,6 +456,7 @@ const DeckBlast = (function () {
         _activeTargets = [];
         _shards = [];
         _paused = false;
+        _screenShake = 0;
         _boundaryDangerFlash = 0;
         _spawnAccumMs = 0;
         _lastDisplayedSec = '';
@@ -941,6 +943,7 @@ const DeckBlast = (function () {
             _syncTargetTray();
         } else {
             target.flashTime = 250;
+            if (!_prefersReducedMotion()) _screenShake = 10;
             _streak = 0;
             _missedWords.set(_currentTargetWord.uid, _currentTargetWord);
 
@@ -978,6 +981,7 @@ const DeckBlast = (function () {
 
     function _targetEscaped(target) {
         if (target.word.uid === _currentTargetWord.uid) {
+            if (!_prefersReducedMotion()) _screenShake = 12;
             _boundaryDangerFlash = 300;
             _streak = 0;
             _missedWords.set(_currentTargetWord.uid, _currentTargetWord);
@@ -1044,6 +1048,9 @@ const DeckBlast = (function () {
             }
         }
 
+        if (_screenShake > 0) {
+            _screenShake = Math.max(0, _screenShake - dt * 0.05);
+        }
         if (_boundaryDangerFlash > 0) {
             _boundaryDangerFlash = Math.max(0, _boundaryDangerFlash - dt);
         }
@@ -1155,6 +1162,12 @@ const DeckBlast = (function () {
         _ctx.save();
         _ctx.clearRect(0, 0, _canvasWidth, _canvasHeight);
 
+        if (_screenShake > 0 && !_prefersReducedMotion()) {
+            const sx = (Math.random() - 0.5) * _screenShake;
+            const sy = (Math.random() - 0.5) * _screenShake;
+            _ctx.translate(sx, sy);
+        }
+
         if (_mode === 'survival') {
             const dangerY = _canvasHeight - 32;
             _ctx.save();
@@ -1162,7 +1175,10 @@ const DeckBlast = (function () {
             _ctx.setLineDash([8, 8]);
             _ctx.moveTo(12, dangerY);
             _ctx.lineTo(_canvasWidth - 12, dangerY);
-            if (_boundaryDangerFlash > 0) {
+            if (_screenShake > 0) {
+            _screenShake = Math.max(0, _screenShake - dt * 0.05);
+        }
+        if (_boundaryDangerFlash > 0) {
                 _ctx.strokeStyle = tok('--danger', '#B23A22');
                 _ctx.lineWidth = 3;
             } else {
@@ -1332,12 +1348,13 @@ const DeckBlast = (function () {
                     </div>
 
                     <div class="dkb-lobby-card">
+                        <div class="dkb-badge">ARCADE</div>
                         <h2 class="dkb-title">Blast</h2>
-                        <p class="dkb-subtitle">Timed recognition practice. Pick the matching word before time runs out.</p>
+                        <p class="dkb-subtitle">Fast-paced target matching. Spot and blast the matching geometric polyhedron before time expires.</p>
 
                         <div class="dkb-section">
                             <span class="dkb-section-title">Mode</span>
-                            <div class="dkb-segmented" role="group" aria-label="Practice Mode">
+                            <div class="dkb-segmented" role="group" aria-label="Game Mode">
                                 <button type="button" class="dkb-seg-btn ${_mode === 'time-attack' ? 'is-active' : ''}" data-set-mode="time-attack" aria-pressed="${_mode === 'time-attack'}">
                                     Time Attack
                                 </button>
@@ -1347,8 +1364,8 @@ const DeckBlast = (function () {
                             </div>
                             <p class="dkb-control-hint">
                                 ${_mode === 'time-attack'
-                                    ? `${cfg.timeLimit}-second timed round. Match targets steadily to build your streak.`
-                                    : `${cfg.survivalShields} ${cfg.survivalShields === 1 ? 'miss ends the round' : 'misses allowed'}. Catch each match before it crosses the line.`}
+                                    ? `${cfg.timeLimit}-second speed challenge. Blast targets and build combo multipliers.`
+                                    : `${cfg.survivalShields} shield ${cfg.survivalShields === 1 ? 'charge (Sudden Death)' : 'charges'}. Avoid letting matching targets escape and avoid wrong hits.`}
                             </p>
                         </div>
 
@@ -1382,14 +1399,14 @@ const DeckBlast = (function () {
                             </div>
                             <p class="dkb-control-hint">
                                 ${_direction === 'en-to-target'
-                                    ? `Prompt is in English; pick the matching ${_escapeHtml(langName)} target.`
-                                    : `Prompt is in ${_escapeHtml(langName)}; pick the matching English target.`}
+                                    ? `Prompt is in English; blast the matching ${_escapeHtml(langName)} target.`
+                                    : `Prompt is in ${_escapeHtml(langName)}; blast the matching English target.`}
                             </p>
                         </div>
 
                         ${best > 0 ? `<div class="dkb-best-pill">Personal best (${_escapeHtml(cfg.label)}): <strong>${best.toLocaleString()}</strong> pts</div>` : ''}
 
-                        <button type="button" class="btn-primary dkb-start-btn" data-blast-start="1">Start practice</button>
+                        <button type="button" class="btn-primary dkb-start-btn" data-blast-start="1">Start Game</button>
                     </div>
                 </div>
             `;
@@ -1418,12 +1435,12 @@ const DeckBlast = (function () {
                         <div class="dkb-center-indicator">
                             ${_mode === 'time-attack' ? `
                                 <div class="dkb-metric">
-                                    <span class="dkb-metric-label">Time</span>
+                                    <span class="dkb-metric-label">TIME</span>
                                     <span class="dkb-timer-val">${Math.max(0, _timeLeft).toFixed(1)}s</span>
                                 </div>
                             ` : `
                                 <div class="dkb-metric">
-                                    <span class="dkb-metric-label">Lives</span>
+                                    <span class="dkb-metric-label">SHIELDS</span>
                                     <div class="dkb-shields">
                                         ${shieldPipsHtml.join('')}
                                     </div>
@@ -1433,17 +1450,18 @@ const DeckBlast = (function () {
 
                         <div class="dkb-stats">
                             <div class="dkb-metric">
-                                <span class="dkb-metric-label">Score</span>
+                                <span class="dkb-metric-label">SCORE</span>
                                 <span class="dkb-score-val">${_score.toLocaleString()}</span>
                             </div>
                             <div class="dkb-metric">
-                                <span class="dkb-metric-label">Streak</span>
+                                <span class="dkb-metric-label">COMBO</span>
                                 <span class="dkb-combo-val">1x</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="dkb-prompt-bar">
+                        <span class="dkb-prompt-kicker">FIND MATCH · ${_escapeHtml(cfg.label.toUpperCase())}</span>
                         <div class="dkb-prompt-word" aria-live="polite" lang="${_escapeHtml(_direction === 'target-to-en' ? (_htmlLang() || 'en') : 'en')}">${_escapeHtml(promptText)}</div>
                     </div>
 
@@ -1472,16 +1490,16 @@ const DeckBlast = (function () {
                     <button type="button" class="dk-back" data-blast-exit="1">← ${_escapeHtml(exitText)}</button>
 
                     <div class="dkb-done-card${_score > 0 ? ' is-scored' : ''}">
-                        <h2 class="dkb-done-heading">${_mode === 'time-attack' ? 'Time up' : 'Round complete'} · ${_escapeHtml(cfg.label)}</h2>
+                        <span class="dkb-done-kicker">${_mode === 'time-attack' ? 'TIME EXPIRED' : 'GAME OVER'} · ${_escapeHtml(cfg.label.toUpperCase())}</span>
                         <div class="dkb-done-score">${_score.toLocaleString()}</div>
-                        <div class="dkb-done-score-label">Points</div>
+                        <div class="dkb-done-score-label">POINTS</div>
 
                         ${isNewBest ? `<p class="dkb-new-best">New personal best!</p>` : (best > 0 ? `<p class="dkb-best">Personal best: ${best.toLocaleString()} pts</p>` : '')}
 
                         <div class="dkb-stats-grid">
                             <div class="dkb-stat-box">
                                 <span class="dkb-stat-num">${_totalBlasts}</span>
-                                <span class="dkb-stat-name">Matched</span>
+                                <span class="dkb-stat-name">Blasted</span>
                             </div>
                             <div class="dkb-stat-box">
                                 <span class="dkb-stat-num">${accuracy}%</span>
@@ -1489,7 +1507,7 @@ const DeckBlast = (function () {
                             </div>
                             <div class="dkb-stat-box">
                                 <span class="dkb-stat-num">${_maxStreak}x</span>
-                                <span class="dkb-stat-name">Best streak</span>
+                                <span class="dkb-stat-name">Max Streak</span>
                             </div>
                         </div>
 
@@ -1510,8 +1528,8 @@ const DeckBlast = (function () {
                         ` : ''}
 
                         <div class="dkb-done-actions">
-                            <button type="button" class="btn-primary" data-blast-restart="1">Play again</button>
-                            <button type="button" class="dk-secondary" data-blast-lobby="1">Change settings</button>
+                            <button type="button" class="btn-primary" data-blast-restart="1">Play Again</button>
+                            <button type="button" class="dk-secondary" data-blast-lobby="1">Change Settings</button>
                             <button type="button" class="dk-secondary" data-blast-exit="1">${_escapeHtml(exitText)}</button>
                         </div>
                     </div>

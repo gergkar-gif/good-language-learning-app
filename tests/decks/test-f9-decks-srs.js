@@ -139,7 +139,7 @@ function testSourceAndMarkupContracts() {
 
     // Step 1 hardening contracts (2026-12-15)
     assert(!indexHtml.includes('class="review-clear-btn"'), 'active #review-session must not contain course-wiping Reset button');
-    assert(indexHtml.includes('id="dk-mode-note"'), '#review-session must render #dk-mode-note for recognition cards in Type mode');
+    assert(indexHtml.includes('id="dk-direction-toggle"') && indexHtml.includes('<button type="button" id="dk-direction-es"') && indexHtml.includes('<button type="button" id="dk-direction-en"'), '#review-session must restore clickable 2-way Target <-> English direction toggle');
     assert(!css.includes('#review-type-continue-btn {\n    display: none !important;'), 'mobile Type mode must not hide #review-type-continue-btn');
     assert(!css.includes('.review-type-input .review-type-check-btn {\n    display: none !important;'), 'mobile Type mode must not hide #review-check-btn');
     assert(!learnSrc.includes("querySelector('[data-learn-exit]')"), 'DeckLearn must bind all [data-learn-exit] buttons via querySelectorAll');

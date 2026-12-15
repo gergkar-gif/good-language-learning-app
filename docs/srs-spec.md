@@ -106,25 +106,15 @@ Still open: fitting personal weights, once learners have logs to fit (ROADMAP 16
 
 ## Phase 3: directions, leeches, backlog, progress
 
-- **Directions (built 2026-12-05, ACHIEVED.md 162):** each word has `recog` and `prod` schedules. `prod` starts
-  when `recog` stability reaches 3 days, so a new word costs one card on day
-  one. The global direction toggle goes; a session mixes both. Typed answers
-  belong to `prod`.
-  As built: recognition stays on the card's own fields and production lives
-  in `card.prod` (same field names; `ease` stays on the card as one struggle
-  signal). Production unlocks due the next day. Review serves one direction
-  of a word at a time, the more overdue first, and rating it moves the other
-  to tomorrow if it is due today (Anki's "bury siblings"). Type mode types
-  production cards only; recognition cards always flip. Match/Blast hits and
-  all misses credit recognition; typed credits (Learn's strict stage,
-  Vocabulary fill-blanks) credit production once it has started. A word's
-  first production review is not a new word for the daily limit.
-  Graduation needs both directions at 180 days' stability. Sync merges the
-  two schedules separately, each keeping its newest review. The review log
-  marks production rows. Migration: a card from before keeps its schedule as
-  recognition; production gets a copy of it where the device reviewed
-  English-first (the old default), otherwise it starts new when recognition
-  is next due.
+- **Directions (reverted to single schedule + 2-way toggle by user, 2026-12-15):**
+  Originally built 2026-12-05 as separate `recog` and `prod` schedules (`card.prod`),
+  then reverted at the user's request to a single FSRS-6 schedule per word with the
+  global 2-way Target ↔ English toggle (`app_reviewDirection`, default `'en-es'`,
+  clickable `#dk-direction-es` / `#dk-direction-en` buttons + `#dk-direction-toggle`).
+  Flip and Type modes both work in either direction. `normalizeCard()` folds any
+  fresher `card.prod` review/lapses from the Dec 5–15 window back onto the single card
+  and drops `card.prod` so no progress is lost. Graduation checks the card's single
+  schedule (stability ≥ 180 days and 5+ reviews).
 - **Grading from typed answers:** the near-miss check reuses the
   accent-sensitive `normalise()` rules (Hungarian keeps accents) and
   `generateAnswerDiff()`.
@@ -158,20 +148,19 @@ Still open: fitting personal weights, once learners have logs to fit (ROADMAP 16
   days); mature (21+ days); known. Shown in the deck word list, the deck
   meter (mature + known) and Journey. Journey also shows true retention from
   the log and a 7-day forecast.
-  As built (2026-12-05, ACHIEVED.md 162): `wordState()` in `engine/srs.js`
-  reads the weaker schedule (`wordStability()`: recognition, or production
-  once it has been reviewed), so a word is mature only when both directions
-  it has are at 21+ days; "known" is a word in My Dictionary. Review count
+  As built (2026-12-05, ACHIEVED.md 162; simplified to single schedule 2026-12-15):
+  `wordState()` in `engine/srs.js` reads `wordStability(card)` on the card's
+  FSRS schedule; "known" is a word in My Dictionary. Review count
   no longer defines mastered: "mastered" everywhere (deck meter, deck
   detail, Journey and its mastered milestones, the Reader's colours) means
   mature or known. Trouble words show as "trouble" in the word list.
   Retention (`retentionStats()`): share of Review ratings in the last 30
   days that were not "Again", counting only scheduled reviews: practice
-  credits, a word's first rating (log rows carry a `first` flag from now
-  on) and a second rating of the same word and direction on the same day
-  are left out. Forecast (`reviewForecast()`): due reviews per day for the
-  next seven days, both directions, overdue counted today, trouble and new
-  words left out; the daily ceiling is not applied.
+  credits, a word's first rating (log rows carry a `first` flag) and a
+  second rating of the same word on the same day are left out. Forecast
+  (`reviewForecast()`): due reviews per day for the next seven days, overdue
+  counted today, trouble and new words left out; the daily ceiling is not
+  applied.
 
 ## Defaults (agreed with the user 2026-12-05)
 
