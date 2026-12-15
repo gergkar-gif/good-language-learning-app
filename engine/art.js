@@ -341,6 +341,12 @@ const Art = (function () {
             <circle class="ink-line" cx="12" cy="12" r="9"/>
             <line class="ink-line" x1="12" y1="8" x2="12" y2="12"/>
             <circle class="ink-solid" cx="12" cy="16" r="1"/>
+        `,
+
+        // Search — a single lens circle and diagonal stem, same stroke as nav/action icons
+        search: `
+            <circle class="ink-line" cx="10.5" cy="10.5" r="6.5"/>
+            <line class="ink-line" x1="15.5" y1="15.5" x2="21" y2="21"/>
         `
     };
 

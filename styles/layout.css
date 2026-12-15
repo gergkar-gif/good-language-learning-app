@@ -66,7 +66,7 @@
   align-items: center;
   gap: 8px;
   position: absolute;
-  top: 0;
+  top: 28px;
   right: 0;
   z-index: 2;
 }
@@ -203,7 +203,7 @@
 .nv-accline  { fill: none; stroke: currentColor; stroke-width: 2; }
 .art-thumb   { width: 72px; height: 56px; display: block; overflow: visible; flex: none; }
 .art-thumb .mk-accline { stroke: var(--secondary); }
-.art-thumb.is-due .mk-accline { stroke: var(--ochre-text); }
+.art-thumb.is-due .mk-accline { stroke: var(--ochre); }
 .art-thumb .mk-acc { fill: var(--secondary); }
 .art-thumb.is-due .mk-acc { fill: var(--ochre); }
 
@@ -1835,8 +1835,12 @@ button.is-loading,
   margin: 0;
   grid-column: auto;
 }
+@media (max-width: 1023px) {
+  .page-header-title { padding-right: 52px; }
+}
 @media (max-width: 420px) {
   .page-header { padding-top: 28px; }
+  .page-header-actions { top: 24px; }
   .page-header-title { font-size: clamp(2.2rem, 11vw, 2.6rem); }
   .page-header-art { top: 34px; max-height: none; margin-top: 0; }
 }

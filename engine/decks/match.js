@@ -75,6 +75,7 @@ const DeckMatch = (function () {
     let _srsCredit = false;
     let _credited = false;
     let _feedbackMsg = '';
+    let _focusAnchor = null; // { tileId, col: 't'|'l', index } — preserves keyboard focus across re-renders
 
     function _escapeHtml(text) {
         return (typeof UI !== 'undefined' && UI.escape)
@@ -269,6 +270,67 @@ const DeckMatch = (function () {
         _render();
     }
 
+    function _baseLang() {
+        if (typeof Lang === 'undefined') return '';
+        if (Lang.htmlLang) return Lang.htmlLang();
+        return Lang.baseCode ? Lang.baseCode() : (Lang.code ? String(Lang.code() || '').split('-')[0] : '');
+    }
+
+    function _tileIndex(tileId) {
+        if (!tileId) return -1;
+        const list = tileId.charAt(0) === 't' ? _transTiles : _lemmaTiles;
+        return list.findIndex(t => t.id === tileId);
+    }
+
+    function _captureFocusAnchor(explicitTileId) {
+        if (explicitTileId) {
+            const idx = _tileIndex(explicitTileId);
+            if (idx !== -1) {
+                _focusAnchor = { tileId: explicitTileId, col: explicitTileId.charAt(0), index: idx };
+            }
+            return;
+        }
+        if (typeof document === 'undefined' || !_container) return;
+        const active = document.activeElement;
+        if (active && _container.contains(active) && active.hasAttribute && active.hasAttribute('data-match-tile')) {
+            const id = active.getAttribute('data-match-tile');
+            const idx = _tileIndex(id);
+            if (idx !== -1) _focusAnchor = { tileId: id, col: id.charAt(0), index: idx };
+        }
+    }
+
+    function _restoreFocus() {
+        if (!_focusAnchor || !_container || typeof _container.querySelector !== 'function') return;
+        if (_finished) {
+            const target = _container.querySelector('[data-match-restart]') || _container.querySelector('[data-match-exit]');
+            _focusAnchor = null;
+            if (target && typeof target.focus === 'function') target.focus({ preventScroll: true });
+            return;
+        }
+        let btn = _container.querySelector(`[data-match-tile="${_focusAnchor.tileId}"]:not(:disabled)`);
+        if (!btn) {
+            const colList = _focusAnchor.col === 't' ? _transTiles : _lemmaTiles;
+            const otherList = _focusAnchor.col === 't' ? _lemmaTiles : _transTiles;
+            const available = colList.filter(t => !t.matched);
+            let nextTile = null;
+            if (available.length) {
+                nextTile = available[Math.min(_focusAnchor.index, available.length - 1)];
+            } else {
+                nextTile = otherList.find(t => !t.matched) || null;
+            }
+            if (nextTile) {
+                btn = _container.querySelector(`[data-match-tile="${nextTile.id}"]:not(:disabled)`);
+                if (btn) _focusAnchor = { tileId: nextTile.id, col: nextTile.id.charAt(0), index: _tileIndex(nextTile.id) };
+            }
+        }
+        if (!btn) {
+            btn = _container.querySelector('[data-match-exit]');
+        }
+        if (btn && typeof btn.focus === 'function') {
+            btn.focus({ preventScroll: true });
+        }
+    }
+
     function _findTile(tileId) {
         return _lemmaTiles.find(t => t.id === tileId) || _transTiles.find(t => t.id === tileId);
     }
@@ -277,6 +339,7 @@ const DeckMatch = (function () {
         if (_busy || _finished) return;
         const tile = _findTile(tileId);
         if (!tile || tile.matched) return;
+        _captureFocusAnchor(tileId);
         if (_selected.includes(tileId)) {
             _selected = _selected.filter(id => id !== tileId);
             _feedbackMsg = '';
@@ -348,9 +411,7 @@ const DeckMatch = (function () {
         else if (isWrong) classes.push('is-wrong');
         else if (isSelected) classes.push('is-selected');
         const isTarget = tile.id && tile.id.charAt(0) === 'l';
-        const baseLang = (isTarget && typeof Lang !== 'undefined' && (Lang.baseCode || Lang.code))
-            ? (Lang.baseCode ? Lang.baseCode() : String(Lang.code() || '').split('-')[0])
-            : '';
+        const baseLang = isTarget ? _baseLang() : '';
         const langAttr = baseLang ? ` lang="${_escapeHtml(baseLang)}"` : '';
         return `
             <button type="button" class="${classes.join(' ')}" data-match-tile="${tile.id}"${langAttr} ${tile.matched ? 'disabled' : ''}>
@@ -361,6 +422,7 @@ const DeckMatch = (function () {
 
     function _render() {
         if (!_container) return;
+        _captureFocusAnchor();
 
         const exitText = _exitLabel || 'Back to deck';
 
@@ -378,6 +440,8 @@ const DeckMatch = (function () {
         if (_finished) {
             const best = _bestMs();
             const isNewBest = best === _finishMs;
+            const targetLang = _baseLang();
+            const missedLangAttr = targetLang ? ` lang="${_escapeHtml(targetLang)}"` : '';
             _container.innerHTML = `
                 <div class="dkm">
                     <button class="dk-back" data-match-exit="1">← ${_escapeHtml(exitText)}</button>
@@ -391,7 +455,7 @@ const DeckMatch = (function () {
                                 <div class="gd-missed-list">
                                     ${Array.from(_missedWords.values()).map(w => `
                                         <div class="gd-missed-card">
-                                            <div class="gd-missed-q">${_escapeHtml(_withArticle(w.lemma))}</div>
+                                            <div class="gd-missed-q"${missedLangAttr}>${_escapeHtml(_withArticle(w.lemma))}</div>
                                             <div class="gd-missed-answers">
                                                 <div class="gd-missed-correct"><span class="gd-badge-correct">Meaning:</span> <strong>${_escapeHtml(w.translation)}</strong></div>
                                             </div>
@@ -408,6 +472,7 @@ const DeckMatch = (function () {
                 </div>
             `;
             _wire();
+            _restoreFocus();
             if (typeof RecommendationEngine !== 'undefined') {
                 RecommendationEngine.mountNextAction(_container, { excludeDrillerId: 'match' });
             }
@@ -415,9 +480,10 @@ const DeckMatch = (function () {
         }
 
         const best = _bestMs();
+        const elapsed = _elapsedMs();
         const timerVal = _timeLimitSeconds
-            ? _formatSeconds(_startTime ? Math.max(0, (_timeLimitSeconds * 1000) - (Date.now() - _startTime)) : _timeLimitSeconds * 1000)
-            : (_startTime ? _formatSeconds(Date.now() - _startTime) : '0.0s');
+            ? _formatSeconds(_startTime ? Math.max(0, (_timeLimitSeconds * 1000) - elapsed) : _timeLimitSeconds * 1000)
+            : (_startTime ? _formatSeconds(elapsed) : '0.0s');
         _container.innerHTML = `
             <div class="dkm">
                 <div class="dkm-head">
@@ -434,6 +500,7 @@ const DeckMatch = (function () {
             </div>
         `;
         _wire();
+        _restoreFocus();
     }
 
     function _wire() {
@@ -497,6 +564,7 @@ const DeckMatch = (function () {
         }
         _pausedAt = null;
         _pausedTotalMs = 0;
+        _focusAnchor = null;
         _busy = false;
         _finished = false;
     }

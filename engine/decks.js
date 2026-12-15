@@ -51,6 +51,7 @@ const Decks = (function () {
     let myDecks = [];          // custom, learner-owned decks
     let openDeck = null;       // deck id being viewed, or null for the index
     let draft = null;          // deck under construction/edit in the editor, or null
+    let draftInitial = null;   // serialized initial draft for unsaved-changes guard
     let importDraft = null;    // deck import wizard draft, or null
     let activeSection = null;  // null (auto: 'mine' if custom decks exist, else 'parlour') | 'mine' | 'parlour'
     let searchQuery = '';      // preserved across tab switches and deck open/close
@@ -97,6 +98,7 @@ const Decks = (function () {
     function stopStudyModes() {
         if (typeof DeckBlast !== 'undefined' && typeof DeckBlast.stop === 'function') DeckBlast.stop();
         if (typeof DeckMatch !== 'undefined' && typeof DeckMatch.stop === 'function') DeckMatch.stop();
+        if (typeof DeckLearn !== 'undefined' && typeof DeckLearn.stop === 'function') DeckLearn.stop();
     }
 
     if (typeof document !== 'undefined') {
@@ -106,6 +108,7 @@ const Decks = (function () {
             catalogue = null;
             openDeck = null;
             draft = null;
+            draftInitial = null;
             importDraft = null;
             studyMode = null;
             studyWords = null;
@@ -529,8 +532,18 @@ const Decks = (function () {
     // written to storage until Save. Word add/remove happen against the
     // draft too, for the same reason: they are part of the same commit as
     // the name and description, not separate actions.
+    function _draftSnapshot(d) {
+        if (!d) return '';
+        return JSON.stringify({
+            name: (d.name || '').trim(),
+            description: (d.description || '').trim(),
+            words: (d.words || []).map(w => w.lemma)
+        });
+    }
+
     function openCreateDeck() {
         draft = { id: null, name: '', description: '', words: [] };
+        draftInitial = _draftSnapshot(draft);
         if (typeof pushNavState === 'function') pushNavState('decks-sub');
         Lexicon.load();     // warm the dictionary before the learner starts typing
         render();
@@ -545,13 +558,24 @@ const Decks = (function () {
             description: deck.description || '',
             words: deck.words.slice()
         };
+        draftInitial = _draftSnapshot(draft);
         if (typeof pushNavState === 'function') pushNavState('decks-sub');
         Lexicon.load();
         render();
     }
 
-    function closeEditor() {
+    function closeEditor(force) {
+        if (!force && draft && draftInitial !== null && _draftSnapshot(draft) !== draftInitial) {
+            openConfirmSheet({
+                title: 'Discard unsaved changes?',
+                body: 'Your edits to this deck have not been saved yet.',
+                confirmLabel: 'Discard changes',
+                onConfirm: () => closeEditor(true)
+            });
+            return;
+        }
         draft = null;
+        draftInitial = null;
         render();
     }
 
@@ -578,6 +602,7 @@ const Decks = (function () {
         }
         saveMyDecks();
         draft = null;
+        draftInitial = null;
         render();
     }
 
@@ -592,6 +617,7 @@ const Decks = (function () {
             onConfirm: () => {
                 deleteMyDeck(targetId);
                 draft = null;
+                draftInitial = null;
                 render();
             }
         });
@@ -657,22 +683,23 @@ const Decks = (function () {
             .map(r => Object.assign({}, r, { translation: Lexicon.shortGloss(r.translation) }));
         const already = new Set(draft.words.map(w => w.lemma));
 
+        const langAttr = targetLangAttr();
         host.innerHTML = `
             <ul class="dk-picker-results">
                 ${results.map(r => `
                     <li>
-                        <button class="dk-picker-result" data-editor-add="${esc(r.lemma)}"
+                        <button type="button" class="dk-picker-result" data-editor-add="${esc(r.lemma)}"
                             data-editor-add-en="${esc(r.translation || '')}"
                             data-editor-add-pos="${esc(r.pos || '')}"
                             ${already.has(r.lemma) ? 'disabled' : ''}>
-                            <span class="dk-picker-result-es">${esc(withArticle(r.lemma))}</span>
+                            <span class="dk-picker-result-es"${langAttr}>${esc(withArticle(r.lemma))}</span>
                             <span class="dk-picker-result-en">${esc(r.translation || '—')}</span>
                             ${already.has(r.lemma) ? '<span class="dk-picker-result-added">✓</span>' : ''}
                         </button>
                     </li>
                 `).join('')}
             </ul>
-            <button class="dk-picker-manual" data-editor-add-manual="${esc(q)}">
+            <button type="button" class="dk-picker-manual" data-editor-add-manual="${esc(q)}">
                 Not here? Add "${esc(q)}" yourself
             </button>
         `;
@@ -701,19 +728,20 @@ const Decks = (function () {
 
     function editorHtml() {
         const isNew = !draft.id;
+        const langAttr = targetLangAttr();
         const rows = draft.words.map(w => `
             <li class="dk-word">
-                <span class="dk-word-es">${esc(withArticle(w.lemma))}</span>
+                <span class="dk-word-es"${langAttr}>${esc(withArticle(w.lemma))}</span>
                 <span class="dk-word-en">${esc(Lexicon.shortGloss(w.translation) || '—')}</span>
-                <button class="dk-word-remove" data-editor-remove="${esc(w.lemma)}"
+                <button type="button" class="dk-word-remove" data-editor-remove="${esc(w.lemma)}"
                     aria-label="Remove ${esc(w.lemma)}">×</button>
             </li>
         `).join('');
 
         return `
-            <button class="dk-back" data-editor-cancel="1">← My Decks</button>
+            <button type="button" class="dk-back" data-editor-cancel="1">← My Decks</button>
             <div class="dk-editor">
-                <h3 class="dk-editor-title">${isNew ? 'Create a deck' : 'Edit deck'}</h3>
+                <h2 class="dk-editor-title">${isNew ? 'Create a deck' : 'Edit deck'}</h2>
 
                 <label class="dk-editor-label" for="dk-editor-name">Name</label>
                 <input id="dk-editor-name" class="dk-editor-input" type="text"
@@ -733,8 +761,8 @@ const Decks = (function () {
                 </ul>
 
                 <div class="dk-actions dk-editor-actions">
-                    <button class="btn-primary" data-editor-save="1">Save deck</button>
-                    ${!isNew ? '<button class="dk-danger" data-editor-delete="1">Delete deck</button>' : ''}
+                    <button type="button" class="btn-primary" data-editor-save="1">Save deck</button>
+                    ${!isNew ? '<button type="button" class="dk-danger" data-editor-delete="1">Delete deck</button>' : ''}
                 </div>
             </div>
         `;
@@ -751,7 +779,7 @@ const Decks = (function () {
         host.querySelectorAll('[data-editor-remove]').forEach(el => {
             el.onclick = function () { removeWordFromDraft(el.getAttribute('data-editor-remove')); };
         });
-        host.querySelectorAll('[data-editor-cancel]').forEach(el => { el.onclick = closeEditor; });
+        host.querySelectorAll('[data-editor-cancel]').forEach(el => { el.onclick = () => closeEditor(); });
         host.querySelectorAll('[data-editor-save]').forEach(el => { el.onclick = saveDraft; });
         host.querySelectorAll('[data-editor-delete]').forEach(el => { el.onclick = deleteDraft; });
     }
@@ -761,19 +789,30 @@ const Decks = (function () {
     // ----------------------------------------
     function openImportDeck() {
         draft = null;
+        draftInitial = null;
         if (typeof pushNavState === 'function') pushNavState('decks-sub');
         importDraft = {
             name: '',
             rawText: '',
             flipped: false,
             delimiter: 'auto',
-            words: []
+            words: [],
+            skipped: 0
         };
         if (typeof Lexicon !== 'undefined') Lexicon.load();
         render();
     }
 
-    function closeImport() {
+    function closeImport(force) {
+        if (!force && importDraft && ((importDraft.name || '').trim() || (importDraft.rawText || '').trim())) {
+            openConfirmSheet({
+                title: 'Discard this import?',
+                body: 'Your pasted or uploaded words will be cleared.',
+                confirmLabel: 'Discard',
+                onConfirm: () => closeImport(true)
+            });
+            return;
+        }
         importDraft = null;
         render();
     }
@@ -833,8 +872,8 @@ const Decks = (function () {
         return (accepted.includes(m[1]) || shown === word) ? m[2] : word;
     }
 
-    function parseImportLines(rawText, options = {}) {
-        if (!rawText || typeof rawText !== 'string') return [];
+    function _parseImportWithStats(rawText, options = {}) {
+        if (!rawText || typeof rawText !== 'string') return { words: [], skipped: 0 };
         const flipped = !!options.flipped;
         const delimiterOpt = options.delimiter || 'auto';
 
@@ -842,6 +881,7 @@ const Decks = (function () {
             // Ignore empty lines and Anki/metadata headers starting with #
             .filter(line => line && !line.startsWith('#'));
         const parsed = [];
+        let skipped = 0;
 
         // One delimiter for the whole file: the strongest one every line
         // has. A file with no common delimiter is read line by line.
@@ -860,7 +900,7 @@ const Decks = (function () {
                 if (wsParts.length >= 2) parts = wsParts;
             }
 
-            if (!parts || parts.length < 2) continue;
+            if (!parts || parts.length < 2) { skipped++; continue; }
 
             const col1 = _cleanImportField(parts[0]);
             const col2 = _cleanImportField(parts[1]);
@@ -868,7 +908,7 @@ const Decks = (function () {
             const targetWord = flipped ? col2 : col1;
             const translation = flipped ? col1 : col2;
 
-            if (!targetWord) continue;
+            if (!targetWord) { skipped++; continue; }
 
             const cleanLemma = _stripImportArticle(targetWord.toLowerCase().trim());
             const dictEntry = (typeof Lexicon !== 'undefined' && Lexicon.isLoaded()) ? Lexicon.define(cleanLemma) : null;
@@ -881,7 +921,11 @@ const Decks = (function () {
             });
         }
 
-        return parsed;
+        return { words: parsed, skipped };
+    }
+
+    function parseImportLines(rawText, options = {}) {
+        return _parseImportWithStats(rawText, options).words;
     }
 
     function saveImport() {
@@ -933,141 +977,28 @@ const Decks = (function () {
         render();
     }
 
-    function importHtml() {
-        const words = importDraft.words || [];
+    function _importPreviewHtml() {
+        const words = (importDraft && importDraft.words) || [];
+        const skipped = (importDraft && importDraft.skipped) || 0;
         const matchedCount = words.filter(w => w.inLexicon).length;
         const langName = typeof Lang !== 'undefined' ? Lang.name() : 'Target';
-        const baseLang = (typeof Lang !== 'undefined' && Lang.baseCode)
-            ? Lang.baseCode()
-            : ((typeof Lang !== 'undefined' && Lang.code) ? String(Lang.code() || 'es').split('-')[0] : 'es');
-        const langAttr = baseLang ? ` lang="${esc(baseLang)}"` : '';
-        const samplePlaceholder = baseLang === 'hu'
-            ? 'kutya&#9;dog&#10;macska&#9;cat&#10;ház&#9;house'
-            : 'perro&#9;dog&#10;gato&#9;cat&#10;casa&#9;house';
-
-        return `
-            <button type="button" class="dk-back" data-import-cancel="1">← My Decks</button>
-            <div class="dk-editor dk-importer">
-                <h3 class="dk-editor-title">Import deck</h3>
-                <p class="dk-scope" style="margin-top: -4px; margin-bottom: 14px;">
-                    Import vocabulary sets from Quizlet, Anki text exports, Memrise CSVs, or spreadsheets.
-                </p>
-
-                <label class="dk-editor-label" for="dk-import-name">Deck Name</label>
-                <input id="dk-import-name" class="dk-editor-input" type="text"
-                    placeholder="e.g. Travel essentials" value="${esc(importDraft.name)}" maxlength="60">
-
-                <div class="dk-import-sources">
-                    <label class="dk-editor-label">File upload</label>
-                    <div class="dk-dropzone" id="dk-dropzone" role="button" tabindex="0" aria-label="Upload a .txt, .tsv, or .csv vocabulary file">
-                        <span class="dk-dropzone-text">Drop a <strong>.txt</strong>, <strong>.tsv</strong>, or <strong>.csv</strong> file here, or click to browse</span>
-                        <input type="file" id="dk-file-input" accept=".txt,.tsv,.csv,.text" style="display:none">
-                    </div>
-
-                    <label class="dk-editor-label" for="dk-import-textarea" style="margin-top: 14px;">Or paste card list</label>
-                    <textarea id="dk-import-textarea" class="dk-editor-input dk-editor-textarea" style="min-height: 120px; font-family: monospace; font-size: 13px;"
-                        placeholder="${samplePlaceholder}">${esc(importDraft.rawText)}</textarea>
-                </div>
-
-                <div class="dk-import-controls">
-                    <div class="dk-import-ctrl-item">
-                        <label class="dk-editor-label" for="dk-import-delimiter">Delimiter</label>
-                        <select id="dk-import-delimiter" class="dk-editor-input" style="width: auto; padding: 6px 10px;">
-                            <option value="auto" ${importDraft.delimiter === 'auto' ? 'selected' : ''}>Auto-detect (Tab, Comma, Semicolon, Dash)</option>
-                            <option value="tab" ${importDraft.delimiter === 'tab' ? 'selected' : ''}>Tab (Quizlet / Anki default)</option>
-                            <option value="comma" ${importDraft.delimiter === 'comma' ? 'selected' : ''}>Comma (CSV)</option>
-                            <option value="semicolon" ${importDraft.delimiter === 'semicolon' ? 'selected' : ''}>Semicolon (;)</option>
-                        </select>
-                    </div>
-
-                    <button type="button" class="dk-secondary dk-swap-btn" data-import-swap="1">
-                        Swap Columns ⇄ (Front / Back)
-                    </button>
-                </div>
-
-                <div class="dk-import-preview-section">
-                    <div id="dk-import-preview-container">
-                        ${words.length ? `
-                            <div class="dk-import-preview-header">
-                                <span class="dk-editor-label" style="margin:0;">Preview (${words.length} ${words.length === 1 ? 'word' : 'words'} detected)</span>
-                                <span class="dk-import-match-summary">
-                                    ${matchedCount} of ${words.length} found in Parlour dictionary
-                                </span>
-                            </div>
-                            <div class="dk-import-table-wrap">
-                                <table class="dk-import-table">
-                                    <thead>
-                                        <tr>
-                                            <th>${esc(langName)} Word</th>
-                                            <th>Translation</th>
-                                            <th>Dictionary Match</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        ${words.slice(0, 50).map(w => `
-                                            <tr>
-                                                <td class="dk-import-word"${langAttr}><strong>${esc(w.lemma)}</strong></td>
-                                                <td class="dk-import-trans">${esc(w.translation)}</td>
-                                                <td class="dk-import-status">
-                                                    ${w.inLexicon 
-                                                        ? `<span class="dk-status-tag tag-match">✓ Lexicon (${esc(w.pos || 'word')})</span>` 
-                                                        : `<span class="dk-status-tag tag-custom">Custom word</span>`}
-                                                </td>
-                                            </tr>
-                                        `).join('')}
-                                    </tbody>
-                                </table>
-                                ${words.length > 50 ? `<p class="dk-meta" style="margin-top: 8px;">…and ${words.length - 50} more words</p>` : ''}
-                            </div>
-                        ` : `
-                            <div class="dk-empty" style="padding: 24px 0;">Paste or drop words above to see a preview.</div>
-                        `}
-                    </div>
-                </div>
-
-                <div class="dk-actions dk-editor-actions" style="margin-top: 24px;">
-                    <button type="button" class="btn-primary" data-import-save="1" ${words.length ? '' : 'disabled'}>
-                        Import ${words.length ? `${words.length} words to My Decks` : 'Deck'}
-                    </button>
-                    <button type="button" class="dk-secondary" data-import-cancel="1">Cancel</button>
-                </div>
-            </div>
-        `;
-    }
-
-    function _refreshImportPreview(host) {
-        const previewWrap = host.querySelector('#dk-import-preview-container');
-        const saveBtn = host.querySelector('[data-import-save]');
-        if (!previewWrap || !importDraft) return;
-
-        const words = importDraft.words || [];
-        const matchedCount = words.filter(w => w.inLexicon).length;
-        const langName = typeof Lang !== 'undefined' ? Lang.name() : 'Target';
-
-        if (saveBtn) {
-            saveBtn.disabled = words.length === 0;
-            saveBtn.textContent = words.length
-                ? `Import ${words.length} ${words.length === 1 ? 'word' : 'words'} to My Decks`
-                : 'Import Deck';
-        }
+        const langAttr = targetLangAttr();
+        const skippedHtml = skipped > 0
+            ? `<p class="dk-import-skipped" role="status">${skipped} ${skipped === 1 ? 'line was' : 'lines were'} skipped — check the delimiter or add a translation.</p>`
+            : '';
 
         if (!words.length) {
-            previewWrap.innerHTML = '<div class="dk-empty" style="padding: 24px 0;">Paste or drop words above to see a preview.</div>';
-            return;
+            return `${skippedHtml}<div class="dk-empty dk-import-empty">Paste or drop words above to see a preview.</div>`;
         }
 
-        const baseLang = (typeof Lang !== 'undefined' && Lang.baseCode)
-            ? Lang.baseCode()
-            : ((typeof Lang !== 'undefined' && Lang.code) ? String(Lang.code() || 'es').split('-')[0] : 'es');
-        const langAttr = baseLang ? ` lang="${esc(baseLang)}"` : '';
-
-        previewWrap.innerHTML = `
+        return `
             <div class="dk-import-preview-header">
-                <span class="dk-editor-label" style="margin:0;">Preview (${words.length} ${words.length === 1 ? 'word' : 'words'} detected)</span>
+                <span class="dk-editor-label dk-import-preview-label">Preview (${words.length} ${words.length === 1 ? 'word' : 'words'} detected)</span>
                 <span class="dk-import-match-summary">
                     ${matchedCount} of ${words.length} found in Parlour dictionary
                 </span>
             </div>
+            ${skippedHtml}
             <div class="dk-import-table-wrap">
                 <table class="dk-import-table">
                     <thead>
@@ -1083,17 +1014,97 @@ const Decks = (function () {
                                 <td class="dk-import-word"${langAttr}><strong>${esc(w.lemma)}</strong></td>
                                 <td class="dk-import-trans">${esc(w.translation)}</td>
                                 <td class="dk-import-status">
-                                    ${w.inLexicon 
-                                        ? `<span class="dk-status-tag tag-match">✓ Lexicon (${esc(w.pos || 'word')})</span>` 
+                                    ${w.inLexicon
+                                        ? `<span class="dk-status-tag tag-match">✓ Lexicon (${esc(w.pos || 'word')})</span>`
                                         : `<span class="dk-status-tag tag-custom">Custom word</span>`}
                                 </td>
                             </tr>
                         `).join('')}
                     </tbody>
                 </table>
-                ${words.length > 50 ? `<p class="dk-meta" style="margin-top: 8px;">…and ${words.length - 50} more words</p>` : ''}
+                ${words.length > 50 ? `<p class="dk-meta dk-import-more">…and ${words.length - 50} more words</p>` : ''}
             </div>
         `;
+    }
+
+    function importHtml() {
+        const words = importDraft.words || [];
+        const baseLang = (typeof Lang !== 'undefined' && Lang.baseCode)
+            ? Lang.baseCode()
+            : ((typeof Lang !== 'undefined' && Lang.code) ? String(Lang.code() || 'es').split('-')[0] : 'es');
+        const samplePlaceholder = baseLang === 'hu'
+            ? 'kutya&#9;dog&#10;macska&#9;cat&#10;ház&#9;house'
+            : 'perro&#9;dog&#10;gato&#9;cat&#10;casa&#9;house';
+
+        return `
+            <button type="button" class="dk-back" data-import-cancel="1">← My Decks</button>
+            <div class="dk-editor dk-importer">
+                <h2 class="dk-editor-title">Import deck</h2>
+                <p class="dk-scope dk-import-intro">
+                    Import vocabulary sets from Quizlet, Anki text exports, Memrise CSVs, or spreadsheets.
+                </p>
+
+                <label class="dk-editor-label" for="dk-import-name">Deck Name</label>
+                <input id="dk-import-name" class="dk-editor-input" type="text"
+                    placeholder="e.g. Travel essentials" value="${esc(importDraft.name)}" maxlength="60">
+
+                <div class="dk-import-sources">
+                    <label class="dk-editor-label">File upload</label>
+                    <div class="dk-dropzone" id="dk-dropzone" role="button" tabindex="0" aria-label="Upload a .txt, .tsv, or .csv vocabulary file">
+                        <span class="dk-dropzone-text">Drop a <strong>.txt</strong>, <strong>.tsv</strong>, or <strong>.csv</strong> file here, or click to browse</span>
+                        <input type="file" id="dk-file-input" class="hidden" accept=".txt,.tsv,.csv,.text">
+                    </div>
+
+                    <label class="dk-editor-label dk-import-paste-label" for="dk-import-textarea">Or paste card list</label>
+                    <textarea id="dk-import-textarea" class="dk-editor-input dk-editor-textarea dk-import-textarea"
+                        placeholder="${samplePlaceholder}">${esc(importDraft.rawText)}</textarea>
+                </div>
+
+                <div class="dk-import-controls">
+                    <div class="dk-import-ctrl-item">
+                        <label class="dk-editor-label" for="dk-import-delimiter">Delimiter</label>
+                        <select id="dk-import-delimiter" class="dk-editor-input dk-import-select">
+                            <option value="auto" ${importDraft.delimiter === 'auto' ? 'selected' : ''}>Auto-detect (Tab, Comma, Semicolon, Dash)</option>
+                            <option value="tab" ${importDraft.delimiter === 'tab' ? 'selected' : ''}>Tab (Quizlet / Anki default)</option>
+                            <option value="comma" ${importDraft.delimiter === 'comma' ? 'selected' : ''}>Comma (CSV)</option>
+                            <option value="semicolon" ${importDraft.delimiter === 'semicolon' ? 'selected' : ''}>Semicolon (;)</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="dk-secondary dk-swap-btn" data-import-swap="1">
+                        Swap Columns ⇄ (Front / Back)
+                    </button>
+                </div>
+
+                <div class="dk-import-preview-section">
+                    <div id="dk-import-preview-container">
+                        ${_importPreviewHtml()}
+                    </div>
+                </div>
+
+                <div class="dk-actions dk-editor-actions dk-import-actions">
+                    <button type="button" class="btn-primary" data-import-save="1" ${words.length ? '' : 'disabled'}>
+                        Import ${words.length ? `${words.length} ${words.length === 1 ? 'word' : 'words'} to My Decks` : 'Deck'}
+                    </button>
+                    <button type="button" class="dk-secondary" data-import-cancel="1">Cancel</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function _refreshImportPreview(host) {
+        const previewWrap = host.querySelector('#dk-import-preview-container');
+        const saveBtn = host.querySelector('[data-import-save]');
+        if (!previewWrap || !importDraft) return;
+
+        const words = importDraft.words || [];
+        if (saveBtn) {
+            saveBtn.disabled = words.length === 0;
+            saveBtn.textContent = words.length
+                ? `Import ${words.length} ${words.length === 1 ? 'word' : 'words'} to My Decks`
+                : 'Import Deck';
+        }
+        previewWrap.innerHTML = _importPreviewHtml();
     }
 
     function wireImport(host) {
@@ -1115,10 +1126,12 @@ const Decks = (function () {
             if (!importDraft) return;
             importDraft.rawText = textArea ? textArea.value : '';
             importDraft.delimiter = delimiterSelect ? delimiterSelect.value : 'auto';
-            importDraft.words = parseImportLines(importDraft.rawText, {
+            const parsed = _parseImportWithStats(importDraft.rawText, {
                 flipped: importDraft.flipped,
                 delimiter: importDraft.delimiter
             });
+            importDraft.words = parsed.words;
+            importDraft.skipped = parsed.skipped;
             if (reRender) {
                 render();
             } else {
@@ -1186,7 +1199,7 @@ const Decks = (function () {
             reader.readAsText(file);
         }
 
-        cancelBtn.forEach(btn => { btn.onclick = closeImport; });
+        cancelBtn.forEach(btn => { btn.onclick = () => closeImport(); });
         if (saveBtn) saveBtn.onclick = saveImport;
     }
 
@@ -1218,6 +1231,29 @@ const Decks = (function () {
         }
         const el = typeof document !== 'undefined' ? document.getElementById('deck-picker') : null;
         if (el) el.innerHTML = '';
+    }
+
+    function _attachSheetKeys(host, onClose) {
+        if (typeof window === 'undefined' || !window.addEventListener) return;
+        _pickerEscHandler = e => {
+            if (e.key === 'Escape') { onClose(); return; }
+            if (e.key === 'Tab') {
+                const sheet = host.querySelector('.dk-picker-sheet');
+                if (!sheet) return;
+                const focusable = Array.from(sheet.querySelectorAll('button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])'));
+                if (!focusable.length) return;
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        };
+        window.addEventListener('keydown', _pickerEscHandler);
     }
 
     function openPromptSheet({ title, body, placeholder, submitLabel, onSubmit }) {
@@ -1261,10 +1297,7 @@ const Decks = (function () {
             input.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); submit(); } };
             input.focus();
         }
-        _pickerEscHandler = e => { if (e.key === 'Escape') closeAndRestore(); };
-        if (typeof window !== 'undefined' && window.addEventListener) {
-            window.addEventListener('keydown', _pickerEscHandler);
-        }
+        _attachSheetKeys(host, closeAndRestore);
     }
 
     function openConfirmSheet({ title, body, confirmLabel, onConfirm }) {
@@ -1299,12 +1332,11 @@ const Decks = (function () {
                 closePicker();
                 if (typeof onConfirm === 'function') onConfirm();
             };
-            okBtn.focus();
         }
-        _pickerEscHandler = e => { if (e.key === 'Escape') closeAndRestore(); };
-        if (typeof window !== 'undefined' && window.addEventListener) {
-            window.addEventListener('keydown', _pickerEscHandler);
-        }
+        // Focus Cancel (safe default) rather than the destructive confirm button.
+        const cancelBtn = host.querySelector('.dk-confirm-actions [data-confirm-cancel]') || host.querySelector('[data-confirm-cancel]');
+        if (cancelBtn && typeof cancelBtn.focus === 'function') cancelBtn.focus();
+        _attachSheetKeys(host, closeAndRestore);
     }
 
     function pickerListHtml(isDone) {
@@ -1407,27 +1439,7 @@ const Decks = (function () {
             };
         }
 
-        if (typeof window !== 'undefined' && window.addEventListener) {
-            _pickerEscHandler = e => {
-                if (e.key === 'Escape') { closeAndRestore(); return; }
-                if (e.key === 'Tab') {
-                    const sheet = host.querySelector('.dk-picker-sheet');
-                    if (!sheet) return;
-                    const focusable = Array.from(sheet.querySelectorAll('button:not(:disabled), input:not(:disabled), [tabindex]:not([tabindex="-1"])'));
-                    if (!focusable.length) return;
-                    const first = focusable[0];
-                    const last = focusable[focusable.length - 1];
-                    if (e.shiftKey && document.activeElement === first) {
-                        e.preventDefault();
-                        last.focus();
-                    } else if (!e.shiftKey && document.activeElement === last) {
-                        e.preventDefault();
-                        first.focus();
-                    }
-                }
-            };
-            window.addEventListener('keydown', _pickerEscHandler);
-        }
+        _attachSheetKeys(host, closeAndRestore);
 
         wireList();
         const firstFocus = host.querySelector('.dk-picker-deck:not(:disabled), #deck-picker-new-name, [data-picker-close]');
@@ -1439,7 +1451,7 @@ const Decks = (function () {
         if (!clean) return;
         const add = deckId => addWordToDeck(deckId, clean, translation, pos);
         openPicker(
-            `Add "${esc(withArticle(clean))}" to a deck`,
+            `Add "<span${targetLangAttr()}>${esc(withArticle(clean))}</span>" to a deck`,
             deck => deck.words.some(w => w.lemma === clean),
             add, add
         );
@@ -1468,6 +1480,13 @@ const Decks = (function () {
     function esc(value) {
         return (typeof UI !== 'undefined' && UI.escape)
             ? UI.escape(value) : String(value == null ? '' : value);
+    }
+
+    function targetLangAttr() {
+        if (typeof Lang === 'undefined') return '';
+        const code = Lang.htmlLang ? Lang.htmlLang()
+            : (Lang.baseCode ? Lang.baseCode() : (Lang.code ? String(Lang.code() || '').split('-')[0] : ''));
+        return code ? ` lang="${esc(code)}"` : '';
     }
 
     // "gato" -> "el gato". Lexicon owns the formatting (Library uses the same
@@ -1518,7 +1537,7 @@ const Decks = (function () {
                     <span class="dk-name">${highlightQuery ? highlightMatch(deck.name, highlightQuery) : esc(deck.name)}</span>
                     ${s.due ? `<span class="dk-due">${s.due}</span>` : ''}
                 </span>
-                <span class="dk-preview">${esc(preview) || 'No words yet'}</span>
+                <span class="dk-preview"${preview ? targetLangAttr() : ''}>${esc(preview) || 'No words yet'}</span>
                 <span class="dk-meter"><span class="dk-fill" style="width:${percent}%"></span></span>
                 <span class="dk-meta">
                     <span>${s.total} ${s.total === 1 ? 'word' : 'words'}</span>
@@ -1548,8 +1567,8 @@ const Decks = (function () {
             <div class="lt-index-head">
                 <p class="dk-group-blurb">Your own collections. Add any word, from anywhere in Parlour.</p>
                 <div class="dk-index-actions">
-                    <button class="dk-secondary dk-create-btn" data-import-deck="1">Import deck</button>
-                    <button class="dk-secondary dk-create-btn" data-create-deck="1">+ Create deck</button>
+                    <button type="button" class="dk-secondary dk-create-btn" data-import-deck="1">Import deck</button>
+                    <button type="button" class="dk-secondary dk-create-btn" data-create-deck="1">+ Create deck</button>
                 </div>
             </div>
             ${decks.length
@@ -1560,6 +1579,18 @@ const Decks = (function () {
 
 
     function parlourDecksSectionHtml() {
+        if (catalogue && catalogue._failed) {
+            const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+            return `
+                <div class="dk-load-error" role="status">
+                    <h3 class="dk-load-error-title">${offline ? 'You\'re offline' : 'Couldn\'t load Parlour decks'}</h3>
+                    <p class="dk-load-error-text">${offline
+                        ? 'Parlour decks aren\'t cached yet. Your saved words and custom decks are safe on this device.'
+                        : 'Something interrupted the deck catalogue. Your saved words and progress are safe.'}</p>
+                    <button type="button" class="dk-secondary" data-retry-decks="1">Try again</button>
+                </div>
+            `;
+        }
         const decks = catalogue.decks || [];
         const focusLevel = currentLearnerLevel();
         const groups = KIND_ORDER.map(kind => {
@@ -1780,7 +1811,7 @@ const Decks = (function () {
             </div>
             <div class="dk-search-bar">
                 <div class="dk-search-wrap">
-                    <span class="dk-search-icon" aria-hidden="true">${typeof Art !== 'undefined' ? Art.icon('decks') : ''}</span>
+                    <span class="dk-search-icon" aria-hidden="true">${typeof Art !== 'undefined' ? Art.icon('search') : ''}</span>
                     <input type="search" id="dk-universal-search" class="dk-search-input"
                            value="${esc(searchQuery)}"
                            placeholder="Search decks, levels, or words…"
@@ -1840,20 +1871,21 @@ const Decks = (function () {
     function troubleHtml(deck) {
         const words = troubleWordsOf(deck);
         if (!words.length) return '';
+        const langAttr = targetLangAttr();
         const rows = words.map(word => {
             const card = cardFor(word.lemma);
             const gloss = (card && card.english && card.english !== 'unknown') ? card.english : word.translation;
             return `
                 <li class="dk-trouble-word">
                     <div class="dk-trouble-row">
-                        <span class="dk-word-es">${esc(withArticle(word.lemma))}${
+                        <span class="dk-word-es"${langAttr}>${esc(withArticle(word.lemma))}${
                             typeof ParlourTTS !== 'undefined' ? ParlourTTS.button(word.lemma, { type: 'vocabulary' }) : ''}</span>
                         <span class="dk-word-en">${esc(gloss)}</span>
                     </div>
                     <div class="dk-utility-row">
-                        <button class="dk-link-btn" data-trouble-example="${esc(word.lemma)}">Example</button>
-                        <button class="dk-link-btn" data-trouble-edit="${esc(word.lemma)}">Edit translation</button>
-                        <button class="dk-link-btn" data-trouble-return="${esc(word.lemma)}">Back to review</button>
+                        <button type="button" class="dk-link-btn" data-trouble-example="${esc(word.lemma)}">Example</button>
+                        <button type="button" class="dk-link-btn" data-trouble-edit="${esc(word.lemma)}">Edit translation</button>
+                        <button type="button" class="dk-link-btn" data-trouble-return="${esc(word.lemma)}">Back to review</button>
                     </div>
                     <div class="dk-trouble-help hidden" data-trouble-help="${esc(word.lemma)}"></div>
                 </li>
@@ -1863,7 +1895,7 @@ const Decks = (function () {
             <section class="dk-trouble" aria-labelledby="dk-trouble-title">
                 <div class="dk-words-head">
                     <span class="dk-words-count" id="dk-trouble-title">Trouble words · ${words.length}</span>
-                    <button class="dk-link-btn" data-trouble-learn="1">Learn ${words.length === 1 ? 'it' : 'these'}</button>
+                    <button type="button" class="dk-link-btn" data-trouble-learn="1">Learn ${words.length === 1 ? 'it' : 'these'}</button>
                 </div>
                 <p class="dk-meta-line">Missed eight times or more, so the schedule clearly isn't doing it. They stay out of Review until you send them back, with a fresh start.</p>
                 <ul class="dk-words">${rows}</ul>
@@ -1887,6 +1919,7 @@ const Decks = (function () {
         // to Flashcards' own presentation-order toggle, so browsing the list
         // itself always stays predictable.
         const words = orderedWords(deck);
+        const langAttr = targetLangAttr();
 
         const rows = words.map(word => {
             const isKnownWord = word.known || (typeof isKnown === 'function' && isKnown(word.lemma));
@@ -1905,13 +1938,13 @@ const Decks = (function () {
             // deletes review history outright) shouldn't be doing to it.
             const rowAction = !removable ? ''
                 : isKnownWord
-                    ? `<button class="dk-link-btn dk-word-restore" data-move-to-review="${esc(word.lemma)}">Back to review</button>`
-                    : `<button class="dk-word-remove" data-remove-card="${esc(word.lemma)}"
+                    ? `<button type="button" class="dk-link-btn dk-word-restore" data-move-to-review="${esc(word.lemma)}">Back to review</button>`
+                    : `<button type="button" class="dk-word-remove" data-remove-card="${esc(word.lemma)}"
                         aria-label="Remove ${esc(word.lemma)}">×</button>`;
 
             return `
                 <li class="dk-word dk-word-${state.replace(' ', '-')}">
-                    <span class="dk-word-es">${esc(withArticle(word.lemma))}${
+                    <span class="dk-word-es"${langAttr}>${esc(withArticle(word.lemma))}${
                         typeof ParlourTTS !== 'undefined' ? ParlourTTS.button(word.lemma, { type: 'vocabulary' }) : ''}</span>
                     <span class="dk-word-en">${esc(word.translation)}</span>
                     <span class="dk-word-state"><span class="dk-state-sq" aria-hidden="true"></span>${state}</span>
@@ -1925,21 +1958,21 @@ const Decks = (function () {
         const plan = reviewPlan(deck, savedLimit);
 
         return `
-            <button class="dk-back" data-close-deck="1">← All decks</button>
+            <button type="button" class="dk-back" data-close-deck="1">← All decks</button>
             <div class="dk-detail-head">
-                <h3>${esc(deck.name)}</h3>
+                <h2 class="dk-detail-title">${esc(deck.name)}</h2>
                 ${deck.description ? `<p class="dk-detail-desc">${esc(deck.description)}</p>` : ''}
-                <p>${s.mastered} mastered (mature or known)${s.total ? ` · ${s.total} ${s.total === 1 ? 'word' : 'words'} total` : ''}</p>
+                <p>${s.mastered} mastered${s.total ? ` · ${s.total} ${s.total === 1 ? 'word' : 'words'} total` : ''}</p>
 
                 ${words.length > 1 ? `
                     <div class="dk-session-row">
-                        <label class="dk-session-label" for="dk-session-limit">Words to review:</label>
+                        <label class="dk-session-label" for="dk-session-limit">Words per session:</label>
                         <div class="dk-session-input-wrap">
                             <input type="number" id="dk-session-limit" class="dk-session-input"
                                    min="1" max="${words.length}"
                                    placeholder="All"
                                    value="${displayLimit}"
-                                   aria-label="Number of words to review">
+                                   aria-label="Number of words per session">
                             <span class="dk-session-total">/ ${words.length}</span>
                             <button type="button" class="dk-link-btn" id="dk-session-all-btn">All</button>
                         </div>
@@ -1966,9 +1999,9 @@ const Decks = (function () {
 
                 ${isCustom || s.inDeck > 0 || (deck.id === 'mine' && s.total > 0) ? `
                     <div class="dk-utility-row">
-                        ${isCustom ? `<button class="dk-link-btn" data-edit-deck="${esc(deck.id)}">Edit deck</button>` : ''}
-                        ${deck.id !== 'mine' && s.inDeck > 0 ? `<button class="dk-link-btn dk-link-btn-danger" data-reset-deck-progress="${esc(deck.id)}">Reset progress</button>` : ''}
-                        ${deck.id === 'mine' && s.total > 0 ? `<button class="dk-link-btn dk-link-btn-danger" data-reset-deck-progress="mine">Reset all words</button>` : ''}
+                        ${isCustom ? `<button type="button" class="dk-link-btn" data-edit-deck="${esc(deck.id)}">Edit deck</button>` : ''}
+                        ${deck.id !== 'mine' && s.inDeck > 0 ? `<button type="button" class="dk-link-btn dk-link-btn-danger" data-reset-deck-progress="${esc(deck.id)}">Reset progress</button>` : ''}
+                        ${deck.id === 'mine' && s.total > 0 ? `<button type="button" class="dk-link-btn dk-link-btn-danger" data-reset-deck-progress="mine">Reset all words</button>` : ''}
                     </div>
                 ` : ''}
 
@@ -1977,7 +2010,7 @@ const Decks = (function () {
                     dictAddFeedback = '';
                     return `
                     <div class="dk-dictionary-add">
-                        <input type="text" id="dict-add-input" class="lsn-input" placeholder="Mark a word known…">
+                        <input type="text" id="dict-add-input" class="lsn-input" placeholder="Mark a word known…" aria-label="Mark a word known">
                         <button type="button" class="dk-secondary" id="dict-add-btn">+ Add</button>
                     </div>
                     <p id="dict-add-feedback" class="dk-meta-line" role="status" aria-live="polite">${esc(feedbackText)}</p>
@@ -1989,7 +2022,7 @@ const Decks = (function () {
             ${words.length > 1 ? `
                 <div class="dk-words-head">
                     <span class="dk-words-count">${words.length} ${words.length === 1 ? 'word' : 'words'}</span>
-                    <button class="dk-link-btn" data-toggle-sort="1">
+                    <button type="button" class="dk-link-btn" data-toggle-sort="1">
                         ${sortOrder === 'alphabetical' ? 'Sorted A–Z' : 'Added order'}
                     </button>
                 </div>
@@ -2345,11 +2378,31 @@ const Decks = (function () {
             };
 
             if (limitInput) {
+                const maxWords = deck ? wordsOf(deck).length : 0;
                 limitInput.oninput = () => {
                     const val = limitInput.value.trim();
                     const n = parseInt(val, 10);
-                    const limit = (!isNaN(n) && n > 0) ? n : null;
-                    setStoredSessionLimit(limit, deck && deck.id);
+                    const clamped = (!isNaN(n) && n > 0)
+                        ? (maxWords > 0 ? Math.min(n, maxWords) : n)
+                        : null;
+                    setStoredSessionLimit(clamped, deck && deck.id);
+                    updateBadge();
+                };
+                limitInput.onblur = () => {
+                    const val = limitInput.value.trim();
+                    if (!val) {
+                        setStoredSessionLimit(null, deck && deck.id);
+                        updateBadge();
+                        return;
+                    }
+                    const n = parseInt(val, 10);
+                    if (isNaN(n) || n < 1) {
+                        limitInput.value = '';
+                        setStoredSessionLimit(null, deck && deck.id);
+                    } else if (maxWords > 0 && n > maxWords) {
+                        limitInput.value = String(maxWords);
+                        setStoredSessionLimit(maxWords, deck && deck.id);
+                    }
                     updateBadge();
                 };
             }
@@ -2383,6 +2436,9 @@ const Decks = (function () {
         });
         host.querySelectorAll('[data-dk-tab]').forEach(el => {
             el.onclick = function () { activeSection = el.getAttribute('data-dk-tab'); render(); };
+        });
+        host.querySelectorAll('[data-retry-decks]').forEach(el => {
+            el.onclick = function () { catalogue = null; render(); };
         });
         host.querySelectorAll('[data-edit-deck]').forEach(el => {
             el.onclick = function () { openEditDeck(el.getAttribute('data-edit-deck')); };

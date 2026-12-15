@@ -1074,8 +1074,14 @@ function updateModeToggle() {
     const typeMode = reviewMode === 'type';
 
     if (btn) btn.setAttribute('aria-checked', String(typeMode));
-    if (flipLabel) flipLabel.classList.toggle('dk-direction-active', !typeMode);
-    if (typeLabel) typeLabel.classList.toggle('dk-direction-active', typeMode);
+    if (flipLabel) {
+        flipLabel.classList.toggle('dk-direction-active', !typeMode);
+        flipLabel.setAttribute('aria-pressed', String(!typeMode));
+    }
+    if (typeLabel) {
+        typeLabel.classList.toggle('dk-direction-active', typeMode);
+        typeLabel.setAttribute('aria-pressed', String(typeMode));
+    }
     if (noteEl) {
         const showRecogNote = typeMode && !!currentReviewCard && currentReviewDir !== 'prod';
         if (showRecogNote) {
@@ -1086,6 +1092,12 @@ function updateModeToggle() {
         }
         noteEl.classList.toggle('hidden', !showRecogNote);
     }
+}
+
+function setReviewMode(mode) {
+    const next = mode === 'type' ? 'type' : 'flip';
+    if (reviewMode === next) return;
+    toggleReviewMode();
 }
 
 function toggleReviewMode() {
@@ -1340,6 +1352,8 @@ function endReviewSession() {
     // learner backs out of the session before that timeout fires, instead
     // of mutating srsDeck / re-populating hidden review DOM after teardown.
     currentReviewCard = null;
+    cardPausedAt = null;
+    cardPausedTotalMs = 0;
     const summaryEl = document.getElementById('review-summary');
     if (summaryEl) summaryEl.style.display = 'none';
     const root = document.getElementById('review-session');
@@ -1413,6 +1427,8 @@ function showNextCard() {
     if (limitReached && !hasPendingRelearn) {
         if (cardEl) cardEl.style.display = 'none';
         currentReviewCard = null;
+    cardPausedAt = null;
+    cardPausedTotalMs = 0;
         if (emptyEl) emptyEl.style.display = 'none';
         renderReviewSessionSummary();
         return;
@@ -1437,6 +1453,8 @@ function showNextCard() {
     if (!next) {
         if (cardEl) cardEl.style.display = 'none';
         currentReviewCard = null;
+    cardPausedAt = null;
+    cardPausedTotalMs = 0;
         updateReviewStats();   // the header's Due/New counts, now that the session is over
 
         // A session that actually reviewed something gets the real summary;
@@ -1491,6 +1509,26 @@ let reviewExpectedEnglish = '';
 let typedAnswerCorrect = null;
 let typedAssessedBucket = null;
 let cardStartTime = 0;
+let cardPausedAt = null;
+let cardPausedTotalMs = 0;
+
+function getTypedCardElapsedMs() {
+    if (!cardStartTime) return 0;
+    const now = cardPausedAt !== null ? cardPausedAt : Date.now();
+    return Math.max(0, now - cardStartTime - cardPausedTotalMs);
+}
+
+if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+    document.addEventListener('visibilitychange', () => {
+        if (!currentReviewCard || !cardTypeMode() || typedAnswerCorrect !== null) return;
+        if (document.hidden) {
+            if (cardPausedAt === null) cardPausedAt = Date.now();
+        } else if (cardPausedAt !== null) {
+            cardPausedTotalMs += Math.max(0, Date.now() - cardPausedAt);
+            cardPausedAt = null;
+        }
+    });
+}
 
 // Draws currentReviewCard in the direction it is being reviewed for
 // (currentReviewDir). Split out from showNextCard() so switching Flip/Type
@@ -1588,6 +1626,17 @@ function renderCard() {
     if (field) {
         field.value = '';
         field.classList.remove('correct', 'almost', 'wrong');
+        if (!field._wiredEmptyClear && typeof field.addEventListener === 'function') {
+            field._wiredEmptyClear = true;
+            field.addEventListener('input', () => {
+                if (typedAnswerCorrect !== null) return;
+                const assess = document.getElementById('review-type-assessment');
+                if (assess && assess.classList.contains('review-assess-empty')) {
+                    assess.innerHTML = '';
+                    assess.className = 'review-type-assessment hidden';
+                }
+            });
+        }
         if (typeMode && (!window.matchMedia || !window.matchMedia('(max-width: 639px)').matches)) {
             field.focus({ preventScroll: true });
         }
@@ -1599,13 +1648,22 @@ function renderCard() {
     if (diacriticsEl) diacriticsEl.style.display = '';
     const checkBtn = document.getElementById('review-check-btn');
     if (checkBtn) checkBtn.style.display = '';
+    const revealBtn = document.getElementById('review-type-reveal-btn');
+    if (revealBtn) revealBtn.style.display = '';
     typedAnswerCorrect = null;
     typedAssessedBucket = null;
     cardStartTime = Date.now();
+    cardPausedAt = (typeof document !== 'undefined' && document.hidden) ? cardStartTime : null;
+    cardPausedTotalMs = 0;
     const assessEl = document.getElementById('review-type-assessment');
     if (assessEl) {
         assessEl.innerHTML = '';
         assessEl.className = 'review-type-assessment hidden';
+    }
+    const overrideEl = document.getElementById('review-type-override');
+    if (overrideEl) {
+        overrideEl.innerHTML = '';
+        overrideEl.classList.add('hidden');
     }
     const continueBtn = document.getElementById('review-type-continue-btn');
     if (continueBtn) {
@@ -1826,7 +1884,16 @@ function checkTypedAnswer() {
     if (!field) return;
 
     const rawTyped = (field.value || '').trim();
-    if (!rawTyped) return;
+    if (!rawTyped) {
+        const assessEl = document.getElementById('review-type-assessment');
+        if (assessEl) {
+            assessEl.innerHTML = '<span class="srs-bucket-desc">Type an answer first, or choose Show answer.</span>';
+            assessEl.className = 'review-type-assessment review-assess-empty';
+            assessEl.classList.remove('hidden');
+        }
+        if (typeof field.focus === 'function') field.focus({ preventScroll: true });
+        return;
+    }
 
     try {
         localStorage.setItem('srs_type_mode_hint_seen', '1');
@@ -1836,7 +1903,7 @@ function checkTypedAnswer() {
 
     const typed = srsNormalise(rawTyped);
 
-    const elapsedMs = Date.now() - (cardStartTime || Date.now());
+    const elapsedMs = getTypedCardElapsedMs();
     const elapsedSec = Math.max(0.4, elapsedMs / 1000);
 
     const stripAccents = (str) => String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -1912,9 +1979,28 @@ function checkTypedAnswer() {
     revealTypedResult(bucket, elapsedSec, isNearMiss, wrongArticle ? accepted : null);
 }
 
+function revealBlankTypedAnswer() {
+    if (!currentReviewCard || typedAnswerCorrect !== null) return;
+    try {
+        localStorage.setItem('srs_type_mode_hint_seen', '1');
+    } catch (e) {}
+    const hintEl = document.getElementById('review-type-hint');
+    if (hintEl) hintEl.classList.add('hidden');
+    typedAssessedBucket = 'again';
+    typedAnswerCorrect = false;
+    revealTypedResult('again', 0, false, null, { revealedBlank: true });
+}
+
+function overrideTypedRating(rating) {
+    if (!currentReviewCard || typedAnswerCorrect === null) return;
+    typedAssessedBucket = rating;
+    rateCard(rating);
+}
+
 // Type mode automatically evaluates accuracy and speed to place the card into
-// one of the 4 buckets (Easy, Good, Hard, Again) and provides instant visual feedback.
-function revealTypedResult(bucket, elapsedSec, isNearMiss, expectedArticles) {
+// one of the 4 buckets (Easy, Good, Hard, Again), shows instant feedback, and
+// lets the learner override the suggested grade with one tap.
+function revealTypedResult(bucket, elapsedSec, isNearMiss, expectedArticles, opts) {
     const answerEl = document.getElementById('review-answer');
     answerEl.style.display = 'block';
     answerEl.style.visibility = '';
@@ -1924,14 +2010,15 @@ function revealTypedResult(bucket, elapsedSec, isNearMiss, expectedArticles) {
     // itself, and hiding an ancestor forces the browser to blur it, which
     // dismisses the mobile keyboard. Instead hide just the pieces that no
     // longer apply once the answer's checked, and leave the field in place
-    // (readOnly, not display:none) so focus — and the keyboard — survive
-    // through to the next card's Enter press.
+    // so focus — and the keyboard — survive through to the next card's Enter.
     const micBtn = document.querySelector('#review-type-input .lsn-mic-addon');
     if (micBtn) micBtn.style.display = 'none';
     const typeDiacriticsEl = document.getElementById('review-type-diacritics');
     if (typeDiacriticsEl) typeDiacriticsEl.style.display = 'none';
     const checkBtn = document.getElementById('review-check-btn');
     if (checkBtn) checkBtn.style.display = 'none';
+    const revealBtn = document.getElementById('review-type-reveal-btn');
+    if (revealBtn) revealBtn.style.display = 'none';
 
     const assessEl = document.getElementById('review-type-assessment');
     if (assessEl) {
@@ -1945,14 +2032,43 @@ function revealTypedResult(bucket, elapsedSec, isNearMiss, expectedArticles) {
             const desc = isNearMiss ? 'Minor accent or typo' : (speedText ? `Recalled in ${speedText}` : 'Struggled recall');
             badgeHtml = `<span class="srs-bucket-badge srs-bucket-hard">Hard · ${desc}</span>`;
         } else {
-            const articleHint = Array.isArray(expectedArticles) && expectedArticles.length
-                ? `Include the matching article (${expectedArticles.slice(0, 2).join(' / ')})`
-                : 'Needs practice';
+            const articleHint = (opts && opts.revealedBlank)
+                ? 'Answer shown'
+                : (Array.isArray(expectedArticles) && expectedArticles.length
+                    ? `Include the matching article (${expectedArticles.slice(0, 2).join(' / ')})`
+                    : 'Needs practice');
             badgeHtml = `<span class="srs-bucket-badge srs-bucket-again">Again</span> <span class="srs-bucket-desc">${articleHint}</span>`;
         }
         assessEl.innerHTML = badgeHtml;
         assessEl.className = `review-type-assessment review-assess-${bucket}`;
         assessEl.classList.remove('hidden');
+    }
+
+    const overrideEl = document.getElementById('review-type-override');
+    if (overrideEl && currentReviewCard) {
+        const now = new Date();
+        const scheduled = scheduledCardFor(currentReviewCard);
+        const grades = [
+            { key: 'again', label: 'Again' },
+            { key: 'hard', label: 'Hard' },
+            { key: 'good', label: 'Good' },
+            { key: 'easy', label: 'Easy' }
+        ];
+        overrideEl.innerHTML = `
+            <span class="review-override-label">Change rating:</span>
+            <div class="review-override-row">
+                ${grades.map((g, idx) => {
+                    const intervalText = formatInterval(previewSchedule(scheduled, g.key, now, currentReviewDir).dueInMinutes);
+                    const isCurrent = g.key === bucket;
+                    return `<button type="button" class="review-rate review-rate-${g.key} review-override-btn${isCurrent ? ' is-assessed' : ''}" onclick="overrideTypedRating('${g.key}')" aria-pressed="${isCurrent}">
+                        <span class="review-rate-label">${g.label}</span>
+                        <span class="review-rate-time">${intervalText}</span>
+                        <span class="review-rate-hint" aria-hidden="true">${idx + 1}</span>
+                    </button>`;
+                }).join('')}
+            </div>
+        `;
+        overrideEl.classList.remove('hidden');
     }
 
     const continueBtn = document.getElementById('review-type-continue-btn');
@@ -2128,11 +2244,12 @@ window.addEventListener('keydown', (e) => {
         } else {
             rateCard('good');
         }
-    } else if (answerShown && !cardTypeMode()) {
-        if (e.key === '1') { e.preventDefault(); rateCard('again'); }
-        else if (e.key === '2') { e.preventDefault(); rateCard('hard'); }
-        else if (e.key === '3') { e.preventDefault(); rateCard('good'); }
-        else if (e.key === '4') { e.preventDefault(); rateCard('easy'); }
+    } else if (answerShown) {
+        const apply = cardTypeMode() ? overrideTypedRating : rateCard;
+        if (e.key === '1') { e.preventDefault(); apply('again'); }
+        else if (e.key === '2') { e.preventDefault(); apply('hard'); }
+        else if (e.key === '3') { e.preventDefault(); apply('good'); }
+        else if (e.key === '4') { e.preventDefault(); apply('easy'); }
     }
 });
 }
@@ -2143,6 +2260,8 @@ if (typeof document !== 'undefined') {
         loadKnownWords();
         sessionRelearningQueue = [];
         currentReviewCard = null;
+    cardPausedAt = null;
+    cardPausedTotalMs = 0;
         typedAnswerCorrect = null;
         const sessionEl = document.getElementById('review-session');
         if (sessionEl && !sessionEl.classList.contains('hidden')) {
@@ -2169,6 +2288,13 @@ if (typeof module !== 'undefined' && module.exports) {
         englishAlternatives,
         startReviewSession,
         endReviewSession,
+        setReviewMode,
+        toggleReviewMode,
+        checkTypedAnswer,
+        revealBlankTypedAnswer,
+        overrideTypedRating,
+        continueTypedReview,
+        getTypedCardElapsedMs,
         rateCard,
         isNewCard,
         previewSchedule,

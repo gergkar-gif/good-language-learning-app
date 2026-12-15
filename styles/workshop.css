@@ -4871,10 +4871,21 @@ body:has(.dkm) .content { padding-bottom: 96px; max-width: 100%; }
   body:has(.dkm) .br-flag-btn,
   body.in-lesson .br-flag-btn { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
 }
-/* Keep the floating feedback flag off playable Match tiles on mobile */
+/* Keep the floating feedback flag off playable Match, Blast, and Decks word controls on mobile */
 @media (max-width: 639px) {
   body:has(.dkm-grid) .br-flag-btn,
-  body:has(.dk-words) .br-flag-btn { display: none; }
+  body:has(.dk-words) .br-flag-btn,
+  body:has(.dkb-lobby) .br-flag-btn,
+  body:has(.dkb-game) .br-flag-btn,
+  body:has(.dkb-done) .br-flag-btn { display: none; }
+}
+
+/* Hide the 150-236px Decks hero on Deck Detail, Editor, and Importer so the opened title leads */
+body:has(#review:not(.hidden) .dk-detail-head) .page-header,
+body:has(#review:not(.hidden) .dk-editor) .page-header { display: none !important; }
+@media (min-width: 1024px) {
+  body:has(#review:not(.hidden) .dk-detail-head) .content,
+  body:has(#review:not(.hidden) .dk-editor) .content { padding-top: 36px; }
 }
 
 /* WORKSHOP: studio tabs, option chips, start buttons */
@@ -4912,8 +4923,10 @@ body:has(.dkm) .content { padding-bottom: 96px; max-width: 100%; }
   color: var(--text);
   font-family: var(--font-ui);
 }
-.lt-select:focus, .lt-input:focus, .lt-textarea:focus, .dk-input:focus, .dk-textarea:focus, .rd-input:focus {
+.lt-select:focus:not(:focus-visible), .lt-input:focus:not(:focus-visible), .lt-textarea:focus:not(:focus-visible), .dk-input:focus:not(:focus-visible), .dk-textarea:focus:not(:focus-visible), .rd-input:focus:not(:focus-visible) {
   outline: none;
+}
+.lt-select:focus, .lt-input:focus, .lt-textarea:focus, .dk-input:focus, .dk-textarea:focus, .rd-input:focus {
   box-shadow: inset 0 0 0 2px var(--primary);
 }
 .lt-opt-btn.selected, .lt-opt-btn.active { box-shadow: inset 0 0 0 2px var(--primary); background: var(--wash); }

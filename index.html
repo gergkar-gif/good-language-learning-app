@@ -68,13 +68,13 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 
-    <link rel="stylesheet" href="styles/base.css?v=2026-12-07f18">
+    <link rel="stylesheet" href="styles/base.css?v=2026-12-15deckspolish2">
     <link rel="stylesheet" href="styles/geometry.css?v=2026-09-30merged">
-    <link rel="stylesheet" href="styles/components.css?v=2026-12-15deckspolish">
-    <link rel="stylesheet" href="styles/layout.css?v=2026-12-15deckspolish">
+    <link rel="stylesheet" href="styles/components.css?v=2026-12-15deckspolish2">
+    <link rel="stylesheet" href="styles/layout.css?v=2026-12-15deckspolish2">
     <link rel="stylesheet" href="styles/utilities.css?v=2026-09-30merged">
     <link rel="stylesheet" href="styles/verbs.css?v=2026-12-14vocabverbpolish">
-    <link rel="stylesheet" href="styles/workshop.css?v=2026-12-15deckslayout">
+    <link rel="stylesheet" href="styles/workshop.css?v=2026-12-15deckspolish2">
     <link rel="stylesheet" href="styles/study-plan.css?v=2026-12-07f18">
     <script>
     (function() {
@@ -212,19 +212,19 @@
                     <div class="review-stat">Total <strong id="total-count">0</strong></div>
                 </div>
 
-                <!-- Flip (self-rated recall) vs Type (typed recall, still
-                     self-rated after Check reveals whether you got it) — a
-                     study-style preference. Type applies to production cards
-                     (English shown, word typed); recognition cards flip. -->
+                <!-- Flip (self-rated recall) vs Type (typed recall with
+                     speed/accuracy auto-grading and one-tap override).
+                     Type applies to production cards (English shown, target
+                     word typed); recognition cards flip. -->
                 <div class="dk-direction">
-                    <span id="dk-mode-flip" class="dk-direction-label">Flip</span>
+                    <button type="button" id="dk-mode-flip" class="dk-direction-label" onclick="setReviewMode('flip')" aria-pressed="true">Flip</button>
                     <button type="button" id="dk-mode-toggle" class="geo-toggle" onclick="toggleReviewMode()"
                         role="switch" aria-checked="false" aria-label="Type your answer instead of flipping the card">
                         <span class="geo-toggle-track"></span>
                         <span class="geo-toggle-shape geo-toggle-shape--off"></span>
                         <span class="geo-toggle-shape geo-toggle-shape--on"></span>
                     </button>
-                    <span id="dk-mode-type" class="dk-direction-label">Type</span>
+                    <button type="button" id="dk-mode-type" class="dk-direction-label" onclick="setReviewMode('type')" aria-pressed="false">Type</button>
                 </div>
                 <p id="dk-mode-note" class="dk-mode-note hidden" role="status"></p>
 
@@ -260,16 +260,12 @@
                         <button type="button" id="show-answer-btn" class="review-show-btn" onclick="showAnswer()">Show Answer</button>
                     </div>
 
-                    <!-- Type mode: an input stands in for Show Answer. On phones
-                         the Check/Continue buttons are hidden (see components.css)
-                         and Enter does both jobs. The field is wrapped in a form
-                         so the virtual keyboard's Return/Go key submits it — iOS
-                         Safari doesn't reliably fire a JS keydown event for that
-                         key, but every mobile browser submits a single-input form
-                         on it. handleTypeFieldSubmit() checks the typed answer
-                         against the expected one, then a second Enter advances —
-                         so the keyboard never has to close and reopen for a
-                         button tap between cards. -->
+                    <!-- Type mode: input wrapped in a form so mobile virtual
+                         keyboards submit on Return/Go as well as tapping Check.
+                         handleTypeFieldSubmit() grades accuracy and speed
+                         (paused on tab/app hide), shows a one-tap rating
+                         override bar, and accepts the grade on Continue or a
+                         second Enter. -->
                     <div id="review-type-input" class="review-type-input hidden">
                         <form id="review-type-form" onsubmit="return handleTypeFieldSubmit(event)">
                             <div class="lsn-input-with-mic">
@@ -283,11 +279,15 @@
                         </form>
                         <div id="review-type-diacritics" class="review-type-diacritics"></div>
                         <div id="review-type-hint" class="review-type-hint hidden" role="status">
-                            In Type mode, just press <kbd>Enter</kbd> to see your result — the engine records speed and precision.
+                            Type your answer and check — speed and accuracy suggest a rating you can override with one tap.
                         </div>
-                        <button type="button" id="review-check-btn" class="review-show-btn review-type-check-btn" onclick="checkTypedAnswer()">Check</button>
+                        <div class="review-type-actions">
+                            <button type="button" id="review-check-btn" class="review-show-btn review-type-check-btn" onclick="checkTypedAnswer()">Check</button>
+                            <button type="button" id="review-type-reveal-btn" class="dk-link-btn review-type-reveal-btn" onclick="revealBlankTypedAnswer()">Show answer</button>
+                        </div>
                     </div>
                     <div id="review-type-assessment" class="review-type-assessment hidden" aria-live="polite"></div>
+                    <div id="review-type-override" class="review-type-override hidden" role="group" aria-label="Override rating"></div>
                     <button type="button" id="review-type-continue-btn" class="review-show-btn hidden" onclick="continueTypedReview()">Continue</button>
 
                     <!-- Times are placeholders: updateRatingLabels() rewrites
@@ -391,10 +391,10 @@
 <script src="engine/lexicon.js?v=2026-12-07f4"></script>
 <script src="engine/fsrs.js?v=2026-12-05fsrs"></script>
 <script src="engine/reviewLog.js?v=2026-12-05progress"></script>
-<script src="engine/srs.js?v=2026-12-15deckspolish"></script>
+<script src="engine/srs.js?v=2026-12-15deckspolish2"></script>
 <script src="engine/content-loader.js?v=2026-09-14h"></script>
 <script src="engine/ui.js?v=2026-09-17b"></script>
-<script src="engine/art.js?v=2026-12-15deckspolish"></script>
+<script src="engine/art.js?v=2026-12-15deckspolish2"></script>
 <script src="engine/theme.js?v=2026-12-07f1"></script>
 <script src="engine/sound.js?v=2026-10-16mic"></script>
 <script src="engine/geo.js?v=2026-09-14h"></script>
@@ -515,10 +515,10 @@
 
 <script src="engine/skillMap.js?v=2026-12-07sm"></script>
 <script src="engine/journey.js?v=2026-12-07f18"></script>
-<script src="engine/decks/match.js?v=2026-12-15decksharden"></script>
-<script src="engine/decks/learn.js?v=2026-12-15decksharden"></script>
-<script src="engine/decks/blast.js?v=2026-12-15decksquieter"></script>
-<script src="engine/decks.js?v=2026-12-15deckspolish"></script>
+<script src="engine/decks/match.js?v=2026-12-15deckspolish2"></script>
+<script src="engine/decks/learn.js?v=2026-12-15deckspolish2"></script>
+<script src="engine/decks/blast.js?v=2026-12-15deckspolish2"></script>
+<script src="engine/decks.js?v=2026-12-15deckspolish2"></script>
 
 <!-- Engine: time-based session screen â€” depends on StudyPlan, GrammarDriller,
      VocabularyDriller, Decks, LevelTest, all loaded above -->

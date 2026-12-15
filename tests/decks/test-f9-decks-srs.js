@@ -150,6 +150,24 @@ function testSourceAndMarkupContracts() {
     assert(!css.includes('#d97706'), 'Hard assessment badge must use --ochre-text instead of low-contrast #d97706');
     assert(!css.includes('.dk-import-word, .dk-import-trans'), 'Import preview table cells must not inherit text-input inset borders');
     assert(srsSrc.includes("Art.heroSvg('complete')"), 'Review session summary must include pine completion art');
+
+    // Step 5 polish contracts (2026-12-15, snapshot 2026-12-15T04-04-43Z__engine-decks-js)
+    const baseCss = fs.readFileSync(path.join(ROOT, 'styles/base.css'), 'utf8');
+    assert(matchSrc.includes('_captureFocusAnchor') && matchSrc.includes('_restoreFocus'), 'DeckMatch must preserve keyboard focus across re-renders');
+    assert(matchSrc.includes('const elapsed = _elapsedMs()'), 'DeckMatch._render must compute timer from _elapsedMs()');
+    assert(learnSrc.includes('_diagnoseTypedMiss') && learnSrc.includes('function stop()'), 'DeckLearn must diagnose typed misses and clean up keyboard shortcuts');
+    assert(blastSrc.includes('_staticSlotCoords') && blastSrc.includes('if (reduced) continue;'), 'DeckBlast must place stationary targets under prefers-reduced-motion');
+    assert(decksSrc.includes('function _attachSheetKeys('), 'openConfirmSheet/openPromptSheet/openPicker must share Tab trap and Escape handling');
+    assert(decksSrc.includes('Discard unsaved changes?') && decksSrc.includes('Discard this import?'), 'Editor and Importer must guard dirty drafts on close');
+    assert(decksSrc.includes('data-retry-decks="1"'), 'Parlour Decks must render an offline/load-failure retry state');
+    assert(decksSrc.includes("Art.icon('search')"), 'Decks search bar must use search lens icon');
+    assert(indexHtml.includes('<button type="button" id="dk-mode-flip"') && indexHtml.includes('<button type="button" id="dk-mode-type"'), 'Flip/Type labels must be clickable buttons');
+    assert(indexHtml.includes('id="review-type-reveal-btn"') && indexHtml.includes('id="review-type-override"'), 'Review Type mode must provide Show answer and one-tap grade override');
+    assert(srsSrc.includes('getTypedCardElapsedMs') && srsSrc.includes("addEventListener('visibilitychange'"), 'Review Type mode timer must pause on visibilitychange');
+    assert(!baseCss.includes('[data-theme="dark"] .dk-level-badge'), 'Dark-mode .dk-level-badge must stay hollow outlined');
+    assert(css.includes('[data-theme="dark"] .dk-confirm-danger'), 'Dark-mode .dk-confirm-danger must use var(--bg) for WCAG AA contrast');
+    assert(workshopCss.includes('body:has(#review:not(.hidden) .dk-detail-head) .page-header'), 'Deck Detail/Editor/Importer must hide .page-header only while Decks tab is visible');
+    assert(workshopCss.includes('body:has(.dkb-lobby) .br-flag-btn') && workshopCss.includes('body:has(.dkb-game) .br-flag-btn'), 'Mobile Blast must hide .br-flag-btn');
     console.log('   PASS');
 }
 

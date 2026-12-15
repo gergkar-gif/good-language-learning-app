@@ -192,6 +192,26 @@ const DeckBlast = (function () {
         return (typeof Lang !== 'undefined' && typeof Lang.code === 'function') ? Lang.code() : 'es';
     }
 
+    function _htmlLang() {
+        if (typeof Lang === 'undefined') return '';
+        if (Lang.htmlLang) return Lang.htmlLang();
+        return Lang.baseCode ? Lang.baseCode() : String(_langCode() || '').split('-')[0];
+    }
+
+    function _staticSlotCoords(slotIndex, maxTargets) {
+        const cols = _canvasWidth < 420 ? Math.min(2, Math.max(1, maxTargets)) : Math.min(3, Math.max(2, Math.ceil(maxTargets / 2)));
+        const rows = Math.max(1, Math.ceil(maxTargets / cols));
+        const col = slotIndex % cols;
+        const row = Math.floor(slotIndex / cols);
+        const padX = Math.max(54, _getRadius() + 14);
+        const padY = Math.max(54, _getRadius() + 14);
+        const usableW = Math.max(60, _canvasWidth - padX * 2);
+        const usableH = Math.max(60, (_canvasHeight - 36) - padY * 2);
+        const x = cols === 1 ? _canvasWidth / 2 : padX + (usableW * col) / (cols - 1);
+        const y = rows === 1 ? (_canvasHeight - 36) / 2 : padY + (usableH * row) / (rows - 1);
+        return { x, y };
+    }
+
     // ----------------------------------------
     // SMOOTH AUDIO PRELOADING PIPELINE
     // ----------------------------------------
@@ -474,10 +494,12 @@ const DeckBlast = (function () {
         const sig = _activeTargets.map(t => t.word.uid).join(',');
         if (sig === _lastTraySignature) return;
         _lastTraySignature = sig;
+        const trayLang = _direction === 'en-to-target' ? _htmlLang() : '';
+        const trayLangAttr = trayLang ? ` lang="${_escapeHtml(trayLang)}"` : '';
         _domTargetTray.innerHTML = _activeTargets.map((t, idx) => `
             <button type="button" class="dkb-tray-btn" data-tray-uid="${t.word.uid}">
                 <span class="dkb-tray-key" aria-hidden="true">${idx + 1}</span>
-                <span class="dkb-tray-text">${_escapeHtml(t.displayText)}</span>
+                <span class="dkb-tray-text"${trayLangAttr}>${_escapeHtml(t.displayText)}</span>
             </button>
         `).join('');
         _domTargetTray.querySelectorAll('[data-tray-uid]').forEach(btn => {
@@ -577,11 +599,12 @@ const DeckBlast = (function () {
         const totalLanes = _getLaneCount();
         const shuffledPool = _shuffled(_words0).slice(0, maxTargets);
 
+        const reduced = _prefersReducedMotion();
         for (let i = 0; i < shuffledPool.length; i++) {
             const w = shuffledPool[i];
             const t = _createTarget(w, false);
             if (t) {
-                if (_mode === 'survival') {
+                if (_mode === 'survival' && !reduced) {
                     // Stagger initial heights across the upper half of the arena
                     const row = Math.floor(i / totalLanes);
                     const col = i % totalLanes;
@@ -633,6 +656,8 @@ const DeckBlast = (function () {
                 ? (_currentTargetWord.translation || '—')
                 : _currentTargetWord.displayLemma;
             _domPromptWord.textContent = promptText;
+            const pLang = _direction === 'target-to-en' ? _htmlLang() : 'en';
+            if (pLang && _domPromptWord.setAttribute) _domPromptWord.setAttribute('lang', pLang);
         }
     }
 
@@ -700,10 +725,21 @@ const DeckBlast = (function () {
         const cfg = _cfg();
         const radius = _getRadius();
         const totalLanes = _getLaneCount();
+        const reduced = _prefersReducedMotion();
 
-        let x, y, vx, vy, lane = -1;
+        let x, y, vx, vy, lane = -1, staticSlot = -1;
 
-        if (_mode === 'survival') {
+        if (reduced) {
+            const maxTargets = _getMaxTargets();
+            const usedSlots = new Set(_activeTargets.map(t => t.staticSlot));
+            staticSlot = 0;
+            while (usedSlots.has(staticSlot) && staticSlot < maxTargets) staticSlot++;
+            const pos = _staticSlotCoords(staticSlot % Math.max(1, maxTargets), maxTargets);
+            x = pos.x;
+            y = pos.y;
+            vx = 0;
+            vy = 0;
+        } else if (_mode === 'survival') {
             // Track the highest (minimum y) meteor currently in each lane
             const highestYInLane = new Array(totalLanes).fill(Infinity);
             for (let i = 0; i < _activeTargets.length; i++) {
@@ -797,14 +833,15 @@ const DeckBlast = (function () {
             word,
             isMatchTarget,
             lane,
+            staticSlot,
             x,
             y,
             vx,
             vy,
             radius,
             vertices,
-            rotation: Math.random() * Math.PI * 2,
-            vRot: (Math.random() - 0.5) * (0.012 * cfg.scoreMult),
+            rotation: reduced ? 0 : Math.random() * Math.PI * 2,
+            vRot: reduced ? 0 : (Math.random() - 0.5) * (0.012 * cfg.scoreMult),
             displayText,
             flashTime: 0,
             spriteHalf: radius + 4,
@@ -887,7 +924,7 @@ const DeckBlast = (function () {
             _activeTargets.splice(hitIndex, 1);
 
             // Synchronize velocities of all survival meteors as speed ramps up
-            if (_mode === 'survival') {
+            if (_mode === 'survival' && !_prefersReducedMotion()) {
                 const newVy = cfg.survivalVyBase + Math.min(cfg.survivalVyMax, _totalBlasts * cfg.survivalVyRamp);
                 for (let i = 0; i < _activeTargets.length; i++) {
                     _activeTargets[i].vy = newVy;
@@ -1023,13 +1060,13 @@ const DeckBlast = (function () {
 
         for (let i = _activeTargets.length - 1; i >= 0; i--) {
             const t = _activeTargets[i];
-            t.x += t.vx * timeScale;
-            t.y += t.vy * timeScale;
-            if (!reduced) t.rotation += t.vRot * timeScale;
-
             if (t.flashTime > 0) {
                 t.flashTime = Math.max(0, t.flashTime - dt);
             }
+            if (reduced) continue;
+            t.x += t.vx * timeScale;
+            t.y += t.vy * timeScale;
+            t.rotation += t.vRot * timeScale;
 
             if (_mode === 'survival') {
                 const dangerY = _canvasHeight - 32;
@@ -1057,7 +1094,7 @@ const DeckBlast = (function () {
         }
 
         // Mutual circle repulsion for Time Attack mode
-        if (_mode === 'time-attack') {
+        if (_mode === 'time-attack' && !reduced) {
             for (let i = 0; i < _activeTargets.length; i++) {
                 for (let j = i + 1; j < _activeTargets.length; j++) {
                     const t1 = _activeTargets[i];
@@ -1407,7 +1444,7 @@ const DeckBlast = (function () {
                     </div>
 
                     <div class="dkb-prompt-bar">
-                        <div class="dkb-prompt-word" aria-live="polite">${_escapeHtml(promptText)}</div>
+                        <div class="dkb-prompt-word" aria-live="polite" lang="${_escapeHtml(_direction === 'target-to-en' ? (_htmlLang() || 'en') : 'en')}">${_escapeHtml(promptText)}</div>
                     </div>
 
                     <div class="dkb-canvas-wrap">
@@ -1434,7 +1471,7 @@ const DeckBlast = (function () {
                 <div class="dkb dkb-done">
                     <button type="button" class="dk-back" data-blast-exit="1">← ${_escapeHtml(exitText)}</button>
 
-                    <div class="dkb-done-card">
+                    <div class="dkb-done-card${_score > 0 ? ' is-scored' : ''}">
                         <h2 class="dkb-done-heading">${_mode === 'time-attack' ? 'Time up' : 'Round complete'} · ${_escapeHtml(cfg.label)}</h2>
                         <div class="dkb-done-score">${_score.toLocaleString()}</div>
                         <div class="dkb-done-score-label">Points</div>
@@ -1462,7 +1499,7 @@ const DeckBlast = (function () {
                                 <div class="gd-missed-list">
                                     ${Array.from(_missedWords.values()).map(w => `
                                         <div class="gd-missed-card">
-                                            <div class="gd-missed-q">${_escapeHtml(w.displayLemma)}</div>
+                                            <div class="gd-missed-q"${_htmlLang() ? ` lang="${_escapeHtml(_htmlLang())}"` : ''}>${_escapeHtml(w.displayLemma)}</div>
                                             <div class="gd-missed-answers">
                                                 <div class="gd-missed-correct"><span class="gd-badge-correct">Meaning:</span> <strong>${_escapeHtml(w.translation)}</strong></div>
                                             </div>

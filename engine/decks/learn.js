@@ -81,6 +81,7 @@ const DeckLearn = (function () {
     let _correct = 0;
     let _onExit = null;
     let _solved = false; // true once the current question has been checked, before Next
+    let _onKeyDown = null;
 
     function _escapeHtml(text) {
         return (typeof UI !== 'undefined' && UI.escape)
@@ -235,7 +236,7 @@ const DeckLearn = (function () {
 
     function _targetLangAttr() {
         if (typeof Lang === 'undefined') return '';
-        const code = Lang.baseCode ? Lang.baseCode() : (Lang.code ? String(Lang.code() || '').split('-')[0] : '');
+        const code = Lang.htmlLang ? Lang.htmlLang() : (Lang.baseCode ? Lang.baseCode() : (Lang.code ? String(Lang.code() || '').split('-')[0] : ''));
         return code ? ` lang="${_escapeHtml(code)}"` : '';
     }
 
@@ -254,7 +255,7 @@ const DeckLearn = (function () {
                 ${_progressHtml()}
                 <p class="dkl-question"${promptLang}>${_escapeHtml(promptText)}</p>
                 <div class="dkl-options">
-                    ${options.map((opt, i) => `<button type="button" class="dkl-option"${optLang} data-learn-option="${i}">${_escapeHtml(opt)}</button>`).join('')}
+                    ${options.map((opt, i) => `<button type="button" class="dkl-option" data-learn-option="${i}"><span class="dkl-key-hint" aria-hidden="true">${i + 1}</span><span class="dkl-option-text"${optLang}>${_escapeHtml(opt)}</span></button>`).join('')}
                 </div>
                 <p class="dkl-feedback" aria-live="polite"></p>
                 <div class="dkl-actions">
@@ -272,7 +273,7 @@ const DeckLearn = (function () {
                     else if (j === i) b.classList.add('is-wrong');
                     b.disabled = true;
                 });
-                _resolve(i === correctIndex, correctAnswer);
+                _resolve(i === correctIndex, correctAnswer, true);
             };
         });
         _wireExitAndNext();
@@ -309,11 +310,30 @@ const DeckLearn = (function () {
         input.addEventListener('keydown', e => {
             if (e.key === 'Enter') {
                 e.preventDefault();
+                e.stopPropagation();
                 _checkTyped();
             }
         });
         _container.querySelector('[data-learn-check]').onclick = _checkTyped;
         _wireExitAndNext();
+    }
+
+    function _diagnoseTypedMiss(rawInput, lemma, strict) {
+        const guess = _normaliseTarget(rawInput);
+        if (!guess) return '';
+        const accepted = (typeof Lexicon !== 'undefined' && Lexicon.acceptedArticles) ? Lexicon.acceptedArticles(lemma) : null;
+        if (accepted && accepted.length) {
+            const bareFolded = _stripAccents(_normaliseTarget(lemma));
+            const guessFolded = _stripAccents(guess);
+            const parts = guessFolded.match(/^(\S+)\s+(.+)$/);
+            if (guessFolded === bareFolded || (parts && parts[2] === bareFolded && !accepted.includes(parts[1]))) {
+                return `Include the matching article (${accepted.slice(0, 2).join(' / ')})`;
+            }
+        }
+        if (strict && _gradeTargetLenient(rawInput, lemma)) {
+            return 'Check the accent mark';
+        }
+        return '';
     }
 
     function _checkTyped() {
@@ -322,6 +342,7 @@ const DeckLearn = (function () {
         const stage = STAGES[_current.stage];
         const input = _container.querySelector('.dkl-input');
         const ok = stage.strict ? _gradeTarget(input.value, _current.lemma) : _gradeTargetLenient(input.value, _current.lemma);
+        const hint = ok ? '' : _diagnoseTypedMiss(input.value, _current.lemma, stage.strict);
         if (stage.strict && !_current.strictTried) {
             _current.strictTried = true;
             if (typeof creditPractice === 'function') creditPractice([{ lemma: _current.lemma, rating: ok ? 'good' : 'hard' }]);
@@ -332,12 +353,13 @@ const DeckLearn = (function () {
         input.classList.toggle('dkl-input-wrong', !ok);
         const checkBtn = _container.querySelector('[data-learn-check]');
         if (checkBtn) checkBtn.classList.add('hidden');
-        _resolve(ok, correctAnswerText, true);
+        _resolve(ok, correctAnswerText, true, hint);
     }
 
-    function _resolve(ok, correctAnswerText, focusNext) {
+    function _resolve(ok, correctAnswerText, focusNext, hint) {
         _seen++;
         const feedback = _container.querySelector('.dkl-feedback');
+        const stage = STAGES[_current.stage];
         if (ok) {
             _correct++;
             _current.stage++;
@@ -350,13 +372,18 @@ const DeckLearn = (function () {
                 _requeue(_current);
             }
         } else {
-            if (feedback) { feedback.textContent = `✗ ${correctAnswerText}`; feedback.className = 'dkl-feedback dkl-feedback-wrong'; }
+            if (feedback) {
+                const ansLang = (stage && stage.answer === 'lemma') ? _targetLangAttr() : '';
+                const hintHtml = hint ? ` <span class="dkl-feedback-hint">— ${_escapeHtml(hint)}</span>` : '';
+                feedback.innerHTML = `✗ <span${ansLang}>${_escapeHtml(correctAnswerText)}</span>${hintHtml}`;
+                feedback.className = 'dkl-feedback dkl-feedback-wrong';
+            }
             _requeue(_current);
         }
         const nextBtn = _container.querySelector('[data-learn-next]');
         if (nextBtn) {
             nextBtn.classList.remove('hidden');
-            if (focusNext) nextBtn.focus({ preventScroll: true });
+            if (focusNext !== false) nextBtn.focus({ preventScroll: true });
         }
         // Read the target-language word (with its article) once the
         // answer is settled.
@@ -367,7 +394,7 @@ const DeckLearn = (function () {
 
     function _wireExitAndNext() {
         _container.querySelectorAll('[data-learn-exit]').forEach(btn => {
-            btn.onclick = () => { if (_onExit) _onExit(); };
+            btn.onclick = () => { stop(); if (_onExit) _onExit(); };
         });
         const nextBtn = _container.querySelector('[data-learn-next]');
         if (nextBtn) nextBtn.onclick = () => { _renderQuestion(); };
@@ -391,7 +418,7 @@ const DeckLearn = (function () {
             </div>
         `;
         _container.querySelectorAll('[data-learn-exit]').forEach(btn => {
-            btn.onclick = () => { if (_onExit) _onExit(); };
+            btn.onclick = () => { stop(); if (_onExit) _onExit(); };
         });
         _container.querySelector('[data-learn-continue]').onclick = () => {
             _roundIndex++;
@@ -416,9 +443,16 @@ const DeckLearn = (function () {
             </div>
         `;
         _container.querySelectorAll('[data-learn-exit]').forEach(btn => {
-            btn.onclick = () => { if (_onExit) _onExit(); };
+            btn.onclick = () => { stop(); if (_onExit) _onExit(); };
         });
         _container.querySelector('[data-learn-restart]').onclick = () => { _buildRounds(); _startRound(); _renderQuestion(); };
+    }
+
+    function stop() {
+        if (_onKeyDown && typeof document !== 'undefined' && document.removeEventListener) {
+            document.removeEventListener('keydown', _onKeyDown);
+            _onKeyDown = null;
+        }
     }
 
     /**
@@ -426,6 +460,7 @@ const DeckLearn = (function () {
      * @param {{ words: {lemma:string, translation:string, pos?:string}[], onExit: function }} options
      */
     function render(root, options) {
+        stop();
         _container = root;
         _pool = ((options && options.words) || []).filter(w => w && w.lemma && w.translation);
         _onExit = (options && options.onExit) || function () {};
@@ -438,9 +473,38 @@ const DeckLearn = (function () {
                 </div>
             `;
             _container.querySelectorAll('[data-learn-exit]').forEach(btn => {
-                btn.onclick = () => { if (_onExit) _onExit(); };
+                btn.onclick = () => { stop(); if (_onExit) _onExit(); };
             });
             return;
+        }
+
+        if (typeof document !== 'undefined' && document.addEventListener) {
+            _onKeyDown = (e) => {
+                if (!_container || !_current) return;
+                if (e.metaKey || e.ctrlKey || e.altKey) return;
+                const stage = STAGES[_current.stage];
+                if (!stage) return;
+                const inInput = e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA');
+                if (stage.kind === 'mc' && !_solved && !inInput) {
+                    const num = parseInt(e.key, 10);
+                    if (num >= 1 && num <= 4) {
+                        const btn = _container.querySelector(`[data-learn-option="${num - 1}"]`);
+                        if (btn && !btn.disabled) {
+                            e.preventDefault();
+                            btn.click();
+                        }
+                    }
+                    return;
+                }
+                if (_solved && e.key === 'Enter' && !inInput) {
+                    const nextBtn = _container.querySelector('[data-learn-next]:not(.hidden)');
+                    if (nextBtn && e.target !== nextBtn && e.target.tagName !== 'BUTTON') {
+                        e.preventDefault();
+                        nextBtn.click();
+                    }
+                }
+            };
+            document.addEventListener('keydown', _onKeyDown);
         }
 
         _buildRounds();
@@ -448,5 +512,5 @@ const DeckLearn = (function () {
         _renderQuestion();
     }
 
-    return { render };
+    return { render, stop };
 })();
