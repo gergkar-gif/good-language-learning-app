@@ -199,20 +199,6 @@ const DeckBlast = (function () {
         return Lang.baseCode ? Lang.baseCode() : String(_langCode() || '').split('-')[0];
     }
 
-    function _staticSlotCoords(slotIndex, maxTargets) {
-        const cols = _canvasWidth < 420 ? Math.min(2, Math.max(1, maxTargets)) : Math.min(3, Math.max(2, Math.ceil(maxTargets / 2)));
-        const rows = Math.max(1, Math.ceil(maxTargets / cols));
-        const col = slotIndex % cols;
-        const row = Math.floor(slotIndex / cols);
-        const padX = Math.max(54, _getRadius() + 14);
-        const padY = Math.max(54, _getRadius() + 14);
-        const usableW = Math.max(60, _canvasWidth - padX * 2);
-        const usableH = Math.max(60, (_canvasHeight - 36) - padY * 2);
-        const x = cols === 1 ? _canvasWidth / 2 : padX + (usableW * col) / (cols - 1);
-        const y = rows === 1 ? (_canvasHeight - 36) / 2 : padY + (usableH * row) / (rows - 1);
-        return { x, y };
-    }
-
     // ----------------------------------------
     // SMOOTH AUDIO PRELOADING PIPELINE
     // ----------------------------------------
@@ -601,12 +587,11 @@ const DeckBlast = (function () {
         const totalLanes = _getLaneCount();
         const shuffledPool = _shuffled(_words0).slice(0, maxTargets);
 
-        const reduced = _prefersReducedMotion();
         for (let i = 0; i < shuffledPool.length; i++) {
             const w = shuffledPool[i];
             const t = _createTarget(w, false);
             if (t) {
-                if (_mode === 'survival' && !reduced) {
+                if (_mode === 'survival') {
                     // Stagger initial heights across the upper half of the arena
                     const row = Math.floor(i / totalLanes);
                     const col = i % totalLanes;
@@ -729,19 +714,9 @@ const DeckBlast = (function () {
         const totalLanes = _getLaneCount();
         const reduced = _prefersReducedMotion();
 
-        let x, y, vx, vy, lane = -1, staticSlot = -1;
+        let x, y, vx, vy, lane = -1;
 
-        if (reduced) {
-            const maxTargets = _getMaxTargets();
-            const usedSlots = new Set(_activeTargets.map(t => t.staticSlot));
-            staticSlot = 0;
-            while (usedSlots.has(staticSlot) && staticSlot < maxTargets) staticSlot++;
-            const pos = _staticSlotCoords(staticSlot % Math.max(1, maxTargets), maxTargets);
-            x = pos.x;
-            y = pos.y;
-            vx = 0;
-            vy = 0;
-        } else if (_mode === 'survival') {
+        if (_mode === 'survival') {
             // Track the highest (minimum y) meteor currently in each lane
             const highestYInLane = new Array(totalLanes).fill(Infinity);
             for (let i = 0; i < _activeTargets.length; i++) {
@@ -835,7 +810,6 @@ const DeckBlast = (function () {
             word,
             isMatchTarget,
             lane,
-            staticSlot,
             x,
             y,
             vx,
@@ -926,7 +900,7 @@ const DeckBlast = (function () {
             _activeTargets.splice(hitIndex, 1);
 
             // Synchronize velocities of all survival meteors as speed ramps up
-            if (_mode === 'survival' && !_prefersReducedMotion()) {
+            if (_mode === 'survival') {
                 const newVy = cfg.survivalVyBase + Math.min(cfg.survivalVyMax, _totalBlasts * cfg.survivalVyRamp);
                 for (let i = 0; i < _activeTargets.length; i++) {
                     _activeTargets[i].vy = newVy;
@@ -1070,10 +1044,9 @@ const DeckBlast = (function () {
             if (t.flashTime > 0) {
                 t.flashTime = Math.max(0, t.flashTime - dt);
             }
-            if (reduced) continue;
             t.x += t.vx * timeScale;
             t.y += t.vy * timeScale;
-            t.rotation += t.vRot * timeScale;
+            if (!reduced) t.rotation += t.vRot * timeScale;
 
             if (_mode === 'survival') {
                 const dangerY = _canvasHeight - 32;
@@ -1101,7 +1074,7 @@ const DeckBlast = (function () {
         }
 
         // Mutual circle repulsion for Time Attack mode
-        if (_mode === 'time-attack' && !reduced) {
+        if (_mode === 'time-attack') {
             for (let i = 0; i < _activeTargets.length; i++) {
                 for (let j = i + 1; j < _activeTargets.length; j++) {
                     const t1 = _activeTargets[i];
