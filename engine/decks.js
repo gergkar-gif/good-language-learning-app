@@ -1510,7 +1510,7 @@ const Decks = (function () {
 
     function highlightMatch(text, query) {
         const raw = String(text == null ? '' : text);
-        const q = (query || '').trim();
+        const q = typeof query === 'string' ? query.trim() : '';
         if (!q) return esc(raw);
         const lower = raw.toLowerCase();
         const idx = lower.indexOf(q.toLowerCase());
@@ -1534,7 +1534,7 @@ const Decks = (function () {
                     data-words="${esc(searchTextOf(deck))}">
                 <span class="dk-card-top">
                     ${deck.label ? `<span class="dk-num">${esc(deck.label)}</span>` : ''}
-                    <span class="dk-name">${highlightQuery ? highlightMatch(deck.name, highlightQuery) : esc(deck.name)}</span>
+                    <span class="dk-name">${typeof highlightQuery === 'string' && highlightQuery.trim() ? highlightMatch(deck.name, highlightQuery) : esc(deck.name)}</span>
                     ${s.due ? `<span class="dk-due">${s.due}</span>` : ''}
                 </span>
                 <span class="dk-preview"${preview ? targetLangAttr() : ''}>${esc(preview) || 'No words yet'}</span>
@@ -1572,7 +1572,7 @@ const Decks = (function () {
                 </div>
             </div>
             ${decks.length
-                ? `<div class="dk-grid">${decks.map(deckCard).join('')}</div>`
+                ? `<div class="dk-grid">${decks.map(d => deckCard(d)).join('')}</div>`
                 : '<p class="dk-empty">No decks yet. Create or import one to start collecting words.</p>'}
         `;
     }

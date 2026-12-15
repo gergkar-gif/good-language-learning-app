@@ -81,6 +81,20 @@ async function testDecksOfflineRecoveryAndSync() {
     (docListeners['language-changed'] || []).forEach(fn => fn());
     assert.strictEqual(blastStopped, 1);
     assert.strictEqual(matchStopped, 1);
+
+    // Render My Decks with >= 2 custom decks (regression: decks.map(deckCard) passed array index 1 into highlightMatch)
+    ctx.localStorage.setItem('hu:myDecks', JSON.stringify([
+        { id: 'c1', kind: 'custom', name: 'First deck', words: [{ lemma: 'szia', translation: 'hi' }] },
+        { id: 'c2', kind: 'custom', name: 'Second deck', words: [{ lemma: 'köszönöm', translation: 'thanks' }] }
+    ]));
+    const fakeHost = {
+        innerHTML: '',
+        querySelector: () => null,
+        querySelectorAll: () => []
+    };
+    ctx.document.getElementById = (id) => (id === 'decks-root' ? fakeHost : null);
+    await ctx.Decks.render();
+    assert(fakeHost.innerHTML.includes('First deck') && fakeHost.innerHTML.includes('Second deck'), 'Rendering 2+ custom decks must succeed without TypeError');
     console.log('   PASS');
 }
 
