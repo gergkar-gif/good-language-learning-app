@@ -712,7 +712,6 @@ const DeckBlast = (function () {
         const cfg = _cfg();
         const radius = _getRadius();
         const totalLanes = _getLaneCount();
-        const reduced = _prefersReducedMotion();
 
         let x, y, vx, vy, lane = -1;
 
@@ -816,8 +815,8 @@ const DeckBlast = (function () {
             vy,
             radius,
             vertices,
-            rotation: reduced ? 0 : Math.random() * Math.PI * 2,
-            vRot: reduced ? 0 : (Math.random() - 0.5) * (0.012 * cfg.scoreMult),
+            rotation: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * (0.012 * cfg.scoreMult),
             displayText,
             flashTime: 0,
             spriteHalf: radius + 4,
@@ -834,7 +833,6 @@ const DeckBlast = (function () {
     // SHATTER PARTICLES
     // ----------------------------------------
     function _spawnShatter(x, y) {
-        if (_prefersReducedMotion()) return;
         const count = 8;
         for (let i = 0; i < count; i++) {
             const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.4;
@@ -1036,7 +1034,6 @@ const DeckBlast = (function () {
     }
 
     function _updatePhysics(dt) {
-        const reduced = _prefersReducedMotion();
         const timeScale = dt / 16.666;
 
         for (let i = _activeTargets.length - 1; i >= 0; i--) {
@@ -1046,7 +1043,7 @@ const DeckBlast = (function () {
             }
             t.x += t.vx * timeScale;
             t.y += t.vy * timeScale;
-            if (!reduced) t.rotation += t.vRot * timeScale;
+            t.rotation += t.vRot * timeScale;
 
             if (_mode === 'survival') {
                 const dangerY = _canvasHeight - 32;

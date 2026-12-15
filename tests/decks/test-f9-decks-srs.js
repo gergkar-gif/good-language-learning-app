@@ -170,7 +170,7 @@ function testSourceAndMarkupContracts() {
     assert(matchSrc.includes('_captureFocusAnchor') && matchSrc.includes('_restoreFocus'), 'DeckMatch must preserve keyboard focus across re-renders');
     assert(matchSrc.includes('const elapsed = _elapsedMs()'), 'DeckMatch._render must compute timer from _elapsedMs()');
     assert(learnSrc.includes('_diagnoseTypedMiss') && learnSrc.includes('function stop()'), 'DeckLearn must diagnose typed misses and clean up keyboard shortcuts');
-    assert(blastSrc.includes('if (!reduced) t.rotation += t.vRot * timeScale;') && !blastSrc.includes('if (reduced) continue;'), 'DeckBlast must suppress decorative rotation/shake/shatter under prefers-reduced-motion without freezing target movement');
+    assert(blastSrc.includes('if (!_prefersReducedMotion()) _screenShake') && !blastSrc.includes('if (reduced) continue;'), 'DeckBlast must gate screen shake on prefers-reduced-motion while keeping movement, spin, and shatter active');
     assert(decksSrc.includes('function _attachSheetKeys('), 'openConfirmSheet/openPromptSheet/openPicker must share Tab trap and Escape handling');
     assert(decksSrc.includes('Discard unsaved changes?') && decksSrc.includes('Discard this import?'), 'Editor and Importer must guard dirty drafts on close');
     assert(decksSrc.includes('data-retry-decks="1"'), 'Parlour Decks must render an offline/load-failure retry state');
