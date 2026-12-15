@@ -516,7 +516,7 @@ const Art = (function () {
         half: `<path class="mk-navy" d="M10 50A26 26 0 0 1 62 50z"/><path class="mk-accline" stroke-width="1.5" d="M36 10v40"/><circle class="mk-acc" cx="36" cy="10" r="5"/>`,
         'grammar-studio': `<circle class="mk-sand" cx="36" cy="28" r="22"/><rect class="mk-navy" x="14" y="16" width="18" height="24"/><rect class="mk-line" stroke-width="1.5" x="40" y="16" width="18" height="24"/><circle class="mk-acc" cx="36" cy="46" r="4"/>`,
         beam: `<path class="mk-line" stroke-width="1.5" d="M6 44 66 20"/><circle class="mk-navy" cx="34" cy="32" r="8"/><rect class="mk-acc" x="50" y="8" width="10" height="10"/>`,
-        cards: `<rect class="mk-line" stroke-width="1.5" x="24" y="6" width="34" height="38"/><rect class="mk-navy" x="10" y="16" width="34" height="34"/>`,
+        cards: `<rect class="mk-line" stroke-width="1.5" x="24" y="6" width="34" height="38"/><rect class="mk-navy" x="10" y="16" width="34" height="34"/><path class="mk-accline" stroke-width="2" d="M58 6v38"/>`,
         bars: `<rect class="mk-navy" x="10" y="20" width="8" height="32"/><rect class="mk-navy" x="24" y="8" width="8" height="44"/><rect class="mk-line" stroke-width="1.5" x="39" y="24" width="8" height="28"/><circle class="mk-acc" cx="56" cy="20" r="7"/>`,
         wave: `<path class="mk-line" stroke-width="2.5" d="M10 28v0M18 18v20M26 10v36M34 20v16M42 14v28M50 22v12"/><circle class="mk-acc" cx="62" cy="28" r="5"/>`,
         disc: `<circle cx="36" cy="28" r="22" class="mk-sand"/><circle cx="30" cy="30" r="10" class="mk-navy"/><rect class="mk-acc" x="46" y="10" width="9" height="9"/>`

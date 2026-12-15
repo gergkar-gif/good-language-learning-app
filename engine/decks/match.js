@@ -276,7 +276,13 @@ const DeckMatch = (function () {
     function _tileClick(tileId) {
         if (_busy || _finished) return;
         const tile = _findTile(tileId);
-        if (!tile || tile.matched || _selected.includes(tileId)) return;
+        if (!tile || tile.matched) return;
+        if (_selected.includes(tileId)) {
+            _selected = _selected.filter(id => id !== tileId);
+            _feedbackMsg = '';
+            _render();
+            return;
+        }
 
         _startTimerIfNeeded();
         _selected.push(tileId);
@@ -409,7 +415,9 @@ const DeckMatch = (function () {
         }
 
         const best = _bestMs();
-        const timerVal = _timeLimitSeconds ? _timeLimitSeconds + '.0s' : (_startTime ? _formatSeconds(Date.now() - _startTime) : '0.0s');
+        const timerVal = _timeLimitSeconds
+            ? _formatSeconds(_startTime ? Math.max(0, (_timeLimitSeconds * 1000) - (Date.now() - _startTime)) : _timeLimitSeconds * 1000)
+            : (_startTime ? _formatSeconds(Date.now() - _startTime) : '0.0s');
         _container.innerHTML = `
             <div class="dkm">
                 <div class="dkm-head">

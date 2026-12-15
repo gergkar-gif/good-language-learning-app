@@ -67,6 +67,21 @@ assert.strictEqual(get('perro').lapses, 1, 'again counts a lapse');
 assert.strictEqual(get('perro').reviews, 0);
 console.log('✓ a miss is AGAIN even on a card that is not due');
 
+// 1b. Weighted 'again' (Blast's 0.2 weak signal) nudges stability/ease gently
+// without resetting reviews or collapsing the card on a single miss; 5 misses = 1 lapse.
+const due5 = new Date(now.getTime() + 5 * DAY).toISOString();
+reset([card('lobo', { stability: 15, difficulty: 5, interval: 15, nextReview: due5 })]);
+credit([{ lemma: 'lobo', rating: 'again', weight: 0.2 }]);
+const lobo1 = get('lobo');
+assert.ok(lobo1.stability < 15 && lobo1.stability > 10, '0.2 weak again reduces stability gently, got ' + lobo1.stability);
+assert.strictEqual(lobo1.lapses, 0, 'single 0.2 miss does not count a full lapse');
+assert.strictEqual(lobo1.reviews, 3, 'single 0.2 miss preserves review count');
+assert.ok(Math.abs(lobo1.ease - 2.46) < 0.001, '0.2 weak again nudges ease by -0.04, got ' + lobo1.ease);
+assert.ok(new Date(lobo1.nextReview).getTime() <= new Date(due5).getTime(), '0.2 miss never postpones nextReview');
+for (let i = 0; i < 4; i++) credit([{ lemma: 'lobo', rating: 'again', weight: 0.2 }]);
+assert.strictEqual(get('lobo').lapses, 1, '5 x 0.2 weak misses accumulate to 1 full lapse');
+console.log('✓ 0.2 weak again (Blast) nudges stability/ease gently and accumulates to 1 lapse at 5 misses');
+
 // 2. 'weak' on a due card grows at the hard pace, ease untouched.
 reset([card('gato')]);
 credit([{ lemma: 'gato', rating: 'weak' }]);

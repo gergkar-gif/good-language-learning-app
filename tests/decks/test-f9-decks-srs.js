@@ -122,6 +122,34 @@ function testSourceAndMarkupContracts() {
 
     // DESIGN.md: no drop shadow on .review-type-hint kbd
     assert(!css.includes('box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1)'), '.review-type-hint kbd must not use drop shadow');
+
+    // Step 1 hardening contracts (2026-12-15)
+    assert(!indexHtml.includes('class="review-clear-btn"'), 'active #review-session must not contain course-wiping Reset button');
+    assert(indexHtml.includes('id="dk-mode-note"'), '#review-session must render #dk-mode-note for recognition cards in Type mode');
+    assert(!css.includes('#review-type-continue-btn {\n    display: none !important;'), 'mobile Type mode must not hide #review-type-continue-btn');
+    assert(!css.includes('.review-type-input .review-type-check-btn {\n    display: none !important;'), 'mobile Type mode must not hide #review-check-btn');
+    assert(!learnSrc.includes("querySelector('[data-learn-exit]')"), 'DeckLearn must bind all [data-learn-exit] buttons via querySelectorAll');
+    assert(!learnSrc.includes('if (!ok) input.value = correctAnswerText;'), 'DeckLearn must preserve wrong typed input so learners see their typo');
+    assert(matchSrc.includes('_selected = _selected.filter(id => id !== tileId)'), 'DeckMatch must allow deselecting an already-selected tile');
+    assert(!decksSrc.includes("importDraft.flipped ? 'Translation'"), 'Import preview <thead> must not invert when Swap Columns is toggled');
+    assert(decksSrc.includes('id="dk-dropzone" role="button" tabindex="0"'), 'Import file dropzone must be keyboard-accessible');
+    assert(srsSrc.includes("cardEl.dataset.swipe = isAnswerShown()"), 'Pre-flip swipe drag must not flash Again/Good rating cues');
+
+    // Step 3 layout & focus-mode contracts (2026-12-15)
+    const workshopCss = fs.readFileSync(path.join(ROOT, 'styles/workshop.css'), 'utf8');
+    assert(decksSrc.includes('id="dk-search-results"'), 'Universal search must render cross-tab #dk-search-results');
+    assert(decksSrc.includes('dk-study-primary') && decksSrc.includes('dk-study-secondary'), 'Deck detail must weight Review primary CTA above secondary modes');
+    assert(workshopCss.includes('body:has(.dkl) .nav') && workshopCss.includes('body:has(.dkm) .nav'), 'Learn and Match must hide nav/header in focus mode');
+
+    // Step 4 Composed Room polish contracts (2026-12-15)
+    const artSrc = fs.readFileSync(path.join(ROOT, 'engine/art.js'), 'utf8');
+    assert(artSrc.includes("cards: `<rect class=\"mk-line\"") && artSrc.includes('mk-accline'), 'THUMBS.cards must carry .mk-accline for ochre due cues');
+    assert(decksSrc.includes('class="dk-state-sq"'), 'Deck detail word rows must render DESIGN.md word status squares');
+    assert(decksSrc.includes('role="tablist"'), '#dk-subnav must declare tablist/tab ARIA semantics');
+    assert(!decksSrc.includes('prompt(') && !decksSrc.includes('confirm('), 'engine/decks.js must use .wp-sheet dialogs instead of native confirm()/prompt()');
+    assert(!css.includes('#d97706'), 'Hard assessment badge must use --ochre-text instead of low-contrast #d97706');
+    assert(!css.includes('.dk-import-word, .dk-import-trans'), 'Import preview table cells must not inherit text-input inset borders');
+    assert(srsSrc.includes("Art.heroSvg('complete')"), 'Review session summary must include pine completion art');
     console.log('   PASS');
 }
 

@@ -52,11 +52,13 @@ const Decks = (function () {
     let openDeck = null;       // deck id being viewed, or null for the index
     let draft = null;          // deck under construction/edit in the editor, or null
     let importDraft = null;    // deck import wizard draft, or null
-    let activeSection = 'mine'; // 'mine' or 'parlour' — which top-level tab is showing
+    let activeSection = null;  // null (auto: 'mine' if custom decks exist, else 'parlour') | 'mine' | 'parlour'
+    let searchQuery = '';      // preserved across tab switches and deck open/close
 
     let sortOrder = 'natural'; // 'natural' | 'alphabetical' — how the open deck's word list is displayed. Shuffling is a per-mode concern (Match/Learn already randomize their own round), never something that reorders the list itself.
     let studyMode = null;      // null | 'match' | 'learn' | 'blast' — which study mode (if any) is open over the current deck
     let studyWords = null;     // words for that mode when not the deck's own session (a trouble-word Learn round)
+    let dictAddFeedback = '';  // transient feedback surviving render() after marking a word known
 
     // "Words to review" is remembered per deck and per course, so setting 5
     // on one deck doesn't quietly limit every other one.
@@ -107,6 +109,8 @@ const Decks = (function () {
             importDraft = null;
             studyMode = null;
             studyWords = null;
+            activeSection = null;
+            searchQuery = '';
             const reviewTab = document.getElementById('review');
             if (reviewTab && !reviewTab.classList.contains('hidden')) {
                 render();
@@ -579,10 +583,18 @@ const Decks = (function () {
 
     function deleteDraft() {
         if (!draft.id) return;
-        if (!confirm(`Delete "${draft.name}"? Its words keep their place in your review deck.`)) return;
-        deleteMyDeck(draft.id);
-        draft = null;
-        render();
+        const targetId = draft.id;
+        const targetName = draft.name;
+        openConfirmSheet({
+            title: `Delete "${targetName}"?`,
+            body: 'Its words keep their place in your review deck.',
+            confirmLabel: 'Delete deck',
+            onConfirm: () => {
+                deleteMyDeck(targetId);
+                draft = null;
+                render();
+            }
+        });
     }
 
     function addWordToDraft(lemma, translation, pos) {
@@ -601,9 +613,13 @@ const Decks = (function () {
             addWordToDraft(clean, Lexicon.shortGloss(known.en), known.type);
             return;
         }
-        const translation = prompt(`"${clean}" isn't in the Parlour dictionary yet. What does it mean?`);
-        if (translation === null) return;
-        addWordToDraft(clean, translation.trim(), '');
+        openPromptSheet({
+            title: `Add "${clean}"`,
+            body: `"${clean}" isn't in the Parlour dictionary yet. Enter its English meaning:`,
+            placeholder: 'English translation',
+            submitLabel: 'Add word',
+            onSubmit: translation => addWordToDraft(clean, translation, '')
+        });
     }
 
     function removeWordFromDraft(lemma) {
@@ -943,7 +959,7 @@ const Decks = (function () {
 
                 <div class="dk-import-sources">
                     <label class="dk-editor-label">File upload</label>
-                    <div class="dk-dropzone" id="dk-dropzone">
+                    <div class="dk-dropzone" id="dk-dropzone" role="button" tabindex="0" aria-label="Upload a .txt, .tsv, or .csv vocabulary file">
                         <span class="dk-dropzone-text">Drop a <strong>.txt</strong>, <strong>.tsv</strong>, or <strong>.csv</strong> file here, or click to browse</span>
                         <input type="file" id="dk-file-input" accept=".txt,.tsv,.csv,.text" style="display:none">
                     </div>
@@ -982,8 +998,8 @@ const Decks = (function () {
                                 <table class="dk-import-table">
                                     <thead>
                                         <tr>
-                                            <th>${importDraft.flipped ? 'Translation' : `${langName} Word`}</th>
-                                            <th>${importDraft.flipped ? `${langName} Word` : 'Translation'}</th>
+                                            <th>${esc(langName)} Word</th>
+                                            <th>Translation</th>
                                             <th>Dictionary Match</th>
                                         </tr>
                                     </thead>
@@ -1056,8 +1072,8 @@ const Decks = (function () {
                 <table class="dk-import-table">
                     <thead>
                         <tr>
-                            <th>${importDraft.flipped ? 'Translation' : `${langName} Word`}</th>
-                            <th>${importDraft.flipped ? `${langName} Word` : 'Translation'}</th>
+                            <th>${esc(langName)} Word</th>
+                            <th>Translation</th>
                             <th>Dictionary Match</th>
                         </tr>
                     </thead>
@@ -1130,6 +1146,12 @@ const Decks = (function () {
 
         if (dropzone && fileInput) {
             dropzone.onclick = () => fileInput.click();
+            dropzone.onkeydown = e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    fileInput.click();
+                }
+            };
             dropzone.ondragover = e => {
                 e.preventDefault();
                 dropzone.classList.add('drag-active');
@@ -1198,6 +1220,93 @@ const Decks = (function () {
         if (el) el.innerHTML = '';
     }
 
+    function openPromptSheet({ title, body, placeholder, submitLabel, onSubmit }) {
+        closePicker();
+        const prevFocus = typeof document !== 'undefined' ? document.activeElement : null;
+        const host = ensurePicker();
+        host.innerHTML = `
+            <div class="wp-overlay" id="deck-picker-overlay">
+                <div class="wp-sheet dk-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="deck-prompt-title">
+                    <div class="wp-header">
+                        <h2 id="deck-prompt-title" class="wp-word">${esc(title)}</h2>
+                        <button type="button" class="wp-close" data-prompt-cancel="1" aria-label="Close">×</button>
+                    </div>
+                    <p class="dk-confirm-body">${esc(body)}</p>
+                    <input id="deck-prompt-input" class="dk-editor-input dk-prompt-input" type="text"
+                        placeholder="${esc(placeholder || '')}" aria-label="${esc(placeholder || title)}" maxlength="120">
+                    <div class="dk-confirm-actions">
+                        <button type="button" class="btn-primary" data-prompt-ok="1">${esc(submitLabel || 'Save')}</button>
+                        <button type="button" class="dk-link-btn" data-prompt-cancel="1">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        const closeAndRestore = () => {
+            closePicker();
+            if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus();
+        };
+        const submit = () => {
+            const val = (document.getElementById('deck-prompt-input')?.value || '').trim();
+            closePicker();
+            if (typeof onSubmit === 'function') onSubmit(val);
+            if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus();
+        };
+        host.querySelectorAll('[data-prompt-cancel]').forEach(el => { el.onclick = closeAndRestore; });
+        const overlay = document.getElementById('deck-picker-overlay');
+        if (overlay) overlay.onclick = e => { if (e.target === overlay) closeAndRestore(); };
+        const okBtn = host.querySelector('[data-prompt-ok]');
+        if (okBtn) okBtn.onclick = submit;
+        const input = document.getElementById('deck-prompt-input');
+        if (input) {
+            input.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); submit(); } };
+            input.focus();
+        }
+        _pickerEscHandler = e => { if (e.key === 'Escape') closeAndRestore(); };
+        if (typeof window !== 'undefined' && window.addEventListener) {
+            window.addEventListener('keydown', _pickerEscHandler);
+        }
+    }
+
+    function openConfirmSheet({ title, body, confirmLabel, onConfirm }) {
+        closePicker();
+        const prevFocus = typeof document !== 'undefined' ? document.activeElement : null;
+        const host = ensurePicker();
+        host.innerHTML = `
+            <div class="wp-overlay" id="deck-picker-overlay">
+                <div class="wp-sheet dk-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="deck-confirm-title">
+                    <div class="wp-header">
+                        <h2 id="deck-confirm-title" class="wp-word">${esc(title)}</h2>
+                        <button type="button" class="wp-close" data-confirm-cancel="1" aria-label="Close">×</button>
+                    </div>
+                    <p class="dk-confirm-body">${esc(body)}</p>
+                    <div class="dk-confirm-actions">
+                        <button type="button" class="dk-confirm-danger" data-confirm-ok="1">${esc(confirmLabel || 'Confirm')}</button>
+                        <button type="button" class="dk-link-btn" data-confirm-cancel="1">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        const closeAndRestore = () => {
+            closePicker();
+            if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus();
+        };
+        host.querySelectorAll('[data-confirm-cancel]').forEach(el => { el.onclick = closeAndRestore; });
+        const overlay = document.getElementById('deck-picker-overlay');
+        if (overlay) overlay.onclick = e => { if (e.target === overlay) closeAndRestore(); };
+        const okBtn = host.querySelector('[data-confirm-ok]');
+        if (okBtn) {
+            okBtn.onclick = () => {
+                closePicker();
+                if (typeof onConfirm === 'function') onConfirm();
+            };
+            okBtn.focus();
+        }
+        _pickerEscHandler = e => { if (e.key === 'Escape') closeAndRestore(); };
+        if (typeof window !== 'undefined' && window.addEventListener) {
+            window.addEventListener('keydown', _pickerEscHandler);
+        }
+    }
+
     function pickerListHtml(isDone) {
         const decks = listMyDecks();
         if (!decks.length) {
@@ -1226,6 +1335,7 @@ const Decks = (function () {
     // do the actual adding for a chosen (or newly created) deck.
     function openPicker(titleHtml, isDone, onPick, onCreate) {
         closePicker();
+        const prevFocus = typeof document !== 'undefined' ? document.activeElement : null;
         loadMyDecks();
         if (typeof Lexicon !== 'undefined' && typeof Lexicon.load === 'function') {
             Promise.resolve(Lexicon.load()).catch(() => {});
@@ -1264,9 +1374,14 @@ const Decks = (function () {
             });
         }
 
-        host.querySelectorAll('[data-picker-close]').forEach(el => { el.onclick = closePicker; });
+        const closeAndRestore = () => {
+            closePicker();
+            if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus();
+        };
+
+        host.querySelectorAll('[data-picker-close]').forEach(el => { el.onclick = closeAndRestore; });
         const overlay = document.getElementById('deck-picker-overlay');
-        if (overlay) overlay.onclick = function (e) { if (e.target === overlay) closePicker(); };
+        if (overlay) overlay.onclick = function (e) { if (e.target === overlay) closeAndRestore(); };
 
         const createFromInput = () => {
             const input = document.getElementById('deck-picker-new-name');
@@ -1294,12 +1409,29 @@ const Decks = (function () {
 
         if (typeof window !== 'undefined' && window.addEventListener) {
             _pickerEscHandler = e => {
-                if (e.key === 'Escape') closePicker();
+                if (e.key === 'Escape') { closeAndRestore(); return; }
+                if (e.key === 'Tab') {
+                    const sheet = host.querySelector('.dk-picker-sheet');
+                    if (!sheet) return;
+                    const focusable = Array.from(sheet.querySelectorAll('button:not(:disabled), input:not(:disabled), [tabindex]:not([tabindex="-1"])'));
+                    if (!focusable.length) return;
+                    const first = focusable[0];
+                    const last = focusable[focusable.length - 1];
+                    if (e.shiftKey && document.activeElement === first) {
+                        e.preventDefault();
+                        last.focus();
+                    } else if (!e.shiftKey && document.activeElement === last) {
+                        e.preventDefault();
+                        first.focus();
+                    }
+                }
             };
             window.addEventListener('keydown', _pickerEscHandler);
         }
 
         wireList();
+        const firstFocus = host.querySelector('.dk-picker-deck:not(:disabled), #deck-picker-new-name, [data-picker-close]');
+        if (firstFocus && typeof firstFocus.focus === 'function') firstFocus.focus();
     }
 
     function openAddToDeckPicker(lemma, translation, pos) {
@@ -1357,21 +1489,33 @@ const Decks = (function () {
         return words.map(pair => pair.filter(Boolean).join(' ')).join(' · ');
     }
 
-    function deckCard(deck) {
+    function highlightMatch(text, query) {
+        const raw = String(text == null ? '' : text);
+        const q = (query || '').trim();
+        if (!q) return esc(raw);
+        const lower = raw.toLowerCase();
+        const idx = lower.indexOf(q.toLowerCase());
+        if (idx === -1) return esc(raw);
+        return esc(raw.slice(0, idx))
+            + `<mark class="dk-search-mark">${esc(raw.slice(idx, idx + q.length))}</mark>`
+            + esc(raw.slice(idx + q.length));
+    }
+
+    function deckCard(deck, highlightQuery) {
         const s = statusOf(deck);
         // The meter fills with mastered words: mature or known (docs/srs-spec.md).
         const percent = s.total ? Math.round((s.mastered / s.total) * 100) : 0;
         const preview = wordsOf(deck).slice(0, 5).map(w => withArticle(w.lemma)).join(' · ');
 
         return `
-            <button class="dk-card" data-open-deck="${esc(deck.id)}"
+            <button type="button" class="dk-card" data-open-deck="${esc(deck.id)}"
                     data-name="${esc((deck.name || '').toLowerCase())}"
                     data-level="${esc((deck.level || '').toLowerCase())}"
                     data-kind="${esc((deck.kind || '').toLowerCase())}"
                     data-words="${esc(searchTextOf(deck))}">
                 <span class="dk-card-top">
                     ${deck.label ? `<span class="dk-num">${esc(deck.label)}</span>` : ''}
-                    <span class="dk-name">${esc(deck.name)}</span>
+                    <span class="dk-name">${highlightQuery ? highlightMatch(deck.name, highlightQuery) : esc(deck.name)}</span>
                     ${s.due ? `<span class="dk-due">${s.due}</span>` : ''}
                 </span>
                 <span class="dk-preview">${esc(preview) || 'No words yet'}</span>
@@ -1383,6 +1527,15 @@ const Decks = (function () {
                 ${(typeof Art !== 'undefined' && Art.thumb) ? Art.thumb('decks', { due: s.due > 0 }) : ''}
             </button>
         `;
+    }
+
+    function currentLearnerLevel() {
+        try {
+            const step = (typeof LearnerPath !== 'undefined' && typeof LearnerPath.nextStep === 'function')
+                ? LearnerPath.nextStep() : null;
+            if (step && step.level) return String(step.level).toUpperCase();
+        } catch (e) {}
+        return 'A1';
     }
 
     // My Decks and Parlour Decks are tabs on one subnav — same lt-subnav
@@ -1408,10 +1561,12 @@ const Decks = (function () {
 
     function parlourDecksSectionHtml() {
         const decks = catalogue.decks || [];
+        const focusLevel = currentLearnerLevel();
         const groups = KIND_ORDER.map(kind => {
             const group = decks.filter(deck => deck.kind === kind);
             if (!group.length) return '';
 
+            const groupOpen = kind === 'lesson';
             let contentHtml = '';
             if (kind === 'lesson') {
                 const byLevel = {};
@@ -1425,21 +1580,23 @@ const Decks = (function () {
                 Object.keys(byLevel).forEach(l => {
                     if (!presentLevels.includes(l)) presentLevels.push(l);
                 });
+                const openLvl = presentLevels.includes(focusLevel) ? focusLevel : presentLevels[0];
 
                 const levelAccordions = presentLevels.map(lvl => {
                     const lvlDecks = byLevel[lvl];
+                    const lvlOpen = lvl === openLvl;
                     return `
                         <div class="dk-level-group" data-level-container="${esc(lvl)}">
-                            <button class="dk-level-header" data-level-toggle="${esc(lvl)}" aria-expanded="false">
+                            <button type="button" class="dk-level-header" data-level-toggle="${esc(lvl)}" aria-expanded="${lvlOpen}">
                                 <span class="dk-level-info">
                                     <span class="dk-level-badge">${esc(lvl)}</span>
                                     <span class="dk-level-title">${esc(LEVEL_TITLES[lvl] || lvl)}</span>
                                     <span class="dk-level-count">${lvlDecks.length} ${lvlDecks.length === 1 ? 'deck' : 'decks'}</span>
                                 </span>
-                                <span class="dk-group-arrow" id="dk-level-arrow-${esc(lvl)}" aria-hidden="true">▶</span>
+                                <span class="dk-group-arrow" id="dk-level-arrow-${esc(lvl)}" aria-hidden="true">${lvlOpen ? '▼' : '▶'}</span>
                             </button>
-                            <div class="dk-level-body hidden" id="dk-level-body-${esc(lvl)}">
-                                <div class="dk-grid">${lvlDecks.map(deckCard).join('')}</div>
+                            <div class="dk-level-body${lvlOpen ? '' : ' hidden'}" id="dk-level-body-${esc(lvl)}">
+                                <div class="dk-grid">${lvlDecks.map(d => deckCard(d)).join('')}</div>
                             </div>
                         </div>
                     `;
@@ -1449,20 +1606,20 @@ const Decks = (function () {
             } else {
                 contentHtml = `
                     <p class="dk-group-blurb">${KIND_BLURB[kind]}</p>
-                    <div class="dk-grid">${group.map(deckCard).join('')}</div>
+                    <div class="dk-grid">${group.map(d => deckCard(d)).join('')}</div>
                 `;
             }
 
             return `
                 <section class="dk-group" data-kind-group="${esc(kind)}">
-                    <button class="dk-group-header" data-group-toggle="${kind}" aria-expanded="false">
+                    <button type="button" class="dk-group-header" data-group-toggle="${kind}" aria-expanded="${groupOpen}">
                         <span>
                             <span class="dk-group-title">${esc(KIND_LABEL[kind])}</span>
                             <span class="dk-group-count">${group.length}</span>
                         </span>
-                        <span class="dk-group-arrow" id="dk-group-arrow-${kind}" aria-hidden="true">▶</span>
+                        <span class="dk-group-arrow" id="dk-group-arrow-${kind}" aria-hidden="true">${groupOpen ? '▼' : '▶'}</span>
                     </button>
-                    <div class="dk-group-body hidden" id="dk-group-body-${kind}">
+                    <div class="dk-group-body${groupOpen ? '' : ' hidden'}" id="dk-group-body-${kind}">
                         ${contentHtml}
                     </div>
                 </section>
@@ -1477,39 +1634,20 @@ const Decks = (function () {
     }
 
     function filterDecksSearch(query, host) {
-        const q = (query || '').trim().toLowerCase();
+        searchQuery = query || '';
+        const q = searchQuery.trim().toLowerCase();
         const clearBtn = host.querySelector('#dk-search-clear');
         const summary = host.querySelector('#dk-search-summary');
+        const resultsEl = host.querySelector('#dk-search-results');
+        const subnav = host.querySelector('#dk-subnav');
+        const tabPanel = host.querySelector('#dk-tab-panel');
         if (clearBtn) clearBtn.classList.toggle('hidden', !q);
 
-        const cards = host.querySelectorAll('.dk-card');
-
         if (!q) {
-            if (summary) {
-                summary.classList.add('hidden');
-                summary.innerHTML = '';
-            }
-            cards.forEach(c => c.classList.remove('hidden'));
-            host.querySelectorAll('.dk-level-group').forEach(lg => lg.classList.remove('hidden'));
-            host.querySelectorAll('.dk-group').forEach(g => {
-                g.classList.remove('hidden');
-                const kind = g.getAttribute('data-kind-group');
-                const body = document.getElementById('dk-group-body-' + kind);
-                const arrow = document.getElementById('dk-group-arrow-' + kind);
-                const header = g.querySelector('[data-group-toggle]');
-                if (body) body.classList.add('hidden');
-                if (header) header.setAttribute('aria-expanded', 'false');
-                if (arrow) arrow.textContent = '▶';
-            });
-            host.querySelectorAll('[data-level-container]').forEach(lc => {
-                const lvl = lc.getAttribute('data-level-container');
-                const body = document.getElementById('dk-level-body-' + lvl);
-                const arrow = document.getElementById('dk-level-arrow-' + lvl);
-                const header = lc.querySelector('[data-level-toggle]');
-                if (body) body.classList.add('hidden');
-                if (header) header.setAttribute('aria-expanded', 'false');
-                if (arrow) arrow.textContent = '▶';
-            });
+            if (summary) { summary.classList.add('hidden'); summary.innerHTML = ''; }
+            if (resultsEl) { resultsEl.classList.add('hidden'); resultsEl.innerHTML = ''; }
+            if (subnav) subnav.classList.remove('hidden');
+            if (tabPanel) tabPanel.classList.remove('hidden');
             return;
         }
 
@@ -1520,54 +1658,83 @@ const Decks = (function () {
         const matchesWords = (text, term) => (typeof _matchesTerm === 'function') ? _matchesTerm(text, term) : text.toLowerCase().includes(term);
         const qNorm = norm(q);
 
-        let matchCount = 0;
-        cards.forEach(card => {
-            const name = card.getAttribute('data-name') || '';
-            const level = card.getAttribute('data-level') || '';
-            const kind = card.getAttribute('data-kind') || '';
-            const words = card.getAttribute('data-words') || '';
-            const matches = norm(name).includes(qNorm) || level === q || kind.includes(q) || matchesWords(words, q);
-            card.classList.toggle('hidden', !matches);
-            if (matches) matchCount++;
-        });
+        const matchesDeck = deck => {
+            const name = (deck.name || '').toLowerCase();
+            const level = (deck.level || '').toLowerCase();
+            const kind = (deck.kind || '').toLowerCase();
+            return norm(name).includes(qNorm)
+                || level === q
+                || kind.includes(q)
+                || matchesWords(searchTextOf(deck), q);
+        };
 
-        // Update level groups
-        host.querySelectorAll('.dk-level-group').forEach(lg => {
-            const visibleInLevel = lg.querySelectorAll('.dk-card:not(.hidden)').length;
-            lg.classList.toggle('hidden', visibleInLevel === 0);
-            if (visibleInLevel > 0) {
-                const lvl = lg.getAttribute('data-level-container');
-                const body = document.getElementById('dk-level-body-' + lvl);
-                const arrow = document.getElementById('dk-level-arrow-' + lvl);
-                const header = lg.querySelector('[data-level-toggle]');
-                if (body) body.classList.remove('hidden');
-                if (header) header.setAttribute('aria-expanded', 'true');
-                if (arrow) arrow.textContent = '▼';
-            }
-        });
+        const myMatches = listMyDecks().filter(matchesDeck);
+        const parlourMatches = ((catalogue && catalogue.decks) || []).filter(matchesDeck);
+        const totalMatches = myMatches.length + parlourMatches.length;
 
-        // Update kind groups
-        host.querySelectorAll('.dk-group').forEach(g => {
-            const visibleInGroup = g.querySelectorAll('.dk-card:not(.hidden)').length;
-            g.classList.toggle('hidden', visibleInGroup === 0);
-            if (visibleInGroup > 0) {
-                const kind = g.getAttribute('data-kind-group');
-                const body = document.getElementById('dk-group-body-' + kind);
-                const arrow = document.getElementById('dk-group-arrow-' + kind);
-                const header = g.querySelector('[data-group-toggle]');
-                if (body) body.classList.remove('hidden');
-                if (header) header.setAttribute('aria-expanded', 'true');
-                if (arrow) arrow.textContent = '▼';
-            }
-        });
+        if (subnav) subnav.classList.add('hidden');
+        if (tabPanel) tabPanel.classList.add('hidden');
 
         if (summary) {
             summary.classList.remove('hidden');
-            if (matchCount > 0) {
-                summary.innerHTML = `<p class="dk-search-count">Found <strong>${matchCount}</strong> deck${matchCount === 1 ? '' : 's'} matching "${esc(query)}"</p>`;
+            if (totalMatches > 0) {
+                summary.innerHTML = `<p class="dk-search-count">Found <strong>${totalMatches}</strong> deck${totalMatches === 1 ? '' : 's'} matching "${esc(searchQuery.trim())}"</p>`;
             } else {
-                summary.innerHTML = `<p class="dk-search-empty">No decks matching "${esc(query)}". Try another topic, title, or level.</p>`;
+                summary.innerHTML = `
+                    <div class="dk-search-empty">
+                        <p>No decks matching "${esc(searchQuery.trim())}".</p>
+                        <button type="button" class="dk-link-btn" data-clear-search="1">Clear search</button>
+                    </div>
+                `;
+                summary.querySelectorAll('[data-clear-search]').forEach(btn => {
+                    btn.onclick = () => {
+                        const input = host.querySelector('#dk-universal-search');
+                        if (input) { input.value = ''; input.focus(); }
+                        filterDecksSearch('', host);
+                    };
+                });
             }
+        }
+
+        if (resultsEl) {
+            if (totalMatches === 0) {
+                resultsEl.classList.add('hidden');
+                resultsEl.innerHTML = '';
+                return;
+            }
+            const MAX_SHOW = 60;
+            const sections = [];
+            if (myMatches.length) {
+                sections.push(`
+                    <section class="dk-search-section">
+                        <h4 class="dk-search-section-title">My Decks <span class="dk-group-count">${myMatches.length}</span></h4>
+                        <div class="dk-grid">${myMatches.slice(0, MAX_SHOW).map(d => deckCard(d, searchQuery.trim())).join('')}</div>
+                    </section>
+                `);
+            }
+            if (parlourMatches.length) {
+                const shown = parlourMatches.slice(0, MAX_SHOW);
+                sections.push(`
+                    <section class="dk-search-section">
+                        <h4 class="dk-search-section-title">Parlour Decks <span class="dk-group-count">${parlourMatches.length}</span></h4>
+                        <div class="dk-grid">${shown.map(d => deckCard(d, searchQuery.trim())).join('')}</div>
+                        ${parlourMatches.length > MAX_SHOW ? `<p class="dk-meta">Showing first ${MAX_SHOW} of ${parlourMatches.length} matches — narrow your search to see more.</p>` : ''}
+                    </section>
+                `);
+            }
+            resultsEl.innerHTML = sections.join('');
+            resultsEl.classList.remove('hidden');
+            resultsEl.querySelectorAll('[data-open-deck]').forEach(el => {
+                el.onclick = function () {
+                    openDeck = el.getAttribute('data-open-deck');
+                    if (openDeck === 'mine' && typeof Guide !== 'undefined') Guide.markSeen('my-dictionary');
+                    sortOrder = 'natural';
+                    studyMode = null;
+                    if (typeof pushNavState === 'function') pushNavState('decks-sub');
+                    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+                    render();
+                };
+            });
         }
     }
 
@@ -1579,6 +1746,10 @@ const Decks = (function () {
         const knownCount = (typeof knownWords !== 'undefined') ? knownWords.length : 0;
         const reviewedToday = (typeof getDay === 'function' && typeof getTodayString === 'function')
             ? getDay(getTodayString()).reviewsDone : 0;
+
+        // Default to Parlour Decks when the learner has no custom decks yet so
+        // course learners land directly on their level's decks instead of an empty tab.
+        const resolvedSection = activeSection || (myDeckCount > 0 ? 'mine' : 'parlour');
 
         return `
             <p class="dk-explainer">Your decks use spaced repetition, so you can learn
@@ -1600,31 +1771,35 @@ const Decks = (function () {
                     </div>
                 </div>
                 <div class="dk-actions">
-                    <button class="btn-primary" data-review-deck="all"
+                    <button type="button" class="btn-primary" data-review-deck="all"
                         ${mineStatus.due ? '' : 'disabled'}>
                         Review all${mineStatus.due ? ` (${mineStatus.due})` : ''}
                     </button>
-                    <button data-open-deck="mine" class="dk-secondary">All my words</button>
+                    <button type="button" data-open-deck="mine" class="dk-secondary">All my words</button>
                 </div>
             </div>
             <div class="dk-search-bar">
                 <div class="dk-search-wrap">
                     <span class="dk-search-icon" aria-hidden="true">${typeof Art !== 'undefined' ? Art.icon('decks') : ''}</span>
                     <input type="search" id="dk-universal-search" class="dk-search-input"
+                           value="${esc(searchQuery)}"
                            placeholder="Search decks, levels, or words…"
                            autocomplete="off" autocapitalize="off" spellcheck="false"
                            aria-label="Search decks">
-                    <button type="button" id="dk-search-clear" class="dk-search-clear hidden" aria-label="Clear search">×</button>
+                    <button type="button" id="dk-search-clear" class="dk-search-clear${searchQuery.trim() ? '' : ' hidden'}" aria-label="Clear search">×</button>
                 </div>
-                <div id="dk-search-summary" class="dk-search-summary hidden"></div>
+                <div id="dk-search-summary" class="dk-search-summary hidden" aria-live="polite"></div>
             </div>
-            <nav class="lt-subnav" id="dk-subnav">
-                <button class="lt-subnav-btn${activeSection === 'mine' ? ' active' : ''}"
+            <div id="dk-search-results" class="dk-search-results hidden"></div>
+            <nav class="lt-subnav" id="dk-subnav" role="tablist" aria-label="Deck collections">
+                <button type="button" role="tab" aria-selected="${resolvedSection === 'mine'}" class="lt-subnav-btn${resolvedSection === 'mine' ? ' active' : ''}"
                     data-dk-tab="mine">My Decks <span class="dk-group-count">${myDeckCount}</span></button>
-                <button class="lt-subnav-btn${activeSection === 'parlour' ? ' active' : ''}"
+                <button type="button" role="tab" aria-selected="${resolvedSection === 'parlour'}" class="lt-subnav-btn${resolvedSection === 'parlour' ? ' active' : ''}"
                     data-dk-tab="parlour">Parlour Decks <span class="dk-group-count">${parlourCount}</span></button>
             </nav>
-            ${activeSection === 'parlour' ? parlourDecksSectionHtml() : myDecksSectionHtml()}
+            <div id="dk-tab-panel">
+                ${resolvedSection === 'parlour' ? parlourDecksSectionHtml() : myDecksSectionHtml()}
+            </div>
         `;
     }
 
@@ -1739,7 +1914,7 @@ const Decks = (function () {
                     <span class="dk-word-es">${esc(withArticle(word.lemma))}${
                         typeof ParlourTTS !== 'undefined' ? ParlourTTS.button(word.lemma, { type: 'vocabulary' }) : ''}</span>
                     <span class="dk-word-en">${esc(word.translation)}</span>
-                    <span class="dk-word-state">${state}</span>
+                    <span class="dk-word-state"><span class="dk-state-sq" aria-hidden="true"></span>${state}</span>
                     ${rowAction}
                 </li>
             `;
@@ -1771,19 +1946,22 @@ const Decks = (function () {
                     </div>
                 ` : ''}
 
-                <!-- Equal ways to engage with this deck right now — same size,
-                     same weight, no one of them "the" primary action. Review's
-                     badge is what it serves now (reviewPlan(): due words and
-                     today's new ones); with nothing due it becomes Practice,
-                     which leaves every schedule alone. -->
-                <div class="dk-study-row">
-                    <button class="dk-study-tab" data-review-deck="${esc(deck.id)}" ${(plan.due.length || plan.rest.length) ? '' : 'disabled'}>
+                <!-- Review (spaced repetition) leads as the primary action;
+                     Learn, Match, and Blast sit below as equal secondary modes
+                     so spaced repetition hierarchy is clear and Blast never
+                     orphans full-width on narrow phones. -->
+                <div class="dk-study-stack">
+                    <button type="button" class="btn-primary dk-study-primary" data-review-deck="${esc(deck.id)}" ${(plan.due.length || plan.rest.length) ? '' : 'disabled'}>
                         <span class="dk-study-tab-label">${plan.due.length || !plan.rest.length ? 'Review' : 'Practice'}</span>
                         ${plan.due.length ? `<span class="dk-study-tab-badge">${plan.due.length}</span>` : ''}
                     </button>
-                    ${words.length > 1 ? `<button class="dk-study-tab" data-open-match="1"><span class="dk-study-tab-label">Match</span></button>` : ''}
-                    ${words.length ? `<button class="dk-study-tab" data-open-learn="1"><span class="dk-study-tab-label">Learn</span></button>` : ''}
-                    ${words.length > 1 ? `<button class="dk-study-tab" data-open-blast="1"><span class="dk-study-tab-label">Blast</span></button>` : ''}
+                    ${words.length ? `
+                        <div class="dk-study-secondary">
+                            <button type="button" class="dk-study-tab" data-open-learn="1"><span class="dk-study-tab-label">Learn</span></button>
+                            ${words.length > 1 ? `<button type="button" class="dk-study-tab" data-open-match="1"><span class="dk-study-tab-label">Match</span></button>` : ''}
+                            ${words.length > 1 ? `<button type="button" class="dk-study-tab" data-open-blast="1"><span class="dk-study-tab-label">Blast</span></button>` : ''}
+                        </div>
+                    ` : ''}
                 </div>
 
                 ${isCustom || s.inDeck > 0 || (deck.id === 'mine' && s.total > 0) ? `
@@ -1794,13 +1972,17 @@ const Decks = (function () {
                     </div>
                 ` : ''}
 
-                ${deck.id === 'mine' ? `
+                ${deck.id === 'mine' ? (() => {
+                    const feedbackText = dictAddFeedback;
+                    dictAddFeedback = '';
+                    return `
                     <div class="dk-dictionary-add">
                         <input type="text" id="dict-add-input" class="lsn-input" placeholder="Mark a word known…">
-                        <button class="dk-secondary" id="dict-add-btn">+ Add</button>
+                        <button type="button" class="dk-secondary" id="dict-add-btn">+ Add</button>
                     </div>
-                    <p id="dict-add-feedback" class="dk-meta-line"></p>
-                ` : ''}
+                    <p id="dict-add-feedback" class="dk-meta-line" role="status" aria-live="polite">${esc(feedbackText)}</p>
+                `;
+                })() : ''}
             </div>
             ${(typeof backlogNoteHtml === 'function') ? backlogNoteHtml().replace('review-empty-text', 'dk-meta-line') : ''}
             ${troubleHtml(deck)}
@@ -1892,52 +2074,72 @@ const Decks = (function () {
         const raw = input.value.trim().toLowerCase();
         if (!raw) return;
 
-        const entry = (typeof Lexicon !== 'undefined') ? Lexicon.define(raw) : null;
+        const clean = _stripImportArticle(raw);
+        const entry = (typeof Lexicon !== 'undefined') ? Lexicon.define(clean) : null;
         if (!entry) {
             if (feedback) feedback.textContent = `Couldn't find "${raw}" in the dictionary.`;
             return;
         }
 
-        const added = (typeof addKnownWord === 'function') && addKnownWord(raw, Lexicon.shortGloss(entry.en), entry.type, 'manual');
-        if (feedback) feedback.textContent = added ? `Added "${raw}."` : `"${raw}" is already known.`;
+        const added = (typeof addKnownWord === 'function') && addKnownWord(clean, Lexicon.shortGloss(entry.en), entry.type, 'manual');
+        dictAddFeedback = added ? `Added "${clean}".` : `"${clean}" is already known.`;
         input.value = '';
         render();
     }
 
     function resetDeckProgress(deck) {
         if (deck.id === 'mine') {
-            if (typeof clearDeck === 'function') {
-                clearDeck();
-                render();
-            }
+            const course = (typeof Lang !== 'undefined' && Lang.name) ? Lang.name() : 'course';
+            openConfirmSheet({
+                title: `Reset all ${course} words?`,
+                body: 'This clears every flashcard and known word in this course. Your XP and streak stay intact.',
+                confirmLabel: 'Reset all words',
+                onConfirm: () => {
+                    if (typeof clearDeck === 'function') {
+                        clearDeck({ skipConfirm: true });
+                        render();
+                    }
+                }
+            });
             return;
         }
         const lemmas = new Set(wordsOf(deck).map(w => w.lemma));
         if (!lemmas.size) return;
         const label = deck.name || 'this deck';
-        if (!confirm(`Reset progress for all ${lemmas.size} word${lemmas.size === 1 ? '' : 's'} in "${label}"? Their review history and known status will be cleared — every other deck is untouched.`)) return;
-
-        srsDeck = srsDeck.filter(card => !lemmas.has((typeof Lang !== 'undefined' && Lang.targetLemma) ? Lang.targetLemma(card) : card.spanish));
-        knownWords = knownWords.filter(w => !lemmas.has((typeof Lang !== 'undefined' && Lang.targetLemma) ? Lang.targetLemma(w) : w.spanish));
-        if (typeof recordSrsLemmaReset === 'function') recordSrsLemmaReset(Array.from(lemmas));
-        saveDeck();
-        saveKnownWords();
-        if (typeof Sync !== 'undefined' && typeof Sync.performAutoSave === 'function') {
-            Sync.performAutoSave();
-        }
-        if (typeof UI !== 'undefined' && UI.toast) UI.toast(`Progress reset for "${label}".`, 'info');
-        render();
+        openConfirmSheet({
+            title: `Reset "${label}"?`,
+            body: `Progress for all ${lemmas.size} word${lemmas.size === 1 ? '' : 's'} in this deck will be cleared. Every other deck stays untouched.`,
+            confirmLabel: 'Reset progress',
+            onConfirm: () => {
+                srsDeck = srsDeck.filter(card => !lemmas.has((typeof Lang !== 'undefined' && Lang.targetLemma) ? Lang.targetLemma(card) : card.spanish));
+                knownWords = knownWords.filter(w => !lemmas.has((typeof Lang !== 'undefined' && Lang.targetLemma) ? Lang.targetLemma(w) : w.spanish));
+                if (typeof recordSrsLemmaReset === 'function') recordSrsLemmaReset(Array.from(lemmas));
+                saveDeck();
+                saveKnownWords();
+                if (typeof Sync !== 'undefined' && typeof Sync.performAutoSave === 'function') {
+                    Sync.performAutoSave();
+                }
+                if (typeof UI !== 'undefined' && UI.toast) UI.toast(`Progress reset for "${label}".`, 'info');
+                render();
+            }
+        });
     }
 
     function removeFromAllWords(lemma) {
-        if (!confirm(`Remove "${lemma}" from your deck? This deletes its review history.`)) return;
-        srsDeck = srsDeck.filter(card => ((typeof Lang !== 'undefined' && Lang.targetLemma) ? Lang.targetLemma(card) : card.spanish) !== lemma);
-        if (typeof recordSrsLemmaReset === 'function') recordSrsLemmaReset([lemma]);
-        saveDeck();
-        if (typeof Sync !== 'undefined' && typeof Sync.performAutoSave === 'function') {
-            Sync.performAutoSave();
-        }
-        render();
+        openConfirmSheet({
+            title: `Remove "${lemma}"?`,
+            body: 'This deletes its review history from your deck.',
+            confirmLabel: 'Remove word',
+            onConfirm: () => {
+                srsDeck = srsDeck.filter(card => ((typeof Lang !== 'undefined' && Lang.targetLemma) ? Lang.targetLemma(card) : card.spanish) !== lemma);
+                if (typeof recordSrsLemmaReset === 'function') recordSrsLemmaReset([lemma]);
+                saveDeck();
+                if (typeof Sync !== 'undefined' && typeof Sync.performAutoSave === 'function') {
+                    Sync.performAutoSave();
+                }
+                render();
+            }
+        });
     }
 
     async function render() {
@@ -2025,14 +2227,29 @@ const Decks = (function () {
         }
 
         host.querySelectorAll('[data-open-match]').forEach(el => {
-            el.onclick = function () { studyMode = 'match'; render(); };
+            el.onclick = function () {
+                studyMode = 'match';
+                if (typeof pushNavState === 'function') pushNavState('decks-sub');
+                if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+                render();
+            };
         });
         host.querySelectorAll('[data-open-learn]').forEach(el => {
-            el.onclick = function () { studyMode = 'learn'; render(); };
+            el.onclick = function () {
+                studyMode = 'learn';
+                if (typeof pushNavState === 'function') pushNavState('decks-sub');
+                if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+                render();
+            };
         });
         if (deck) wireTrouble(host, deck);
         host.querySelectorAll('[data-open-blast]').forEach(el => {
-            el.onclick = function () { studyMode = 'blast'; render(); };
+            el.onclick = function () {
+                studyMode = 'blast';
+                if (typeof pushNavState === 'function') pushNavState('decks-sub');
+                if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+                render();
+            };
         });
         host.querySelectorAll('[data-group-toggle]').forEach(el => {
             el.onclick = function () {
@@ -2061,6 +2278,7 @@ const Decks = (function () {
             const searchInput = host.querySelector('#dk-universal-search');
             if (searchInput) {
                 searchInput.oninput = () => filterDecksSearch(searchInput.value, host);
+                if (searchQuery.trim()) filterDecksSearch(searchQuery, host);
             }
             const clearBtn = host.querySelector('#dk-search-clear');
             if (clearBtn) {
@@ -2079,11 +2297,19 @@ const Decks = (function () {
                 if (openDeck === 'mine' && typeof Guide !== 'undefined') Guide.markSeen('my-dictionary');
                 sortOrder = 'natural';
                 studyMode = null;
+                if (typeof pushNavState === 'function') pushNavState('decks-sub');
+                if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') window.scrollTo(0, 0);
                 render();
             };
         });
         host.querySelectorAll('[data-close-deck]').forEach(el => {
-            el.onclick = function () { openDeck = null; sortOrder = 'natural'; studyMode = null; render(); };
+            el.onclick = function () {
+                openDeck = null;
+                sortOrder = 'natural';
+                studyMode = null;
+                if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+                render();
+            };
         });
         host.querySelectorAll('[data-toggle-sort]').forEach(el => {
             el.onclick = function () {

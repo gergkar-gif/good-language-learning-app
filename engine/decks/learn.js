@@ -306,7 +306,12 @@ const DeckLearn = (function () {
         `;
         const input = _container.querySelector('.dkl-input');
         input.focus();
-        input.addEventListener('keydown', e => { if (e.key === 'Enter') _checkTyped(); });
+        input.addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                _checkTyped();
+            }
+        });
         _container.querySelector('[data-learn-check]').onclick = _checkTyped;
         _wireExitAndNext();
     }
@@ -325,13 +330,12 @@ const DeckLearn = (function () {
         input.disabled = true;
         input.classList.toggle('dkl-input-correct', ok);
         input.classList.toggle('dkl-input-wrong', !ok);
-        if (!ok) input.value = correctAnswerText;
         const checkBtn = _container.querySelector('[data-learn-check]');
         if (checkBtn) checkBtn.classList.add('hidden');
-        _resolve(ok, correctAnswerText);
+        _resolve(ok, correctAnswerText, true);
     }
 
-    function _resolve(ok, correctAnswerText) {
+    function _resolve(ok, correctAnswerText, focusNext) {
         _seen++;
         const feedback = _container.querySelector('.dkl-feedback');
         if (ok) {
@@ -350,7 +354,10 @@ const DeckLearn = (function () {
             _requeue(_current);
         }
         const nextBtn = _container.querySelector('[data-learn-next]');
-        if (nextBtn) nextBtn.classList.remove('hidden');
+        if (nextBtn) {
+            nextBtn.classList.remove('hidden');
+            if (focusNext) nextBtn.focus({ preventScroll: true });
+        }
         // Read the target-language word (with its article) once the
         // answer is settled.
         if (typeof ParlourTTS !== 'undefined' && ParlourTTS.speak) {
@@ -359,8 +366,9 @@ const DeckLearn = (function () {
     }
 
     function _wireExitAndNext() {
-        const exitBtn = _container.querySelector('[data-learn-exit]');
-        if (exitBtn) exitBtn.onclick = () => { if (_onExit) _onExit(); };
+        _container.querySelectorAll('[data-learn-exit]').forEach(btn => {
+            btn.onclick = () => { if (_onExit) _onExit(); };
+        });
         const nextBtn = _container.querySelector('[data-learn-next]');
         if (nextBtn) nextBtn.onclick = () => { _renderQuestion(); };
     }
@@ -371,18 +379,20 @@ const DeckLearn = (function () {
 
         _container.innerHTML = `
             <div class="dkl">
-                <button class="dk-back" data-learn-exit="1">← Back to deck</button>
+                <button type="button" class="dk-back" data-learn-exit="1">← Back to deck</button>
                 <div class="dkl-done">
                     <p class="dkl-done-title">Round ${_roundIndex + 1} complete — ${_masteredThisRound} words mastered</p>
                     <p class="dkl-done-stat">${_masteredTotal} of ${_pool.length} words learned so far</p>
                     <div class="dkl-done-actions">
-                        <button class="btn-primary" data-learn-continue="1">Start round ${_roundIndex + 2}</button>
-                        <button class="dk-secondary" data-learn-exit="1">Back to deck</button>
+                        <button type="button" class="btn-primary" data-learn-continue="1">Start round ${_roundIndex + 2}</button>
+                        <button type="button" class="dk-secondary" data-learn-exit="1">Back to deck</button>
                     </div>
                 </div>
             </div>
         `;
-        _container.querySelector('[data-learn-exit]').onclick = () => { if (_onExit) _onExit(); };
+        _container.querySelectorAll('[data-learn-exit]').forEach(btn => {
+            btn.onclick = () => { if (_onExit) _onExit(); };
+        });
         _container.querySelector('[data-learn-continue]').onclick = () => {
             _roundIndex++;
             _startRound();
@@ -394,18 +404,20 @@ const DeckLearn = (function () {
         const accuracy = _seen > 0 ? Math.round((_correct / _seen) * 100) : 0;
         _container.innerHTML = `
             <div class="dkl">
-                <button class="dk-back" data-learn-exit="1">← Back to deck</button>
+                <button type="button" class="dk-back" data-learn-exit="1">← Back to deck</button>
                 <div class="dkl-done">
                     <p class="dkl-done-title">All ${_masteredTotal} words learned!</p>
                     <p class="dkl-done-stat">${accuracy}% accuracy across ${_seen} questions · ${_rounds.length} round${_rounds.length === 1 ? '' : 's'}</p>
                     <div class="dkl-done-actions">
-                        <button class="btn-primary" data-learn-restart="1">Learn again</button>
-                        <button class="dk-secondary" data-learn-exit="1">Back to deck</button>
+                        <button type="button" class="btn-primary" data-learn-restart="1">Learn again</button>
+                        <button type="button" class="dk-secondary" data-learn-exit="1">Back to deck</button>
                     </div>
                 </div>
             </div>
         `;
-        _container.querySelector('[data-learn-exit]').onclick = () => { if (_onExit) _onExit(); };
+        _container.querySelectorAll('[data-learn-exit]').forEach(btn => {
+            btn.onclick = () => { if (_onExit) _onExit(); };
+        });
         _container.querySelector('[data-learn-restart]').onclick = () => { _buildRounds(); _startRound(); _renderQuestion(); };
     }
 
@@ -421,11 +433,13 @@ const DeckLearn = (function () {
         if (_pool.length < 2) {
             _container.innerHTML = `
                 <div class="dkl">
-                    <button class="dk-back" data-learn-exit="1">← Back to deck</button>
+                    <button type="button" class="dk-back" data-learn-exit="1">← Back to deck</button>
                     <p class="dk-empty">Not enough words in this deck to learn yet.</p>
                 </div>
             `;
-            _container.querySelector('[data-learn-exit]').onclick = () => { if (_onExit) _onExit(); };
+            _container.querySelectorAll('[data-learn-exit]').forEach(btn => {
+                btn.onclick = () => { if (_onExit) _onExit(); };
+            });
             return;
         }
 

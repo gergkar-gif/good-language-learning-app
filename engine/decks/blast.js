@@ -52,7 +52,7 @@ const DeckBlast = (function () {
         },
         medium: {
             label: 'Medium',
-            hint: 'Brisk arcade pace, more targets on screen, and confusable distractors. (1.5x score)',
+            hint: 'Steady pace, more targets on screen, and similar-looking distractors. (1.5x score)',
             scoreMult: 1.5,
             survivalShields: 3,
             timeLimit: 60,
@@ -71,7 +71,7 @@ const DeckBlast = (function () {
         },
         impossible: {
             label: 'Impossible',
-            hint: 'High-velocity meteor storm, deceptive lookalike decoys, and 1-shield sudden death. (3x score)',
+            hint: 'Fast pace, close distractors, and one miss ends Survival. (3x score)',
             scoreMult: 3,
             survivalShields: 1,
             timeLimit: 45,
@@ -126,9 +126,10 @@ const DeckBlast = (function () {
     let _preloadTimer = null;
     let _lastFrameTime = 0;
     let _spawnAccumMs = 0;
-    let _screenShake = 0;
+    let _paused = false;
     let _boundaryDangerFlash = 0;
     let _lastDisplayedSec = '';
+    let _lastTraySignature = '';
 
     // Cached DOM nodes for 60fps performance
     let _domPromptWord = null;
@@ -136,6 +137,15 @@ const DeckBlast = (function () {
     let _domComboVal = null;
     let _domTimerVal = null;
     let _domShieldPips = [];
+    let _domPauseBtn = null;
+    let _domPauseOverlay = null;
+    let _domTargetTray = null;
+    let _onKeyDown = null;
+
+    function _prefersReducedMotion() {
+        return typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+            && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
 
     // Canvas references
     let _canvas = null;
@@ -287,9 +297,9 @@ const DeckBlast = (function () {
         ctx.lineTo(s * 0.7, s * 0.7);
         ctx.lineTo(-s * 0.7, s * 0.7);
         ctx.closePath();
-        ctx.fillStyle = '#E94B16';
+        ctx.fillStyle = tok('--accent', '#E94B16');
         ctx.fill();
-        ctx.strokeStyle = '#102A47';
+        ctx.strokeStyle = tok('--primary', '#102A47');
         ctx.lineWidth = 1;
         ctx.stroke();
         return off.canvas;
@@ -353,9 +363,11 @@ const DeckBlast = (function () {
             ctx.moveTo(0, 0);
             ctx.lineTo(verts[k].x, verts[k].y);
         }
-        ctx.strokeStyle = isWrongFlash ? 'rgba(178, 58, 34, 0.25)' : 'rgba(16, 42, 71, 0.12)';
+        ctx.strokeStyle = isWrongFlash ? tok('--danger', '#B23A22') : tok('--border', 'rgba(16, 42, 71, 0.16)');
+        ctx.globalAlpha = isWrongFlash ? 0.35 : 0.45;
         ctx.lineWidth = 1;
         ctx.stroke();
+        ctx.globalAlpha = 1;
 
         ctx.restore();
     }
@@ -369,19 +381,21 @@ const DeckBlast = (function () {
 
         const isNarrow = _canvasWidth < 420;
         const maxSingleLen = isNarrow ? 9 : 12;
+        const maxWidth = Math.max(24, (half - 10) * 2);
+        const uiFont = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 
         if (text.length > maxSingleLen && text.includes(' ')) {
             const parts = text.split(' ');
             const mid = Math.ceil(parts.length / 2);
             const line1 = parts.slice(0, mid).join(' ');
             const line2 = parts.slice(mid).join(' ');
-            ctx.font = `600 ${isNarrow ? 10.5 : 12}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
-            ctx.fillText(line1, 0, -6.5);
-            ctx.fillText(line2, 0, 6.5);
+            ctx.font = `600 ${isNarrow ? 10.5 : 12}px ${uiFont}`;
+            ctx.fillText(line1, 0, -6.5, maxWidth);
+            ctx.fillText(line2, 0, 6.5, maxWidth);
         } else {
             const fontSize = text.length > 13 ? (isNarrow ? 10 : 11) : ((text.length > maxSingleLen || isNarrow) ? 11.5 : 13.5);
-            ctx.font = `600 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
-            ctx.fillText(text, 0, 0);
+            ctx.font = `600 ${fontSize}px ${uiFont}`;
+            ctx.fillText(text, 0, 0, maxWidth);
         }
         ctx.restore();
     }
@@ -393,7 +407,9 @@ const DeckBlast = (function () {
         if (!_srsCredit || _credited || typeof creditPractice !== 'function') return;
         _credited = true;
         const results = [];
-        _missedWords.forEach(w => results.push({ lemma: w.lemma, rating: 'again' }));
+        // Missed Blast targets write a 0.2 weak 'again' signal so a clumsy
+        // timed tap nudges stability without collapsing a mature card.
+        _missedWords.forEach(w => results.push({ lemma: w.lemma, rating: 'again', weight: 0.2 }));
         _hitUids.forEach(uid => {
             if (!_missedWords.has(uid)) results.push({ lemma: _words0[uid].lemma, rating: 'weak' });
         });
@@ -418,10 +434,11 @@ const DeckBlast = (function () {
         _credited = false;
         _activeTargets = [];
         _shards = [];
-        _screenShake = 0;
+        _paused = false;
         _boundaryDangerFlash = 0;
         _spawnAccumMs = 0;
         _lastDisplayedSec = '';
+        _lastTraySignature = '';
         _state = 'playing';
 
         _render();
@@ -433,6 +450,7 @@ const DeckBlast = (function () {
         _advanceToNextTarget(-1);
         _fillTargetField();
         _updateHUD();
+        _syncTargetTray();
 
         _lastFrameTime = performance.now();
         if (_animId) cancelAnimationFrame(_animId);
@@ -446,6 +464,52 @@ const DeckBlast = (function () {
         _domComboVal = _container.querySelector('.dkb-combo-val');
         _domTimerVal = _container.querySelector('.dkb-timer-val');
         _domShieldPips = Array.from(_container.querySelectorAll('.dkb-shield-pip'));
+        _domPauseBtn = _container.querySelector('[data-blast-pause]');
+        _domPauseOverlay = _container.querySelector('.dkb-pause-overlay');
+        _domTargetTray = _container.querySelector('.dkb-a11y-targets');
+    }
+
+    function _syncTargetTray() {
+        if (!_domTargetTray || _state !== 'playing') return;
+        const sig = _activeTargets.map(t => t.word.uid).join(',');
+        if (sig === _lastTraySignature) return;
+        _lastTraySignature = sig;
+        _domTargetTray.innerHTML = _activeTargets.map((t, idx) => `
+            <button type="button" class="dkb-tray-btn" data-tray-uid="${t.word.uid}">
+                <span class="dkb-tray-key" aria-hidden="true">${idx + 1}</span>
+                <span class="dkb-tray-text">${_escapeHtml(t.displayText)}</span>
+            </button>
+        `).join('');
+        _domTargetTray.querySelectorAll('[data-tray-uid]').forEach(btn => {
+            btn.onclick = () => {
+                const uid = parseInt(btn.getAttribute('data-tray-uid'), 10);
+                const idx = _activeTargets.findIndex(t => t.word.uid === uid);
+                if (idx !== -1) _resolveTargetHit(idx);
+            };
+        });
+    }
+
+    function _togglePause(forceState) {
+        if (_state !== 'playing') return;
+        const next = typeof forceState === 'boolean' ? forceState : !_paused;
+        if (next === _paused) return;
+        _paused = next;
+        if (_paused) {
+            if (_animId) {
+                cancelAnimationFrame(_animId);
+                _animId = null;
+            }
+        } else if (!_animId) {
+            _lastFrameTime = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+            _animId = requestAnimationFrame(_loop);
+        }
+        if (_domPauseBtn) {
+            _domPauseBtn.textContent = _paused ? 'Resume' : 'Pause';
+            _domPauseBtn.setAttribute('aria-pressed', String(_paused));
+        }
+        if (_domPauseOverlay) {
+            _domPauseOverlay.classList.toggle('hidden', !_paused);
+        }
     }
 
     function _isWordOnScreen(uid) {
@@ -757,6 +821,7 @@ const DeckBlast = (function () {
     // SHATTER PARTICLES
     // ----------------------------------------
     function _spawnShatter(x, y) {
+        if (_prefersReducedMotion()) return;
         const count = 8;
         for (let i = 0; i < count; i++) {
             const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.4;
@@ -779,9 +844,7 @@ const DeckBlast = (function () {
     // HIT TESTING & GAMEPLAY LOGIC (ZERO REFLOW)
     // ----------------------------------------
     function _handleCanvasCoords(cx, cy) {
-        if (_state !== 'playing') return;
-
-        _totalAttempts++;
+        if (_state !== 'playing' || _paused) return;
 
         let hitIndex = -1;
         for (let i = _activeTargets.length - 1; i >= 0; i--) {
@@ -796,9 +859,16 @@ const DeckBlast = (function () {
         }
 
         if (hitIndex === -1) return;
+        _resolveTargetHit(hitIndex);
+    }
 
-        const cfg = _cfg();
+    function _resolveTargetHit(hitIndex) {
+        if (_state !== 'playing' || _paused) return;
         const target = _activeTargets[hitIndex];
+        if (!target || !_currentTargetWord) return;
+
+        _totalAttempts++;
+        const cfg = _cfg();
         const isCorrect = (target.word.uid === _currentTargetWord.uid);
 
         if (isCorrect) {
@@ -831,9 +901,9 @@ const DeckBlast = (function () {
             // 3. Ensure chosen target is present on screen
             _fillTargetField();
             _updateHUD();
+            _syncTargetTray();
         } else {
             target.flashTime = 250;
-            _screenShake = 10;
             _streak = 0;
             _missedWords.set(_currentTargetWord.uid, _currentTargetWord);
 
@@ -871,7 +941,6 @@ const DeckBlast = (function () {
 
     function _targetEscaped(target) {
         if (target.word.uid === _currentTargetWord.uid) {
-            _screenShake = 12;
             _boundaryDangerFlash = 300;
             _streak = 0;
             _missedWords.set(_currentTargetWord.uid, _currentTargetWord);
@@ -892,6 +961,7 @@ const DeckBlast = (function () {
         }
         _fillTargetField();
         _updateHUD();
+        _syncTargetTray();
     }
 
     function _updateHUD() {
@@ -918,7 +988,7 @@ const DeckBlast = (function () {
     // MAIN GAME LOOP (60 FPS CANVAS)
     // ----------------------------------------
     function _loop(timestamp) {
-        if (_state !== 'playing') return;
+        if (_state !== 'playing' || _paused) return;
 
         const dt = Math.min(64, timestamp - _lastFrameTime);
         _lastFrameTime = timestamp;
@@ -937,9 +1007,6 @@ const DeckBlast = (function () {
             }
         }
 
-        if (_screenShake > 0) {
-            _screenShake = Math.max(0, _screenShake - dt * 0.05);
-        }
         if (_boundaryDangerFlash > 0) {
             _boundaryDangerFlash = Math.max(0, _boundaryDangerFlash - dt);
         }
@@ -951,13 +1018,14 @@ const DeckBlast = (function () {
     }
 
     function _updatePhysics(dt) {
+        const reduced = _prefersReducedMotion();
         const timeScale = dt / 16.666;
 
         for (let i = _activeTargets.length - 1; i >= 0; i--) {
             const t = _activeTargets[i];
             t.x += t.vx * timeScale;
             t.y += t.vy * timeScale;
-            t.rotation += t.vRot * timeScale;
+            if (!reduced) t.rotation += t.vRot * timeScale;
 
             if (t.flashTime > 0) {
                 t.flashTime = Math.max(0, t.flashTime - dt);
@@ -1024,6 +1092,7 @@ const DeckBlast = (function () {
             if (_spawnAccumMs >= 220) {
                 _spawnAccumMs = 0;
                 _fillTargetField();
+                _syncTargetTray();
             }
         }
 
@@ -1049,12 +1118,6 @@ const DeckBlast = (function () {
         _ctx.save();
         _ctx.clearRect(0, 0, _canvasWidth, _canvasHeight);
 
-        if (_screenShake > 0) {
-            const sx = (Math.random() - 0.5) * _screenShake;
-            const sy = (Math.random() - 0.5) * _screenShake;
-            _ctx.translate(sx, sy);
-        }
-
         if (_mode === 'survival') {
             const dangerY = _canvasHeight - 32;
             _ctx.save();
@@ -1063,10 +1126,10 @@ const DeckBlast = (function () {
             _ctx.moveTo(12, dangerY);
             _ctx.lineTo(_canvasWidth - 12, dangerY);
             if (_boundaryDangerFlash > 0) {
-                _ctx.strokeStyle = '#B23A22';
+                _ctx.strokeStyle = tok('--danger', '#B23A22');
                 _ctx.lineWidth = 3;
             } else {
-                _ctx.strokeStyle = 'rgba(16, 42, 71, 0.25)';
+                _ctx.strokeStyle = tok('--border', 'rgba(16, 42, 71, 0.25)');
                 _ctx.lineWidth = 1.5;
             }
             _ctx.stroke();
@@ -1124,7 +1187,7 @@ const DeckBlast = (function () {
             _ctx.lineTo(s * 0.7, s * 0.7);
             _ctx.lineTo(-s * 0.7, s * 0.7);
             _ctx.closePath();
-            _ctx.fillStyle = '#E94B16';
+            _ctx.fillStyle = tok('--accent', '#E94B16');
             _ctx.fill();
         }
 
@@ -1215,7 +1278,7 @@ const DeckBlast = (function () {
         if (!_words0.length || _words0.length < 2) {
             _container.innerHTML = `
                 <div class="dkb">
-                    <button class="dk-back" data-blast-exit="1">← ${_escapeHtml(exitText)}</button>
+                    <button type="button" class="dk-back" data-blast-exit="1">← ${_escapeHtml(exitText)}</button>
                     <p class="dk-empty">At least 2 words are required to play Blast.</p>
                 </div>
             `;
@@ -1228,41 +1291,40 @@ const DeckBlast = (function () {
             _container.innerHTML = `
                 <div class="dkb dkb-lobby">
                     <div class="dkb-lobby-nav">
-                        <button class="dk-back" data-blast-exit="1">← ${_escapeHtml(exitText)}</button>
+                        <button type="button" class="dk-back" data-blast-exit="1">← ${_escapeHtml(exitText)}</button>
                     </div>
 
                     <div class="dkb-lobby-card">
-                        <div class="dkb-badge">ARCADE</div>
                         <h2 class="dkb-title">Blast</h2>
-                        <p class="dkb-subtitle">Fast-paced target matching. Spot and blast the matching geometric polyhedron before time expires.</p>
+                        <p class="dkb-subtitle">Timed recognition practice. Pick the matching word before time runs out.</p>
 
                         <div class="dkb-section">
                             <span class="dkb-section-title">Mode</span>
-                            <div class="dkb-segmented" role="group" aria-label="Game Mode">
-                                <button class="dkb-seg-btn ${_mode === 'time-attack' ? 'is-active' : ''}" data-set-mode="time-attack">
+                            <div class="dkb-segmented" role="group" aria-label="Practice Mode">
+                                <button type="button" class="dkb-seg-btn ${_mode === 'time-attack' ? 'is-active' : ''}" data-set-mode="time-attack" aria-pressed="${_mode === 'time-attack'}">
                                     Time Attack
                                 </button>
-                                <button class="dkb-seg-btn ${_mode === 'survival' ? 'is-active' : ''}" data-set-mode="survival">
+                                <button type="button" class="dkb-seg-btn ${_mode === 'survival' ? 'is-active' : ''}" data-set-mode="survival" aria-pressed="${_mode === 'survival'}">
                                     Survival
                                 </button>
                             </div>
                             <p class="dkb-control-hint">
                                 ${_mode === 'time-attack'
-                                    ? `${cfg.timeLimit}-second speed challenge. Blast targets and build combo multipliers.`
-                                    : `${cfg.survivalShields} shield ${cfg.survivalShields === 1 ? 'charge (Sudden Death)' : 'charges'}. Avoid letting matching targets escape and avoid wrong hits.`}
+                                    ? `${cfg.timeLimit}-second timed round. Match targets steadily to build your streak.`
+                                    : `${cfg.survivalShields} ${cfg.survivalShields === 1 ? 'miss ends the round' : 'misses allowed'}. Catch each match before it crosses the line.`}
                             </p>
                         </div>
 
                         <div class="dkb-section">
                             <span class="dkb-section-title">Difficulty</span>
                             <div class="dkb-segmented" role="group" aria-label="Difficulty">
-                                <button class="dkb-seg-btn ${_difficulty === 'easy' ? 'is-active' : ''}" data-set-diff="easy">
+                                <button type="button" class="dkb-seg-btn ${_difficulty === 'easy' ? 'is-active' : ''}" data-set-diff="easy" aria-pressed="${_difficulty === 'easy'}">
                                     Easy
                                 </button>
-                                <button class="dkb-seg-btn ${_difficulty === 'medium' ? 'is-active' : ''}" data-set-diff="medium">
+                                <button type="button" class="dkb-seg-btn ${_difficulty === 'medium' ? 'is-active' : ''}" data-set-diff="medium" aria-pressed="${_difficulty === 'medium'}">
                                     Medium
                                 </button>
-                                <button class="dkb-seg-btn ${_difficulty === 'impossible' ? 'is-active' : ''}" data-set-diff="impossible">
+                                <button type="button" class="dkb-seg-btn ${_difficulty === 'impossible' ? 'is-active' : ''}" data-set-diff="impossible" aria-pressed="${_difficulty === 'impossible'}">
                                     Impossible
                                 </button>
                             </div>
@@ -1274,23 +1336,23 @@ const DeckBlast = (function () {
                         <div class="dkb-section">
                             <span class="dkb-section-title">Prompt Language</span>
                             <div class="dkb-segmented" role="group" aria-label="Prompt Language Direction">
-                                <button class="dkb-seg-btn ${_direction === 'en-to-target' ? 'is-active' : ''}" data-set-dir="en-to-target">
+                                <button type="button" class="dkb-seg-btn ${_direction === 'en-to-target' ? 'is-active' : ''}" data-set-dir="en-to-target" aria-pressed="${_direction === 'en-to-target'}">
                                     English → ${_escapeHtml(langName)}
                                 </button>
-                                <button class="dkb-seg-btn ${_direction === 'target-to-en' ? 'is-active' : ''}" data-set-dir="target-to-en">
+                                <button type="button" class="dkb-seg-btn ${_direction === 'target-to-en' ? 'is-active' : ''}" data-set-dir="target-to-en" aria-pressed="${_direction === 'target-to-en'}">
                                     ${_escapeHtml(langName)} → English
                                 </button>
                             </div>
                             <p class="dkb-control-hint">
                                 ${_direction === 'en-to-target'
-                                    ? `Prompt is in English; blast the matching ${_escapeHtml(langName)} target.`
-                                    : `Prompt is in ${_escapeHtml(langName)}; blast the matching English target.`}
+                                    ? `Prompt is in English; pick the matching ${_escapeHtml(langName)} target.`
+                                    : `Prompt is in ${_escapeHtml(langName)}; pick the matching English target.`}
                             </p>
                         </div>
 
                         ${best > 0 ? `<div class="dkb-best-pill">Personal best (${_escapeHtml(cfg.label)}): <strong>${best.toLocaleString()}</strong> pts</div>` : ''}
 
-                        <button class="btn-primary dkb-start-btn" data-blast-start="1">Start Game</button>
+                        <button type="button" class="btn-primary dkb-start-btn" data-blast-start="1">Start practice</button>
                     </div>
                 </div>
             `;
@@ -1311,17 +1373,20 @@ const DeckBlast = (function () {
             _container.innerHTML = `
                 <div class="dkb dkb-game">
                     <div class="dkb-head">
-                        <button class="dk-back dkb-back-btn" data-blast-exit="1">← Exit</button>
+                        <div class="dkb-head-left">
+                            <button type="button" class="dk-back dkb-back-btn" data-blast-exit="1">← Exit</button>
+                            <button type="button" class="dk-link-btn dkb-pause-btn" data-blast-pause="1" aria-pressed="false">Pause</button>
+                        </div>
 
                         <div class="dkb-center-indicator">
                             ${_mode === 'time-attack' ? `
                                 <div class="dkb-metric">
-                                    <span class="dkb-metric-label">TIME</span>
+                                    <span class="dkb-metric-label">Time</span>
                                     <span class="dkb-timer-val">${Math.max(0, _timeLeft).toFixed(1)}s</span>
                                 </div>
                             ` : `
                                 <div class="dkb-metric">
-                                    <span class="dkb-metric-label">SHIELDS</span>
+                                    <span class="dkb-metric-label">Lives</span>
                                     <div class="dkb-shields">
                                         ${shieldPipsHtml.join('')}
                                     </div>
@@ -1331,24 +1396,29 @@ const DeckBlast = (function () {
 
                         <div class="dkb-stats">
                             <div class="dkb-metric">
-                                <span class="dkb-metric-label">SCORE</span>
+                                <span class="dkb-metric-label">Score</span>
                                 <span class="dkb-score-val">${_score.toLocaleString()}</span>
                             </div>
                             <div class="dkb-metric">
-                                <span class="dkb-metric-label">COMBO</span>
+                                <span class="dkb-metric-label">Streak</span>
                                 <span class="dkb-combo-val">1x</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="dkb-prompt-bar">
-                        <span class="dkb-prompt-kicker">FIND MATCH · ${_escapeHtml(cfg.label.toUpperCase())}</span>
-                        <div class="dkb-prompt-word">${_escapeHtml(promptText)}</div>
+                        <div class="dkb-prompt-word" aria-live="polite">${_escapeHtml(promptText)}</div>
                     </div>
 
                     <div class="dkb-canvas-wrap">
-                        <canvas class="dkb-canvas"></canvas>
+                        <canvas class="dkb-canvas" aria-hidden="true"></canvas>
+                        <div class="dkb-pause-overlay hidden" role="status">
+                            <p class="dkb-pause-title">Paused</p>
+                            <button type="button" class="btn-primary" data-blast-resume="1">Resume</button>
+                        </div>
                     </div>
+
+                    <div class="dkb-a11y-targets" role="group" aria-label="On-screen targets (or press keys 1 to 7)"></div>
                 </div>
             `;
             _wire();
@@ -1362,19 +1432,19 @@ const DeckBlast = (function () {
 
             _container.innerHTML = `
                 <div class="dkb dkb-done">
-                    <button class="dk-back" data-blast-exit="1">← ${_escapeHtml(exitText)}</button>
+                    <button type="button" class="dk-back" data-blast-exit="1">← ${_escapeHtml(exitText)}</button>
 
                     <div class="dkb-done-card">
-                        <span class="dkb-done-kicker">${_mode === 'time-attack' ? 'TIME EXPIRED' : 'GAME OVER'} · ${_escapeHtml(cfg.label.toUpperCase())}</span>
+                        <h2 class="dkb-done-heading">${_mode === 'time-attack' ? 'Time up' : 'Round complete'} · ${_escapeHtml(cfg.label)}</h2>
                         <div class="dkb-done-score">${_score.toLocaleString()}</div>
-                        <div class="dkb-done-score-label">POINTS</div>
+                        <div class="dkb-done-score-label">Points</div>
 
                         ${isNewBest ? `<p class="dkb-new-best">New personal best!</p>` : (best > 0 ? `<p class="dkb-best">Personal best: ${best.toLocaleString()} pts</p>` : '')}
 
                         <div class="dkb-stats-grid">
                             <div class="dkb-stat-box">
                                 <span class="dkb-stat-num">${_totalBlasts}</span>
-                                <span class="dkb-stat-name">Blasted</span>
+                                <span class="dkb-stat-name">Matched</span>
                             </div>
                             <div class="dkb-stat-box">
                                 <span class="dkb-stat-num">${accuracy}%</span>
@@ -1382,7 +1452,7 @@ const DeckBlast = (function () {
                             </div>
                             <div class="dkb-stat-box">
                                 <span class="dkb-stat-num">${_maxStreak}x</span>
-                                <span class="dkb-stat-name">Max Streak</span>
+                                <span class="dkb-stat-name">Best streak</span>
                             </div>
                         </div>
 
@@ -1403,9 +1473,9 @@ const DeckBlast = (function () {
                         ` : ''}
 
                         <div class="dkb-done-actions">
-                            <button class="btn-primary" data-blast-restart="1">Play Again</button>
-                            <button class="dk-secondary" data-blast-lobby="1">Change Settings</button>
-                            <button class="dk-secondary" data-blast-exit="1">${_escapeHtml(exitText)}</button>
+                            <button type="button" class="btn-primary" data-blast-restart="1">Play again</button>
+                            <button type="button" class="dk-secondary" data-blast-lobby="1">Change settings</button>
+                            <button type="button" class="dk-secondary" data-blast-exit="1">${_escapeHtml(exitText)}</button>
                         </div>
                     </div>
                 </div>
@@ -1463,6 +1533,14 @@ const DeckBlast = (function () {
                 _render();
             };
         });
+
+        _container.querySelectorAll('[data-blast-pause]').forEach(el => {
+            el.onclick = () => _togglePause();
+        });
+
+        _container.querySelectorAll('[data-blast-resume]').forEach(el => {
+            el.onclick = () => _togglePause(false);
+        });
     }
 
     // ----------------------------------------
@@ -1498,7 +1576,7 @@ const DeckBlast = (function () {
 
         if (typeof document !== 'undefined' && document.addEventListener) {
             _onVisibility = () => {
-                if (_state !== 'playing') return;
+                if (_state !== 'playing' || _paused) return;
                 if (document.hidden) {
                     if (_animId) {
                         cancelAnimationFrame(_animId);
@@ -1510,6 +1588,23 @@ const DeckBlast = (function () {
                 }
             };
             document.addEventListener('visibilitychange', _onVisibility);
+
+            _onKeyDown = (e) => {
+                if (_state !== 'playing') return;
+                if (e.metaKey || e.ctrlKey || e.altKey) return;
+                if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
+                    e.preventDefault();
+                    _togglePause();
+                    return;
+                }
+                if (_paused) return;
+                const num = parseInt(e.key, 10);
+                if (num >= 1 && num <= 7 && _activeTargets[num - 1]) {
+                    e.preventDefault();
+                    _resolveTargetHit(num - 1);
+                }
+            };
+            document.addEventListener('keydown', _onKeyDown);
         }
 
         _preloadAudio();
@@ -1531,6 +1626,11 @@ const DeckBlast = (function () {
             document.removeEventListener('visibilitychange', _onVisibility);
             _onVisibility = null;
         }
+        if (_onKeyDown && typeof document !== 'undefined' && document.removeEventListener) {
+            document.removeEventListener('keydown', _onKeyDown);
+            _onKeyDown = null;
+        }
+        _paused = false;
         _state = 'lobby';
         _activeTargets = [];
         _shards = [];

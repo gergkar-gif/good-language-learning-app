@@ -263,10 +263,12 @@ function maybeGraduate(card) {
     return true;
 }
 
-function clearDeck() {
+function clearDeck(options) {
     const course = (typeof Lang !== 'undefined' && Lang.name) ? Lang.name() : 'course';
-    if (!confirm(`Are you sure you want to reset your ${course} flashcards and known words? Your global XP and streak will be preserved.`)) {
-        return;
+    if (!(options && options.skipConfirm)) {
+        if (!confirm(`Are you sure you want to reset your ${course} flashcards and known words? Your global XP and streak will be preserved.`)) {
+            return false;
+        }
     }
     srsDeck = [];
     knownWords = [];
@@ -286,6 +288,7 @@ function clearDeck() {
         UI.toast('Flashcard deck reset.', 'info');
     }
     endReviewSession();
+    return true;
 }
 
 // ============================================
@@ -771,13 +774,48 @@ function previewSchedule(card, rating, now, dir) {
         stability: next.stability, difficulty: next.difficulty };
 }
 
-function scheduleCard(card, rating, now, dir) {
+function scheduleCard(card, rating, now, dir, weight) {
     now = now || new Date();
     normalizeCard(card);
     const prod = dir === 'prod' && !!card.prod;
+    const s = prod ? card.prod : card;
+
+    // A fractional weight on 'again' (e.g. Blast's 0.2 weak signal) nudges
+    // stability, difficulty, and ease 20% toward a full lapse without wiping
+    // reviews or collapsing a mature card to 1 minute on one clumsy speed tap.
+    if (rating === 'again' && typeof weight === 'number' && weight > 0 && weight < 1) {
+        const full = previewSchedule(card, 'again', now, prod ? 'prod' : 'recog');
+        const mem = memoryOf(s);
+        const prevS = mem ? mem.stability : full.stability;
+        const prevD = mem ? mem.difficulty : full.difficulty;
+        const curEase = (typeof card.ease === 'number' && isFinite(card.ease)) ? card.ease : SRS_CONFIG.START_EASE;
+        const nextS = Math.max(0.1, prevS + weight * (full.stability - prevS));
+        const nextD = prevD + weight * (full.difficulty - prevD);
+        const w = srsWeights();
+        const interval = Math.min(SRS_CONFIG.MAX_INTERVAL,
+            Math.max(1, fsrsLib().nextInterval(w, nextS, SRS_CONFIG.TARGET_RETENTION)));
+        const candidateDueMs = now.getTime() + interval * DAY_MS;
+        const prevDueMs = s.nextReview ? new Date(s.nextReview).getTime() : candidateDueMs;
+
+        card.ease = clampEase(curEase + weight * (SRS_CONFIG.EASE_DELTA.again || -0.2));
+        s.stability = nextS;
+        s.difficulty = nextD;
+        s.interval = Math.min(s.interval || interval, interval);
+        s.lastReviewed = now.toISOString();
+        s.nextReview = new Date(Math.min(prevDueMs, candidateDueMs)).toISOString();
+
+        const acc = (s.weakLapses || 0) + weight;
+        if (acc >= 0.999) {
+            s.lapses = (s.lapses || 0) + Math.floor(acc + 1e-6);
+            s.weakLapses = Number((acc - Math.floor(acc + 1e-6)).toFixed(4));
+        } else {
+            s.weakLapses = Number(acc.toFixed(4));
+        }
+        card.leech = Math.max(card.lapses || 0, card.prod ? card.prod.lapses || 0 : 0) >= SRS_CONFIG.LEECH_THRESHOLD;
+        return card;
+    }
 
     const next = previewSchedule(card, rating, now, prod ? 'prod' : 'recog');
-    const s = prod ? card.prod : card;
 
     card.ease = next.ease;
     s.interval = next.interval;
@@ -816,7 +854,7 @@ function creditPractice(results, now) {
         const dir = ((result.rating === 'good' || result.rating === 'hard') && card.prod) ? 'prod' : 'recog';
         const due = isCardDue(scheduleOf(card, dir), now.getTime());
         if (result.rating !== 'again' && !due) return;
-        scheduleCard(card, result.rating, now, dir);
+        scheduleCard(card, result.rating, now, dir, result.weight);
         logRating(result.lemma, result.rating, now, 0, 1, dir);
         if (result.rating !== 'again') maybeGraduate(card);
         changed = true;
@@ -1032,11 +1070,22 @@ function updateModeToggle() {
     const btn = document.getElementById('dk-mode-toggle');
     const flipLabel = document.getElementById('dk-mode-flip');
     const typeLabel = document.getElementById('dk-mode-type');
+    const noteEl = document.getElementById('dk-mode-note');
     const typeMode = reviewMode === 'type';
 
     if (btn) btn.setAttribute('aria-checked', String(typeMode));
     if (flipLabel) flipLabel.classList.toggle('dk-direction-active', !typeMode);
     if (typeLabel) typeLabel.classList.toggle('dk-direction-active', typeMode);
+    if (noteEl) {
+        const showRecogNote = typeMode && !!currentReviewCard && currentReviewDir !== 'prod';
+        if (showRecogNote) {
+            const langName = (typeof Lang !== 'undefined' && Lang.name) ? Lang.name() : 'target language';
+            noteEl.textContent = `Type applies to English → ${langName} cards — flip this card.`;
+        } else {
+            noteEl.textContent = '';
+        }
+        noteEl.classList.toggle('hidden', !showRecogNote);
+    }
 }
 
 function toggleReviewMode() {
@@ -1063,6 +1112,8 @@ function cardTypeMode() {
 }
 
 function updateReviewBanner() {
+    const backBtn = document.getElementById('review-back-btn');
+    if (backBtn) backBtn.textContent = reviewScope ? '← Back to deck' : '← All decks';
     const banner = document.getElementById('review-scope');
     if (!banner) return;
     if (reviewLimit) {
@@ -1210,7 +1261,12 @@ function renderReviewSessionSummary() {
     const vocabDrillerOpen = typeof Workshop === 'undefined' || !Workshop.isAvailable || Workshop.isAvailable('vocabulary');
     const missedCount = (inTimedSession || !vocabDrillerOpen) ? 0 : s.missed.length;
 
+    const completeArt = (typeof Art !== 'undefined' && typeof Art.heroSvg === 'function')
+        ? `<div class="review-summary-art" aria-hidden="true">${Art.heroSvg('complete')}</div>`
+        : '';
+
     summaryEl.innerHTML = `
+        ${completeArt}
         <p class="review-summary-eyebrow">Session complete</p>
         <h2 class="review-summary-title">Nice work.</h2>
         ${statsHtml}
@@ -1224,7 +1280,7 @@ function renderReviewSessionSummary() {
         ` : ''}
         ${reviewScope ? '' : backlogNoteHtml()}
         ${(practiceOffer && !inTimedSession) ? practiceOfferHtml() : ''}
-        ${inTimedSession ? '' : '<button type="button" class="dk-secondary" onclick="endReviewSession()">Done</button>'}
+        ${inTimedSession ? '' : '<button type="button" class="btn-primary review-summary-done" onclick="endReviewSession()">Done</button>'}
     `;
     summaryEl.style.display = 'block';
     wirePracticeOffer(summaryEl);
@@ -1663,9 +1719,9 @@ function initCardGestures() {
             const rotate = dx / 16;
             cardEl.style.transform = `translateX(${dx}px) rotate(${rotate}deg)`;
 
-            // The drag direction is shown by data-swipe (styled in CSS): brick and
-            // "Again" to the left, pine and "Good" to the right.
-            cardEl.dataset.swipe = dx < -30 ? 'again' : dx > 30 ? 'good' : '';
+            // Only show brick "Again" / pine "Good" rating cues once the answer is visible;
+            // dragging before reveal snaps back and flips without rating.
+            cardEl.dataset.swipe = isAnswerShown() ? (dx < -30 ? 'again' : dx > 30 ? 'good' : '') : '';
         }
     }, { passive: true });
 
@@ -1853,12 +1909,12 @@ function checkTypedAnswer() {
     // the text here is harmless — typedAnswerCorrect already locked the
     // grade in.
 
-    revealTypedResult(bucket, elapsedSec, isNearMiss);
+    revealTypedResult(bucket, elapsedSec, isNearMiss, wrongArticle ? accepted : null);
 }
 
 // Type mode automatically evaluates accuracy and speed to place the card into
 // one of the 4 buckets (Easy, Good, Hard, Again) and provides instant visual feedback.
-function revealTypedResult(bucket, elapsedSec, isNearMiss) {
+function revealTypedResult(bucket, elapsedSec, isNearMiss, expectedArticles) {
     const answerEl = document.getElementById('review-answer');
     answerEl.style.display = 'block';
     answerEl.style.visibility = '';
@@ -1889,7 +1945,10 @@ function revealTypedResult(bucket, elapsedSec, isNearMiss) {
             const desc = isNearMiss ? 'Minor accent or typo' : (speedText ? `Recalled in ${speedText}` : 'Struggled recall');
             badgeHtml = `<span class="srs-bucket-badge srs-bucket-hard">Hard · ${desc}</span>`;
         } else {
-            badgeHtml = `<span class="srs-bucket-badge srs-bucket-again">Again</span> <span class="srs-bucket-desc">Needs practice</span>`;
+            const articleHint = Array.isArray(expectedArticles) && expectedArticles.length
+                ? `Include the matching article (${expectedArticles.slice(0, 2).join(' / ')})`
+                : 'Needs practice';
+            badgeHtml = `<span class="srs-bucket-badge srs-bucket-again">Again</span> <span class="srs-bucket-desc">${articleHint}</span>`;
         }
         assessEl.innerHTML = badgeHtml;
         assessEl.className = `review-type-assessment review-assess-${bucket}`;
