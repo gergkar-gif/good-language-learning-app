@@ -1009,7 +1009,7 @@ const DeckBlast = (function () {
         if (_domScoreVal) _domScoreVal.textContent = _score.toLocaleString();
 
         if (_domComboVal) {
-            const mult = Math.min(5, 1 + Math.floor((_streak - 1) / 3));
+            const mult = Math.min(5, 1 + Math.floor(Math.max(0, _streak - 1) / 3));
             _domComboVal.textContent = `${mult}x`;
             _domComboVal.className = `dkb-combo-val ${mult > 1 ? 'is-active' : ''}`;
         }

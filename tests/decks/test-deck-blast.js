@@ -184,6 +184,7 @@ assert(blastFileContent.includes('data-blast-pause'), 'blast.js must provide a P
 assert(mockContainer.innerHTML.includes('ARCADE') && mockContainer.innerHTML.includes('Start Game'), 'Blast lobby must restore arcade badge and Start Game CTA');
 assert(/\.dkb-a11y-targets\s*\{[^}]*position:\s*absolute/.test(componentsCss), 'Blast a11y target tray must be visually hidden under the canvas');
 assert(/\.dkb-canvas\s*\{[^}]*cursor:\s*crosshair/.test(componentsCss), 'Blast canvas must use crosshair cursor');
+assert(blastFileContent.includes('Math.max(0, _streak - 1)'), 'Blast combo multiplier must clamp streak >= 0 so HUD starts at 1x, not 0x');
 assert(/\.dkb-seg-btn\.is-active\s*\{[^}]*color:\s*var\(--bg\)/.test(componentsCss), 'active Blast segmented button must use var(--bg) for dark-mode contrast');
 console.log('[PASS] Anti-overlap lane physics, unpredictable mid-flight targeting, and mobile optimizations verified.');
 
