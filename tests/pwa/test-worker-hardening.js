@@ -168,7 +168,29 @@ function makeMockR2() {
     assert.strictEqual(graderModelTest.status, 200);
     assert.strictEqual(graderAiCalls.length, 1);
     assert.notStrictEqual(graderAiCalls[0].model, 'evil/arbitrary-model');
-    console.log('[PASS] Grader worker health, origin, prompt limit, and model allowlist verified.');
+
+    // OpenAI-shaped Workers AI response (e.g. Gemma 4 / Qwen 3 returning choices[0].message.content)
+    const gemmaCalls = [];
+    const graderChoicesEnv = {
+        GRADER_MODEL: '@cf/google/gemma-4-26b-a4b-it',
+        AI: {
+            run: async (model, input) => {
+                gemmaCalls.push({ model, input });
+                return {
+                    choices: [{ message: { role: 'assistant', content: '{"overallScore":88}' } }]
+                };
+            }
+        }
+    };
+    const graderChoicesRes = await graderWorker.fetch(makeReq('POST', 'https://grader.test/grade', {
+        body: { prompt: 'Hola' }
+    }), graderChoicesEnv);
+    assert.strictEqual(graderChoicesRes.status, 200);
+    const graderChoicesJson = await graderChoicesRes.json();
+    assert.strictEqual(graderChoicesJson.choices[0].message.content, '{"overallScore":88}');
+    assert.deepStrictEqual(gemmaCalls[0].input.chat_template_kwargs, { enable_thinking: false });
+    assert.strictEqual(graderAiCalls[0].model, '@cf/google/gemma-4-26b-a4b-it');
+    console.log('[PASS] Grader worker health, origin, prompt limit, model allowlist, and choices response verified.');
 
     console.log('--- 3. Bug Report Worker Hardening ---');
     let ghCalls = 0;

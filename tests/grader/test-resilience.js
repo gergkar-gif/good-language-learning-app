@@ -116,14 +116,18 @@ async function testSchemaSanitization() {
     assert.strictEqual(cleaned.demonstratedSkills[0].confidence, 0.8, 'Default confidence should be set');
     console.log('✓ Score clamping, severity normalization, and skill array normalization');
 
-    // Degenerate "use X instead of X" hallucinations should be dropped
+    // Degenerate self-identical hallucinations, repeated sentences, and duplicate cards should be cleaned
     const rawDegenerate = {
         overallScore: 80,
         taskCompletion: 0.9,
         dimensions: { grammar: 0.8, vocabulary: 0.8, coherence: 0.8, complexity: 0.8, naturalness: 0.8 },
         errors: [
             { category: 'grammar', text: 'un jugo', explanation: 'Use `un` instead of `un` before `jugo` because it starts with a consonant', severity: 'minor' },
-            { category: 'grammar', text: 'un jugo', explanation: 'Use `una` instead of `un` before `naranja` for gender agreement', severity: 'minor' }
+            { category: 'grammar', text: 'az egész hét az autókat hajtanak', explanation: "The verb 'hajt' should be in the third-person plural present tense 'hajtanak' to match the subject 'az autókat'. The learner used the present tense 'hajtanak' instead of the present tense 'hajtanak'.", severity: 'moderate' },
+            { category: 'spelling', text: 'a városomban', explanation: "The correct spelling is 'a városomban' should be 'a városomban'.", severity: 'minor' },
+            { category: 'grammar', text: 'un jugo', explanation: 'Use `una` instead of `un` before `naranja` for gender agreement', severity: 'minor' },
+            { category: 'grammar', text: 'un jugo', explanation: 'Use `una` instead of `un` before `naranja` for gender agreement', severity: 'minor' },
+            { category: 'spelling', text: 'ayer hablo', explanation: "Use 'habló' instead of 'hablo' for the preterite. Use 'habló' instead of 'hablo' for the preterite.", severity: 'minor' }
         ],
         demonstratedSkills: [],
         weakSkills: [],
@@ -133,11 +137,12 @@ async function testSchemaSanitization() {
         }
     };
     const cleanedDegenerate = GraderSchema.validateAndCleanResult(rawDegenerate);
-    assert.strictEqual(cleanedDegenerate.errors.length, 1, 'Degenerate self-identical correction should be dropped from errors');
+    assert.strictEqual(cleanedDegenerate.errors.length, 2, 'Degenerate corrections and duplicate error cards should be dropped');
     assert.strictEqual(cleanedDegenerate.errors[0].explanation, 'Use `una` instead of `un` before `naranja` for gender agreement', 'Genuine correction should survive');
+    assert.strictEqual(cleanedDegenerate.errors[1].explanation, "Use 'habló' instead of 'hablo' for the preterite.", 'Accent correction should survive and repeated sentences should collapse');
     assert.strictEqual(cleanedDegenerate.feedback.priorities.length, 1, 'Degenerate priority should be dropped');
     assert.strictEqual(cleanedDegenerate.feedback.priorities[0], 'Vary sentence structure more', 'Genuine priority should survive');
-    console.log('✓ Degenerate self-identical corrections filtered out of errors and feedback');
+    console.log('✓ Degenerate self-identical corrections, repeated sentences, and duplicate cards cleaned');
 }
 
 async function testOfflineFallback() {

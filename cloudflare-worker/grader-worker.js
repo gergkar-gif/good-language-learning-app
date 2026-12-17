@@ -8,23 +8,20 @@
 // or via wrangler. Runs on Cloudflare Workers AI free tier
 // (e.g. @cf/meta/llama-3.3-70b-instruct or @cf/meta/llama-3.1-8b-instruct).
 //
-// Model order, and the story behind it (2026-09-17 neuron-cost review):
-// three Llama 8B-class candidates (llama-3.1-8b-instruct-fp8-fast, the
-// unquantized llama-3.1-8b-instruct, llama-3.1-8b-instruct-fp8) were each
-// tried and rejected — one deprecated server-side, the other two produced
-// concrete broken output (overallScore as 0 or as a 0.0-1.0 fraction
-// instead of a 0-100 int, skill lists as bare strings instead of
-// {skillId, confidence} objects, manufactured errors on correct usage).
-// mistral-small-3.1-24b-instruct (~4x cheaper than 70B on output neurons)
-// passed the same real-prompt spot-checks once two root causes were fixed
-// in engine/grader/grader-prompt.js itself (not model-specific — this
-// helps every model, including 70B): the required-JSON-shape example had
-// "overallScore": 0 sitting next to 0.0-1.0 dimension fields with nothing
-// distinguishing its scale, and the skill-array shape was only shown in an
-// example, never stated as a hard rule. Both are now explicit CRITICAL
-// RULEs in the prompt. GRADER_MODEL env var can force a specific model
-// without a code change; the 5028/5007 fallback below drops to 70B if the
-// primary model ever errors or gets deprecated.
+// Model order, and the story behind it:
+// - 2026-09-17: three Llama 8B-class candidates were rejected (deprecated or
+//   broken JSON/hallucinated errors); mistral-small-3.1-24b-instruct replaced
+//   70B as primary after prompt scale/shape rules were tightened.
+// - 2026-12-17 (issue #242): mistral-small-3.1-24b-instruct entered greedy
+//   repetition loops on Hungarian essays. Benchmarked gemma-4-26b-a4b-it,
+//   llama-3.3-70b-instruct-fp8-fast, and llama-4-scout-17b-16e-instruct on
+//   #242 HU sentences + hu-weak + hu-average + es-average. gemma-4-26b-a4b-it
+//   won on Hungarian error detection, score separation (hu-weak 55 vs
+//   hu-average 85, vs 82/85 for 70B and 78/82 for Scout), clean English JSON,
+//   and neuron cost (~37/essay vs ~146 for 70B). It requires
+//   chat_template_kwargs.enable_thinking=false or thinking consumes all 1500
+//   tokens and leaves choices[0].message.content empty. GRADER_MODEL env var
+//   can force a specific model; 5028/5007 falls back to 70B.
 
 const ALLOWED_ORIGINS = [
     'https://gergkar-gif.github.io',
@@ -67,7 +64,7 @@ function checkIpRateLimit(request, env) {
 }
 
 const CANDIDATE_MODELS = [
-    '@cf/mistralai/mistral-small-3.1-24b-instruct',
+    '@cf/google/gemma-4-26b-a4b-it',
     '@cf/meta/llama-3.3-70b-instruct-fp8-fast'
 ];
 
@@ -179,15 +176,22 @@ export default {
             let lastAiError = null;
             for (const m of [...new Set(modelsToTry)]) {
                 try {
-                    const aiResult = await env.AI.run(m, {
+                    const aiParams = {
                         messages,
                         temperature: 0,
                         max_tokens: 1500
-                    });
+                    };
+                    if (m.includes('gemma-4')) {
+                        aiParams.chat_template_kwargs = { enable_thinking: false };
+                    }
+                    const aiResult = await env.AI.run(m, aiParams);
 
+                    const choiceMsg = aiResult && Array.isArray(aiResult.choices) && aiResult.choices[0] && aiResult.choices[0].message;
                     const rawContent = aiResult && aiResult.response != null
                         ? aiResult.response
-                        : (aiResult && aiResult.content != null ? aiResult.content : '');
+                        : (choiceMsg && choiceMsg.content != null
+                            ? choiceMsg.content
+                            : (aiResult && aiResult.content != null ? aiResult.content : ''));
                     const content = typeof rawContent === 'string' ? rawContent : JSON.stringify(rawContent);
                     return json({
                         model: m,

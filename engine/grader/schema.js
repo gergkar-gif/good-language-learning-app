@@ -49,15 +49,36 @@
     }
 
     // Occasionally the grader model quotes the same word/phrase on both
-    // sides of a correction ("Use `un` instead of `un`") -- a hallucinated
-    // non-correction that just confuses the learner. Strip any error or
+    // sides of a correction ("Use `un` instead of `un`", "'hajtanak' instead of
+    // the present tense 'hajtanak'", "'a városomban' should be 'a városomban'") --
+    // a hallucinated non-correction that confuses the learner. Strip any error or
     // feedback line matching that shape before it reaches the UI.
     function _isDegenerateCorrection(text) {
         if (!text) return false;
-        const match = String(text).match(/[`"']([^`"']+)[`"']\s*(?:instead of|rather than)\s*[`"']([^`"']+)[`"']/i);
-        if (!match) return false;
-        const normalize = s => s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-        return normalize(match[1]) === normalize(match[2]);
+        const normalize = s => s.trim().toLowerCase().normalize('NFC');
+        const re = /[`"']([^`"']+)[`"']\s*(?:instead of|rather than|should be|replaced?\s+(?:with|by)|changed?\s+to)([^`"'.,;!?]{0,40})[`"']([^`"']+)[`"']/gi;
+        let match;
+        while ((match = re.exec(String(text))) !== null) {
+            if (/\b(?:followed|preceded|before|after)\b/i.test(match[2])) continue;
+            if (normalize(match[1]) === normalize(match[3])) return true;
+        }
+        return false;
+    }
+
+    // Collapse verbatim repeated sentences emitted when a model enters a greedy decoding loop.
+    function _dedupeSentences(text) {
+        if (!text) return '';
+        const parts = String(text).trim().split(/(?<=[.!?])\s+/);
+        if (parts.length < 2) return String(text).trim();
+        const seen = new Set();
+        const kept = [];
+        for (const part of parts) {
+            const key = part.trim().toLowerCase().replace(/\s+/g, ' ');
+            if (!key || seen.has(key)) continue;
+            seen.add(key);
+            kept.push(part.trim());
+        }
+        return kept.join(' ');
     }
 
     // Builds a fallback priority grounded in the learner's actual submission stats,
@@ -107,12 +128,17 @@
         // Clean errors array
         const rawErrors = Array.isArray(raw.errors) ? raw.errors : [];
         const errors = [];
+        const seenErrors = new Set();
         for (const err of rawErrors) {
             if (!err || typeof err !== 'object') continue;
             const text = String(err.text || err.quote || err.fragment || '').trim();
-            const explanation = String(err.explanation || err.reason || err.message || '').trim();
+            const explanation = _dedupeSentences(err.explanation || err.reason || err.message || '');
             if (!text && !explanation) continue;
             if (_isDegenerateCorrection(explanation) || _isDegenerateCorrection(text)) continue;
+
+            const dedupeKey = text.toLowerCase().replace(/\s+/g, ' ') + '|' + explanation.toLowerCase().replace(/\s+/g, ' ');
+            if (seenErrors.has(dedupeKey)) continue;
+            seenErrors.add(dedupeKey);
 
             const category = String(err.category || 'grammar').toLowerCase();
             let severity = String(err.severity || 'minor').toLowerCase();
