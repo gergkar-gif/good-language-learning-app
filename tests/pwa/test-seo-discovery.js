@@ -29,6 +29,7 @@ const sitemapContent = fs.readFileSync(sitemapPath, 'utf8');
 assertZeroEmojis(sitemapContent, 'sitemap.xml');
 assert(sitemapContent.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'), 'sitemap.xml must have valid urlset namespace');
 assert(sitemapContent.includes('<loc>https://parlour.me.uk/</loc>'), 'sitemap.xml must list root domain');
+assert(sitemapContent.includes('<loc>https://parlour.me.uk/about.html</loc>'), 'sitemap.xml must list about.html');
 assert(sitemapContent.includes('<loc>https://parlour.me.uk/privacy.html</loc>'), 'sitemap.xml must list privacy.html');
 console.log('[PASS] sitemap.xml is valid and lists canonical URLs.');
 
@@ -66,6 +67,7 @@ assert(Array.isArray(schemaData['@graph']), 'Schema must contain @graph entries'
 const webAppEntry = schemaData['@graph'].find(item => item['@type'] === 'WebApplication');
 assert(webAppEntry, 'Schema must define WebApplication');
 assert.strictEqual(webAppEntry.name, 'Parlour', 'WebApplication name must be Parlour');
+assert(Array.isArray(webAppEntry.featureList) && webAppEntry.featureList.some(f => /FSRS-6/i.test(f)), 'WebApplication schema must list FSRS-6 in featureList');
 
 // noscript fallback
 assert(indexHtml.includes('<noscript>'), 'index.html must include noscript fallback for crawlers');
@@ -78,6 +80,21 @@ assertZeroEmojis(privacyHtml, 'privacy.html');
 assert(privacyHtml.includes('<link rel="canonical" href="https://parlour.me.uk/privacy.html">'), 'privacy.html must specify canonical URL');
 assert(privacyHtml.includes('<meta name="robots" content="index, follow">'), 'privacy.html must specify robots directive');
 console.log('[PASS] privacy.html SEO metadata verified.');
+
+console.log('\n--- Test 5: about.html SEO Metadata & Structured Data ---');
+const aboutPath = path.join(rootDir, 'about.html');
+assert(fs.existsSync(aboutPath), 'about.html must exist at workspace root');
+const aboutHtml = fs.readFileSync(aboutPath, 'utf8');
+assertZeroEmojis(aboutHtml, 'about.html');
+assert(aboutHtml.includes('<link rel="canonical" href="https://parlour.me.uk/about.html">'), 'about.html must specify canonical URL');
+assert(aboutHtml.includes('<meta name="robots" content="index, follow">'), 'about.html must specify robots directive');
+assert(aboutHtml.includes('FSRS-6'), 'about.html must describe FSRS-6 spaced repetition');
+const aboutJsonLdMatch = aboutHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+assert(aboutJsonLdMatch, 'about.html must contain JSON-LD structured data');
+const aboutSchema = JSON.parse(aboutJsonLdMatch[1]);
+assert(Array.isArray(aboutSchema['@graph']), 'about.html JSON-LD must contain @graph');
+assert(aboutSchema['@graph'].some(item => item['@type'] === 'FAQPage'), 'about.html JSON-LD must include FAQPage');
+console.log('[PASS] about.html SEO metadata and FAQPage structured data verified.');
 
 console.log('\n==========================================================');
 console.log('ALL SEO & DISCOVERABILITY TESTS PASSED [Zero Emojis Enforced]');
