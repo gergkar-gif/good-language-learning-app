@@ -41,6 +41,8 @@ exception.
 
 149. **New lesson courses (one-button course generation).** **PARKED by the user 2026-12-04 until launch data shows demand.** Italian, French, Czech, Polish and Slovak exist as Workshop-only courses (dictionaries, morphology, drillers, exam prep; ACHIEVED.md "course integration" entries). A full lesson course would follow `docs/course-generation-brief.md` and `docs/unit-pipeline-log.md` (Sonnet regeneration was the cheapest route in the 2026-10-10 pilot, `imports/review/pilot-results.md`), start with a reviewed dry run on a small slice of Italian A1, and set up AGENTS.md § "Adding a new course" before any content.
 
+167. **C1 grammar explanations in the target language (added 2026-12-17).** **PARKED (content closed 2026-12-04).** Rewrite C1 grammar explanations across courses (`hu`, `es-es`, `es-latam`, and any future C1 courses under item 149) in the target language instead of English. Revisit when lesson content reopens or before generating new C1 courses; update `docs/course-generation-brief.md` and course authoring guides alongside the change.
+
 ---
 
 ## 4. Ideas (unscoped, ranked by value for effort)
