@@ -24,6 +24,7 @@ const ALLOWED_ORIGINS = [
 ];
 
 const MAX_TEXT_CHARS = 3000;
+const MIN_AUDIO_BYTES = 1800; // Silent Chirp3-HD MP3s are ~1344 bytes; shortest real word is ~2592 bytes
 const DEFAULT_DAILY_CHAR_CAP = 30000;
 // Per-visitor share of the global cap above, so one client (a script faking
 // the Origin header, or a runaway loop) can't spend the whole day's budget
@@ -116,8 +117,8 @@ function resolveVoiceName(payload, languageCode) {
 // resolve to identical synthesis params always hit the same object)
 // ----------------------------------------
 
-async function cacheKey(languageCode, voiceName, speakingRate, pitch, text) {
-    const raw = `${languageCode}::${voiceName}::${speakingRate}::${pitch}::${text}`;
+async function cacheKey(languageCode, voiceName, speakingRate, pitch, text, salt = '') {
+    const raw = `${languageCode}::${voiceName}::${speakingRate}::${pitch}::${text}${salt ? '::' + salt : ''}`;
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
     const hex = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
     return `${languageCode}/${voiceName}/${hex}.mp3`;
@@ -289,32 +290,21 @@ export default {
         let pitch = Number(payload.pitch) || 0.0;
 
         // Forced resynthesis for specific isolated words reported as mispronounced
-        // on first listen (bug reports #215 "vicces" sounds like "viccses", #216
-        // "szoba" sounds like "szobá", #219 "kié" reported wrong with no further
-        // detail). The R2 cache below is keyed on exactly
-        // {languageCode, voiceName, speakingRate, pitch, text}, so if any of
-        // these reports is actually a one-off bad clip stuck in that cache rather
-        // than a genuine model mispronunciation, nothing short of changing one of
-        // those inputs ever gets a fresh clip. A pitch nudge this small (in
-        // semitones) is inaudible, so it only forces a new cache key and a real
-        // Google TTS call — it doesn't deliberately change how the word sounds.
-        // If a clip still has the same defect after this deploys, the cause is
-        // the model/text, not the cache, and that entry should be replaced with a
-        // real phonetic fix (the Károly/mind pattern above) instead of removed.
-        const RESYNTH_BUST_PITCH = { 'Vicces.': 0.01, 'Szoba.': 0.02, 'Kié.': 0.01 };
-        if (!payload.pitch && languageCode === 'hu-HU' && RESYNTH_BUST_PITCH[text] !== undefined) {
-            pitch = RESYNTH_BUST_PITCH[text];
-        }
+        // on first listen (bug reports #215 "vicces", #216 "szoba", #219 "kié").
+        // Salt the R2 cache key only — Chirp3-HD voices reject non-zero `pitch`
+        // with 400 INVALID_ARGUMENT, so never nudge pitch to bust the cache.
+        const RESYNTH_BUST_SALT = { 'Vicces.': 'v2', 'Szoba.': 'v2', 'Kié.': 'v2' };
+        const bustSalt = (languageCode === 'hu-HU' && RESYNTH_BUST_SALT[text]) ? RESYNTH_BUST_SALT[text] : '';
 
         const r2 = env && env.TTS_CACHE;
-        const key = r2 ? await cacheKey(languageCode, voiceName, speakingRate, pitch, text) : null;
+        const key = r2 ? await cacheKey(languageCode, voiceName, speakingRate, pitch, text, bustSalt) : null;
 
         if (r2) {
             const cached = await r2.get(key);
             if (cached) {
                 const bytes = new Uint8Array(await cached.arrayBuffer());
-                // Only serve cached audio if it contains substantive audio data (corrupted silent clips are < 1200 bytes)
-                if (bytes.length >= 1200) {
+                // Only serve cached audio if it contains substantive audio data
+                if (bytes.length >= MIN_AUDIO_BYTES) {
                     return json({
                         audioContent: bytesToBase64(bytes),
                         voiceName,
@@ -384,7 +374,7 @@ export default {
             }
 
             const rawBytes = base64ToBytes(data.audioContent);
-            if (r2 && rawBytes.length >= 1200) {
+            if (r2 && rawBytes.length >= MIN_AUDIO_BYTES) {
                 // Best-effort: a write failure shouldn't fail the response the
                 // learner is waiting on, just cost a repeat Google TTS call later.
                 try {

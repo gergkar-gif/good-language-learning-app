@@ -309,6 +309,15 @@ async function runPreloadTests() {
 
     console.log('[PASS] F3 audio hardening assertions verified.');
 
+    // Test 5: Silent-clip R2 cache guard (#243) and Chirp3-HD cache-busting without pitch
+    const minBytesMatch = workerCode.match(/const MIN_AUDIO_BYTES = (\d+);/);
+    assert.ok(minBytesMatch && Number(minBytesMatch[1]) > 1344, 'MIN_AUDIO_BYTES must reject 1344-byte silent Chirp3-HD clips');
+    assert.ok(!workerCode.includes('RESYNTH_BUST_PITCH'), 'Chirp3-HD rejects non-zero pitch; use cache-key salt instead');
+    assert.ok(workerCode.includes('RESYNTH_BUST_SALT'), 'Cache busting should salt R2 cacheKey');
+    const ttsSource = fs.readFileSync(path.join(__dirname, '../../engine/tts.js'), 'utf8');
+    assert.ok(ttsSource.includes('idbDelete(key)'), 'Inaudible cached clips must be purged from IndexedDB');
+    console.log('[PASS] Silent-clip guard and pitch-free cache busting verified.');
+
     console.log('\n==========================================================');
     console.log('ALL TTS PRELOAD, CACHE & VOICE TIER TESTS PASSED');
     console.log('==========================================================');

@@ -226,6 +226,15 @@ const ParlourTTS = (function () {
         }
     }
 
+    async function idbDelete(key) {
+        const db = await getDb();
+        if (!db) return;
+        try {
+            const tx = db.transaction('audio', 'readwrite');
+            tx.objectStore('audio').delete(key);
+        } catch {}
+    }
+
     function sessionKey(text, language, voiceName, character, gender, type) {
         // 'v4' = Hungarian short-word abbreviation fix + Enceladus untyped default fallback
         return `v4::${language}::${voiceName || ''}::${character || ''}::${gender || ''}::${type || ''}::${text}`;
@@ -476,6 +485,7 @@ const ParlourTTS = (function () {
         if (pcmBuffer && !isBufferAudible(pcmBuffer)) {
             delete bufferCache[key];
             delete cache[key];
+            idbDelete(key);
             cached = null;
         }
 
