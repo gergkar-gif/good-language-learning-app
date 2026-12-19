@@ -262,6 +262,7 @@ async function testLessonsContracts() {
             content: p => `content/es-latam/${p}`,
             key: k => `es-latam:${k}`
         },
+        Art: { icon: () => '' },
         UI: {
             html: (id, h) => { if (id === 'build-target') buildTargetHtml = h; },
             toast: () => {}
@@ -272,10 +273,15 @@ async function testLessonsContracts() {
             muted: () => true
         },
         ParlourTTS: {
+            _cantListen: false,
             stop: () => { ttsStopCalls++; },
             speak: () => {},
+            available: () => true,
             button: () => '',
-            preload: () => {}
+            preload: () => {},
+            setCantListenNow() { this._cantListen = true; ttsStopCalls++; },
+            isCantListenNow() { return this._cantListen; },
+            resumeListening() { this._cantListen = false; }
         },
         Speech: {},
         SpeechInput: {
@@ -372,6 +378,44 @@ async function testLessonsContracts() {
     assert.strictEqual(statsAfterSkip.correctFirstTry, 0, 'Skipping speaking must NOT increment correctFirstTry');
     assert.strictEqual(soundCorrectCalls, 0, 'Skipping speaking must NOT play Sound.correct()');
     console.log('[PASS] lessonSkipSpeaking advances cleanly without inflating accuracy or chiming');
+
+    // 3e2. lessonSkipListening snoozes listening-choice & dictation without inflating accuracy or chiming
+    soundCorrectCalls = 0;
+    ttsStopCalls = 0;
+    sandbox.ParlourTTS._cantListen = false;
+    vm.runInContext(`
+        currentLesson = {
+            id: 'lesson.a1.01.01',
+            steps: [
+                { type: 'listening-choice', sentence: 'Hola', options: ['Hi', 'Bye'], correct: 0 },
+                { type: 'dictation', sentence: 'Buenos días', english: 'Good morning' },
+                { type: 'goal', items: [] }
+            ]
+        };
+        currentStepIndex = 0;
+        originalStepCount = 3;
+        missedSteps = [{ type: 'dictation', sentence: 'Adiós' }, { type: 'fill-blank', sentence: '___' }];
+        lessonStats = { total: 0, correctFirstTry: 0 };
+        gradedStepIndices = new Set();
+        stepState = { gated: true, solved: false, sourceStep: currentLesson.steps[0] };
+    `, sandbox);
+    const lcHtml = vm.runInContext('stepRenderers["listening-choice"](currentLesson.steps[0])', sandbox);
+    const dictHtml = vm.runInContext('stepRenderers.dictation(currentLesson.steps[1])', sandbox);
+    assert(lcHtml.includes('lessonSkipListening()'), 'listening-choice must render Can\'t listen right now button');
+    assert(dictHtml.includes('lessonSkipListening()'), 'dictation must render Can\'t listen right now button');
+    sandbox.lessonSkipListening();
+    const statsAfterListenSkip = vm.runInContext('lessonStats', sandbox);
+    const idxAfterListenSkip = vm.runInContext('currentStepIndex', sandbox);
+    const missedAfterListenSkip = vm.runInContext('missedSteps', sandbox);
+    assert.strictEqual(statsAfterListenSkip.correctFirstTry, 0, 'Skipping listening must NOT increment correctFirstTry');
+    assert.strictEqual(soundCorrectCalls, 0, 'Skipping listening must NOT play Sound.correct()');
+    assert(ttsStopCalls >= 1, 'Skipping listening must stop ParlourTTS');
+    assert.strictEqual(sandbox.ParlourTTS.isCantListenNow(), true, 'Skipping listening must activate listening snooze');
+    assert.strictEqual(idxAfterListenSkip, 2, 'Skipping listening must step past upcoming dictation step to goal');
+    assert.strictEqual(missedAfterListenSkip.length, 1, 'Skipping listening must drop missed audio steps but keep non-audio steps');
+    assert.strictEqual(missedAfterListenSkip[0].type, 'fill-blank');
+    sandbox.ParlourTTS.resumeListening();
+    console.log('[PASS] lessonSkipListening snoozes listening-choice/dictation cleanly');
 
     // 3f. lessonPlayUserAudio stops ParlourTTS
     ttsStopCalls = 0;

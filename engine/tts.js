@@ -26,6 +26,7 @@ const ParlourTTS = (function () {
 
     const MAX_MEM_CACHE = 60;
     const MAX_IDB_ENTRIES = 500;
+    const CANT_LISTEN_KEY = 'parlour_cant_listen_until';
     const cache = {}; // sessionKey -> HTMLAudioElement | { __buffer: AudioBuffer, __b64: string }, memory cache
     const bufferCache = {}; // sessionKey -> AudioBuffer (pre-decoded PCM for 0ms mobile playback)
     const memOrder = []; // FIFO eviction order to bound mobile RAM
@@ -633,7 +634,34 @@ const ParlourTTS = (function () {
         });
     }
 
-    return { speak, stop, setRate, available, button, preload };
+    function isCantListenNow() {
+        try {
+            const until = parseInt(localStorage.getItem(CANT_LISTEN_KEY) || '0', 10);
+            return Date.now() <= until;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function setCantListenNow(durationMinutes = 10) {
+        try {
+            const until = Date.now() + (durationMinutes * 60 * 1000);
+            localStorage.setItem(CANT_LISTEN_KEY, String(until));
+        } catch (e) {}
+        stop();
+    }
+
+    function resetCantListenNow() {
+        try {
+            localStorage.removeItem(CANT_LISTEN_KEY);
+        } catch (e) {}
+    }
+
+    return {
+        speak, stop, setRate, available, button, preload,
+        isCantListenNow, setCantListenNow, resetCantListenNow,
+        resumeListening: resetCantListenNow
+    };
 })();
 
 if (typeof module !== 'undefined' && module.exports) {

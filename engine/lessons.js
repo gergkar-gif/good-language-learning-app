@@ -1013,8 +1013,12 @@ function setExerciseVoiceMuted(value) {
     if (value && typeof ParlourTTS !== 'undefined') ParlourTTS.stop();
 }
 
+function listeningSnoozed() {
+    return typeof ParlourTTS !== 'undefined' && typeof ParlourTTS.isCantListenNow === 'function' && ParlourTTS.isCantListenNow();
+}
+
 function speakExercise(text, options) {
-    if (!text || exerciseVoiceMuted() || typeof ParlourTTS === 'undefined') return;
+    if (!text || exerciseVoiceMuted() || listeningSnoozed() || typeof ParlourTTS === 'undefined') return;
     const opts = options || {};
     ParlourTTS.speak(Object.assign({ text, type: 'vocabulary' }, opts));
 }
@@ -1591,8 +1595,15 @@ const stepRenderers = {
         stepState.origIndices = pick.origIndices;
         stepState.audio = step.sentence;
         stepState.checkFn = 'lessonCheckChoice';
+        const isSnoozed = listeningSnoozed();
         return `
             <p class="lsn-question">Listen and choose what it means.</p>
+            ${isSnoozed ? `
+                <div class="sp-snoozed-banner" style="background:var(--surface); border:1px dashed var(--border); padding:10px 14px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                    <span style="font-size:0.88rem; color:var(--text-muted, #687787);">Listening exercises are currently snoozed.</span>
+                    <button type="button" class="btn-secondary" onclick="lessonResumeListening()" style="padding:4px 10px; font-size:0.82rem;">Turn on</button>
+                </div>
+            ` : ''}
             <div class="lsn-listen">
                 <button type="button" class="lsn-play" onclick="lessonPlayAudio(1.0)" aria-label="Play audio">${Art.icon('listening')} Play</button>
                 <button type="button" class="lsn-play lsn-play-slow" onclick="lessonPlayAudio(0.75)" aria-label="Play slow speed">${Art.icon('listening')} Slow</button>
@@ -1605,6 +1616,9 @@ const stepRenderers = {
                 `).join('')}
             </div>
             ${feedbackHtml()}
+            <div style="text-align: center; margin-top: 12px;">
+                <button type="button" class="sp-cant-speak-btn" onclick="lessonSkipListening()">Can't listen right now</button>
+            </div>
         `;
     },
 
@@ -1620,8 +1634,15 @@ const stepRenderers = {
         stepState.checkFn = 'lessonCheckBlank';
         stepState.hintLevel = 0;
         stepState.usedHint = false;
+        const isSnoozed = listeningSnoozed();
         return `
             <p class="lsn-question">Listen and type or speak what you hear.</p>
+            ${isSnoozed ? `
+                <div class="sp-snoozed-banner" style="background:var(--surface); border:1px dashed var(--border); padding:10px 14px; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                    <span style="font-size:0.88rem; color:var(--text-muted, #687787);">Listening exercises are currently snoozed.</span>
+                    <button type="button" class="btn-secondary" onclick="lessonResumeListening()" style="padding:4px 10px; font-size:0.82rem;">Turn on</button>
+                </div>
+            ` : ''}
             <div class="lsn-listen">
                 <button type="button" class="lsn-play" onclick="lessonPlayAudio(1.0)" aria-label="Play audio">${Art.icon('listening')} Play</button>
                 <button type="button" class="lsn-play lsn-play-slow" onclick="lessonPlayAudio(0.75)" aria-label="Play slow speed">${Art.icon('listening')} Slow</button>
@@ -1640,6 +1661,9 @@ const stepRenderers = {
             </div>
             <div id="lsn-hint-area" class="lsn-hint-area" style="display:none;"></div>
             ${feedbackHtml()}
+            <div style="text-align: center; margin-top: 12px;">
+                <button type="button" class="sp-cant-speak-btn" onclick="lessonSkipListening()">Can't listen right now</button>
+            </div>
         `;
     },
 
@@ -2273,7 +2297,7 @@ function renderStep() {
     updateFooterButton();
 
     // Fetch the answer's audio now, so it plays the moment the step settles.
-    if (stepState.spoken && !exerciseVoiceMuted() && typeof ParlourTTS !== 'undefined') {
+    if (stepState.spoken && !exerciseVoiceMuted() && !listeningSnoozed() && typeof ParlourTTS !== 'undefined') {
         ParlourTTS.preload({
             text: stepState.spoken,
             type: stepState.choiceIsDialogue ? 'dialogue' : undefined,
@@ -2398,15 +2422,16 @@ function nextLessonStep() {
 
     currentStepIndex++;
 
-    // "Can't speak right now" snoozes speaking/challenge exercises — honor it
-    // by stepping past every mic-required step ahead, not just the one the
-    // learner tapped away from.
+    // "Can't speak / listen right now" snooze mic/audio exercises — honor them
+    // by stepping past every matching step ahead, not just the one tapped away from.
     const cantSpeak = typeof SpeechInput !== 'undefined' && SpeechInput.isCantSpeakNow();
-    if (cantSpeak) {
-        while (currentStepIndex < currentLesson.steps.length && _stepRequiresMic(currentLesson.steps[currentStepIndex])) {
+    const cantListen = listeningSnoozed();
+    if (cantSpeak || cantListen) {
+        const shouldSkip = s => (cantSpeak && _stepRequiresMic(s)) || (cantListen && _stepRequiresAudio(s));
+        while (currentStepIndex < currentLesson.steps.length && shouldSkip(currentLesson.steps[currentStepIndex])) {
             currentStepIndex++;
         }
-        missedSteps = missedSteps.filter(s => !_stepRequiresMic(s));
+        missedSteps = missedSteps.filter(s => !shouldSkip(s));
     }
 
     // "I can do this" / checklist should ALWAYS be the last screen before results.
@@ -2434,6 +2459,10 @@ function nextLessonStep() {
 
 function _stepRequiresMic(step) {
     return !!step && (step.type === 'speaking' || step.type === 'challenge');
+}
+
+function _stepRequiresAudio(step) {
+    return !!step && (step.type === 'listening-choice' || step.type === 'dictation');
 }
 
 // Re-renders the previous step from scratch, same as arriving at it fresh —
@@ -4218,6 +4247,31 @@ function lessonSkipSpeaking() {
         UI.toast('Understood — speaking exercises disabled for 10 minutes', 'info');
     }
     setFeedback(true, 'Speaking snoozed for 10 minutes.');
+    // Mark solved directly without solveStep() so skipping doesn't play the
+    // correct chime or inflate lessonStats.correctFirstTry.
+    stepState.solved = true;
+    nextLessonStep();
+}
+
+function lessonResumeListening() {
+    if (typeof ParlourTTS !== 'undefined' && typeof ParlourTTS.resumeListening === 'function') {
+        ParlourTTS.resumeListening();
+    }
+    renderStep(currentStepIndex);
+}
+
+function lessonSkipListening() {
+    if (stepState.solved) return;
+    if (typeof ParlourTTS !== 'undefined') {
+        if (typeof ParlourTTS.setCantListenNow === 'function') ParlourTTS.setCantListenNow(10);
+        else if (typeof ParlourTTS.stop === 'function') ParlourTTS.stop();
+    }
+    if (typeof showToast === 'function') {
+        showToast('Understood — listening exercises disabled for 10 minutes', 'info');
+    } else if (typeof UI !== 'undefined' && UI.toast) {
+        UI.toast('Understood — listening exercises disabled for 10 minutes', 'info');
+    }
+    setFeedback(true, 'Listening snoozed for 10 minutes.');
     // Mark solved directly without solveStep() so skipping doesn't play the
     // correct chime or inflate lessonStats.correctFirstTry.
     stepState.solved = true;
