@@ -8,6 +8,12 @@ from `ai-rejected.json` and run the pull again, or add the entry by hand to `add
 
 Newest entries first.
 
+## 2026-12-20
+
+- **hu:** 2 approved, 0 rejected (8 cached answers, 2 not yet in the dictionary): *munkál* → *munkál*, verb, "to work"; *rétegzettsége* → *rétegzettség*, noun, "stratification, layeredness".
+- **es:** 0 approved, 0 rejected (2 cached answers, both already in the dictionary).
+- Coverage audit, words not in the dictionary: es-latam 477 (404 look like names), es-es 200 (176), hu 836 (330).
+
 ## 2026-11-19
 
 - **hu:** 1 approved, 0 rejected (6 cached answers, 1 not yet in the dictionary): *ágynyugalmat* → *ágynyugalom*, noun, "bed rest".
