@@ -1157,7 +1157,9 @@ const SpeakingDriller = (function () {
 
         if (typeof SpeechInput !== 'undefined') {
             const recGen = ++_recGen;
-            const langCode = (typeof Lang !== 'undefined') ? Lang.code() : 'es';
+            const langCode = (typeof Lang !== 'undefined' && typeof Lang.sttLocale === 'function')
+                ? Lang.sttLocale()
+                : ((typeof Lang !== 'undefined') ? Lang.code() : 'es');
             SpeechInput.startListening({
                 preferRecording: true,
                 manualStop: true,
@@ -2576,7 +2578,9 @@ const SpeakingDriller = (function () {
         _scenarioPhase = SCENARIO_PHASE.RECORDING;
         _renderActiveTab();
 
-        const langCode = (typeof Lang !== 'undefined') ? Lang.code() : 'es';
+        const langCode = (typeof Lang !== 'undefined' && typeof Lang.sttLocale === 'function')
+            ? Lang.sttLocale()
+            : ((typeof Lang !== 'undefined') ? Lang.code() : 'es');
 
         if (typeof SpeechInput !== 'undefined') {
             const recGen = ++_recGen;

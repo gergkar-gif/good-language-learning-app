@@ -271,7 +271,9 @@ const SpeakingRunner = (function () {
         const gen = _renderGen;
         SpeechInput.startListening({
             target: _target(_exercise),
-            lang: (typeof Lang !== 'undefined' && Lang.code) ? Lang.code() : undefined,
+            lang: (typeof Lang !== 'undefined' && typeof Lang.sttLocale === 'function')
+                ? Lang.sttLocale()
+                : ((typeof Lang !== 'undefined' && Lang.code) ? Lang.code() : undefined),
             preferRecording: true,
             onInterim: interim => {
                 if (gen !== _renderGen || !_container) return;

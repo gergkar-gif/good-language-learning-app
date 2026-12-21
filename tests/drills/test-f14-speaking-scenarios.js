@@ -198,6 +198,9 @@ function ok(cond, msg) {
     ok(/let _renderGen = 0/.test(runnerSrc), 'SpeakingRunner tracks _renderGen');
     ok(/isSnoozed:\s*true/.test(runnerSrc) && /_resolve\(false\)/.test(runnerSrc), 'SpeakingRunner snooze does not resolve true');
     ok(/lang="\$\{langAttr\}"/.test(runnerSrc), 'SpeakingRunner sets target lang attributes');
+    ok(/Lang\.sttLocale\(\)/.test(runnerSrc), 'SpeakingRunner passes Lang.sttLocale() to SpeechInput');
+    ok((speakingSrc.match(/Lang\.sttLocale\(\)/g) || []).length >= 2, 'SpeakingDriller passes Lang.sttLocale() to SpeechInput in production and scenarios');
+    ok(!/====/.test(read('content/hu/speaking-prompts.json')), 'HU speaking-prompts.json has no stray ==== separators');
 
     ok(/querySelectorAll\('\[data-action="scenarios-list"\]'\)/.test(speakingSrc), 'Debrief binds ALL scenarios-list buttons');
     ok(/data-action="type-turn-reply"/.test(speakingSrc), 'Scenario conversation includes Type Your Reply fallback');
