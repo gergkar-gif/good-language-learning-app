@@ -7,6 +7,10 @@ queue numbering and wording (not renumbered or edited) so old references
 and commit messages that cite an item number still resolve. Nothing here
 needs re-reading before starting new work; it's reference only.
 
+## Completed work (2026-12-22)
+
+- **168 (part): Spanish C1 surgical polish (`es-es` & `es-latam`) — Done 2026-12-22.** Added 2 missing PCIC C1 grammar skills to `skills/es.json` and `skills/frozen-es.json` (`regimen-preposicional-c1`, taught in `c1-10-01-a-gr`; `verbos-discurso-referido-c1`, taught in `c1-05-04-a-gr`), regenerated skill registries (`scripts/build_skill_registry.py`), authored grammar notes and 4 new exercises each (`.ex09`–`.ex12`, 8 exercises per skill per course) across `c1-05-04` (`opinion-editorial`), `c1-10-01` (`work-labour`), `c1-24-03` (`negotiation-mediation`), and `c1-26-01` (`education-university`) in both `es-es` and `es-latam`, raised `content/{es-es,es-latam}/tests/c1-test.json` writing target from 150–200 to 220–250 words (`minWords: 220`), re-locked tags (`scripts/lock_tags.py --update`), re-froze all 8 units (`scripts/freeze_unit.py`), rebuilt manifests (`build-manifest.py`), and verified with `validate-content.py --changed`, `check-content.py --changed`, and `node tests/test-leveltest-production.js`.
+
 ## Completed work (2026-12-14)
 
 - **166. Fix Spanish A1-01 sound-table bare-letter TTS before final release (GitHub issue #241) — Done 2026-12-14.** Applied option (b) in `engine/lessons.js` (`stepRenderers.table`): when `step.bothAudible` is set and a `col0` cell has no `audioMap` recording and is a bare 1–2 letter string (`/^\p{L}{1,2}$/u`), `col0`'s TTS button is suppressed while `col1` example words (`casa`, `hola`, etc.) keep TTS. Preserves Hungarian `audioMap`/`audioOnly` phoneme tables, multi-word `bothAudible` conjugation tables, and regular tables. Bumped `CACHE_VERSION` in `sw.js` (`v2026-12-14-sound-table-audio`) and verified with `node tests/test-table-audio.js`.
