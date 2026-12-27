@@ -4,32 +4,30 @@
     {
       "id": "c1-02-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does *mélyreható* mean?",
+      "question": "In which sentence does the post-nominal explanation match the case of the noun it clarifies?",
       "options": [
-        "thorough, going to the root of things",
-        "superficial and done in a hurry",
-        "purely theoretical and useless in practice"
+        "Sokat tanultunk a jelentésből, ez az adatokkal alátámasztott elemzés.",
+        "Sokat tanultunk a jelentésből, ebből az adatokkal alátámasztott elemzésből.",
+        "Sokat tanultunk a jelentésből, ezt az adatokkal alátámasztott elemzést."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-syntactic-compression-vocab"
+        "participial-clauses"
       ]
     },
     {
       "id": "c1-02-04-controlled-2",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "controlled",
-      "sentence": "A reformok következtében egy mindeddig példa _____ átalakulás ment végbe.",
-      "hint": "unprecedented (adjective)",
-      "english": "As a consequence of the reforms, an unprecedented transformation took place.",
+      "sentence": "A kutatók egy mindeddig példa _____ együttműködés keretében vizsgálták a kérdést.",
+      "hint": "unprecedented: példa _____",
+      "answer": "nélküli",
+      "english": "The researchers examined the issue within the framework of a hitherto unprecedented cooperation.",
       "teaches": [
-        "participial-clauses"
-      ],
-      "answers": [
-        "nélküli"
+        "c1-syntactic-compression-vocab"
       ]
     },
     {
@@ -39,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "mélyreható",
-          "profound"
+          "példa nélküli",
+          "unprecedented"
         ],
         [
           "kikezdhetetlen",
-          "unassailable"
+          "unassailable, watertight"
         ],
         [
           "sokrétű",
           "multifaceted"
         ],
         [
-          "halmozott",
-          "stacked"
+          "alátámasztott",
+          "substantiated, backed by evidence"
+        ],
+        [
+          "letisztult",
+          "refined, clean and clear"
         ]
       ],
       "teaches": [
@@ -64,15 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A kutatás során egy rendkívül _____ modellt alkottak, amely több szempontot is figyelembe vesz.",
-      "hint": "multifaceted",
-      "english": "During the research they created an exceptionally multifaceted model that takes several aspects into account.",
+      "sentence": "Hivatkoztak a megállapodásra, _____ a mindkét fél számára előnyös döntésre.",
+      "hint": "ez + -ra/-re to match megállapodásra",
+      "answer": "erre",
+      "english": "They referred to the agreement, this decision advantageous to both parties.",
       "teaches": [
         "participial-clauses"
-      ],
-      "answers": [
-        "sokrétű",
-        "összetett"
       ]
     },
     {
@@ -84,8 +83,8 @@
         "A",
         "bizottság",
         "egy",
-        "minden",
-        "szempontból",
+        "tényekkel",
+        "alátámasztott,",
         "kikezdhetetlen",
         "jelentést",
         "fogadott",
@@ -95,52 +94,63 @@
         "A",
         "bizottság",
         "egy",
-        "minden",
-        "szempontból",
+        "tényekkel",
+        "alátámasztott,",
         "kikezdhetetlen",
         "jelentést",
         "fogadott",
         "el."
       ],
-      "english": "The committee adopted a report that is unassailable from all points of view.",
+      "english": "The committee adopted an evidence-backed, unassailable report.",
       "teaches": [
         "participial-clauses"
       ]
     },
     {
-      "id": "c1-02-04-dialogue-6",
+      "id": "c1-02-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A sokrétű elemzést látván felesleges volt kételkednünk az eredményekben.",
+      "english": "Seeing the multifaceted analysis, it was pointless for us to doubt the results.",
+      "teaches": [
+        "non-finite-stylistics-c1"
+      ]
+    },
+    {
+      "id": "c1-02-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Tudós",
-          "text": "Hogyan jellemezné a felfedezés jelentőségét?"
+          "speaker": "Bíráló",
+          "text": "Mi győzte meg a zsűrit a pályamunka értékéről?"
         },
         {
-          "speaker": "Recenzens",
-          "text": "Ez egy rendkívüli, _____ felfedezés."
+          "speaker": "Elnök",
+          "text": "A _____ fogalmazásmód és a minden ponton alátámasztott érvelés."
         }
       ],
       "options": [
-        "mélyreható",
-        "hibás",
-        "felületes"
+        "terjengős és megalapozatlan",
+        "letisztult és kikezdhetetlen",
+        "hivataloskodó és elkapkodott"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participial-clauses"
+        "c1-syntactic-compression-vocab"
       ]
     },
     {
-      "id": "c1-02-04-production-7",
+      "id": "c1-02-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence stacking three modifiers before the noun 'kutatás'.",
-          "answer": "Egy mélyreható, sokrétű és híres kutatás eredményeit ma mutatták be."
+          "prompt": "Write a sentence about 'a tanulmányról' followed by a case-matched explanation ('erről a...').",
+          "answer": "Sokat beszéltünk a tanulmányról, erről a sokrétű és letisztult munkáról."
         }
       ],
       "teaches": [
@@ -148,19 +158,19 @@
       ]
     },
     {
-      "id": "c1-02-04-check-8",
+      "id": "c1-02-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "In which sentence does the apposition agree in case with the noun it explains?",
+      "question": "Which sentence uses *-ván/-vén* and case-matched apposition accurately?",
       "options": [
-        "Beszéltünk az új elméletről, erről a sokak által vitatott tézisről.",
-        "Beszéltünk az új elméletről, ez a sokak által vitatott tézis.",
-        "Beszéltünk az új elméletről, erről a sokak által vitatott tézist."
+        "Az érveket ismervén kiálltunk a terv mellett, emellett a példa nélküli vállalkozás mellett.",
+        "Az érveket ismervén kiálltunk a terv mellett, ez a példa nélküli vállalkozás.",
+        "Az érveket ismerniük kiálltunk a terv mellett, erről a példa nélküli vállalkozásról."
       ],
       "correct": 0,
       "teaches": [
-        "participial-clauses"
+        "non-finite-stylistics-c1"
       ]
     }
   ]

@@ -105,28 +105,34 @@
     },
     {
       "id": "b2-30-01-controlled-4",
-      "type": "fill-blank",
-      "category": "vocabulary",
+      "type": "multiple-choice",
+      "category": "grammar",
       "stage": "controlled",
-      "sentence": "A képviselő-testület több tagja ____ a szavazástól a személyi kérdésben.",
-      "hint": "abstained",
-      "answer": "tartózkodott",
-      "english": "Several members of the municipal council abstained from voting on the personnel question.",
+      "question": "Which sentence frames an administrative proposal using a B2 diplomatic softening structure?",
+      "options": [
+        "A méltányosság érdekében indokolt volna eltekinteni az eljárási díj kiszabásától.",
+        "A hivatal vezetője felszólította az ügyfelet az eljárási díj gyors befizetésére.",
+        "Amint lejárt a fizetési határidő, az ügyfél azonnal benyújtotta a jogorvoslatot."
+      ],
+      "correct": 0,
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
-      ]
+        "diplomatic-softening"
+      ],
+      "distractor_skills": {
+        "2": "miutan-mielott"
+      }
     },
     {
       "id": "b2-30-01-practice-1",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "A hivatal nem járult ____ a kérelem elfogadásához.",
-      "hint": "did not consent",
-      "answer": "hozzá",
-      "english": "The office did not consent to the acceptance of the request.",
+      "sentence": "A testület több tagja is _____ a szavazástól az összeférhetetlenségi vita miatt.",
+      "hint": "abstained, figurative reflexive verb in past 3sg",
+      "answer": "tartózkodott",
+      "english": "Several members of the body abstained from the vote because of the conflict-of-interest dispute.",
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
+        "b2-figurative-preverbs"
       ]
     },
     {
@@ -155,15 +161,32 @@
     },
     {
       "id": "b2-30-01-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
+      "type": "sentence-builder",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "Az állampolgár határozottan ____ a törvényes eljárás betartásához.",
-      "hint": "insists",
-      "answer": "ragaszkodik",
-      "english": "The citizen firmly insists on the observance of lawful procedure.",
+      "tiles": [
+        "ha",
+        "is",
+        "válasz,",
+        "jogainkhoz.",
+        "Még",
+        "késik",
+        "a",
+        "ragaszkodunk"
+      ],
+      "solution": [
+        "Még",
+        "ha",
+        "késik",
+        "is",
+        "a",
+        "válasz,",
+        "ragaszkodunk",
+        "jogainkhoz."
+      ],
+      "english": "Even if the reply is delayed, we insist on our rights.",
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
+        "even-if-ha-is"
       ]
     },
     {
@@ -298,17 +321,37 @@
     {
       "id": "b2-30-01-check-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "Which verb requires the ablative case (-tól/-től) to express waiving a requirement?",
+      "question": "Which sentence reports an administrative consent decision using natural agent-backgrounding?",
       "options": [
-        "eltekint",
-        "ragaszkodik",
-        "hozzájárul"
+        "A szakmai egyeztetés közben az ügyvéd átíratta a jogorvoslati kérelmet.",
+        "A szakmai egyeztetés után végül hozzájárultak a nyilvános iratok kiadásához.",
+        "A szakmai egyeztetés előtt a titkár sokáig lapozgatta a régi jegyzőkönyvet."
+      ],
+      "correct": 1,
+      "teaches": [
+        "agentless-constructions"
+      ],
+      "distractor_skills": {
+        "0": "causative-verbal-derivations",
+        "2": "b2-frequentative-verbs"
+      }
+    },
+    {
+      "id": "b2-30-01-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A vitás eljárásban indokolt volna eltekinteni a késedelmi bírság kiszabásától.",
+      "options": [
+        "In the disputed procedure, it would be justified to waive the imposition of a late fine.",
+        "During the court appeal, the authority insisted on collecting the administrative fee.",
+        "After the formal review, the board abstained from voting on the procedural amendment."
       ],
       "correct": 0,
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
+        "diplomatic-softening"
       ]
     }
   ]

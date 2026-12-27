@@ -69,19 +69,16 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Which question asks whether it is allowed to treat a patient by gene modification?",
+      "question": "Which sentence expresses a diplomatically softened bioethical recommendation?",
       "options": [
-        "Szabad-e génmódosítással gyógyítani egy beteget?",
-        "Kell-e génmódosítással gyógyítani egy beteget?",
-        "Tilos-e génmódosítással gyógyítani egy beteget?"
+        "Indokolt van szigorú bioetikai keretekhez kötni a klinikai génmódosítást.",
+        "Indokolt volna szigorú bioetikai keretekhez kötni a klinikai génmódosítást.",
+        "Indokolt volt szigorú bioetikai keretekhez kötni a múlt évi vizsgálatot."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "szabad-infinitive"
-      ],
-      "distractor_skills": {
-        "1": "kell-infinitive"
-      }
+        "diplomatic-softening"
+      ]
     },
     {
       "id": "b2-35-04-controlled-3",
@@ -199,6 +196,17 @@
       ]
     },
     {
+      "id": "b2-35-04-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A bioetika szempontjából indokolt volna alaposan mérlegelni minden genetikai beavatkozás kockázatát.",
+      "english": "From the standpoint of bioethics, it would be justified to weigh carefully the risk of any genetic intervention.",
+      "teaches": [
+        "diplomatic-softening"
+      ]
+    },
+    {
       "id": "b2-35-04-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
@@ -206,25 +214,22 @@
       "prompt": [
         {
           "speaker": "Biológus",
-          "text": "Szabad-e génmódosítással gyógyítani a betegségeket?"
+          "text": "Mi a fő kifogása a bizottságnak az új géntechnológiai tervvel szemben?"
         },
         {
           "speaker": "Bioetikus",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "Szabad lenne, de szigorú szabályokra van szükség.",
-        "Szabad lenne, de szigorú szabályok van szükség.",
-        "Szabad lenne, de szigorú szabályokkal van szükség."
+        "A tervezet úgy kezeli a génmódosítást, mintha a beavatkozásnak nem lennének kockázatai.",
+        "A tervezet úgy kezeli a génmódosítást, mintha a beavatkozásnak nincsenek kockázatai.",
+        "A tervezet úgy kezeli a génmódosítást, mert a beavatkozásnak nem lennének kockázatai."
       ],
       "correct": 0,
       "teaches": [
-        "verb-government-ra-re"
-      ],
-      "distractor_skills": {
-        "2": "val-vel"
-      }
+        "mintha"
+      ]
     },
     {
       "id": "b2-35-04-dialogue-2",
@@ -234,25 +239,22 @@
       "prompt": [
         {
           "speaker": "Környezetvédő",
-          "text": "Mit mutat meg az ökológiai lábnyom?"
+          "text": "Miért sürgetik a kutatók az ipari kibocsátás azonnali mérséklését?"
         },
         {
           "speaker": "Ökológus",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "Azt mutatja meg, hogy mennyit használunk a természetből.",
-        "Azt mutatja meg, hogy mennyit használunk a természetnek.",
-        "Azt mutatja meg, hogy mennyit használunk a természetre."
+        "Az ökológiai lábnyom annyira megnőtt, mert a fenntarthatóság komoly veszélybe került.",
+        "Az ökológiai lábnyom annyira megnőtt, hogy a fenntarthatóság komoly veszélybe került.",
+        "Az ökológiai lábnyom annyira megnőtt, mintha a fenntarthatóság veszélybe került."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "elative-bol-bel"
-      ],
-      "distractor_skills": {
-        "2": "ra-re"
-      }
+        "annyira-hogy"
+      ]
     },
     {
       "id": "b2-35-04-writing-1",

@@ -4,33 +4,37 @@
     {
       "id": "b2-16-04-intro-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What is an \"érvelési hiba\" in debate analysis?",
+      "question": "Which sentence correctly uses a cataphoric clause to insist on written salary terms after probation?",
       "options": [
-        "a flaw in how an argument is built",
-        "a grammatical typo corrected by the proofreader",
-        "a pause made by an orator for dramatic effect"
+        "Károly ragaszkodik arra, hogy a bérigény szerepelt a végleges ajánlatban.",
+        "Károly ragaszkodik ahhoz, hogy a bérigény szerepeljen a végleges ajánlatban.",
+        "Károly ragaszkodik abban, hogy a bérigény szerepelne a végleges ajánlatban."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
-      ]
+        "b2-cataphoric-clauses"
+      ],
+      "distractor_skills": {
+        "0": "definite-past",
+        "2": "nek-conditional"
+      }
     },
     {
       "id": "b2-16-04-intro-2",
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Which adjective describes claims designed to deceive or give a false impression?",
+      "question": "What happens during the first three months of employment known in Hungary as 'próbaidő'?",
       "options": [
-        "félrevezető",
-        "kétségtelen",
-        "hasznos"
+        "Both employer and employee test the working relationship under a probationary period.",
+        "The employee leaves the company permanently on paid sabbatical leave abroad.",
+        "The line manager transfers all payroll duties to an external recruitment agency."
       ],
       "correct": 0,
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "b2-workplace-career-interviews-vocab"
       ]
     },
     {
@@ -40,72 +44,41 @@
       "stage": "controlled",
       "pairs": [
         [
-          "érvelési hiba",
-          "rhetorical fallacy"
+          "próbaidő",
+          "probationary period"
         ],
         [
-          "ellentmondás",
-          "contradiction"
+          "bérigény",
+          "salary expectation"
         ],
         [
-          "álokoskodás",
-          "sophistry / specious reasoning"
+          "béralku",
+          "salary negotiation"
         ],
         [
-          "leleplez",
-          "to unmask / expose"
+          "betanít",
+          "to train up, to onboard"
+        ],
+        [
+          "felettes",
+          "line manager, superior"
         ]
       ],
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "b2-workplace-career-interviews-vocab"
       ]
     },
     {
       "id": "b2-16-04-controlled-2",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Choose the conjunction that best exposes the hypocrisy: \"Azt mondják, hogy jó a helyzet, ____ nagyon rossz.\"",
-      "options": [
-        "holott",
-        "ezért",
-        "mert"
-      ],
-      "correct": 0,
-      "teaches": [
-        "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "b2-16-04-controlled-3",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Choose the connector: \"A terv jónak látszik, ____ sok pénzbe kerül.\"",
-      "options": [
-        "csakhogy",
-        "mert",
-        "ezért"
-      ],
-      "correct": 0,
-      "teaches": [
-        "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "b2-16-04-controlled-4",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A kormány azt mondja, hogy nincs pénz, ____ sokat költ.",
-      "hint": "whereas in fact",
-      "english": "The government says there is no money, whereas in fact it spends a lot.",
+      "sentence": "A közvetlen felettes egy tapasztalt mentorral _____ az új munkatársat a próbaidő alatt.",
+      "hint": "betanít, causative 3sg definite present",
+      "answer": "betaníttatja",
+      "english": "The direct line manager has the new colleague trained up by an experienced mentor during the probationary period.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "holott",
-        "pedig"
+        "causative-verbal-derivations"
       ]
     },
     {
@@ -113,88 +86,72 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Jó ötlet, ____ nincs rá idő.",
-      "hint": "however / the catch being that",
-      "english": "It is a good idea, only there is no time for it.",
+      "sentence": "A béralku során gyorsabban haladtunk a vártnál, _____ az előző körben még távoliak voltak az álláspontok.",
+      "hint": "conjunction exposing contrast with prior reality, whereas in fact",
+      "answer": "holott",
+      "english": "During the salary negotiation we progressed faster than expected, whereas in fact in the previous round the positions had still been far apart.",
       "teaches": [
         "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "csakhogy",
-        "de",
-        "viszont",
-        "azonban"
       ]
     },
     {
       "id": "b2-16-04-practice-2",
-      "type": "sentence-builder",
-      "category": "grammar",
+      "type": "fill-blank",
+      "category": "vocabulary",
       "stage": "practice",
-      "tiles": [
-        "A",
-        "szakértő",
-        "cikkében",
-        "leleplezte",
-        "a",
-        "terv",
-        "belső",
-        "ellentmondásait",
-        "."
-      ],
-      "solution": [
-        "A",
-        "szakértő",
-        "cikkében",
-        "leleplezte",
-        "a",
-        "terv",
-        "belső",
-        "ellentmondásait",
-        "."
-      ],
-      "english": "In his article the expert exposed the internal contradictions of the plan.",
+      "sentence": "A második interjú végén a vezető nyíltan rákérdezett a jelölt havi bruttó _____.",
+      "hint": "salary expectation, possessive sublative",
+      "answer": "bérigényére",
+      "english": "At the end of the second interview, the manager openly asked about the candidate's gross monthly salary expectation.",
       "teaches": [
-        "contrastive-discourse-markers"
+        "b2-workplace-career-interviews-vocab"
       ]
     },
     {
       "id": "b2-16-04-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
+      "type": "sentence-builder",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "A vitapartner beszéde tele volt ____.",
-      "hint": "érvelési hiba, plural, with",
-      "answer": "érvelési hibákkal",
-      "english": "The debate partner's speech was full of reasoning errors.",
+      "tiles": [
+        "Végül",
+        "abban",
+        "állapodtak",
+        "meg,",
+        "hogy",
+        "a",
+        "próbaidő",
+        "után",
+        "emelkedik",
+        "a",
+        "fizetés."
+      ],
+      "solution": [
+        "Végül",
+        "abban",
+        "állapodtak",
+        "meg,",
+        "hogy",
+        "a",
+        "próbaidő",
+        "után",
+        "emelkedik",
+        "a",
+        "fizetés."
+      ],
+      "english": "In the end they agreed that the salary would rise after the probationary period.",
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "b2-cataphoric-clauses"
       ]
     },
     {
-      "id": "b2-16-04-practice-4",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "stage": "practice",
-      "tiles": [
-        "Ez",
-        "a",
-        "beszéd",
-        "csak",
-        "álokoskodás",
-        "."
-      ],
-      "solution": [
-        "Ez",
-        "a",
-        "beszéd",
-        "csak",
-        "álokoskodás",
-        "."
-      ],
-      "english": "This speech is just sophistry.",
+      "id": "b2-16-04-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Elbírálták a pályázatot, és a módosított bérigény is jóváhagyásra került.",
+      "english": "The application was assessed, and the revised salary expectation was also approved.",
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "agentless-constructions"
       ]
     },
     {
@@ -204,43 +161,18 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Hallgató",
-          "text": "Az ellenfelem rólam beszél, nem az érvemről. Mit mondjak?"
+          "speaker": "Meg",
+          "text": "Sikerült dűlőre jutnod a leendő feletteseddel a mai béralku során?"
         },
         {
-          "speaker": "Vitavezető",
-          "text": "____"
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "Mondd meg neki, hogy ez érvelési hiba, mert a tényekről vitatkozunk.",
-        "Mondj te is rosszat róla.",
-        "Mondd meg neki, hogy igaza van, és fejezd be a vitát."
-      ],
-      "correct": 0,
-      "teaches": [
-        "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "b2-16-04-dialogue-2",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Újságíró",
-          "text": "Mi a baj ezzel a javaslattal?"
-        },
-        {
-          "speaker": "Jogász",
-          "text": "____"
-        }
-      ],
-      "options": [
-        "Jónak látszik, csakhogy belül ellentmondások vannak benne.",
-        "Jónak látszik, mert belül ellentmondások vannak benne.",
-        "Jónak látszik, tehát belül ellentmondások vannak benne."
+        "Igen, jóllehet az induló összeg fix, mindazonáltal a próbaidő végén írásban emelést garantálnak.",
+        "Igen, holott az induló összeg fix, csakhogy a próbaidő végén írásban elutasítják az ajánlatot.",
+        "Nem, ámbár jóváhagyták a teljes bérigényemet, és már alá is írtuk a kedvező megállapodást."
       ],
       "correct": 0,
       "teaches": [
@@ -254,27 +186,8 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write with holott: The government promised a lot, whereas in fact there is no money.",
-          "answer": "A kormány sokat ígért, holott nincs pénz."
-        },
-        {
-          "prompt": "Write with álokoskodás: This speech is only sophistry.",
-          "answer": "Ez a beszéd csak álokoskodás."
-        }
-      ],
-      "teaches": [
-        "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "b2-16-04-writing-2",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write with leleplezte: The article exposed the contradictions of the plan.",
-          "answer": "A cikk leleplezte a terv ellentmondásait."
+          "prompt": "Write in Hungarian using arra számít, hogy and ellenben: The applicant counts on the probation period lasting three months; the line manager, on the other hand, personally trains up the new joiner.",
+          "answer": "A jelentkező arra számít, hogy a próbaidő három hónapig tart, a felettes ellenben személyesen betanítja az új belépőt."
         }
       ],
       "teaches": [
@@ -283,34 +196,18 @@
     },
     {
       "id": "b2-16-04-check-1",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "sentence": "A vitapartner a közösségről beszél, ____ csak magának dolgozik.",
-      "hint": "whereas in truth",
-      "english": "The debate partner talks about the community, whereas in fact he works only for himself.",
-      "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "holott",
-        "pedig"
-      ]
-    },
-    {
-      "id": "b2-16-04-check-2",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "check",
-      "question": "Which noun refers to an internal clash or incompatibility between two statements?",
+      "question": "Which demonstrative properly completes 'A jelölt _____ számított, hogy péntekig lezárul a béralku'?",
       "options": [
-        "ellentmondás",
-        "egyetértés",
-        "érvelés"
+        "ahhoz — because számít governs the allative case (-hoz/-hez)",
+        "abban — because számít governs the inessive case (-ban/-ben)",
+        "arra — because számít governs the sublative case (-ra/-re)"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "b2-cataphoric-clauses"
       ]
     }
   ]

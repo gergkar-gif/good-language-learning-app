@@ -4,33 +4,33 @@
     {
       "id": "b2-15-02-intro-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does the administrative noun 'határozat' mean?",
+      "question": "What does the formal customer-service notice 'A reklamáció elbírálásra került' mean?",
       "options": [
-        "formal decision",
-        "literary novel",
-        "medical prescription"
+        "The complaint has been assessed.",
+        "The complaint must be rewritten.",
+        "The complaint could have been avoided."
       ],
       "correct": 0,
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "agentless-constructions"
       ]
     },
     {
       "id": "b2-15-02-intro-2",
       "type": "multiple-choice",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "introduce",
-      "question": "Which bureaucratic periphrase serves as a passive equivalent in administrative Hungarian?",
+      "question": "Which phrase refers to an accounting credit applied after overbilling ('túlszámlázás')?",
       "options": [
-        "elfogadásra kerül",
-        "el fog fogadni",
-        "el kelljen fogadni"
+        "műszaki bevizsgálás",
+        "házhoz kiszállítás",
+        "utólagos jóváírás"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "agentless-constructions"
+        "b2-consumer-complaints-services-vocab"
       ]
     },
     {
@@ -40,28 +40,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "bevezetés",
-          "introduction / implementation"
+          "kiszállítás",
+          "home delivery, dispatch"
         ],
         [
-          "elfogadás",
-          "acceptance / adoption"
+          "bevizsgálás",
+          "technical inspection, testing"
         ],
         [
-          "megvalósítás",
-          "realization / execution"
+          "jóváírás",
+          "credit refund on an account"
         ],
         [
-          "elutasítás",
-          "rejection / refusal"
+          "túlszámlázás",
+          "overbilling, overcharging"
         ],
         [
-          "határozat",
-          "decree / resolution"
+          "panaszkezelés",
+          "complaint handling"
         ]
       ],
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "b2-consumer-complaints-services-vocab"
       ]
     },
     {
@@ -69,123 +69,75 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Az új szabályozás a következő hónapban ____ kerül.",
-      "hint": "introduced",
-      "answer": "bevezetésre",
-      "english": "The new regulation will be introduced next month.",
+      "sentence": "A hibás porszívó a műszaki bevizsgálás után házhoz _____ kerül.",
+      "hint": "kiszállítás, sublative case",
+      "answer": "kiszállításra",
+      "english": "After the technical inspection, the faulty vacuum cleaner will be dispatched to your home.",
       "teaches": [
         "agentless-constructions"
       ]
     },
     {
-      "id": "b2-15-02-controlled-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "controlled",
-      "sentence": "A hivatalos ____ szerint minden bolt holnap zárva lesz.",
-      "hint": "decree",
-      "answer": "határozat",
-      "english": "According to the official decree, every shop will be closed tomorrow.",
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-02-controlled-4",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "controlled",
-      "question": "Which phrase translates \"was adopted / accepted\" in formal government prose?",
-      "options": [
-        "elfogadásra került",
-        "elutasításra került",
-        "megvalósításra került"
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
       "id": "b2-15-02-practice-1",
-      "type": "sentence-builder",
+      "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "tiles": [
-        "A",
-        "törvényjavaslat",
-        "a",
-        "parlamentben",
-        "egyhangúlag",
-        "elfogadásra",
-        "került",
-        "."
-      ],
-      "solution": [
-        "A",
-        "törvényjavaslat",
-        "a",
-        "parlamentben",
-        "egyhangúlag",
-        "elfogadásra",
-        "került",
-        "."
-      ],
-      "english": "The bill was unanimously adopted in parliament.",
+      "sentence": "A túlszámlázott tételek a következő havi számlán jóváírásra _____.",
+      "hint": "kerül, 3pl present",
+      "answer": "kerülnek",
+      "english": "The overbilled items will be credited on next month's invoice.",
       "teaches": [
         "agentless-constructions"
       ]
     },
     {
       "id": "b2-15-02-practice-2",
-      "type": "substitution",
+      "type": "fill-blank",
+      "category": "vocabulary",
+      "stage": "practice",
+      "sentence": "Az ünnepek után lassabban haladt az ügyfélszolgálaton a _____.",
+      "hint": "complaint handling",
+      "answer": "panaszkezelés",
+      "english": "After the holidays, complaint handling progressed more slowly at customer service.",
+      "teaches": [
+        "b2-consumer-complaints-services-vocab"
+      ]
+    },
+    {
+      "id": "b2-15-02-practice-3",
+      "type": "sentence-builder",
       "category": "grammar",
       "stage": "practice",
-      "base_sentence": "A javaslat tegnap elfogadásra került.",
-      "base_word": "elfogadásra került",
-      "options": [
-        {
-          "word": "elutasításra került",
-          "inflected": "elutasításra került",
-          "sentence": "A javaslat tegnap elutasításra került.",
-          "gloss": "was rejected"
-        },
-        {
-          "word": "bevezetésre került",
-          "inflected": "bevezetésre került",
-          "sentence": "A javaslat tegnap bevezetésre került.",
-          "gloss": "was introduced"
-        }
+      "tiles": [
+        "A",
+        "vételár",
+        "nyolc",
+        "munkanapon",
+        "belül",
+        "visszatérítésre",
+        "kerül."
       ],
+      "solution": [
+        "A",
+        "vételár",
+        "nyolc",
+        "munkanapon",
+        "belül",
+        "visszatérítésre",
+        "kerül."
+      ],
+      "english": "The purchase price will be refunded within eight working days.",
       "teaches": [
         "agentless-constructions"
       ]
     },
     {
-      "id": "b2-15-02-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "practice",
-      "sentence": "A terv ____ sajnos sok nehézségbe ütközött.",
-      "hint": "megvalósítás, 3sg possessive",
-      "answer": "megvalósítása",
-      "english": "Sadly, the carrying out of the plan ran into many difficulties.",
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-02-practice-4",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "practice",
-      "question": "Where would you most likely read \"A javaslat elfogadásra került\"?",
-      "options": [
-        "In an official letter.",
-        "In a chat with a friend.",
-        "In a children's story."
-      ],
-      "correct": 0,
+      "id": "b2-15-02-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A túlszámlázás miatt a különbözet jóváírásra került.",
+      "english": "Because of the overbilling, the difference was credited.",
       "teaches": [
         "agentless-constructions"
       ]
@@ -197,43 +149,18 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Ügyfél",
-          "text": "Mikor lesz az új szabályozás?"
+          "speaker": "Vásárló",
+          "text": "Érdeklődni szeretnék, hogy lezárult-e már a visszaküldött laptop bevizsgálása."
         },
         {
-          "speaker": "Tisztviselő",
+          "speaker": "Ügyintéző",
           "text": "_____"
         }
       ],
       "options": [
-        "Az új szabály a jövő hónapban bevezetésre kerül.",
-        "Az új szabály a jövő hónapban bevezetést kerül.",
-        "Az új szabály a jövő hónapban bevezetésre kerülnek."
-      ],
-      "correct": 0,
-      "teaches": [
-        "agentless-constructions"
-      ]
-    },
-    {
-      "id": "b2-15-02-dialogue-2",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Újságíró",
-          "text": "Mi lett a javaslattal?"
-        },
-        {
-          "speaker": "Tisztviselő",
-          "text": "_____"
-        }
-      ],
-      "options": [
-        "Sajnos elutasításra került.",
-        "Sajnos elutasításra jött.",
-        "Sajnos elutasításban került."
+        "Igen, az igény tegnap elbírálásra került, és a cserekészülék hamarosan kiszállításra kerül.",
+        "Igen, az igény tegnap elbírálásban került, és a cserekészülék hamarosan kiszállításból kerül.",
+        "Nem, a panaszkezelés még el sem indult, ezért kiszállítottam a saját használt laptopomat."
       ],
       "correct": 0,
       "teaches": [
@@ -247,23 +174,8 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write: The plan was accepted and will soon be carried out.",
-          "answer": "A terv elfogadásra került, és hamarosan megvalósításra kerül."
-        }
-      ],
-      "teaches": [
-        "agentless-constructions"
-      ]
-    },
-    {
-      "id": "b2-15-02-writing-2",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write: The proposal was rejected yesterday.",
-          "answer": "A javaslat tegnap elutasításra került."
+          "prompt": "Write in formal customer-service Hungarian using '-ásra/-ésre kerül': The claim was rejected due to missing details.",
+          "answer": "A kérelem a hiányzó adatok miatt elutasításra került."
         }
       ],
       "teaches": [
@@ -273,28 +185,15 @@
     {
       "id": "b2-15-02-check-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "check",
-      "question": "What does 'elutasítás' mean?",
-      "options": [
-        "rejection",
-        "warm invitation",
-        "financial profit"
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-02-check-2",
-      "type": "fill-blank",
       "category": "grammar",
       "stage": "check",
-      "sentence": "A terv sajnos nem ____ került.",
-      "hint": "megvalósítás, \"to\" case",
-      "answer": "megvalósításra",
-      "english": "Sadly, the plan was not carried out.",
+      "question": "Which sentence shows correct plural agreement with '-ásra/-ésre kerül'?",
+      "options": [
+        "A beküldött számlák már feldolgozásokra került.",
+        "A beküldött számlák már feldolgozásra kerültek.",
+        "A beküldött számlák már feldolgozásra került."
+      ],
+      "correct": 1,
       "teaches": [
         "agentless-constructions"
       ]

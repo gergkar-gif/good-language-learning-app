@@ -36,30 +36,34 @@
     {
       "id": "b2-14-consolidation-3",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recognize",
-      "question": "Which construction captures two actions happening almost overlappingly in a flash?",
+      "question": "Which sentence condenses a visual description into a prenominal participial clause?",
       "options": [
-        "alighogy ... máris",
-        "noha ... mégis",
-        "jóllehet ... azonban"
+        "Amint megjelent az első nyitókép, a teremben feszült csend támadt.",
+        "Az ellenfényben felvett nyitókép azonnal feszült hangulatot teremtett.",
+        "Az operatőr ellenfényes nyitóképe feszült hangulatot teremtett bent."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-visual-storytelling-perspective-time-vocab"
-      ]
+        "participial-clauses"
+      ],
+      "distractor_skills": {
+        "0": "miutan-mielott",
+        "2": "3rd-person-possessive"
+      }
     },
     {
       "id": "b2-14-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A mester szigorú ____ vezette a munkát.",
-      "hint": "discipline",
-      "answer": "fegyelemmel",
-      "english": "The master led the work with strict discipline.",
+      "sentence": "A producer új előzetest _____ a stúdió tapasztalt vágójával a bemutató előtt.",
+      "hint": "had made or prepared, past 3sg indefinite causative",
+      "answer": "készíttetett",
+      "english": "Before the premiere, the producer had a new trailer made by the studio's experienced editor.",
       "teaches": [
-        "b2-visual-storytelling-perspective-time-vocab"
+        "causative-verbal-derivations"
       ]
     },
     {
@@ -96,21 +100,21 @@
       "prompt": [
         {
           "speaker": "Kérdező",
-          "text": "Hogy érezte magát a telepen?"
+          "text": "Hogyan készült fel a rendező a bonyolult pusztai forgatásra?"
         },
         {
-          "speaker": "Szakértő",
-          "text": "____"
+          "speaker": "Operatőr",
+          "text": "_____"
         }
       ],
       "options": [
-        "Amióta csak megérkezett, nem érzi jól magát.",
-        "Amióta csak megérkezett, nem érezte volna jól magát.",
-        "Amióta csak megérkezett, nem érzi jól magának."
+        "A stáb megérkezése után rögtön elkezdte a záró jelenet felvételét.",
+        "Minden jelenet előtt új lencsét kért a fővárosi műszaki raktárból.",
+        "Hetekig rajzolgatta a pontos kameramozgásokat minden egyes jelenethez."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-visual-storytelling-perspective-time-vocab"
+        "b2-frequentative-verbs"
       ]
     },
     {
@@ -152,35 +156,31 @@
     {
       "id": "b2-14-consolidation-10",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "produce",
       "tiles": [
-        "Alighogy",
-        "belépett",
-        "a",
-        "kapun,",
-        "máris",
-        "érezte",
-        "a",
-        "puszta",
-        "illatát",
-        "."
+        "rendezés",
+        "épül,",
+        "fokozza",
+        "feszültséget.",
+        "A",
+        "arra",
+        "hogy",
+        "a"
       ],
       "solution": [
-        "Alighogy",
-        "belépett",
+        "A",
+        "rendezés",
+        "arra",
+        "épül,",
+        "hogy",
+        "fokozza",
         "a",
-        "kapun,",
-        "máris",
-        "érezte",
-        "a",
-        "puszta",
-        "illatát",
-        "."
+        "feszültséget."
       ],
-      "english": "Scarcely had he stepped through the gate when he already smelled the plain.",
+      "english": "The direction is built on heightening the tension.",
       "teaches": [
-        "b2-visual-storytelling-perspective-time-vocab"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -234,6 +234,17 @@
       ],
       "teaches": [
         "miutan-mielott"
+      ]
+    },
+    {
+      "id": "b2-14-consolidation-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A lassított felvételen megörökített pillantás minden kimondott szónál hatásosabban fejezi ki a drámát.",
+      "english": "The glance captured in the slow-motion shot expresses the drama more effectively than any spoken word.",
+      "teaches": [
+        "participial-clauses"
       ]
     }
   ]

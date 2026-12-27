@@ -4,33 +4,34 @@
     {
       "id": "c1-22-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mi a 'természetesnyelv-feldolgozás'?",
+      "question": "Which sentence expresses the strong past deduction 'She must have seen the message already'?",
       "options": [
-        "Az emberi nyelv gépi feldolgozása.",
-        "A növények természetes növekedése.",
-        "A gyerekek iskolai nyelvtanulása."
+        "Már kellett, hogy lássa az elküldött üzenetet.",
+        "Már láthatta volna az elküldött üzenetet.",
+        "Már látnia kellene az elküldött üzenetet."
       ],
       "correct": 0,
       "teaches": [
-        "c1-computational-linguistics-vocab"
-      ]
+        "epistemic-modality"
+      ],
+      "distractor_skills": {
+        "1": "past-conditional-volna",
+        "2": "kellene"
+      }
     },
     {
       "id": "c1-22-01-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Könnyen _____, hogy a nyelvmodellek átalakítják az iskolákat.",
-      "hint": "very possible",
-      "english": "It is very possible that language models will transform schools.",
+      "sentence": "A táskámban nincs a bérletem; kell, hogy _____ más magyarázat.",
+      "hint": "van, 3sg subjunctive",
+      "answer": "legyen",
+      "english": "My pass is not in my bag; there must be another explanation.",
       "teaches": [
         "epistemic-modality"
-      ],
-      "answers": [
-        "meglehet",
-        "lehet"
       ]
     },
     {
@@ -40,24 +41,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "természetesnyelv-feldolgozás",
-          "az emberi nyelv gépi értelmezése"
+          "könnyen meglehet",
+          "it may well be"
         ],
         [
-          "algoritmikus gondolkodás",
-          "lépésről lépésre haladó problémamegoldás"
+          "nem kizárt",
+          "it is not out of the question"
         ],
         [
-          "szemantikai hálózat",
-          "a fogalmak és jelentések kapcsolata"
+          "elkeveredik",
+          "to get misplaced, to go astray"
         ],
         [
-          "ontológiai határ",
-          "a létezés filozófiai határa"
+          "nyoma vész",
+          "to vanish without a trace"
+        ],
+        [
+          "kiderít",
+          "to find out, to get to the bottom of"
         ]
       ],
       "teaches": [
-        "c1-computational-linguistics-vocab"
+        "c1-wishes-hypotheticals-vocab"
       ]
     },
     {
@@ -65,15 +70,15 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Aligha képzelhető el, hogy a gépek ne _____ meg a munkánkat.",
-      "hint": "változtat, 3pl",
-      "english": "It is hardly conceivable that machines would not change our work.",
+      "sentence": "A számla még nem érkezett meg: útközben _____ a postán.",
+      "hint": "elkeveredik, epistemic past -hatott/-hetett, 3sg",
+      "answers": [
+        "elkeveredhetett",
+        "elveszhetett"
+      ],
+      "english": "The invoice has not arrived yet: it may have gone astray in the post.",
       "teaches": [
         "epistemic-modality"
-      ],
-      "answers": [
-        "változtassák",
-        "változtatnák"
       ]
     },
     {
@@ -82,64 +87,82 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Számolni",
-        "kell",
-        "azzal,",
+        "Könnyen",
+        "meglehet,",
         "hogy",
         "a",
-        "gépek",
-        "is",
-        "írnak."
+        "kulcsnak",
+        "az",
+        "irodában",
+        "veszett",
+        "nyoma."
       ],
       "solution": [
-        "Számolni",
-        "kell",
-        "azzal,",
+        "Könnyen",
+        "meglehet,",
         "hogy",
         "a",
-        "gépek",
-        "is",
-        "írnak."
+        "kulcsnak",
+        "az",
+        "irodában",
+        "veszett",
+        "nyoma."
       ],
-      "english": "One must reckon with the fact that machines also write.",
+      "english": "It may well be that the key vanished without a trace in the office.",
       "teaches": [
         "epistemic-modality"
       ]
     },
     {
-      "id": "c1-22-01-dialogue-6",
+      "id": "c1-22-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Valakinek tudnia kellett a változásról, ezért mielőbb kiderítjük az igazságot.",
+      "options": [
+        "Nobody could have predicted the change, so we cancelled the meeting.",
+        "Someone must have known about the change, so we will find out the truth soon.",
+        "Everyone ought to know about the change before tomorrow morning's vote."
+      ],
+      "correct": 1,
+      "teaches": [
+        "epistemic-modality"
+      ]
+    },
+    {
+      "id": "c1-22-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Informatikus",
-          "text": "Miért maradt a hiba a programban?"
+          "speaker": "Meg",
+          "text": "Miért nem veszi fel Károly a telefont már egy órája?"
         },
         {
-          "speaker": "Nyelvész",
-          "text": "Valakinek tudnia _____ a hibáról, de senki nem szólt."
+          "speaker": "Anna",
+          "text": "_____"
         }
       ],
       "options": [
-        "kellett",
-        "kell",
-        "kellene"
+        "A helyzet vitathatatlanul furcsa, de nem kizárt, hogy még a vonaton ül.",
+        "A helyzet vitathatatlanul érthető, hiszen biztosan leszállt a vonatról.",
+        "A helyzet vitathatatlanul egyszerű, mert valószínűleg nem megy vonattal."
       ],
       "correct": 0,
       "teaches": [
-        "epistemic-modality"
+        "c1-wishes-hypotheticals-vocab"
       ]
     },
     {
-      "id": "c1-22-01-production-7",
+      "id": "c1-22-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence with 'Könnyen meglehet, hogy …' about machines and texts.",
-          "answer": "Könnyen meglehet, hogy a gépek hamarosan sok szöveget írnak helyettünk."
+          "prompt": "Write a sentence using 'Nem kizárt, hogy...' or 'Kell, hogy legyen...' about a misplaced document.",
+          "answer": "Nem kizárt, hogy a szerződés a tegnapi iratok közé keveredett el."
         }
       ],
       "teaches": [
@@ -147,70 +170,24 @@
       ]
     },
     {
-      "id": "c1-22-01-practice-9",
+      "id": "c1-22-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
-      "stage": "practice",
-      "question": "Melyik mondat jelenti ezt: 'Somebody must have known about the error'?",
+      "stage": "check",
+      "question": "Which sentence means 'The parcel may have got lost' (we still do not know), rather than 'could have got lost (but didn't)'?",
       "options": [
-        "Valakinek tudnia kellett a hibáról.",
-        "Valakinek tudnia kell a hibáról.",
-        "Valakinek tudnia kellene a hibáról."
+        "Elveszhetett volna a csomag a pályaudvaron.",
+        "Elveszhetett a csomag a pályaudvaron.",
+        "Elveszett volna a csomag a pályaudvaron."
       ],
-      "correct": 0,
-      "teaches": [
-        "epistemic-modality"
-      ]
-    },
-    {
-      "id": "c1-22-01-practice-10",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "practice",
-      "sentence": "A levél nem érkezett meg: _____ a postán.",
-      "hint": "elvész, might have, 3sg",
-      "english": "The letter did not arrive: it may have got lost in the post.",
-      "answers": [
-        "elveszhetett"
-      ],
-      "teaches": [
-        "epistemic-modality"
-      ]
-    },
-    {
-      "id": "c1-22-01-practice-11",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "practice",
-      "question": "Melyik mondat jelenti ezt: 'The letter may have got lost' (we do not know)?",
-      "options": [
-        "Elveszhetett a levél.",
-        "Elveszhetett volna a levél.",
-        "Elveszett a levél."
-      ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "epistemic-modality"
       ],
       "distractor_skills": {
-        "1": "past-conditional-volna"
+        "0": "past-conditional-volna",
+        "2": "past-conditional-volna"
       }
-    },
-    {
-      "id": "c1-22-01-check-8",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'It is not out of the question that the program makes mistakes'?",
-      "options": [
-        "Nem kizárt, hogy a program hibázik.",
-        "Biztos, hogy a program hibázik.",
-        "Nem kell, hogy a program hibázzon."
-      ],
-      "correct": 0,
-      "teaches": [
-        "epistemic-modality"
-      ]
     }
   ]
 }

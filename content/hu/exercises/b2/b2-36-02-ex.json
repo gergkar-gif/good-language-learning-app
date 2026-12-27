@@ -6,11 +6,11 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Which word means 'syntactic compression'?",
+      "question": "Which noun means a concluding summary or synthesis of the main arguments?",
       "options": [
-        "szintaktikai sűrítés",
-        "melléknévi igenév",
-        "névszói szerkezet"
+        "összegzés",
+        "meggyőzőerő",
+        "kifejezőerő"
       ],
       "correct": 0,
       "teaches": [
@@ -22,13 +22,13 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Which connector introduces an adversative concession meaning 'nevertheless' or 'nonetheless'?",
+      "question": "Which formal connector introduces an adversative concession meaning 'nevertheless'?",
       "options": [
-        "mindazonáltal",
         "következésképp",
-        "ugyan már"
+        "mindazonáltal",
+        "megváltoztatás"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "b2-mastery-voice-vocab"
       ]
@@ -40,24 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "melléknévi igenév",
-          "adjectival participle"
-        ],
-        [
-          "névszói szerkezet",
-          "nominal structure / phrase"
-        ],
-        [
-          "szintaktikai sűrítés",
-          "syntactic compression"
-        ],
-        [
           "mindazonáltal",
           "nevertheless / nonetheless"
         ],
         [
           "következésképp",
           "consequently / as a result"
+        ],
+        [
+          "kidolgoz",
+          "to work out / to develop"
+        ],
+        [
+          "megváltoztatás",
+          "changing / modification"
+        ],
+        [
+          "összegzés",
+          "summary / concluding synthesis"
         ]
       ],
       "teaches": [
@@ -89,52 +89,41 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "controlled",
-      "question": "Which word fits? A határidő lejárt; ____ a kérelem érvénytelen.",
+      "question": "Which connector completes the logical result? A határidő lejárt; _____ a kérelem érvénytelen.",
       "options": [
-        "következésképp",
         "mindazonáltal",
-        "holott"
+        "ellenkezőleg",
+        "következésképp"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "b2-mastery-voice-vocab"
-      ],
-      "distractor_skills": {
-        "1": "contrastive-discourse-markers",
-        "2": "contrastive-discourse-markers"
-      }
+      ]
     },
     {
       "id": "b2-36-02-controlled-4",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A gazdasági helyzet kétségkívül súlyos; ____ nem szabad elveszítenünk a reményt.",
-      "hint": "nevertheless",
-      "english": "The economic situation is undoubtedly grave; nevertheless, we must not lose hope.",
+      "sentence": "A gazdasági helyzet kétségkívül nehéz; _____ érdemes folytatni a hosszú távú fejlesztést.",
+      "hint": "nevertheless, formal adversative connector",
+      "answer": "mindazonáltal",
+      "english": "The economic situation is undoubtedly difficult; nevertheless, it is worth continuing long-term development.",
       "teaches": [
         "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "mindazonáltal",
-        "azonban",
-        "viszont"
       ]
     },
     {
       "id": "b2-36-02-practice-1",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "A felek nem tudtak megegyezni, ____ a döntőbizottságnak kell határozatot hoznia.",
-      "hint": "consequently",
-      "english": "The parties could not agree; consequently, the arbitration committee must make a decision.",
+      "sentence": "A szakmai összegzés három hónapos egyeztetés után _____ kidolgozásra.",
+      "hint": "came to be developed, 3sg past of kerül",
+      "answer": "került",
+      "english": "The professional summary was developed after three months of consultation.",
       "teaches": [
-        "b2-mastery-voice-vocab"
-      ],
-      "answers": [
-        "következésképp",
-        "ezért"
+        "agentless-constructions"
       ]
     },
     {
@@ -170,42 +159,55 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A szabályok ____ nehéz feladat.",
-      "hint": "megváltoztat, noun in -ás/-és, 3sg possessor",
-      "answer": "megváltoztatása",
-      "english": "Changing the rules is a difficult task.",
+      "sentence": "A szabályzat megváltoztatása előtt az igazgató jogászokkal _____ át az új fejezeteket.",
+      "hint": "had reviewed, causative of átnéz in 3sg past definite",
+      "answer": "nézette",
+      "english": "Before changing the regulations, the director had the new chapters reviewed by lawyers.",
       "teaches": [
-        "nominalization"
+        "causative-verbal-derivations"
       ]
     },
     {
       "id": "b2-36-02-practice-4",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
       "tiles": [
         "A",
-        "szintaktikai",
-        "sűrítés",
-        "révén",
-        "rövidebb",
-        "lesz",
+        "szakértők",
+        "által",
+        "kidolgozott",
+        "összegzés",
+        "meggyőzte",
         "a",
-        "mondat."
+        "városi",
+        "tanácsot."
       ],
       "solution": [
         "A",
-        "szintaktikai",
-        "sűrítés",
-        "révén",
-        "rövidebb",
-        "lesz",
+        "szakértők",
+        "által",
+        "kidolgozott",
+        "összegzés",
+        "meggyőzte",
         "a",
-        "mondat."
+        "városi",
+        "tanácsot."
       ],
-      "english": "Through syntactic compression the sentence becomes shorter.",
+      "english": "The summary worked out by the experts convinced the city council.",
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "participial-clauses"
+      ]
+    },
+    {
+      "id": "b2-36-02-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A tervezet megváltoztatása komoly vitát váltott ki, mindazonáltal az összegzés meggyőzte a bizottságot.",
+      "english": "Changing the draft sparked serious debate; nevertheless, the summary convinced the committee.",
+      "teaches": [
+        "contrastive-discourse-markers"
       ]
     },
     {
@@ -215,27 +217,23 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Egyetemi hallgató",
-          "text": "Hogyan tehetem rövidebbé a mondataimat?"
+          "speaker": "Osztályvezető",
+          "text": "Elkészült már a jelentés záró fejezete a holnapi ülésre?"
         },
         {
-          "speaker": "Konzulens",
-          "text": "____"
+          "speaker": "Elemző",
+          "text": "_____"
         }
       ],
       "options": [
-        "Cseréld a mellékmondatokat melléknévi igeneves szerkezetekre.",
-        "Cseréld a mellékmondatokat melléknévi igeneves szerkezetekben.",
-        "Cseréld a mellékmondatokat melléknévi igeneves szerkezetekről."
+        "Igen, a részletes összegzés tegnap kidolgozásra került, így kiküldhető a tagoknak.",
+        "Igen, a részletes összegzés tegnap kidolgozásra jutott, így kiküldendő a tagoktól.",
+        "Igen, a részletes összegzés tegnap kidolgozásban került, így kiküldhető a tagoknak."
       ],
       "correct": 0,
       "teaches": [
-        "verb-government-ra-re"
-      ],
-      "distractor_skills": {
-        "1": "ban-ben-in",
-        "2": "delative-rol-rel"
-      }
+        "agentless-constructions"
+      ]
     },
     {
       "id": "b2-36-02-dialogue-2",
@@ -245,21 +243,21 @@
       "prompt": [
         {
           "speaker": "Szerkesztő",
-          "text": "A két bekezdés között nincs kapcsolat. Mit tehetnénk?"
+          "text": "Elfogadta a testület az eredeti menetrend megváltoztatását?"
         },
         {
-          "speaker": "Újságíró",
-          "text": "____"
+          "speaker": "Referens",
+          "text": "_____"
         }
       ],
       "options": [
-        "Beírom az elejére a 'mindazonáltal' szót, hogy világos legyen az ellentét.",
-        "Beírom az elejére a 'mindazonáltal' szót, hogy világos van az ellentét.",
-        "Beírom az elejére a 'mindazonáltal' szót, hogy világosan legyen az ellentét."
+        "A költségek emelkedtek ugyan, következésképp a többség támogatta az új javaslatot.",
+        "A költségek emelkedtek ugyan, mindazonáltal a többség támogatta az új javaslatot.",
+        "A költségek emelkedtek ugyanis, mindazonáltal a többség elutasította a javaslatot."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "hogy-jon-jen"
+        "contrastive-discourse-markers"
       ]
     },
     {
@@ -269,12 +267,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence with a participial phrase before the noun and 'által'.",
-          "answer": "A bizottság által elfogadott szabály mindenkire érvényes."
+          "prompt": "Write a formal sentence with an 'által + past participle' phrase using 'kidolgozott' and 'összegzés'.",
+          "answer": "A munkacsoport által kidolgozott összegzés világosan bemutatta a reform lépéseit."
         }
       ],
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "participial-clauses"
       ]
     },
     {
@@ -284,44 +282,41 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence with 'mindazonáltal'.",
-          "answer": "A terv kockázatos; mindazonáltal érdemes megcsinálni."
+          "prompt": "Write a formal two-clause sentence using 'mindazonáltal' and 'megváltoztatás'.",
+          "answer": "A terv megváltoztatása többletmunkával jár; mindazonáltal hosszú távon megéri a befektetést."
         }
       ],
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "contrastive-discourse-markers"
       ]
     },
     {
       "id": "b2-36-02-check-1",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "sentence": "A felek nem tudtak megegyezni, ____ nem lesz szerződés.",
-      "hint": "consequently",
-      "english": "The parties could not agree; consequently there will be no contract.",
+      "sentence": "A menetrend megváltoztatása _____ vált indokolttá, mert két külföldi partner késve érkezett.",
+      "hint": "for that reason, cataphoric demonstrative before mert",
+      "answer": "azért",
+      "english": "Changing the schedule became justified because two foreign partners arrived late.",
       "teaches": [
-        "b2-mastery-voice-vocab"
-      ],
-      "answers": [
-        "következésképp",
-        "ezért"
+        "b2-cataphoric-clauses"
       ]
     },
     {
       "id": "b2-36-02-check-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "Which linguistic term designates phrases constructed from nouns and their modifiers rather than verbs?",
+      "question": "Which sentence uses a causative verb derivation accurately?",
       "options": [
-        "névszói szerkezet",
-        "melléknévi igenév",
-        "fókuszpozíció"
+        "Az elnök a titkársággal kidolgozta az éves pénzügyi összegzést.",
+        "Az elnök a titkársággal kidolgozódott az éves pénzügyi összegzést.",
+        "Az elnök a titkársággal dolgoztatta ki az éves pénzügyi összegzést."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "causative-verbal-derivations"
       ]
     }
   ]

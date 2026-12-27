@@ -210,25 +210,22 @@
       "prompt": [
         {
           "speaker": "Főszerkesztő",
-          "text": "Milyen volt az új étterem?"
+          "text": "Mit emeltél ki az étteremkritikában a forró húsleves és a kifogástalan fogások kapcsán?"
         },
         {
           "speaker": "Kritikus",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "A fogások kifogástalanok voltak, de az ár-érték arány nem jó.",
-        "A fogások kifogástalan voltak, de az ár-érték arány nem jó.",
-        "A fogások kifogástalanok voltak, de az ár-érték arányt nem jó."
+        "Azt, hogy olyan finom a kalács, mintha a nagymamám süti a konyhán.",
+        "Azt, hogy olyan finom a kalács, mintha a nagymamám sütötte otthon.",
+        "Azt, hogy olyan finom a kalács, mintha a nagymamám sütötte volna."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "plural-predicate-adjectives-k"
-      ],
-      "distractor_skills": {
-        "2": "how-the-accusative-t-works"
-      }
+        "mintha"
+      ]
     },
     {
       "id": "b2-31-05-dialogue-2",
@@ -356,6 +353,22 @@
         "Mert a bor olcsóbb, mint a víz a kocsmában."
       ],
       "correct": 0
+    },
+    {
+      "id": "b2-31-05-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A kritikus szerint a kifogástalan fogás olyan könnyed volt, mintha habból készítették volna.",
+      "options": [
+        "According to the chef, the traditional pastry required fresh butter and patience at the oven.",
+        "According to the review, the restaurant offered generous portions at a reasonable price level.",
+        "According to the critic, the flawless dish was so light, as if it had been crafted from foam."
+      ],
+      "correct": 2,
+      "teaches": [
+        "mintha"
+      ]
     }
   ]
 }

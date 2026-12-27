@@ -4,17 +4,17 @@
     {
       "id": "b2-16-05-intro-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What is a \"vezércikk\" in the Hungarian newspaper tradition?",
+      "question": "In a workplace proposal for funded training, which sentence exposes the false assumption behind cutting the training budget?",
       "options": [
-        "the main article that states the paper's view",
-        "a small classified advertisement at the back",
-        "a short daily weather report with a map"
+        "Sokan drágának tartják a továbbképzést, jóllehet a külső tanácsadás még olcsóbb is.",
+        "Sokan drágának tartják a továbbképzést, holott a külső tanácsadás kétszer annyiba kerül.",
+        "Sokan drágának tartják a továbbképzést, ámbár kevés kolléga jelentkezett a képzésre."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "contrastive-discourse-markers"
       ]
     },
     {
@@ -22,15 +22,15 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Which noun denotes the persuasive impact and rhetorical force of an essay?",
+      "question": "What career decision is someone making when undertaking a 'pályamódosítás'?",
       "options": [
-        "meggyőzőerő",
-        "visszhang",
-        "vita"
+        "Requesting a thirty-minute shift adjustment during summer core hours.",
+        "Pivoting deliberately into a new professional field or career path.",
+        "Completing an annual appraisal form for a newly onboarded colleague."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "b2-workplace-career-interviews-vocab"
       ]
     },
     {
@@ -40,75 +40,41 @@
       "stage": "controlled",
       "pairs": [
         [
-          "vezércikk",
-          "leading editorial / op-ed"
+          "teljesítményértékelés",
+          "performance review"
         ],
         [
-          "publicisztika",
-          "journalistic commentary"
+          "visszajelzés",
+          "feedback"
         ],
         [
-          "állásfoglalás",
-          "taking a stand / stance declaration"
+          "előléptet",
+          "to promote"
         ],
         [
-          "visszhang",
-          "echo / public reverberation"
+          "továbbképzés",
+          "further professional training"
+        ],
+        [
+          "pályamódosítás",
+          "career change, career pivot"
         ]
       ],
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "b2-workplace-career-interviews-vocab"
       ]
     },
     {
       "id": "b2-16-05-controlled-2",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "In an op-ed refutation, which connector best links an acknowledged objection to the primary thesis?",
-      "options": [
-        "mindazonáltal",
-        "ennélfogva",
-        "következésképpen"
-      ],
-      "correct": 0,
-      "teaches": [
-        "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "b2-16-05-controlled-3",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "In which order does a classical op-ed move?",
-      "options": [
-        "Thesis, concession, refutation, synthesis",
-        "Refutation, concession, thesis, synthesis",
-        "Synthesis, thesis, refutation, concession"
-      ],
-      "correct": 0,
-      "teaches": [
-        "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "b2-16-05-controlled-4",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "____ a cikk stílusa éles, igaza van.",
-      "hint": "Although / Albeit",
-      "english": "Although the style of the article is sharp, it is right.",
+      "sentence": "A tanfolyam péntek délutánonként zajlik; _____ a csapat határidős feladatai nem szenvednek késedelmet.",
+      "hint": "connector meaning at the same time",
+      "answer": "ugyanakkor",
+      "english": "The course runs on Friday afternoons; at the same time, the team's deadline tasks suffer no delay.",
       "teaches": [
         "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "Jóllehet",
-        "Ámbár",
-        "Bár",
-        "Habár",
-        "Noha"
       ]
     },
     {
@@ -116,89 +82,77 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A kormány azt mondja, hogy jó a helyzet. ____ az újság szerint rossz.",
-      "hint": "In contrast to this",
-      "english": "The government says the situation is good. In contrast to this, according to the paper it is bad.",
+      "sentence": "Az éves teljesítményértékelés lezárása után két senior elemző is _____ került az osztályon.",
+      "hint": "előléptetés, sublative before került",
+      "answer": "előléptetésre",
+      "english": "Following the completion of the annual performance review, two senior analysts in the department were promoted.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "Ezzel szemben",
-        "Ellenben",
-        "Viszont"
+        "agentless-constructions"
       ]
     },
     {
       "id": "b2-16-05-practice-2",
+      "type": "fill-blank",
+      "category": "vocabulary",
+      "stage": "practice",
+      "sentence": "A féléves beszélgetésen Anna részletes és építő _____ kapott a projektvezetőtől.",
+      "hint": "feedback, accusative",
+      "answer": "visszajelzést",
+      "english": "At the six-month review discussion, Anna received detailed and constructive feedback from the project manager.",
+      "teaches": [
+        "b2-workplace-career-interviews-vocab"
+      ]
+    },
+    {
+      "id": "b2-16-05-practice-3",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "szerző",
-        "bátor",
-        "állásfoglalása",
-        "óriási",
-        "visszhangot",
-        "váltott",
-        "ki",
+        "Jóllehet",
         "a",
-        "közéletben."
+        "pályamódosítás",
+        "időt",
+        "igényel,",
+        "mindazonáltal",
+        "hosszú",
+        "távon",
+        "megéri",
+        "a",
+        "befektetést."
       ],
       "solution": [
-        "A",
-        "szerző",
-        "bátor",
-        "állásfoglalása",
-        "óriási",
-        "visszhangot",
-        "váltott",
-        "ki",
+        "Jóllehet",
         "a",
-        "közéletben."
+        "pályamódosítás",
+        "időt",
+        "igényel,",
+        "mindazonáltal",
+        "hosszú",
+        "távon",
+        "megéri",
+        "a",
+        "befektetést."
       ],
-      "english": "The author's courageous taking of a stand elicited a huge response in public life.",
+      "english": "Although a career change takes time, nonetheless it is worth the investment in the long run.",
       "teaches": [
         "contrastive-discourse-markers"
       ]
     },
     {
-      "id": "b2-16-05-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "practice",
-      "sentence": "A szerkesztő nagy ____ beszélt.",
-      "hint": "meggyőzőerő, with",
-      "answer": "meggyőzőerővel",
-      "english": "The editor spoke with great persuasive power.",
-      "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
-      ]
-    },
-    {
-      "id": "b2-16-05-practice-4",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "stage": "practice",
-      "tiles": [
-        "A",
-        "vezércikk",
-        "nagy",
-        "visszhangot",
-        "keltett",
-        "."
+      "id": "b2-16-05-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az előző munkahelyen ritkán kaptunk visszajelzést; ezzel szemben itt félévente átlátható teljesítményértékelés segíti a fejlődést.",
+      "options": [
+        "At the previous workplace we received weekly bonuses; by contrast, here appraisals happen only every three years.",
+        "At the previous workplace we rarely got feedback; by contrast, here a transparent review every six months supports growth.",
+        "At the previous workplace everyone was promoted yearly; by contrast, here further professional training is not supported."
       ],
-      "solution": [
-        "A",
-        "vezércikk",
-        "nagy",
-        "visszhangot",
-        "keltett",
-        "."
-      ],
-      "english": "The editorial caused a big response.",
+      "correct": 1,
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "contrastive-discourse-markers"
       ]
     },
     {
@@ -208,47 +162,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Gyakornok",
-          "text": "Hogyan írjak jó vezércikket?"
+          "speaker": "Károly",
+          "text": "Mit szólt az osztályvezetőd a szakmai továbbképzésről szóló javaslatodhoz?"
         },
         {
-          "speaker": "Főszerkesztő",
-          "text": "____"
+          "speaker": "Anna",
+          "text": "_____"
         }
       ],
       "options": [
-        "Mondd el a tézist, tegyél engedményt, aztán cáfold az ellenfelet.",
-        "Először cáfold az ellenfelet, aztán mondd el a tézist.",
-        "Csak írd le a saját véleményedet, érvek nélkül."
+        "Ugyan a költségkeret bőséges, elutasította a kérést, hiszen a visszajelzés alapján kiváló vagyok.",
+        "Hiszen a költségkeret szűkös, csakhogy már korábban előléptetett volna egy másik osztályra.",
+        "Ugyan a költségkeret szűkös, támogatta a kérést, hiszen a visszajelzés alapján megérdemlem."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "b2-16-05-dialogue-2",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Olvasó",
-          "text": "Mit mondott a szerkesztő a történetben a vitairatról?"
-        },
-        {
-          "speaker": "Barát",
-          "text": "____"
-        }
-      ],
-      "options": [
-        "Elismerte, hogy a vitairat jó, mégis félt a cenzúrától.",
-        "Azt mondta, hogy a vitairat rossz, és nem érdemes kiadni.",
-        "Azt mondta, hogy nem érdekli a vitairat."
-      ],
-      "correct": 0,
-      "teaches": [
-        "contrastive-discourse-markers"
+        "discourse-particles"
       ]
     },
     {
@@ -258,27 +187,8 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write with jóllehet: Although the figures look good now, the problems remain.",
-          "answer": "Jóllehet a számok most jónak látszanak, a gondok megmaradnak."
-        },
-        {
-          "prompt": "Write with ezzel szemben: Many keep silent. In contrast, we write the truth.",
-          "answer": "Sokan hallgatnak. Ezzel szemben mi megírjuk az igazat."
-        }
-      ],
-      "teaches": [
-        "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "b2-16-05-writing-2",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write with vezércikk and visszhang: The editorial got a big response.",
-          "answer": "A vezércikk nagy visszhangot kapott."
+          "prompt": "Write a balanced two-sentence workplace proposal using arra törekszem, hogy and ezzel szemben: I strive to apply the further training in daily project work. In contrast to this, hiring external consultants costs far more.",
+          "answer": "Arra törekszem, hogy a továbbképzés tudását a napi projektmunkában hasznosítsam. Ezzel szemben a külső tanácsadók megbízása jóval többe kerül."
         }
       ],
       "teaches": [
@@ -287,46 +197,34 @@
     },
     {
       "id": "b2-16-05-check-1",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "sentence": "A terv nehéz, ____ nem mondunk le róla.",
-      "hint": "nevertheless",
-      "english": "The plan is hard; nevertheless, we do not give it up.",
-      "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "mindazonáltal",
-        "ugyanakkor"
-      ]
-    },
-    {
-      "id": "b2-16-05-check-2",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "check",
-      "question": "Which term describes a formal public declaration of one's stance on a controversial issue?",
+      "question": "Which sentence expresses 'Anna strives to have management promote talented career starters' using a cataphoric clause?",
       "options": [
-        "állásfoglalás",
-        "híresztelés",
-        "kézirat"
+        "Anna arra törekszik, hogy a vezetőség előléptesse a tehetséges pályakezdőket.",
+        "Anna ahhoz törekszik, hogy a vezetőség előléptette a tehetséges pályakezdőket.",
+        "Anna abban törekszik, hogy a vezetőség előléptetné a tehetséges pályakezdőket."
       ],
       "correct": 0,
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
-      ]
+        "b2-cataphoric-clauses"
+      ],
+      "distractor_skills": {
+        "1": "definite-past",
+        "2": "nek-conditional"
+      }
     },
     {
       "id": "b2-16-05-reading-1",
       "type": "multiple-choice",
       "category": "reading",
       "stage": "reading",
-      "question": "Miért aggódott a szerkesztő a történetben?",
+      "question": "What discrepancy did Károly discover in the international consulting firm's final offer?",
       "options": [
-        "Félt, hogy a cenzúra és a sajtóper bajt okoz a lapnak.",
-        "Nem kapott elég cikket a másnapi laphoz.",
-        "Azt akarta, hogy Ady a kormány mellett írjon."
+        "It demanded five days of office attendance despite promising hybrid working earlier.",
+        "It cut the advertised three-month probation down to a single unpaid trial afternoon.",
+        "It required him to relocate abroad immediately before his trial task was assessed."
       ],
       "correct": 0
     },
@@ -335,26 +233,26 @@
       "type": "multiple-choice",
       "category": "reading",
       "stage": "reading",
-      "question": "Mit mond Ady a történetben a hivatalos sajtóról?",
+      "question": "Why did Anna consider the smaller Budapest studio's onboarding approach healthier during probation?",
       "options": [
-        "Hamis képet mutat: szerinte rossz az emberek élete.",
-        "Igazat ír: szerinte jó az emberek élete.",
-        "Nem fontos, mert kevesen olvassák."
+        "Because newcomers work completely alone without meetings during their first six months.",
+        "Because the line manager has a senior mentor train newcomers gradually for the long term.",
+        "Because the studio skips performance reviews and promotes every applicant automatically."
       ],
-      "correct": 0
+      "correct": 1
     },
     {
       "id": "b2-16-05-reading-3",
       "type": "multiple-choice",
       "category": "reading",
       "stage": "reading",
-      "question": "Mit döntött végül a szerkesztő a történetben?",
+      "question": "What condition did Károly successfully secure during Monday morning's salary negotiation?",
       "options": [
-        "A vezércikk másnap megjelenik, és vállalják a kockázatot.",
-        "Nem adja ki a cikket, mert túl éles a hangja.",
-        "Másik cikket kér Adytól, egy könnyű írást."
+        "Immediate exemption from core working hours and five weeks of extra paid leave.",
+        "Written confirmation that his requested salary takes effect after the three-month probation.",
+        "A full reimbursement for his cover letter translation and previous university tuition."
       ],
-      "correct": 0
+      "correct": 1
     }
   ]
 }

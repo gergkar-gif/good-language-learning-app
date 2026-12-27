@@ -101,16 +101,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Az ipari beavatkozások ____ csökkent a madárfajok száma.",
-      "hint": "as a consequence of",
-      "english": "As a consequence of the industrial interventions, the number of bird species decreased.",
+      "sentence": "A folyami szennyezés _____ szigorú vízminőségi vizsgálatot rendelt el a felügyelőség.",
+      "hint": "with regard to",
+      "answer": "tekintetében",
+      "english": "With regard to river pollution, the inspectorate ordered a strict water quality examination.",
       "teaches": [
-        "causal-postpositions"
-      ],
-      "answers": [
-        "következtében",
-        "hatására",
-        "folytán"
+        "b2-relational-compounds"
       ]
     },
     {
@@ -136,28 +132,32 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
+        "Védett",
+        "ártér",
+        "létesült,",
+        "amely",
+        "mellett",
+        "gazdag",
         "vizes",
-        "élőhelyek",
-        "megőrzése",
-        "céljából",
-        "korlátozzák",
-        "a",
-        "gyárakat."
+        "ökoszisztéma",
+        "alakult",
+        "ki."
       ],
       "solution": [
-        "A",
+        "Védett",
+        "ártér",
+        "létesült,",
+        "amely",
+        "mellett",
+        "gazdag",
         "vizes",
-        "élőhelyek",
-        "megőrzése",
-        "céljából",
-        "korlátozzák",
-        "a",
-        "gyárakat."
+        "ökoszisztéma",
+        "alakult",
+        "ki."
       ],
-      "english": "With the purpose of preserving wetland habitats, they restrict the factories.",
+      "english": "A protected floodplain was established beside which a rich wetland ecosystem developed.",
       "teaches": [
-        "formal-purpose"
+        "b2-relative-postpositions"
       ]
     },
     {
@@ -204,6 +204,22 @@
       ]
     },
     {
+      "id": "b2-24-03-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A korszerű vízgazdálkodás nyomán kétszeresére nőtt a védett élőhely, és erősödött a biológiai sokféleség.",
+      "options": [
+        "Industrial river pollution doubled because water management funding was cut in half.",
+        "Improved water management doubled the protected wetland habitat and aided biodiversity.",
+        "Strict reserve boundaries reduced agricultural water usage by half across the valley."
+      ],
+      "correct": 1,
+      "teaches": [
+        "b2-proportional-rates"
+      ]
+    },
+    {
       "id": "b2-24-03-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
@@ -236,21 +252,21 @@
       "prompt": [
         {
           "speaker": "Gazdálkodó",
-          "text": "Milyen vízgazdálkodásra van szükség?"
+          "text": "Mikorra tértek vissza a vízimadarak a felújított ártérre?"
         },
         {
           "speaker": "Vízügyi felügyelő",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "Olyanra, amelynek eredményeképpen a talaj nem szárad ki.",
-        "Olyanra, amely eredményeképpen a talaj nem szárad ki.",
-        "Olyanra, amelyet eredményeképpen a talaj nem szárad ki."
+        "Mire az új vízgazdálkodás helyreállította az élőhelyet, addigra a madarak visszatértek.",
+        "Mire az új vízgazdálkodás helyreállítja az élőhelyet, addig a madarak visszatértek.",
+        "Amikorra az új vízgazdálkodás helyreállítaná az élőhelyet, már a madarak visszatérnek."
       ],
       "correct": 0,
       "teaches": [
-        "causal-postpositions"
+        "b2-temporal-framing"
       ]
     },
     {
@@ -285,19 +301,18 @@
     },
     {
       "id": "b2-24-03-check-1",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "sentence": "Az ipari szennyezés ____ csökkent a madarak száma.",
-      "hint": "as a consequence of",
-      "english": "As a consequence of industrial pollution, the number of birds decreased.",
-      "teaches": [
-        "causal-postpositions"
+      "question": "Which sentence uses an agentless modal construction to describe curbing pollution?",
+      "options": [
+        "Korszerű szűrőberendezésekkel hatékonyan visszaszorítható az ipari szennyezés a folyón.",
+        "Korszerű szűrőberendezésekkel a mérnökök gyorsan visszaszorítják a folyami szennyezést.",
+        "Korszerű szűrőberendezésekkel az üzem igazgatója csökkentette az ipari szennyezést."
       ],
-      "answers": [
-        "következtében",
-        "hatására",
-        "folytán"
+      "correct": 0,
+      "teaches": [
+        "agentless-constructions"
       ]
     },
     {

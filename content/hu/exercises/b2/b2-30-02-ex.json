@@ -106,16 +106,23 @@
     },
     {
       "id": "b2-30-02-controlled-4",
-      "type": "fill-blank",
-      "category": "vocabulary",
+      "type": "multiple-choice",
+      "category": "grammar",
       "stage": "controlled",
-      "sentence": "A beadvány szerzője a törvényre ____.",
-      "hint": "referred / cited",
-      "answer": "hivatkozott",
-      "english": "The author of the petition cited the law.",
+      "question": "Which sentence uses a relative clause with a postposition to cite the legal basis of a petition?",
+      "options": [
+        "Miközben vitatták az új törvénycikket, a lakosok előkészítették a beadványt.",
+        "Amint kihirdették az új törvénycikket, a lakosok benyújtották a beadványt.",
+        "A jogász megjelölte a törvénycikket, amely alapján benyújtották a beadványt."
+      ],
+      "correct": 2,
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
-      ]
+        "b2-relative-postpositions"
+      ],
+      "distractor_skills": {
+        "1": "miutan-mielott",
+        "0": "mig-egyidejuseg"
+      }
     },
     {
       "id": "b2-30-02-practice-1",
@@ -133,44 +140,42 @@
     {
       "id": "b2-30-02-practice-2",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "jogász",
+        "lenne",
+        "beszámolni",
+        "vizsgálat",
+        "Célszerű",
+        "írásban",
         "a",
-        "beadványban",
-        "a",
-        "vonatkozó",
-        "jogszabályokra",
-        "hivatkozott."
+        "eredményéről."
       ],
       "solution": [
-        "A",
-        "jogász",
+        "Célszerű",
+        "lenne",
+        "írásban",
+        "beszámolni",
         "a",
-        "beadványban",
-        "a",
-        "vonatkozó",
-        "jogszabályokra",
-        "hivatkozott."
+        "vizsgálat",
+        "eredményéről."
       ],
-      "english": "The lawyer cited the relevant regulations in the petition.",
+      "english": "It would be advisable to report in writing on the findings of the inquiry.",
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
+        "diplomatic-softening"
       ]
     },
     {
       "id": "b2-30-02-practice-3",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "Az ombudsman éves jelentésében részletesen ____ a gyermekjogok helyzetéről.",
-      "hint": "reported on",
-      "answer": "beszámolt",
-      "english": "The ombudsman reported in detail in his annual report on the situation of children's rights.",
+      "sentence": "A zárt ülés után részletes közleményben _____ a benyújtott beadványok sorsáról.",
+      "hint": "reported without naming the doer, past 3pl",
+      "answer": "beszámoltak",
+      "english": "After the closed session, the fate of the submitted petitions was reported on in a detailed communiqué.",
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
+        "agentless-constructions"
       ]
     },
     {
@@ -302,17 +307,28 @@
     {
       "id": "b2-30-02-check-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "Which verb requires the delative case (-ról/-ről) to express delivering an official report?",
+      "question": "Which sentence uses the figurative preverb verb 'kitér' to mean addressing an issue in a report?",
       "options": [
-        "beszámol",
-        "hivatkozik",
-        "kitér"
+        "Az előadó a beszámolójában részletesen kitért a lakossági beadványok érveire.",
+        "A sofőr a kereszteződésben hirtelen kitért a szemből érkező teherautó elől.",
+        "A kerékpáros az esős úton óvatosan kitért a mély pocsolyák mellé a kapunál."
       ],
       "correct": 0,
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
+        "b2-figurative-preverbs"
+      ]
+    },
+    {
+      "id": "b2-30-02-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A bizottság meggyőződött arról, hogy a benyújtott beadvány megfelel a törvénynek.",
+      "english": "The committee verified that the submitted petition complies with the law.",
+      "teaches": [
+        "b2-cataphoric-clauses"
       ]
     }
   ]

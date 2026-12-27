@@ -87,17 +87,17 @@
     {
       "id": "b2-30-03-controlled-3",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "question": "Which verb correctly pairs with 'vizsgálat' in 'Az ombudsman hivatalból átfogó vizsgálatot ____'?",
+      "question": "Which sentence proposes greater institutional transparency with a B2 diplomatic conditional?",
       "options": [
-        "indított",
-        "tért",
-        "kötött"
+        "Az átláthatóság hiánya miatt az újságíró azonnal pert indított a bíróságon.",
+        "Az átláthatóság érdekében célszerű lenne közzétenni a közpénzek felhasználását.",
+        "Az ombudsman jelentése részletesen elemezte az elszámoltathatóság kérdését."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
+        "diplomatic-softening"
       ]
     },
     {
@@ -116,14 +116,14 @@
     {
       "id": "b2-30-03-practice-1",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "A hivatal köteles biztosítani a döntések teljes ____.",
-      "hint": "transparency",
-      "answer": "átláthatóságát",
-      "english": "The office is obliged to ensure the full transparency of its decisions.",
+      "sentence": "A lakossági bejelentés nyomán hivatalból _____ a gyanús közbeszerzési szerződéseket.",
+      "hint": "investigated without naming the doer, past 3pl definite",
+      "answer": "kivizsgálták",
+      "english": "Following the citizen report, the suspicious public procurement contracts were investigated ex officio.",
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
+        "agentless-constructions"
       ]
     },
     {
@@ -172,31 +172,31 @@
     {
       "id": "b2-30-03-practice-4",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Minden",
-        "állampolgárnak",
-        "joga",
-        "van",
-        "a",
-        "közérdekű",
-        "adatok",
-        "megismeréséhez."
+        "késik",
+        "az",
+        "az",
+        "kötelező.",
+        "Ha",
+        "is",
+        "irat,",
+        "átláthatóság"
       ],
       "solution": [
-        "Minden",
-        "állampolgárnak",
-        "joga",
-        "van",
-        "a",
-        "közérdekű",
-        "adatok",
-        "megismeréséhez."
+        "Ha",
+        "késik",
+        "is",
+        "az",
+        "irat,",
+        "az",
+        "átláthatóság",
+        "kötelező."
       ],
-      "english": "Every citizen has the right to access public interest data.",
+      "english": "Even if the document is delayed, transparency is mandatory.",
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
+        "even-if-ha-is"
       ]
     },
     {
@@ -302,17 +302,33 @@
     {
       "id": "b2-30-03-check-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "Which phrase designates government-held information accessible to the public by law?",
+      "question": "Which sentence expresses civic alienation from opaque institutions using a figurative preverb?",
       "options": [
-        "közérdekű adat",
-        "személyi titok",
-        "hivatali eskü"
+        "A bírósági ítélet kötelezte az intézményt a kért szerződések gyors kiadására.",
+        "Az ombudsman hivatala évente beszámol a közérdekű adatokkal kapcsolatos ügyekről.",
+        "Az átláthatóság hiánya miatt sok választópolgár elidegenedik a helyi közélettől."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
+        "b2-figurative-preverbs"
+      ]
+    },
+    {
+      "id": "b2-30-03-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az ombudsman vizsgálata nyomán végül közzétették a visszatartott közérdekű adatokat.",
+      "options": [
+        "Before the parliamentary debate, the ministry restricted access to the budget documents.",
+        "Following the ombudsman's inquiry, the withheld public-interest data were finally published.",
+        "Despite the journalist's lawsuit, the agency delayed the release of the annual figures."
+      ],
+      "correct": 1,
+      "teaches": [
+        "agentless-constructions"
       ]
     }
   ]

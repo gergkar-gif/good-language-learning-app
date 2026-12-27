@@ -69,19 +69,16 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Which sentence means 'On the one hand the internet was a big leap, on the other hand it brought new risks'?",
+      "question": "Which sentence uses a cleft structure to frame a technology policy debate?",
       "options": [
-        "Az internet egyrészt nagy ugrás volt, másrészt új kockázatokat hozott.",
-        "Az internet egyrészt nagy ugrás volt, hanem új kockázatokat hozott.",
-        "Az internet egyrészt nagy ugrás volt, ezért új kockázatokat hozott."
+        "A jövőkutatás új tanulmánya részletesen elemzi a digitális paradigmaváltás irányait.",
+        "A technológiai ugrás nyomán átalakulnak a nagyvállalatok és a közintézmények.",
+        "Nem a technológiai ugrás a kérdés, hanem az, hogy időben megszületik-e a szabályozás."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "egyreszt-masreszt"
-      ],
-      "distractor_skills": {
-        "1": "basic-connectors"
-      }
+        "b2-cleft-identification"
+      ]
     },
     {
       "id": "b2-35-05-controlled-3",
@@ -204,32 +201,45 @@
       ]
     },
     {
+      "id": "b2-35-05-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A technológiai ugrás annyira felgyorsította a változásokat, hogy a jogi szabályozás alig tart lépést vele.",
+      "options": [
+        "Legal regulation slowed technological change so that social impacts remained minimal.",
+        "Futurists predicted that strict rules would prevent another major paradigm shift soon.",
+        "The technological leap sped up change so much that regulation barely keeps pace with it."
+      ],
+      "correct": 2,
+      "teaches": [
+        "annyira-hogy"
+      ]
+    },
+    {
       "id": "b2-35-05-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Diák",
-          "text": "Mit hozott az internet?"
+          "speaker": "Képviselő",
+          "text": "Hogyan készíthetjük fel a társadalmat a közelgő digitális átállásra?"
         },
         {
-          "speaker": "Előadó",
-          "text": "____"
+          "speaker": "Jövőkutató",
+          "text": "_____"
         }
       ],
       "options": [
-        "Egyrészt sok új lehetőséget, másrészt új kockázatokat is.",
-        "Egyrészt sok új lehetőséget, hanem új kockázatokat is.",
-        "Egyrészt sok új lehetőséget, ezért új kockázatokat is."
+        "Célszerű lenne a szabályozást már a paradigmaváltás korai szakaszában kidolgozni.",
+        "Célszerű van a szabályozást már a paradigmaváltás korai szakaszában kidolgozni.",
+        "Célszerű lenne a szabályozást már a paradigmaváltás korai szakaszában kidolgoztuk."
       ],
       "correct": 0,
       "teaches": [
-        "egyreszt-masreszt"
-      ],
-      "distractor_skills": {
-        "1": "basic-connectors"
-      }
+        "diplomatic-softening"
+      ]
     },
     {
       "id": "b2-35-05-dialogue-2",
@@ -263,12 +273,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence with 'egyrészt ... másrészt ...' for an essay about new machines.",
-          "answer": "Egyrészt az új gépek sok feladatot megoldanak, másrészt sok embernek átképzésre lesz szüksége."
+          "prompt": "Write a forecast statement using 'annyira ..., hogy ...' with 'paradigmaváltás' and 'társadalmi hatás'.",
+          "answer": "A paradigmaváltás annyira mélyreható lesz, hogy a társadalmi hatás minden gazdasági ágazatot érinteni fog."
         }
       ],
       "teaches": [
-        "b2-technology-futurism-human-agency-vocab"
+        "annyira-hogy"
       ]
     },
     {

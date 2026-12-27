@@ -81,12 +81,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A kiállítás legszebb darabjai külön teremben vannak ____.",
-      "hint": "kiállít",
-      "answer": "kiállítva",
-      "english": "The finest pieces of the exhibition are displayed in a separate hall.",
+      "sentence": "A víz tükrében _____ fények különös mélységet adtak a tájképnek.",
+      "hint": "reflected",
+      "answer": "tükröződő",
+      "english": "The lights reflected in the mirror of the water gave a strange depth to the landscape.",
       "teaches": [
-        "participle-actions"
+        "participial-clauses"
       ]
     },
     {
@@ -137,12 +137,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Ez az olajfestmény még nincs teljesen ____.",
-      "hint": "befejez",
-      "answer": "befejezve",
-      "english": "This oil painting is not yet completely finished.",
+      "sentence": "Csak a naplemente fényénél _____ ki tisztán a távoli hegyek körvonalai.",
+      "hint": "took shape",
+      "answer": "rajzolódtak",
+      "english": "Only in the light of sunset did the contours of the distant mountains stand out clearly.",
       "teaches": [
-        "participle-actions"
+        "b2-focus-inversion"
       ]
     },
     {
@@ -224,21 +224,21 @@
       "prompt": [
         {
           "speaker": "Tanítvány",
-          "text": "Mi tetszik önnek a legjobban ezen a képen, mester?"
+          "text": "Mit csinált a festő a régi szénrajzokkal a sarokban?"
         },
         {
-          "speaker": "A mester",
-          "text": "____"
+          "speaker": "Mester",
+          "text": "_____"
         }
       ],
       "options": [
-        "Az, hogy a fák képe a vízben tükröződik, a távoli hegyek pedig elmosódnak.",
-        "Az, hogy a fák képe a vízben tükrözve van, a távoli hegyek pedig elmosódnak.",
-        "Az, hogy a fák képe a vízben tükröződik, a távoli hegyek pedig elmosódva vannak."
+        "Csendben nézegetve és javítgatva a félretett vázlatoknak.",
+        "Csendben nézegetni és javítgatni a félretett vázlatokat.",
+        "Csendben nézegette és javítgatta a félretett vázlatokat."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "participle-actions"
+        "b2-frequentative-verbs"
       ]
     },
     {
@@ -267,12 +267,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence stating that the painter's last sketch is not yet finished ('még nincs befejezve').",
-          "answer": "A művész utolsó vázlata még nincs teljesen befejezve."
+          "prompt": "Use a pre-nominal participial phrase ('a ködben lassan elmosódó vázlat') to describe an evening landscape.",
+          "answer": "A ködben lassan elmosódó vázlat titokzatos hangulatot árasztott."
         }
       ],
       "teaches": [
-        "participle-actions"
+        "participial-clauses"
       ]
     },
     {
@@ -302,6 +302,17 @@
       "correct": 0,
       "teaches": [
         "b2-aesthetics-vision-creative-obsession-vocab"
+      ]
+    },
+    {
+      "id": "b2-06-02-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A festő napokig javítgatta a vázlatot, amíg a körvonalak tisztán kirajzolódtak.",
+      "english": "The painter kept touching up the sketch for days until the contours stood out clearly.",
+      "teaches": [
+        "b2-frequentative-verbs"
       ]
     }
   ]

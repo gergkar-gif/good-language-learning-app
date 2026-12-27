@@ -6,32 +6,36 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "What is a 'vitairat' in Hungarian intellectual and political discourse?",
+      "question": "What logical turn does 'csakhogy' signal in 'Tetszik az álláshirdetés, csakhogy hiányzik belőle a bérsáv'?",
       "options": [
-        "a polemical treatise or pamphlet written to contest an opposing stance",
-        "a routine administrative protocol summarizing meeting minutes",
-        "a private collection of lyrical poetry"
+        "It introduces the crucial practical catch that tempers an attractive first impression.",
+        "It confirms that two separate job postings offer identical salaries and duties.",
+        "It explains the long-term career goal that motivated the applicant to apply."
       ],
       "correct": 0,
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "b2-workplace-career-interviews-vocab"
       ]
     },
     {
       "id": "b2-16-01-intro-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Which conjunction is used in high-register Hungarian to mean 'whereas in fact / while in truth'?",
+      "question": "Which sentence naturally expresses 'The job posting was published, whereas in fact the salary band had not been approved yet' without naming an agent?",
       "options": [
-        "holott",
-        "mivel",
-        "tehát"
+        "Közzétette az álláshirdetést, holott a bérsávot még nem hagyta jóvá.",
+        "Közzétenném az álláshirdetést, holott a bérsávot még nem hagynám jóvá.",
+        "Közzétették az álláshirdetést, holott a bérsávot még nem hagyták jóvá."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
-      ]
+        "agentless-constructions"
+      ],
+      "distractor_skills": {
+        "0": "definite-past",
+        "1": "nek-conditional"
+      }
     },
     {
       "id": "b2-16-01-controlled-1",
@@ -40,162 +44,123 @@
       "stage": "controlled",
       "pairs": [
         [
-          "jóllehet",
-          "although / albeit"
-        ],
-        [
-          "holott",
-          "whereas in fact"
-        ],
-        [
           "csakhogy",
-          "the catch being that / however"
+          "however, the catch is that"
         ],
         [
-          "közélet",
-          "public life"
+          "álláshirdetés",
+          "job advertisement"
+        ],
+        [
+          "motivációs levél",
+          "cover letter"
+        ],
+        [
+          "megpályáz",
+          "to apply for a post"
+        ],
+        [
+          "munkaköri leírás",
+          "job description"
+        ],
+        [
+          "bérsáv",
+          "salary band"
         ]
       ],
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "b2-workplace-career-interviews-vocab"
       ]
     },
     {
       "id": "b2-16-01-controlled-2",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Which connector best exposes the contradiction: 'Nyugalomról beszélnek, ____ a kormánypártok között mély viszály dúl'?",
-      "options": [
-        "holott",
-        "mert",
-        "tehát"
-      ],
-      "correct": 0,
-      "teaches": [
-        "adversative-contrast"
-      ]
-    },
-    {
-      "id": "b2-16-01-controlled-3",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Select the conjunction that introduces an insurmountable caveat or sudden complication:",
-      "options": [
-        "csakhogy",
-        "ámbár",
-        "ennélfogva"
-      ],
-      "correct": 0,
-      "teaches": [
-        "adversative-contrast"
-      ]
-    },
-    {
-      "id": "b2-16-01-controlled-4",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "controlled",
-      "sentence": "____ a terv jó, sok pénzbe kerül.",
-      "hint": "although / albeit",
-      "english": "Although the plan is good, it costs a lot of money.",
+      "sentence": "Jóllehet sokan jelentkeztek, Anna magabiztosan _____ a nyitott elemzői állást.",
+      "hint": "megpályáz, 3sg definite past",
+      "answer": "megpályázta",
+      "english": "Although many people applied, Anna confidently applied for the open analyst post.",
       "teaches": [
-        "concessive-annak-ellenere"
-      ],
-      "answers": [
-        "Jóllehet",
-        "Ámbár",
-        "Bár",
-        "Habár",
-        "Noha"
+        "b2-workplace-career-interviews-vocab"
       ]
     },
     {
       "id": "b2-16-01-practice-1",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "Mindenki támogatta a javaslatot, ____ a pénz még hiányzott hozzá.",
-      "hint": "however / the catch being that",
-      "english": "Everybody supported the proposal, only the money was still missing.",
+      "sentence": "A pozíció elsőre remeknek tűnt, _____ a munkaköri leírás túl sok esti ügyeletet írt elő.",
+      "hint": "conjunction introducing a sudden catch",
+      "answer": "csakhogy",
+      "english": "The position looked great at first, except that the job description required too many evening shifts.",
       "teaches": [
-        "adversative-contrast"
-      ],
-      "answers": [
-        "csakhogy",
-        "de",
-        "viszont",
-        "azonban"
+        "b2-workplace-career-interviews-vocab"
       ]
     },
     {
       "id": "b2-16-01-practice-2",
-      "type": "sentence-builder",
+      "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "tiles": [
-        "Nyugalomról",
-        "beszélnek,",
-        "holott",
-        "nagy",
-        "a",
-        "vita",
-        "."
-      ],
-      "solution": [
-        "Nyugalomról",
-        "beszélnek,",
-        "holott",
-        "nagy",
-        "a",
-        "vita",
-        "."
-      ],
-      "english": "They talk of calm, whereas in fact the dispute is big.",
+      "sentence": "Ámbár a jelentkező _____ számított, hogy feltüntetik a bérsávot, a számok kimaradtak.",
+      "hint": "az, sublative demonstrative before hogy",
+      "answer": "arra",
+      "english": "Albeit the applicant counted on the salary band being listed, the figures were left out.",
       "teaches": [
-        "adversative-contrast"
+        "b2-cataphoric-clauses"
       ]
     },
     {
       "id": "b2-16-01-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
+      "type": "sentence-builder",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "Az újságban megjelent ____ nagy vitát okozott.",
-      "hint": "polemical treatise",
-      "answer": "vitairat",
-      "english": "The polemical treatise that appeared in the newspaper caused a big debate.",
+      "tiles": [
+        "Jóllehet",
+        "elküldtem",
+        "a",
+        "motivációs",
+        "levelet,",
+        "a",
+        "pályázatot",
+        "még",
+        "nem",
+        "bírálták",
+        "el."
+      ],
+      "solution": [
+        "Jóllehet",
+        "elküldtem",
+        "a",
+        "motivációs",
+        "levelet,",
+        "a",
+        "pályázatot",
+        "még",
+        "nem",
+        "bírálták",
+        "el."
+      ],
+      "english": "Although I sent the cover letter, the application has not been assessed yet.",
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "agentless-constructions"
       ]
     },
     {
-      "id": "b2-16-01-practice-4",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "stage": "practice",
-      "tiles": [
-        "A",
-        "közélet",
-        "minden",
-        "állampolgár",
-        "közös",
-        "ügye",
-        "."
+      "id": "b2-16-01-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Frissítették a munkaköri leírást, holott a pontos bérsávról még nem született döntés.",
+      "options": [
+        "The job description was deleted after management lowered the published salary band.",
+        "The job description was updated, whereas in fact no decision had been made on the exact salary band yet.",
+        "The cover letter was approved because the applicant accepted the published salary band immediately."
       ],
-      "solution": [
-        "A",
-        "közélet",
-        "minden",
-        "állampolgár",
-        "közös",
-        "ügye",
-        "."
-      ],
-      "english": "Public life is the common concern of every citizen.",
+      "correct": 1,
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "agentless-constructions"
       ]
     },
     {
@@ -205,47 +170,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Újságíró",
-          "text": "Miért bírálja ilyen keményen az új oktatási törvényt?"
+          "speaker": "Károly",
+          "text": "Elküldted már a motivációs leveledet a meghirdetett projektvezetői állásra?"
         },
         {
-          "speaker": "Szakértő",
-          "text": "____"
+          "speaker": "Meg",
+          "text": "_____"
         }
       ],
       "options": [
-        "Mert a minisztérium esélyegyenlőséget hirdet, holott a törvény éppen növeli a társadalmi különbségeket.",
-        "Mert a minisztérium esélyegyenlőséget hirdet, mivel a törvény növeli a társadalmi különbségeket.",
-        "Mert a minisztérium esélyegyenlőséget hirdet, tehát nincsenek társadalmi különbségek."
+        "Még nem, ugyanis arra számítottam, hogy megadják a bérsávot, csakhogy ez kimaradt.",
+        "Még nem, ugyanis arról számítottam, hogy megadják a bérsávot, csakhogy ez kimaradt.",
+        "Még nem, ugyanis ahhoz számítottam, hogy megadják a bérsávot, csakhogy ez kimaradt."
       ],
       "correct": 0,
       "teaches": [
-        "adversative-contrast"
-      ]
-    },
-    {
-      "id": "b2-16-01-dialogue-2",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Főszerkesztő",
-          "text": "Mehet a vitairat második része az újságba?"
-        },
-        {
-          "speaker": "Szerkesztő",
-          "text": "____"
-        }
-      ],
-      "options": [
-        "Igen, jóllehet a jogász aggódik, a szerző vállalja a felelősséget.",
-        "Igen, holott a jogász aggódik, a szerző vállalja a felelősséget.",
-        "Igen, mert a jogász aggódik, a szerző vállalja a felelősséget."
-      ],
-      "correct": 0,
-      "teaches": [
-        "concessive-annak-ellenere"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -255,63 +195,28 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write with holott: They talk of peace, whereas in fact the dispute is big.",
-          "answer": "Békéről beszélnek, holott nagy a vita."
-        },
-        {
-          "prompt": "Write with jóllehet: Although the plan is good, it costs a lot of money.",
-          "answer": "Jóllehet a terv jó, sok pénzbe kerül."
+          "prompt": "Write in Hungarian using bármilyen vonzó is and csakhogy: Whatever appeal the job advertisement has (however attractive the job advertisement is), the catch is that the salary band is missing.",
+          "answer": "Bármilyen vonzó is az álláshirdetés, csakhogy a bérsáv hiányzik."
         }
       ],
       "teaches": [
-        "adversative-contrast"
-      ]
-    },
-    {
-      "id": "b2-16-01-writing-2",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write with csakhogy: Everybody supported the proposal, only the money was missing.",
-          "answer": "Mindenki támogatta a javaslatot, csakhogy hiányzott a pénz."
-        }
-      ],
-      "teaches": [
-        "adversative-contrast"
+        "concessive-indefinites"
       ]
     },
     {
       "id": "b2-16-01-check-1",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "sentence": "Sokan úgy gondolják, hogy nincs baj, ____ nagyon rossz a helyzet.",
-      "hint": "whereas in fact",
-      "english": "Many think that nothing is wrong, whereas in fact the situation is very bad.",
-      "teaches": [
-        "adversative-contrast"
-      ],
-      "answers": [
-        "holott",
-        "pedig"
-      ]
-    },
-    {
-      "id": "b2-16-01-check-2",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "check",
-      "question": "Which noun refers to the collective sphere of political and social affairs?",
+      "question": "Which sentence pairs 'ugyan' and 'hiszen' naturally when deciding to apply for a vacancy?",
       "options": [
-        "közélet",
-        "család",
-        "kávéház"
+        "Hiszen a munkaköri leírás rövid, ugyanakkor tilos megpályázni a meghirdetett állást.",
+        "Ugyan a munkaköri leírás rövid, érdemes megpályázni az állást, hiszen a csapat jó hírű.",
+        "Ugyan a csapat jó hírű, hiszen a jelölt még nem olvasta el a friss álláshirdetést."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "discourse-particles"
       ]
     }
   ]

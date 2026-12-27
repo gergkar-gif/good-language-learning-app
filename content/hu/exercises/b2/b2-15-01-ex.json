@@ -4,33 +4,37 @@
     {
       "id": "b2-15-01-intro-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "introduce",
-      "question": "What does the Hungarian noun 'cenzúra' mean?",
-      "options": [
-        "censorship",
-        "scientific publishing",
-        "free debate"
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-01-intro-2",
-      "type": "multiple-choice",
       "category": "grammar",
       "stage": "introduce",
-      "question": "Which sentence says that a book was banned without saying who banned it?",
+      "question": "Which sentence naturally expresses 'The full purchase price was transferred back' without naming who sent it?",
       "options": [
-        "Betiltották a könyvet.",
-        "Betiltotta a könyvet.",
-        "A könyvet betiltottak."
+        "Visszautalták a teljes vételárat a számlára.",
+        "Visszautalta a teljes vételárat a számlára.",
+        "Visszautalnám a teljes vételárat a számlára."
       ],
       "correct": 0,
       "teaches": [
         "agentless-constructions"
+      ],
+      "distractor_skills": {
+        "1": "definite-past",
+        "2": "nek-conditional"
+      }
+    },
+    {
+      "id": "b2-15-01-intro-2",
+      "type": "multiple-choice",
+      "category": "vocabulary",
+      "stage": "introduce",
+      "question": "What happened if two parcels met the fate described by 'elcserélték a rendeléseket'?",
+      "options": [
+        "The orders were cancelled before leaving the shop.",
+        "The orders were mixed up and swapped by mistake.",
+        "The orders were insured against damage in transit."
+      ],
+      "correct": 1,
+      "teaches": [
+        "b2-consumer-complaints-services-vocab"
       ]
     },
     {
@@ -40,28 +44,32 @@
       "stage": "controlled",
       "pairs": [
         [
-          "elhallgat",
-          "to keep silent about / conceal"
+          "elcserél",
+          "to mix up, to swap by mistake"
         ],
         [
-          "betilt",
-          "to ban / prohibit"
+          "visszautal",
+          "to transfer back by bank transfer"
         ],
         [
-          "megoldódik",
-          "to resolve itself"
+          "vételár",
+          "purchase price"
         ],
         [
-          "kiderül",
-          "to turn out / become clear"
+          "csomagpont",
+          "parcel pickup point"
         ],
         [
-          "cenzúra",
-          "censorship"
+          "futárszolgálat",
+          "courier service"
+        ],
+        [
+          "tisztázódik",
+          "to get cleared up"
         ]
       ],
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "b2-consumer-complaints-services-vocab"
       ]
     },
     {
@@ -69,123 +77,82 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Az önkényuralom idején sok bátor író művét ____.",
-      "hint": "they banned",
-      "answer": "betiltották",
-      "english": "During the tyranny, the works of many courageous writers were banned.",
-      "teaches": [
-        "agentless-constructions"
-      ]
-    },
-    {
-      "id": "b2-15-01-controlled-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "controlled",
-      "sentence": "A diktatúrában szigorú ____ volt, ezért sok könyvet betiltottak.",
-      "hint": "censorship",
-      "answer": "cenzúra",
-      "english": "Under the dictatorship there was strict censorship, so many books were banned.",
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-01-controlled-4",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Which sentence uses a middle verb in -ódik to show spontaneous resolution?",
-      "options": [
-        "A vitás kérdés szerencsére békés úton megoldódott.",
-        "A vitás kérdés szerencsére békés úton megoldotta.",
-        "A vitás kérdés szerencsére békés útra megoldódott."
-      ],
-      "correct": 0,
+      "sentence": "A raktárban sajnos _____ a két azonos nevű vásárló csomagját.",
+      "hint": "elcserél, 3pl definite past",
+      "answer": "elcserélték",
+      "english": "At the warehouse, the parcels of the two identically named shoppers were unfortunately mixed up.",
       "teaches": [
         "agentless-constructions"
       ]
     },
     {
       "id": "b2-15-01-practice-1",
-      "type": "sentence-builder",
+      "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "tiles": [
-        "A",
-        "mérnököt",
-        "egy",
-        "őszi",
-        "délutánon",
-        "váratlanul",
-        "letartóztatták",
-        "."
-      ],
-      "solution": [
-        "A",
-        "mérnököt",
-        "egy",
-        "őszi",
-        "délutánon",
-        "váratlanul",
-        "letartóztatták",
-        "."
-      ],
-      "english": "The engineer was unexpectedly arrested on an autumn afternoon.",
+      "sentence": "Egy rövid telefonhívás után a kellemetlen félreértés gyorsan _____.",
+      "hint": "tisztázódik, 3sg past",
+      "answer": "tisztázódott",
+      "english": "After a brief phone call, the awkward misunderstanding was quickly cleared up.",
       "teaches": [
         "agentless-constructions"
       ]
     },
     {
       "id": "b2-15-01-practice-2",
-      "type": "substitution",
-      "category": "grammar",
+      "type": "fill-blank",
+      "category": "vocabulary",
       "stage": "practice",
-      "base_sentence": "Hamarosan kiderült a dolog a tárgyaláson.",
-      "base_word": "kiderült",
-      "options": [
-        {
-          "word": "tisztázódott",
-          "inflected": "tisztázódott",
-          "sentence": "Hamarosan tisztázódott a dolog a tárgyaláson.",
-          "gloss": "became cleared up"
-        },
-        {
-          "word": "megoldódott",
-          "inflected": "megoldódott",
-          "sentence": "Hamarosan megoldódott a dolog a tárgyaláson.",
-          "gloss": "got resolved"
-        }
-      ],
+      "sentence": "A hibás termék visszaküldése után öt napon belül visszautalták a _____.",
+      "hint": "purchase price, accusative",
+      "answer": "vételárat",
+      "english": "Within five days of returning the faulty item, the purchase price was transferred back.",
       "teaches": [
-        "agentless-constructions"
+        "b2-consumer-complaints-services-vocab"
       ]
     },
     {
       "id": "b2-15-01-practice-3",
-      "type": "fill-blank",
+      "type": "sentence-builder",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Az újságban sokáig ____ a legfontosabb tényeket.",
-      "hint": "elhallgat, 3pl past, definite",
-      "answer": "elhallgatták",
-      "english": "For a long time they concealed the most important facts in the newspaper.",
+      "tiles": [
+        "A",
+        "csomagponton",
+        "hamar",
+        "kiderült,",
+        "hogy",
+        "sérült",
+        "a",
+        "küldemény."
+      ],
+      "solution": [
+        "A",
+        "csomagponton",
+        "hamar",
+        "kiderült,",
+        "hogy",
+        "sérült",
+        "a",
+        "küldemény."
+      ],
+      "english": "At the parcel pickup point, it quickly turned out that the shipment was damaged.",
       "teaches": [
         "agentless-constructions"
       ]
     },
     {
-      "id": "b2-15-01-practice-4",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "practice",
-      "question": "Which sentence is the natural Hungarian way to say \"The book was banned\"?",
+      "id": "b2-15-01-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A futárszolgálatnál elcserélték a címkéket, de a panasz két nap alatt megoldódott.",
       "options": [
-        "Betiltották a könyvet.",
-        "A könyv be lett tiltva.",
-        "Betiltotta a könyvet."
+        "The courier service lost the parcel, and the complaint remained unresolved.",
+        "The labels were mixed up at the courier service, but the complaint was resolved in two days.",
+        "The labels were printed at the pickup point, so the courier delivered the parcel early."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "agentless-constructions"
       ]
@@ -197,43 +164,18 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Feleség",
-          "text": "Miért nem tud a család semmit a mérnökről?"
+          "speaker": "Károly",
+          "text": "Megtudtad végre, mi történt a csomagponton hagyott rendeléseddel?"
         },
         {
-          "speaker": "Ügyvéd",
+          "speaker": "Meg",
           "text": "_____"
         }
       ],
       "options": [
-        "Mert az egész ügyet elhallgatták.",
-        "Mert az egész ügy elhallgatták.",
-        "Mert az egész ügyet elhallgattak."
-      ],
-      "correct": 0,
-      "teaches": [
-        "agentless-constructions"
-      ]
-    },
-    {
-      "id": "b2-15-01-dialogue-2",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Kolléga",
-          "text": "Mikor derül ki végre az igazság a mérnökről?"
-        },
-        {
-          "speaker": "Barát",
-          "text": "_____"
-        }
-      ],
-      "options": [
-        "Csak akkor derül ki, ha az ügy bíróság elé kerül.",
-        "Csak akkor derül ki, ha az ügyet bíróság elé kerül.",
-        "Csak akkor derül ki, ha az ügy bíróság elé kerülnek."
+        "Igen, kiderült, hogy elcserélték a dobozt, de már visszautalták a vételárat.",
+        "Igen, kiderült, hogy feladtam a dobozt, és már kifizettem a teljes vételárat.",
+        "Nem, a futárszolgálat még nem nyitotta meg a szomszédos csomagpontot."
       ],
       "correct": 0,
       "teaches": [
@@ -247,23 +189,8 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write: The novel was banned, but people read it in secret.",
-          "answer": "A regényt betiltották, de az emberek titokban olvasták."
-        }
-      ],
-      "teaches": [
-        "agentless-constructions"
-      ]
-    },
-    {
-      "id": "b2-15-01-writing-2",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write: After many years the truth finally came out.",
-          "answer": "Sok év után végül kiderült az igazság."
+          "prompt": "Write in natural agentless Hungarian: They replaced the faulty appliance, and the misunderstanding was quickly cleared up.",
+          "answer": "Kicserélték a hibás készüléket, és a félreértés gyorsan tisztázódott."
         }
       ],
       "teaches": [
@@ -273,28 +200,15 @@
     {
       "id": "b2-15-01-check-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "check",
-      "question": "What does the verb 'megoldódik' express?",
-      "options": [
-        "to be resolved",
-        "to tie a tight knot",
-        "to make a mistake"
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-01-check-2",
-      "type": "fill-blank",
       "category": "grammar",
       "stage": "check",
-      "sentence": "A tárgyalások során minden félreértés békésen ____ a felek között.",
-      "hint": "cleared up",
-      "answer": "tisztázódott",
-      "english": "In the course of the negotiations, every misunderstanding cleared up peacefully between the parties.",
+      "question": "Why does standard B2 Hungarian prefer 'Kicserélték a csomagot' over 'A csomag ki lett cserélve'?",
+      "options": [
+        "Because Hungarian forbids using past tense verbs with inanimate subjects.",
+        "Because middle verbs in Hungarian can express future delivery schedules.",
+        "Because 3rd-person plural active verbs avoid clumsy calqued passive structures."
+      ],
+      "correct": 2,
       "teaches": [
         "agentless-constructions"
       ]

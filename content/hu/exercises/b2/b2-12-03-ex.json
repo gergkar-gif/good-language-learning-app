@@ -65,19 +65,16 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Choose the correct form before 'céljából': 'A hibák ____ céljából új szabályt hoztak.'",
+      "question": "Which sentence expresses 'The designer had the machine shop manufacture the first prototype'?",
       "options": [
-        "ellenőrzése",
-        "ellenőrizni",
-        "ellenőrzött"
+        "A tervező a gépműhelyben saját maga gyártotta az első kísérleti prototípust.",
+        "A tervező a gépműhellyel legyártatta a mérés céljából tervezett első prototípust.",
+        "A tervező a gépműhelynek legyártotta a mérés céljából tervezett első prototípust."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "nominalization"
-      ],
-      "distractor_skills": {
-        "2": "past-participle-adjective"
-      }
+        "causative-verbal-derivations"
+      ]
     },
     {
       "id": "b2-12-03-controlled-3",
@@ -140,12 +137,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A gép ____ céljából új módszert használnak.",
-      "hint": "tervez, verbal noun, 3sg possessive",
-      "answer": "tervezése",
-      "english": "They use a new method for the purpose of designing the machine.",
+      "sentence": "A kutatócsoport _____ törekszik, hogy az új prototípus hatékonysága meghaladja a korábbi modellekét.",
+      "hint": "cataphoric demonstrative required by törekszik before hogy",
+      "answer": "arra",
+      "english": "The research team strives for the efficiency of the new prototype to exceed that of earlier models.",
       "teaches": [
-        "nominalization"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -190,6 +187,22 @@
       ]
     },
     {
+      "id": "b2-12-03-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A hatékonyság növelése érdekében megépített prototípus már az első teszten kiválóan működött.",
+      "options": [
+        "The engineers dismantled the first prototype because its energy efficiency fell short of targets.",
+        "The prototype built in order to increase efficiency worked excellently even on the very first test.",
+        "Several further trials will be required before the experimental prototype can be tested under load."
+      ],
+      "correct": 1,
+      "teaches": [
+        "participial-clauses"
+      ]
+    },
+    {
       "id": "b2-12-03-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
@@ -221,22 +234,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Laborvezető",
-          "text": "Miért csináltátok meg még egyszer a mérést?"
+          "speaker": "Dóra",
+          "text": "Megéri még egy kísérleti modellt építeni a pontosabb tesztelés végett?"
         },
         {
-          "speaker": "Kutató",
-          "text": "____"
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "A pontosság végett és a hibák ellenőrzése érdekében csináltuk meg még egyszer.",
-        "A pontosságot végett és a hibák ellenőrzése érdekében csináltuk meg még egyszer.",
-        "A pontosság végett és a hibák ellenőrizni érdekében csináltuk meg még egyszer."
+        "Nem, mert a magasabb hatékonyság érdekében már egyetlen mérésre sincs szükség.",
+        "Igen, mert a prototípus építése nélkül is magától megduplázódott a hatékonyság.",
+        "Igen, bármilyen költséges is a prototípus, a hatékonyság növelése érdekében megéri."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "formal-purpose"
+        "concessive-indefinites"
       ]
     },
     {
@@ -265,12 +278,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Use 'a félreértések elkerülése végett' in a formal sentence about project documentation.",
-          "answer": "A félreértések elkerülése végett minden műszaki módosítást írásban rögzítettünk."
+          "prompt": "Write a sentence with a pre-nominal participial clause modifying 'prototípus' (e.g. 'a hatékonyság növelése érdekében épített prototípus').",
+          "answer": "A hatékonyság növelése érdekében megépített prototípus minden terhelési próbát kiállt."
         }
       ],
       "teaches": [
-        "formal-purpose"
+        "participial-clauses"
       ]
     },
     {

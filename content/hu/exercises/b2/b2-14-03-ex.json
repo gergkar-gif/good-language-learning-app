@@ -93,18 +93,21 @@
     {
       "id": "b2-14-03-controlled-4",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "question": "Which sentence emphasizes an unbroken continuous state from a past starting point?",
+      "question": "Which sentence expresses gradual, repeated adjustment of the editing rhythm using a frequentative verb?",
       "options": [
-        "Amióta csak a telepen él, nem látott más embert a mesteren kívül.",
-        "Amint megérkezett a telepre, azonnal aludni tért a szobájában.",
-        "Miközben a telepen élt, sokat sétált a közeli faluban."
+        "A vágó egész éjjel finomítgatta a feszült jelenet belső ritmusát.",
+        "A vágó másnap reggel megjavíttatta a vetítőterem hibás hangfalát.",
+        "A vágó egyetlen mozdulattal lerövidítette a nyitó jelenet végét."
       ],
       "correct": 0,
       "teaches": [
-        "b2-visual-storytelling-perspective-time-vocab"
-      ]
+        "b2-frequentative-verbs"
+      ],
+      "distractor_skills": {
+        "1": "causative-verbal-derivations"
+      }
     },
     {
       "id": "b2-14-03-practice-1",
@@ -166,14 +169,14 @@
     {
       "id": "b2-14-03-practice-3",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "A drámai filmben a kimondatlan szavak növelték a belső ____.",
-      "hint": "tension",
-      "answer": "feszültséget",
-      "english": "In the dramatic film, the unspoken words heightened the internal tension.",
+      "sentence": "A feszesebb ritmus kedvéért a rendező _____ a párbeszédeket a dramaturggal.",
+      "hint": "had shortened, past 3sg definite causative",
+      "answer": "lerövidíttette",
+      "english": "For the sake of a tighter rhythm, the director had the dramaturg shorten the dialogues.",
       "teaches": [
-        "b2-visual-storytelling-perspective-time-vocab"
+        "causative-verbal-derivations"
       ]
     },
     {
@@ -200,21 +203,21 @@
       "prompt": [
         {
           "speaker": "Kritikus",
-          "text": "Mitől lesz erős a jelenet szavak nélkül?"
+          "text": "Miért nem gyorsul fel a kamera mozgása a csúcsponton sem?"
         },
         {
-          "speaker": "Dramaturg",
-          "text": "____"
+          "speaker": "Rendező",
+          "text": "_____"
         }
       ],
       "options": [
-        "A képek kimért ritmusával és a belső feszültséggel.",
-        "A képek kimért ritmusán és a belső feszültséggel.",
-        "A képek kimért ritmusával és a belső feszültségen."
+        "Mert az operatőr a szűk díszletben óvatosan mozgatja a nehéz állványt.",
+        "Mert a kimért ritmus mégiscsak mélyebb feszültséget teremt a teremben.",
+        "Mert a színészek a próba elején elfelejtették a pontos végszavaikat."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "val-vel"
+        "discourse-particles"
       ]
     },
     {
@@ -274,18 +277,15 @@
     },
     {
       "id": "b2-14-03-check-1",
-      "type": "multiple-choice",
-      "category": "vocabulary",
+      "type": "fill-blank",
+      "category": "grammar",
       "stage": "check",
-      "question": "What does 'ritmus' mean?",
-      "options": [
-        "rhythm",
-        "colour",
-        "explosion"
-      ],
-      "correct": 0,
+      "sentence": "A néma csenddel _____ feszültség valahányszor visszatér, megáll a levegő.",
+      "hint": "heightened or intensified, past participle modifier",
+      "answer": "fokozott",
+      "english": "Whenever the tension heightened by silent pauses returns, the air stands still.",
       "teaches": [
-        "b2-visual-storytelling-perspective-time-vocab"
+        "participial-clauses"
       ]
     },
     {
@@ -299,6 +299,22 @@
       "english": "As often as he looked at the master, he understood the command immediately.",
       "teaches": [
         "b2-visual-storytelling-perspective-time-vocab"
+      ]
+    },
+    {
+      "id": "b2-14-03-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A vágás feszes ritmusa arra irányítja a néző figyelmét, hogy a feszültség nő.",
+      "options": [
+        "The slow movement of the camera conceals the actors' growing fear on the stage.",
+        "The tight pace of the editing directs the viewer's focus to the rising tension.",
+        "The sudden silence in the hall reminds the audience of the opening musical cue."
+      ],
+      "correct": 1,
+      "teaches": [
+        "b2-cataphoric-clauses"
       ]
     }
   ]

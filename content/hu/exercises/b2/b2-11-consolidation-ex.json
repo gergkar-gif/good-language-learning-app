@@ -3,74 +3,85 @@
   "exercises": [
     {
       "id": "b2-11-consolidation-1",
+      "type": "multiple-choice",
+      "category": "grammar",
+      "stage": "recognize",
+      "question": "Which sentence expresses 'Anna had her blood panel checked by the specialist before the follow-up exam'?",
+      "options": [
+        "Anna ellenőrizte a vérképét a szakorvossal a kontrollvizsgálat előtt.",
+        "Anna ellenőriztette a vérképét a szakorvossal a kontrollvizsgálat előtt.",
+        "Anna ellenőrződött a vérképével a szakorvosnál a kontrollvizsgálat előtt."
+      ],
+      "correct": 1,
+      "teaches": [
+        "causative-verbal-derivations"
+      ],
+      "distractor_skills": {
+        "0": "definite-past",
+        "2": "mediopassive-verbs-odik"
+      }
+    },
+    {
+      "id": "b2-11-consolidation-2",
+      "type": "multiple-choice",
+      "category": "grammar",
+      "stage": "recognize",
+      "question": "Which pre-nominal participial phrase means 'the prescription-only medicine prescribed by the doctor'?",
+      "options": [
+        "az orvos által felírt, receptköteles gyógyszer",
+        "az orvos által felíró, receptköteles gyógyszer",
+        "az orvostól felírt, receptköteles gyógyszert"
+      ],
+      "correct": 0,
+      "teaches": [
+        "participial-clauses"
+      ],
+      "distractor_skills": {
+        "1": "present-participle"
+      }
+    },
+    {
+      "id": "b2-11-consolidation-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "recognize",
       "pairs": [
         [
-          "felzaklat",
-          "to upset / to agitate"
+          "előjegyzés",
+          "appointment booking"
         ],
         [
-          "tépelődik",
-          "to brood / to agonize (-n)"
+          "émelygés",
+          "nausea"
         ],
         [
-          "kivetít",
-          "to project onto (-ra/-re)"
+          "zárójelentés",
+          "medical discharge summary"
         ],
         [
-          "önámítás",
-          "self-deception / self-delusion"
+          "magától",
+          "on its own, by itself"
+        ],
+        [
+          "vashiány",
+          "iron deficiency"
         ]
       ],
       "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
-      ]
-    },
-    {
-      "id": "b2-11-consolidation-2",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "recognize",
-      "question": "What does 'elidegenedik valakitől' mean?",
-      "options": [
-        "to grow alienated from someone",
-        "to identify deeply with someone",
-        "to forgive someone unconditionally"
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
-      ]
-    },
-    {
-      "id": "b2-11-consolidation-3",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "recognize",
-      "question": "Which sentence correctly pairs the reflexive pronoun 'magamat' with its verb?",
-      "options": [
-        "Már nem áltatom magamat üres ígéretekkel.",
-        "Már nem áltatok magamat üres ígéretekkel.",
-        "Már nem áltatlak magamat üres ígéretekkel."
-      ],
-      "correct": 0,
-      "teaches": [
-        "definite-vs-indefinite-conjugation"
+        "b2-healthcare-medical-consultations-vocab"
       ]
     },
     {
       "id": "b2-11-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A gyógyulás első lépése az őszinte ____, amely nem kerüli meg a nehéz kérdéseket sem.",
-      "hint": "self-examination",
-      "answer": "önvizsgálat",
-      "english": "The first step of healing is honest self-examination, which does not sidestep difficult questions either.",
+      "sentence": "Károly _____ panaszkodott a rendelőben, hogy esténként szédülés fogja el.",
+      "hint": "cataphoric demonstrative governed by panaszkodik before hogy",
+      "answer": "arra",
+      "english": "Károly complained at the clinic that dizziness comes over him in the evenings.",
       "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -78,12 +89,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A hosszú vita nem megoldotta, hanem még inkább ____ az ellentéteket.",
-      "hint": "elmélyít, past 3sg definite",
-      "answer": "elmélyítette",
-      "english": "The long debate did not resolve the differences, but deepened them even further.",
+      "sentence": "A tartós _____ és a sápadtság mögött gyakran egyszerű vashiány húzódik meg.",
+      "hint": "fáradékony, derived abstract noun in nominative singular",
+      "answer": "fáradékonyság",
+      "english": "Simple iron deficiency often lies behind persistent fatigue and paleness.",
       "teaches": [
-        "mediopassive-verbs-odik"
+        "sag-seg-nouns"
       ]
     },
     {
@@ -91,101 +102,80 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A kapitány órákig ____ a két lehetőség között: elmondja-e az álmát a feleségének, vagy hallgat.",
-      "hint": "vívódik, past 3sg",
-      "answer": "vívódott",
-      "english": "For hours the captain wrestled inwardly between two possibilities: whether to tell his wife his dream or to stay silent.",
+      "sentence": "Nem a gyógyszer, hanem egy vírusos fertőzés _____ ki az enyhe kiütést.",
+      "hint": "kivált, 3sg definite past, prefix inverts after focused subject",
+      "answer": "váltotta",
+      "english": "It was not the medication, but a viral infection that triggered the mild rash.",
       "teaches": [
-        "mediopassive-verbs-odik"
+        "b2-focus-inversion"
       ]
     },
     {
       "id": "b2-11-consolidation-7",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "in-context",
-      "question": "Select the sentence with the proper case government for both psychological verbs:",
-      "options": [
-        "Szembenézett a múltjával, és nem kételkedett többé a társában.",
-        "Szembenézett a múltját, és nem kételkedett többé a társával.",
-        "Szembenézett a múltjában, és nem kételkedett többé a társára."
-      ],
-      "correct": 0,
+      "type": "dictation",
+      "category": "listening",
+      "stage": "context",
+      "sentence": "Ügyelj arra, hogy a lábadozás alatt alaposan kipihend magad!",
+      "english": "Take care to get a proper rest during your convalescence!",
       "teaches": [
-        "mediopassive-verbs-odik"
+        "b2-cataphoric-clauses"
       ]
     },
     {
       "id": "b2-11-consolidation-8",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "in-context",
-      "prompt": [
-        {
-          "speaker": "Terapeuta",
-          "text": "Mi történik akkor, ha valaki évekig elfojtja a félelmeit?"
-        },
-        {
-          "speaker": "Páciens",
-          "text": "____"
-        }
-      ],
-      "options": [
-        "A szorongás nem oldódik fel magától, és az ember gyakran másokra vetíti ki a belső feszültségét.",
-        "A szorongás nem oldja fel magától, és az ember gyakran másokra vetíti ki a belső feszültségét.",
-        "A szorongás nem oldódik fel magától, és az ember gyakran másokkal vetíti ki a belső feszültségét."
-      ],
-      "correct": 0,
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "context",
+      "sentence": "Mivel a recept lejárt, Meg telefonon _____ egy új adagot a háziorvosával.",
+      "hint": "felírat, 3sg indefinite past",
+      "answer": "felíratott",
+      "english": "Because the prescription had expired, Meg had a new supply prescribed by her GP by phone.",
       "teaches": [
-        "mediopassive-verbs-odik"
+        "causative-verbal-derivations"
       ]
     },
     {
       "id": "b2-11-consolidation-9",
       "type": "multiple-choice",
       "category": "grammar",
-      "stage": "in-context",
-      "question": "What is the difference between 'A kapitány megnyugodott' and 'A kapitány megnyugtatta magát'?",
+      "stage": "context",
+      "question": "Which sentence expresses 'However mild the inflammation may be, it will not clear up on its own'?",
       "options": [
-        "The first is a spontaneous calming; the second is a deliberate effort to calm himself.",
-        "The first is plural, while the second is singular, as the verb endings show.",
-        "The first means he calmed someone else, while the second means he fell asleep soon."
+        "Legyen bármilyen enyhe is a gyulladás, nem fog magától elmúlni.",
+        "Volna bármilyen enyhe is a gyulladás, nem fog magától elmúlni.",
+        "Ha bármilyen enyhe volt a gyulladás, nem fog magától elmúlni."
       ],
       "correct": 0,
       "teaches": [
-        "mediopassive-verbs-odik"
-      ]
+        "concessive-indefinites"
+      ],
+      "distractor_skills": {
+        "1": "nek-conditional"
+      }
     },
     {
       "id": "b2-11-consolidation-10",
-      "type": "sentence-builder",
-      "category": "grammar",
-      "stage": "produce",
-      "tiles": [
-        "Ahelyett,",
-        "hogy",
-        "magába",
-        "zárkózott",
-        "volna,",
-        "őszintén",
-        "szembenézett",
-        "a",
-        "helyzettel."
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Meg",
+          "text": "Megjött már a múlt héten elvégzett vérvétel eredménye?"
+        },
+        {
+          "speaker": "Anna",
+          "text": "_____"
+        }
       ],
-      "solution": [
-        "Ahelyett,",
-        "hogy",
-        "magába",
-        "zárkózott",
-        "volna,",
-        "őszintén",
-        "szembenézett",
-        "a",
-        "helyzettel."
+      "options": [
+        "Igen, abban bízom, hogy a zárójelentésben javasolt utókezelés gyorsan hatni fog.",
+        "Igen, attól bízom, hogy a zárójelentést javasló utókezelés gyorsan hatni fog.",
+        "Igen, arra bízom, hogy a zárójelentés által javasló utókezelés gyorsan hatni fog."
       ],
-      "english": "Instead of withdrawing into himself, he honestly confronted the situation.",
+      "correct": 0,
       "teaches": [
-        "mediopassive-verbs-odik"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -195,31 +185,29 @@
       "stage": "produce",
       "tiles": [
         "A",
-        "féltékeny",
-        "férj",
-        "a",
-        "saját",
-        "bizonytalanságát",
-        "vetítette",
-        "ki",
-        "a",
-        "feleségére."
+        "háziorvos",
+        "által",
+        "kiállított",
+        "beutalóval",
+        "kértem",
+        "előjegyzést",
+        "az",
+        "ultrahangra."
       ],
       "solution": [
         "A",
-        "féltékeny",
-        "férj",
-        "a",
-        "saját",
-        "bizonytalanságát",
-        "vetítette",
-        "ki",
-        "a",
-        "feleségére."
+        "háziorvos",
+        "által",
+        "kiállított",
+        "beutalóval",
+        "kértem",
+        "előjegyzést",
+        "az",
+        "ultrahangra."
       ],
-      "english": "The jealous husband projected his own insecurity onto his wife.",
+      "english": "With the referral issued by the GP, I requested an appointment booking for the ultrasound.",
       "teaches": [
-        "mediopassive-verbs-odik"
+        "participial-clauses"
       ]
     },
     {
@@ -229,12 +217,27 @@
       "stage": "produce",
       "template": [
         {
-          "prompt": "Write a two-sentence psychological reflection using one valency pair ('felzaklat' / 'feloldódik' or 'megnyugtat' / 'megnyugszik'), one '-kodik/-ódik' verb, and one reflexive pronoun ('magába' or 'önmagával').",
-          "answer": "Bár a váratlan hír mélyen felzaklatta, nem zárkózott magába, és nem tépelődött feleslegesen. Amikor őszintén szembenézett a hibáival, a feszültség feloldódott benne, és végre megbékélt önmagával."
+          "prompt": "Write a sentence advising a friend to have themselves examined ('megvizsgáltatja magát') because persistent dizziness ('szédülés') does not go away on its own ('magától').",
+          "answer": "Érdemes megvizsgáltatnod magad a szakrendelésen, mert a tartós szédülés nem múlik el magától."
         }
       ],
       "teaches": [
-        "mediopassive-verbs-odik"
+        "causative-verbal-derivations"
+      ]
+    },
+    {
+      "id": "b2-11-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Write a sentence using 'attól tart, hogy...' or 'abban bízik, hogy...' about drug hypersensitivity ('túlérzékenység') or recovery ('regenerálódik').",
+          "answer": "Meg abban bízik, hogy a vaskúra alatt gyorsan regenerálódik a szervezete, és nem lép fel túlérzékenység."
+        }
+      ],
+      "teaches": [
+        "b2-cataphoric-clauses"
       ]
     }
   ]

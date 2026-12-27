@@ -6,15 +6,15 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "What does the adjective 'tárgyilagos' mean in administrative and critical contexts?",
+      "question": "What is a 'csereutalvány' when a store responds to a product return?",
       "options": [
-        "objective",
-        "highly emotional and aggressive",
-        "written in verse"
+        "An official inspection report issued by a technician.",
+        "An exchange voucher or store credit instead of cash.",
+        "A direct bank transfer refunding the purchase price."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "b2-consumer-complaints-services-vocab"
       ]
     },
     {
@@ -22,11 +22,11 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "introduce",
-      "question": "How do we turn \"Te hibáztál!\" into diplomatic Hungarian?",
+      "question": "Which sentence rewrites 'Elrontották a gépet, adják vissza a pénzem!' into effective formal B2 Hungarian?",
       "options": [
-        "Describe the matter impersonally, without 'you'.",
-        "Say it louder, and name who is to blame.",
-        "Add please, but still say 'you were wrong'."
+        "A készülék meghibásodott, ezért kérem, hogy a vételár visszatérítésre kerüljön.",
+        "Önök elrontották a készüléket, ezért azonnal adják vissza az árat készpénzben.",
+        "A készülék el lett rontva, úgyhogy küldjék vissza a pénzemet még ezen a héten."
       ],
       "correct": 0,
       "teaches": [
@@ -40,28 +40,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "fogalmazás",
-          "wording / phrasing / drafting"
+          "panaszlevél",
+          "letter of complaint"
         ],
         [
-          "tárgyilagos",
-          "objective / matter-of-fact"
+          "nyugta",
+          "receipt, sales slip"
         ],
         [
-          "átirat",
-          "rewrite / adaptation"
+          "csereutalvány",
+          "exchange voucher, store credit"
         ],
         [
-          "tisztáz",
-          "to clarify / clear up"
+          "fogyasztóvédelem",
+          "consumer protection"
         ],
         [
-          "álláspont",
-          "standpoint / position"
+          "meghibásodik",
+          "to break down, to develop a fault"
         ]
       ],
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "b2-consumer-complaints-services-vocab"
       ]
     },
     {
@@ -69,127 +69,84 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Kérjük a feleket, hogy határozottan képviseljék a kérdésben saját ____.",
-      "hint": "standpoint",
-      "answer": "álláspontjukat",
-      "english": "We ask the parties to firmly represent their own standpoint on the matter.",
-      "teaches": [
-        "agentless-constructions"
-      ]
-    },
-    {
-      "id": "b2-15-05-controlled-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "controlled",
-      "sentence": "A hivatalos válaszlevél gondos ____ megelőzte a felesleges vitát.",
-      "hint": "drafting",
-      "answer": "fogalmazása",
-      "english": "The careful drafting of the official response letter prevented unnecessary dispute.",
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-05-controlled-4",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Which version is the most diplomatic rewrite of \"A cég hazudott a számokról\"?",
-      "options": [
-        "Az adatok bizonyos pontosításra szorulnak.",
-        "A cég vezetői nem mondtak igazat a számokról.",
-        "A cég hazudott, a számok egyszerűen rosszak."
-      ],
-      "correct": 0,
+      "sentence": "A mellékelt nyugta bizonyítja, hogy a készülék két hét után _____.",
+      "hint": "meghibásodik, 3sg past",
+      "answer": "meghibásodott",
+      "english": "The attached receipt proves that the appliance broke down after two weeks.",
       "teaches": [
         "agentless-constructions"
       ]
     },
     {
       "id": "b2-15-05-practice-1",
+      "type": "fill-blank",
+      "category": "vocabulary",
+      "stage": "practice",
+      "sentence": "Elutasítás esetén a vásárló a _____ munkatársaihoz fordul segítségért.",
+      "hint": "consumer protection",
+      "answer": "fogyasztóvédelem",
+      "english": "In the event of rejection, the customer turns to consumer protection staff for help.",
+      "teaches": [
+        "b2-consumer-complaints-services-vocab"
+      ]
+    },
+    {
+      "id": "b2-15-05-practice-2",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "practice",
+      "sentence": "_____ felajánlották a csereutalványt, a jogszabály alapján a vételár visszautalását kérem.",
+      "hint": "admittedly, concessive discourse particle",
+      "answer": "Ugyan",
+      "english": "Although they offered an exchange voucher, under the regulations I request a refund of the purchase price.",
+      "teaches": [
+        "discourse-particles"
+      ]
+    },
+    {
+      "id": "b2-15-05-practice-3",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "practice",
       "tiles": [
         "A",
-        "tárgyilagos",
-        "hangnem",
-        "segít",
-        "tisztázni",
+        "panaszlevélhez",
         "a",
-        "vitatott",
-        "kérdéseket",
-        "."
+        "nyugta",
+        "másolata",
+        "is",
+        "csatolásra",
+        "került."
       ],
       "solution": [
         "A",
-        "tárgyilagos",
-        "hangnem",
-        "segít",
-        "tisztázni",
+        "panaszlevélhez",
         "a",
-        "vitatott",
-        "kérdéseket",
-        "."
+        "nyugta",
+        "másolata",
+        "is",
+        "csatolásra",
+        "került."
       ],
-      "english": "An objective tone helps clarify the disputed questions.",
+      "english": "A copy of the receipt was also attached to the letter of complaint.",
       "teaches": [
         "agentless-constructions"
       ]
     },
     {
-      "id": "b2-15-05-practice-2",
-      "type": "substitution",
-      "category": "grammar",
-      "stage": "practice",
-      "base_sentence": "A kérdés tisztázása mindkét fél érdeke.",
-      "base_word": "tisztázása",
+      "id": "b2-15-05-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Ugyan felajánlottak egy csereutalványt, ragaszkodom ahhoz, hogy a teljes vételárat utalják vissza.",
       "options": [
-        {
-          "word": "megvitatása",
-          "inflected": "megvitatása",
-          "sentence": "A kérdés megvitatása mindkét fél érdeke.",
-          "gloss": "discussion"
-        },
-        {
-          "word": "megoldása",
-          "inflected": "megoldása",
-          "sentence": "A kérdés megoldása mindkét fél érdeke.",
-          "gloss": "resolution"
-        }
+        "They accepted the exchange voucher gladly because the purchase price had already expired.",
+        "Although an exchange voucher was offered, I insist that the full purchase price be transferred back.",
+        "Unless an exchange voucher is offered soon, I will have the appliance repaired at my own expense."
       ],
+      "correct": 1,
       "teaches": [
-        "agentless-constructions"
-      ]
-    },
-    {
-      "id": "b2-15-05-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "practice",
-      "sentence": "Egy hivatalos levélben fontos a ____ hangnem.",
-      "hint": "objective",
-      "answer": "tárgyilagos",
-      "english": "In an official letter an objective tone is important.",
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-05-practice-4",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "practice",
-      "question": "Why is \"Az adatok pontosításra szorulnak\" more diplomatic than \"Hazudtál!\"?",
-      "options": [
-        "It does not blame a person.",
-        "It sounds louder.",
-        "It uses longer words only."
-      ],
-      "correct": 0,
-      "teaches": [
-        "agentless-constructions"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -199,47 +156,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Titkár",
-          "text": "Hogyan válaszoljunk erre a mérges levélre?"
+          "speaker": "Meg",
+          "text": "Mit tegyünk, ha az üzlet továbbra sem hajlandó visszautalni a pénzt?"
         },
         {
-          "speaker": "Igazgató",
+          "speaker": "Anna",
           "text": "_____"
         }
       ],
       "options": [
-        "Válaszoljunk tárgyilagosan, a tényekről írjunk, ne a személyről.",
-        "Válaszoljunk mi is mérgesen, és írjuk meg, hogy ő hibázott.",
-        "Ne válaszoljunk semmit, és felejtsük el a levelet."
+        "Küldjünk hivatalos panaszlevelet a nyugtával, majd forduljunk a fogyasztóvédelemhez.",
+        "Dobjuk ki nyugodtan a nyugtát, hiszen a meghibásodott gép már nem javítható meg.",
+        "Fogadjuk el a lejárt csereutalványt, és fizessük ki kétszer a teljes vételárat."
       ],
       "correct": 0,
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-05-dialogue-2",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Olvasó",
-          "text": "Ki volt Ancsa Jánosné mellett a nehéz években?"
-        },
-        {
-          "speaker": "Kritikus",
-          "text": "_____"
-        }
-      ],
-      "options": [
-        "Csak a kutyája, Niki.",
-        "A szomszédok és a régi barátok.",
-        "A minisztérium tisztviselői."
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "b2-consumer-complaints-services-vocab"
       ]
     },
     {
@@ -249,81 +181,57 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write: An objective tone helps clarify the matter.",
-          "answer": "A tárgyilagos hangnem segít tisztázni az ügyet."
+          "prompt": "Write the closing line of a formal panaszlevél requesting that the purchase price be refunded ('visszatérítésre kerül') and mentioning 'nyugta'.",
+          "answer": "Kérem, hogy a mellékelt nyugta alapján a teljes vételár nyolc napon belül visszatérítésre kerüljön."
         }
       ],
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-05-writing-2",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write: The matter was reviewed and a diplomatic rewrite was prepared.",
-          "answer": "Az ügy felülvizsgálatra került, és diplomáciai átirat készült."
-        }
-      ],
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "agentless-constructions"
       ]
     },
     {
       "id": "b2-15-05-check-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "check",
-      "question": "What does the verb 'tisztáz' mean?",
-      "options": [
-        "to clarify",
-        "to muddy the waters",
-        "to arrest without warrant"
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-05-check-2",
-      "type": "fill-blank",
       "category": "grammar",
       "stage": "check",
-      "sentence": "A helyzet békés rendezése érdekében felülvizsgálatra szorul az eddigi ____.",
-      "hint": "standpoint",
-      "answer": "álláspont",
-      "english": "In the interest of a peaceful resolution of the situation, the standpoint held so far needs review.",
+      "question": "Which sentence combines a causative verb and a cataphoric clause accurately in a written claim?",
+      "options": [
+        "A gépet átvizsgáltam, és ragaszkodom arra, hogy küldjenek csereutalványt.",
+        "A gépet átvizsgáltattam, és ragaszkodom ahhoz, hogy visszautalják a vételárat.",
+        "A gépet átvizsgáltatnám, és ragaszkodom abban, hogy visszautalták a vételárat."
+      ],
+      "correct": 1,
       "teaches": [
-        "agentless-constructions"
-      ]
+        "b2-cataphoric-clauses"
+      ],
+      "distractor_skills": {
+        "0": "definite-past",
+        "2": "nek-conditional"
+      }
     },
     {
       "id": "b2-15-05-reading-1",
       "type": "multiple-choice",
       "category": "reading",
       "stage": "reading",
-      "question": "Melyik korszak társadalmi légköréről ad korképet Déry Tibor Niki című kisregénye?",
+      "question": "Mi derült ki a kávéfőzőről, amikor Károly átvizsgáltatta a körúti márkaszervizzel?",
       "options": [
-        "A boldog békeidők polgári mindennapjairól.",
-        "A két világháború közötti erdélyi falu életéről.",
-        "Az 1950-es évek önkényuralmi rendszeréről és félelméről."
+        "Az, hogy gyári hiba történt, és a szükséges pótalkatrész hetekig nem érkezik meg.",
+        "Az, hogy a futárszolgálat útközben összetörte a kávéfőző üvegkancsóját.",
+        "Az, hogy a készülék hibátlanul működik, csak rossz kávét töltöttek bele."
       ],
-      "correct": 2
+      "correct": 0
     },
     {
       "id": "b2-15-05-reading-2",
       "type": "multiple-choice",
       "category": "reading",
       "stage": "reading",
-      "question": "Milyen nyelvi eszközt leplez le Déry Tibor a hivatalok működésének bemutatásakor?",
+      "question": "Miért nem akarta Meg elfogadni a webáruház első automatikus ajánlatát?",
       "options": [
-        "A népnyelvi fordulatok és a régi balladák túlzott használatát.",
-        "A személytelen, kitérő fogalmazást és az eufemizmusokat.",
-        "A katonai parancsok rövid, egyértelmű stílusát."
+        "Mert a webáruház egy használt cserekészüléket akart küldeni vidékre.",
+        "Mert a cég pénzvisszafizetés helyett csak csereutalványt ajánlott fel.",
+        "Mert a webáruház felszámította a csomagpont szállítási díját is."
       ],
       "correct": 1
     },
@@ -332,13 +240,13 @@
       "type": "multiple-choice",
       "category": "reading",
       "stage": "reading",
-      "question": "Mi adja a Niki című mű különleges érzelmi és művészi erejét?",
+      "question": "Hogyan zárult végül a panaszlevél elküldése után a kávéfőző ügye?",
       "options": [
-        "A hűséges kutya ártatlansága és a rideg hatalom ellentéte.",
-        "A bűnügyi nyomozás gyors fordulatai és váratlan megoldása.",
-        "A történelmi csaták részletes és szakszerű leírása a műben."
+        "A fogyasztóvédelem bírságot szabott ki, de a pénzt nem utalták vissza.",
+        "Károly saját költségén megjavíttatta a vízpumpát egy másik műhelyben.",
+        "Az üzletvezető elnézést kért, és elindult a teljes vételár visszautalása."
       ],
-      "correct": 0
+      "correct": 2
     }
   ]
 }

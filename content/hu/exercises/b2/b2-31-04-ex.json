@@ -210,27 +210,23 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Külföldi diplomata",
-          "text": "Milyen szabályokra kell ügyelnem egy hivatalos magyar vacsorán koccintáskor?"
+          "speaker": "Vendég",
+          "text": "Mit szólsz az ünnepi terítékhez és a szívélyes vendéglátáshoz?"
         },
         {
-          "speaker": "Protokollfőnök",
-          "text": "____"
+          "speaker": "Másik vendég",
+          "text": "_____"
         }
       ],
       "options": [
-        "Mindig nézzen a másik fél szemébe, emelje meg a poharát, és mondja tisztán, hogy 'Egészségére!'.",
-        "Mindig nézzen a másik fél szemére, emelje meg a poharát, és mondja tisztán, hogy 'Egészségére!'.",
-        "Mindig nézzen a másik fél szemében, emelje meg a poharát, és mondja tisztán, hogy 'Egészségére!'."
+        "Olyan meghitt a hangulat, mintha egy főúri kastélyba csöppentünk este.",
+        "Olyan meghitt a hangulat, mintha egy főúri kastélyba csöppentünk volna.",
+        "Olyan meghitt a hangulat, mintha egy főúri kastélyba csöppenünk együtt."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "movement-with-ba-be"
-      ],
-      "distractor_skills": {
-        "1": "ra-re",
-        "2": "ban-ben-in"
-      }
+        "mintha"
+      ]
     },
     {
       "id": "b2-31-04-dialogue-2",
@@ -314,6 +310,17 @@
       "correct": 0,
       "teaches": [
         "b2-gastronomy-conviviality-cultural-rituals-vocab"
+      ]
+    },
+    {
+      "id": "b2-31-04-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A házigazda olyan közvetlenül mondott pohárköszöntőt, mintha régi barátokat köszöntött volna.",
+      "english": "The host gave a toast so naturally, as if he had been greeting old friends.",
+      "teaches": [
+        "mintha"
       ]
     }
   ]

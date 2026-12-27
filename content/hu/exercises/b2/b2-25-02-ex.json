@@ -4,34 +4,38 @@
     {
       "id": "b2-25-02-intro-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Which adjective indicates that a party has a formal legal right to take an action?",
+      "question": "Which sentence correctly uses plural agreement with 'jogosult' or 'köteles'?",
       "options": [
-        "jogosult",
-        "köteles",
-        "tiltott"
+        "A felek köteles rögzíteni minden sérülést az átadási jegyzőkönyvben.",
+        "A felek kötelesek rögzíteni minden sérülést az átadási jegyzőkönyvben.",
+        "A felek kötelesnek rögzíteni minden sérülést az átadási jegyzőkönyvben."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-law-justice-constitutional-principles-vocab"
+        "formal-obligation"
       ]
     },
     {
       "id": "b2-25-02-intro-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What is the meaning of 'kötelezettség' in civil law?",
+      "question": "What does 'a beköltözéskor átadandó lakáskulcsok' mean in a move-in clause?",
       "options": [
-        "a legally binding duty or obligation to perform or refrain from an act",
-        "an optional suggestion given during mediation",
-        "a ceremonial greeting spoken at the beginning of a trial"
+        "The apartment keys that were lost prior to moving in.",
+        "The apartment keys currently being copied by the locksmith.",
+        "The apartment keys to be handed over upon moving in."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-law-justice-constitutional-principles-vocab"
-      ]
+        "future-participle-ando"
+      ],
+      "distractor_skills": {
+        "0": "past-participle-adjective",
+        "1": "present-participle"
+      }
     },
     {
       "id": "b2-25-02-controlled-1",
@@ -40,75 +44,39 @@
       "stage": "controlled",
       "pairs": [
         [
-          "jogosult",
-          "entitled / authorized"
+          "lakáskulcs",
+          "apartment key, flat key"
         ],
         [
-          "köteles",
-          "obligated / duty-bound"
+          "pótkulcs",
+          "spare key"
         ],
         [
-          "alkalmazandó",
-          "applicable / to be applied"
+          "átadási jegyzőkönyv",
+          "handover protocol, inspection report"
         ],
         [
-          "teljesítendő",
-          "to be fulfilled"
+          "karbantart",
+          "to maintain, to keep in good repair"
         ],
         [
-          "kötelezettség",
-          "obligation / statutory duty"
+          "kifestet",
+          "to have painted, to have redecorated"
         ]
       ],
       "teaches": [
-        "b2-law-justice-constitutional-principles-vocab"
+        "b2-renting-tenancy-contracts-vocab"
       ]
     },
     {
       "id": "b2-25-02-controlled-2",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Which form correctly completes: 'A munkavállaló ____ megismerni a rá vonatkozó nyilvántartást'?",
-      "options": [
-        "jogosult",
-        "jogosultan",
-        "jogosultak"
-      ],
-      "correct": 0,
-      "teaches": [
-        "formal-obligation"
-      ]
-    },
-    {
-      "id": "b2-25-02-controlled-3",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Choose the prescriptive participle for: 'a határidőn belül ____ szabályok' (rules to be observed):",
-      "options": [
-        "betartandó",
-        "betartott",
-        "betartó"
-      ],
-      "correct": 0,
-      "teaches": [
-        "future-participle-ando"
-      ],
-      "distractor_skills": {
-        "1": "past-participle-adjective",
-        "2": "present-participle"
-      }
-    },
-    {
-      "id": "b2-25-02-controlled-4",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A szerződő felek ____ betartani a határidőt.",
-      "hint": "obligated / duty-bound",
-      "answer": "kötelesek",
-      "english": "The contracting parties are obliged to keep the deadline.",
+      "sentence": "Hatvan napos felmondási idő mellett a bérlő _____ írásban felmondani a megállapodást.",
+      "hint": "entitled, singular predicate adjective",
+      "answer": "jogosult",
+      "english": "With a sixty-day notice period, the tenant is entitled to terminate the agreement in writing.",
       "teaches": [
         "formal-obligation"
       ]
@@ -118,130 +86,96 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A vitás kérdések eldöntésére a magyar polgári jog szabályai ____.",
-      "hint": "applicable / to be applied",
-      "answer": "alkalmazandók",
-      "english": "For the resolution of disputed questions, the rules of Hungarian civil law are applicable.",
+      "sentence": "A minden hónap tizedik napjáig _____ közös költség összegét a szerződés tartalmazza.",
+      "hint": "fizet, obligatory future participle",
+      "answer": "fizetendő",
+      "english": "The contract specifies the amount of the common building charge payable by the tenth day of each month.",
       "teaches": [
         "future-participle-ando"
       ]
     },
     {
       "id": "b2-25-02-practice-2",
+      "type": "fill-blank",
+      "category": "vocabulary",
+      "stage": "practice",
+      "sentence": "A főbejárathoz tartozó második _____ a tulajdonosnál maradt vészhelyzet esetére.",
+      "hint": "spare key",
+      "answer": "pótkulcs",
+      "english": "The second spare key for the main entrance remained with the owner in case of an emergency.",
+      "teaches": [
+        "b2-renting-tenancy-contracts-vocab"
+      ]
+    },
+    {
+      "id": "b2-25-02-practice-3",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Az",
-        "ügyfél",
-        "jogosult",
-        "megismerni",
-        "az",
-        "iratokat."
+        "A",
+        "bérbeadó",
+        "köteles",
+        "rendszeresen",
+        "karbantartani",
+        "a",
+        "központi",
+        "fűtésrendszert."
       ],
       "solution": [
-        "Az",
-        "ügyfél",
-        "jogosult",
-        "megismerni",
-        "az",
-        "iratokat."
+        "A",
+        "bérbeadó",
+        "köteles",
+        "rendszeresen",
+        "karbantartani",
+        "a",
+        "központi",
+        "fűtésrendszert."
       ],
-      "english": "The client is entitled to inspect the documents.",
+      "english": "The landlord is obligated to maintain the central heating system regularly.",
       "teaches": [
         "formal-obligation"
       ]
     },
     {
-      "id": "b2-25-02-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "practice",
-      "sentence": "A szerződésben rögzített ____ késedelem nélkül teljesítendők.",
-      "hint": "obligations",
-      "answer": "kötelezettségek",
-      "english": "The obligations established in the contract are to be fulfilled without delay.",
+      "id": "b2-25-02-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az átadási jegyzőkönyvben minden átadandó lakáskulcs rögzítésre került.",
+      "english": "Every apartment key to be handed over was recorded in the handover protocol.",
       "teaches": [
-        "b2-law-justice-constitutional-principles-vocab"
-      ]
-    },
-    {
-      "id": "b2-25-02-practice-4",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "stage": "practice",
-      "tiles": [
-        "A",
-        "törvényben",
-        "előírt",
-        "szabályok",
-        "mindenki",
-        "számára",
-        "kötelezőek."
-      ],
-      "solution": [
-        "A",
-        "törvényben",
-        "előírt",
-        "szabályok",
-        "mindenki",
-        "számára",
-        "kötelezőek."
-      ],
-      "english": "The rules prescribed in the statute are binding for everyone.",
-      "teaches": [
-        "b2-law-justice-constitutional-principles-vocab"
+        "agentless-constructions"
       ]
     },
     {
       "id": "b2-25-02-dialogue-1",
       "type": "dialogue-complete",
-      "category": "dialogue",
+      "category": "grammar",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Bíró",
-          "text": "Miért jogosult az ügyfele kártérítésre?"
+          "speaker": "Meg",
+          "text": "Ki hozza rendbe a nappali falát az új albérlők beköltözése előtt?"
         },
         {
-          "speaker": "Ügyvéd",
-          "text": "____"
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "Az alperes a szerződés alapján köteles volt a hibát elhárítani, így ügyfelem jogosult a kártérítésre.",
-        "Az alperes a szerződés alapján köteles volt a hibát elhárítani, így ügyfelem jogosult a kártérítésben.",
-        "Az alperes a szerződés alapján köteles volt a hibát elhárítani, így ügyfelem jogosult a kártérítést."
+        "A tulajdonos még a héten szakemberrel kifesteti az egész nappalit.",
+        "A tulajdonos még a héten saját kezűleg kifesti az egész nappalit.",
+        "A tulajdonos még a héten szakember nélkül kifestené az egész nappalit."
       ],
       "correct": 0,
       "teaches": [
-        "verb-government-ra-re"
-      ]
-    },
-    {
-      "id": "b2-25-02-dialogue-2",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Ügyvéd",
-          "text": "Elmondta az ügyfeleknek, mit kell tenniük?"
-        },
-        {
-          "speaker": "Asszisztens",
-          "text": "____"
-        }
+        "causative-verbal-derivations"
       ],
-      "options": [
-        "Igen, megmondtam nekik a betartandó szabályokat és a teljesítendő kötelezettségeket.",
-        "Igen, megmondtam nekik a betartandó szabályokat és a teljesítendő kötelezettségekkel.",
-        "Igen, megmondtam nekik a betartandó szabályokat és a teljesítendő kötelezettségekre."
-      ],
-      "correct": 0,
-      "teaches": [
-        "how-the-accusative-t-works"
-      ]
+      "distractor_skills": {
+        "1": "definite-vs-indefinite-conjugation",
+        "2": "nek-conditional"
+      }
     },
     {
       "id": "b2-25-02-writing-1",
@@ -250,56 +184,28 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a contractual clause using 'köteles' and 'biztosítani' regarding workplace safety.",
-          "answer": "A munkáltató köteles biztosítani a biztonságos munkafeltételeket."
+          "prompt": "Write a lease sentence using a causative form of 'kifestet' and 'köteles' or 'jogosult': Before handover, the owner had the flat painted, and the tenant is entitled to request a spare key.",
+          "answer": "Az átadás előtt a tulajdonos kifestette a lakást, és az albérlő jogosult pótkulcsot kérni."
         }
       ],
       "teaches": [
-        "formal-obligation"
-      ]
-    },
-    {
-      "id": "b2-25-02-writing-2",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write a formal sentence with 'alkalmazandó' specifying statutory rules in arbitration.",
-          "answer": "A választottbírósági eljárás során a felek megállapodása szerinti anyagi jogi normák alkalmazandók."
-        }
-      ],
-      "teaches": [
-        "future-participle-ando"
+        "causative-verbal-derivations"
       ]
     },
     {
       "id": "b2-25-02-check-1",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "check",
-      "sentence": "Az ügyfél is ____ másolatot kérni az iratokról.",
-      "hint": "entitled",
-      "answer": "jogosult",
-      "english": "The client, too, is entitled to ask for a copy of the documents.",
-      "teaches": [
-        "formal-obligation"
-      ]
-    },
-    {
-      "id": "b2-25-02-check-2",
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "check",
-      "question": "Which word means 'obligation' (a legal duty)?",
+      "question": "Why is an 'átadási jegyzőkönyv' signed when moving into a rented apartment?",
       "options": [
-        "kötelezettség",
-        "alkalmazandó",
-        "teljesítendő"
+        "To register the building manager as the new legal owner of the property.",
+        "To document the flat's initial condition, keys, and meter figures for both parties.",
+        "To replace the municipal tax return required from commercial office buildings."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-law-justice-constitutional-principles-vocab"
+        "b2-renting-tenancy-contracts-vocab"
       ]
     }
   ]

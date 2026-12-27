@@ -4,17 +4,17 @@
     {
       "id": "b2-33-02-intro-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Which formal syntagm expresses that a result logically arises from a pre-existing fact?",
+      "question": "Which formal causal phrase correctly completes 'A késés _____ alakult ki, hogy sűrű köd lepte el a pályát'?",
       "options": [
+        "abban adódóan",
         "abból adódóan",
-        "olyannyira",
-        "alighogy"
+        "arra adódóan"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-political-philosophy-vocab"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -22,15 +22,15 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "What is an 'előfeltétel' in philosophical and constitutional logic?",
+      "question": "What are passengers waiting for at 'poggyászfelvétel' after landing?",
       "options": [
-        "a condition that must exist before something can happen",
-        "a result that follows after something has happened",
-        "an opinion that people share about an event"
+        "Printed boarding passes for their outbound train.",
+        "Passport renewal stamps from the district office.",
+        "Checked luggage arriving on the airport carousel."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-political-philosophy-vocab"
+        "b2-travel-living-abroad-vocab"
       ]
     },
     {
@@ -40,71 +40,39 @@
       "stage": "controlled",
       "pairs": [
         [
-          "abból adódóan",
-          "arising from the fact that"
+          "járattörlés",
+          "flight cancellation"
         ],
         [
-          "annak tulajdoníthatóan",
-          "attributable to the fact that"
+          "átfoglal",
+          "to rebook"
         ],
         [
-          "következtében",
-          "as a consequence of"
+          "feladott poggyász",
+          "checked luggage"
         ],
         [
-          "oksági kapcsolat",
-          "causal link"
+          "poggyászfelvétel",
+          "baggage claim"
         ],
         [
-          "előfeltétel",
-          "prerequisite / precondition"
+          "késedelmi kártérítés",
+          "delay compensation"
         ]
       ],
       "teaches": [
-        "b2-political-philosophy-vocab"
+        "b2-travel-living-abroad-vocab"
       ]
     },
     {
       "id": "b2-33-02-controlled-2",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Which case pronoun is governed by 'adódóan' in formal causal sentences?",
-      "options": [
-        "abból",
-        "annak",
-        "azzal"
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-cataphoric-clauses"
-      ]
-    },
-    {
-      "id": "b2-33-02-controlled-3",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Select the sentence correctly applying 'annak tulajdoníthatóan, hogy...':",
-      "options": [
-        "A stabilitás annak volt tulajdonítható, hogy tiszteletben tartották az alkotmányt.",
-        "A stabilitás abból volt tulajdonítható, hogy tiszteletben tartották az alkotmányt.",
-        "A stabilitás azzal volt tulajdonítható, hogy tiszteletben tartották az alkotmányt."
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-cataphoric-clauses"
-      ]
-    },
-    {
-      "id": "b2-33-02-controlled-4",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A válság nagyrészt ____ adódóan alakult ki, hogy elzárkóztak a reformoktól.",
-      "hint": "from that",
-      "answer": "abból",
-      "english": "The crisis arose largely from the fact that they closed themselves off from reforms.",
+      "sentence": "Annak _____, hogy törölték az esti gépet, kétszáz utasnak kellett szállodát keresnie.",
+      "hint": "as a consequence of, possessed noun before hogy",
+      "answer": "következtében",
+      "english": "As a consequence of the evening flight being cancelled, two hundred passengers had to look for a hotel.",
       "teaches": [
         "b2-cataphoric-clauses"
       ]
@@ -114,136 +82,97 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A békés megállapodás ____ volt tulajdonítható, hogy a felek képesek voltak a kölcsönös engedményekre.",
-      "hint": "to that",
-      "answer": "annak",
-      "english": "The peaceful agreement was attributable to the fact that the parties were capable of mutual concessions.",
+      "sentence": "_____ kiindulva, hogy a csúszás meghaladta a négy órát, benyújtottuk az igényt.",
+      "hint": "az, elative demonstrative before kiindulva",
+      "answer": "Abból",
+      "english": "Proceeding from the fact that the delay exceeded four hours, we submitted the claim.",
       "teaches": [
         "b2-cataphoric-clauses"
       ]
     },
     {
       "id": "b2-33-02-practice-2",
+      "type": "fill-blank",
+      "category": "vocabulary",
+      "stage": "practice",
+      "sentence": "A váratlan járattörlés után a légitársaság díjmentesen _____ minket egy reggeli járatra.",
+      "hint": "átfoglal, 3sg indefinite past",
+      "answer": "átfoglalt",
+      "english": "After the unexpected flight cancellation, the airline rebooked us free of charge onto a morning flight.",
+      "teaches": [
+        "b2-travel-living-abroad-vocab"
+      ]
+    },
+    {
+      "id": "b2-33-02-practice-3",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "practice",
       "tiles": [
         "A",
-        "béke",
+        "jogos",
+        "igény",
+        "nem",
+        "más,",
+        "mint",
         "a",
-        "kompromisszumból",
-        "adódott."
+        "késedelmi",
+        "kártérítés."
       ],
       "solution": [
         "A",
-        "béke",
+        "jogos",
+        "igény",
+        "nem",
+        "más,",
+        "mint",
         "a",
-        "kompromisszumból",
-        "adódott."
+        "késedelmi",
+        "kártérítés."
       ],
-      "english": "Peace arose from the compromise.",
+      "english": "The rightful claim is none other than delay compensation.",
+      "teaches": [
+        "b2-cleft-identification"
+      ]
+    },
+    {
+      "id": "b2-33-02-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Abból adódóan, hogy késett a gép, a feladott poggyász is lemaradt.",
+      "english": "Arising from the fact that the plane was delayed, the checked luggage also missed the connection.",
       "teaches": [
         "b2-cataphoric-clauses"
-      ]
-    },
-    {
-      "id": "b2-33-02-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "practice",
-      "sentence": "A jogállamiság működésének elengedhetetlen ____ a hatalmi ágak szigorú szétválasztása.",
-      "hint": "prerequisite",
-      "answer": "előfeltétele",
-      "english": "An indispensable prerequisite for the functioning of the rule of law is the strict separation of powers.",
-      "teaches": [
-        "b2-political-philosophy-vocab"
-      ]
-    },
-    {
-      "id": "b2-33-02-practice-4",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "stage": "practice",
-      "tiles": [
-        "A",
-        "kutató",
-        "világos",
-        "oksági",
-        "kapcsolatot",
-        "mutatott",
-        "ki",
-        "a",
-        "két",
-        "jelenség",
-        "között."
-      ],
-      "solution": [
-        "A",
-        "kutató",
-        "világos",
-        "oksági",
-        "kapcsolatot",
-        "mutatott",
-        "ki",
-        "a",
-        "két",
-        "jelenség",
-        "között."
-      ],
-      "english": "The researcher demonstrated a clear causal link between the two phenomena.",
-      "teaches": [
-        "b2-political-philosophy-vocab"
       ]
     },
     {
       "id": "b2-33-02-dialogue-1",
       "type": "dialogue-complete",
-      "category": "dialogue",
+      "category": "grammar",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Egyetemi hallgató",
-          "text": "Miért nem sikerültek a tárgyalások?"
+          "speaker": "Anna",
+          "text": "Hogyhogy mégis elérted az utolsó nemzetközi vonatot a járattörlés után?"
         },
         {
-          "speaker": "Politikaelmélet-oktató",
-          "text": "____"
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "Főként abból adódóan, hogy hiányzott a bizalom a felek között.",
-        "Főként abból adódóan, mert hiányzott a bizalom a felek között.",
-        "Főként arra adódóan, hogy hiányzott a bizalom a felek között."
+        "Annak tulajdoníthatóan értem el, hogy már a kapunál online átfoglaltam egy korábbi gépre.",
+        "Annak tulajdoníthatóan érnék oda, ha a poggyászfelvételnél feladnám a nehéz bőröndömet.",
+        "Abból tulajdoníthatóan értem el, hogy a légitársaság megtagadta a késedelmi kártérítést."
       ],
       "correct": 0,
       "teaches": [
         "b2-cataphoric-clauses"
-      ]
-    },
-    {
-      "id": "b2-33-02-dialogue-2",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Történész",
-          "text": "Miért szűnt meg a társadalmi kontroll a hatalom felett?"
-        },
-        {
-          "speaker": "Szociológus",
-          "text": "____"
-        }
       ],
-      "options": [
-        "Annak következtében, hogy a sajtószabadságot korlátozták, a társadalmi kontroll megszűnt a hatalom felett.",
-        "Arra következtében, hogy a sajtószabadságot korlátozták, a társadalmi kontroll megszűnt a hatalom felett.",
-        "Annak következtében, hogy a sajtószabadságot korlátozták, a társadalmi kontroll megszűnt a hatalomra felett."
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-cataphoric-clauses"
-      ]
+      "distractor_skills": {
+        "1": "nek-conditional"
+      }
     },
     {
       "id": "b2-33-02-writing-1",
@@ -252,23 +181,8 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence with 'abból adódóan, hogy' about talks that stalled because the sides refused reforms.",
-          "answer": "Abból adódóan, hogy a felek elzárkóztak a reformoktól, megfeneklettek a tárgyalások."
-        }
-      ],
-      "teaches": [
-        "b2-cataphoric-clauses"
-      ]
-    },
-    {
-      "id": "b2-33-02-writing-2",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write a sentence with 'annak volt tulajdonítható, hogy' about why peace lasted.",
-          "answer": "A béke annak volt tulajdonítható, hogy kompromisszum született."
+          "prompt": "Write a formal sentence with 'abból adódóan, hogy' explaining that because of the flight cancellation ('járattörlés'), passengers claimed delay compensation ('késedelmi kártérítés').",
+          "answer": "Abból adódóan, hogy váratlan járattörlés történt, az utasok késedelmi kártérítést igényeltek."
         }
       ],
       "teaches": [
@@ -277,31 +191,18 @@
     },
     {
       "id": "b2-33-02-check-1",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "sentence": "A béke annak volt ____, hogy kompromisszum született.",
-      "hint": "attributable",
-      "answer": "tulajdonítható",
-      "english": "The peace was attributable to the fact that a compromise was reached.",
-      "teaches": [
-        "b2-cataphoric-clauses"
-      ]
-    },
-    {
-      "id": "b2-33-02-check-2",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "check",
-      "question": "Which term denotes the logical link connecting a cause directly to its inevitable effect?",
+      "question": "Which sentence combines 'éppen az, ami' cleanly in a baggage-claim situation?",
       "options": [
-        "oksági kapcsolat",
-        "személyi kultusz",
-        "hivatalos igazolás"
+        "A poggyászfelvételnél éppen abban a táska hiányzott, amiben a laptopom töltője volt.",
+        "A poggyászfelvételnél éppen az a táska hiányzott, amiben a laptopom töltője volt.",
+        "A poggyászfelvételnél éppen arra a táska hiányzott, amiben a laptopom töltője volt."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-political-philosophy-vocab"
+        "b2-cleft-identification"
       ]
     }
   ]

@@ -95,15 +95,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Which sentence expresses polite skepticism about a proposal passing?",
+      "question": "Which sentence uses correct negative focus word order with preverb inversion?",
       "options": [
-        "Ez a javaslat aligha kap támogatást a bizottságban.",
-        "Ez a javaslat aligha kap támogatás a bizottságban.",
-        "Ez a javaslat aligha kap támogatásnak a bizottságban."
+        "A határozott tagadás cseppet sem megnyugtatta a kétkedő újságírókat.",
+        "A határozott tagadás cseppet sem nyugtatta meg a kétkedő újságírókat.",
+        "Cseppet sem a határozott tagadás megnyugtatta a kétkedő újságírókat."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "how-the-accusative-t-works"
+        "b2-focus-inversion"
       ]
     },
     {
@@ -193,6 +193,22 @@
       ]
     },
     {
+      "id": "b2-13-01-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A szóvivő határozott tagadása arra utal, hogy a vád korántsem volt teljesen alaptalan.",
+      "options": [
+        "The spokesperson's emphatic denial hints that the accusation was by no means completely unfounded.",
+        "The spokesperson calmly confirmed the report without trying to deny any of the awkward details.",
+        "Nobody paid attention to the denial because the accusation had already been proven false earlier."
+      ],
+      "correct": 0,
+      "teaches": [
+        "b2-cataphoric-clauses"
+      ]
+    },
+    {
       "id": "b2-13-01-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
@@ -264,12 +280,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write that the situation is by no means bad, as a matter of fact it can even turn out well.",
-          "answer": "A helyzet korántsem rossz, éppenséggel jó is lehet."
+          "prompt": "Write a sentence using a causative verb (e.g. 'helyreigazítást közöltet' or 'átíratja a nyilatkozatot') together with 'korántsem' or 'éppenséggel'.",
+          "answer": "Az igazgató korántsem hagyta annyiban a dolgot, hanem éppenséggel azonnal helyreigazítást közöltetett a lappal."
         }
       ],
       "teaches": [
-        "b2-irony-satire-vocab"
+        "causative-verbal-derivations"
       ]
     },
     {

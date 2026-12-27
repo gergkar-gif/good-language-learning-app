@@ -6,11 +6,11 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Which word means 'literary fiction, belles-lettres'?",
+      "question": "Which noun means literary fiction or belles-lettres?",
       "options": [
         "szépirodalom",
-        "szövegkörnyezet",
-        "stíluseszköz"
+        "értelmezés",
+        "meggyőzőerő"
       ],
       "correct": 0,
       "teaches": [
@@ -22,13 +22,13 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Which noun denotes an artistic literary device or rhetorical technique (e.g. metaphor, irony)?",
+      "question": "Which noun refers to rendering a literary work from one language into another?",
       "options": [
-        "stíluseszköz",
-        "szövegkörnyezet",
-        "értelmezés"
+        "archaikus",
+        "fordítás",
+        "hűtlenség"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "b2-mastery-voice-vocab"
       ]
@@ -41,23 +41,23 @@
       "pairs": [
         [
           "szépirodalom",
-          "belles-lettres / literature"
+          "belles-lettres / literary fiction"
         ],
         [
           "archaikus",
           "archaic / antiquated"
         ],
         [
-          "stíluseszköz",
-          "stylistic device"
-        ],
-        [
-          "szövegkörnyezet",
-          "textual context"
-        ],
-        [
           "értelmezés",
           "interpretation / reading"
+        ],
+        [
+          "fordítás",
+          "translation"
+        ],
+        [
+          "hűtlenség",
+          "unfaithfulness / creative infidelity"
         ]
       ],
       "teaches": [
@@ -67,33 +67,33 @@
     {
       "id": "b2-36-04-controlled-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "question": "Ha egy régi szót nem ismersz, a ____ segít.",
+      "question": "Which sentence uses 'mintha' accurately to describe an archaic novel?",
       "options": [
-        "szövegkörnyezet",
-        "stíluseszköz",
-        "szépirodalom"
+        "Az archaikus regény úgy hat, mintha egy letűnt század szereplői szólalnának meg.",
+        "Az archaikus regény úgy hat, mintha egy letűnt század szereplői szólalnak meg.",
+        "Az archaikus regény úgy hat, mintha egy letűnt század szereplői fognak szólni."
       ],
       "correct": 0,
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "mintha"
       ]
     },
     {
       "id": "b2-36-04-controlled-3",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "question": "Which word means 'interpretation'?",
+      "question": "Which sentence uses a relative pronoun + postposition clause cleanly?",
       "options": [
-        "értelmezés",
-        "szövegkörnyezet",
-        "stíluseszköz"
+        "Új fordítás jelent meg, amelyben révén a klasszikus szépirodalom közelebb került hozzánk.",
+        "Új fordítás jelent meg, amelynek révén a klasszikus szépirodalom közelebb került hozzánk.",
+        "Új fordítás jelent meg, amelytől révén a klasszikus szépirodalom közelebb került hozzánk."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "b2-relative-postpositions"
       ]
     },
     {
@@ -101,25 +101,25 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A jó regény több ____ is teret enged.",
-      "hint": "interpretation, dative",
-      "answer": "értelmezésnek",
-      "english": "A good novel leaves room for several interpretations.",
+      "sentence": "Esti Kornél szerint a művészi fordítás alkotó _____, amely új életet ad a gondolatnak.",
+      "hint": "unfaithfulness, abstract noun formed with ság or ség",
+      "answer": "hűtlenség",
+      "english": "According to Kornél Esti, artistic translation is creative unfaithfulness that gives new life to thought.",
       "teaches": [
-        "verb-government-nak-nek"
+        "sag-seg-nouns"
       ]
     },
     {
       "id": "b2-36-04-practice-1",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "A szó jelentése a ____ alapján is érthető.",
-      "hint": "context of a text",
-      "answer": "szövegkörnyezet",
-      "english": "The meaning of the word can be understood from the context too.",
+      "sentence": "A krónika nyelvezete _____ archaikus volt, hogy az új kiadáshoz magyarázó jegyzeteket mellékeltek.",
+      "hint": "so much, degree word paired with hogy",
+      "answer": "annyira",
+      "english": "The language of the chronicle was so archaic that explanatory notes were attached to the new edition.",
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "annyira-hogy"
       ]
     },
     {
@@ -129,25 +129,27 @@
       "stage": "practice",
       "tiles": [
         "A",
+        "klasszikus",
         "szépirodalom",
         "olvasása",
-        "sokat",
-        "segít",
+        "elmélyíti",
         "a",
-        "magyar",
-        "tanulásban."
+        "történelmi",
+        "korok",
+        "értelmezését."
       ],
       "solution": [
         "A",
+        "klasszikus",
         "szépirodalom",
         "olvasása",
-        "sokat",
-        "segít",
+        "elmélyíti",
         "a",
-        "magyar",
-        "tanulásban."
+        "történelmi",
+        "korok",
+        "értelmezését."
       ],
-      "english": "Reading literature helps a lot in learning Hungarian.",
+      "english": "Reading classic literature deepens the interpretation of historical eras.",
       "teaches": [
         "b2-mastery-voice-vocab"
       ]
@@ -168,35 +170,46 @@
     {
       "id": "b2-36-04-practice-4",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Az",
-        "író",
+        "A",
+        "költő",
+        "által",
+        "gondozott",
+        "fordítás",
+        "friss",
+        "értelmezést",
+        "nyitott",
         "a",
-        "metaforát",
-        "mint",
-        "központi",
-        "stíluseszközt",
-        "használta",
-        "a",
-        "művében."
+        "színházban."
       ],
       "solution": [
-        "Az",
-        "író",
+        "A",
+        "költő",
+        "által",
+        "gondozott",
+        "fordítás",
+        "friss",
+        "értelmezést",
+        "nyitott",
         "a",
-        "metaforát",
-        "mint",
-        "központi",
-        "stíluseszközt",
-        "használta",
-        "a",
-        "művében."
+        "színházban."
       ],
-      "english": "The writer used metaphor as a central stylistic device in his work.",
+      "english": "The translation edited by the poet opened up a fresh interpretation in the theatre.",
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "participial-clauses"
+      ]
+    },
+    {
+      "id": "b2-36-04-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A művészi fordítás úgy szólal meg, mintha eredetileg is magyarul született volna.",
+      "english": "The artistic translation reads as if it had originally been born in Hungarian.",
+      "teaches": [
+        "mintha"
       ]
     },
     {
@@ -206,27 +219,23 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Olvasó",
-          "text": "Nehéz egy tanulónak eredeti Kosztolányit olvasni?"
+          "speaker": "Kritikus",
+          "text": "Mit adott hozzá az új kritikai kiadás Kosztolányi novelláihoz?"
         },
         {
-          "speaker": "Irodalomtanár",
-          "text": "____"
+          "speaker": "Irodalomtörténész",
+          "text": "_____"
         }
       ],
       "options": [
-        "Nem mindig: a szövegkörnyezet sokat segít az olvasónak, és a szépirodalom zenéje magával ragad.",
-        "Nem mindig: a szövegkörnyezet sokat segít az olvasót, és a szépirodalom zenéje magával ragad.",
-        "Nem mindig: a szövegkörnyezet sokat segít az olvasóval, és a szépirodalom zenéje magával ragad."
+        "A jegyzetek rávilágítottak a korabeli utalásokra, és gazdagították az értelmezést.",
+        "A jegyzetek bevilágítottak a korabeli utalásokra, és gazdagították az értelmezést.",
+        "A jegyzetek felvilágítottak a korabeli utalásokra, és szűkítették az értelmezést."
       ],
       "correct": 0,
       "teaches": [
-        "verb-government-nak-nek"
-      ],
-      "distractor_skills": {
-        "1": "how-the-accusative-t-works",
-        "2": "verb-government-val-vel"
-      }
+        "b2-figurative-preverbs"
+      ]
     },
     {
       "id": "b2-36-04-dialogue-2",
@@ -235,27 +244,23 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Diák",
-          "text": "Mit tegyek, ha egy régi szót találok a novellában?"
+          "speaker": "Olvasó",
+          "text": "Érdemes-e ma tizenkilencedik századi regényeket eredetiben kézbe venni?"
         },
         {
-          "speaker": "Mentor",
-          "text": "____"
+          "speaker": "Szerkesztő",
+          "text": "_____"
         }
       ],
       "options": [
-        "Ne aggódj! Nézd meg a mondatot, támaszkodj a szövegkörnyezetre, és olvass tovább.",
-        "Ne aggódj! Nézd meg a mondatot, támaszkodj a szövegkörnyezetben, és olvass tovább.",
-        "Ne aggódj! Nézd meg a mondatot, támaszkodj a szövegkörnyezettől, és olvass tovább."
+        "Igen: valamilyen archaikus is a szókincs, a szépirodalom humora élő marad.",
+        "Igen: bármilyen archaikus is a szókincs, a szépirodalom humora élő marad.",
+        "Igen: bármilyen archaikus volt a szókincs, a szépirodalom humora elavult."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "verb-government-ra-re"
-      ],
-      "distractor_skills": {
-        "1": "verb-government-ban-ben",
-        "2": "tol-tol"
-      }
+        "concessive-indefinites"
+      ]
     },
     {
       "id": "b2-36-04-writing-1",
@@ -264,12 +269,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence about an unknown word and the 'szövegkörnyezet'.",
-          "answer": "Ha nem ismerek egy szót, a szövegkörnyezetből megértem."
+          "prompt": "Write a literary reflection using 'mintha' with 'szépirodalom' and 'értelmezés'.",
+          "answer": "A jó szépirodalom úgy szólít meg bennünket, mintha minden újraolvasáskor új értelmezés születne."
         }
       ],
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "mintha"
       ]
     },
     {
@@ -279,25 +284,25 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence with 'stíluseszköz' about an author.",
-          "answer": "Az író a hasonlatot mint stíluseszközt használja a regényében."
+          "prompt": "Write an identifying cleft sentence using 'nem más, mint' with 'fordítás' and 'hűtlenség'.",
+          "answer": "A szabad művészi fordítás nem más, mint bátor és alkotó hűtlenség az eredeti szöveghez képest."
         }
       ],
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "b2-cleft-identification"
       ]
     },
     {
       "id": "b2-36-04-check-1",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "sentence": "Az író sok ____ használ a regényében.",
-      "hint": "stylistic device",
-      "answer": "stíluseszközt",
-      "english": "The writer uses many stylistic devices in his novel.",
+      "sentence": "Olyan irodalmi értelmezés született, _____ nyomán újra felfedezték a klasszikus drámát.",
+      "hint": "relative pronoun before nyomán",
+      "answer": "amely",
+      "english": "A literary interpretation was born in the wake of which the classic drama was rediscovered.",
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "b2-relative-postpositions"
       ]
     },
     {
@@ -305,13 +310,13 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "check",
-      "question": "Which adjective means 'archaic' or belonging to a distant historical era?",
+      "question": "Which adjective means belonging to an older historical stage of a language?",
       "options": [
-        "archaikus",
-        "árnyalt",
-        "szellemes"
+        "vitatott",
+        "szellemes",
+        "archaikus"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "b2-mastery-voice-vocab"
       ]

@@ -4,33 +4,37 @@
     {
       "id": "b2-16-02-intro-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What is an 'ellenérv' in Hungarian argumentation?",
+      "question": "Which connector best opens a sentence contrasting a second company's hybrid policy with a first company's strict office rule?",
       "options": [
-        "a counterargument brought against an opposing thesis",
-        "a preliminary consensus agreed upon by both parties",
-        "an emotional apology offered during a speech"
+        "Ezzel szemben a második állásajánlat heti három nap hibrid munkavégzést biztosít.",
+        "Holott a második állásajánlat heti három nap hibrid munkavégzést biztosított volna.",
+        "Ámbár a második állásajánlat heti három nap hibrid munkavégzést biztosítana."
       ],
       "correct": 0,
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
-      ]
+        "contrastive-discourse-markers"
+      ],
+      "distractor_skills": {
+        "1": "past-conditional-volna",
+        "2": "nek-conditional"
+      }
     },
     {
       "id": "b2-16-02-intro-2",
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Which expression means \"in contrast / on the contrary\" in Hungarian essays?",
+      "question": "What does 'törzsidő' refer to in a workplace that allows flexible arrival and departure?",
       "options": [
-        "ezzel szemben",
-        "ennélfogva",
-        "ezen kívül"
+        "The mandatory unpaid overtime worked at the end of each financial quarter.",
+        "The core working hours during which every team member must be reachable.",
+        "The annual holiday allowance included in an employee's benefits package."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "b2-workplace-career-interviews-vocab"
       ]
     },
     {
@@ -40,73 +44,41 @@
       "stage": "controlled",
       "pairs": [
         [
-          "ezzel szemben",
-          "in contrast / on the contrary"
+          "állásajánlat",
+          "job offer"
         ],
         [
-          "ellenben",
-          "on the other hand / whereas"
+          "hibrid munkavégzés",
+          "hybrid working"
         ],
         [
-          "mindazonáltal",
-          "nevertheless / nonetheless"
+          "juttatási csomag",
+          "benefits package"
         ],
         [
-          "álláspont",
-          "standpoint / stance"
+          "törzsidő",
+          "core working hours"
+        ],
+        [
+          "részmunkaidő",
+          "part-time hours"
         ]
       ],
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "b2-workplace-career-interviews-vocab"
       ]
     },
     {
       "id": "b2-16-02-controlled-2",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Choose the best connector to open a counter-thesis paragraph contrasting two distinct models:",
-      "options": [
-        "Ezzel szemben",
-        "Következésképpen",
-        "Mindemellett"
-      ],
-      "correct": 0,
-      "teaches": [
-        "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "b2-16-02-controlled-3",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Which adverb expresses \"nonetheless / nevertheless\" in high-register Hungarian prose?",
-      "options": [
-        "mindazonáltal",
-        "mindent összevetve",
-        "mindenekelőtt"
-      ],
-      "correct": 0,
-      "teaches": [
-        "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "b2-16-02-controlled-4",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A terv sok pénzbe kerül, ____ szükség van rá.",
-      "hint": "nevertheless",
-      "english": "The plan costs a lot of money; nevertheless, it is needed.",
+      "sentence": "Az alapfizetés itt valamivel szerényebb, a juttatási csomag _____ magánorvosi ellátást is tartalmaz.",
+      "hint": "second position contrast connector meaning on the other hand",
+      "answer": "ellenben",
+      "english": "The base pay here is slightly more modest; the benefits package, on the other hand, also includes private healthcare.",
       "teaches": [
         "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "mindazonáltal",
-        "ugyanakkor",
-        "viszont"
       ]
     },
     {
@@ -114,93 +86,70 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Sokan az új szabály mellett vannak. ____ a szakértők többsége ellene van.",
-      "hint": "In contrast to this",
-      "english": "Many are for the new rule. In contrast to this, most experts are against it.",
+      "sentence": "A törzsidő némi kötöttséggel jár; _____ ez az állásajánlat nyújtja a legjobb szakmai jövőt.",
+      "hint": "formal connector meaning nevertheless or nonetheless",
+      "answer": "mindazonáltal",
+      "english": "Core hours involve some constraint; nonetheless, this job offer provides the best professional future.",
       "teaches": [
         "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "Ezzel szemben",
-        "Ellenben",
-        "Viszont"
       ]
     },
     {
       "id": "b2-16-02-practice-2",
+      "type": "fill-blank",
+      "category": "vocabulary",
+      "stage": "practice",
+      "sentence": "A kisgyermekes szülők közül sokan átmeneti _____ mellett döntenek a rugalmasabb délutánokért.",
+      "hint": "part time work, nominative",
+      "answer": "részmunkaidő",
+      "english": "Many parents with young children opt for temporary part-time hours for more flexible afternoons.",
+      "teaches": [
+        "b2-workplace-career-interviews-vocab"
+      ]
+    },
+    {
+      "id": "b2-16-02-practice-3",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "practice",
       "tiles": [
         "A",
-        "vitatott",
-        "törvény",
-        "nem",
-        "segítette,",
-        "ellenben",
-        "hátráltatta",
+        "részmunkaidő",
+        "több",
+        "szabadidőt",
+        "hagy,",
+        "ugyanakkor",
+        "csökkenti",
         "a",
-        "fejlődést."
+        "havi",
+        "bevételt."
       ],
       "solution": [
         "A",
-        "vitatott",
-        "törvény",
-        "nem",
-        "segítette,",
-        "ellenben",
-        "hátráltatta",
+        "részmunkaidő",
+        "több",
+        "szabadidőt",
+        "hagy,",
+        "ugyanakkor",
+        "csökkenti",
         "a",
-        "fejlődést."
+        "havi",
+        "bevételt."
       ],
-      "english": "The disputed law did not aid, on the contrary it hindered development.",
+      "english": "Part-time work leaves more free time; at the same time, it reduces monthly income.",
       "teaches": [
         "contrastive-discourse-markers"
       ]
     },
     {
-      "id": "b2-16-02-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "practice",
-      "sentence": "Sok ____ van a javaslat ellen.",
-      "hint": "counter-argument",
-      "answer": "ellenérv",
-      "english": "There are many counterarguments against the proposal.",
+      "id": "b2-16-02-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az első cég irodai jelenlétet kér, ezzel szemben a másik támogatja a hibrid munkavégzést.",
+      "english": "The first firm asks for office attendance; in contrast to this, the other supports hybrid working.",
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
-      ]
-    },
-    {
-      "id": "b2-16-02-practice-4",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "stage": "practice",
-      "tiles": [
-        "A",
-        "két",
-        "politikai",
-        "oldal",
-        "álláspontja",
-        "közelíthetetlennek",
-        "tűnt",
-        "a",
-        "parlamentben."
-      ],
-      "solution": [
-        "A",
-        "két",
-        "politikai",
-        "oldal",
-        "álláspontja",
-        "közelíthetetlennek",
-        "tűnt",
-        "a",
-        "parlamentben."
-      ],
-      "english": "The stances of the two political sides seemed irreconcilable in parliament.",
-      "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "contrastive-discourse-markers"
       ]
     },
     {
@@ -210,45 +159,20 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Politológus",
-          "text": "Mit mond a kormány, és mit mond az ellenzék a javaslatról?"
+          "speaker": "Anna",
+          "text": "Melyik állásajánlat felé hajlasz a részletes összehasonlítás után?"
         },
         {
-          "speaker": "Riporter",
-          "text": "____"
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "A kormány szerint jó a javaslat; ezzel szemben az ellenzék szerint rossz.",
-        "A kormány szerint jó a javaslat; ezért az ellenzék szerint rossz.",
-        "A kormány szerint jó a javaslat; mert az ellenzék szerint rossz."
+        "A kisebb stúdió alapbére alacsonyabb, a juttatási csomag holott sokkal átgondoltabb.",
+        "A kisebb stúdió alapbére alacsonyabb, a juttatási csomag ellenben sokkal átgondoltabb.",
+        "A kisebb stúdió alapbére alacsonyabb, a juttatási csomag jóllehet sokkal átgondoltabb."
       ],
-      "correct": 0,
-      "teaches": [
-        "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "b2-16-02-dialogue-2",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Hallgató",
-          "text": "Meggyőzött a professzor előadása?"
-        },
-        {
-          "speaker": "Kutató",
-          "text": "____"
-        }
-      ],
-      "options": [
-        "Jó előadás volt, mindazonáltal van néhány kétségem.",
-        "Jó előadás volt, ezért van néhány kétségem.",
-        "Jó előadás volt, mert van néhány kétségem."
-      ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "contrastive-discourse-markers"
       ]
@@ -260,27 +184,8 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write with ezzel szemben: The government says the situation is good. In contrast, the experts see problems.",
-          "answer": "A kormány azt mondja, hogy jó a helyzet. Ezzel szemben a szakértők problémákat látnak."
-        },
-        {
-          "prompt": "Write with mindazonáltal: The plan costs a lot of money; nevertheless, it is needed.",
-          "answer": "A terv sok pénzbe kerül, mindazonáltal szükség van rá."
-        }
-      ],
-      "teaches": [
-        "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "b2-16-02-writing-2",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write with ellenben: The government wanted to decide quickly; the opposition, on the other hand, asked for more time.",
-          "answer": "A kormány gyorsan akart dönteni, az ellenzék ellenben több időt kért."
+          "prompt": "Write in Hungarian using ugyanakkor and mindazonáltal: Core working hours require discipline; at the same time, hybrid working saves commuting, so nonetheless I accept the job offer.",
+          "answer": "A törzsidő fegyelmet kíván, ugyanakkor a hibrid munkavégzés utazást takarít meg, ezért mindazonáltal elfogadom az állásajánlatot."
         }
       ],
       "teaches": [
@@ -289,35 +194,23 @@
     },
     {
       "id": "b2-16-02-check-1",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "sentence": "A javaslat nem csökkenti a hiányt, ____ új munkahelyeket teremt.",
-      "hint": "on the other hand / whereas",
-      "english": "The proposal does not reduce the deficit; on the other hand, it creates new jobs.",
-      "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "ellenben",
-        "viszont"
-      ]
-    },
-    {
-      "id": "b2-16-02-check-2",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "check",
-      "question": "Which noun describes a defined philosophical or political position?",
+      "question": "Which sentence accurately combines a cataphoric verb with a workplace condition?",
       "options": [
-        "álláspont",
-        "ellenérv",
-        "vita"
+        "Meg ragaszkodik arról, hogy a hibrid munkavégzés feltételei bekerültek az ajánlatba.",
+        "Meg ragaszkodik azon, hogy a hibrid munkavégzés feltételei bekerülnének az ajánlatba.",
+        "Meg ragaszkodik ahhoz, hogy a hibrid munkavégzés feltételei bekerüljenek az ajánlatba."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
-      ]
+        "b2-cataphoric-clauses"
+      ],
+      "distractor_skills": {
+        "0": "definite-past",
+        "1": "nek-conditional"
+      }
     }
   ]
 }

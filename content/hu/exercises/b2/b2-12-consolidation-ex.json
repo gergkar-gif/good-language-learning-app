@@ -31,17 +31,17 @@
     {
       "id": "b2-12-consolidation-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recognize",
-      "question": "What does the verb 'áthidal (egy nehézséget)' mean?",
+      "question": "Which sentence uses a causative verb with the right instrumental agent (-val/-vel)?",
       "options": [
-        "to overcome a difficulty",
-        "to abandon a bridge unfinished",
-        "to postpone an inspection indefinitely"
+        "A főmérnök egy külső laboratóriummal bevizsgáltatta az új kísérleti prototípust.",
+        "A főmérnök egy külső laboratóriumnak bevizsgálta az új kísérleti prototípust.",
+        "A főmérnök egy külső laboratóriumtól megvizsgálta az új kísérleti prototípust."
       ],
       "correct": 0,
       "teaches": [
-        "b2-ingenuity-design-vocab"
+        "causative-verbal-derivations"
       ]
     },
     {
@@ -76,14 +76,14 @@
     {
       "id": "b2-12-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A csapatnak holnap sok ____ lesz.",
-      "hint": "task to be done",
-      "answer": "teendő",
-      "english": "Tomorrow the team will have many tasks.",
+      "sentence": "A mérnöki csapat _____ törekedett, hogy a gyártás során minden hibaforrást kiküszöböljön.",
+      "hint": "cataphoric demonstrative governed by törekszik before hogy",
+      "answer": "arra",
+      "english": "The engineering team strove to eliminate every source of error during manufacture.",
       "teaches": [
-        "b2-ingenuity-design-vocab"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -145,15 +145,26 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "in-context",
-      "question": "What does 'a sürgősen kiküszöbölendő tervezési hibák' mean?",
+      "question": "Which sentence expresses 'Whatever technical obstacle arises, ingenuity helps bridge it'?",
       "options": [
-        "the design flaws that must be urgently eliminated",
-        "the design flaws that were eliminated long ago",
-        "the engineers who urgently eliminate flaws"
+        "Bármilyen műszaki akadály merül fel, mert a leleményesség sosem hidalja át.",
+        "Bármilyen műszaki akadály merül is fel, a mérnöki leleményesség segít áthidalni.",
+        "Akármilyen műszaki akadály nem merült fel, mégis leállították az új berendezést."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "future-participle-ando"
+        "concessive-indefinites"
+      ]
+    },
+    {
+      "id": "b2-12-consolidation-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A tervezők arra törekedtek, hogy minden rejtett hibaforrást időben kiküszöböljenek.",
+      "english": "The designers strove to iron out every hidden source of error in time.",
+      "teaches": [
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -221,12 +232,12 @@
       "stage": "produce",
       "template": [
         {
-          "prompt": "Write a two-sentence summary of a technical innovation using at least two '-andó/-endő' participles, one instrumental postposition ('révén', 'útján', or 'segítségével'), and one purposive postposition ('céljából', 'érdekében', or 'végett').",
-          "answer": "A sürgősen megoldandó problémát és a kiküszöbölendő kockázatokat egy új gép segítségével hárították el. A munkások védelme érdekében és a hibák ellenőrzése céljából bevezetett eljárás révén a munka ismét jól ment."
+          "prompt": "Write a sentence using 'abban rejlik, hogy...' to explain what makes an invention ('találmány') or prototype ('prototípus') efficient ('hatékonyság').",
+          "answer": "Az új találmány hatékonysága abban rejlik, hogy egyszerű eljárás révén küszöböli ki a hibaforrásokat."
         }
       ],
       "teaches": [
-        "future-participle-ando"
+        "b2-cataphoric-clauses"
       ]
     }
   ]

@@ -49,16 +49,20 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Which sentence correctly signals that a statement is a reported rumor rather than a verified fact?",
+      "question": "Which sentence reports a newsroom correction using natural Hungarian agent-backgrounding?",
       "options": [
-        "Úgy hírlik, hogy a bank bezár.",
-        "Bizonyított tény, hogy a bank bezár.",
-        "A bank maga is mondta, hogy bezár."
+        "A tényellenőrzés közben a gyakornok sokáig olvasgatta a régi jelentést.",
+        "A tényellenőrzés után a főszerkesztő átíratta a reggeli vezércikk címét.",
+        "A tényellenőrzés után azonnal helyesbítették a tévesen közölt számadatot."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "evidentials"
-      ]
+        "agentless-constructions"
+      ],
+      "distractor_skills": {
+        "1": "causative-verbal-derivations",
+        "0": "b2-frequentative-verbs"
+      }
     },
     {
       "id": "b2-17-consolidation-4",
@@ -91,15 +95,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A sok rendőr alapján ____ nagy baj történt.",
-      "hint": "most likely",
-      "english": "Judging by the many policemen, most likely something serious has happened.",
+      "sentence": "A gyors híradás komoly versenyelőnyt jelent, _____ növeli a pontatlan közlések kockázatát.",
+      "hint": "at the same time, parallel balancing connector",
+      "answer": "ugyanakkor",
+      "english": "Fast reporting brings a major competitive edge; at the same time, it increases the risk of inaccurate reports.",
       "teaches": [
-        "evidentials"
-      ],
-      "answers": [
-        "alighanem",
-        "valószínűleg"
+        "contrastive-discourse-markers"
       ]
     },
     {
@@ -126,21 +127,21 @@
       "prompt": [
         {
           "speaker": "Szerkesztő",
-          "text": "Megírjuk a hírt?"
+          "text": "Érdemes még egy napot várnunk a kényes oknyomozó anyag közlésével?"
         },
         {
-          "speaker": "Tényellenőr",
-          "text": "____"
+          "speaker": "Rovatvezető",
+          "text": "_____"
         }
       ],
       "options": [
-        "Kétséges, vajon igaz-e; a jelek szerint még megerősítésre szorul.",
-        "Kétséges, vajon igaz-e; a jelek szerint még megerősítésben szorul.",
-        "Kétséges, vajon igaz-e; a jelek szerint még megerősítésből szorul."
+        "Ugyan veszítünk némi időt, de a pontos megerősítés jóval fontosabb.",
+        "A nyomda péntek délután kezdi meg a hétvégi melléklet összeállítását.",
+        "A fotóriporter késő este küldte át a helyszínen készített képeket."
       ],
       "correct": 0,
       "teaches": [
-        "evidentials"
+        "discourse-particles"
       ]
     },
     {
@@ -197,28 +198,28 @@
       "category": "grammar",
       "stage": "produce",
       "tiles": [
+        "hitelesség",
+        "függ,",
+        "ellenőrizzük-e",
+        "forrást.",
         "A",
-        "szemtanúk",
-        "elmondása",
-        "alapján",
-        "a",
-        "segélyhívás",
-        "időben",
-        "megérkezett."
+        "attól",
+        "hogy",
+        "a"
       ],
       "solution": [
         "A",
-        "szemtanúk",
-        "elmondása",
-        "alapján",
+        "hitelesség",
+        "attól",
+        "függ,",
+        "hogy",
+        "ellenőrizzük-e",
         "a",
-        "segélyhívás",
-        "időben",
-        "megérkezett."
+        "forrást."
       ],
-      "english": "Based on the eyewitnesses' account, the emergency call arrived in time.",
+      "english": "Credibility depends on whether we verify the source.",
       "teaches": [
-        "evidentials"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -234,6 +235,17 @@
       ],
       "teaches": [
         "evidentials"
+      ]
+    },
+    {
+      "id": "b2-17-consolidation-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A szóbeszéd gyorsan terjed a városban, mindazonáltal a szerkesztőség megvárja a hivatalos megerősítést.",
+      "english": "Rumor spreads fast in the city; nonetheless, the newsroom waits for official confirmation.",
+      "teaches": [
+        "contrastive-discourse-markers"
       ]
     }
   ]

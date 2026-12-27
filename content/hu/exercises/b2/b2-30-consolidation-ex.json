@@ -35,17 +35,17 @@
     {
       "id": "b2-30-consolidation-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recognize",
-      "question": "What does 'panasszal él' mean in an official dispute?",
+      "question": "Which sentence uses 'kívánatosnak tartaná' to state an institution's preference tactfully?",
       "options": [
-        "to formally file a complaint with an authority",
-        "to ask an authority for a small favour",
-        "to withdraw a request after the decision"
+        "Az ombudsman hivatalból elrendelte a visszatartott szerződések kivizsgálását.",
+        "Az ombudsman kívánatosnak tartaná a közérdekű adatok haladéktalan közzétételét.",
+        "Az ügyfél határidőn belül fellebbezett a másodfokú közigazgatási határozat ellen."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
+        "diplomatic-softening"
       ]
     },
     {
@@ -83,14 +83,14 @@
     {
       "id": "b2-30-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Az ügyfél tizenöt napon belül ____ az első határozat ellen.",
-      "hint": "appealed",
-      "answer": "fellebbezett",
-      "english": "The client appealed against the first decision within fifteen days.",
+      "sentence": "A fellebbezés elbírálása után haladéktalanul _____ a módosított határozatot a honlapon.",
+      "hint": "published without naming the doer, past 3pl definite",
+      "answer": "közzétették",
+      "english": "After the appeal was adjudicated, the amended resolution was immediately published on the website.",
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
+        "agentless-constructions"
       ]
     },
     {
@@ -109,21 +109,21 @@
     {
       "id": "b2-30-consolidation-7",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "in-context",
-      "question": "Which sentence uses 'fellebbez' correctly?",
+      "question": "Which sentence links an inquiry to a procedural error using a postpositional relative clause?",
       "options": [
-        "Az ügyfél fellebbezett a határozat ellen.",
-        "Az ügyfél fellebbezett a határozat mellett.",
-        "Az ügyfél fellebbezett a határozatot."
+        "Miközben elemezték az eljárási hibát, a hivatal felfüggesztette a döntést.",
+        "Amint észlelték az eljárási hibát, a panaszos azonnal jogorvoslatot kért.",
+        "Kivizsgálták az eljárási hibát, amely miatt a panaszos jogorvoslatot kért."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
+        "b2-relative-postpositions"
       ],
       "distractor_skills": {
-        "1": "postpositions-basic",
-        "2": "how-the-accusative-t-works"
+        "1": "miutan-mielott",
+        "0": "mig-egyidejuseg"
       }
     },
     {
@@ -208,33 +208,31 @@
     {
       "id": "b2-30-consolidation-11",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "produce",
       "tiles": [
-        "A",
-        "közmeghallgatáson",
+        "ha",
+        "is,",
         "a",
-        "szakértők",
-        "részletesen",
-        "beszámoltak",
-        "a",
-        "hatásvizsgálat",
-        "eredményeiről."
+        "ellen.",
+        "Még",
+        "elutasítják",
+        "fellebbezünk",
+        "határozat"
       ],
       "solution": [
-        "A",
-        "közmeghallgatáson",
+        "Még",
+        "ha",
+        "elutasítják",
+        "is,",
+        "fellebbezünk",
         "a",
-        "szakértők",
-        "részletesen",
-        "beszámoltak",
-        "a",
-        "hatásvizsgálat",
-        "eredményeiről."
+        "határozat",
+        "ellen."
       ],
-      "english": "At the public hearing, the experts reported in detail on the results of the impact assessment.",
+      "english": "Even if it is rejected, we will appeal against the resolution.",
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
+        "even-if-ha-is"
       ]
     },
     {
@@ -250,6 +248,17 @@
       ],
       "teaches": [
         "b2-civic-participation-advocacy-public-vocab"
+      ]
+    },
+    {
+      "id": "b2-30-consolidation-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A polgármester beszámolója részletesen kitért a közmeghallgatáson felvetett lakossági panaszokra is.",
+      "english": "The mayor's report also touched in detail upon the residential complaints raised at the public hearing.",
+      "teaches": [
+        "b2-figurative-preverbs"
       ]
     }
   ]

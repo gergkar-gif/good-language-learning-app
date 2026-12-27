@@ -122,44 +122,49 @@
       "prompt": [
         {
           "speaker": "Egyetemi hallgató",
-          "text": "Miért fontos a szabályozás az új gépeknél?"
+          "text": "Átvehetik-e a gépek a teljes felelősséget az orvosi döntésekben?"
         },
         {
           "speaker": "Professzor",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "Mert ha a gépek szabályozás nélkül döntenének, az emberek elveszítenék a cselekvőképességüket.",
-        "Mert ha a gépek szabályozás nélkül döntenének, az emberek elveszítették volna a cselekvőképességüket.",
-        "Mert ha a gépek szabályozás nélkül döntenek volna, az emberek elveszítenék a cselekvőképességüket."
+        "Nem: még ha fejlődik is az automatizálás, a végső felelősség az emberé marad.",
+        "Nem: még ha fejlődik az automatizálás, a végső felelősség az emberé maradt.",
+        "Nem: ha fejlődött volna is az automatizálás, a felelősség az emberé marad."
       ],
       "correct": 0,
       "teaches": [
-        "hypothetical-ha-conditional"
-      ],
-      "distractor_skills": {
-        "1": "past-conditional-volna"
-      }
+        "even-if-ha-is"
+      ]
     },
     {
       "id": "b2-35-consolidation-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "in-context",
-      "question": "Which sentence means 'On the one hand the machines solve many tasks, on the other hand people need new jobs'?",
+      "question": "Which sentence uses 'mintha' accurately in a critique of unbridled technological optimism?",
       "options": [
-        "Egyrészt a gépek sok feladatot megoldanak, másrészt az embereknek új munkák kellenek.",
-        "Egyrészt a gépek sok feladatot megoldanak, hanem az embereknek új munkák kellenek.",
-        "Egyrészt a gépek sok feladatot megoldanak, ezért az embereknek új munkák kellenek."
+        "Sokan úgy beszélnek a technológiai ugrásról, mintha semmiféle kockázattal nem jár.",
+        "Sokan úgy beszélnek a technológiai ugrásról, mintha semmiféle kockázattal nem járna.",
+        "Sokan úgy beszélnek a technológiai ugrásról, mintha csekély kockázattal fog járni."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "egyreszt-masreszt"
-      ],
-      "distractor_skills": {
-        "1": "basic-connectors"
-      }
+        "mintha"
+      ]
+    },
+    {
+      "id": "b2-35-consolidation-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Néhány algoritmus már úgy dönt, mintha önálló emberi belátással rendelkezne.",
+      "english": "Some algorithms already make decisions as though they possessed independent human judgment.",
+      "teaches": [
+        "mintha"
+      ]
     },
     {
       "id": "b2-35-consolidation-10",
@@ -236,12 +241,12 @@
       "stage": "produce",
       "template": [
         {
-          "prompt": "Write a sentence with 'amennyiben ..., úgy ...' and 'cselekvőképesség' about machines and human decisions.",
-          "answer": "Amennyiben a gépek döntenek az emberek helyett, úgy az emberek elveszítik a cselekvőképességüket."
+          "prompt": "Write a concluding cleft sentence using 'éppen az, ami' with 'felelős szabályozás' and 'cselekvőképesség'.",
+          "answer": "A felelős szabályozás éppen az, ami hosszú távon megőrzi az emberi cselekvőképességet."
         }
       ],
       "teaches": [
-        "b2-technology-futurism-human-agency-vocab"
+        "b2-cleft-identification"
       ]
     }
   ]

@@ -95,16 +95,19 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Where does 'viszont' naturally go when it contrasts 'most' with before?",
+      "question": "Which sentence frames a contrastive topic with 'viszont' without triggering preverb inversion?",
       "options": [
-        "Most viszont a vendéglőbe mentek.",
-        "Most a vendéglőbe viszont mentek.",
-        "Viszont a most vendéglőbe mentek."
+        "Pacsirta aggódott, a szülei viszont azonnal megkönnyebbültek.",
+        "Pacsirta aggódott, a szülei viszont megkönnyebbültek azonnal.",
+        "Pacsirta aggódott, viszont a szülei könnyebbültek meg azonnal."
       ],
       "correct": 0,
       "teaches": [
-        "adversative-contrast"
-      ]
+        "b2-contrastive-topic"
+      ],
+      "distractor_skills": {
+        "2": "b2-focus-inversion"
+      }
     },
     {
       "id": "b2-01-03-practice-1",
@@ -180,15 +183,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "practice",
-      "question": "Which sentence contrasts the daytime with the evening?",
+      "question": "Which sentence uses 'Ami ... illeti' accurately to shift perspective in narrative?",
       "options": [
-        "Nappal otthon maradtak, este viszont a színházba mentek.",
-        "Nappal otthon maradtak, este a színházba viszont mentek.",
-        "Nappal otthon maradtak, este viszont a színházba elmentek."
+        "Ami a szülőket illetik, ők csendben felszabadultak.",
+        "Ami a szülőket illeti, ők a vendéglőben felszabadultak.",
+        "Ami a szülőknek illeti, ők a vendéglőben felszabadultak."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "adversative-contrast"
+        "b2-contrastive-topic"
       ]
     },
     {
@@ -224,7 +227,7 @@
       "prompt": [
         {
           "speaker": "Antónia",
-          "text": "Otthon mindig olyan nehéz a csend."
+          "text": "Otthon mindig olyan súlyos teher volt a hallgatás."
         },
         {
           "speaker": "Ákos",
@@ -232,13 +235,13 @@
         }
       ],
       "options": [
-        "Itt az étteremben viszont nyugodt vagyok.",
-        "Itt az éttermen viszont nyugodt vagyok.",
-        "Itt az étterembe viszont nyugodt vagyok."
+        "Itt a vendéglőben megnyugodtunk viszont végre mindketten.",
+        "Viszont itt a vendéglőben nyugodtunk meg mindketten végre.",
+        "Itt a vendéglőben viszont végre mindketten megnyugodtunk."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "ban-ben-in"
+        "b2-contrastive-topic"
       ]
     },
     {
@@ -263,12 +266,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Contrast past and present using 'viszont': Previously they stayed home; now, however, they went to the theatre.",
-          "answer": "Korábban otthon maradtak, most viszont színházba mentek."
+          "prompt": "Contrast surface mourning with inner relief using 'A felszínen ... ezzel szemben belül ...' and 'felszabadultak'.",
+          "answer": "A felszínen szomorúnak tűntek, ezzel szemben belül teljesen felszabadultak."
         }
       ],
       "teaches": [
-        "adversative-contrast"
+        "b2-contrastive-topic"
       ]
     },
     {
@@ -292,12 +295,28 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "check",
-      "sentence": "A lányuk nevetett, a szülők ____ hallgattak.",
-      "hint": "on the other hand",
-      "answer": "viszont",
-      "english": "Their daughter laughed; the parents, on the other hand, were silent.",
+      "sentence": "A levelekben panaszkodtak, ezzel _____ esténként színházba jártak.",
+      "hint": "in contrast",
+      "answer": "szemben",
+      "english": "In their letters they complained; in contrast, in the evenings they went to the theatre.",
       "teaches": [
-        "adversative-contrast"
+        "b2-contrastive-topic"
+      ]
+    },
+    {
+      "id": "b2-01-03-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A felszínen nyugodtnak tűntek, belül viszont mindketten felszabadultak.",
+      "options": [
+        "In public they argued bitterly, whereas at home they stayed silent.",
+        "On the surface they seemed calm, yet inside they both felt relieved.",
+        "At first they looked worried, so later they dropped the whole topic."
+      ],
+      "correct": 1,
+      "teaches": [
+        "b2-contrastive-topic"
       ]
     }
   ]

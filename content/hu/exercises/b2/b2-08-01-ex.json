@@ -95,15 +95,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Choose the correct form: 'A betegnek azonnal ____ kellett volna.'",
+      "question": "Which sentence correctly uses a pre-nominal participial modifier for 'an examination postponed out of negligence'?",
       "options": [
-        "pihennie",
-        "pihen",
-        "pihent"
+        "A vizsgálat mulasztás miatt halogatott súlyos következményekkel járt.",
+        "A mulasztás miatt halogatott vizsgálat súlyos következményekkel járt.",
+        "A mulasztás miatt halogattak vizsgálat súlyos következményekkel járt."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "kellett-volna"
+        "participial-clauses"
       ]
     },
     {
@@ -180,15 +180,31 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "practice",
-      "question": "Which sentence expresses that an action was morally forbidden in the past?",
+      "question": "Which sentence forms its abstract -ság/-ség quality nouns with proper vowel harmony?",
       "options": [
-        "Nem szabadott volna halogatni a kezelést.",
-        "Nem kellett volna olyan korán felkelnem.",
-        "Nem tudok válaszolni erre a kérdésre."
+        "Az orvosi felelősság és a szakmai gondosség nem tűr semmilyen halogatást.",
+        "Az orvosi felelősság és a szakmai kötelesság nem tűr semmilyen halogatást.",
+        "Az orvosi felelősség és a szakmai gondosság nem tűr semmilyen halogatást."
+      ],
+      "correct": 2,
+      "teaches": [
+        "sag-seg-nouns"
+      ]
+    },
+    {
+      "id": "b2-08-01-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az orvosi felelősség és a szakmai kötelesség nem engedi, hogy halogassuk a sürgős vizsgálatot.",
+      "options": [
+        "Medical responsibility and professional duty do not allow us to postpone the urgent examination.",
+        "Personal conscience rarely prevents busy clinicians from delaying routine laboratory paperwork.",
+        "The hospital board postponed its inquiry into whether negligence had caused the clinical delay."
       ],
       "correct": 0,
       "teaches": [
-        "kellett-volna"
+        "sag-seg-nouns"
       ]
     },
     {
@@ -223,22 +239,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Nelli",
-          "text": "A férjem a hideg szélben sétált, amikor beteg volt. Én vagyok a hibás?"
+          "speaker": "Anna",
+          "text": "Miért nem halasztottad holnapra az ügyeleti jelentés megírását?"
         },
         {
-          "speaker": "Orvos",
-          "text": "____"
+          "speaker": "Főorvos",
+          "text": "_____"
         }
       ],
       "options": [
-        "Nem, asszonyom, a férjének nem szabadott volna sétálnia, amikor beteg volt.",
-        "Nem, asszonyom, a férje nem szabadott volna sétálnia, amikor beteg volt.",
-        "Igen, asszonyom, a férjének nem szabadott volna sétálnia, amikor beteg volt."
+        "Bármilyen fáradt vagyok is este, a szakmai felelősség nem tűri a halogatást.",
+        "Bármilyen fáradt voltam este, azért halogattam tovább a sürgős kötelességet.",
+        "Akármennyire nyomott a lelkiismeret, a mulasztást inkább másokra hárítottam."
       ],
       "correct": 0,
       "teaches": [
-        "kellett-volna"
+        "concessive-indefinites"
       ]
     },
     {
@@ -263,12 +279,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write: They should not have postponed the examination.",
-          "answer": "Nem szabadott volna halogatniuk a vizsgálatot."
+          "prompt": "Write a focus-inversion sentence starting with 'Nem a felelősség elől...' using a preverb-inverted verb (e.g. 'tért ki') and mentioning 'kötelesség' or 'lelkiismeret'.",
+          "answer": "Nem a felelősség elől tért ki az orvos, hanem a lelkiismerete szerint teljesítette a kötelességét."
         }
       ],
       "teaches": [
-        "kellett-volna"
+        "b2-focus-inversion"
       ]
     },
     {

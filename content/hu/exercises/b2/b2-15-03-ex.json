@@ -4,33 +4,37 @@
     {
       "id": "b2-15-03-intro-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What is an 'eufemizmus'?",
+      "question": "Which sentence means 'Meg is having the coffee maker inspected by the authorized service centre'?",
       "options": [
-        "a mild or indirect word used instead of a harsh or blunt one",
-        "an exaggerated statement not meant to be taken literally",
-        "a sharp satirical remark intended to mock or insult someone"
+        "Meg átvizsgálja a kávéfőzőt a márkaszervizben.",
+        "Meg átvizsgálná a kávéfőzőt a márkaszervizben.",
+        "Meg átvizsgáltatja a kávéfőzőt a márkaszervizzel."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
+        "causative-verbal-derivations"
+      ],
+      "distractor_skills": {
+        "0": "definite-vs-indefinite-conjugation",
+        "1": "nek-conditional"
+      }
     },
     {
       "id": "b2-15-03-intro-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Which word softens a harsh judgement such as \"The decision was hasty\"?",
+      "question": "How does 'Úgy tűnik, a tájékoztatás némiképp pontatlan volt' soften a complaint?",
       "options": [
-        "némiképp",
-        "minden bizonnyal",
-        "természetesen"
+        "It frames the fault as a cautious observation rather than a personal attack.",
+        "It threatens immediate legal action unless the manager apologizes in writing.",
+        "It shifts all responsibility for the broken appliance onto the customer."
       ],
       "correct": 0,
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "discourse-particles"
       ]
     },
     {
@@ -40,28 +44,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "némiképp",
-          "somewhat / slightly"
+          "megjavíttat",
+          "to have repaired"
         ],
         [
-          "eufemizmus",
-          "euphemism"
+          "kicseréltet",
+          "to have replaced"
         ],
         [
-          "finomít",
-          "to soften / tone down"
+          "átvizsgáltat",
+          "to have inspected"
         ],
         [
-          "óvatos",
-          "cautious / discreet"
+          "márkaszerviz",
+          "authorized service centre"
         ],
         [
-          "félreértés",
-          "misunderstanding"
+          "pótalkatrész",
+          "spare part"
         ]
       ],
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "b2-consumer-complaints-services-vocab"
       ]
     },
     {
@@ -69,178 +73,116 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Úgy tűnik, hogy a döntés ____ elhamarkodott volt a tárgyalások előtt.",
-      "hint": "somewhat",
-      "answer": "némiképp",
-      "english": "It seems that the decision was somewhat hasty before the negotiations.",
+      "sentence": "Károly nem nyúlt a motorhoz, hanem szakemberrel _____ a hibás alkatrészt.",
+      "hint": "kicseréltet, 3sg definite past",
+      "answer": "kicseréltette",
+      "english": "Károly did not touch the motor, but had the faulty component replaced by a specialist.",
       "teaches": [
-        "agentless-constructions"
-      ]
-    },
-    {
-      "id": "b2-15-03-controlled-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "controlled",
-      "sentence": "Egy kis ____ miatt nem jött el a barátom.",
-      "hint": "misunderstanding",
-      "answer": "félreértés",
-      "english": "My friend did not come because of a little misunderstanding.",
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-03-controlled-4",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "controlled",
-      "question": "Which sentence is diplomatic hedging?",
-      "options": [
-        "Úgy tűnik, a döntés némiképp elhamarkodott volt.",
-        "Ön tévedett, a javaslat egyszerűen rossz.",
-        "Ez a döntés rossz volt, és el kell felejteni."
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "causative-verbal-derivations"
       ]
     },
     {
       "id": "b2-15-03-practice-1",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "practice",
+      "sentence": "Mielőtt lejárna a határidő, _____ a mosógépet a közeli márkaszervizzel.",
+      "hint": "megjavíttat, 1pl definite present",
+      "answer": "megjavíttatjuk",
+      "english": "Before the deadline expires, we are having the washing machine repaired by the nearby authorized service centre.",
+      "teaches": [
+        "causative-verbal-derivations"
+      ]
+    },
+    {
+      "id": "b2-15-03-practice-2",
+      "type": "fill-blank",
+      "category": "vocabulary",
+      "stage": "practice",
+      "sentence": "A külföldről rendelt _____ sajnos csak három hét múlva érkezett meg.",
+      "hint": "spare part",
+      "answer": "pótalkatrész",
+      "english": "The spare part ordered from abroad unfortunately arrived only three weeks later.",
+      "teaches": [
+        "b2-consumer-complaints-services-vocab"
+      ]
+    },
+    {
+      "id": "b2-15-03-practice-3",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "practice",
       "tiles": [
         "Úgy",
         "tűnik,",
-        "hogy",
-        "finomítani",
-        "kell",
         "a",
-        "nyilatkozat",
-        "szövegét",
-        "."
+        "javítás",
+        "némiképp",
+        "tovább",
+        "tart",
+        "a",
+        "vártnál."
       ],
       "solution": [
         "Úgy",
         "tűnik,",
-        "hogy",
-        "finomítani",
-        "kell",
         "a",
-        "nyilatkozat",
-        "szövegét",
-        "."
+        "javítás",
+        "némiképp",
+        "tovább",
+        "tart",
+        "a",
+        "vártnál."
       ],
-      "english": "It seems that the text of the declaration needs to be toned down.",
+      "english": "It appears that the repair is taking somewhat longer than expected.",
       "teaches": [
         "agentless-constructions"
       ]
     },
     {
-      "id": "b2-15-03-practice-2",
-      "type": "substitution",
-      "category": "grammar",
-      "stage": "practice",
-      "base_sentence": "A döntés némiképp elhamarkodott volt.",
-      "base_word": "némiképp",
+      "id": "b2-15-03-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Bizonyos értelemben érthető a késés, hiszen a márkaszerviz még vár a pótalkatrészre.",
       "options": [
-        {
-          "word": "bizonyos értelemben",
-          "inflected": "bizonyos értelemben",
-          "sentence": "A döntés bizonyos értelemben elhamarkodott volt.",
-          "gloss": "in a certain sense"
-        },
-        {
-          "word": "talán",
-          "inflected": "talán",
-          "sentence": "A döntés talán elhamarkodott volt.",
-          "gloss": "perhaps"
-        }
-      ],
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-03-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "practice",
-      "sentence": "Az 'átszervezés' szép szó, de gyakran csak egy ____.",
-      "hint": "euphemism",
-      "answer": "eufemizmus",
-      "english": "'Reorganisation' is a nice word, but often it is only a euphemism.",
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-03-practice-4",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "practice",
-      "question": "Why would a diplomat say \"Úgy tűnik, a döntés némiképp elhamarkodott volt\" instead of \"A döntés rossz volt\"?",
-      "options": [
-        "To criticise without starting a quarrel.",
-        "To hide the decision from everyone.",
-        "To make the criticism much harsher."
+        "In a certain sense the delay is understandable, since the authorized service centre is still waiting for the spare part.",
+        "In a certain sense the price is excessive, since the authorized service centre refused to order the spare part.",
+        "The delay is completely unacceptable, even though the spare part has already arrived at the service centre."
       ],
       "correct": 0,
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "discourse-particles"
       ]
     },
     {
       "id": "b2-15-03-dialogue-1",
       "type": "dialogue-complete",
-      "category": "dialogue",
+      "category": "grammar",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Riporter",
-          "text": "Mi a helyzet a tárgyalással?"
+          "speaker": "Anna",
+          "text": "Te magad szereled meg az elromlott nyomtatót az irodában?"
         },
         {
-          "speaker": "Szóvivő",
+          "speaker": "Károly",
           "text": "_____"
         }
       ],
       "options": [
-        "Úgy tűnik, némiképp más a véleményünk, de beszélünk.",
-        "A tárgyalás teljes kudarc volt, és vége.",
-        "Nem mondok semmit, és kész."
+        "Dehogy, saját kezűleg átvizsgálom a márkaszerviz régi számláját.",
+        "Dehogy, inkább átvizsgáltatom és megjavíttatom a márkaszervizzel.",
+        "Dehogy, inkább átvizsgálnám és megjavítanám a márkaszerviz nélkül."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-03-dialogue-2",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Kolléga",
-          "text": "Hogyan mondták el finoman a hatóságok, hol van a mérnök?"
-        },
-        {
-          "speaker": "Asszony",
-          "text": "_____"
-        }
+        "causative-verbal-derivations"
       ],
-      "options": [
-        "Azt mondták, hogy a mérnök más megbízatást kapott.",
-        "Azt mondták, hogy a mérnök most börtönben van.",
-        "Azt mondták, hogy a mérnök elhagyta az országot."
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
+      "distractor_skills": {
+        "0": "definite-vs-indefinite-conjugation",
+        "2": "nek-conditional"
+      }
     },
     {
       "id": "b2-15-03-writing-1",
@@ -249,56 +191,28 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write: It seems that the criticism was somewhat exaggerated, but we must be cautious.",
-          "answer": "Úgy tűnik, a bírálat némiképp túlzó volt, de óvatosnak kell lennünk."
+          "prompt": "Write a polite complaint using 'Úgy tűnik' and 'némiképp', plus a causative verb ('kicseréltet' or 'megjavíttat').",
+          "answer": "Úgy tűnik, az akkumulátor némiképp gyenge, ezért szeretném kicseréltetni a márkaszervizzel."
         }
       ],
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-03-writing-2",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write: In a certain sense, the misunderstanding was useful.",
-          "answer": "Bizonyos értelemben a félreértés hasznos volt."
-        }
-      ],
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "causative-verbal-derivations"
       ]
     },
     {
       "id": "b2-15-03-check-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "check",
-      "question": "What does the verb 'finomít' mean in the context of drafting texts?",
-      "options": [
-        "to tone down phrasing",
-        "to make something completely sharp",
-        "to erase entirely"
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-03-check-2",
-      "type": "fill-blank",
       "category": "grammar",
       "stage": "check",
-      "sentence": "Úgy tűnik, a jelentés ____ más, mint a tavalyi.",
-      "hint": "slightly",
-      "answer": "némiképp",
-      "english": "It seems that the report is slightly different from last year's.",
+      "question": "Which case marks the technician or service centre that carries out a transitive causative action ('megjavíttatja a gépet a szerelő___')?",
+      "options": [
+        "The dative suffix (-nak/-nek) on the technician.",
+        "The instrumental suffix (-val/-vel) on the technician.",
+        "The sublative suffix (-ra/-re) on the technician."
+      ],
+      "correct": 1,
       "teaches": [
-        "agentless-constructions"
+        "causative-verbal-derivations"
       ]
     }
   ]

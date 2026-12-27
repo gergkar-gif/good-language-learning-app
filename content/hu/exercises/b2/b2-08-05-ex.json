@@ -182,15 +182,31 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "practice",
-      "question": "Which sentence says that the doctor is not to blame?",
+      "question": "Which sentence forms a correct pre-nominal participial modifier in a bioethical review?",
       "options": [
-        "Az orvos mindent megtett; ennél gyorsabban senki sem avatkozhatott volna be.",
-        "Az ügyeletes orvosnak nem szabadott volna megmentenie a beteget.",
-        "Bár az orvos tudhatta volna az igazságot, nem tett semmit."
+        "A kellő gondossággal mérlegelt műtéti kockázat mellett is felléphet ritka szövődmény.",
+        "A műtéti kockázat kellő gondossággal mérlegelt mellett is felléphet ritka szövődmény.",
+        "A kellő gondossággal mérlegelő műtéti kockázat mellett is felléphet ritka szövődmény."
       ],
       "correct": 0,
       "teaches": [
-        "kellett-volna"
+        "participial-clauses"
+      ]
+    },
+    {
+      "id": "b2-08-05-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A műtéti kockázatot ugyan gondosan mérlegelték, a ritka szövődmény mégis megnehezítette a felmentést.",
+      "options": [
+        "Because the surgical risks were ignored, the committee immediately rejected the request for exoneration.",
+        "The rare complication was easily prevented because the medical team had weighed every risk carefully.",
+        "Although the surgical risk was carefully weighed, the rare complication still complicated exoneration."
+      ],
+      "correct": 2,
+      "teaches": [
+        "b2-contrastive-topic"
       ]
     },
     {
@@ -200,22 +216,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Jogász",
-          "text": "Volt hiba az orvos munkájában?"
+          "speaker": "Bizottsági elnök",
+          "text": "Indokolt a sebész felmentése a váratlan műtéti szövődmény után?"
         },
         {
           "speaker": "Szakértő",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "Nem, mert a bajt a legjobb vizsgálattal sem lehetett volna előre látni.",
-        "Nem, mert a bajt a legjobb vizsgálattal sem lehetett volna előre látva.",
-        "Igen, mert a bajt a legjobb vizsgálattal sem kellett volna előre látni."
+        "Nem, mert a sebész minden kockázatot gondosan mérlegelt a beavatkozás előtt.",
+        "Igen, mert bármilyen súlyos szövődmény lépett is fel, kellő gondossággal járt el.",
+        "Igen, mert egyetlen lehetséges kockázatot sem mérlegelt a nehéz műtét közben."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "kellett-volna"
+        "concessive-indefinites"
       ]
     },
     {
@@ -265,12 +281,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write: With proper due care, the complication could have been avoided.",
-          "answer": "Megfelelő gondossággal el lehetett volna kerülni a szövődményt."
+          "prompt": "Write a sentence using 'gondosság' and 'felelősség' (both -ság/-ség nouns) along with 'mérlegel' and 'kockázat'.",
+          "answer": "A szakmai gondosság és az orvosi felelősség megköveteli, hogy a sebész minden kockázatot alaposan mérlegeljen."
         }
       ],
       "teaches": [
-        "kellett-volna"
+        "sag-seg-nouns"
       ]
     },
     {
@@ -294,12 +310,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "check",
-      "sentence": "Ennél jobban senki sem ____ volna a beteg mellett.",
-      "hint": "virraszt, could",
-      "answer": "virraszthatott",
-      "english": "Nobody could have kept vigil beside the patient better than this.",
+      "sentence": "A bizottság szerint a kellő szakmai _____ hiánya nélkül nem utasítható el a felmentés.",
+      "hint": "abstract noun in ság meaning due care and diligence",
+      "answer": "gondosság",
+      "english": "According to the committee, without a lack of due professional care, exoneration cannot be refused.",
       "teaches": [
-        "kellett-volna"
+        "sag-seg-nouns"
       ]
     },
     {

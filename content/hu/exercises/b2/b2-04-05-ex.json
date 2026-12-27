@@ -226,22 +226,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Színész",
-          "text": "Hogyan mondjam el ezt a szöveget?"
+          "speaker": "Tanácsadó",
+          "text": "Mi lesz, ha az ellenfeleink ismét elferdítik a szavainkat?"
         },
         {
-          "speaker": "Rendező",
+          "speaker": "Szónok",
           "text": "_____"
         }
       ],
       "options": [
-        "Mondd lassan, nehogy elfelejtsd a szöveget!",
-        "Mondd lassan, nehogy elfelejted a szöveget!",
-        "Mondd lassan, nehogy nem felejtsd el a szöveget!"
+        "Bárhogyan ferdíteni is el a szavainkat, az igazság kiderül.",
+        "Bárhogyan elferdítik is a szavainkat, az igazság kiderül.",
+        "Bárhogyan ferdítsék is el a szavainkat, az igazság kiderül."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "nehogy-purpose"
+        "concessive-indefinites"
       ]
     },
     {
@@ -283,11 +283,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "check",
-      "sentence": "Óvatosan beszélt, ____ bajba kerüljön.",
-      "answer": "nehogy",
-      "english": "He spoke carefully lest he get into trouble.",
+      "sentence": "Kerüljön _____ is a kiállás, nem tűrjük tovább a jogtalanságot.",
+      "hint": "into whatever",
+      "answer": "bármibe",
+      "english": "Whatever taking a stand may cost, we will no longer tolerate injustice.",
       "teaches": [
-        "nehogy-purpose"
+        "concessive-indefinites"
       ]
     },
     {
@@ -344,6 +345,22 @@
         "Hogy még ma éjjel hazaviszi Tiborcot a faluba."
       ],
       "correct": 0
+    },
+    {
+      "id": "b2-04-05-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Bárki próbálja is elferdíteni az igazságot, a jogtalanság nem marad rejtve.",
+      "options": [
+        "Whatever decision the assembly reaches, the dispute will soon subside.",
+        "Wherever the delegates gather tonight, the press will follow their talks.",
+        "Whoever tries to distort the truth, the injustice will not stay hidden."
+      ],
+      "correct": 2,
+      "teaches": [
+        "concessive-indefinites"
+      ]
     }
   ]
 }

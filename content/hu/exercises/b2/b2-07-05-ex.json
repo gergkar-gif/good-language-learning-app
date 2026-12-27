@@ -69,12 +69,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "____ az adatok pontosak, akkor a kísérlet sikerül.",
-      "hint": "if",
-      "answer": "Ha",
-      "english": "If the data are accurate, then the experiment succeeds.",
+      "sentence": "A helyi érzéstelenítésben _____ idegsebészeti beavatkozás alatt a beteg öntudata végig tiszta maradt.",
+      "hint": "past participle of végez modifying idegsebészeti beavatkozás",
+      "answer": "végzett",
+      "english": "During the neurosurgical procedure performed under local anesthesia, the patient's consciousness remained clear throughout.",
       "teaches": [
-        "ha-clause"
+        "participial-clauses"
       ]
     },
     {
@@ -192,6 +192,22 @@
       ]
     },
     {
+      "id": "b2-07-05-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A helyi érzéstelenítésben végzett idegsebészeti műtét alatt az öntudat tisztasága segítette a megismerést.",
+      "options": [
+        "General anesthesia prevented the patient from observing any regularities during the brain operation.",
+        "The neurosurgeon doubted that conscious observation could reveal any objective scientific regularity.",
+        "During the neurosurgery performed under local anesthesia, clarity of consciousness aided understanding."
+      ],
+      "correct": 2,
+      "teaches": [
+        "sag-seg-nouns"
+      ]
+    },
+    {
       "id": "b2-07-05-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
@@ -223,22 +239,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Orvostanhallgató",
-          "text": "Mikor lehet elkezdeni a kezelést?"
+          "speaker": "Dóra",
+          "text": "Hogyan tudta Karinthy ilyen higgadtan figyelni a saját idegsebészeti műtétjét?"
         },
         {
-          "speaker": "Professzor",
-          "text": "____"
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "Csak abban az esetben, ha a beteg fegyelmezetten együttműködik az orvossal.",
-        "Csak abban az esetben, ha a beteg fegyelmezetten együttműködne az orvossal.",
-        "Csak abban az esetben, ha a beteg fegyelmezetten együttműködik az orvosnak."
+        "Úgy, hogy a mély altatás kikapcsolta az öntudatát a hosszú vizsgálat idejére.",
+        "Úgy, hogy bármilyen félelmetes volt is a helyzet, a megismerés vágya ébren tartotta.",
+        "Úgy, hogy a tudományos törvényszerűség nem érdekelte az érzéstelenítés kezdete után."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-scientific-discovery-hypothesis-vocab"
+        "concessive-indefinites"
       ]
     },
     {
@@ -263,12 +279,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write: Self-awareness keeps its strength if the mind is not afraid.",
-          "answer": "Az öntudat megőrzi az erejét, ha az elme nem fél."
+          "prompt": "Write a Hungarian sentence using 'törvényszerűség' (scientific law/regularity) and another -ság/-ség noun such as 'pontosság' about cognition ('megismerés') and consciousness ('öntudat').",
+          "answer": "Az öntudat működésének megismerése különös pontosságot igényel, amikor az idegsebészet mélyebb törvényszerűségeit kutatjuk."
         }
       ],
       "teaches": [
-        "ha-clause"
+        "sag-seg-nouns"
       ]
     },
     {
@@ -292,12 +308,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "check",
-      "sentence": "Az eredmény az ____ függően változik.",
-      "hint": "orvos",
-      "answer": "orvostól",
-      "english": "The result varies depending on the doctor.",
+      "sentence": "Az idegsebészet által _____ új törvényszerűség gazdagította az emberi öntudat megismerését.",
+      "hint": "past participle of feltár used before új törvényszerűség",
+      "answer": "feltárt",
+      "english": "The new regularity uncovered by neurosurgery enriched the understanding of human consciousness.",
       "teaches": [
-        "tol-tol"
+        "participial-clauses"
       ]
     },
     {

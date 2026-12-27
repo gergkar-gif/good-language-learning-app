@@ -80,31 +80,35 @@
     {
       "id": "b2-14-01-controlled-3",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "sentence": "A solymász egyetlen ____ mérte fel a madár állapotát.",
-      "hint": "glance",
-      "answer": "pillantással",
-      "english": "The falconer assessed the bird's condition with a single glance.",
+      "sentence": "A vágó órákig _____ a nyitó jelenet apró részleteit a monitoron.",
+      "hint": "kept examining at leisure, past 3sg definite",
+      "answer": "nézegette",
+      "english": "For hours, the editor kept examining the tiny details of the opening scene on the monitor.",
       "teaches": [
-        "b2-visual-storytelling-perspective-time-vocab"
+        "b2-frequentative-verbs"
       ]
     },
     {
       "id": "b2-14-01-controlled-4",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "question": "Which pair expresses that one action happens immediately and overlappingly after another?",
+      "question": "Which sentence uses a prenominal participial clause to describe the glance captured on camera?",
       "options": [
-        "alighogy ... máris",
-        "noha ... mégis",
-        "jóllehet ... azonban"
+        "A közeliben megörökített pillantás azonnal elárulta a szereplő félelmét.",
+        "A színész egyetlen pillantása azonnal elárulta a szereplő mély félelmét.",
+        "Amint a kamera ráközelített, a pillantás elárulta a szereplő félelmét."
       ],
       "correct": 0,
       "teaches": [
-        "b2-visual-storytelling-perspective-time-vocab"
-      ]
+        "participial-clauses"
+      ],
+      "distractor_skills": {
+        "1": "3rd-person-possessive",
+        "2": "miutan-mielott"
+      }
     },
     {
       "id": "b2-14-01-practice-1",
@@ -165,15 +169,32 @@
     },
     {
       "id": "b2-14-01-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
+      "type": "sentence-builder",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "A madár azonnal ____ a hangra is.",
-      "hint": "reacts",
-      "answer": "reagál",
-      "english": "The bird reacts immediately even to the sound.",
+      "tiles": [
+        "jelenet",
+        "készteti",
+        "nézőt,",
+        "reagáljon.",
+        "A",
+        "arra",
+        "a",
+        "hogy"
+      ],
+      "solution": [
+        "A",
+        "jelenet",
+        "arra",
+        "készteti",
+        "a",
+        "nézőt,",
+        "hogy",
+        "reagáljon."
+      ],
+      "english": "The scene prompts the viewer to react.",
       "teaches": [
-        "b2-visual-storytelling-perspective-time-vocab"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -274,18 +295,15 @@
     },
     {
       "id": "b2-14-01-check-1",
-      "type": "multiple-choice",
-      "category": "vocabulary",
+      "type": "fill-blank",
+      "category": "grammar",
       "stage": "check",
-      "question": "What does the verb 'reagál' mean?",
-      "options": [
-        "to react",
-        "to sleep deeply",
-        "to paint a canvas"
-      ],
-      "correct": 0,
+      "sentence": "A rendező kétszer is _____ a feszült nyitó jelenetet az operatőrrel.",
+      "hint": "had repeated, past 3sg definite causative",
+      "answer": "megismételtette",
+      "english": "The director had the cameraman repeat the tense opening scene twice.",
       "teaches": [
-        "b2-visual-storytelling-perspective-time-vocab"
+        "causative-verbal-derivations"
       ]
     },
     {
@@ -299,6 +317,22 @@
       "english": "The moment the gate opened, the hunters set off immediately.",
       "teaches": [
         "miutan-mielott"
+      ]
+    },
+    {
+      "id": "b2-14-01-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Amint elkezdődött a jelenet, az operatőr apránként igazgatta a kamera fókuszát.",
+      "options": [
+        "As soon as the scene began, the cameraman gradually adjusted the camera focus.",
+        "Before the scene ended, the cameraman had the assistant repair the old camera.",
+        "Once the scene finished, the director immediately praised the sharp lighting."
+      ],
+      "correct": 0,
+      "teaches": [
+        "b2-frequentative-verbs"
       ]
     }
   ]

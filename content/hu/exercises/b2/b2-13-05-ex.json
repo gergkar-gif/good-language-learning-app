@@ -93,17 +93,17 @@
     {
       "id": "b2-13-05-controlled-4",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "question": "Which sentence is gently ironic?",
+      "question": "Which sentence uses 'mégiscsak' naturally to highlight the saving grace of self-irony?",
       "options": [
-        "Hiszen a mi kisvárosunk, ugyebár, a világ közepe.",
-        "A kisváros lakossága ötezer fő a felmérés szerint.",
-        "Négykor gyakran esik az eső a főtéren."
+        "A tárca hangneme csípős ugyan, az író öniróniája mégiscsak rokonszenvessé teszi.",
+        "A tárca hangneme mégiscsak azért száraz, mert kevés szellemes irónia szorult bele.",
+        "Az író mégiscsak ritkán élcelődik akár saját magán, akár a korabeli szokásokon."
       ],
       "correct": 0,
       "teaches": [
-        "b2-irony-satire-vocab"
+        "discourse-particles"
       ]
     },
     {
@@ -193,6 +193,22 @@
       ]
     },
     {
+      "id": "b2-13-05-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az író hosszan élcelődik ugyan a hibákon, a tárca hangnemét mégiscsak a szelíd önirónia lágyítja meg.",
+      "options": [
+        "The columnist attacks everyone else bitterly without ever showing a trace of gentle self-irony.",
+        "The brief newspaper column avoids humor altogether and adopts a dry, strictly academic register.",
+        "True, the writer banters at length about flaws, yet gentle self-irony softens the column's tone."
+      ],
+      "correct": 2,
+      "teaches": [
+        "discourse-particles"
+      ]
+    },
+    {
       "id": "b2-13-05-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
@@ -224,22 +240,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Kezdő újságíró",
-          "text": "Hogyan írjak finom bírálatot?"
+          "speaker": "Anna",
+          "text": "Miért nem sértődtek meg az olvasók, amikor a szerző ilyen hosszan élcelődött rajtuk?"
         },
         {
-          "speaker": "Rovatvezető",
-          "text": "____"
+          "speaker": "Péter",
+          "text": "_____"
         }
       ],
       "options": [
-        "Ne légy nyers; sokkal jobb a finom célzás és a mérsékelt humor.",
-        "Légy minél nyersebb; a finom célzás és a mérsékelt humor nem működik.",
-        "Írj hosszan magadról; a célzás és a humor nem kell a bírálathoz."
+        "Mert a tárca hangneme végig komor maradt, és érezhetően hiányzott belőle az önirónia.",
+        "Mert a szerző másokon bezzeg alig tréfálkozott, inkább hivatalos közleményeket másolt.",
+        "Mert hosszan élcelődött ugyan, hiszen közben saját gyarlóságát is öniróniával figurázta ki."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-irony-satire-vocab"
+        "discourse-particles"
       ]
     },
     {
@@ -264,12 +280,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write that self-irony helps us not to take ourselves too seriously.",
-          "answer": "Az önirónia segít abban, hogy ne vegyük magunkat túlságosan komolyan."
+          "prompt": "Write a sentence about a newspaper column ('tárca') using a discourse particle ('hiszen', 'ugyebár', or 'mégiscsak') alongside 'irónia' and 'önirónia'.",
+          "answer": "A jó tárca iróniája sosem bántó, hiszen a szerző hangnemét mindvégig áthatja a szelíd önirónia."
         }
       ],
       "teaches": [
-        "b2-irony-satire-vocab"
+        "discourse-particles"
       ]
     },
     {

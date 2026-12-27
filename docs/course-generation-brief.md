@@ -73,7 +73,7 @@ Sections, in this order:
 - **Exercise count:** A1 is 2+4+5+2+2+2 = 17. From A2 it is 2+4+4+2+2+2+2 = 18.
 - **Types:** every teaching lesson uses at least 5 exercise types.
 - **`stage` field:** each exercise's group goes in `stage` (`introduce`, `controlled`, `practice`, `reading`, `listening`, `dialogue`, `production`, `check`), never in `category`.
-- **Lesson fields:** `id`, `title` (the topic, never the story's name), `level`, `goal`, `sections`. Copy the field names from a passing lesson of the same course; never invent fields.
+- **Lesson fields:** `id`, `title` (the topic, never the story's name), `level`, `goal`, `sections`. Copy the field names from a passing lesson of the same course; never invent fields. Never use `*asterisks*` in lesson `title`, `goal`, `checklist`, or `intro` strings (`engine/lessons.js` and the Learn path render them as plain escaped text, not markdown).
 
 ### 2.3 Consolidation
 
@@ -202,7 +202,7 @@ The commonest defects in shipped content. Each rule is here because a review fou
 - **The blank:** exactly one `____`, inside the sentence where the word belongs, never appended after a complete sentence. The answer never repeats letters printed next to the blank (`meg____` → the answer has no *meg*).
 - **The hint goes in the `hint` field, never in `sentence`.** The engine shows it in parentheses after the blank, and `validate-content.py` fails a hint written into the sentence. Give a hint only when the blank can't be recovered without one: a new word, an ambiguous person, case or tense, or a register choice. Most blanks need none.
 - **No English inside a target-language line** (`sentence`, a `prompt` line): no "Complete:" instruction, no bracketed stage direction, no scene sentence before " / ". TTS reads those lines in the target voice. Context the learner needs goes in `hint` (fill-blank, and dialogue-complete, where it shows after "Choose the missing line:") or `english`; `check-content` errors on it (`english-in-target`).
-- **A hint is never the answer.** Give the lemma plus the grammar (`válik, past`; `halál + -hoz`; `bailar, yo`) or English (`meanwhile`). Never the inflected form.
+- **A hint is never the answer.** Give the lemma plus the grammar (`válik, past`; `halál + -hoz`; `bailar, yo`) or English (`meanwhile`). Never the inflected form, and never put parentheses `(...)` inside `hint` (the engine already wraps `hint` in outer parentheses).
 - **Pin the person.** A person- or possessor-marked answer, or a sentence with the subject dropped, names the person in the hint (`I`, `his family`) or in the sentence.
 - **English-only hints need synonyms.** When the hint is English only, list every correct target word in `answers` (*consent* → *beleegyezését*, *hozzájárulását*).
 - **Function words and correlatives** get a structural hint (`az + -nak`, `minél … ____`), not English.

@@ -4,18 +4,22 @@
     {
       "id": "b2-14-02-intro-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does the adjective 'párhuzamos' mean?",
+      "question": "Which sentence packs the background description into a prenominal participial modifier?",
       "options": [
-        "parallel",
-        "circular and endless",
-        "suddenly interrupted"
+        "Miközben a háttérben kitört a vihar, elnyomta a szereplők halk beszélgetését.",
+        "A háttérben kibontakozó vihar fokozatosan elnyomta a szereplők halk szavait.",
+        "A háttér sötét vihara hirtelen félbeszakította a szereplők esti beszélgetését."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-visual-storytelling-perspective-time-vocab"
-      ]
+        "participial-clauses"
+      ],
+      "distractor_skills": {
+        "0": "mig-egyidejuseg",
+        "2": "3rd-person-possessive"
+      }
     },
     {
       "id": "b2-14-02-intro-2",
@@ -80,14 +84,14 @@
     {
       "id": "b2-14-02-controlled-3",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "sentence": "A dráma történelmi ____ még élesebben kiemeli a személyes tragédiát.",
-      "hint": "background",
-      "answer": "háttere",
-      "english": "The drama's historical background highlights the personal tragedy even more sharply.",
+      "sentence": "A rendező tudatosan _____ a két párhuzamos történetszál nézőpontját.",
+      "hint": "kept alternating repeatedly, past 3sg definite",
+      "answer": "váltogatta",
+      "english": "The director deliberately kept alternating the viewpoint of the two parallel storylines.",
       "teaches": [
-        "b2-visual-storytelling-perspective-time-vocab"
+        "b2-frequentative-verbs"
       ]
     },
     {
@@ -169,15 +173,32 @@
     },
     {
       "id": "b2-14-02-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
+      "type": "sentence-builder",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "A film két ____ történetszálat követ párhuzamosan a háború éveiben.",
-      "hint": "parallel",
-      "answer": "párhuzamos",
-      "english": "The film follows two parallel storylines concurrently during the war years.",
+      "tiles": [
+        "háttér",
+        "véletlen,",
+        "párhuzamos",
+        "mesél.",
+        "A",
+        "sem",
+        "hiszen",
+        "történetet"
+      ],
+      "solution": [
+        "A",
+        "háttér",
+        "sem",
+        "véletlen,",
+        "hiszen",
+        "párhuzamos",
+        "történetet",
+        "mesél."
+      ],
+      "english": "The background is no accident either, after all, it tells a parallel story.",
       "teaches": [
-        "b2-visual-storytelling-perspective-time-vocab"
+        "discourse-particles"
       ]
     },
     {
@@ -279,18 +300,22 @@
     {
       "id": "b2-14-02-check-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "What does 'háttér' mean in cinematography and literary description?",
+      "question": "Which sentence uses a cataphoric demonstrative anchor with its matching 'hogy' clause?",
       "options": [
-        "background",
-        "front row seating",
-        "sharp hunting weapon"
+        "Mihelyt elindul a hosszú beállítás, a háttér részletei azonnal kirajzolódnak.",
+        "A hosszú beállítás közben a sötét háttér apró részletei is életre kelhetnek.",
+        "A hosszú beállítás arra szolgál, hogy a háttér részletei is életre keljenek."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-visual-storytelling-perspective-time-vocab"
-      ]
+        "b2-cataphoric-clauses"
+      ],
+      "distractor_skills": {
+        "1": "potential-hat-het",
+        "0": "miutan-mielott"
+      }
     },
     {
       "id": "b2-14-02-check-2",
@@ -303,6 +328,17 @@
       "english": "We watched in silence in the room while the music played.",
       "teaches": [
         "mig-egyidejuseg"
+      ]
+    },
+    {
+      "id": "b2-14-02-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A háttérben lassan kibontakozó események párhuzamos történetet rajzolnak a néző elé.",
+      "english": "The events slowly unfolding in the background draw a parallel story before the viewer.",
+      "teaches": [
+        "participial-clauses"
       ]
     }
   ]

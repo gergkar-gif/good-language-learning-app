@@ -84,16 +84,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A talajszennyezés ____ szigorú szabályokat vezettek be a gyár körül.",
-      "hint": "in order to avoid (possessive)",
-      "english": "In order to avoid soil contamination, they introduced strict rules around the factory.",
+      "sentence": "Olyan vízgazdálkodást vezettek be, _____ révén megújult a természetvédelmi terület élőhelye.",
+      "hint": "whose / thanks to which",
+      "answer": "amelynek",
+      "english": "They introduced water management thanks to which the habitat of the nature reserve was renewed.",
       "teaches": [
-        "formal-purpose"
-      ],
-      "answers": [
-        "elkerülése végett",
-        "elkerülése érdekében",
-        "elkerülése céljából"
+        "b2-relative-postpositions"
       ]
     },
     {
@@ -101,16 +97,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A szárazság ____ kiszáradtak a tavak.",
-      "hint": "as a consequence of",
-      "english": "As a consequence of the drought, the lakes dried out.",
+      "sentence": "Az éghajlatváltozás új korszaka _____ átfogó tájrendezési programot fogadtak el.",
+      "hint": "on the threshold of",
+      "answer": "küszöbén",
+      "english": "On the threshold of a new era of climate change, a comprehensive landscape restoration program was adopted.",
       "teaches": [
-        "causal-postpositions"
-      ],
-      "answers": [
-        "következtében",
-        "folytán",
-        "hatására"
+        "b2-temporal-framing"
       ]
     },
     {
@@ -137,21 +129,21 @@
       "prompt": [
         {
           "speaker": "Főépítész",
-          "text": "Mi történt a közmeghallgatás után?"
+          "text": "Melyik ipartelepre rendelt el új hatásvizsgálatot a hatóság?"
         },
         {
           "speaker": "Jegyző",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "A lakosság tiltakozásának hatására módosították az autópálya nyomvonalát.",
-        "A lakosság tiltakozásának hatásában módosították az autópálya nyomvonalát.",
-        "A lakosság tiltakozását hatására módosították az autópálya nyomvonalát."
+        "Arra az üzemre, amelyet mellett védett vizes élőhely és természetvédelmi terület húzódik.",
+        "Arra az üzemre, amely mellett védett vizes élőhely és természetvédelmi terület húzódik.",
+        "Arra az üzemre, amelynek mellett védett vizes élőhely és természetvédelmi terület húzódik."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "causal-postpositions"
+        "b2-relative-postpositions"
       ]
     },
     {
@@ -175,33 +167,44 @@
       }
     },
     {
+      "id": "b2-24-consolidation-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A megújuló energia támogatásával jelentősen mérsékelhető a károsanyag-kibocsátás és a környezetkárosítás.",
+      "english": "By supporting renewable energy, pollutant emissions and environmental damage can be significantly mitigated.",
+      "teaches": [
+        "agentless-constructions"
+      ]
+    },
+    {
       "id": "b2-24-consolidation-10",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "produce",
       "tiles": [
-        "A",
-        "természeti",
-        "értékek",
-        "megóvása",
-        "érdekében",
-        "szigorúbbak",
-        "a",
-        "szabályok."
+        "Szigorú",
+        "határértékek",
+        "előírásával",
+        "tartósan",
+        "megelőzhető",
+        "az",
+        "ipari",
+        "talajszennyezés."
       ],
       "solution": [
-        "A",
-        "természeti",
-        "értékek",
-        "megóvása",
-        "érdekében",
-        "szigorúbbak",
-        "a",
-        "szabályok."
+        "Szigorú",
+        "határértékek",
+        "előírásával",
+        "tartósan",
+        "megelőzhető",
+        "az",
+        "ipari",
+        "talajszennyezés."
       ],
-      "english": "In the interest of safeguarding natural values, the rules are stricter.",
+      "english": "By prescribing strict threshold limits, industrial soil contamination can be durably prevented.",
       "teaches": [
-        "formal-purpose"
+        "agentless-constructions"
       ]
     },
     {

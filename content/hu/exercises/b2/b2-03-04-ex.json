@@ -95,16 +95,19 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Unpack 'A szöveg olvasása során Anna nevetett' into a natural clause with a finite verb:",
+      "question": "Which '-ság/-ség' noun names the stylistic flaw of 'nyakatekert, mesterkélt' (artificial) phrasing?",
       "options": [
-        "Miközben olvasta a szöveget, Anna nevetett.",
-        "Mielőtt olvasta a szöveget, Anna nevetett.",
-        "Miközben olvasta a szöveg, Anna nevetett."
+        "mesterkéltság",
+        "mesterkéltség",
+        "mesterkedés"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "nominalization"
-      ]
+        "sag-seg-nouns"
+      ],
+      "distractor_skills": {
+        "2": "nominalization"
+      }
     },
     {
       "id": "b2-03-04-practice-1",
@@ -263,12 +266,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Nominalize 'Miután kimutatták a hibákat, elmentek' using 'kimutatása után'.",
-          "answer": "A hibák kimutatása után elmentek."
+          "prompt": "Write a sentence saying that naturalness ('természetesség') is worth more than bombastic pomposity ('dagályos fontoskodás').",
+          "answer": "Az írásban a természetesség többet ér a dagályos fontoskodásnál."
         }
       ],
       "teaches": [
-        "nominalization"
+        "sag-seg-nouns"
       ]
     },
     {
@@ -292,12 +295,23 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "check",
-      "sentence": "A cselekvés egyszerű ____ helyett főnévi láncokba menekült.",
-      "hint": "megnevezés, its",
-      "answer": "megnevezése",
-      "english": "Instead of simply naming the action, he fled into nominal chains.",
+      "sentence": "Kizárólag a kellő önkritika _____ meg az írót az aránytévesztéstől.",
+      "hint": "protects",
+      "answer": "óvja",
+      "english": "Solely sufficient self-criticism protects a writer from a loss of proportion.",
       "teaches": [
-        "nominalization"
+        "b2-focus-inversion"
+      ]
+    },
+    {
+      "id": "b2-03-04-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A dagályos fontoskodás gyakran a gondolati bizonytalanságból és mesterkéltségből fakad.",
+      "english": "Bombastic pomposity often stems from conceptual uncertainty and artificiality.",
+      "teaches": [
+        "sag-seg-nouns"
       ]
     }
   ]

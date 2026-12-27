@@ -81,16 +81,19 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Which construction indicates that a hypothesis remains possible though unproven?",
+      "question": "Which sentence uses a cataphoric construction to express doubt during source criticism?",
       "options": [
-        "Nem kizárt, hogy...",
-        "Minden kétséget kizáróan...",
-        "Köztudott, hogy..."
+        "A szigorú forráskritika közben a szerkesztőség hitelesíti a képet.",
+        "A szigorú forráskritika kétségbe vonja azt, hogy a felvétel valódi.",
+        "Amint lezárult a forráskritika, a szakértő hitelesítette a képet."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "evidentials"
-      ]
+        "b2-cataphoric-clauses"
+      ],
+      "distractor_skills": {
+        "2": "miutan-mielott"
+      }
     },
     {
       "id": "b2-17-04-controlled-4",
@@ -110,15 +113,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "____, hogy a hír nem igaz.",
-      "hint": "It is not ruled out that",
-      "english": "It is not ruled out that the news is not true.",
+      "sentence": "A szigorú tényellenőrzés során azonnal _____ a kétséges eredetű hangfelvételt.",
+      "hint": "removed without naming the doer, past 3pl definite",
+      "answer": "eltávolították",
+      "english": "During strict fact-checking, the audio recording of doubtful origin was immediately removed.",
       "teaches": [
-        "evidentials"
-      ],
-      "answers": [
-        "Nem kizárt",
-        "Lehet"
+        "agentless-constructions"
       ]
     },
     {
@@ -219,21 +219,21 @@
       "prompt": [
         {
           "speaker": "Hallgató",
-          "text": "Biztos, hogy ez a fénykép nem hamis?"
+          "text": "Elég, ha három különböző hírportál is lehozta ugyanezt az adatot?"
         },
         {
-          "speaker": "Oktató",
-          "text": "____"
+          "speaker": "Médiaoktató",
+          "text": "_____"
         }
       ],
       "options": [
-        "Nem kizárt, hogy hamis, de még ellenőrizni kell.",
-        "Biztosan nem hamis, mert a képernyőn van.",
-        "Nem kizárt, hogy hamis, de nem kell ellenőrizni."
+        "A reggeli műsorban két meghívott elemző is ismertette a hivatalos jelentést.",
+        "A három hírportál szerkesztői nemrég közös szakmai konferencián vettek részt.",
+        "Sok helyen megjelent, mindazonáltal önálló megerősítés nélkül kétséges marad."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "evidentials"
+        "contrastive-discourse-markers"
       ]
     },
     {
@@ -275,15 +275,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "check",
-      "sentence": "____, vajon igaz-e ez a hír.",
-      "hint": "It is doubtful whether",
-      "english": "It is doubtful whether this news is true.",
+      "sentence": "Nem hagyhatjuk ki a forráskritikát, _____ egy téves adat romba dönti a hitelességet.",
+      "hint": "after all, particle appealing to shared knowledge",
+      "answer": "hiszen",
+      "english": "We cannot skip source criticism, after all, a false figure ruins credibility.",
       "teaches": [
-        "evidentials"
-      ],
-      "answers": [
-        "Kétséges",
-        "Kérdés"
+        "discourse-particles"
       ]
     },
     {
@@ -300,6 +297,17 @@
       "correct": 0,
       "teaches": [
         "b2-information-overload-rumor-verification-vocab"
+      ]
+    },
+    {
+      "id": "b2-17-04-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az alapos tényellenőrzés során hamar kiderült, hogy visszavonták a kétséges eredetű közleményt.",
+      "english": "During thorough fact-checking, it quickly turned out that the statement of doubtful origin had been withdrawn.",
+      "teaches": [
+        "agentless-constructions"
       ]
     }
   ]

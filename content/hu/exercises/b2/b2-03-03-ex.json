@@ -82,12 +82,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A szövegek elemzése ____ sok hibát találtak.",
-      "hint": "in the course of",
-      "answer": "során",
-      "english": "In the course of analyzing the texts, they found many mistakes.",
+      "sentence": "Az alapos önreflexió és a szakmai _____ elengedhetetlen a vitában.",
+      "hint": "credibility",
+      "answer": "hitelesség",
+      "english": "Thorough self-reflection and professional credibility are indispensable in debate.",
       "teaches": [
-        "nominalization"
+        "sag-seg-nouns"
       ]
     },
     {
@@ -182,15 +182,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "practice",
-      "question": "What does 'a cselekvés egyszerű megnevezése helyett' mean?",
+      "question": "Which sentence packs the relative clause into a pre-nominal participial modifier?",
       "options": [
-        "instead of simply naming the action",
-        "after naming the simple action",
-        "by means of naming the action"
+        "A vita során érvek elhangzóak meggyőzték a hallgatóságot.",
+        "A vita során elhangzanak érvek meggyőzték a hallgatóságot.",
+        "A vita során elhangzó érvek meggyőzték a hallgatóságot."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "nominalization"
+        "participial-clauses"
       ]
     },
     {
@@ -225,22 +225,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Könyvkiadó",
-          "text": "Mikor látták az emberek, hogy ez a könyv nagy siker lesz?"
+          "speaker": "Olvasó",
+          "text": "Miért hat olyan meggyőzően ez az esszé?"
         },
         {
-          "speaker": "Szerkesztő",
+          "speaker": "Szerző",
           "text": "_____"
         }
       ],
       "options": [
-        "Már a könyv elolvasása után.",
-        "Már a könyv elolvasás után.",
-        "Már a könyvet elolvasása után."
+        "Mert a rosszindulatú gúny helyett a tárgyilagosság vezeti.",
+        "Mert a rosszindulatú gúny helyett a tárgyilagosség vezeti.",
+        "Mert a rosszindulatú gúny helyett a tárgyalni vezeti."
       ],
       "correct": 0,
       "teaches": [
-        "nominalization"
+        "sag-seg-nouns"
       ]
     },
     {
@@ -300,6 +300,22 @@
       "english": "Through lots of practice, everyone writes better.",
       "teaches": [
         "nominalization"
+      ]
+    },
+    {
+      "id": "b2-03-03-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az élőbeszédből átvett fordulatok természetesebbé tették a száraz előadást.",
+      "options": [
+        "Foreign terms borrowed from Latin complicated the introductory chapter.",
+        "Expressions adopted from spoken speech made the dry lecture sound more natural.",
+        "Long quotations copied from archives lengthened the critical commentary."
+      ],
+      "correct": 1,
+      "teaches": [
+        "participial-clauses"
       ]
     }
   ]

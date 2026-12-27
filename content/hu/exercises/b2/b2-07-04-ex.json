@@ -95,15 +95,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Choose the logical completion: 'Ha minden hibaforrást kizártunk, akkor ____.'",
+      "question": "Which sentence uses a pre-nominal participial phrase for 'the hypothesis refuted by fresh evidence'?",
       "options": [
-        "a következtetés helytálló",
-        "a kísérlet még nem kezdődött el",
-        "az eredmény nem biztos"
+        "A friss bizonyítékokkal megcáfoló feltevés már nem tekinthető helytállónak.",
+        "A feltevés friss bizonyítékokkal megcáfolt már nem tekinthető helytállónak.",
+        "A friss bizonyítékokkal megcáfolt feltevés már nem tekinthető helytállónak."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "ha-clause"
+        "participial-clauses"
       ]
     },
     {
@@ -167,14 +167,14 @@
     {
       "id": "b2-07-04-practice-3",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "Az orvos a tünetek után gyorsan elmondta a ____.",
-      "hint": "következtetés, accusative",
-      "answer": "következtetést",
-      "english": "After the symptoms, the doctor quickly told us the conclusion.",
+      "sentence": "_____ helytállónak látszik is a következtetés, egyetlen ellenpélda megcáfolhatja.",
+      "hint": "concessive indefinite adverb meaning however much, capitalized",
+      "answer": "Bármennyire",
+      "english": "However valid the conclusion appears, a single counterexample can refute it.",
       "teaches": [
-        "b2-scientific-discovery-hypothesis-vocab"
+        "concessive-indefinites"
       ]
     },
     {
@@ -194,28 +194,39 @@
       ]
     },
     {
+      "id": "b2-07-04-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az első következtetést ugyan megcáfolták, az új bizonyíték viszont helytállónak bizonyult.",
+      "english": "The first conclusion was admittedly refuted, whereas the new evidence proved sound.",
+      "teaches": [
+        "b2-contrastive-topic"
+      ]
+    },
+    {
       "id": "b2-07-04-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Bíráló",
-          "text": "Honnan tudja, hogy ez nem egyszerű fáradtság?"
+          "speaker": "Eszter",
+          "text": "Sikerült már végleges következtetésre jutni a laboratóriumi adatokból?"
         },
         {
-          "speaker": "Orvos",
-          "text": "____"
+          "speaker": "Péter",
+          "text": "_____"
         }
       ],
       "options": [
-        "Amennyiben a beteg jól pihent, akkor más oka van a bajnak.",
-        "Amennyiben a beteg jól pihenni, akkor más oka van a bajnak.",
-        "Mielőtt a beteg jól pihent, akkor más oka van a bajnak."
+        "A téves feltevéseket ugyan kizártuk, a döntő bizonyíték azonban még hiányzik.",
+        "A korábbi bizonyítékokat megcáfoltuk, ezért az első következtetés helytálló.",
+        "Az első feltevést nem zártuk ki, mert a friss bizonyítékok már igazolták azt."
       ],
       "correct": 0,
       "teaches": [
-        "b2-scientific-discovery-hypothesis-vocab"
+        "b2-contrastive-topic"
       ]
     },
     {
@@ -292,14 +303,14 @@
     {
       "id": "b2-07-04-check-2",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "sentence": "A feltevés csak akkor jó, ____ az új adatok nem cáfolják meg.",
-      "hint": "insofar as / provided that",
-      "answer": "amennyiben",
-      "english": "The hypothesis is good only provided that the new data do not refute it.",
+      "sentence": "Csak az új bizonyíték _____ ki végleg a hibás következtetést.",
+      "hint": "past 3sg definite verb stem of kizár before inverted preverb ki",
+      "answer": "zárta",
+      "english": "Only the new evidence definitively ruled out the flawed conclusion.",
       "teaches": [
-        "b2-scientific-discovery-hypothesis-vocab"
+        "b2-focus-inversion"
       ]
     }
   ]

@@ -4,17 +4,17 @@
     {
       "id": "b2-33-01-intro-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does the formula 'nem más, mint' do in an argument?",
+      "question": "Which sentence uses an identificational cleft to mean 'The biggest hurdle abroad is none other than official address registration'?",
       "options": [
-        "it defines what a thing is: 'X is none other than Y'",
-        "it compares two numbers or amounts with each other",
-        "it says when something happened, in time order"
+        "A legnagyobb akadály külföldön nem más, mint a hivatalos lakcímbejelentés.",
+        "A legnagyobb akadály külföldön talán olyan, mint a gyors lakcímbejelentés.",
+        "A legnagyobb akadály külföldön kevésbé fontos, mint a lakcímbejelentés."
       ],
       "correct": 0,
       "teaches": [
-        "b2-political-philosophy-vocab"
+        "b2-cleft-identification"
       ]
     },
     {
@@ -22,15 +22,15 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Which adjective means essential, core, or touching the deepest nature of a subject?",
+      "question": "What does an expat do when they 'hitelesítteti a fordítást' before visiting the registration office?",
       "options": [
-        "lényegi",
-        "könnyű",
-        "olcsó"
+        "They translate the lease personally using an online dictionary.",
+        "They have the translation officially certified or notarized.",
+        "They cancel their appointment during morning reception hours."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-political-philosophy-vocab"
+        "b2-travel-living-abroad-vocab"
       ]
     },
     {
@@ -40,71 +40,43 @@
       "stage": "controlled",
       "pairs": [
         [
-          "nem más, mint",
-          "none other than"
+          "kiköltözik",
+          "to move abroad, to relocate abroad"
         ],
         [
-          "éppen az",
-          "precisely that / the very thing"
+          "tartózkodási engedély",
+          "residence permit"
         ],
         [
-          "lényegi",
-          "essential / fundamental"
+          "lakcímbejelentés",
+          "address registration"
         ],
         [
-          "meghatározó",
-          "defining / decisive"
+          "okmányiroda",
+          "document office, registration office"
         ],
         [
-          "félreértés",
-          "misunderstanding"
+          "hitelesíttet",
+          "to have certified or notarized"
+        ],
+        [
+          "ügyfélfogadás",
+          "client reception hours"
         ]
       ],
       "teaches": [
-        "b2-political-philosophy-vocab"
+        "b2-travel-living-abroad-vocab"
       ]
     },
     {
       "id": "b2-33-01-controlled-2",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Which sentence uses a cleft identificational structure with 'nem más, mint' correctly?",
-      "options": [
-        "A demokrácia lényege az nem más, mint a polgári szabadság védelme.",
-        "A demokrácia lényege az nem más, hogy a polgári szabadság védelme.",
-        "A demokrácia lényege az nem más, mint ha polgári szabadság védelme."
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-cleft-identification"
-      ]
-    },
-    {
-      "id": "b2-33-01-controlled-3",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Select the sentence demonstrating focal cleft emphasis with 'éppen az':",
-      "options": [
-        "Éppen az a valóságérzék hiányzik belőle, ami a felelős döntésekhez szükséges.",
-        "Éppen az a valóságérzék hiányzik belőle, mert a felelős döntésekhez szükséges.",
-        "Éppen az a valóságérzék hiányzik belőle, ha a felelős döntésekhez szükséges."
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-cleft-identification"
-      ]
-    },
-    {
-      "id": "b2-33-01-controlled-4",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A tanár szerint a zsarnokság az nem más, ____ az intézményesített félelem.",
-      "hint": "than",
-      "answer": "mint",
-      "english": "According to the teacher, tyranny is nothing other than institutionalized fear.",
+      "sentence": "Az első héten a legfontosabb lépés nem _____, mint a tartózkodási engedély átvétele.",
+      "hint": "other, cleft word before mint",
+      "answer": "más",
+      "english": "In the first week, the most important step is none other than picking up the residence permit.",
       "teaches": [
         "b2-cleft-identification"
       ]
@@ -114,93 +86,73 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Az igazi kérdés nem az, hogy mit ígérnek a vezetők, ____ az, hogy számonkérhetőek-e a döntéseik.",
-      "hint": "but rather",
-      "answer": "hanem",
-      "english": "The real question is not what leaders promise, but rather whether their decisions are accountable.",
+      "sentence": "_____ az a bérleti szerződés maradt otthon, amit az okmányirodában kértek.",
+      "hint": "precisely, emphatic focus word before az",
+      "answer": "Éppen",
+      "english": "Precisely that tenancy contract was left at home which they asked for at the document office.",
       "teaches": [
         "b2-cleft-identification"
       ]
     },
     {
       "id": "b2-33-01-practice-2",
+      "type": "fill-blank",
+      "category": "vocabulary",
+      "stage": "practice",
+      "sentence": "Péntek délután rövidebb az _____ a kerületi okmányirodában, ezért érdemes korán menni.",
+      "hint": "client reception hours",
+      "answer": "ügyfélfogadás",
+      "english": "On Friday afternoon client reception hours are shorter at the district document office, so it is worth going early.",
+      "teaches": [
+        "b2-travel-living-abroad-vocab"
+      ]
+    },
+    {
+      "id": "b2-33-01-practice-3",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Éppen",
-        "az",
+        "A",
+        "hiányzó",
+        "irat",
+        "nem",
+        "más,",
+        "mint",
         "a",
-        "bizalom",
-        "veszett",
-        "el,",
-        "ami",
-        "a",
-        "társadalmi",
-        "békét",
-        "őrizte."
+        "lakcímbejelentés",
+        "űrlapja."
       ],
       "solution": [
-        "Éppen",
-        "az",
+        "A",
+        "hiányzó",
+        "irat",
+        "nem",
+        "más,",
+        "mint",
         "a",
-        "bizalom",
-        "veszett",
-        "el,",
-        "ami",
-        "a",
-        "társadalmi",
-        "békét",
-        "őrizte."
+        "lakcímbejelentés",
+        "űrlapja."
       ],
-      "english": "Precisely that trust was lost which preserved social peace.",
+      "english": "The missing document is none other than the address registration form.",
       "teaches": [
         "b2-cleft-identification"
       ]
     },
     {
-      "id": "b2-33-01-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "practice",
-      "sentence": "A két ember között súlyos ____ volt a döntésről.",
-      "hint": "misunderstanding",
-      "answer": "félreértés",
-      "english": "There was a serious misunderstanding between the two people about the decision.",
-      "teaches": [
-        "b2-political-philosophy-vocab"
-      ]
-    },
-    {
-      "id": "b2-33-01-practice-4",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "stage": "practice",
-      "tiles": [
-        "A",
-        "történelmi",
-        "tapasztalat",
-        "meghatározó",
-        "szerepet",
-        "játszik",
-        "a",
-        "kollektív",
-        "tudatban."
+      "id": "b2-33-01-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Amikor valaki kiköltözik, nem az a kérdés, hogy hány bőröndöt visz, hanem az, hogy megvan-e a tartózkodási engedély.",
+      "options": [
+        "When moving abroad, the number of suitcases matters far more than applying for a residence permit.",
+        "When someone moves abroad, the question is not how many suitcases they take, but whether they have the residence permit.",
+        "Before someone moves abroad, they must leave every suitcase at the document office during reception hours."
       ],
-      "solution": [
-        "A",
-        "történelmi",
-        "tapasztalat",
-        "meghatározó",
-        "szerepet",
-        "játszik",
-        "a",
-        "kollektív",
-        "tudatban."
-      ],
-      "english": "Historical experience plays a decisive role in the collective consciousness.",
+      "correct": 1,
       "teaches": [
-        "b2-political-philosophy-vocab"
+        "b2-cleft-identification"
       ]
     },
     {
@@ -210,43 +162,18 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Filozófushallgató",
-          "text": "Hogyan határozná meg a modern jogállam lényegét?"
+          "speaker": "Károly",
+          "text": "Sikerült végül mindent elintézned a délelőtti ügyfélfogadás alatt az okmányirodában?"
         },
         {
-          "speaker": "Professzor",
-          "text": "____"
+          "speaker": "Meg",
+          "text": "_____"
         }
       ],
       "options": [
-        "A jogállam az nem más, mint a hatalom önkényének korlátozása az egyén elidegeníthetetlen szabadságjogai javára.",
-        "A jogállam az nem más, hogy a hatalom önkényének korlátozása az egyén elidegeníthetetlen szabadságjogai javára.",
-        "A jogállam az nem más, mert a hatalom önkényének korlátozása az egyén elidegeníthetetlen szabadságjogai javára."
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-cleft-identification"
-      ]
-    },
-    {
-      "id": "b2-33-01-dialogue-2",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Kutató",
-          "text": "Miért nem sikerültek a reformok a 20. század közepén?"
-        },
-        {
-          "speaker": "Politológus",
-          "text": "____"
-        }
-      ],
-      "options": [
-        "Éppen az a társadalmi konszenzus hiányzott, ami nélkülözhetetlen lett volna az átalakuláshoz.",
-        "Éppen az a társadalmi konszenzus hiányzott, hogy nélkülözhetetlen lett volna az átalakuláshoz.",
-        "Éppen az társadalmi konszenzus hiányzott, ami nélkülözhetetlen lett volna az átalakuláshoz."
+        "Majdnem, csakhogy éppen az a fordítás hiányzott, amit közjegyzővel kellett hitelesíttetnem.",
+        "Majdnem, mert szívesen kiköltöznék egy olyan városba, ahol nincs szükség lakcímbejelentésre.",
+        "Majdnem, bár a tartózkodási engedély átvétele után már nem kértek újabb bérleti szerződést."
       ],
       "correct": 0,
       "teaches": [
@@ -260,23 +187,8 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a philosophical statement using the cleft identification formula 'az nem más, mint...'.",
-          "answer": "A valódi társadalmi fejlődés az nem más, mint az egyéni autonómia és a közösségi szolidaritás harmonikus kiteljesedése."
-        }
-      ],
-      "teaches": [
-        "b2-cleft-identification"
-      ]
-    },
-    {
-      "id": "b2-33-01-writing-2",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write a sentence using 'éppen az, ami' to name an institution that limits power.",
-          "answer": "A független bíróság éppen az az intézmény, ami korlátozza a hatalmat."
+          "prompt": "Write an identificational cleft sentence with 'nem más, mint' stating that in the first month after someone moves abroad ('kiköltözik'), the key document is none other than the residence permit ('tartózkodási engedély').",
+          "answer": "Amikor az ember kiköltözik, az első hónapban a legfontosabb irat nem más, mint a tartózkodási engedély."
         }
       ],
       "teaches": [
@@ -285,31 +197,18 @@
     },
     {
       "id": "b2-33-01-check-1",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "sentence": "A diktatúra lényege az nem más, mint a polgárok mindennapi életének teljes ____.",
-      "hint": "control / surveillance",
-      "answer": "ellenőrzése",
-      "english": "The essence of dictatorship is none other than the total surveillance of citizens' everyday lives.",
+      "question": "Which sentence shows accurate case agreement after 'nem más ..., mint'?",
+      "options": [
+        "Ez a tájékoztató nem másról szól, mint a lakcímbejelentés pontos menete.",
+        "Ez a tájékoztató nem másban szól, mint a lakcímbejelentés pontos menetét.",
+        "Ez a tájékoztató nem másról szól, mint a lakcímbejelentés pontos menetéről."
+      ],
+      "correct": 2,
       "teaches": [
         "b2-cleft-identification"
-      ]
-    },
-    {
-      "id": "b2-33-01-check-2",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "check",
-      "question": "Which adjective describes an indispensable, foundational attribute of an idea?",
-      "options": [
-        "lényegi",
-        "kicsi",
-        "régi"
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-political-philosophy-vocab"
       ]
     }
   ]

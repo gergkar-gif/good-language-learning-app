@@ -6,15 +6,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "introduce",
-      "question": "What does *lévén* add to a sentence?",
+      "question": "Which sentence uses a formal *-ván/-vén* participle and an inflected infinitive idiomatically?",
       "options": [
-        "It gives the reason: 'being X, …'",
-        "It states the purpose of the action, like 'in order to …'",
-        "It turns the sentence into a negative one: 'not being …'"
+        "Tudván a határidő rövidségét, nem érdemes tovább vitatkoznunk.",
+        "Tudva-e a határidő rövidségét, nem érdemes tovább vitatkozunk.",
+        "Tudván a határidő rövidségét, nem érdemes tovább vitatkozniuk nekünk."
       ],
       "correct": 0,
       "teaches": [
-        "participle-actions"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -22,12 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A körülményeket tekintetbe _____, az eredmény jónak mondható.",
-      "hint": "taking into consideration",
-      "answer": "véve",
-      "english": "Taking the circumstances into consideration, the result can be called good.",
+      "sentence": "A kockázatot _____, a vezetőség még aznap módosította a tervet.",
+      "hint": "felismer, elevated -ván/-vén participle",
+      "answer": "felismervén",
+      "english": "Having recognised the risk, management modified the plan that very day.",
       "teaches": [
-        "participle-actions"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -41,16 +41,20 @@
           "taking into consideration"
         ],
         [
-          "felismerve",
-          "recognizing"
+          "kiindulva",
+          "proceeding from, starting from"
         ],
         [
           "eltekintve",
-          "disregarding"
+          "disregarding, setting aside"
         ],
         [
-          "lévén",
-          "being (causal)"
+          "tudván",
+          "knowing that, in full knowledge of"
+        ],
+        [
+          "felismervén",
+          "recognising, having realised"
         ]
       ],
       "teaches": [
@@ -62,14 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A tényekből _____ az elmélet helytálló.",
-      "hint": "kiindul, adverbial participle",
-      "english": "Starting from the facts, the theory is correct.",
+      "sentence": "A szoros határidőt tekintetbe véve nem érdemes tovább _____ a részleteken.",
+      "hint": "vitatkozik, 1pl inflected infinitive",
+      "answer": "vitatkoznunk",
+      "english": "Taking the tight deadline into consideration, it is not worth our arguing further over the details.",
       "teaches": [
-        "participle-actions"
-      ],
-      "answers": [
-        "kiindulva"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -78,82 +80,99 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "veszélyt",
-        "felismerve",
-        "azonnal",
-        "módosították",
+        "Az",
+        "eddigi",
+        "tapasztalatokból",
+        "kiindulva",
+        "ideje",
+        "tisztáznunk",
         "a",
-        "stratégiát."
+        "feltételeket."
       ],
       "solution": [
-        "A",
-        "veszélyt",
-        "felismerve",
-        "azonnal",
-        "módosították",
+        "Az",
+        "eddigi",
+        "tapasztalatokból",
+        "kiindulva",
+        "ideje",
+        "tisztáznunk",
         "a",
-        "stratégiát."
+        "feltételeket."
       ],
-      "english": "Recognizing the danger, they immediately modified the strategy.",
+      "english": "Proceeding from experience so far, it is time for us to clarify the conditions.",
       "teaches": [
-        "participle-actions"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-02-02-dialogue-6",
+      "id": "c1-02-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Apró hibáitól eltekintve a javaslat életképes, ezért kár lenne halogatnunk.",
+      "english": "Setting aside its minor flaws, the proposal is viable, so it would be a pity for us to postpone it.",
+      "teaches": [
+        "non-finite-stylistics-c1"
+      ]
+    },
+    {
+      "id": "c1-02-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Kritikus",
-          "text": "Hogyan értékeli a döntést a gazdasági válság után?"
+          "speaker": "Osztályvezető",
+          "text": "Folytassuk még a vitát az ütemtervről, vagy lezárhatjuk a kérdést?"
         },
         {
-          "speaker": "Elemző",
-          "text": "A gazdasági adatokból _____, a kormány döntése elkerülhetetlen lépés volt."
+          "speaker": "Tanácsadó",
+          "text": "_____ a partnerek türelmetlenségét, felesleges lenne tovább halogatnunk a választ."
         }
       ],
       "options": [
-        "kiindulva",
-        "eltekintve",
-        "tudván"
+        "Tudván",
+        "Tudniuk",
+        "Tudott"
       ],
       "correct": 0,
       "teaches": [
-        "participle-actions"
-      ]
+        "non-finite-stylistics-c1"
+      ],
+      "distractor_skills": {
+        "1": "inflected-infinitives",
+        "2": "past-participle-adjective"
+      }
     },
     {
-      "id": "c1-02-02-production-7",
+      "id": "c1-02-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write an elevated sentence using 'tekintetbe véve'.",
-          "answer": "A történelmi kontextust tekintetbe véve a szerző álláspontja teljesen érthető."
+          "prompt": "Write a formal sentence combining 'tekintetbe véve' with an inflected infinitive ('nem érdemes...' or 'ideje...').",
+          "answer": "A körülményeket tekintetbe véve ideje lezárnunk a vitát."
         }
       ],
       "teaches": [
-        "participle-actions"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-02-02-check-8",
+      "id": "c1-02-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which sentence uses *lévén* correctly to give a reason?",
+      "question": "Which sentence expresses 'Being an experienced specialist, she saw the root of the problem immediately' in elevated Hungarian?",
       "options": [
-        "Kiváló szakember lévén, azonnal átlátta a probléma gyökerét.",
-        "Lévén megérkezett a vonat, felszálltunk.",
-        "A ház lévén szép, mégis eladták a tulajdonosok."
+        "Tapasztalt szakember lenniük, azonnal átlátta a probléma gyökerét.",
+        "Tapasztalt szakember lévén, azonnal átlátta a probléma gyökerét.",
+        "Tapasztalt szakember lettél, azonnal átlátta a probléma gyökerét."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participle-actions"
+        "non-finite-stylistics-c1"
       ]
     }
   ]

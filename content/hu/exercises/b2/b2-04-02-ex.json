@@ -222,22 +222,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Színésznő",
-          "text": "Elmondjam neki, mit gondolok a cikkéről?"
+          "speaker": "Újságíró",
+          "text": "Mindkét felszólaló elvesztette a türelmét a vitában?"
         },
         {
-          "speaker": "Ügynök",
+          "speaker": "Megfigyelő",
           "text": "_____"
         }
       ],
       "options": [
-        "Nehogy elmondd neki, mert csak botrány lesz belőle!",
-        "Nehogy mondod el neki, mert csak botrány lesz belőle!",
-        "Nehogy elmondani neki, mert csak botrány lesz belőle!"
+        "Az első kiabált, viszont a második fogta vissza magát higgadtan.",
+        "Az első kiabált, a második viszont higgadtan visszafogta magát.",
+        "Az első kiabált, a második visszafogta viszont magát higgadtan."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "nehogy-purpose"
+        "b2-contrastive-topic"
       ]
     },
     {
@@ -266,12 +266,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence showing how the director restrained his temper lest he cause a scandal (use 'visszafog' and 'nehogy').",
-          "answer": "A rendező visszafogta az indulatait, nehogy botrányt okozzon."
+          "prompt": "Use focus inversion with 'kizárólag' to say: He restrained his anger solely in order to win the audience's sympathy ('rokonszenv').",
+          "answer": "Kizárólag a közönség rokonszenvének megnyeréséért fogta vissza az indulatát."
         }
       ],
       "teaches": [
-        "nehogy-purpose"
+        "b2-focus-inversion"
       ]
     },
     {
@@ -301,6 +301,17 @@
       "correct": 0,
       "teaches": [
         "b2-performance-drama-persuasion-vocab"
+      ]
+    },
+    {
+      "id": "b2-04-02-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A szónok visszafogta a hangját, ellenfele viszont botrányt akart kelteni.",
+      "english": "The orator restrained his voice; his opponent, on the other hand, wanted to stir up a scandal.",
+      "teaches": [
+        "b2-contrastive-topic"
       ]
     }
   ]

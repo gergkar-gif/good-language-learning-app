@@ -3,78 +3,70 @@
   "exercises": [
     {
       "id": "b2-33-consolidation-1",
-      "type": "matching",
-      "category": "vocabulary",
+      "type": "multiple-choice",
+      "category": "grammar",
       "stage": "recognize",
-      "pairs": [
-        [
-          "nem más, mint",
-          "none other than"
-        ],
-        [
-          "politikai hisztéria",
-          "political hysteria"
-        ],
-        [
-          "valóságérzék",
-          "sense of reality"
-        ],
-        [
-          "jogállamiság",
-          "rule of law"
-        ],
-        [
-          "fogalmi tisztázás",
-          "conceptual clarification"
-        ]
+      "question": "Which sentence singles out the exact missing document using an identificational cleft?",
+      "options": [
+        "Talán egy közjegyzői igazolás is otthon maradt, amikor az okmányirodába mentünk.",
+        "Ha a közjegyzői igazolás otthon maradt is, az okmányiroda még nyitva tartott.",
+        "Éppen az a közjegyzői igazolás maradt otthon, amit az okmányirodában kértek."
       ],
+      "correct": 2,
       "teaches": [
-        "b2-political-philosophy-vocab"
-      ]
+        "b2-cleft-identification"
+      ],
+      "distractor_skills": {
+        "1": "even-if-ha-is"
+      }
     },
     {
       "id": "b2-33-consolidation-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "recognize",
-      "question": "What is 'bűnbakképzés'?",
-      "options": [
-        "blaming a group to avoid taking responsibility oneself",
-        "choosing a group to represent the people in a vote",
-        "giving a group the right to make laws alone"
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-political-philosophy-vocab"
-      ]
-    },
-    {
-      "id": "b2-33-consolidation-3",
-      "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Which sentence correctly combines cleft identification with an abstract causal syntagm?",
+      "question": "Which cleft sentence contrasts a secondary travel worry with the real priority?",
       "options": [
-        "A politikai hisztéria az nem más, mint kollektív önbecsapás, amely abból adódott, hogy a társadalom félelemből a téveszméket választotta.",
-        "A politikai hisztéria az nem más, hogy kollektív önbecsapás, amely abból adódott, hogy a társadalom félelemből a téveszméket választotta.",
-        "A politikai hisztéria az nem más, mint kollektív önbecsapás, amely annak adódott, hogy a társadalom félelemből a téveszméket választotta."
+        "Költözéskor nem az a kérdés, hogy mekkora a túlsúlydíj, hanem az, hogy megvan-e a lakcímbejelentés.",
+        "Költözéskor annyira magas volt a túlsúlydíj, hogy elhalasztottuk a hivatalos lakcímbejelentést.",
+        "Költözéskor abból adódóan fizettünk túlsúlydíjat, hogy nem mértük le előre a nehéz bőröndöket."
       ],
       "correct": 0,
       "teaches": [
         "b2-cleft-identification"
+      ],
+      "distractor_skills": {
+        "1": "annyira-hogy",
+        "2": "b2-cataphoric-clauses"
+      }
+    },
+    {
+      "id": "b2-33-consolidation-3",
+      "type": "multiple-choice",
+      "category": "vocabulary",
+      "stage": "recognize",
+      "question": "Which pair of expressions belongs specifically to airport disruptions and luggage recovery?",
+      "options": [
+        "honosítás és lakcímbejelentés",
+        "járattörlés és poggyászfelvétel",
+        "helyismeret és kétlaki élet"
+      ],
+      "correct": 1,
+      "teaches": [
+        "b2-travel-living-abroad-vocab"
       ]
     },
     {
       "id": "b2-33-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A demokratikus intézmények stabilitásához elengedhetetlen a vezetők nyilvános ____.",
-      "hint": "accountability",
-      "answer": "elszámoltathatósága",
-      "english": "For the stability of democratic institutions, the public accountability of leaders is indispensable.",
+      "sentence": "A gördülékeny kiköltözés titka nem _____, mint a gondos előzetes tájékozódás.",
+      "hint": "other, cleft word before mint",
+      "answer": "más",
+      "english": "The secret to a smooth move abroad is none other than careful advance preparation.",
       "teaches": [
-        "b2-political-philosophy-vocab"
+        "b2-cleft-identification"
       ]
     },
     {
@@ -82,10 +74,10 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A feszültség abból ____, hogy hiányzott a párbeszéd a felek között.",
-      "hint": "arose / stemmed",
-      "answer": "adódott",
-      "english": "The tension arose from the fact that dialogue was missing between the parties.",
+      "sentence": "_____ adódóan, hogy a vihar miatt törölték a gépet, átfoglaltunk egy reggeli járatra.",
+      "hint": "az, elative demonstrative before adódóan",
+      "answer": "Abból",
+      "english": "Arising from the fact that the flight was cancelled due to the storm, we rebooked onto a morning flight.",
       "teaches": [
         "b2-cataphoric-clauses"
       ]
@@ -95,26 +87,21 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A diktatúra lényege az nem más, ____ a polgárok mindennapi szabadságának teljes felszámolása.",
-      "hint": "than",
-      "answer": "mint",
-      "english": "The essence of dictatorship is none other than the total eradication of citizens' everyday liberty.",
+      "sentence": "Néhány hónap után Anna úgy közlekedett a városban, mintha évek óta ott _____.",
+      "hint": "lakik, 3sg present conditional",
+      "answer": "lakna",
+      "english": "After a few months, Anna got around the city as if she had lived there for years.",
       "teaches": [
-        "b2-cleft-identification"
+        "mintha"
       ]
     },
     {
       "id": "b2-33-consolidation-7",
-      "type": "multiple-choice",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "in-context",
-      "question": "Why is 'az nem más, mint...' used in a philosophical definition?",
-      "options": [
-        "It stresses the definition and makes it a firm claim.",
-        "It is the only way to say 'is' in the present tense.",
-        "It makes the sentence shorter than a plain statement."
-      ],
-      "correct": 0,
+      "sentence": "Éppen az az igazolás hiányzott, ami a tartózkodási engedélyhez kellett.",
+      "english": "Precisely that certificate was missing which was needed for the residence permit.",
       "teaches": [
         "b2-cleft-identification"
       ]
@@ -122,72 +109,60 @@
     {
       "id": "b2-33-consolidation-8",
       "type": "dialogue-complete",
-      "category": "dialogue",
+      "category": "grammar",
       "stage": "in-context",
       "prompt": [
         {
-          "speaker": "Filozófiatanár",
-          "text": "Hogyan foglalná össze egyetlen mondatban a demokrácia lényegét?"
+          "speaker": "Károly",
+          "text": "Nem bántad meg a kiköltözést az első hónapok hivatali nehézségei után?"
         },
         {
-          "speaker": "Egyetemi hallgató",
-          "text": "____"
+          "speaker": "Meg",
+          "text": "_____"
         }
       ],
       "options": [
-        "A demokrácia lényege az nem más, mint az emberi méltóság feltétlen tisztelete és a félelem nélküli élet intézményes biztosítása.",
-        "A demokrácia lényege az nem más, hogy az emberi méltóság feltétlen tisztelete és a félelem nélküli élet intézményes biztosítása.",
-        "A demokrácia lényege az nem más, mintha az emberi méltóság feltétlen tisztelete és a félelem nélküli élet intézményes biztosítása."
+        "Egyáltalán nem, még akkor megérné belevágni, mintha eleinte nehéz lett volna az átfoglalás.",
+        "Egyáltalán nem, még akkor is megérte belevágni, ha eleinte nehéz volt a nyelvi akadály.",
+        "Egyáltalán nem, mert annyira bántam a döntést, hogy rögtön feladtam az ideiglenes szállást."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-cleft-identification"
-      ]
+        "even-if-ha-is"
+      ],
+      "distractor_skills": {
+        "0": "mintha",
+        "2": "annyira-hogy"
+      }
     },
     {
       "id": "b2-33-consolidation-9",
       "type": "multiple-choice",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "in-context",
-      "question": "Which sentence is correct?",
+      "question": "What does someone achieve when they 'gyökeret ereszt' after relocating abroad?",
       "options": [
-        "A béke annak volt tulajdonítható, hogy a felek kompromisszumot kötöttek.",
-        "A béke abból volt tulajdonítható, hogy a felek kompromisszumot kötöttek.",
-        "A béke azzal volt tulajdonítható, hogy a felek kompromisszumot kötöttek."
+        "They pay an excess baggage fee for sporting equipment at check-in.",
+        "They request delay compensation after missing an evening rail connection.",
+        "They put down lasting social and personal roots in their new country."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-cataphoric-clauses"
+        "b2-travel-living-abroad-vocab"
       ]
     },
     {
       "id": "b2-33-consolidation-10",
-      "type": "sentence-builder",
+      "type": "multiple-choice",
       "category": "grammar",
-      "stage": "produce",
-      "tiles": [
-        "A",
-        "valódi",
-        "szabadság",
-        "az",
-        "nem",
-        "más,",
-        "mint",
-        "félelemmentes",
-        "felelősségvállalás."
+      "stage": "in-context",
+      "question": "Which sentence accurately uses 'éppen az ..., amely' in an expat administration context?",
+      "options": [
+        "Éppen az az okmányiroda zárt be korábban, amelyben időpontot foglaltam délutánra.",
+        "Éppen abban az okmányiroda zárt be korábban, amelyben időpontot foglaltam délutánra.",
+        "Éppen az az okmányiroda zárt be korábban, mintha időpontot foglaltam volna délutánra."
       ],
-      "solution": [
-        "A",
-        "valódi",
-        "szabadság",
-        "az",
-        "nem",
-        "más,",
-        "mint",
-        "félelemmentes",
-        "felelősségvállalás."
-      ],
-      "english": "True freedom is none other than fearless assumption of responsibility.",
+      "correct": 0,
       "teaches": [
         "b2-cleft-identification"
       ]
@@ -199,32 +174,70 @@
       "stage": "produce",
       "tiles": [
         "A",
-        "hisztéria",
-        "a",
-        "félelemből",
-        "adódott."
+        "legfontosabb",
+        "lépés",
+        "nem",
+        "más,",
+        "mint",
+        "az",
+        "oklevél",
+        "honosítása."
       ],
       "solution": [
         "A",
-        "hisztéria",
-        "a",
-        "félelemből",
-        "adódott."
+        "legfontosabb",
+        "lépés",
+        "nem",
+        "más,",
+        "mint",
+        "az",
+        "oklevél",
+        "honosítása."
       ],
-      "english": "Hysteria arose from fear.",
+      "english": "The most important step is none other than official recognition of the diploma.",
       "teaches": [
-        "b2-cataphoric-clauses"
+        "b2-cleft-identification"
       ]
     },
     {
       "id": "b2-33-consolidation-12",
+      "type": "sentence-builder",
+      "category": "grammar",
+      "stage": "produce",
+      "tiles": [
+        "Annyira",
+        "gyorsan",
+        "berendezkedtünk,",
+        "hogy",
+        "hétvégén",
+        "már",
+        "vendégeket",
+        "fogadtunk."
+      ],
+      "solution": [
+        "Annyira",
+        "gyorsan",
+        "berendezkedtünk,",
+        "hogy",
+        "hétvégén",
+        "már",
+        "vendégeket",
+        "fogadtunk."
+      ],
+      "english": "We settled in so quickly that at the weekend we already hosted guests.",
+      "teaches": [
+        "annyira-hogy"
+      ]
+    },
+    {
+      "id": "b2-33-consolidation-13",
       "type": "structured-writing",
       "category": "writing",
       "stage": "produce",
       "template": [
         {
-          "prompt": "Write two short sentences: one with 'az nem más, mint', one with 'abból adódott, hogy'.",
-          "answer": "A demokrácia az nem más, mint a hatalom korlátozása; a baj abból adódott, hogy a polgárok a bűnbakképzést választották."
+          "prompt": "Write a two-part reflection on relocating abroad combining 'abból adódóan, hogy' and an identificational cleft ('nem más, mint' or 'nem az a kérdés, hogy ..., hanem az, hogy ...').",
+          "answer": "Abból adódóan, hogy minden hivatalos iratot időben hitelesíttettem, az első hónapban a fő kihívás nem más volt, mint a helyismeret megszerzése."
         }
       ],
       "teaches": [

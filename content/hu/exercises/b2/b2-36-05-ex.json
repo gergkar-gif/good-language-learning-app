@@ -6,13 +6,13 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Which word means 'summary'?",
+      "question": "Which noun refers to the audience gathered to listen to a speech or lecture?",
       "options": [
-        "összegzés",
-        "retorika",
-        "előadásmód"
+        "előadásmód",
+        "hallgatóság",
+        "meggyőzőerő"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "b2-mastery-voice-vocab"
       ]
@@ -22,13 +22,13 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Which noun denotes the classical discipline and art of persuasive public speaking?",
+      "question": "Which noun denotes the classical art of persuasive public speaking?",
       "options": [
-        "retorika",
-        "összegzés",
-        "előadásmód"
+        "hangsúly",
+        "előadásmód",
+        "retorika"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "b2-mastery-voice-vocab"
       ]
@@ -41,23 +41,27 @@
       "pairs": [
         [
           "retorika",
-          "rhetoric / public speaking"
-        ],
-        [
-          "összegzés",
-          "summary / synthesis"
+          "rhetoric / art of public speaking"
         ],
         [
           "meggyőzőerő",
-          "persuasive power"
+          "power of persuasion / persuasiveness"
         ],
         [
           "előadásmód",
-          "delivery style / presentation"
+          "delivery style / presentation manner"
         ],
         [
           "saját hang",
-          "one's own voice / authentic voice"
+          "one's own voice / authentic personal voice"
+        ],
+        [
+          "hallgatóság",
+          "audience"
+        ],
+        [
+          "előadó",
+          "speaker / presenter"
         ]
       ],
       "teaches": [
@@ -69,15 +73,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Which sentence closes a speech?",
+      "question": "Which sentence uses an explanatory discourse particle naturally in public speaking?",
       "options": [
-        "Végül azt szeretném mondani: ne féljetek magyarul beszélni!",
-        "Először azt szeretném mondani: ne féljetek magyarul beszélni!",
-        "Egyrészt azt szeretném mondani: ne féljetek magyarul beszélni!"
+        "Az előadó közvetlen hangot ütött meg, elvégre a hallgatóság párbeszédre vágyott.",
+        "Az előadó közvetlen hangot ütött meg, holott a hallgatóság párbeszédre vágyott.",
+        "Az előadó közvetlen hangot ütött meg, csakhogy a hallgatóság párbeszédre vágyott."
       ],
       "correct": 0,
       "teaches": [
-        "additive-connectors"
+        "discourse-particles"
       ]
     },
     {
@@ -85,32 +89,28 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Which sentence is correct? (With good arguments the speaker convinced the audience.)",
+      "question": "Which sentence links a relative clause cleanly with a formal postposition?",
       "options": [
-        "A szónok a jó érvek révén meggyőzte a hallgatóságot.",
-        "A szónok a jó érvek révén meggyőzte a hallgatóságnak.",
-        "A szónok a jó érvek révén meggyőzte a hallgatóságban."
+        "Az előadó olyan példákat hozott, amelyeken révén meggyőzte a hallgatóságot.",
+        "Az előadó olyan példákat hozott, amelyek révén meggyőzte a hallgatóságot.",
+        "Az előadó olyan példákat hozott, amelyektől révén meggyőzte a hallgatóságot."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "how-the-accusative-t-works"
-      ],
-      "distractor_skills": {
-        "1": "verb-government-nak-nek",
-        "2": "ban-ben-in"
-      }
+        "b2-relative-postpositions"
+      ]
     },
     {
       "id": "b2-36-05-controlled-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "sentence": "A szónok a beszéd végén egy rövid ____ foglalta össze a lényeget.",
-      "hint": "summary, in",
-      "answer": "összegzésben",
-      "english": "At the end of the speech the speaker summed up the point in a short summary.",
+      "sentence": "Az előadó előadásmódja _____ hiteles volt, hogy az egész hallgatóság feszülten figyelt.",
+      "hint": "to such an extent, degree adverb paired with hogy",
+      "answer": "annyira",
+      "english": "The speaker's delivery style was so authentic that the entire audience listened intently.",
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "annyira-hogy"
       ]
     },
     {
@@ -159,10 +159,10 @@
       "type": "fill-blank",
       "category": "vocabulary",
       "stage": "practice",
-      "sentence": "A cél az, hogy a diák magyarul is megtalálja a saját ____.",
-      "hint": "voice",
-      "answer": "hangját",
-      "english": "The goal is that the student finds his own voice in Hungarian too.",
+      "sentence": "Minden felkészült előadó arra törekszik, hogy magyarul is megtalálja a _____ hangját.",
+      "hint": "own, adjective before hangját",
+      "answer": "saját",
+      "english": "Every well-prepared speaker strives to find their own voice in Hungarian as well.",
       "teaches": [
         "b2-mastery-voice-vocab"
       ]
@@ -170,29 +170,53 @@
     {
       "id": "b2-36-05-practice-4",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
       "tiles": [
         "A",
-        "természetes",
+        "nyugodt",
         "előadásmód",
-        "azonnal",
-        "tetszett",
+        "gyorsan",
+        "feloldotta",
         "a",
-        "közönségnek."
+        "kezdeti",
+        "zűrzavart",
+        "a",
+        "hallgatóság",
+        "soraiban."
       ],
       "solution": [
         "A",
-        "természetes",
+        "nyugodt",
         "előadásmód",
-        "azonnal",
-        "tetszett",
+        "gyorsan",
+        "feloldotta",
         "a",
-        "közönségnek."
+        "kezdeti",
+        "zűrzavart",
+        "a",
+        "hallgatóság",
+        "soraiban."
       ],
-      "english": "The natural delivery style pleased the audience at once.",
+      "english": "The calm delivery style quickly dissolved the initial confusion in the ranks of the audience.",
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "twin-words-colloquial"
+      ]
+    },
+    {
+      "id": "b2-36-05-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Éppen a hiteles saját hang az, ami valódi meggyőzőerőt kölcsönöz az előadó szavainak.",
+      "options": [
+        "Memorized rhetorical formulas persuade an audience better than personal delivery.",
+        "Loud theatrical gestures compensate for a lack of structured reasoning on stage.",
+        "It is an authentic personal voice that lends real persuasive force to a speaker."
+      ],
+      "correct": 2,
+      "teaches": [
+        "b2-cleft-identification"
       ]
     },
     {
@@ -202,27 +226,23 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Vizsgáztató",
-          "text": "Hogyan értékeli a diák beszédét?"
+          "speaker": "Konferenciaszervező",
+          "text": "Miért aratott ekkora sikert a záró plenáris felszólalás?"
         },
         {
-          "speaker": "Elnök",
-          "text": "____"
+          "speaker": "Moderátor",
+          "text": "_____"
         }
       ],
       "options": [
-        "Kiválónak: jól beszél magyarul, megtalálta a saját hangját, és nagy meggyőzőerővel beszélt.",
-        "Kiválónak: jól beszél magyarul, megtalálta a saját hangjában, és nagy meggyőzőerővel beszélt.",
-        "Kiválónak: jól beszél magyarul, megtalálta a saját hangját, és nagy meggyőzőerővel beszélt volna."
+        "Mert nem betanult sablonokkal, hanem a saját hangján szólította meg az előadó a termet.",
+        "Mert nem betanult sablonokkal, hanem a saját hangján megszólította az előadó a termet.",
+        "Mert nem betanult sablonokkal, hanem megszólította a saját hangján az előadó a termet."
       ],
       "correct": 0,
       "teaches": [
-        "acc-poss"
-      ],
-      "distractor_skills": {
-        "1": "ban-ben-in",
-        "2": "past-conditional-volna"
-      }
+        "b2-focus-inversion"
+      ]
     },
     {
       "id": "b2-36-05-dialogue-2",
@@ -231,27 +251,23 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Hallgató",
-          "text": "Mit tanácsolsz a beszéd előtti utolsó percekre?"
+          "speaker": "Kolléga",
+          "text": "Mitől működik igazán jól a klasszikus retorika egy mai vitában?"
         },
         {
-          "speaker": "Barát",
-          "text": "____"
+          "speaker": "Előadó",
+          "text": "_____"
         }
       ],
       "options": [
-        "Lélegezz mélyeket, bízz a felkészültségedben, és beszélj természetes, őszinte előadásmóddal a közönséghez!",
-        "Lélegezz mélyeket, bízz a felkészültségedre, és beszélj természetes, őszinte előadásmóddal a közönséghez!",
-        "Lélegezz mélyeket, bízz a felkészültségedben, és beszélj természetes, őszinte előadásmóddal a közönségre!"
+        "Attól, hogy az őszinte előadásmód komolyan gondolkodik a hallgatóságot.",
+        "Attól, hogy az őszinte előadásmód valóban elgondolkodtatja a hallgatóságot.",
+        "Attól, hogy az őszinte előadásmód valóban elgondolkodik a hallgatósággal."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "verb-government-ban-ben"
-      ],
-      "distractor_skills": {
-        "1": "verb-government-ra-re",
-        "2": "verb-government-ra-re"
-      }
+        "causative-verbal-derivations"
+      ]
     },
     {
       "id": "b2-36-05-writing-1",
@@ -260,12 +276,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write the opening of a speech about your own voice.",
-          "answer": "Jó napot kívánok! Ma arról szeretnék beszélni, hogyan találhatjuk meg a saját hangunkat."
+          "prompt": "Write the opening sentence of a talk using cataphoric 'arról ..., hogyan ...' with 'előadó' and 'saját hang'.",
+          "answer": "Ma arról szeretnék beszélni, hogyan találhatja meg egy előadó a hiteles saját hangját."
         }
       ],
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -275,25 +291,25 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a closing sentence with 'végül'.",
-          "answer": "Végül azt szeretném mondani: ne féljetek magyarul beszélni!"
+          "prompt": "Write a sentence contrasting 'mendemonda' with 'retorika' and 'meggyőzőerő'.",
+          "answer": "Alaptalan mendemondával szemben a tiszta retorika és a tények adják az igazi meggyőzőerőt."
         }
       ],
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "twin-words-colloquial"
       ]
     },
     {
       "id": "b2-36-05-check-1",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "sentence": "A beszéd végén az előadó egy rövid ____ mondott.",
-      "hint": "summary",
-      "answer": "összegzést",
-      "english": "At the end of the speech the speaker gave a short summary.",
+      "sentence": "Az érdeklődő _____ élénk kérdésekkel reagált az előadó záró gondolataira.",
+      "hint": "audience, collective noun formed with ság",
+      "answer": "hallgatóság",
+      "english": "The attentive audience responded with lively questions to the speaker's closing thoughts.",
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "sag-seg-nouns"
       ]
     },
     {
@@ -301,13 +317,13 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "check",
-      "question": "Which phrase denotes an individual's authentic, unique style of expression?",
+      "question": "Which expression refers to a speaker's authentic, personal way of speaking?",
       "options": [
+        "retorika",
         "saját hang",
-        "szövegkörnyezet",
-        "fókuszpozíció"
+        "előadásmód"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "b2-mastery-voice-vocab"
       ]

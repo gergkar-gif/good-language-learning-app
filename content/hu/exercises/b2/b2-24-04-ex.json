@@ -101,32 +101,28 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A hatásvizsgálat ____ feltárták a beruházás kockázatait.",
+      "sentence": "A hivatalos hatásvizsgálat _____ súlyos talajszennyezést tártak fel az ipartelepen.",
       "hint": "in the course of",
-      "english": "In the course of the impact assessment, they uncovered the risks of the investment.",
+      "answer": "folyamán",
+      "english": "In the course of the official impact assessment, severe soil contamination was uncovered at the industrial site.",
       "teaches": [
-        "causal-postpositions"
-      ],
-      "answers": [
-        "során",
-        "folyamán"
+        "b2-temporal-framing"
       ]
     },
     {
       "id": "b2-24-04-practice-1",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A környezetkárosítás ____ a hatóság szigorúbb szabályokat írt ki.",
-      "hint": "in order to avoid (possessive)",
-      "english": "In order to avoid environmental damage, the authority issued stricter rules.",
-      "teaches": [
-        "formal-purpose"
+      "question": "Which sentence uses 'vonatkozóan' with its required case suffix?",
+      "options": [
+        "A megengedett határértékkel vonatkozóan szigorúbb ellenőrzést írt elő a minisztérium.",
+        "A megengedett határértékre vonatkozóan szigorúbb ellenőrzést írt elő a minisztérium.",
+        "A megengedett határértéktől vonatkozóan szigorúbb ellenőrzést írt elő a minisztérium."
       ],
-      "answers": [
-        "elkerülése végett",
-        "elkerülése érdekében",
-        "elkerülése céljából"
+      "correct": 1,
+      "teaches": [
+        "b2-relational-compounds"
       ]
     },
     {
@@ -135,26 +131,30 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "hatásvizsgálat",
-        "elkészítése",
-        "céljából",
-        "szakértőket",
-        "hívtak",
-        "össze."
+        "Elkészült",
+        "a",
+        "hatásvizsgálat,",
+        "amelynek",
+        "alapján",
+        "felfüggesztették",
+        "az",
+        "üzem",
+        "engedélyét."
       ],
       "solution": [
-        "A",
-        "hatásvizsgálat",
-        "elkészítése",
-        "céljából",
-        "szakértőket",
-        "hívtak",
-        "össze."
+        "Elkészült",
+        "a",
+        "hatásvizsgálat,",
+        "amelynek",
+        "alapján",
+        "felfüggesztették",
+        "az",
+        "üzem",
+        "engedélyét."
       ],
-      "english": "With the purpose of preparing the impact assessment, they called in experts.",
+      "english": "The impact assessment was completed on the basis of which the plant's permit was suspended.",
       "teaches": [
-        "formal-purpose"
+        "b2-relative-postpositions"
       ]
     },
     {
@@ -200,6 +200,17 @@
       "english": "The factory's pollutant emissions remained well below the permissible threshold limit.",
       "teaches": [
         "b2-ecology-infrastructure-stewardship-vocab"
+      ]
+    },
+    {
+      "id": "b2-24-04-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A hatásvizsgálattal összefüggésben a határérték túllépése miatt azonnal felfüggesztették az üzem működését.",
+      "english": "In connection with the impact assessment, the plant's operation was immediately suspended due to exceeding the threshold limit.",
+      "teaches": [
+        "b2-relational-compounds"
       ]
     },
     {
@@ -274,12 +285,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence using 'környezetkárosítás elkerülése végett' proposing a precautionary step.",
-          "answer": "A környezetkárosítás elkerülése végett a gyár köteles ellenőrizni a hulladékot."
+          "prompt": "Write a formal contrast sentence using 'noha ... mégis' about 'hatásvizsgálat' and 'környezetkárosítás'.",
+          "answer": "Noha a korábbi hatásvizsgálat hiányos maradt, a szigorú felügyelet mégis megelőzte a súlyos környezetkárosítást."
         }
       ],
       "teaches": [
-        "formal-purpose"
+        "contrastive-discourse-markers"
       ]
     },
     {

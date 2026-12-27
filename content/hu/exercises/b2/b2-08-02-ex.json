@@ -95,15 +95,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Choose the correct impersonal past potential sentence:",
+      "question": "Which sentence expresses 'the deterioration prevented by prompt intervention' with a pre-nominal participial clause?",
       "options": [
-        "Meg lehetett volna menteni a beteget.",
-        "Meg lehetett volna megmenteni a beteget.",
-        "Meg kellene lett volna menteni a beteget."
+        "A gyors beavatkozással megelőzött súlyosbodás már nem veszélyeztette a beteget.",
+        "A súlyosbodás gyors beavatkozással megelőzött már nem veszélyeztette a beteget.",
+        "A gyors beavatkozással megelőző súlyosbodás már nem veszélyeztette a beteget."
       ],
       "correct": 0,
       "teaches": [
-        "kellett-volna"
+        "participial-clauses"
       ]
     },
     {
@@ -178,15 +178,26 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "practice",
-      "question": "Which sentence expresses that the mistake could have been avoided?",
+      "question": "Which sentence uses a concessive indefinite clause correctly in a clinical context?",
       "options": [
-        "Jobb ellenőrzéssel el lehetett volna kerülni a hibát.",
-        "Jobb ellenőrzéssel el lehetett kerülni volna a hibát.",
-        "Jobb ellenőrzéssel el kellett volna kerülni a hibának."
+        "Bármilyen kimerítő volt a virrasztás, hogy a súlyosbodás már nem elkerülhető.",
+        "Bármilyen kimerítő volt is az éjszakai virrasztás, az ügyeletes megelőzte a bajt.",
+        "Akármilyen kimerítő is volt, de az orvos mégsem előzte meg a súlyosbodást."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "kellett-volna"
+        "concessive-indefinites"
+      ]
+    },
+    {
+      "id": "b2-08-02-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az időben elvégzett beavatkozással elkerülhető lett volna a beteg állapotának súlyosbodása.",
+      "english": "With the intervention carried out in time, the worsening of the patient's condition would have been avoidable.",
+      "teaches": [
+        "participial-clauses"
       ]
     },
     {
@@ -221,22 +232,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Etikai bizottság",
-          "text": "El lehetett volna kerülni a bajt?"
+          "speaker": "Gábor",
+          "text": "Elkerülhető volt a beteg állapotának hirtelen éjszakai súlyosbodása?"
         },
         {
-          "speaker": "Szakértő",
-          "text": "____"
+          "speaker": "Ügyeletes",
+          "text": "_____"
         }
       ],
       "options": [
-        "Igen, korai kezeléssel meg lehetett volna előzni a bajt.",
-        "Igen, korai kezeléssel meg lehetett megelőzni volna a bajt.",
-        "Nem, korai kezeléssel meg kellett volna előzni a bajt."
+        "A műtéti beavatkozást ugyan időben elvégeztük, a lázas roham azonban nem volt elkerülhető.",
+        "Mivel éjjel virrasztottunk a betegágynál, további műtéti beavatkozásra nem volt már szükség.",
+        "A hirtelen súlyosbodást alig próbáltuk megelőzni, ezért elmaradt a sürgős éjszakai beavatkozás."
       ],
       "correct": 0,
       "teaches": [
-        "kellett-volna"
+        "b2-contrastive-topic"
       ]
     },
     {
@@ -261,12 +272,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write using 'lehetett volna': The trouble could have been avoided.",
-          "answer": "El lehetett volna kerülni a bajt."
+          "prompt": "Write a sentence with a pre-nominal participial modifier (such as 'a betegágynál virrasztó nővér' or 'az időben elvégzett beavatkozás') using 'megelőz' and 'súlyosbodás'.",
+          "answer": "A betegágynál virrasztó nővér gyors jelzése és az időben elvégzett beavatkozás megelőzte a súlyosbodást."
         }
       ],
       "teaches": [
-        "kellett-volna"
+        "participial-clauses"
       ]
     },
     {

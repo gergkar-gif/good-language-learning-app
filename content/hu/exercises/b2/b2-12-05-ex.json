@@ -94,12 +94,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A Berend Iván ____ kifejlesztett védőkészülék megmentette a bányászok életét.",
-      "hint": "by, agent postposition",
-      "answer": "által",
-      "english": "The protective apparatus developed by Iván Berend saved the miners' lives.",
+      "sentence": "A sorozatban történő gyártás megkezdése előtt a feltaláló ügyvéddel _____ a szabadalmat.",
+      "hint": "3sg definite past causative of bejegyez meaning had registered",
+      "answer": "bejegyeztette",
+      "english": "Before starting serial production, the inventor had a lawyer register the patent.",
       "teaches": [
-        "future-participle-ando"
+        "causative-verbal-derivations"
       ]
     },
     {
@@ -137,12 +137,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A javaslatot nem telefonon, hanem e-mail ____ küldték el.",
-      "hint": "by way of",
-      "answer": "útján",
-      "english": "They sent the proposal not by phone but by e-mail.",
+      "sentence": "Az ipari gyártás sikere _____ múlik, hogy a találmány a mély tárnában is megbízhatóan működik-e.",
+      "hint": "cataphoric demonstrative governed by múlik before hogy",
+      "answer": "azon",
+      "english": "The success of industrial manufacture depends on whether the invention works reliably in the deep mine shaft too.",
       "teaches": [
-        "future-participle-ando"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -187,28 +187,44 @@
       ]
     },
     {
+      "id": "b2-12-05-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A feltaláló azonnal bejegyeztette a szabadalmat, majd egy hazai üzemmel legyártatta az első sorozatot.",
+      "options": [
+        "The inventor sold the patent abroad because no domestic factory could manufacture the new device.",
+        "Persistent experimentation in the mine shaft delayed the patent application by more than two years.",
+        "The inventor promptly had the patent registered, then had a domestic plant manufacture the first batch."
+      ],
+      "correct": 2,
+      "teaches": [
+        "causative-verbal-derivations"
+      ]
+    },
+    {
       "id": "b2-12-05-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Bírálóbizottság",
-          "text": "Miért érdemes támogatni az Önök által benyújtott műszaki pályázatot?"
+          "speaker": "Befektető",
+          "text": "Mikor indulhat el a szabadalommal védett új bányászati találmány gyártása?"
         },
         {
-          "speaker": "Vezető mérnök",
-          "text": "____"
+          "speaker": "Feltaláló",
+          "text": "_____"
         }
       ],
       "options": [
-        "Mert az új gép segítségével kiküszöbölendő hibák megszűnnek, és a hatékonyság növelése érdekében bevezetendő eljárás hamar megtérül.",
-        "Mert az új gép segítségével kiküszöbölni hibák megszűnnek, és a hatékonyság növelése érdekében bevezetendő eljárás hamar megtérül.",
-        "Mert az új gép segítségével kiküszöbölendő hibák megszűnnek, és a hatékonyság növelni érdekében bevezetendő eljárás hamar megtérül."
+        "Miután a bányászati hatósággal bevizsgáltattuk a tárnában működő első berendezést.",
+        "Miután a bányászati hatóságot saját kezűleg bevizsgáltuk a mély tárna mélyén.",
+        "Mielőtt bármilyen kísérletezés vagy szabadalom nélkül leállítanánk a teljes gyártást."
       ],
       "correct": 0,
       "teaches": [
-        "future-participle-ando"
+        "causative-verbal-derivations"
       ]
     },
     {
@@ -262,12 +278,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Contrast completed tasks ('a már elvégzett kísérletek') with future tasks ('a még kidolgozandó részletek') in one sentence.",
-          "answer": "A már elvégzett kísérletek jók voltak, de még sok kidolgozandó részlet van."
+          "prompt": "Write a sentence with a pre-nominal participial modifier (e.g. 'a kitartó kísérletezéssel kifejlesztett találmány') mentioning 'szabadalom' and 'gyártás'.",
+          "answer": "A kitartó kísérletezéssel kifejlesztett találmány megkapta a szabadalmat, így hamarosan megkezdődhet a gyártása."
         }
       ],
       "teaches": [
-        "future-participle-ando"
+        "participial-clauses"
       ]
     },
     {

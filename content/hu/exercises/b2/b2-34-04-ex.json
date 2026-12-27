@@ -69,15 +69,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "How should the colloquial sentence 'A meló befuccsolt a haver miatt' be translated into formal Hungarian?",
+      "question": "Which sentence replaces colloquial twin-words properly when shifting to formal Hungarian?",
       "options": [
-        "A projekt a munkatárs mulasztása következtében meghiúsult.",
-        "A projekt a munkatárs mulasztásában következtében meghiúsult.",
-        "A projekt a munkatárs mulasztása végett meghiúsult."
+        "A köznyelvi 'zűrzavar' és 'hercehurca' helyett hivatalos beadványban 'fennakadás' és 'eljárás' szerepel.",
+        "A köznyelvi 'zűrt-zavart' és 'hercét-hurcát' hivatalos beadványban is kötelező szó szerint használni.",
+        "A köznyelvi 'zűrzavar' két külön ragot kap, amikor az illetékes bírósághoz nyújtjuk be a kérelmet."
       ],
       "correct": 0,
       "teaches": [
-        "causal-postpositions"
+        "twin-words-colloquial"
       ]
     },
     {
@@ -203,6 +203,17 @@
       ]
     },
     {
+      "id": "b2-34-04-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A hivatali hercehurca közepette az illetékes ügyintéző szabatosan megfogalmazta a hivatalos választ.",
+      "english": "Amidst the bureaucratic hassle, the competent clerk concisely formulated the official reply.",
+      "teaches": [
+        "twin-words-colloquial"
+      ]
+    },
+    {
       "id": "b2-34-04-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
@@ -210,21 +221,21 @@
       "prompt": [
         {
           "speaker": "Gyakornok",
-          "text": "Hogyan írjam le ezt a hivatalos levélben: 'Nem jött be a buli'?"
+          "text": "Benne maradhat a hivatalos levélben a 'csip-csup ügyek' kifejezés?"
         },
         {
           "speaker": "Mentor",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "Írd úgy: 'A tervezett rendezvény sajnos nem érte el a célját.'",
-        "Írd úgy: 'A tervezett rendezvény sajnos nem érte el a céljának.'",
-        "Írd úgy: 'A tervezett rendezvény sajnos nem érte el a célján.'"
+        "Igen, az ikerszó mindkét tagjára tegyél ragot a hivatalos beadványban.",
+        "Nem, a köznyelvi ikerszót cseréld a 'csekély jelentőségű kérdések' fordulatra.",
+        "Nem, a köznyelvi 'csipet-csupot' írd át 'limnek-lomnak' a hivatalos levélben."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "how-the-accusative-t-works"
+        "twin-words-colloquial"
       ]
     },
     {
@@ -235,25 +246,22 @@
       "prompt": [
         {
           "speaker": "Ügyintéző",
-          "text": "Milyen stílusban kell válaszolnunk az ügyfél panaszlevelére?"
+          "text": "Miért kellett újra megfogalmazni az osztály tájékoztató levelét?"
         },
         {
           "speaker": "Osztályvezető",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "Tárgyilagos és hivatalos stílusban, az illetékes jogszabályokra hivatkozva.",
-        "Tárgyilagos és hivatalos stílusra, az illetékes jogszabályokra hivatkozva.",
-        "Tárgyilagos és hivatalos stílusban, az illetékes jogszabályokhoz hivatkozva."
+        "Mert az első változat belesétált a szlengbe, és nem tisztázta az eljárást.",
+        "Mert az első változat belecsúszott a köznyelvi stílusba, és félreérthető maradt.",
+        "Mert az első változat felcsúszott a hivatalos stílusra, és túl rövidre sikerült."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "verb-government-ra-re"
-      ],
-      "distractor_skills": {
-        "2": "verb-government-hoz-hez"
-      }
+        "b2-figurative-preverbs"
+      ]
     },
     {
       "id": "b2-34-04-writing-1",
@@ -262,12 +270,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Rewrite the colloquial phrase 'Nem vállalom be ezt a melót' as a polite formal sentence.",
-          "answer": "Sajnos nem tudom elvállalni ezt a feladatot."
+          "prompt": "Write a sentence contrasting everyday 'hercehurca' with an official request submitted to an 'illetékes' office.",
+          "answer": "A hosszas hivatali hercehurca elkerülése végett a kérelmet közvetlenül az illetékes osztálynak küldtük el."
         }
       ],
       "teaches": [
-        "b2-slang-register-vocab"
+        "twin-words-colloquial"
       ]
     },
     {

@@ -103,15 +103,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "in-context",
-      "question": "Which question means 'Whom should I turn to if even the judge stays silent?'",
+      "question": "Which sentence forms a high-register concessive jussive clause?",
       "options": [
-        "Kihez forduljak, ha még a bíró is hallgat?",
-        "Kihez fordulok, ha még a bíró is hallgat?",
-        "Kihez forduljon, ha még a bíró is hallgat?"
+        "Bárki támadja is a döntést, nem hátrálunk meg az elveinktől.",
+        "Bárki támadni a döntést, nem hátrálunk meg az elveinktől.",
+        "Bárki támadta volna a döntést, nem hátrálunk meg az elveinktől."
       ],
       "correct": 0,
       "teaches": [
-        "mit-csinaljak"
+        "concessive-indefinites"
       ]
     },
     {
@@ -230,12 +230,23 @@
       "stage": "produce",
       "template": [
         {
-          "prompt": "Write a two-part persuasive statement: first concede a difficulty with 'Legyen bármilyen ... is', then warn the audience with 'nehogy + subjunctive'.",
-          "answer": "Legyen bármilyen fárasztó is a vita, őrizzük meg a nyugalmunkat, nehogy elveszítsük a közönség rokonszenvét."
+          "prompt": "Write a rhetorical sentence using 'Legyen bármilyen sorsdöntő is a próbatétel...' saying we will stand by our conscience.",
+          "answer": "Legyen bármilyen sorsdöntő is a próbatétel, hűek maradunk a lelkiismeretünkhöz."
         }
       ],
       "teaches": [
-        "nehogy-purpose"
+        "concessive-indefinites"
+      ]
+    },
+    {
+      "id": "b2-04-consolidation-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Sújtson minket bármilyen próbatétel is, nem hátrálunk meg a viszályban.",
+      "english": "Whatever ordeal may strike us, we will not back down in the conflict.",
+      "teaches": [
+        "concessive-indefinites"
       ]
     }
   ]

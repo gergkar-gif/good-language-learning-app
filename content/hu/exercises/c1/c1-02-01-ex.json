@@ -6,13 +6,13 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "introduce",
-      "question": "Which phrase puts the participle clause before the noun (a left-branching phrase)?",
+      "question": "Which phrase condenses the relative clause into a concise participial modifier before the noun?",
       "options": [
-        "a bizottság által régóta vizsgált kérdés",
         "a kérdés, amelyet a bizottság régóta vizsgál",
-        "a kérdés, amely régóta napirenden van"
+        "a bizottság által régóta vizsgált kérdés",
+        "a kérdés, amely most is napirenden szerepel"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "participial-clauses"
       ]
@@ -22,12 +22,10 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A bizottság _____ régóta vizsgált kérdés végre napirendre került.",
+      "sentence": "A kutatócsoport _____ tegnap közzétett jelentés sok vitát váltott ki.",
       "hint": "postposition: by",
-      "answers": [
-        "által"
-      ],
-      "english": "The question investigated for a long time by the committee finally made the agenda.",
+      "answer": "által",
+      "english": "The report published yesterday by the research group sparked much debate.",
       "teaches": [
         "participial-clauses"
       ]
@@ -39,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "tömörítés",
-          "compression"
-        ],
-        [
-          "tagoltság",
-          "structural segmentation"
+          "tömörít",
+          "to condense, to tighten"
         ],
         [
           "egyértelműsít",
-          "to disambiguate"
+          "to clarify, to make unambiguous"
         ],
         [
-          "melléknévi igenév",
-          "participle"
+          "napvilágot lát",
+          "to come to light, to be published"
+        ],
+        [
+          "áttekinthető",
+          "clear, easy to survey"
+        ],
+        [
+          "átfogalmaz",
+          "to rephrase, to reword"
         ]
       ],
       "teaches": [
@@ -62,14 +64,14 @@
     {
       "id": "c1-02-01-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "A konferencián bemutatták a kutatók _____ kidolgozott új módszert.",
-      "hint": "postposition: by",
-      "answer": "által",
-      "english": "At the conference they presented the new method developed by the researchers.",
+      "sentence": "A múlt héten _____ látott tanulmány végre egyértelműsíti az eljárás lépéseit.",
+      "hint": "came to light, noun in accusative",
+      "answer": "napvilágot",
+      "english": "The study published last week finally clarifies the steps of the procedure.",
       "teaches": [
-        "participial-clauses"
+        "c1-syntactic-compression-vocab"
       ]
     },
     {
@@ -79,65 +81,79 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "szakértők",
+        "szerkesztő",
         "által",
-        "régóta",
-        "vitatott",
-        "kérdés",
-        "ma",
-        "is",
-        "nyitott."
+        "átfogalmazott",
+        "bekezdés",
+        "sokkal",
+        "áttekinthetőbb",
+        "lett."
       ],
       "solution": [
         "A",
-        "szakértők",
+        "szerkesztő",
         "által",
-        "régóta",
-        "vitatott",
-        "kérdés",
-        "ma",
-        "is",
-        "nyitott."
+        "átfogalmazott",
+        "bekezdés",
+        "sokkal",
+        "áttekinthetőbb",
+        "lett."
       ],
-      "english": "The question long debated by experts is still open today.",
+      "english": "The paragraph rephrased by the editor became much clearer to survey.",
       "teaches": [
         "participial-clauses"
       ]
     },
     {
-      "id": "c1-02-01-dialogue-6",
+      "id": "c1-02-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A minisztérium által pénteken közzétett tervezet egyértelműsíti a pályázati feltételeket.",
+      "options": [
+        "The draft withdrawn by the ministry on Friday complicates the application terms.",
+        "The draft published by the ministry on Friday clarifies the application terms.",
+        "The draft debated by parliament on Monday postpones the application deadline."
+      ],
+      "correct": 1,
+      "teaches": [
+        "participial-clauses"
+      ]
+    },
+    {
+      "id": "c1-02-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
           "speaker": "Szerkesztő",
-          "text": "Ez a mondat nagyon hosszú. Mit tehetünk?"
+          "text": "Ez a bevezető még túl laza és nehezen követhető. Mit javasolsz?"
         },
         {
           "speaker": "Szerző",
-          "text": "Érdemes lenne a mellékmondatot egy melléknévi igenévvel _____."
+          "text": "Érdemes _____ a két mellékmondatot, hogy áttekinthetőbb legyen."
         }
       ],
       "options": [
-        "tömöríteni",
-        "megszüntetni",
-        "megváltoztatni"
+        "kibővíteni és megismételni",
+        "tömöríteni és átfogalmazni",
+        "félbehagyni és kitörölni"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participial-clauses"
+        "c1-syntactic-compression-vocab"
       ]
     },
     {
-      "id": "c1-02-01-production-7",
+      "id": "c1-02-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Compress the clause 'a javaslat, amelyet a minisztérium tegnap készített el' into a participial phrase before the noun.",
-          "answer": "a minisztérium által tegnap elkészített javaslat"
+          "prompt": "Condense 'a javaslat, amelyet a bizottság tegnap fogadott el' into a pre-nominal participial phrase.",
+          "answer": "a bizottság által tegnap elfogadott javaslat"
         }
       ],
       "teaches": [
@@ -145,15 +161,15 @@
       ]
     },
     {
-      "id": "c1-02-01-check-8",
+      "id": "c1-02-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which sentence compresses the relative clause into a participle before the noun?",
+      "question": "Which sentence places the agent and time modifier in natural formal Hungarian order before the noun?",
       "options": [
-        "A kormány által nemrég elfogadott rendelet azonnal életbe lép.",
-        "A rendelet, amelyet a kormány nemrég fogadott el, azonnal életbe lép.",
-        "A kormány nemrég elfogadta a rendeletet, ezért az azonnal életbe lép."
+        "A szakértők által nemrég kidolgozott módszer áttekinthető.",
+        "Az által szakértők kidolgozott nemrég módszer áttekinthető.",
+        "A kidolgozott szakértők által nemrég módszer áttekinthető."
       ],
       "correct": 0,
       "teaches": [

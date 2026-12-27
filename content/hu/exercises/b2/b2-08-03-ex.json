@@ -95,15 +95,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Which sentence advises what we ought to do right now?",
+      "question": "Which sentence uses a pre-nominal participial clause for 'the consent form approved by the ethics committee'?",
       "options": [
-        "Azonnal össze kellene hívnunk az etikai bizottságot.",
-        "Össze kellett volna hívnunk az etikai bizottságot.",
-        "Összehívhattuk volna az etikai bizottságot."
+        "A nyilatkozat etikai bizottság által jóváhagyott védi a beteg önrendelkezését.",
+        "Az etikai bizottság által jóváhagyó beleegyező nyilatkozat védi az önrendelkezést.",
+        "Az etikai bizottság által jóváhagyott beleegyező nyilatkozat védi az önrendelkezést."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "kellett-volna"
+        "participial-clauses"
       ]
     },
     {
@@ -180,15 +180,31 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "practice",
-      "question": "Choose the sentence that correctly contrasts past failure with present duty:",
+      "question": "Which sentence expresses 'Whatever reproach he faces, he respects the patient's autonomy and ethical rules'?",
       "options": [
-        "Korábban szólnunk kellett volna, most viszont segítenünk kell.",
-        "Korábban szólnunk kellett volna, most viszont segítenünk kellett.",
-        "Korábban szólni kellettünk volna, most viszont segítenünk kell."
+        "Bármilyen szemrehányás éri is, tiszteletben tartja az etikai elveket és az önrendelkezést.",
+        "Bármilyen szemrehányás érte, mert nem tartotta tiszteletben a beteg önrendelkezését.",
+        "Akármilyen odaadó volt az orvos, az etikai bizottság mégsem kért tőle beleegyezést."
       ],
       "correct": 0,
       "teaches": [
-        "kellett-volna"
+        "concessive-indefinites"
+      ]
+    },
+    {
+      "id": "b2-08-03-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Bármilyen odaadóan ápolják is a beteget, az etikai szabályok szerint írásbeli beleegyezés szükséges.",
+      "options": [
+        "Written consent can be waived by the ethics committee whenever nurses care for a patient devotedly.",
+        "However devotedly the patient is cared for, written consent is required under the ethical guidelines.",
+        "The patient refused to sign the consent form despite the selfless efforts of the attending physician."
+      ],
+      "correct": 1,
+      "teaches": [
+        "concessive-indefinites"
       ]
     },
     {
@@ -223,22 +239,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Nelli",
-          "text": "Hogyan tehetem jóvá a mulasztásomat?"
+          "speaker": "Eszter",
+          "text": "Elkezdhetik az új kezelést a beteg előzetes tájékoztatása nélkül?"
         },
         {
           "speaker": "Orvos",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "A múltat nem lehet megváltoztatni; most a férjére kellene figyelnie.",
-        "A múltat nem lehet megváltoztatni; most a férjére kellett volna figyelnie.",
-        "A múltat nem lehet megváltoztatni; most a férjére kellene figyelnie volna."
+        "Nem, csak írásbeli beleegyezés után kezdheti meg az osztály az etikai vizsgálatot.",
+        "Nem, csak írásbeli beleegyezés után megkezdheti az osztály az etikai vizsgálatot.",
+        "Igen, előzetes beleegyezés nélkül is azonnal megkezdjük ezt a kockázatos kezelést."
       ],
       "correct": 0,
       "teaches": [
-        "kellett-volna"
+        "b2-focus-inversion"
       ]
     },
     {
@@ -263,12 +279,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write: Now we should make amends for the omission.",
-          "answer": "Most jóvá kellene tennünk a mulasztást."
+          "prompt": "Write a sentence containing at least one -ság/-ség abstract noun (e.g. 'felelősség', 'őszinteség') along with 'etikai', 'önrendelkezés', and 'beleegyezés'.",
+          "answer": "Az etikai felelősség és az őszinteség megköveteli, hogy a beteg önrendelkezését írásbeli beleegyezéssel védjük."
         }
       ],
       "teaches": [
-        "kellett-volna"
+        "sag-seg-nouns"
       ]
     },
     {

@@ -67,34 +67,42 @@
     {
       "id": "b2-30-04-controlled-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "question": "Select the correct phrasing for lodging an administrative complaint: 'Az ügyfél hivatalos ____ a hivatalvezetőnél.'",
+      "question": "Which sentence reports the handling of an official complaint with an agentless construction?",
       "options": [
-        "panasszal élt",
-        "panaszt élt",
-        "panasszal tett"
+        "A panasz határidőn belül elbírálásra került a másodfokú közigazgatási szervnél.",
+        "A panaszos ügyvédje a múlt héten átnézette a határozatot egy külső szakértővel.",
+        "A jegyző órákon át javítgatta a fellebbezésre adott hivatalos válasz tervezetét."
       ],
       "correct": 0,
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
-      ]
+        "agentless-constructions"
+      ],
+      "distractor_skills": {
+        "1": "causative-verbal-derivations",
+        "2": "b2-frequentative-verbs"
+      }
     },
     {
       "id": "b2-30-04-controlled-3",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "question": "Choose the correct postposition: 'A kérelmező az elutasító határozat ____ nyújtott be fellebbezést.'",
+      "question": "Which sentence uses a postpositional relative clause to specify the appealed resolution?",
       "options": [
-        "ellen",
-        "iránt",
-        "által"
+        "Amint kézbesítették az első határozatot, az ügyfél rögtön panasszal élt.",
+        "Hatályon kívül helyezték a határozatot, amely ellen az ügyfél panasszal élt.",
+        "Miközben ismertették az új határozatot, az ügyfél fellebbezést fogalmazott."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
-      ]
+        "b2-relative-postpositions"
+      ],
+      "distractor_skills": {
+        "0": "miutan-mielott",
+        "2": "mig-egyidejuseg"
+      }
     },
     {
       "id": "b2-30-04-controlled-4",
@@ -167,28 +175,15 @@
     },
     {
       "id": "b2-30-04-practice-4",
-      "type": "sentence-builder",
-      "category": "vocabulary",
+      "type": "fill-blank",
+      "category": "grammar",
       "stage": "practice",
-      "tiles": [
-        "A",
-        "kormányhivatal",
-        "megsemmisítette",
-        "a",
-        "törvénysértő",
-        "határozatot."
-      ],
-      "solution": [
-        "A",
-        "kormányhivatal",
-        "megsemmisítette",
-        "a",
-        "törvénysértő",
-        "határozatot."
-      ],
-      "english": "The government office annulled the unlawful decision.",
+      "sentence": "Súlyos eljárási hiba esetén _____ volna megismételni a teljes bizonyítási eljárást.",
+      "hint": "justified or warranted, predicative adjective before volna",
+      "answer": "indokolt",
+      "english": "In the event of a serious procedural error, it would be justified to repeat the entire evidentiary procedure.",
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
+        "diplomatic-softening"
       ]
     },
     {
@@ -293,17 +288,28 @@
     {
       "id": "b2-30-04-check-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "Which phrase denotes lodging an official grievance in administrative law?",
+      "question": "Which sentence expresses a tactful administrative recommendation appealing to fairness?",
       "options": [
-        "panasszal él",
-        "határozatot hoz",
-        "fellebbezést megtagad"
+        "A kérelmező határidőn belül panasszal élt a súlyos eljárási hiba miatt.",
+        "A másodfokú hatóság határozata elutasította a benyújtott fellebbezést.",
+        "Az ügyfél helyzete alapján méltányos volna engedélyezni a részletfizetést."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
+        "diplomatic-softening"
+      ]
+    },
+    {
+      "id": "b2-30-04-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Megsemmisítették azt a határozatot, amely ellen a panaszos határidőn belül fellebbezett.",
+      "english": "The resolution against which the complainant appealed within the deadline was annulled.",
+      "teaches": [
+        "b2-relative-postpositions"
       ]
     }
   ]

@@ -67,14 +67,14 @@
     {
       "id": "b2-07-03-controlled-2",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "sentence": "A betegeket az állapotuk ____ csoportosítjuk.",
-      "hint": "according to",
-      "answer": "szerint",
-      "english": "We group the patients according to their condition.",
+      "sentence": "A vizsgálat közben _____ szokatlan jelenség segített pontosítani a végleges kórismét.",
+      "hint": "past participle of észlel modifying jelenség",
+      "answer": "észlelt",
+      "english": "The unusual phenomenon detected during the examination helped refine the final diagnosis.",
       "teaches": [
-        "b2-scientific-discovery-hypothesis-vocab"
+        "participial-clauses"
       ]
     },
     {
@@ -109,33 +109,33 @@
     {
       "id": "b2-07-03-practice-1",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Az",
-        "orvos",
-        "oly",
-        "módon",
-        "dolgozott,",
-        "hogy",
-        "mindent",
-        "feljegyzett",
-        "."
+        "Csak",
+        "módszeres",
+        "osztályozás",
+        "után",
+        "állapítható",
+        "meg",
+        "a",
+        "pontos",
+        "kórisme."
       ],
       "solution": [
-        "Az",
-        "orvos",
-        "oly",
-        "módon",
-        "dolgozott,",
-        "hogy",
-        "mindent",
-        "feljegyzett",
-        "."
+        "Csak",
+        "módszeres",
+        "osztályozás",
+        "után",
+        "állapítható",
+        "meg",
+        "a",
+        "pontos",
+        "kórisme."
       ],
-      "english": "The doctor worked in such a way that he noted everything down.",
+      "english": "Only after methodical classification can the exact diagnosis be established.",
       "teaches": [
-        "b2-scientific-discovery-hypothesis-vocab"
+        "b2-focus-inversion"
       ]
     },
     {
@@ -194,6 +194,22 @@
       ]
     },
     {
+      "id": "b2-07-03-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Bármilyen szokatlan jelenséget észlel is az orvos, módszeresen osztályozza a tüneteket a kórisme előtt.",
+      "options": [
+        "Whenever the physician notices an unusual symptom, an immediate diagnosis is issued without notes.",
+        "Whatever unusual phenomenon the doctor detects, he methodically classifies the symptoms before diagnosis.",
+        "Only familiar clinical phenomena are methodically recorded before the medical team confirms a diagnosis."
+      ],
+      "correct": 1,
+      "teaches": [
+        "concessive-indefinites"
+      ]
+    },
+    {
       "id": "b2-07-03-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
@@ -225,22 +241,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Orvos",
-          "text": "Hogyan kerülhetjük el a hibát?"
+          "speaker": "Főorvos",
+          "text": "Mit tegyünk, ha egészen ritka tüneteket észlelünk a betegnél?"
         },
         {
-          "speaker": "Asszisztens",
-          "text": "____"
+          "speaker": "Rezidens",
+          "text": "_____"
         }
       ],
       "options": [
-        "Oly módon, hogy minden lépést pontosan követünk.",
-        "Oly módon, hogy minden lépést pontosan követni.",
-        "Oly módon, mert minden lépést pontosan követünk."
+        "Bármilyen ritka jelenséget észlelünk, azonnal feladjuk a módszeres kórismét.",
+        "Bármilyen ritka jelenséget észlelünk is, módszeresen osztályozzuk a kórisméhez.",
+        "Akármilyen jelenséget nem észleltünk, a kórismét osztályozás nélkül lezárjuk."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-scientific-discovery-hypothesis-vocab"
+        "concessive-indefinites"
       ]
     },
     {
@@ -265,12 +281,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write: He asked his questions in such a way that he remained completely objective.",
-          "answer": "Oly módon tette fel a kérdéseit, hogy teljesen tárgyilagos maradt."
+          "prompt": "Write a sentence using the abstract noun 'módszeresség' (methodicalness) about classifying ('osztályoz') a phenomenon ('jelenség') for a diagnosis ('kórisme').",
+          "answer": "A szigorú módszeresség elengedhetetlen, amikor az orvos az észlelt jelenségeket a kórisme felállításához osztályozza."
         }
       ],
       "teaches": [
-        "b2-scientific-discovery-hypothesis-vocab"
+        "sag-seg-nouns"
       ]
     },
     {

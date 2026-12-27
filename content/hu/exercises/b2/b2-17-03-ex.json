@@ -65,32 +65,39 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Which frame attributes a contested claim to a shop without checking it?",
+      "question": "Which sentence states that a contested press statement was withdrawn without naming an individual doer?",
       "options": [
-        "A bolt állítása szerint a termék biztonságos.",
-        "Biztos, hogy a bolt terméke biztonságos.",
-        "Tudjuk, hogy a bolt terméke biztonságos."
+        "A szemtanúk elmondása nyomán az igazgató visszavonta a közleményt.",
+        "A szemtanúk elmondása nyomán estére visszavonták a téves közleményt.",
+        "A szemtanúk elmondása nyomán a vezető átíratta a téves közleményt."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "evidentials"
-      ]
+        "agentless-constructions"
+      ],
+      "distractor_skills": {
+        "2": "causative-verbal-derivations"
+      }
     },
     {
       "id": "b2-17-03-controlled-3",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Choose the form that fits: \"A miniszter a kockázatra ____ nemet mondott.\"",
+      "question": "Which sentence balances two valid journalistic considerations using 'ugyanakkor'?",
       "options": [
-        "hivatkozva",
-        "hivatkozik",
-        "hivatkozott"
+        "Miközben beszél a névtelen forrás, az újságíró lejegyzi minden állítását.",
+        "Mihelyt megszólal a névtelen forrás, az újságíró ellenőrzi minden állítását.",
+        "Az újságíró megvédi a névtelen forrást, ugyanakkor ellenőrzi minden állítását."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "participle-actions"
-      ]
+        "contrastive-discourse-markers"
+      ],
+      "distractor_skills": {
+        "1": "miutan-mielott",
+        "0": "mig-egyidejuseg"
+      }
     },
     {
       "id": "b2-17-03-controlled-4",
@@ -124,26 +131,28 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Állításuk",
-        "szerint",
+        "szemtanú",
+        "mégiscsak",
         "a",
-        "szerződés",
-        "jó",
-        "volt",
-        "."
+        "állítást.",
+        "A",
+        "elmondása",
+        "cáfolja",
+        "hivatalos"
       ],
       "solution": [
-        "Állításuk",
-        "szerint",
+        "A",
+        "szemtanú",
+        "elmondása",
+        "mégiscsak",
+        "cáfolja",
         "a",
-        "szerződés",
-        "jó",
-        "volt",
-        "."
+        "hivatalos",
+        "állítást."
       ],
-      "english": "According to their claim, the contract was good.",
+      "english": "The eyewitness's account nonetheless refutes the official claim.",
       "teaches": [
-        "evidentials"
+        "discourse-particles"
       ]
     },
     {
@@ -195,21 +204,21 @@
       "prompt": [
         {
           "speaker": "Szerkesztő",
-          "text": "Hogyan írjuk meg a cég elleni vádat a cikkben?"
+          "text": "Miért nem közölhetjük még az újságíró tegnapi oknyomozó cikkét?"
         },
         {
-          "speaker": "Újságíró",
-          "text": "____"
+          "speaker": "Jogász",
+          "text": "_____"
         }
       ],
       "options": [
-        "Állításuk szerint rossz a helyzet, a cég szerint viszont minden rendben van.",
-        "Írjuk meg, hogy rossz a helyzet, mert valaki ezt írta a neten.",
-        "Ne írjuk meg, kitől kaptuk az információt."
+        "Mert minden azon múlik, hogy két független forrás is igazolja-e az állítást.",
+        "Mert a nyomda váratlan technikai szünetet kért a gépek javítása miatt.",
+        "Mert a fotós péntek délelőtt készíti el a címlapra szánt portréképeket."
       ],
       "correct": 0,
       "teaches": [
-        "evidentials"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -298,6 +307,22 @@
       "correct": 0,
       "teaches": [
         "b2-information-overload-rumor-verification-vocab"
+      ]
+    },
+    {
+      "id": "b2-17-03-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A független újságíró kétségbe vonta azt, hogy a névtelen forrás állítása pontos volt.",
+      "options": [
+        "The government spokesperson insisted that the eyewitness account supported the report.",
+        "The independent journalist questioned whether the anonymous source's claim was accurate.",
+        "The senior editor promised that the printed correction would appear on the front page."
+      ],
+      "correct": 1,
+      "teaches": [
+        "b2-cataphoric-clauses"
       ]
     }
   ]

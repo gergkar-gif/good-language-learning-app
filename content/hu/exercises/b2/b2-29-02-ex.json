@@ -4,17 +4,17 @@
     {
       "id": "b2-29-02-intro-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does 'törekszik' mean?",
+      "question": "Which case pair accurately completes 'Mindkét fél a békés megoldás___ törekszik, és hozzájárul a nyugalom___'?",
       "options": [
-        "to strive for something",
-        "to give something up",
-        "to wait for something"
+        "-ra and -hoz",
+        "-ban and -tól",
+        "-val and -ért"
       ],
       "correct": 0,
       "teaches": [
-        "b2-diplomacy-alliances-sovereignty-vocab"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -22,15 +22,15 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Which postposition is paired with 'elkötelezi magát' to express political commitment?",
+      "question": "What is the purpose of a 'tisztázó beszélgetés' when two roommates disagree?",
       "options": [
-        "mellett",
-        "ellen",
-        "nélkül"
+        "To impose a financial fine without hearing the other side.",
+        "To clear up disputed points peacefully face to face.",
+        "To avoid speaking to each other for the rest of the month."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-diplomacy-alliances-sovereignty-vocab"
+        "b2-interpersonal-conflict-mediation-vocab"
       ]
     },
     {
@@ -40,81 +40,41 @@
       "stage": "controlled",
       "pairs": [
         [
-          "törekszik",
-          "to strive for (-ra/-re)"
+          "tisztáz",
+          "to clarify, to clear up"
         ],
         [
-          "hozzájárul",
-          "to contribute to (-hoz/-hez/-höz)"
+          "tisztázó beszélgetés",
+          "clarifying talk, heart-to-heart"
         ],
         [
-          "elkötelezi magát",
-          "to commit oneself (mellett)"
+          "belátó",
+          "understanding, reasonable"
         ],
         [
-          "hivatkozik",
-          "to invoke / refer to (-ra/-re)"
+          "vitás",
+          "disputed, contentious"
         ],
         [
-          "támaszkodik",
-          "to rely on (-ra/-re)"
+          "békésen",
+          "peacefully, amicably"
         ]
       ],
       "teaches": [
-        "b2-diplomacy-alliances-sovereignty-vocab"
+        "b2-interpersonal-conflict-mediation-vocab"
       ]
     },
     {
       "id": "b2-29-02-controlled-2",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Which form completes the sentence? A két állam a feszültség békés ____ törekszik. (The two states aim at a peaceful settlement of the tension.)",
-      "options": [
-        "rendezésére",
-        "rendezéséhez",
-        "rendezésétől"
-      ],
-      "correct": 0,
-      "teaches": [
-        "verb-government-ra-re"
-      ],
-      "distractor_skills": {
-        "1": "hoz-suffix",
-        "2": "tol-tol"
-      }
-    },
-    {
-      "id": "b2-29-02-controlled-3",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Which form completes the sentence? Jelentősen hozzájárult a ____. (He contributed significantly to stability.)",
-      "options": [
-        "stabilitáshoz",
-        "stabilitásra",
-        "stabilitással"
-      ],
-      "correct": 0,
-      "teaches": [
-        "verb-government-hoz-hez"
-      ],
-      "distractor_skills": {
-        "1": "ra-re",
-        "2": "val-vel"
-      }
-    },
-    {
-      "id": "b2-29-02-controlled-4",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A felek a korábbi megállapodásra ____ a vitában.",
-      "hint": "hivatkozik, 3pl past",
-      "answer": "hivatkoztak",
-      "english": "The parties referred to the earlier agreement in the debate.",
+      "sentence": "A két szomszéd _____ törekszik, hogy békésen rendezzék az udvari parkolást.",
+      "hint": "az, sublative demonstrative with törekszik",
+      "answer": "arra",
+      "english": "The two neighbours strive to settle courtyard parking amicably.",
       "teaches": [
-        "verb-government-ra-re"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -122,138 +82,92 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A miniszterelnök kijelentette, hogy országa elkötelezte magát a demokratikus értékek ____.",
-      "hint": "alongside / in support of",
-      "answer": "mellett",
-      "english": "The prime minister stated that his country committed itself to democratic values.",
+      "sentence": "Anna belátó javaslata nagyban hozzájárult _____, hogy elcsituljon a feszültség.",
+      "hint": "az, allative demonstrative with hozzájárul",
+      "answer": "ahhoz",
+      "english": "Anna's reasonable suggestion contributed greatly to calming the tension.",
       "teaches": [
-        "postpositions-basic"
+        "b2-cataphoric-clauses"
       ]
     },
     {
       "id": "b2-29-02-practice-2",
-      "type": "sentence-builder",
-      "category": "grammar",
+      "type": "fill-blank",
+      "category": "vocabulary",
       "stage": "practice",
-      "tiles": [
-        "A",
-        "felek",
-        "a",
-        "vita",
-        "diplomáciai",
-        "megoldására",
-        "törekednek."
-      ],
-      "solution": [
-        "A",
-        "felek",
-        "a",
-        "vita",
-        "diplomáciai",
-        "megoldására",
-        "törekednek."
-      ],
-      "english": "The parties strive for a diplomatic solution of the dispute.",
+      "sentence": "Egy rövid egyeztetéssel sikerült minden _____ részletet nyugodtan tisztázni.",
+      "hint": "disputed, contentious",
+      "answer": "vitás",
+      "english": "With a brief discussion, they managed to clarify every disputed detail calmly.",
       "teaches": [
-        "verb-government-ra-re"
+        "b2-interpersonal-conflict-mediation-vocab"
       ]
     },
     {
       "id": "b2-29-02-practice-3",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "practice",
-      "sentence": "Az új program sokat fog ____ a város fejlődéséhez.",
-      "hint": "contribute",
-      "answer": "hozzájárulni",
-      "english": "The new programme will contribute a lot to the development of the city.",
-      "teaches": [
-        "verb-government-hoz-hez"
-      ]
-    },
-    {
-      "id": "b2-29-02-practice-4",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Az",
-        "ország",
+        "Indokolt",
+        "volna",
+        "kitartani",
         "a",
-        "jó",
-        "szövetségesekre",
-        "támaszkodik."
+        "közösen",
+        "elfogadott",
+        "házirend",
+        "mellett."
       ],
       "solution": [
-        "Az",
-        "ország",
+        "Indokolt",
+        "volna",
+        "kitartani",
         "a",
-        "jó",
-        "szövetségesekre",
-        "támaszkodik."
+        "közösen",
+        "elfogadott",
+        "házirend",
+        "mellett."
       ],
-      "english": "The country relies on good allies.",
+      "english": "It would be justified to stand by the jointly adopted house rules.",
       "teaches": [
-        "verb-government-ra-re"
+        "diplomatic-softening"
+      ]
+    },
+    {
+      "id": "b2-29-02-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A tisztázó beszélgetésen mindketten a békés megegyezésre törekedtek.",
+      "english": "At the clarifying talk, both of them strove for an amicable agreement.",
+      "teaches": [
+        "diplomatic-softening"
       ]
     },
     {
       "id": "b2-29-02-dialogue-1",
       "type": "dialogue-complete",
-      "category": "dialogue",
+      "category": "grammar",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Diplomáciai tudósító",
-          "text": "Mire törekszik a kormány a válságban?"
+          "speaker": "Károly",
+          "text": "Sikerült végre tisztázni a vitás beosztást az új munkatárssal?"
         },
         {
-          "speaker": "Külügyi tanácsos",
-          "text": "____"
+          "speaker": "Meg",
+          "text": "_____"
         }
       ],
       "options": [
-        "A kormány a békés megegyezésre törekszik, és elkötelezte magát a nemzetközi jog mellett.",
-        "A kormány a békés megegyezésben törekszik, és elkötelezte magát a nemzetközi jog mellett.",
-        "A kormány a békés megegyezésre törekszik, és elkötelezte magát a nemzetközi jogra mellett."
+        "Igen, belátó volt, és arra törekedett, hogy békésen osszuk meg a műszakokat.",
+        "Igen, belátó volt, és arról törekedett, hogy békésen osztanánk a műszakokat.",
+        "Nem, belátó volt, ezért abból járult hozzá, hogy elkerüljük a megbeszélést."
       ],
       "correct": 0,
       "teaches": [
-        "verb-government-ra-re"
-      ],
-      "distractor_skills": {
-        "1": "ban-ben-in",
-        "2": "ra-re"
-      }
-    },
-    {
-      "id": "b2-29-02-dialogue-2",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Külügyminiszter",
-          "text": "Mit mondanak a partnerek a közös alapról?"
-        },
-        {
-          "speaker": "Főosztályvezető",
-          "text": "____"
-        }
-      ],
-      "options": [
-        "A partnerek készek hozzájárulni a közös alaphoz, ha világosak a szabályok.",
-        "A partnerek készek hozzájárulni a közös alapra, ha világosak a szabályok.",
-        "A partnerek készek hozzájárulni a közös alapot, ha világosak a szabályok."
-      ],
-      "correct": 0,
-      "teaches": [
-        "verb-government-hoz-hez"
-      ],
-      "distractor_skills": {
-        "1": "ra-re",
-        "2": "how-the-accusative-t-works"
-      }
+        "b2-cataphoric-clauses"
+      ]
     },
     {
       "id": "b2-29-02-writing-1",
@@ -262,56 +176,28 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence with 'törekszik' (-ra/-re) about peace talks.",
-          "answer": "A két fél a békés megegyezésre törekszik."
+          "prompt": "Write a sentence using 'arra törekszik, hogy' and 'békésen' + 'tisztáz' about resolving a disagreement.",
+          "answer": "Mindkét fél arra törekszik, hogy békésen tisztázzák a vitás kérdéseket."
         }
       ],
       "teaches": [
-        "verb-government-ra-re"
-      ]
-    },
-    {
-      "id": "b2-29-02-writing-2",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write a sentence with 'hozzájárul' (-hoz/-hez/-höz): everyone contributed to the success of the agreement.",
-          "answer": "Mindenki hozzájárult a megegyezés sikeréhez."
-        }
-      ],
-      "teaches": [
-        "verb-government-hoz-hez"
+        "b2-cataphoric-clauses"
       ]
     },
     {
       "id": "b2-29-02-check-1",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "sentence": "A kormány elkötelezte magát a béke ____.",
-      "hint": "alongside / in support of",
-      "answer": "mellett",
-      "english": "The government committed itself to peace.",
-      "teaches": [
-        "postpositions-basic"
-      ]
-    },
-    {
-      "id": "b2-29-02-check-2",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "check",
-      "question": "Which verb takes the ending -ra/-re (as in 'a békés megegyezésre')?",
+      "question": "Which postposition completes the commitment phrase 'A lakók elkötelezték magukat a békés párbeszéd _____'?",
       "options": [
-        "törekszik",
-        "hozzájárul",
-        "elkötelezi magát"
+        "helyett",
+        "nélkül",
+        "mellett"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-diplomacy-alliances-sovereignty-vocab"
+        "diplomatic-softening"
       ]
     }
   ]

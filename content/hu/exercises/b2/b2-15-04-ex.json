@@ -4,17 +4,17 @@
     {
       "id": "b2-15-04-intro-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does the expression 'a sorok között olvasni' mean?",
+      "question": "Which demonstrative anchor completes 'A vásárló _____ hivatkozott, hogy még érvényes a jótállás'?",
       "options": [
-        "to understand a hidden meaning",
-        "to underline every word with a pencil",
-        "to read aloud slowly"
+        "arra",
+        "abban",
+        "azzal"
       ],
       "correct": 0,
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -22,15 +22,15 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "What is Aesopian language (ezópusi nyelv) in Hungarian literary history?",
+      "question": "What is a 'gyári hiba' when returning an electronic device?",
       "options": [
-        "Indirect, allegorical phrasing that hides the truth from censors.",
-        "The ancient Greek dialect used by philosophers in Athens.",
-        "A computer programming language used for statistical work."
+        "A surface scratch caused by the buyer at home.",
+        "A manufacturing defect present from production.",
+        "A surcharge added for express courier delivery."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "b2-consumer-complaints-services-vocab"
       ]
     },
     {
@@ -40,28 +40,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "kétértelmű",
-          "ambiguous / double-edged"
+          "jótállás",
+          "statutory warranty"
         ],
         [
-          "sorok között",
-          "between the lines"
+          "szavatosság",
+          "implied warranty, liability for defects"
         ],
         [
-          "utalás",
-          "allusion / reference"
+          "jótállási jegy",
+          "warranty certificate"
         ],
         [
-          "rejtetten",
-          "covertly / secretly"
+          "gyári hiba",
+          "manufacturing defect"
         ],
         [
-          "jelentésréteg",
-          "layer of meaning"
+          "kifogásol",
+          "to object to, to dispute"
         ]
       ],
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "b2-consumer-complaints-services-vocab"
       ]
     },
     {
@@ -69,176 +69,114 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A művelt közönség azonnal tudott a ____ olvasni a diktatúra idején.",
-      "hint": "between the lines",
-      "answer": "sorok között",
-      "english": "The educated public knew immediately how to read between the lines during the dictatorship.",
+      "sentence": "Meg ragaszkodik _____, hogy a hibás terméket díjmentesen cseréljék ki.",
+      "hint": "az, allative demonstrative after ragaszkodik",
+      "answer": "ahhoz",
+      "english": "Meg insists that they replace the faulty product free of charge.",
       "teaches": [
-        "agentless-constructions"
-      ]
-    },
-    {
-      "id": "b2-15-04-controlled-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "controlled",
-      "sentence": "A történelmi dráma valójában a jelenkor zsarnokságára tett burkolt ____.",
-      "hint": "allusion",
-      "answer": "utalás",
-      "english": "The historical drama was in fact a veiled allusion to present-day tyranny.",
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-04-controlled-4",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "controlled",
-      "question": "Which sentence says that a story has a hidden meaning?",
-      "options": [
-        "A történetnek több jelentésrétege van.",
-        "A történetnek nagyon sok oldala van.",
-        "A történetnek van egy kutyája is."
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "b2-cataphoric-clauses"
       ]
     },
     {
       "id": "b2-15-04-practice-1",
-      "type": "sentence-builder",
+      "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "tiles": [
-        "A",
-        "szerző",
-        "rejtetten",
-        "bírálta",
-        "a",
-        "rendszer",
-        "döntéseit",
-        "."
+      "sentence": "_____ érvet hoznak is fel az üzletben, a kötelező jótállás védi a vevőt.",
+      "hint": "whatever kind of, concessive determiner",
+      "answers": [
+        "Bármilyen",
+        "Akármilyen"
       ],
-      "solution": [
-        "A",
-        "szerző",
-        "rejtetten",
-        "bírálta",
-        "a",
-        "rendszer",
-        "döntéseit",
-        "."
-      ],
-      "english": "The author covertly criticized the decisions of the system.",
+      "english": "Whatever argument they bring up in the shop, the mandatory statutory warranty protects the buyer.",
       "teaches": [
-        "agentless-constructions"
+        "concessive-indefinites"
       ]
     },
     {
       "id": "b2-15-04-practice-2",
-      "type": "substitution",
-      "category": "grammar",
+      "type": "fill-blank",
+      "category": "vocabulary",
       "stage": "practice",
-      "base_sentence": "A megfogalmazás szándékosan kétértelmű volt a cikkben.",
-      "base_word": "kétértelmű",
-      "options": [
-        {
-          "word": "óvatos",
-          "inflected": "óvatos",
-          "sentence": "A megfogalmazás szándékosan óvatos volt a cikkben.",
-          "gloss": "cautious"
-        },
-        {
-          "word": "burkolt",
-          "inflected": "burkolt",
-          "sentence": "A megfogalmazás szándékosan burkolt volt a cikkben.",
-          "gloss": "veiled"
-        }
-      ],
+      "sentence": "Az ügyfél írásban _____ az elutasító határozat pontatlan indoklását.",
+      "hint": "kifogásol, 3sg definite past",
+      "answer": "kifogásolta",
+      "english": "The customer objected in writing to the inaccurate reasoning of the rejection notice.",
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "b2-consumer-complaints-services-vocab"
       ]
     },
     {
       "id": "b2-15-04-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
+      "type": "sentence-builder",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "A versnek több ____ van, nem csak egy.",
-      "hint": "jelentésréteg, 3sg possessive",
-      "answer": "jelentésrétege",
-      "english": "The poem has several layers of meaning, not just one.",
+      "tiles": [
+        "Végül",
+        "abban",
+        "állapodtak",
+        "meg,",
+        "hogy",
+        "érvényesítik",
+        "a",
+        "jótállási",
+        "jegyet."
+      ],
+      "solution": [
+        "Végül",
+        "abban",
+        "állapodtak",
+        "meg,",
+        "hogy",
+        "érvényesítik",
+        "a",
+        "jótállási",
+        "jegyet."
+      ],
+      "english": "In the end they agreed that they would honour the warranty certificate.",
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "b2-cataphoric-clauses"
       ]
     },
     {
-      "id": "b2-15-04-practice-4",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "practice",
-      "question": "In the story, how does the writer show the fear of those years?",
-      "options": [
-        "Through the wife and the dog, not speeches.",
-        "Through long speeches made in parliament.",
-        "Through a long list of the new laws."
-      ],
-      "correct": 0,
+      "id": "b2-15-04-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Akármit ígérnek is telefonon, ragaszkodj az írásos jótálláshoz!",
+      "english": "Whatever they promise by phone, insist on the written statutory warranty!",
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "concessive-indefinites"
       ]
     },
     {
       "id": "b2-15-04-dialogue-1",
       "type": "dialogue-complete",
-      "category": "dialogue",
+      "category": "grammar",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Egyetemista",
-          "text": "Hogyan írhattak az írók a rendszerről a cenzúra idején?"
+          "speaker": "Ügyintéző",
+          "text": "Sajnos a doboz felbontása után már nem tudjuk visszavenni a készüléket."
         },
         {
-          "speaker": "Professzor",
+          "speaker": "Anna",
           "text": "_____"
         }
       ],
       "options": [
-        "Rejtetten, a sorok között, sok utalással.",
-        "Nyíltan, mindent leírtak az újságban.",
-        "Sehogy: a rendszerről nem írtak semmit."
+        "Bármilyen szabályra hivatkoznak is, gyári hiba esetén él a kötelező jótállás.",
+        "Bármilyen szabályra hivatkoznának, gyári hiba esetén élt volna a jótállás.",
+        "Ha bármilyen szabályra hivatkoztak, gyári hiba nélkül is lejár a szavatosság."
       ],
       "correct": 0,
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-04-dialogue-2",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Kutató",
-          "text": "Miért volt kétértelmű a hatóságok válasza?"
-        },
-        {
-          "speaker": "Történész",
-          "text": "_____"
-        }
+        "concessive-indefinites"
       ],
-      "options": [
-        "Mert nem akarták megmondani az igazat, de hazudni sem akartak.",
-        "Mert minden szót nagyon pontosan és világosan leírtak.",
-        "Mert a levél túl hosszú volt, és nem olvasták el."
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
+      "distractor_skills": {
+        "1": "past-conditional-volna",
+        "2": "ha-clause"
+      }
     },
     {
       "id": "b2-15-04-writing-1",
@@ -247,56 +185,28 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write: Under censorship, readers could read between the lines.",
-          "answer": "A cenzúra idején az olvasók tudtak a sorok között olvasni."
+          "prompt": "Write a firm sentence using 'arra hivatkozik, hogy' or 'ragaszkodik ahhoz, hogy' mentioning 'gyári hiba' and 'szavatosság'.",
+          "answer": "Ragaszkodom ahhoz, hogy a gyári hiba miatt a szavatosság alapján cseréljék ki a terméket."
         }
       ],
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-04-writing-2",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write: The novel criticizes dictatorship through subtle allusions.",
-          "answer": "A regény finom utalásokon keresztül bírálja a diktatúrát."
-        }
-      ],
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "b2-cataphoric-clauses"
       ]
     },
     {
       "id": "b2-15-04-check-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "What does the adjective 'kétértelmű' mean?",
+      "question": "Which word order correctly forms a concessive indefinite clause with 'akármit' and 'is'?",
       "options": [
-        "ambiguous",
-        "completely obvious",
-        "grammatically incorrect"
+        "Akármit is mond az eladó, megőrizzük a lepecsételt jótállási jegyet.",
+        "Akármitis mond az eladó, megőrizzük a lepecsételt jótállási jegyet.",
+        "Akármit mond az eladó, megőrizzük is a lepecsételt jótállási jegyet."
       ],
       "correct": 0,
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
-      ]
-    },
-    {
-      "id": "b2-15-04-check-2",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "check",
-      "sentence": "A szerző ____ bírálta a rendszert, ezért nem tiltották be a könyvet.",
-      "hint": "covertly",
-      "answer": "rejtetten",
-      "english": "The author criticised the system covertly, so the book was not banned.",
-      "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "concessive-indefinites"
       ]
     }
   ]

@@ -6,15 +6,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "introduce",
-      "question": "What does the postposition *függvényében* express?",
+      "question": "Which sentence avoids stiff *hivataloskodó* noun stacking while keeping a crisp formal register?",
       "options": [
-        "that one thing depends on another thing",
-        "that two actions happen at the same time",
-        "that something is finished for good"
+        "Az új adatok tükrében a bizottság módosította az ütemtervet.",
+        "Az új adatok tükrében az ütemterv módosításának végrehajtása megtörtént.",
+        "Az új adatok megvizsgálásának lefolytatása eredményeként módosítás történt."
       ],
       "correct": 0,
       "teaches": [
-        "b2-relational-compounds"
+        "essay-oratory-style"
       ]
     },
     {
@@ -22,10 +22,10 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A munka sebessége az új adatok _____ változik.",
-      "hint": "depending on",
-      "answer": "függvényében",
-      "english": "The speed of the work changes depending on the new data.",
+      "sentence": "A friss pénzügyi jelentés _____ felesleges tovább találgatnunk.",
+      "hint": "in light of, postposition",
+      "answer": "tükrében",
+      "english": "In light of the fresh financial report, it is pointless for us to speculate further.",
       "teaches": [
         "b2-relational-compounds"
       ]
@@ -37,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "függvényében",
-          "as a function of"
-        ],
-        [
-          "tekintetében",
-          "in respect of"
-        ],
-        [
           "tükrében",
           "in light of"
         ],
         [
-          "tisztázás",
-          "clarification"
+          "szem előtt tartva",
+          "keeping in mind"
+        ],
+        [
+          "terjengős",
+          "wordy, long-winded"
+        ],
+        [
+          "hivataloskodó",
+          "stiffly bureaucratic"
+        ],
+        [
+          "lényegre törő",
+          "to the point, concise"
         ]
       ],
       "teaches": [
@@ -60,16 +64,17 @@
     {
       "id": "c1-02-03-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "A helyzet teljes _____ után hozták meg a végső döntést.",
-      "hint": "tisztázás, noun, possessed by the situation",
-      "english": "They made the final decision after the full clarification of the situation.",
-      "teaches": [
-        "nominalization"
-      ],
+      "sentence": "A terjengős tervezet helyett egy sokkal _____ összefoglalót kért az igazgató.",
+      "hint": "to the point, concise, comparative: lényegre törő + -bb",
       "answers": [
-        "tisztázása"
+        "lényegre törőbb",
+        "áttekinthetőbb"
+      ],
+      "english": "Instead of the wordy draft, the director asked for a much more concise summary.",
+      "teaches": [
+        "c1-syntactic-compression-vocab"
       ]
     },
     {
@@ -79,81 +84,99 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "jogszabályok",
-        "érvényesülése",
-        "minden",
-        "állampolgár",
         "közös",
-        "érdeke."
+        "érdeket",
+        "szem",
+        "előtt",
+        "tartva",
+        "érdemes",
+        "megegyeznünk."
       ],
       "solution": [
         "A",
-        "jogszabályok",
-        "érvényesülése",
-        "minden",
-        "állampolgár",
         "közös",
-        "érdeke."
+        "érdeket",
+        "szem",
+        "előtt",
+        "tartva",
+        "érdemes",
+        "megegyeznünk."
       ],
-      "english": "The enforcement of laws is the common interest of every citizen.",
+      "english": "Keeping the common interest in mind, it is worth our reaching an agreement.",
       "teaches": [
-        "nominalization"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-02-03-dialogue-6",
+      "id": "c1-02-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A hivataloskodó körmondatok helyett lényegre törő érvelésre van szükségünk.",
+      "options": [
+        "Instead of informal remarks, we need detailed legal definitions in the report.",
+        "Instead of stiffly bureaucratic sentences, we need concise argumentation.",
+        "Because of the tight schedule, we had to postpone the committee discussion."
+      ],
+      "correct": 1,
+      "teaches": [
+        "c1-syntactic-compression-vocab"
+      ]
+    },
+    {
+      "id": "c1-02-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Jogász",
-          "text": "Mit mondjunk a szerződésben a költségekről?"
+          "speaker": "Kolléga",
+          "text": "Miért húztad át ezt a háromsoros mondatot a levél végén?"
         },
         {
-          "speaker": "Partner",
-          "text": "A költségek _____ az új javaslat teljesen jó."
+          "speaker": "Vezető",
+          "text": "Mert túlságosan _____; az ügyfél gyors és világos választ vár tőlünk."
         }
       ],
       "options": [
-        "tekintetében",
-        "következtében",
-        "érdekében"
+        "lényegre törő és világos",
+        "terjengős és hivataloskodó",
+        "áttekinthető és rövid"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-relational-compounds"
+        "c1-syntactic-compression-vocab"
       ]
     },
     {
-      "id": "c1-02-03-production-7",
+      "id": "c1-02-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Rephrase 'amikor megvalósul a terv' using nominalization and 'tükrében' or 'függvényében'.",
-          "answer": "A terv megvalósulásának függvényében értékeljük az eredményeket."
+          "prompt": "Write a clear formal sentence using 'az eredmények tükrében' and an active verb.",
+          "answer": "Az eredmények tükrében folytatjuk a közös munkát."
         }
       ],
       "teaches": [
-        "nominalization"
+        "b2-relational-compounds"
       ]
     },
     {
-      "id": "c1-02-03-check-8",
+      "id": "c1-02-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which sentence replaces the clause 'when the question is clarified' with a noun phrase and *tükrében*?",
+      "question": "Which sentence combines a participial background frame and an inflected infinitive naturally?",
       "options": [
-        "A kérdés tisztázásának tükrében a következtetés helytálló.",
-        "Amikor a kérdést tisztázzuk, a következtetés helytálló.",
-        "A kérdés tisztázásával a következtetés helytálló."
+        "A határidőt szem előtt tartva ideje véglegesítenünk a szöveget.",
+        "A határidőt szem előtt tartva ideje véglegesíteniük nekünk a szöveget.",
+        "A határidő szem előtt tartásának függvényében véglegesítésre kerül."
       ],
       "correct": 0,
       "teaches": [
-        "nominalization"
+        "non-finite-stylistics-c1"
       ]
     }
   ]

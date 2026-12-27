@@ -2,78 +2,53 @@
   "lesson": "b2-11-03",
   "exercises": [
     {
-      "id": "b2-11-03-intro-1",
+      "id": "b2-11-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does 'kivetít valamit valakire' mean in psychological Hungarian?",
+      "question": "How does formal Hungarian clinical style express 'the referral issued by the GP'?",
       "options": [
-        "to project a feeling or motive onto someone",
-        "to forgive someone for everything he did",
-        "to hide behind a heavy curtain at home"
+        "a háziorvos által kiállított beutaló",
+        "a háziorvos által kiállító beutaló",
+        "a háziorvostól kiállított beutalót"
       ],
       "correct": 0,
       "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
-      ]
-    },
-    {
-      "id": "b2-11-03-intro-2",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "introduce",
-      "question": "Which noun means 'suspicion / mistrust'?",
-      "options": [
-        "gyanakvás",
-        "megbékélés",
-        "bizalom"
+        "participial-clauses"
       ],
-      "correct": 0,
-      "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
-      ]
+      "distractor_skills": {
+        "1": "present-participle"
+      }
     },
     {
-      "id": "b2-11-03-controlled-1",
+      "id": "b2-11-03-introduce-2",
       "type": "matching",
       "category": "vocabulary",
-      "stage": "controlled",
+      "stage": "introduce",
       "pairs": [
         [
-          "szembenéz",
-          "to confront / face up to (-val/-vel)"
+          "vérvétel",
+          "blood draw, blood test"
         ],
         [
-          "belemerül",
-          "to immerse oneself in (-ba/-be)"
+          "zárójelentés",
+          "medical discharge summary, final report"
         ],
         [
-          "kivetít",
-          "to project onto (-ra/-re)"
+          "ultrahang",
+          "ultrasound scan"
         ],
         [
-          "elfojt",
-          "to repress / to suppress"
+          "receptköteles",
+          "prescription-only"
+        ],
+        [
+          "utókezelés",
+          "follow-up treatment, aftercare"
         ]
       ],
       "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
-      ]
-    },
-    {
-      "id": "b2-11-03-controlled-2",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Complete the sentence with the correct case: 'A páciens végre szembenézett ____.'",
-      "options": [
-        "a gyermekkori félelmeivel",
-        "a gyermekkori félelmeit",
-        "a gyermekkori félelmeibe"
-      ],
-      "correct": 0,
-      "teaches": [
-        "verb-government-val-vel"
+        "b2-healthcare-medical-consultations-vocab"
       ]
     },
     {
@@ -81,12 +56,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A kapitány órákra ____ a régi emlékeibe.",
-      "hint": "belemerül, past 3sg",
-      "answer": "belemerült",
-      "english": "The captain plunged into his old memories for hours.",
+      "sentence": "A múlt kedden _____ vérvétel adatai már felkerültek az online felületre.",
+      "hint": "elvégez, past participle before noun",
+      "answer": "elvégzett",
+      "english": "The data from the blood draw performed last Tuesday have already been uploaded to the online portal.",
       "teaches": [
-        "mediopassive-verbs-odik"
+        "participial-clauses"
       ]
     },
     {
@@ -94,205 +69,146 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Ne a környezetedre ____ ki a saját belső elégedetlenségedet!",
-      "hint": "kivetít, imperative 2sg definite",
-      "answer": "vetítsd",
-      "english": "Do not project your own inner dissatisfaction onto those around you!",
+      "sentence": "A hasi ultrahangot _____ szakorvos alaposan elmagyarázta a felvétel részleteit.",
+      "hint": "végez, active present participle before szakorvos",
+      "answer": "végző",
+      "english": "The specialist performing the abdominal ultrasound thoroughly explained the details of the scan.",
       "teaches": [
-        "imperative-definite"
+        "participial-clauses"
       ]
     },
     {
-      "id": "b2-11-03-practice-1",
+      "id": "b2-11-03-practice-5",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Nehéz",
-        "szembenézni",
+        "Kérjük,",
+        "hozza",
+        "magával",
         "a",
-        "saját",
-        "hibáinkkal",
-        "."
+        "korábban",
+        "kiadott",
+        "zárójelentést",
+        "is!"
       ],
       "solution": [
-        "Nehéz",
-        "szembenézni",
+        "Kérjük,",
+        "hozza",
+        "magával",
         "a",
-        "saját",
-        "hibáinkkal",
-        "."
+        "korábban",
+        "kiadott",
+        "zárójelentést",
+        "is!"
       ],
-      "english": "It is hard to face up to our own mistakes.",
+      "english": "Please bring along the previously issued discharge summary as well!",
       "teaches": [
-        "mediopassive-verbs-odik"
+        "participial-clauses"
       ]
     },
     {
-      "id": "b2-11-03-practice-2",
-      "type": "fill-blank",
+      "id": "b2-11-03-practice-6",
+      "type": "multiple-choice",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Az olvasók azonnal ____ a történet magányos hősével.",
-      "hint": "azonosul, past 3pl",
-      "answer": "azonosultak",
-      "english": "Readers immediately identified with the lonely hero of the story.",
-      "teaches": [
-        "mediopassive-verbs-odik"
-      ]
-    },
-    {
-      "id": "b2-11-03-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "practice",
-      "sentence": "Az alaptalan ____ lassan elidegenítette őket egymástól.",
-      "hint": "suspicion",
-      "answer": "gyanakvás",
-      "english": "Baseless suspicion slowly alienated them from each other.",
-      "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
-      ]
-    },
-    {
-      "id": "b2-11-03-practice-4",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "stage": "practice",
-      "tiles": [
-        "Az",
-        "elfojtott",
-        "indulatok",
-        "gyakran",
-        "álmokban",
-        "térnek",
-        "vissza."
+      "question": "Which phrase means 'the follow-up treatment recommended in the discharge summary'?",
+      "options": [
+        "a zárójelentést javasló utókezelés",
+        "a zárójelentésben javasolt utókezelés",
+        "a zárójelentés által javasló utókezelés"
       ],
-      "solution": [
-        "Az",
-        "elfojtott",
-        "indulatok",
-        "gyakran",
-        "álmokban",
-        "térnek",
-        "vissza."
-      ],
-      "english": "Repressed emotions often return in dreams.",
+      "correct": 1,
       "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
+        "participial-clauses"
+      ],
+      "distractor_skills": {
+        "0": "present-participle"
+      }
+    },
+    {
+      "id": "b2-11-03-listening-7",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A szakorvos által felírt, receptköteles kenőcsöt csak a vérvétel után kezdheti használni.",
+      "options": [
+        "You may buy the prescription-only ointment prescribed by the specialist even before the blood draw.",
+        "You must stop using the prescription-only ointment prescribed by the specialist before the blood draw.",
+        "You may start using the prescription-only ointment prescribed by the specialist only after the blood draw."
+      ],
+      "correct": 2,
+      "teaches": [
+        "participial-clauses"
       ]
     },
     {
-      "id": "b2-11-03-dialogue-1",
+      "id": "b2-11-03-dialogue-8",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Analitikus",
-          "text": "Miért gondolja, hogy a barátja el akarja hagyni?"
+          "speaker": "Károly",
+          "text": "Milyen iratokat vigyek magammal a holnapi ultrahangra?"
         },
         {
-          "speaker": "Kliens",
-          "text": "____"
+          "speaker": "Anna",
+          "text": "_____"
         }
       ],
       "options": [
-        "Lehet, hogy csak a saját félelmemet vetítem ki rá.",
-        "Lehet, hogy csak a saját félelmemet vetítem ki neki.",
-        "Lehet, hogy csak a saját félelmemben vetítem ki rá."
+        "A háziorvos által kiállított beutalót és a tavaly kapott zárójelentést vidd el!",
+        "A háziorvos által kiállító beutalót és a tavaly kapó zárójelentést vidd el!",
+        "A háziorvosnak kiállított beutalót és a tavaly kérő zárójelentést vidd el!"
       ],
       "correct": 0,
       "teaches": [
-        "verb-government-ra-re"
+        "participial-clauses"
       ]
     },
     {
-      "id": "b2-11-03-dialogue-2",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Kritikus",
-          "text": "Mitől olyan erős ez a történet a mai olvasónak is?"
-        },
-        {
-          "speaker": "Irodalomtörténész",
-          "text": "____"
-        }
-      ],
-      "options": [
-        "Azért, mert őszintén szembenéz az emberi gyengeségekkel, és az olvasó könnyen azonosul az elbeszélővel.",
-        "Azért, mert őszintén szembenéz az emberi gyengeségeket, és az olvasó könnyen azonosul az elbeszélővel.",
-        "Azért, mert őszintén szembenéz az emberi gyengeségekkel, és az olvasó könnyen azonosul az elbeszélőt."
-      ],
-      "correct": 0,
-      "teaches": [
-        "verb-government-val-vel"
-      ]
-    },
-    {
-      "id": "b2-11-03-writing-1",
+      "id": "b2-11-03-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence saying that the captain finally confronted his own mistakes (use 'szembenézett' + 'a hibáival').",
-          "answer": "A kapitány végre őszintén szembenézett a hibáival."
-        },
-        {
-          "prompt": "Write a sentence explaining that a jealous person often projects his own insecurity onto his partner (use 'kivetíti' + '-ra/-re').",
-          "answer": "A féltékeny ember gyakran a saját bizonytalanságát vetíti ki a társára."
+          "prompt": "Write a sentence mentioning a pre-nominal participial phrase with 'zárójelentés' and 'utókezelés' (e.g. the aftercare prescribed in the discharge summary).",
+          "answer": "Pontosan betartottam a kórházi zárójelentésben javasolt utókezelést."
         }
       ],
       "teaches": [
-        "mediopassive-verbs-odik"
+        "participial-clauses"
       ]
     },
     {
-      "id": "b2-11-03-writing-2",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "State that instead of plunging into suspicion ('belemerül a gyanakvásba'), he chose open dialogue.",
-          "answer": "Ahelyett, hogy újra belemerült volna a gyanakvásba, a nyílt párbeszédet választotta."
-        }
-      ],
-      "teaches": [
-        "mediopassive-verbs-odik"
-      ]
-    },
-    {
-      "id": "b2-11-03-check-1",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "check",
-      "sentence": "Mindenkinek szembe kell néznie a saját döntéseinek ____.",
-      "hint": "következmény, his/her, instrumental plural",
-      "answer": "következményeivel",
-      "english": "Everyone must face up to the consequences of their own decisions.",
-      "teaches": [
-        "verb-government-val-vel"
-      ]
-    },
-    {
-      "id": "b2-11-03-check-2",
+      "id": "b2-11-03-check-10",
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "check",
-      "question": "Which verb means 'to repress / to suppress (an emotion or memory)'?",
+      "question": "What does *receptköteles készítmény* mean at a Hungarian pharmacy?",
       "options": [
-        "elfojt",
-        "kivetít",
-        "azonosul"
+        "A herbal supplement recommended without any medical consultation.",
+        "A prescription-only preparation dispensed only against a doctor's prescription.",
+        "A hospital injection administered exclusively during inpatient aftercare."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
+        "b2-healthcare-medical-consultations-vocab"
+      ]
+    },
+    {
+      "id": "b2-11-03-check-11",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "check",
+      "sentence": "A belgyógyász _____ kért hasi ultrahang nem mutatott semmilyen kóros elváltozást.",
+      "hint": "postposition marking the agent of a passive participial modifier",
+      "answer": "által",
+      "english": "The abdominal ultrasound requested by the internist showed no pathological change whatsoever.",
+      "teaches": [
+        "participial-clauses"
       ]
     }
   ]

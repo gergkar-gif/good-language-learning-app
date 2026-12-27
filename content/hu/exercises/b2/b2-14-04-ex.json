@@ -20,18 +20,21 @@
     {
       "id": "b2-14-04-intro-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does 'jelkép' mean?",
+      "question": "Which sentence uses a cataphoric anchor to link visual symbolism with its deeper meaning?",
       "options": [
-        "symbol",
-        "address",
-        "ticket"
+        "Miközben a kapu bezárul, az udvar a szigorú fegyelem jelképévé válik.",
+        "A bezárt udvar rideg falai között a rabság néma jelképe rajzolódik ki.",
+        "A bezárt udvar képe arra utal, hogy a fegyelem mögött rabság húzódik."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-visual-storytelling-perspective-time-vocab"
-      ]
+        "b2-cataphoric-clauses"
+      ],
+      "distractor_skills": {
+        "0": "mig-egyidejuseg"
+      }
     },
     {
       "id": "b2-14-04-controlled-1",
@@ -95,16 +98,20 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Which sentence connects spatial perspective with symbolic meaning?",
+      "question": "Which sentence uses an expanded prenominal participial clause to qualify 'ábrázolás'?",
       "options": [
-        "A tágas távlat és a szűk szoba ellentéte a szabadság allegóriája.",
-        "A tágas távlat és a szűk szoba ellentéte a szabadság allegória.",
-        "A tágas távlat és a szűk szoba ellentétét a szabadság allegóriája."
+        "A tágas pusztai távlatba helyezett ábrázolás tiszta allegóriává emeli a művet.",
+        "A művész kifejező ábrázolása tágas távlatot és tiszta allegóriát teremt a műben.",
+        "Amint kitárul a pusztai távlat, az ábrázolás azonnal tiszta allegóriává alakul."
       ],
       "correct": 0,
       "teaches": [
-        "3rd-person-possessive"
-      ]
+        "participial-clauses"
+      ],
+      "distractor_skills": {
+        "1": "3rd-person-possessive",
+        "2": "miutan-mielott"
+      }
     },
     {
       "id": "b2-14-04-practice-1",
@@ -166,14 +173,14 @@
     {
       "id": "b2-14-04-practice-3",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "A játék nagyon ____ volt a drámában.",
-      "hint": "expressive",
-      "answer": "kifejező",
-      "english": "The acting was very expressive in the drama.",
+      "sentence": "A hallgatók sokáig _____ a kifejező jelkép lehetséges jelentéseit a szemináriumon.",
+      "hint": "kept analyzing bit by bit, past 3pl definite",
+      "answer": "elemezgették",
+      "english": "At the seminar, the students spent a long time analyzing the possible meanings of the expressive symbol.",
       "teaches": [
-        "b2-visual-storytelling-perspective-time-vocab"
+        "b2-frequentative-verbs"
       ]
     },
     {
@@ -274,18 +281,32 @@
     },
     {
       "id": "b2-14-04-check-1",
-      "type": "multiple-choice",
-      "category": "vocabulary",
+      "type": "sentence-builder",
+      "category": "grammar",
       "stage": "check",
-      "question": "What does 'távlat' mean?",
-      "options": [
-        "perspective",
-        "sharp animal claw",
-        "sudden rainfall"
+      "tiles": [
+        "egyszerű",
+        "ábrázolás,",
+        "tágas",
+        "nyit.",
+        "Ugyan",
+        "az",
+        "de",
+        "távlatot"
       ],
-      "correct": 0,
+      "solution": [
+        "Ugyan",
+        "egyszerű",
+        "az",
+        "ábrázolás,",
+        "de",
+        "tágas",
+        "távlatot",
+        "nyit."
+      ],
+      "english": "The depiction is admittedly simple, yet it opens a wide perspective.",
       "teaches": [
-        "b2-visual-storytelling-perspective-time-vocab"
+        "discourse-particles"
       ]
     },
     {
@@ -299,6 +320,17 @@
       "english": "The story becomes a pure allegory of the cold mechanism of power.",
       "teaches": [
         "b2-visual-storytelling-perspective-time-vocab"
+      ]
+    },
+    {
+      "id": "b2-14-04-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A puszta nem üres díszlet, hiszen tágas távlata a szabadság kifejező jelképe.",
+      "english": "The plain is not an empty backdrop, after all, its wide vista is an expressive symbol of freedom.",
+      "teaches": [
+        "discourse-particles"
       ]
     }
   ]

@@ -4,17 +4,17 @@
     {
       "id": "b2-16-03-intro-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does the verb 'cáfol' mean in academic and political polemics?",
+      "question": "During a job interview, which response concedes limited experience and pivots persuasively to a concrete strength?",
       "options": [
-        "to refute or disprove an argument with facts and logic",
-        "to blindly agree with the majority opinion",
-        "to censor an article before printing"
+        "Elismerem, hogy pályakezdő vagyok, ugyanakkor a próbafeladatot hibátlanul megoldottam.",
+        "Elismerem, hogy pályakezdő vagyok, holott a próbafeladatot még el sem olvastam.",
+        "Elismerem, hogy pályakezdő vagyok, csakhogy nem érdekel a szakmai tapasztalat."
       ],
       "correct": 0,
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "contrastive-discourse-markers"
       ]
     },
     {
@@ -22,15 +22,15 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Which noun signifies an intellectual or political 'concession' in a debate?",
+      "question": "What quality does an employer look for when asking whether a candidate is 'terhelhető'?",
       "options": [
-        "engedmény",
-        "ellentmondás",
-        "érvelés"
+        "Whether the candidate owns a private car for regional client visits.",
+        "Whether the candidate stays reliable and composed under heavy workload.",
+        "Whether the candidate prefers part-time shifts over core office hours."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "b2-workplace-career-interviews-vocab"
       ]
     },
     {
@@ -40,72 +40,41 @@
       "stage": "controlled",
       "pairs": [
         [
-          "elismer",
-          "to admit / concede"
+          "felvételi beszélgetés",
+          "selection interview"
         ],
         [
-          "engedmény",
-          "concession"
+          "próbafeladat",
+          "practical trial task"
         ],
         [
-          "kétségtelen",
-          "indisputable / undoubted"
+          "szakmai tapasztalat",
+          "professional experience"
         ],
         [
-          "cáfol",
-          "to refute / rebut"
+          "terhelhető",
+          "able to work under pressure"
+        ],
+        [
+          "pályakezdő",
+          "entry-level applicant"
         ]
       ],
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "b2-workplace-career-interviews-vocab"
       ]
     },
     {
       "id": "b2-16-03-controlled-2",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Choose the particle that must appear in the concessive clause: 'Bármennyire fontos ____ a téma, most nincs időnk megvitatni.'",
-      "options": [
-        "is",
-        "csak",
-        "már"
-      ],
-      "correct": 0,
-      "teaches": [
-        "concessive-indefinites"
-      ]
-    },
-    {
-      "id": "b2-16-03-controlled-3",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Which construction sets up a strategic concession followed by a resolute rebuttal?",
-      "options": [
-        "Elismerem, hogy..., mégis...",
-        "Mivel..., ebből következik, hogy...",
-        "Nemcsak..., hanem... is"
-      ],
-      "correct": 0,
-      "teaches": [
-        "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "b2-16-03-controlled-4",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "____, hogy a terv drága, ám szükség van rá.",
-      "hint": "It is indisputable",
-      "english": "It is indisputable that the plan is expensive, but it is needed.",
+      "sentence": "_____ ebben az ágazatban még nem dolgoztam, hasonló elemzői rendszereket napi szinten kezelek.",
+      "hint": "formal concessive conjunction meaning although or albeit",
+      "answer": "Jóllehet",
+      "english": "Although I have not worked in this sector yet, I handle similar analytical systems on a daily basis.",
       "teaches": [
         "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "Kétségtelen",
-        "Igaz"
       ]
     },
     {
@@ -113,83 +82,75 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Bármennyire jónak tűnik ____ a terv, sok pénzbe kerül.",
-      "hint": "particle in scalar concession",
-      "answer": "is",
-      "english": "No matter how good the plan seems, it costs a lot of money.",
+      "sentence": "A jelölt nyugodtan érvelt a bizottság előtt, _____ alaposan felkészült a felvételi beszélgetésre.",
+      "hint": "discourse particle meaning after all or since",
+      "answer": "hiszen",
+      "english": "The candidate argued calmly before the panel, since she had prepared thoroughly for the job interview.",
+      "teaches": [
+        "discourse-particles"
+      ]
+    },
+    {
+      "id": "b2-16-03-practice-2",
+      "type": "fill-blank",
+      "category": "vocabulary",
+      "stage": "practice",
+      "sentence": "A második forduló előtt minden jelentkezőnek el kellett készítenie egy rövid elemzői _____.",
+      "hint": "practical trial task, accusative",
+      "answer": "próbafeladatot",
+      "english": "Before the second round, every applicant had to complete a short analytical trial task.",
+      "teaches": [
+        "b2-workplace-career-interviews-vocab"
+      ]
+    },
+    {
+      "id": "b2-16-03-practice-3",
+      "type": "sentence-builder",
+      "category": "grammar",
+      "stage": "practice",
+      "tiles": [
+        "Bármennyire",
+        "nehéz",
+        "volt",
+        "is",
+        "a",
+        "próbafeladat,",
+        "a",
+        "pályakezdő",
+        "határidőre",
+        "elkészült."
+      ],
+      "solution": [
+        "Bármennyire",
+        "nehéz",
+        "volt",
+        "is",
+        "a",
+        "próbafeladat,",
+        "a",
+        "pályakezdő",
+        "határidőre",
+        "elkészült."
+      ],
+      "english": "However difficult the trial task was, the career starter finished on time.",
       "teaches": [
         "concessive-indefinites"
       ]
     },
     {
-      "id": "b2-16-03-practice-2",
-      "type": "sentence-builder",
-      "category": "grammar",
-      "stage": "practice",
-      "tiles": [
-        "Elismerem,",
-        "hogy",
-        "igazad",
-        "van,",
-        "mégis",
-        "fenntartom",
-        "az",
-        "eredeti",
-        "álláspontomat."
+      "id": "b2-16-03-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Ugyan kevesebb a szakmai tapasztalatom, rendkívül terhelhető vagyok, mindazonáltal szívesen tanulok a csapattól.",
+      "options": [
+        "Although I have less professional experience, I work very well under pressure, and nonetheless I gladly learn from the team.",
+        "Because I have extensive professional experience, I refuse trial tasks and prefer working without a team.",
+        "Although the selection interview was cancelled, I submitted the practical trial task to the team lead."
       ],
-      "solution": [
-        "Elismerem,",
-        "hogy",
-        "igazad",
-        "van,",
-        "mégis",
-        "fenntartom",
-        "az",
-        "eredeti",
-        "álláspontomat."
-      ],
-      "english": "I concede that you are right, yet I maintain my original stance.",
+      "correct": 0,
       "teaches": [
         "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "b2-16-03-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "practice",
-      "sentence": "A szakértő tényekkel ____ az ellenfél véleményét.",
-      "hint": "cáfol, 3sg past, definite",
-      "answer": "cáfolta",
-      "english": "The expert refuted his opponent's opinion with facts.",
-      "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
-      ]
-    },
-    {
-      "id": "b2-16-03-practice-4",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "stage": "practice",
-      "tiles": [
-        "A",
-        "professzor",
-        "érvelése",
-        "meggyőző",
-        "volt",
-        "."
-      ],
-      "solution": [
-        "A",
-        "professzor",
-        "érvelése",
-        "meggyőző",
-        "volt",
-        "."
-      ],
-      "english": "The professor's reasoning was convincing.",
-      "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
       ]
     },
     {
@@ -199,43 +160,18 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "A",
-          "text": "A telefon mindent helyettesít, a könyvekre nincs szükség."
+          "speaker": "Anna",
+          "text": "Hogyan reagáltál a felvételi beszélgetésen, amikor a vezetői rutin hiányára kérdeztek rá?"
         },
         {
-          "speaker": "B",
-          "text": "____"
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "Kétségtelen, hogy a telefon hasznos, ám a könyv többet ad.",
-        "Kétségtelen, hogy a telefon hasznos, ezért a könyv többet ad.",
-        "Kétségtelen, hogy a telefon hasznos, mert a könyv többet ad."
-      ],
-      "correct": 0,
-      "teaches": [
-        "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "b2-16-03-dialogue-2",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Szerkesztő",
-          "text": "Mit válaszolsz a bírálóidnak?"
-        },
-        {
-          "speaker": "Publicista",
-          "text": "____"
-        }
-      ],
-      "options": [
-        "Elismerem, hogy hibáztam, mégis igazam van.",
-        "Elismerem, hogy hibáztam, ezért igazam van.",
-        "Elismerem, hogy hibáztam, tehát igazam van."
+        "Elismertem a hiányt, ellenben bemutattam, hogyan koordináltam három sikeres egyetemi projektet.",
+        "Elismertem a hiányt, csakhogy elhallgattam, hogyan koordináltam három sikeres egyetemi projektet.",
+        "Elismertem a hiányt, holott letagadtam, hogyan koordináltam három sikeres egyetemi projektet."
       ],
       "correct": 0,
       "teaches": [
@@ -249,27 +185,8 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write with elismerem: I concede that the opponent spoke well, yet I am right.",
-          "answer": "Elismerem, hogy az ellenfél jól beszélt, mégis igazam van."
-        },
-        {
-          "prompt": "Write with bármennyire … is: No matter how hard the task is, it must be done.",
-          "answer": "Bármennyire nehéz is a feladat, meg kell csinálni."
-        }
-      ],
-      "teaches": [
-        "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "b2-16-03-writing-2",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write with kétségtelen: It is indisputable that the plan is expensive, but it is needed.",
-          "answer": "Kétségtelen, hogy a terv drága, ám szükség van rá."
+          "prompt": "Write an interview response using jóllehet and ugyanakkor: Although I am a career starter, at the same time I work well under pressure and completed the trial task accurately.",
+          "answer": "Jóllehet pályakezdő vagyok, ugyanakkor terhelhető vagyok, és pontosan megoldottam a próbafeladatot."
         }
       ],
       "teaches": [
@@ -278,36 +195,18 @@
     },
     {
       "id": "b2-16-03-check-1",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "sentence": "____, hogy drága a terv, mégis szükség van rá.",
-      "hint": "I concede that",
-      "english": "I concede that the plan is expensive, yet it is needed.",
-      "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "Elismerem",
-        "Igaz",
-        "Kétségtelen",
-        "Nem tagadom"
-      ]
-    },
-    {
-      "id": "b2-16-03-check-2",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "check",
-      "question": "Which verb means to formally dispute and disprove an opponent's statement?",
+      "question": "Which sentence uses 'ugyan' accurately to frame a balanced assessment of an interview candidate?",
       "options": [
-        "cáfol",
-        "elfogad",
-        "aláír"
+        "A jelölt még pályakezdő, ugyan egyik cégnek sem küldte el a megoldott próbafeladatot.",
+        "Ugyan a felvételi beszélgetés véget ért, ezért péntekre halasztottuk az első fordulót.",
+        "A jelölt ugyan még pályakezdő, a szakmai kérdésekre meglepően magabiztosan válaszolt."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-ideological-debates-public-polemics-vocab"
+        "discourse-particles"
       ]
     }
   ]

@@ -2,78 +2,50 @@
   "lesson": "b2-11-02",
   "exercises": [
     {
-      "id": "b2-11-02-intro-1",
+      "id": "b2-11-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does the verb 'tépelődik' express?",
+      "question": "Which sentence accurately reports 'The patient complained that dizziness comes over her in the mornings'?",
       "options": [
-        "to brood over something",
-        "to celebrate a big triumph very loudly",
-        "to fall asleep immediately at night"
+        "A beteg arról panaszkodott, hogy reggelente szédülés fogja el.",
+        "A beteg arra panaszkodott, hogy reggelente szédülés fogja el.",
+        "A beteg attól panaszkodott, hogy reggelente szédülés fogja el."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
+        "b2-cataphoric-clauses"
       ]
     },
     {
-      "id": "b2-11-02-intro-2",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "introduce",
-      "question": "Which verb means 'to wrestle inwardly / to be torn between choices'?",
-      "options": [
-        "vívódik",
-        "dicsekszik",
-        "alkalmazkodik"
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
-      ]
-    },
-    {
-      "id": "b2-11-02-controlled-1",
+      "id": "b2-11-02-introduce-2",
       "type": "matching",
       "category": "vocabulary",
-      "stage": "controlled",
+      "stage": "introduce",
       "pairs": [
         [
-          "kételkedik",
-          "to doubt (-ban/-ben)"
+          "szédülés",
+          "dizziness, light-headedness"
         ],
         [
-          "tépelődik",
-          "to brood / to agonize (-n)"
+          "émelygés",
+          "nausea, queasiness"
         ],
         [
-          "vívódik",
-          "to wrestle inwardly / be torn"
+          "kiütés",
+          "skin rash"
         ],
         [
-          "bizonytalankodik",
-          "to waver / to hesitate"
+          "gyulladás",
+          "inflammation"
+        ],
+        [
+          "enyhül",
+          "to ease, to subside"
         ]
       ],
       "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
-      ]
-    },
-    {
-      "id": "b2-11-02-controlled-2",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Which case is governed by 'kételkedik'?",
-      "options": [
-        "-ban/-ben (pl. kételkedik az ígéretben)",
-        "-t (pl. kételkedik az ígéretet)",
-        "-hoz/-hez/-höz (pl. kételkedik az ígérethez)"
-      ],
-      "correct": 0,
-      "teaches": [
-        "verb-government-ban-ben"
+        "b2-healthcare-medical-consultations-vocab"
       ]
     },
     {
@@ -81,12 +53,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Störr kapitány egész éjszaka a felesége szavain ____.",
-      "hint": "tépelődik, past 3sg",
-      "answer": "tépelődött",
-      "english": "Captain Störr brooded all night over his wife's words.",
+      "sentence": "Meg _____ tartott, hogy az erős antibiotikum émelygést és kiütést okoz.",
+      "hint": "cataphoric demonstrative governed by tart in the sense of fearing",
+      "answer": "attól",
+      "english": "Meg was afraid that the strong antibiotic would cause nausea and a skin rash.",
       "teaches": [
-        "mediopassive-verbs-odik"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -94,211 +66,140 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Miért ____ még mindig a döntés előtt, amikor minden érv mellettünk szól?",
-      "hint": "bizonytalankodik, present 2sg",
-      "answer": "bizonytalankodsz",
-      "english": "Why are you still wavering before the decision when every argument speaks in our favor?",
+      "sentence": "Mindannyian _____ bízunk, hogy a borogatástól hamar enyhül a gyulladás.",
+      "hint": "cataphoric demonstrative governed by bízik before hogy",
+      "answer": "abban",
+      "english": "We all trust that the inflammation will soon subside from the compress.",
       "teaches": [
-        "mediopassive-verbs-odik"
+        "b2-cataphoric-clauses"
       ]
     },
     {
-      "id": "b2-11-02-practice-1",
+      "id": "b2-11-02-practice-5",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "kapitány",
-        "még",
+        "Ügyelj",
+        "arra,",
+        "hogy",
+        "étkezés",
+        "közben",
+        "vedd",
+        "be",
         "a",
-        "saját",
-        "emlékeiben",
-        "is",
-        "kételkedett."
+        "tablettát!"
       ],
       "solution": [
-        "A",
-        "kapitány",
-        "még",
+        "Ügyelj",
+        "arra,",
+        "hogy",
+        "étkezés",
+        "közben",
+        "vedd",
+        "be",
         "a",
-        "saját",
-        "emlékeiben",
-        "is",
-        "kételkedett."
+        "tablettát!"
       ],
-      "english": "The captain doubted even his own memories.",
+      "english": "Take care to take the tablet during a meal!",
       "teaches": [
-        "mediopassive-verbs-odik"
+        "b2-cataphoric-clauses"
       ]
     },
     {
-      "id": "b2-11-02-practice-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "practice",
-      "sentence": "Sokáig ____ a két lehetőség között, mielőtt kimondta volna a végső szót.",
-      "hint": "vívódik, past 3sg",
-      "answer": "vívódott",
-      "english": "He wrestled inwardly between the two possibilities for a long time before speaking the final word.",
-      "teaches": [
-        "mediopassive-verbs-odik"
-      ]
-    },
-    {
-      "id": "b2-11-02-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "practice",
-      "sentence": "A nagyon óvatos ember minden kis változás miatt ____.",
-      "hint": "frets / worries excessively",
-      "answer": "aggodalmaskodik",
-      "english": "A very cautious person frets over every small change.",
-      "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
-      ]
-    },
-    {
-      "id": "b2-11-02-practice-4",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "stage": "practice",
-      "tiles": [
-        "Ne",
-        "tépelődj",
-        "tovább",
-        "a",
-        "múlton,",
-        "hanem",
-        "nézz",
-        "előre!"
-      ],
-      "solution": [
-        "Ne",
-        "tépelődj",
-        "tovább",
-        "a",
-        "múlton,",
-        "hanem",
-        "nézz",
-        "előre!"
-      ],
-      "english": "Do not brood over the past any longer; look ahead instead!",
-      "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
-      ]
-    },
-    {
-      "id": "b2-11-02-dialogue-1",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Lizzy",
-          "text": "Miért mész fel-alá a szobában már egy órája?"
-        },
-        {
-          "speaker": "Störr kapitány",
-          "text": "____"
-        }
-      ],
-      "options": [
-        "A tegnapi szavaidon tépelődöm, mert nem értem őket.",
-        "A tegnapi szavaidat tépelődöm, mert nem értem őket.",
-        "A tegnapi szavaidon tépelek, mert nem értem őket."
-      ],
-      "correct": 0,
-      "teaches": [
-        "mediopassive-verbs-odik"
-      ]
-    },
-    {
-      "id": "b2-11-02-dialogue-2",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Tanácsadó",
-          "text": "Elfogadtad végül a külföldi munkát?"
-        },
-        {
-          "speaker": "Kutató",
-          "text": "____"
-        }
-      ],
-      "options": [
-        "Hetekig vívódtam és bizonytalankodtam, de végül aláírtam a szerződést.",
-        "Hetekig vívtam és bizonytalanítottam, de végül aláírtam a szerződést.",
-        "Hetekig kételkedtem a szerződést, de végül aláírtam."
-      ],
-      "correct": 0,
-      "teaches": [
-        "mediopassive-verbs-odik"
-      ]
-    },
-    {
-      "id": "b2-11-02-writing-1",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write a sentence saying that the protagonist brooded over his decision for a long time (use 'tépelődött a döntésén').",
-          "answer": "A főszereplő sokáig tépelődött az elhamarkodott döntésén."
-        },
-        {
-          "prompt": "Write a sentence stating that one should not doubt a true friend's sincerity (use 'kételkedik' + '-ban/-ben').",
-          "answer": "Egy igaz barát őszinteségében soha nem szabad kételkedni."
-        }
-      ],
-      "teaches": [
-        "mediopassive-verbs-odik"
-      ]
-    },
-    {
-      "id": "b2-11-02-writing-2",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Describe a character who is torn ('vívódik') between speaking the truth and keeping silent.",
-          "answer": "A tanú órákon át vívódott az igazság és a hallgatás között."
-        }
-      ],
-      "teaches": [
-        "mediopassive-verbs-odik"
-      ]
-    },
-    {
-      "id": "b2-11-02-check-1",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "check",
-      "sentence": "A kapitány még a saját szemében is ____.",
-      "hint": "kételkedik, past 3sg",
-      "answer": "kételkedett",
-      "english": "The captain doubted even his own eyes.",
-      "teaches": [
-        "mediopassive-verbs-odik"
-      ]
-    },
-    {
-      "id": "b2-11-02-check-2",
+      "id": "b2-11-02-practice-6",
       "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "check",
-      "question": "Which verb means 'to waver / to hesitate'?",
+      "category": "grammar",
+      "stage": "practice",
+      "question": "Which sentence expresses the doctor's instruction 'Take care to drink plenty of fluids during treatment!'?",
       "options": [
-        "bizonytalankodik",
-        "aggodalmaskodik",
-        "feloldódik"
+        "Ügyeljen arra, hogy a kezelés alatt bőséges folyadékot igyon!",
+        "Ügyeljen arra, hogy a kezelés alatt bőséges folyadékot iszik!",
+        "Ügyeljen attól, hogy a kezelés alatt bőséges folyadékot igyon!"
       ],
       "correct": 0,
       "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
+        "b2-cataphoric-clauses"
+      ]
+    },
+    {
+      "id": "b2-11-02-listening-7",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Abban bízom, hogy holnapra enyhül a gyulladás és megszűnik az émelygés.",
+      "english": "I trust that by tomorrow the inflammation will ease and the nausea will stop.",
+      "teaches": [
+        "b2-cataphoric-clauses"
+      ]
+    },
+    {
+      "id": "b2-11-02-dialogue-8",
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "dialogue",
+      "prompt": [
+        {
+          "speaker": "Anna",
+          "text": "Miért nem vetted még be a felírt fájdalomcsillapítót?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Arra tartok, hogy éhgyomorra bevéve szédülést és kiütést váltana ki.",
+        "Attól tartok, hogy éhgyomorra bevéve émelygést és szédülést váltana ki.",
+        "Abban tartok, hogy éhgyomorra bevéve gyulladást és kiütést váltana ki."
+      ],
+      "correct": 1,
+      "teaches": [
+        "b2-cataphoric-clauses"
+      ]
+    },
+    {
+      "id": "b2-11-02-production-9",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "production",
+      "template": [
+        {
+          "prompt": "Write a sentence using 'arra panaszkodik, hogy...' about someone experiencing dizziness ('szédülés') and a rash ('kiütés').",
+          "answer": "Károly arra panaszkodik, hogy a gyógyszer óta szédülés és apró kiütés jelentkezett nála."
+        }
+      ],
+      "teaches": [
+        "b2-cataphoric-clauses"
+      ]
+    },
+    {
+      "id": "b2-11-02-check-10",
+      "type": "multiple-choice",
+      "category": "grammar",
+      "stage": "check",
+      "question": "Which sentence uses the right cataphoric anchor and verb mood for a doctor's warning?",
+      "options": [
+        "Ügyeljen arról, hogy a kiütés helyét ne érje közvetlen napfény!",
+        "Ügyeljen arra, hogy a kiütés helyét nem éri közvetlen napfény!",
+        "Ügyeljen arra, hogy a kiütés helyét ne érje közvetlen napfény!"
+      ],
+      "correct": 2,
+      "teaches": [
+        "b2-cataphoric-clauses"
+      ]
+    },
+    {
+      "id": "b2-11-02-check-11",
+      "type": "fill-blank",
+      "category": "vocabulary",
+      "stage": "check",
+      "sentence": "A kamillás öblögetés után estére érezhetően _____ a torokfájás és a gyulladás.",
+      "hint": "enyhül, 3sg past indicative",
+      "answer": "enyhült",
+      "english": "After gargling with chamomile, the sore throat and inflammation eased noticeably by evening.",
+      "teaches": [
+        "b2-healthcare-medical-consultations-vocab"
       ]
     }
   ]

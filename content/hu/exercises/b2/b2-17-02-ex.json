@@ -81,16 +81,20 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Select the formal expression expressing high probability in a policy brief:",
+      "question": "Which sentence sets an opposing finding directly against the previous claim?",
       "options": [
-        "Minden valószínűség szerint",
-        "A szóbeszéd szerint állítólag",
-        "Kizárt dolog, hogy ez így van"
+        "Miközben készült a korai becslés, az elemzők átvizsgálták a tavalyi számokat.",
+        "Amint megérkezett a korai becslés, a szakértők helyes következtetésre jutottak.",
+        "A korai becslés növekedést ígért; ezzel szemben az adatok visszaesést mutatnak."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "evidentials"
-      ]
+        "contrastive-discourse-markers"
+      ],
+      "distractor_skills": {
+        "1": "miutan-mielott",
+        "0": "mig-egyidejuseg"
+      }
     },
     {
       "id": "b2-17-02-controlled-4",
@@ -130,32 +134,28 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Minden",
-        "valószínűség",
-        "szerint",
-        "új",
-        "pénzügyi",
-        "csomagot",
-        "fogad",
-        "el",
-        "a",
-        "kormány."
+        "friss",
+        "arra",
+        "hogy",
+        "valószínű.",
+        "A",
+        "adatok",
+        "utalnak,",
+        "áremelkedés"
       ],
       "solution": [
-        "Minden",
-        "valószínűség",
-        "szerint",
-        "új",
-        "pénzügyi",
-        "csomagot",
-        "fogad",
-        "el",
-        "a",
-        "kormány."
+        "A",
+        "friss",
+        "adatok",
+        "arra",
+        "utalnak,",
+        "hogy",
+        "áremelkedés",
+        "valószínű."
       ],
-      "english": "In all likelihood, the government will adopt a new financial package.",
+      "english": "The fresh figures point to a price increase being probable.",
       "teaches": [
-        "evidentials"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -232,21 +232,21 @@
       "prompt": [
         {
           "speaker": "Riporter",
-          "text": "Mi lesz a kenyér árával?"
+          "text": "Miért vették le a honlapról a reggeli gazdasági előrejelzést?"
         },
         {
-          "speaker": "Elemző",
-          "text": "____"
+          "speaker": "Szakértő",
+          "text": "_____"
         }
       ],
       "options": [
-        "Minden valószínűség szerint egy kicsit drágább lesz, de nincs ok aggódni.",
-        "Minden valószínűség szerint egy kicsit drágább lesz, de van ok aggódni.",
-        "Minden valószínűség szerint egy kicsit drágább lesz, de nincs ok aggódik."
+        "Mert időközben kiderült, hogy elszámolták a negyedéves adóbevételt.",
+        "Mert a vezető elemző később részletesebb következtetést fog levonni.",
+        "Mert az ügyfelek többsége rövidebb táblázatokat kért az intézettől."
       ],
       "correct": 0,
       "teaches": [
-        "evidentials"
+        "agentless-constructions"
       ]
     },
     {
@@ -288,15 +288,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "check",
-      "sentence": "Sok rendőrt látok, ezért ____ zárva lesz az utca.",
-      "hint": "most likely",
-      "english": "I see many policemen, so the street will most likely be closed.",
+      "sentence": "Az első felmérés szoros versenyt jelzett, a végső összesítés _____ nagy különbséget mutatott.",
+      "hint": "on the other hand, post topic contrast connector",
+      "answer": "ellenben",
+      "english": "The first survey indicated a close race; the final tally, on the other hand, showed a wide margin.",
       "teaches": [
-        "evidentials"
-      ],
-      "answers": [
-        "alighanem",
-        "valószínűleg"
+        "contrastive-discourse-markers"
       ]
     },
     {
@@ -313,6 +310,17 @@
       "correct": 0,
       "teaches": [
         "b2-information-overload-rumor-verification-vocab"
+      ]
+    },
+    {
+      "id": "b2-17-02-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az első adatok biztatónak tűntek, ezzel szemben a részletes jelentés komoly hiányosságokat tárt fel.",
+      "english": "The initial figures seemed encouraging; in contrast to this, the detailed report uncovered serious shortcomings.",
+      "teaches": [
+        "contrastive-discourse-markers"
       ]
     }
   ]

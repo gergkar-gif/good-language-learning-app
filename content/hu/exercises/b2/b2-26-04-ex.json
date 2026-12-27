@@ -83,17 +83,17 @@
     {
       "id": "b2-26-04-controlled-3",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "question": "What is essential for genuine historical reconciliation ('megbékélés') between nations?",
+      "question": "Which sentence uses 'holott' accurately to contrast silence with historical memory?",
       "options": [
-        "Honest facing of the facts and respect for all victims.",
-        "Silence about the past so that old wounds can close.",
-        "Compensation alone, without talking about the past."
+        "Sokáig hallgattak a veszteségekről, holott a megbékélés alapja az őszinte történelmi emlékezet.",
+        "Sokáig hallgattak a veszteségekről, emiatt a megbékélés alapja az őszinte történelmi emlékezet.",
+        "Sokáig hallgattak a veszteségekről, tehát a megbékélés alapja az őszinte történelmi emlékezet."
       ],
       "correct": 0,
       "teaches": [
-        "b2-pluralism-heritage-minority-perspectives-vocab"
+        "contrastive-discourse-markers"
       ]
     },
     {
@@ -125,29 +125,37 @@
     {
       "id": "b2-26-04-practice-2",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
       "tiles": [
         "A",
+        "tanúságtétel",
+        "olyan",
+        "erkölcsi",
+        "forrás,",
+        "amely",
+        "nélkül",
+        "hiányos",
+        "a",
         "történelmi",
-        "emlékezet",
-        "megóvása",
-        "minden",
-        "nemzedék",
-        "kötelessége."
+        "emlékezet."
       ],
       "solution": [
         "A",
+        "tanúságtétel",
+        "olyan",
+        "erkölcsi",
+        "forrás,",
+        "amely",
+        "nélkül",
+        "hiányos",
+        "a",
         "történelmi",
-        "emlékezet",
-        "megóvása",
-        "minden",
-        "nemzedék",
-        "kötelessége."
+        "emlékezet."
       ],
-      "english": "Preserving historical memory is the duty of every generation.",
+      "english": "Testimony is a moral source without which historical memory is incomplete.",
       "teaches": [
-        "b2-pluralism-heritage-minority-perspectives-vocab"
+        "b2-relative-postpositions"
       ]
     },
     {
@@ -194,6 +202,17 @@
       ]
     },
     {
+      "id": "b2-26-04-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az évtizedek múltával a túlélők tanúságtétele elmélyítette a történelmi emlékezetet és a megbékélést.",
+      "english": "With the passing of decades, the survivors' testimony deepened historical memory and reconciliation.",
+      "teaches": [
+        "b2-temporal-framing"
+      ]
+    },
+    {
       "id": "b2-26-04-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
@@ -201,21 +220,21 @@
       "prompt": [
         {
           "speaker": "Történész",
-          "text": "Mit ad vissza a tanúságtétel az áldozatoknak?"
+          "text": "Mire hívta fel a figyelmet az emlékhely megnyitója?"
         },
         {
           "speaker": "Író",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "Visszaadja az áldozatok emberi méltóságát.",
-        "Visszaadja az áldozatok emberi méltóságot.",
-        "Visszaadja az áldozatok emberi méltóságának."
+        "Arra, hogy a történelmi emlékezetre összefüggésben meg kell védeni az áldozatok emberi méltóságát.",
+        "Arra, hogy a történelmi emlékezettől összefüggésben meg kell védeni az áldozatok emberi méltóságát.",
+        "Arra, hogy a történelmi emlékezettel összefüggésben meg kell védeni az áldozatok emberi méltóságát."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "how-the-accusative-t-works"
+        "b2-relational-compounds"
       ]
     },
     {
@@ -253,12 +272,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence using 'emberi méltóság' asserting unassailable rights in ethics.",
-          "answer": "Az emberi méltóságot tiszteletben kell tartani."
+          "prompt": "Write a sentence using the spatial postposition 'túl' with a superessive noun, 'emberi méltóság', and 'megbékélés'.",
+          "answer": "Az országhatárokon túl is az emberi méltóság tisztelete teremti meg a tartós megbékélés alapját."
         }
       ],
       "teaches": [
-        "b2-pluralism-heritage-minority-perspectives-vocab"
+        "b2-spatial-postpositions"
       ]
     },
     {

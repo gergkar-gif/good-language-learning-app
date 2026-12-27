@@ -82,12 +82,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A tudatos stílusválasztás ____ révén fejlődik az íráskészség.",
-      "hint": "elsajátítás, its",
-      "answer": "elsajátítása",
-      "english": "Through the mastery of conscious style choice, writing skill develops.",
+      "sentence": "A szavak kiforgatása helyett az érvelésben az _____ a legfontosabb.",
+      "hint": "unambiguity",
+      "answer": "egyértelműség",
+      "english": "Instead of twisting words, unambiguity is what matters most in argumentation.",
       "teaches": [
-        "nominalization"
+        "sag-seg-nouns"
       ]
     },
     {
@@ -182,15 +182,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "practice",
-      "question": "Which phrase means 'the imitation of Babits's long sentences'?",
+      "question": "Which sentence correctly pairs back-vowel '-ság' and front-vowel '-ség' abstract nouns?",
       "options": [
-        "Babits hosszú mondatainak az utánzása",
-        "Babits hosszú mondatai az utánzása",
-        "Babits hosszú mondatait az utánzása"
+        "A választékosség és a tömörság ritkán jár együtt.",
+        "A választékosság és a tömörság erősíti a körmondatot.",
+        "A választékosság és a tömörség erősíti a körmondatot."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "nominalization"
+        "sag-seg-nouns"
       ]
     },
     {
@@ -225,22 +225,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Kritikus",
-          "text": "Mitől működik ma is olyan frissen az Így írtok ti?"
+          "speaker": "Lektor",
+          "text": "Melyik bekezdést javítsuk át először?"
         },
         {
-          "speaker": "Olvasó",
+          "speaker": "Író",
           "text": "_____"
         }
       ],
       "options": [
-        "Attól, hogy a stílusok utánzása révén mindenki nevet.",
-        "Attól, hogy a stílusok utánzást révén mindenki nevet.",
-        "Attól, hogy a stílusok utánzása révén mindenkit nevet."
+        "A túl sok körmondattal terhelt bevezetőt fogalmazzuk át.",
+        "A bevezetőt túl sok körmondattal terhelt fogalmazzuk át.",
+        "A túl sok körmondattal terhelő bevezetőt fogalmazzuk át."
       ],
       "correct": 0,
       "teaches": [
-        "nominalization"
+        "participial-clauses"
       ]
     },
     {
@@ -340,6 +340,22 @@
         "A híres költők nagy tehetségéből és a barátságból."
       ],
       "correct": 0
+    },
+    {
+      "id": "b2-03-05-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A túlzsúfolt körmondatok helyett alkalmazott tömör megfogalmazás azonnal meggyőzte az olvasót.",
+      "options": [
+        "The playful parody aimed at famous poets amused the literary circle.",
+        "The distorted quotation placed in the headline misled the audience.",
+        "The concise phrasing used instead of crowded sentences convinced the reader."
+      ],
+      "correct": 2,
+      "teaches": [
+        "participial-clauses"
+      ]
     }
   ]
 }

@@ -4,17 +4,17 @@
     {
       "id": "b2-36-consolidation-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recognize",
-      "question": "Which word means 'sentence structure'?",
+      "question": "Which sentence uses contrastive topic and focus-triggered preverb inversion accurately?",
       "options": [
-        "mondatszerkezet",
-        "szépirodalom",
-        "retorika"
+        "A részleteket ugyan vitatták, az összegzést azonban EGYHANGÚLAG fogadta el a tanács.",
+        "A részleteket ugyan vitatták, az összegzést azonban EGYHANGÚLAG elfogadta a tanács.",
+        "A részleteket ugyan vitatták, azonban elfogadta EGYHANGÚLAG az összegzést a tanács."
       ],
       "correct": 0,
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "b2-contrastive-topic"
       ]
     },
     {
@@ -22,13 +22,13 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "recognize",
-      "question": "Which term denotes the art of persuasive discourse and structured public speaking?",
+      "question": "Which noun denotes the art of persuasive discourse and structured public speaking?",
       "options": [
-        "retorika",
-        "melléknévi igenév",
-        "stíluseszköz"
+        "cáfolat",
+        "fordítás",
+        "retorika"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "b2-mastery-voice-vocab"
       ]
@@ -70,32 +70,25 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A terv vitatott; ____ érdemes megbeszélni.",
-      "hint": "nevertheless",
-      "english": "The plan is disputed; nevertheless it is worth discussing.",
+      "sentence": "A javaslat erősen vitatott; _____ érdemes higgadtan megvitatni az érveket.",
+      "hint": "nevertheless, formal contrastive connector",
+      "answer": "mindazonáltal",
+      "english": "The proposal is strongly disputed; nevertheless, it is worth calmly debating the arguments.",
       "teaches": [
         "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "mindazonáltal",
-        "azonban",
-        "viszont"
       ]
     },
     {
       "id": "b2-36-consolidation-6",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A tárgyalások megszakadtak, ____ a felek nem tudták aláírni a békeszerződést.",
-      "hint": "consequently",
-      "english": "The negotiations broke down; consequently the parties could not sign the peace treaty.",
+      "sentence": "A végleges szakmai összegzés széles körű egyeztetés után _____ kidolgozásra.",
+      "hint": "came to be developed, 3sg past of kerül",
+      "answer": "került",
+      "english": "The final professional summary was developed after wide-ranging consultation.",
       "teaches": [
-        "b2-mastery-voice-vocab"
-      ],
-      "answers": [
-        "következésképp",
-        "ezért"
+        "agentless-constructions"
       ]
     },
     {
@@ -122,46 +115,49 @@
       "prompt": [
         {
           "speaker": "Kolléga",
-          "text": "Hogy sikerült a nyelvvizsga szóbeli része?"
+          "text": "Hogyan sikerült meggyőzni a kétkedőket a pódiumbeszélgetésen?"
         },
         {
-          "speaker": "Vizsgázó",
-          "text": "____"
+          "speaker": "Előadó",
+          "text": "_____"
         }
       ],
       "options": [
-        "Jól: a felkészültségemnek köszönhetően megtaláltam a saját hangomat, és árnyaltan tudtam beszélni a bizottság előtt.",
-        "Jól: a felkészültségemet köszönhetően megtaláltam a saját hangomat, és árnyaltan tudtam beszélni a bizottság előtt.",
-        "Jól: a felkészültségemnek köszönhetően megtaláltam a saját hangomban, és árnyaltan tudtam beszélni a bizottság előtt."
+        "Még ha vitatott volt is a téma, a saját hang és az árnyalt álláspont hiteles maradt.",
+        "Még ha vitatott volt a téma, a saját hang és az árnyalt álláspont hiteles lett volna.",
+        "Ha vitatott volt is a téma, a saját hangon és az árnyalt álláspontban egyetértettek."
       ],
       "correct": 0,
       "teaches": [
-        "verb-government-nak-nek"
-      ],
-      "distractor_skills": {
-        "1": "acc-poss",
-        "2": "ban-ben-in"
-      }
+        "even-if-ha-is"
+      ]
     },
     {
       "id": "b2-36-consolidation-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "in-context",
-      "question": "Which sentence is correct? (The studies carried out by the researchers for years support the hypothesis.)",
+      "question": "Which sentence uses a prenominal 'által' participial clause accurately?",
       "options": [
-        "A kutatók által évek óta végzett vizsgálatok igazolják a hipotézist.",
-        "A kutatók által évek óta végzett vizsgálatokat igazolják a hipotézist.",
-        "A kutatók által évek óta végző vizsgálatok igazolják a hipotézist."
+        "A kutatók által gondosan kidolgozó elemzések megalapozzák a szakmai vitát.",
+        "A kutatók által gondosan kidolgozott elemzések megalapozzák a szakmai vitát.",
+        "A kutatók által gondosan kidolgozott elemzéseket megalapozzák a szakmai vitát."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "participial-clauses"
-      ],
-      "distractor_skills": {
-        "1": "how-the-accusative-t-works",
-        "2": "present-participle"
-      }
+      ]
+    },
+    {
+      "id": "b2-36-consolidation-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az előadó árnyalt érvelése pontosan rávilágított a vitatott javaslat rejtett összefüggéseire.",
+      "english": "The speaker's nuanced reasoning shed precise light on the hidden connections of the disputed proposal.",
+      "teaches": [
+        "b2-figurative-preverbs"
+      ]
     },
     {
       "id": "b2-36-consolidation-10",
@@ -200,33 +196,33 @@
     {
       "id": "b2-36-consolidation-11",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "produce",
       "tiles": [
         "A",
-        "szépirodalom",
-        "olvasása",
-        "sokat",
-        "segít",
+        "lényegretörő",
+        "összegzés",
+        "sok",
+        "felesleges",
+        "hercehurcát",
+        "megelőzött",
         "a",
-        "magyar",
-        "kultúra",
-        "megértésében."
+        "tárgyaláson."
       ],
       "solution": [
         "A",
-        "szépirodalom",
-        "olvasása",
-        "sokat",
-        "segít",
+        "lényegretörő",
+        "összegzés",
+        "sok",
+        "felesleges",
+        "hercehurcát",
+        "megelőzött",
         "a",
-        "magyar",
-        "kultúra",
-        "megértésében."
+        "tárgyaláson."
       ],
-      "english": "Reading literature helps a lot in understanding Hungarian culture.",
+      "english": "The concise summary prevented a lot of unnecessary hassle at the negotiation.",
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "twin-words-colloquial"
       ]
     },
     {
@@ -236,12 +232,12 @@
       "stage": "produce",
       "template": [
         {
-          "prompt": "Write a closing sentence for a speech with 'végül' and 'saját hang'.",
-          "answer": "Végül azt szeretném mondani, hogy mindenkinek meg kell találnia a saját hangját."
+          "prompt": "Write a closing B2 synthesis sentence using 'bármilyen ... is' with 'saját hang' and 'meggyőzőerő'.",
+          "answer": "Bármilyen összetett is a vita, a hiteles saját hang és a világos érvelés adja a legnagyobb meggyőzőerőt."
         }
       ],
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "concessive-indefinites"
       ]
     }
   ]

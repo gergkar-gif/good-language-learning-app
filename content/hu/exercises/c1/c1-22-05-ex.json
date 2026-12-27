@@ -6,72 +6,73 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Hogyan beszélnek a szolaszok?",
+      "question": "What happens when someone accidentally reveals a surprise in conversation (*elszólja magát*)?",
       "options": [
-        "Zenei hangokkal beszélnek.",
-        "Füstjelekkel beszélnek.",
-        "Angol szavakkal beszélnek."
+        "They let a secret slip without meaning to.",
+        "They interrupt another speaker to ask for silence.",
+        "They refuse to answer a direct personal question."
       ],
       "correct": 0,
       "teaches": [
-        "c1-computational-linguistics-vocab"
+        "c1-wishes-hypotheticals-vocab"
       ]
     },
     {
       "id": "c1-22-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A régi szavak _____ kopnak ki a beszédből.",
-      "hint": "gradually",
-      "english": "Old words wear out of speech gradually.",
-      "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "fokozatosan",
-        "észrevétlenül"
-      ]
-    },
-    {
-      "id": "c1-22-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "gépies gondolkodás",
-          "érzelemmentes, rideg mechanikus logikai kalkuláció"
+          "szóváltás",
+          "sharp exchange of words"
         ],
         [
-          "szervetlen civilizáció",
-          "fémekre és gépekre épülő nem-biológiai társadalom"
+          "félrehall",
+          "to mishear"
         ],
         [
-          "nyelvi elsivárosodás",
-          "a szókincs és mondatfűzés leegyszerűsödése"
+          "elszólja magát",
+          "to let something slip"
         ],
         [
-          "humánikum",
-          "az emberi létezés mély érzelmi és morális lényege"
+          "kimagyaráz",
+          "to explain one's way out of"
+        ],
+        [
+          "fellélegzik",
+          "to breathe a sigh of relief"
         ]
       ],
       "teaches": [
-        "c1-computational-linguistics-vocab"
+        "c1-wishes-hypotheticals-vocab"
       ]
     },
     {
-      "id": "c1-22-05-reading-4",
-      "type": "multiple-choice",
-      "category": "reading",
+      "id": "c1-22-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "Vigyázz a vacsorán, csak nehogy _____ magad az ajándékról!",
+      "hint": "elszól, 2sg definite subjunctive",
+      "answer": "elszóld",
+      "english": "Be careful at dinner — just don't let anything slip about the gift!",
+      "teaches": [
+        "optative-subjunctive"
+      ]
+    },
+    {
+      "id": "c1-22-05-practice-4",
+      "type": "fill-blank",
+      "category": "grammar",
       "stage": "practice",
-      "question": "Mit gondol Gulliver az emberi beszédről a szolaszok mellett?",
-      "options": [
-        "Szerinte rosszabb a szolaszok zenei nyelvénél.",
-        "Szerinte jobb a szolaszok zenei nyelvénél.",
-        "Szerinte ugyanolyan, mint a szolaszok nyelve."
-      ],
-      "correct": 0
+      "sentence": "Anna túl nyugodtan kérdezett rá; már _____, hogy sejtsen valamit.",
+      "hint": "must have, past epistemic frame before hogy + subjunctive",
+      "answer": "kellett",
+      "english": "Anna asked too calmly; she must have suspected something already.",
+      "teaches": [
+        "epistemic-modality"
+      ]
     },
     {
       "id": "c1-22-05-practice-5",
@@ -79,59 +80,103 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "régi",
-        "szavak",
-        "fokozatosan",
-        "kopnak",
+        "Hadd",
+        "magyarázzam",
         "ki",
         "a",
-        "beszédből."
+        "helyzetet,",
+        "mielőtt",
+        "szóváltás",
+        "lenne",
+        "belőle!"
       ],
       "solution": [
-        "A",
-        "régi",
-        "szavak",
-        "fokozatosan",
-        "kopnak",
+        "Hadd",
+        "magyarázzam",
         "ki",
         "a",
-        "beszédből."
+        "helyzetet,",
+        "mielőtt",
+        "szóváltás",
+        "lenne",
+        "belőle!"
       ],
-      "english": "Old words gradually wear out of speech.",
+      "english": "Let me explain our way out of the situation before it turns into an argument!",
       "teaches": [
-        "scalar-adverbs"
+        "optative-subjunctive"
       ]
     },
     {
-      "id": "c1-22-05-production-6",
+      "id": "c1-22-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Miért gyanakodott Anna, amikor belépett a lakásba?",
+      "options": [
+        "Mert az asztalon megtalálta a kinyomtatott születésnapi meghívót.",
+        "Mert a telefon kihangosítójából tizenkét fős különtermi foglalást hallott.",
+        "Mert Meg véletlenül felköszöntötte, mielőtt levette volna a kabátját."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-22-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Hogyan próbálta Károly kimagyarázni a kínos helyzetet?",
+      "options": [
+        "Azt állította, hogy recsegett a vonal, és egy elhalasztott munkahelyi megbeszélésről beszéltek.",
+        "Azt mondta, hogy a szomszéd lakásból hallatszott át a hangos telefonbeszélgetés.",
+        "Bevallotta az igazat, és megkérte Annát, hogy tegyen úgy, mintha nem hallotta volna."
+      ],
+      "correct": 0
+    },
+    {
+      "id": "c1-22-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Könnyen meglehet, hogy csak félrehallottad a számot, mert nagyon recsegett a vonal.",
+      "options": [
+        "You definitely dialled the wrong restaurant number because the line went dead.",
+        "It may well be that you just misheard the number because the line was crackling badly.",
+        "If only we had booked the table earlier, we could have avoided the crowded tram."
+      ],
+      "correct": 1,
+      "teaches": [
+        "epistemic-modality"
+      ]
+    },
+    {
+      "id": "c1-22-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about change in language with 'fokozatosan', 'észrevétlenül' or 'visszavonhatatlanul'.",
-          "answer": "Az új szavak fokozatosan terjednek el a mindennapi beszédben."
+          "prompt": "Express Károly's relief ('fellélegzik') and past regret ('Bárcsak ne...') after Anna leaves the room.",
+          "answer": "Károly megkönnyebbülten fellélegzett: bárcsak ne kapcsoltam volna be a kihangosítót!"
         }
       ],
       "teaches": [
-        "scalar-adverbs"
+        "c1-wishes-hypotheticals-vocab"
       ]
     },
     {
-      "id": "c1-22-05-check-7",
+      "id": "c1-22-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik szó illik a mondatba? A hibás adatok _____ elvesznek.",
+      "question": "Which reply combines polite floor-taking (*hadd*) and epistemic probability naturally?",
       "options": [
-        "visszavonhatatlanul",
-        "visszavonhatatlan",
-        "visszavonhatatlanra"
+        "Hadd tegyem hozzá, hogy nem kizárt, egyszerűen félrehallották egymást.",
+        "Hadd teszem hozzá, hogy nem kizárt, egyszerűen félrehallották egymást.",
+        "Nehogy tegyem hozzá, hogy kellett, egyszerűen félrehallották egymást."
       ],
       "correct": 0,
       "teaches": [
-        "scalar-adverbs"
+        "optative-subjunctive"
       ]
     }
   ]

@@ -69,15 +69,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Which case does 'rákattan' govern when indicating the object of obsession?",
+      "question": "Which sentence uses a figurative preverb verb cleanly in colloquial Hungarian?",
       "options": [
-        "sublative (-ra/-re)",
-        "inessive (-ban/-ben)",
-        "ablative (-tól/-től)"
+        "A tapasztalt szerkesztő azonnal átlátott az üres marketinges dumán.",
+        "A tapasztalt szerkesztő azonnal belátott az üres marketinges dumán.",
+        "A tapasztalt szerkesztő azonnal felátlátott az üres marketinges dumán."
       ],
       "correct": 0,
       "teaches": [
-        "verb-government-ra-re"
+        "b2-figurative-preverbs"
       ]
     },
     {
@@ -175,33 +175,51 @@
     {
       "id": "b2-34-03-practice-4",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Ne",
-        "foglalkozz",
-        "a",
-        "rosszindulatú",
-        "dumával,",
-        "inkább",
-        "a",
-        "munkádra",
-        "figyelj!"
+        "A",
+        "mai",
+        "szleng",
+        "tele",
+        "van",
+        "játékos",
+        "ikerszókkal",
+        "és",
+        "csip-csup",
+        "rövidítésekkel."
       ],
       "solution": [
-        "Ne",
-        "foglalkozz",
-        "a",
-        "rosszindulatú",
-        "dumával,",
-        "inkább",
-        "a",
-        "munkádra",
-        "figyelj!"
+        "A",
+        "mai",
+        "szleng",
+        "tele",
+        "van",
+        "játékos",
+        "ikerszókkal",
+        "és",
+        "csip-csup",
+        "rövidítésekkel."
       ],
-      "english": "Don't mind the malicious talk, pay attention to your work instead!",
+      "english": "Today's slang is full of playful twin-words and minor abbreviations.",
       "teaches": [
-        "b2-slang-register-vocab"
+        "twin-words-colloquial"
+      ]
+    },
+    {
+      "id": "b2-34-03-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A fiatal gyakornok hamar átlátott az üres dumán, és a diákszleng helyett világos érvekkel állt elő.",
+      "options": [
+        "The new intern got upset over the strict schedule and refused to take on extra duties.",
+        "The young intern saw right through the empty chatter and presented clear arguments.",
+        "The student speaker became obsessed with street slang and ignored formal office style."
+      ],
+      "correct": 1,
+      "teaches": [
+        "b2-figurative-preverbs"
       ]
     },
     {
@@ -212,25 +230,22 @@
       "prompt": [
         {
           "speaker": "Tamás",
-          "text": "Hogy fogadta a főnök az új tervet?"
+          "text": "Miért nem tudott nyugodtan ülni az előadáson az új gyakornok?"
         },
         {
           "speaker": "Nóra",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "Először kiakadt a magas költségek miatt, de miután bevállaltuk a feladatot, elfogadta a tervet.",
-        "Először kiakadt a magas költségekre miatt, de miután bevállaltuk a feladatot, elfogadta a tervet.",
-        "Először kiakadt a magas költségek miatt, de miután bevállalnánk a feladatot, elfogadta a tervet."
+        "Egész délelőtt izgett-mozgott a székén, mert kiakadt a váratlan határidő miatt.",
+        "Egész délelőtt izeg-mozgott a székén, mert kiakadt a váratlan határidő miatt.",
+        "Egész délelőtt izgett-mozog a székén, mert kiakadt a váratlan határidő miatt."
       ],
       "correct": 0,
       "teaches": [
-        "postpositions-basic"
-      ],
-      "distractor_skills": {
-        "2": "nek-conditional"
-      }
+        "twin-words-colloquial"
+      ]
     },
     {
       "id": "b2-34-03-dialogue-2",
@@ -240,26 +255,22 @@
       "prompt": [
         {
           "speaker": "Péter",
-          "text": "Hogyan lettél ilyen jó a számítógéppel?"
+          "text": "Miért untad meg olyan gyorsan azt a közösségi oldalt?"
         },
         {
           "speaker": "Anna",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "Tavaly rákattantam a számítógépre, és hamar átláttam a legfontosabb dolgokat.",
-        "Tavaly rákattantam a számítógépben, és hamar átláttam a legfontosabb dolgokat.",
-        "Tavaly rákattantam a számítógépre, és hamar átláttam volna a legfontosabb dolgokat."
+        "Először rákattantam, de hamar elegem lett a sok mendét-mondából és üres dumából.",
+        "Először rákattantam, de hamar elegem lett a sok mendemondából és üres dumából.",
+        "Először rákattantam, de hamar elegem lett a sok mendéből-mondából és dumából."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "verb-government-ra-re"
-      ],
-      "distractor_skills": {
-        "1": "ban-ben-in",
-        "2": "past-conditional-volna"
-      }
+        "twin-words-colloquial"
+      ]
     },
     {
       "id": "b2-34-03-writing-1",

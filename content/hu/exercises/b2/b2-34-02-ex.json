@@ -195,6 +195,17 @@
       ]
     },
     {
+      "id": "b2-34-02-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Ugyan már, dehogyis haragszom rád, elvégre lényegében mindketten ugyanazt szerettük volna elérni.",
+      "english": "Come on, I am not angry with you at all; after all, essentially we both wanted to achieve the same thing.",
+      "teaches": [
+        "discourse-particles"
+      ]
+    },
+    {
       "id": "b2-34-02-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
@@ -202,26 +213,22 @@
       "prompt": [
         {
           "speaker": "Zoltán",
-          "text": "Biztos vagy benne, hogy nem haragszik rád a kolléga a kritikád miatt?"
+          "text": "Tényleg haragszik ránk az osztályvezető a tegnapi késés miatt?"
         },
         {
           "speaker": "Lilla",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "Dehogyis haragszik, elvégre ő kérte a véleményemet.",
-        "Dehogyis haragszik, elvégre ő kérte a véleményemben.",
-        "Dehogyis haragszik, elvégre ő kérte a véleményemre."
+        "Dehogyis haragszik, az egész híresztelés puszta mendemonda és felesleges zűrzavar.",
+        "Dehogyis haragszik, az egész híresztelés puszta mendét-mondát és zűrt-zavart okoz.",
+        "Dehogyis haragszik, az egész híresztelés puszta mendemondákban és zűrt-zavarban él."
       ],
       "correct": 0,
       "teaches": [
-        "how-the-accusative-t-works"
-      ],
-      "distractor_skills": {
-        "1": "ban-ben-in",
-        "2": "ra-re"
-      }
+        "twin-words-colloquial"
+      ]
     },
     {
       "id": "b2-34-02-dialogue-2",
@@ -231,25 +238,22 @@
       "prompt": [
         {
           "speaker": "Béla",
-          "text": "Nem túl kockázatos ez a vállalkozás?"
+          "text": "Miért tűnik olyan feszültnek a hangulat az irodában?"
         },
         {
           "speaker": "Ágnes",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "Ugyan már, minden vállalkozás kockázattal jár, de lényegében alaposan felkészültünk.",
-        "Ugyan már, minden vállalkozás kockázatra jár, de lényegében alaposan felkészültünk.",
-        "Ugyan már, minden vállalkozás kockázattal jár, de lényegében alaposan felkészülnénk volna."
+        "Ugyan már, azért aggódnak, mert lényegében válság van a cégnél.",
+        "Ugyan már, úgy viselkednek, mintha lényegében válság tört volna ki.",
+        "Ugyan már, úgy viselkednek, mintha lényegében válság tört ki nálunk."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "verb-government-val-vel"
-      ],
-      "distractor_skills": {
-        "1": "ra-re"
-      }
+        "mintha"
+      ]
     },
     {
       "id": "b2-34-02-writing-1",
@@ -258,12 +262,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence using 'ugyan már' to gently dismiss a friend's excessive self-criticism.",
-          "answer": "Ugyan már, nem kell mindent a szívedre venned, te mindent megtettél!"
+          "prompt": "Write a colloquial reassurance using 'ugyan már' and the twin-word 'csip-csup' about minor disagreements.",
+          "answer": "Ugyan már, csip-csup félreértések miatt nem érdemes napokig vitatkozni."
         }
       ],
       "teaches": [
-        "b2-slang-register-vocab"
+        "twin-words-colloquial"
       ]
     },
     {
@@ -273,12 +277,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence using 'elvégre' to justify letting a colleague rest.",
-          "answer": "Hagyd pihenni, elvégre egész héten sokat dolgozott."
+          "prompt": "Write a sentence dismissing office rumors using 'elvégre' and the twin-word 'mendemonda' in the instrumental case.",
+          "answer": "Elvégre komoly ember nem foglalkozik alaptalan mendemondával."
         }
       ],
       "teaches": [
-        "b2-slang-register-vocab"
+        "twin-words-colloquial"
       ]
     },
     {

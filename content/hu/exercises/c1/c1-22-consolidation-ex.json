@@ -6,31 +6,34 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik mondat jelenti ezt: 'It may well be that machines will write many texts'?",
+      "question": "Which sentence expresses 'There must be a simpler solution'?",
       "options": [
-        "Könnyen meglehet, hogy a gépek sok szöveget írnak.",
-        "Biztos, hogy a gépek sok szöveget írnak.",
-        "Nem kell, hogy a gépek sok szöveget írjanak."
+        "Kell, hogy legyen egyszerűbb megoldás.",
+        "Kellene, hogy volt egyszerűbb megoldás.",
+        "Lehetett volna egyszerűbb megoldás is."
       ],
       "correct": 0,
       "teaches": [
         "epistemic-modality"
-      ]
+      ],
+      "distractor_skills": {
+        "2": "past-conditional-volna"
+      }
     },
     {
       "id": "c1-22-consolidation-2",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik leírás hangzik természetesen egy mai informatikai szakszövegben?",
+      "question": "Which spoken exclamation warns a colleague not to miss the deadline?",
       "options": [
-        "A modell tokenekre bontja a szöveget, és vektorokká alakítja.",
-        "A szöveg tokenekre lesz bontva, és vektorokká lesz alakítva.",
-        "A szöveg a modell által tokenekre bontásra kerül."
+        "Hadd szalaszd el a pénteki határidőt!",
+        "Csak nehogy elszalaszd a pénteki határidőt!",
+        "Csak nehogy szalaszd el a pénteki határidőt!"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "agentless-constructions"
+        "optative-subjunctive"
       ]
     },
     {
@@ -40,57 +43,54 @@
       "stage": "recognize",
       "pairs": [
         [
-          "természetesnyelv-feldolgozás",
-          "az emberi nyelv gépi elemzésének szakterülete"
+          "elkeveredik",
+          "to get misplaced"
         ],
         [
-          "tokenizálás",
-          "szöveg matematikai darabokra bontása"
+          "közbevág",
+          "to cut in"
         ],
         [
-          "digitális nyelvkihalás",
-          "a nyelv kiszorulása a digitális eszközökből"
+          "pórul jár",
+          "to get burned"
         ],
         [
-          "technológiai szingularitás",
-          "az emberi intelligenciát meghaladó gépi korszak"
+          "helyrehoz",
+          "to put right"
         ],
         [
-          "gépies gondolkodás",
-          "mechanikus, érzelmektől mentes szervetlen kalkuláció"
+          "fellélegzik",
+          "to breathe a sigh of relief"
         ]
       ],
       "teaches": [
-        "c1-computational-linguistics-vocab"
+        "c1-wishes-hypotheticals-vocab"
       ]
     },
     {
       "id": "c1-22-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Amikor egy kis nyelv eltűnik a digitális eszközökből, ezt _____ nevezzük.",
-      "hint": "digital language extinction",
-      "answer": "digitális nyelvkihalásnak",
-      "english": "When a small language disappears from digital devices, we call it digital language extinction.",
+      "sentence": "Valakinek már tegnap _____ kellett a hibáról.",
+      "hint": "tud, 3sg inflected infinitive before kellett",
+      "answer": "tudnia",
+      "english": "Someone must have known about the error yesterday already.",
       "teaches": [
-        "c1-computational-linguistics-vocab"
+        "epistemic-modality"
       ]
     },
     {
       "id": "c1-22-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A gépi modellek tanításához szükséges hatalmas szövegmennyiség a _____.",
-      "hint": "training corpus",
-      "english": "The enormous volume of text needed to train machine models is the training corpus.",
+      "sentence": "Mielőtt továbbmennénk, hadd _____ egy fontos részletre!",
+      "hint": "rávilágít, 1sg subjunctive, prefix follows verb",
+      "answer": "világítsak rá",
+      "english": "Before we move on, let me point out an important detail!",
       "teaches": [
-        "c1-computational-linguistics-vocab"
-      ],
-      "answers": [
-        "tanítókorpusz",
-        "tanító korpusz"
+        "optative-subjunctive"
       ]
     },
     {
@@ -98,28 +98,23 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A mesterséges intelligencia _____ forradalmasítja az emberi kommunikációt.",
-      "hint": "undoubtedly",
-      "english": "Artificial intelligence undoubtedly revolutionizes human communication.",
+      "sentence": "Tanácstalan vagyok: most _____ szóba a csúszást, vagy várjak holnapig?",
+      "hint": "szóba hoz, 1sg definite subjunctive, szóba follows blank",
+      "answer": "hozzam",
+      "english": "I'm undecided: should I bring up the delay now, or wait until tomorrow?",
       "teaches": [
-        "epistemic-hedging"
-      ],
-      "answers": [
-        "kétségtelenül",
-        "vitathatatlanul"
+        "optative-subjunctive"
       ]
     },
     {
       "id": "c1-22-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "Ha nem építenénk magyar modellt, anyanyelvünk digitális perifériára _____.",
-      "hint": "szorul, 3sg",
-      "answer": "szorulna",
-      "english": "If we did not build a Hungarian model, our mother tongue would be relegated to the digital periphery.",
+      "sentence": "Könnyen meglehet, hogy a kulcsod a kabátzsebedben maradt.",
+      "english": "It may well be that your key stayed in your coat pocket.",
       "teaches": [
-        "hypothetical-ha-conditional"
+        "epistemic-modality"
       ]
     },
     {
@@ -127,15 +122,15 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "A régi szavak _____ kopnak ki az internetes beszédből.",
-      "hint": "gradually",
-      "english": "Old words wear out of internet speech gradually.",
-      "teaches": [
-        "scalar-adverbs"
-      ],
+      "sentence": "A csomag még nem jött meg; nem kizárt, hogy _____ a raktárban.",
+      "hint": "elkeveredik, epistemic past -hatott/-hetett, 3sg",
       "answers": [
-        "fokozatosan",
-        "észrevétlenül"
+        "elkeveredhetett",
+        "elveszhetett"
+      ],
+      "english": "The parcel hasn't arrived yet; it is not out of the question that it may have got misplaced in the warehouse.",
+      "teaches": [
+        "epistemic-modality"
       ]
     },
     {
@@ -143,71 +138,104 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "context",
-      "question": "Melyik a természetes magyar megfelelője ennek: 'the data is processed'?",
+      "question": "Which sentence expresses past regret about rushing a reply prematurely?",
       "options": [
-        "A rendszer feldolgozza az adatokat.",
-        "Az adatok fel lesznek dolgozva.",
-        "Az adatok a rendszer által feldolgozásra kerülnek."
+        "Bárcsak ne siettem volna el a tegnapi választ!",
+        "Bárcsak ne sietnék el a holnapi választ!",
+        "Bár elsiettem a tegnapi választ, nem bántam meg."
       ],
       "correct": 0,
       "teaches": [
-        "agentless-constructions"
-      ]
+        "past-conditional-volna"
+      ],
+      "distractor_skills": {
+        "1": "barcsak-wish",
+        "2": "concessive-annak-ellenere"
+      }
     },
     {
       "id": "c1-22-consolidation-10",
-      "type": "sentence-builder",
-      "category": "grammar",
-      "stage": "produce",
-      "tiles": [
-        "Nem",
-        "kizárt,",
-        "hogy",
-        "a",
-        "gép",
-        "hibázik."
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Anna",
+          "text": "Biztos vagy benne, hogy nyolcra beszéltük meg a találkozót?"
+        },
+        {
+          "speaker": "Károly",
+          "text": "Most elbizonytalanítottál; _____, hogy félrehallottam az időpontot."
+        }
       ],
-      "solution": [
-        "Nem",
-        "kizárt,",
-        "hogy",
-        "a",
-        "gép",
-        "hibázik."
+      "options": [
+        "könnyen meglehet",
+        "aligha kizárt",
+        "bárcsak tudnám"
       ],
-      "english": "It is not out of the question that the machine makes a mistake.",
+      "correct": 0,
       "teaches": [
         "epistemic-modality"
       ]
     },
     {
       "id": "c1-22-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write one sentence with 'Ha nem …-nánk/-nénk' about Hungarian and machines.",
-          "answer": "Ha nem gyűjtenénk magyar szövegeket, a gépek nem értenék a nyelvünket."
-        }
+      "type": "sentence-builder",
+      "category": "grammar",
+      "stage": "produce",
+      "tiles": [
+        "Csak",
+        "nehogy",
+        "elszóld",
+        "magad,",
+        "amikor",
+        "belép",
+        "a",
+        "szobába!"
       ],
+      "solution": [
+        "Csak",
+        "nehogy",
+        "elszóld",
+        "magad,",
+        "amikor",
+        "belép",
+        "a",
+        "szobába!"
+      ],
+      "english": "Just don't let anything slip when she walks into the room!",
       "teaches": [
-        "hypothetical-ha-conditional"
+        "optative-subjunctive"
       ]
     },
     {
       "id": "c1-22-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write one sentence with 'feltehetőleg' or 'valószínűleg' about the future of Hungarian.",
-          "answer": "A magyar nyelv feltehetőleg a jövőben is élő nyelv marad."
+          "prompt": "Politely ask a colleague not to cut in ('közbevág') and let you finish ('hadd mondjam végig').",
+          "answer": "Kérlek, ne vágj közbe, hadd mondjam végig az érveimet!"
         }
       ],
       "teaches": [
-        "epistemic-hedging"
+        "optative-subjunctive"
+      ]
+    },
+    {
+      "id": "c1-22-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Deduce in Hungarian that Anna must have heard ('kellett, hogy hallja') the phone call.",
+          "answer": "Anna már kellett, hogy hallja a beszélgetést az előszobából."
+        }
+      ],
+      "teaches": [
+        "epistemic-modality"
       ]
     }
   ]

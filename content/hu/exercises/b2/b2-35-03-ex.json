@@ -88,20 +88,16 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Which form completes the sentence? A döntés az ember ____ marad. (The decision stays in the person's hands.)",
+      "question": "Which sentence uses a cleft structure to highlight human agency in the workplace?",
       "options": [
-        "kezében",
-        "kezébe",
-        "kezéből"
+        "Nem az automatizálás a fő cél, hanem az, hogy megmaradjon a cselekvőképesség.",
+        "Az automatizálás mellett a munkaerőpiac folyamatosan új átképzést igényel.",
+        "A mesterséges intelligencia elterjedése miatt átalakul a hazai munkaerőpiac."
       ],
       "correct": 0,
       "teaches": [
-        "ban-ben-in"
-      ],
-      "distractor_skills": {
-        "1": "movement-with-ba-be",
-        "2": "elative-bol-bel"
-      }
+        "b2-cleft-identification"
+      ]
     },
     {
       "id": "b2-35-03-controlled-4",
@@ -199,6 +195,22 @@
       ]
     },
     {
+      "id": "b2-35-03-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A rutinszerű folyamatok automatizálásra kerülnek, miközben az átképzés megerősíti a dolgozók cselekvőképességét.",
+      "options": [
+        "Factory managers halted automation plans because retraining costs exceeded projections.",
+        "Routine tasks are being automated while retraining strengthens workers' human agency.",
+        "Artificial intelligence replaced skilled analysts before retraining courses could open."
+      ],
+      "correct": 1,
+      "teaches": [
+        "agentless-constructions"
+      ]
+    },
+    {
       "id": "b2-35-03-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
@@ -206,26 +218,22 @@
       "prompt": [
         {
           "speaker": "Szociológus",
-          "text": "Hogyan segíthetünk azoknak, akik elveszítették a munkájukat?"
+          "text": "Miért vált sürgetővé a felnőttkori továbbképzés az iparban?"
         },
         {
           "speaker": "Oktatási szakértő",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "Átképzési programokkal és a tanulás támogatásával.",
-        "Átképzési programokkal és a tanulás támogatására.",
-        "Átképzési programokkal és a tanulás támogatásból."
+        "Az automatizálás annyira átalakította a munkaerőpiacot, hogy az átképzés elengedhetetlen.",
+        "Az automatizálás annyira átalakította a munkaerőpiacot, mert az átképzés elengedhetetlen.",
+        "Az automatizálás annyira átalakította a munkaerőpiacot, mintha az átképzés elmaradna."
       ],
       "correct": 0,
       "teaches": [
-        "val-vel"
-      ],
-      "distractor_skills": {
-        "1": "ra-re",
-        "2": "elative-bol-bel"
-      }
+        "annyira-hogy"
+      ]
     },
     {
       "id": "b2-35-03-dialogue-2",
@@ -263,12 +271,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a careful sentence about artificial intelligence and the labour market, with 'valószínűleg'.",
-          "answer": "A mesterséges intelligencia valószínűleg megváltoztatja a munkaerőpiacot."
+          "prompt": "Write a concessive conditional using 'még ha ... is' with 'mesterséges intelligencia' and 'cselekvőképesség'.",
+          "answer": "Még ha gyorsan fejlődik is a mesterséges intelligencia, a végső döntés és a cselekvőképesség az emberé marad."
         }
       ],
       "teaches": [
-        "b2-technology-futurism-human-agency-vocab"
+        "even-if-ha-is"
       ]
     },
     {

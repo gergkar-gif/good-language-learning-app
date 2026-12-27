@@ -6,60 +6,64 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Which sentence says that a film was banned without saying who banned it?",
+      "question": "Which sentence leaves the agent unnamed using natural 3rd-person plural Hungarian?",
       "options": [
-        "Betiltották a filmet.",
-        "Betiltotta a filmet.",
-        "A tanár betiltotta a filmet."
+        "Az üzletvezető levélben jóváhagyta a vételár visszautalását.",
+        "Három munkanapon belül visszautalták a teljes vételárat.",
+        "A vásárló személyesen visszakéri a kifizetett vételárat."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "agentless-constructions"
-      ]
+      ],
+      "distractor_skills": {
+        "0": "definite-past",
+        "2": "definite-vs-indefinite-conjugation"
+      }
     },
     {
       "id": "b2-15-consolidation-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recognize",
-      "question": "What does the adjective 'tárgyilagos' mean?",
+      "question": "Which formal periphrasis corresponds to spoken 'Elbírálták a benyújtott kérelmet'?",
       "options": [
-        "objective",
-        "overly passionate",
-        "ironically bitter"
+        "A benyújtott kérelem elbírálásra került.",
+        "A benyújtott kérelem elbírálásból maradt.",
+        "A benyújtott kérelem elbírálással végzett."
       ],
       "correct": 0,
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "agentless-constructions"
       ]
     },
     {
       "id": "b2-15-consolidation-3",
       "type": "multiple-choice",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "recognize",
-      "question": "What does '-ásra/-ésre kerül' express in official Hungarian prose?",
+      "question": "Which pair of documents best proves purchase date and warranty coverage in a claim?",
       "options": [
-        "administrative passive-avoidance (an action being performed or implemented)",
-        "frequentative or repetitive action carried out habitually over a period",
-        "immediate future obligation requiring the subject to take direct action"
+        "túlszámlázás és csomagpont",
+        "futárszolgálat és pótalkatrész",
+        "nyugta és jótállási jegy"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "agentless-constructions"
+        "b2-consumer-complaints-services-vocab"
       ]
     },
     {
       "id": "b2-15-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A ____ miatt sok újság nem írhatta le az igazat.",
-      "hint": "censorship",
-      "answer": "cenzúra",
-      "english": "Because of censorship, many newspapers could not write the truth.",
+      "sentence": "A számlázási vita két nap alatt békésen _____.",
+      "hint": "tisztázódik, 3sg past",
+      "answer": "tisztázódott",
+      "english": "The billing dispute was amicably cleared up within two days.",
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "agentless-constructions"
       ]
     },
     {
@@ -67,12 +71,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A szabály jövő héten bevezetésre ____.",
-      "hint": "is introduced",
-      "answer": "kerül",
-      "english": "The rule will be introduced next week.",
+      "sentence": "Anna a garanciaidő alatt a hivatalos márkaszervizzel _____ az elromlott tabletet.",
+      "hint": "megjavíttat, 3sg definite past",
+      "answer": "megjavíttatta",
+      "english": "During the warranty period, Anna had the broken tablet repaired by the official authorized service centre.",
       "teaches": [
-        "agentless-constructions"
+        "causative-verbal-derivations"
       ]
     },
     {
@@ -80,97 +84,82 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "Úgy tűnik, a válasz ____ más, mint tegnap.",
-      "hint": "slightly",
-      "answer": "némiképp",
-      "english": "It seems that the answer is slightly different from yesterday.",
+      "sentence": "A panaszos _____ hivatkozott, hogy a szavatosság még nem járt le.",
+      "hint": "az, sublative demonstrative before hogy",
+      "answer": "arra",
+      "english": "The complainant invoked the fact that the implied warranty had not expired yet.",
       "teaches": [
-        "agentless-constructions"
+        "b2-cataphoric-clauses"
       ]
     },
     {
       "id": "b2-15-consolidation-7",
-      "type": "dialogue-complete",
-      "category": "dialogue",
+      "type": "dictation",
+      "category": "listening",
       "stage": "in-context",
-      "prompt": [
-        {
-          "speaker": "Történész",
-          "text": "Hogyan értették meg az emberek, mit akar mondani az író?"
-        },
-        {
-          "speaker": "Író",
-          "text": "_____"
-        }
-      ],
-      "options": [
-        "Tudtak a sorok között olvasni.",
-        "Az újságban mindent nyíltan megírtak.",
-        "Nem is akarták megérteni."
-      ],
-      "correct": 0,
+      "sentence": "A bevizsgálás után a javított készülék holnap kiszállításra kerül.",
+      "english": "After the technical inspection, the repaired appliance will be dispatched tomorrow.",
       "teaches": [
         "agentless-constructions"
       ]
     },
     {
       "id": "b2-15-consolidation-8",
-      "type": "multiple-choice",
+      "type": "dialogue-complete",
       "category": "grammar",
       "stage": "in-context",
-      "question": "Which rewrite of \"Ti elrontottátok a szerződést\" is best suited for formal business communication?",
+      "prompt": [
+        {
+          "speaker": "Károly",
+          "text": "Elfogadtad végül az üzlet által felajánlott csereutalványt?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
+      ],
       "options": [
-        "Úgy tűnik, a szerződés némiképp módosításra szorul.",
-        "Úgy tűnik, a szerződés némiképp módosításban szorul.",
-        "Úgy tűnik, a szerződés némiképp módosításra szorulnak."
+        "Nem, bármit ígértek is szóban, ragaszkodtam ahhoz, hogy visszautalják a vételárat.",
+        "Nem, bármit ígérnének szóban, ragaszkodnék arra, hogy visszautalták a vételárat.",
+        "Igen, bármit ígértek szóban, lemondtam arról, hogy megőrizzem a jótállási jegyet."
       ],
       "correct": 0,
       "teaches": [
-        "agentless-constructions"
-      ]
+        "concessive-indefinites"
+      ],
+      "distractor_skills": {
+        "1": "nek-conditional",
+        "2": "definite-past"
+      }
     },
     {
       "id": "b2-15-consolidation-9",
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "in-context",
-      "question": "Which Hungarian expression means 'to read between the lines'?",
+      "question": "What happens when an accounting error leads to 'jóváírás' on your next utility bill?",
       "options": [
-        "a sorok között olvas",
-        "a sor végére áll",
-        "sorban áll a pénztárnál"
+        "An extra late-payment penalty is added to your monthly invoice.",
+        "An overcharged amount is credited back against your balance.",
+        "Your home delivery address is removed from the courier database."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-censorship-ambiguity-indirect-expression-vocab"
+        "b2-consumer-complaints-services-vocab"
       ]
     },
     {
       "id": "b2-15-consolidation-10",
-      "type": "sentence-builder",
+      "type": "multiple-choice",
       "category": "grammar",
-      "stage": "produce",
-      "tiles": [
-        "A",
-        "törvény",
-        "a",
-        "hétfői",
-        "ülésen",
-        "elfogadásra",
-        "került",
-        "."
+      "stage": "in-context",
+      "question": "Which rewrite best softens 'A szerviz túl lassan dolgozik!' while keeping the point clear?",
+      "options": [
+        "Úgy tűnik, a panaszkezelés némiképp lassabban halad a vártnál.",
+        "A márkaszerviz dolgozói szándékosan hátráltatják a javítást.",
+        "Sajnos a bevizsgálás el lett rontva, ezért kártérítést kérek."
       ],
-      "solution": [
-        "A",
-        "törvény",
-        "a",
-        "hétfői",
-        "ülésen",
-        "elfogadásra",
-        "került",
-        "."
-      ],
-      "english": "The law was adopted at the Monday session.",
+      "correct": 0,
       "teaches": [
         "agentless-constructions"
       ]
@@ -182,36 +171,70 @@
       "stage": "produce",
       "tiles": [
         "A",
-        "nehéz",
-        "helyzet",
-        "idővel",
-        "magától",
-        "megoldódott",
-        "."
+        "túlszámlázott",
+        "összeg",
+        "a",
+        "következő",
+        "hónapban",
+        "jóváírásra",
+        "kerül."
       ],
       "solution": [
         "A",
-        "nehéz",
-        "helyzet",
-        "idővel",
-        "magától",
-        "megoldódott",
-        "."
+        "túlszámlázott",
+        "összeg",
+        "a",
+        "következő",
+        "hónapban",
+        "jóváírásra",
+        "kerül."
       ],
-      "english": "The difficult situation resolved itself in time on its own.",
+      "english": "The overbilled amount will be credited next month.",
       "teaches": [
         "agentless-constructions"
       ]
     },
     {
       "id": "b2-15-consolidation-12",
+      "type": "sentence-builder",
+      "category": "grammar",
+      "stage": "produce",
+      "tiles": [
+        "Károly",
+        "még",
+        "ma",
+        "kicserélteti",
+        "a",
+        "hibás",
+        "pótalkatrészt",
+        "a",
+        "márkaszervizzel."
+      ],
+      "solution": [
+        "Károly",
+        "még",
+        "ma",
+        "kicserélteti",
+        "a",
+        "hibás",
+        "pótalkatrészt",
+        "a",
+        "márkaszervizzel."
+      ],
+      "english": "Károly is having the faulty spare part replaced by the authorized service centre today.",
+      "teaches": [
+        "causative-verbal-derivations"
+      ]
+    },
+    {
+      "id": "b2-15-consolidation-13",
       "type": "structured-writing",
       "category": "writing",
       "stage": "produce",
       "template": [
         {
-          "prompt": "Write: Under censorship, authors use Aesopian language and subtle allusions.",
-          "answer": "A cenzúra idején a szerzők ezópusi nyelvet és finom utalásokat használnak."
+          "prompt": "Write a two-clause formal claim: state that the appliance broke down due to a manufacturing defect, and request that the purchase price be refunded.",
+          "answer": "A készülék gyári hiba miatt meghibásodott, ezért kérem, hogy a teljes vételár visszatérítésre kerüljön."
         }
       ],
       "teaches": [

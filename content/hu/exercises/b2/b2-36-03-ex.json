@@ -6,11 +6,11 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Which word means 'hedging, softening'?",
+      "question": "Which noun means diplomatic softening or hedging in a debate?",
       "options": [
         "tompítás",
         "cáfolat",
-        "álláspont"
+        "vitatott"
       ],
       "correct": 0,
       "teaches": [
@@ -22,13 +22,13 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Which adjective characterizes an argument that carefully considers multiple subtleties rather than being black-and-white?",
+      "question": "Which adjective characterizes an argument that weighs subtle distinctions rather than extremes?",
       "options": [
-        "árnyalt",
         "vitatott",
+        "árnyalt",
         "cáfolat"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "b2-mastery-voice-vocab"
       ]
@@ -157,48 +157,66 @@
     {
       "id": "b2-36-03-practice-3",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "Bár a reform ____ kérdés, a párbeszédet folytatni kell.",
-      "hint": "disputed",
-      "answer": "vitatott",
-      "english": "Although the reform is a disputed question, the dialogue must continue.",
+      "sentence": "_____ vitatott is a reformtervezet, a szakmai párbeszédet higgadtan kell folytatni.",
+      "hint": "however much, concessive indefinite adverb",
+      "answer": "Bármennyire",
+      "english": "However disputed the reform draft may be, professional dialogue must continue calmly.",
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "concessive-indefinites"
       ]
     },
     {
       "id": "b2-36-03-practice-4",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "diplomata",
-        "mindvégig",
-        "következetesen",
-        "kitartott",
+        "Még",
+        "ha",
+        "vitatott",
+        "is",
         "az",
-        "országa",
-        "hivatalos",
-        "álláspontja",
-        "mellett."
+        "álláspont,",
+        "érdemes",
+        "meghallgatni",
+        "a",
+        "tárgyilagos",
+        "cáfolatot."
       ],
       "solution": [
-        "A",
-        "diplomata",
-        "mindvégig",
-        "következetesen",
-        "kitartott",
+        "Még",
+        "ha",
+        "vitatott",
+        "is",
         "az",
-        "országa",
-        "hivatalos",
-        "álláspontja",
-        "mellett."
+        "álláspont,",
+        "érdemes",
+        "meghallgatni",
+        "a",
+        "tárgyilagos",
+        "cáfolatot."
       ],
-      "english": "The diplomat consistently adhered to his country's official standpoint throughout.",
+      "english": "Even if the standpoint is disputed, it is worth listening to the objective rebuttal.",
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "even-if-ha-is"
+      ]
+    },
+    {
+      "id": "b2-36-03-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Egy vitatott kérdésben célszerű lenne árnyalt álláspontot képviselni és udvarias tompítással élni.",
+      "options": [
+        "In a heated dispute, speakers should reject counter-arguments without offering reasons.",
+        "On a disputed issue, it is advisable to take a nuanced stance and use polite hedging.",
+        "During formal negotiations, hedging weakens an institution's standpoint and rebuttal."
+      ],
+      "correct": 1,
+      "teaches": [
+        "diplomatic-softening"
       ]
     },
     {
@@ -209,25 +227,22 @@
       "prompt": [
         {
           "speaker": "Vitavezető",
-          "text": "Mi a véleménye a javaslatról?"
+          "text": "Hogyan őrizhető meg a nyugodt hangnem egy ennyire megosztó ügyben?"
         },
         {
           "speaker": "Szakértő",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "A célokkal egyetértünk, de indokolt volna a tervet még egyszer átgondolni.",
-        "A célokban egyetértünk, de indokolt volna a tervet még egyszer átgondolni.",
-        "A célokkal egyetértünk, de indokolt volna a tervet még egyszer átgondoltuk."
+        "Bármilyen vitatott is a téma, árnyalt állásponttal elkerülhető a személyeskedés.",
+        "Bármilyen vitatott volt a téma, árnyalt állásponttal elkerülhető a személyeskedés.",
+        "Valamilyen vitatott is a téma, árnyalt állásponttal elkerülhető a személyeskedés."
       ],
       "correct": 0,
       "teaches": [
-        "verb-government-val-vel"
-      ],
-      "distractor_skills": {
-        "1": "verb-government-ban-ben"
-      }
+        "concessive-indefinites"
+      ]
     },
     {
       "id": "b2-36-03-dialogue-2",
@@ -237,26 +252,22 @@
       "prompt": [
         {
           "speaker": "Résztvevő",
-          "text": "Miről szól ez a vita?"
+          "text": "Miért nem utasította el nyersebben az ellenfél érvelését?"
         },
         {
           "speaker": "Előadó",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "Ez a vita vitatott kérdésekről szól, és nyugodt cáfolatra van szükség.",
-        "Ez a vita vitatott kérdésekre szól, és nyugodt cáfolatra van szükség.",
-        "Ez a vita vitatott kérdésekben szól, és nyugodt cáfolatra van szükség."
+        "A tompítás gyengíti az érveket, pedig a nyers cáfolat meggyőzi a bizonytalanokat.",
+        "Az udvarias tompítás célravezetőbb, elvégre a higgadt cáfolat erősebben meggyőz.",
+        "Az udvarias tompítás felesleges, ugyanis a hangos vita gyorsabban lezárja az ügyet."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "verb-government-rol-rel"
-      ],
-      "distractor_skills": {
-        "1": "verb-government-ra-re",
-        "2": "verb-government-ban-ben"
-      }
+        "discourse-particles"
+      ]
     },
     {
       "id": "b2-36-03-writing-1",
@@ -265,12 +276,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a softened sentence with 'indokolt volna' about a plan.",
-          "answer": "Indokolt volna még egyszer ellenőrizni a tervet."
+          "prompt": "Write a diplomatically softened objection using 'indokolt volna' and 'álláspont'.",
+          "answer": "Indokolt volna a döntés előtt a másik fél árnyalt álláspontját is figyelembe venni."
         }
       ],
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "diplomatic-softening"
       ]
     },
     {
@@ -280,12 +291,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence with 'mindazonáltal' that grants a point and then objects.",
-          "answer": "Az érvnek van alapja; mindazonáltal a számok mást mutatnak."
+          "prompt": "Write a concessive conditional sentence using 'még ha ... is' with 'cáfolat' and 'tompítás'.",
+          "answer": "Még ha határozott is a szakmai cáfolat, a megfogalmazásban érdemes udvarias tompítással élni."
         }
       ],
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "even-if-ha-is"
       ]
     },
     {
@@ -306,13 +317,13 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "check",
-      "question": "Which noun denotes an individual's or institution's coherent intellectual stance on an issue?",
+      "question": "Which noun denotes a speaker's or institution's reasoned standpoint on an issue?",
       "options": [
-        "álláspont",
-        "cáfolat",
-        "kifejezőerő"
+        "tompítás",
+        "vitatott",
+        "álláspont"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "b2-mastery-voice-vocab"
       ]

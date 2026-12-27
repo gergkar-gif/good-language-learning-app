@@ -95,15 +95,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Choose the correct form: 'A kezelés hatása a ____ függően változik.'",
+      "question": "Which sentence places a pre-nominal participial modifier correctly before 'változó'?",
       "options": [
-        "betegtől",
-        "betegről",
-        "beteghez"
+        "A változó erősen ingadozó a hőmérséklettel arányos összefüggést mutatott.",
+        "Az erősen ingadozó változó a hőmérséklettel arányos összefüggést mutatott.",
+        "Az erősen ingadozott változó a hőmérséklettel arányos összefüggést mutatott."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "tol-tol"
+        "participial-clauses"
       ]
     },
     {
@@ -163,14 +163,14 @@
     {
       "id": "b2-07-02-practice-3",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "Van ____ a két adat között.",
-      "hint": "correlation",
-      "answer": "összefüggés",
-      "english": "There is a connection between the two sets of data.",
+      "sentence": "A tudományos _____ megköveteli, hogy az arányos összefüggést érzelmektől mentesen értékeljük.",
+      "hint": "abstract quality noun formed from tárgyilagos in nominative singular",
+      "answer": "tárgyilagosság",
+      "english": "Scientific objectivity requires that we evaluate the proportional correlation free of emotion.",
       "teaches": [
-        "b2-scientific-discovery-hypothesis-vocab"
+        "sag-seg-nouns"
       ]
     },
     {
@@ -190,28 +190,39 @@
       ]
     },
     {
+      "id": "b2-07-02-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Csak tárgyilagos elemzéssel mutatható ki az ingadozó változók közötti arányos összefüggés.",
+      "english": "Only through objective analysis can the proportional correlation between the fluctuating variables be demonstrated.",
+      "teaches": [
+        "b2-focus-inversion"
+      ]
+    },
+    {
       "id": "b2-07-02-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Kutató",
-          "text": "Miért változik ennyire az eredmény?"
+          "speaker": "Anna",
+          "text": "Zavarja az elemzést, hogy a külső hőmérséklet ennyire ingadozik?"
         },
         {
-          "speaker": "Asszisztens",
-          "text": "____"
+          "speaker": "Gábor",
+          "text": "_____"
         }
       ],
       "options": [
-        "Az adatoktól függően változik.",
-        "Az adatokról függően változik.",
-        "Az adatok függően változik."
+        "Nem, bármennyire ingadozik is ez a változó, az arányos összefüggés tárgyilagosan kimutatható.",
+        "Nem, bármennyire ingadozna ez a változó, mert az összefüggés már nem tekinthető arányosnak.",
+        "Igen, akármilyen változó ingadozik, úgyhogy a tárgyilagos mérésnek nincs többé értelme."
       ],
       "correct": 0,
       "teaches": [
-        "tol-tol"
+        "concessive-indefinites"
       ]
     },
     {
@@ -261,12 +272,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write: The result varies depending on the data.",
-          "answer": "Az eredmény az adatoktól függően változik."
+          "prompt": "Write a contrastive-topic sentence ('... ugyan ..., ... viszont ...') contrasting a fluctuating variable ('változó', 'ingadozik') with a stable proportional correlation ('arányos összefüggés').",
+          "answer": "Az egyes változók ugyan erősen ingadoznak, az arányos összefüggés viszont tárgyilagosan igazolható."
         }
       ],
       "teaches": [
-        "tol-tol"
+        "b2-contrastive-topic"
       ]
     },
     {

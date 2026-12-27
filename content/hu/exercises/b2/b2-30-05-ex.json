@@ -119,14 +119,14 @@
     {
       "id": "b2-30-05-practice-1",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "A tervet társadalmi ____ kell bocsátani, mielőtt a parlament dönt.",
-      "hint": "consultation",
-      "answer": "egyeztetésre",
-      "english": "The plan must be put to public consultation before parliament decides.",
+      "sentence": "A beruházás megkezdése előtt _____ lenne nyilvános közmeghallgatást összehívni.",
+      "hint": "advisable or practical, predicative adjective before lenne",
+      "answer": "célszerű",
+      "english": "Before starting the investment, it would be advisable to convene a public hearing.",
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
+        "diplomatic-softening"
       ]
     },
     {
@@ -175,29 +175,29 @@
     {
       "id": "b2-30-05-practice-4",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
         "független",
-        "hatásvizsgálat",
-        "súlyos",
-        "környezeti",
-        "kockázatokra",
-        "figyelmeztetett."
+        "társadalmi",
+        "bocsátották",
+        "A",
+        "hatásvizsgálatot",
+        "egyeztetésre",
+        "pénteken."
       ],
       "solution": [
         "A",
         "független",
-        "hatásvizsgálat",
-        "súlyos",
-        "környezeti",
-        "kockázatokra",
-        "figyelmeztetett."
+        "hatásvizsgálatot",
+        "társadalmi",
+        "egyeztetésre",
+        "bocsátották",
+        "pénteken."
       ],
-      "english": "The independent impact assessment warned of severe environmental risks.",
+      "english": "The independent impact assessment was released for public consultation on Friday.",
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
+        "agentless-constructions"
       ]
     },
     {
@@ -291,31 +291,35 @@
     {
       "id": "b2-30-05-check-1",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "sentence": "A civil mozgalom határozottan ragaszkodott ahhoz, hogy a beruházás előtt tartsanak nyilvános ____.",
-      "hint": "public hearing",
-      "answer": "közmeghallgatást",
-      "english": "The civic movement firmly insisted that a public hearing be held prior to the investment.",
+      "sentence": "Egyre több helyi egyesület _____ a városi fejlesztések társadalmi egyeztetésébe.",
+      "hint": "joins in or gets involved, figurative preverb verb present 3sg",
+      "answer": "bekapcsolódik",
+      "english": "More and more local associations are getting involved in the public consultation on urban developments.",
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
+        "b2-figurative-preverbs"
       ]
     },
     {
       "id": "b2-30-05-check-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "Which term denotes an assessment analyzing the future consequences of a proposed policy or project?",
+      "question": "Which sentence uses 'még ha ... is' to express perseverance in civic advocacy?",
       "options": [
-        "hatásvizsgálat",
-        "beadvány",
-        "jogorvoslat"
+        "Az érdekérvényesítés folytatódik, még ha a hivatal lassítja is az egyeztetést.",
+        "Az állampolgári részvétel megerősödött, miután közzétették a hatásvizsgálatot.",
+        "A közmeghallgatás résztvevői felszólaltak, miközben a jegyző válaszokat írt."
       ],
       "correct": 0,
       "teaches": [
-        "b2-civic-participation-advocacy-public-vocab"
-      ]
+        "even-if-ha-is"
+      ],
+      "distractor_skills": {
+        "1": "miutan-mielott",
+        "2": "mig-egyidejuseg"
+      }
     },
     {
       "id": "b2-30-05-reading-1",
@@ -355,6 +359,22 @@
         "Hogy az ügyvédre nincs szükség, mert a gróf maga dönt."
       ],
       "correct": 0
+    },
+    {
+      "id": "b2-30-05-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A helyi közösség nem hátrál meg, még ha elhúzódik is a társadalmi egyeztetés.",
+      "options": [
+        "The civic association accepted the compromise after the impact study came out.",
+        "The municipal council withdrew the plan as soon as the public hearing concluded.",
+        "The local community will not back down, even if the public consultation drags on."
+      ],
+      "correct": 2,
+      "teaches": [
+        "even-if-ha-is"
+      ]
     }
   ]
 }

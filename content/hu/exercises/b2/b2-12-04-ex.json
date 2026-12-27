@@ -97,12 +97,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A bizottság ____ elfogadandó javaslatot holnap küldjük el.",
-      "hint": "by the committee",
-      "answer": "által",
-      "english": "Tomorrow we are sending off the proposal to be accepted by the committee.",
+      "sentence": "A biztonsági kockázat elhárítása előtt a főmérnök a szerelőkkel _____ a rejtett hibaforrást.",
+      "hint": "3sg definite past causative of kijavít",
+      "answer": "kijavíttatta",
+      "english": "Before averting the safety risk, the chief engineer had the mechanics repair the hidden fault.",
       "teaches": [
-        "future-participle-ando"
+        "causative-verbal-derivations"
       ]
     },
     {
@@ -138,12 +138,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Az új gép ____ elvégzendő munka csak tíz percig tart.",
-      "hint": "with the help of",
-      "answer": "segítségével",
-      "english": "The work to be carried out with the help of the new machine takes only ten minutes.",
+      "sentence": "Az átadás előtt a csapat _____ győződött meg, hogy minden komoly hibaforrást kiküszöböltek.",
+      "hint": "cataphoric demonstrative governed by meggyőződik before hogy",
+      "answer": "arról",
+      "english": "Before handover, the team made sure that every serious source of error had been eliminated.",
       "teaches": [
-        "future-participle-ando"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -190,6 +190,17 @@
       ]
     },
     {
+      "id": "b2-12-04-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Bármilyen váratlan hibaforrás merül is fel, a csapat gyorsan elhárítja a kockázatot.",
+      "english": "Whatever unexpected source of error arises, the team quickly averts the risk.",
+      "teaches": [
+        "concessive-indefinites"
+      ]
+    },
+    {
       "id": "b2-12-04-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
@@ -224,22 +235,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Igazgató",
-          "text": "Hogyan lehet kisebb a kockázat a bányában?"
+          "speaker": "Üzemvezető",
+          "text": "Sikerült már áthidalni a próbaüzem alatt jelentkező műszaki nehézséget?"
         },
         {
-          "speaker": "Berend Iván",
-          "text": "____"
+          "speaker": "Mérnök",
+          "text": "_____"
         }
       ],
       "options": [
-        "Az új gép révén és a betartandó előírások segítségével.",
-        "Az új gépet révén és a betartandó előírások segítségével.",
-        "Az új gép révén és a betartani előírások segítségével."
+        "Igen, az időben felismert hibaforrás kiküszöbölésével minden kockázatot elhárítottunk.",
+        "Igen, a hibaforrás időben felismert kiküszöbölésével minden kockázatot elhárítottunk.",
+        "Igen, az időben felismerő hibaforrás kiküszöbölésével minden kockázatot elhárítottunk."
       ],
       "correct": 0,
       "teaches": [
-        "future-participle-ando"
+        "participial-clauses"
       ]
     },
     {
@@ -268,12 +279,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "State that the obstacles were cleared away ('elhárították') in the interest of protecting the workers ('a munkások védelme érdekében').",
-          "answer": "A munkások védelme érdekében minden műszaki akadályt haladéktalanul elhárítottak."
+          "prompt": "Write a concessive sentence ('Bármilyen ... is ...') about bridging ('áthidal') or averting ('elhárít') a technical fault ('hibaforrás') and risk ('kockázat').",
+          "answer": "Bármilyen váratlan hibaforrás bukkan is fel, a mérnökök áthidalják a nehézséget és elhárítják a kockázatot."
         }
       ],
       "teaches": [
-        "future-participle-ando"
+        "concessive-indefinites"
       ]
     },
     {

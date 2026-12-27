@@ -78,12 +78,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "Mindent figyelembe ____ a kiállítás nagyon jó volt.",
-      "hint": "vesz",
-      "answer": "véve",
-      "english": "Taking everything into account, the exhibition was very good.",
+      "sentence": "A kiállítás különleges _____ és látványossága minden látogatót magával ragadott.",
+      "hint": "pictorial quality",
+      "answer": "festőisége",
+      "english": "The exhibition's special pictorial quality and spectacle captivated every visitor.",
       "teaches": [
-        "participle-actions"
+        "sag-seg-nouns"
       ]
     },
     {
@@ -122,22 +122,22 @@
       "stage": "in-context",
       "prompt": [
         {
-          "speaker": "Kurátor",
-          "text": "Hogyan fogadták az emberek az új képet?"
+          "speaker": "Restaurátor",
+          "text": "Mit csináltál egész délután a nagy tájkép előtt?"
         },
         {
-          "speaker": "Múzeumigazgató",
-          "text": "____"
+          "speaker": "Festő",
+          "text": "_____"
         }
       ],
       "options": [
-        "Látván a színek szépségét, elragadtatva álltak a vászon előtt.",
-        "Látni a színek szépségét, elragadtatva álltak a vászon előtt.",
-        "Látván a színek szépségét, elragadtatni álltak a vászon előtt."
+        "Apránként javítgattam a fények tükröződését a vászon szélén.",
+        "Apránként javítgatni a fények tükröződését a vászon szélén.",
+        "Apránként javítgatva a fények tükröződésének a vászon szélén."
       ],
       "correct": 0,
       "teaches": [
-        "participle-actions"
+        "b2-frequentative-verbs"
       ]
     },
     {
@@ -196,28 +196,28 @@
       "category": "grammar",
       "stage": "produce",
       "tiles": [
-        "Tudván,",
-        "hogy",
-        "a",
-        "fény",
-        "gyorsan",
-        "változik,",
-        "gyorsan",
-        "dolgozott."
+        "mester",
+        "megálmodott",
+        "időtlen",
+        "sugároz.",
+        "A",
+        "által",
+        "vászon",
+        "nyugalmat"
       ],
       "solution": [
-        "Tudván,",
-        "hogy",
-        "a",
-        "fény",
-        "gyorsan",
-        "változik,",
-        "gyorsan",
-        "dolgozott."
+        "A",
+        "mester",
+        "által",
+        "megálmodott",
+        "vászon",
+        "időtlen",
+        "nyugalmat",
+        "sugároz."
       ],
-      "english": "Knowing that the light changes quickly, he worked fast.",
+      "english": "The canvas envisioned by the master radiates timeless serenity.",
       "teaches": [
-        "participle-actions"
+        "participial-clauses"
       ]
     },
     {
@@ -227,12 +227,23 @@
       "stage": "produce",
       "template": [
         {
-          "prompt": "Write a two-sentence art critique of an imaginary picture, using at least one -va/-ve manner participle, one stative 'van + -va/-ve' construction, and one aesthetic noun from Unit 6.",
-          "answer": "A kép közepén álló alak belülről meg van világítva, a távoli fák körvonalai pedig lassan elmosódnak. A sötét és a világos színt egymással szembeállítva a művész nagy kifejezőerőt ér el."
+          "prompt": "Write a concluding critical statement using 'Bárhogyan változzék is a művészeti divat...' about the enduring expressive power of great canvases.",
+          "answer": "Bárhogyan változzék is a művészeti divat, a nagy vásznak kifejezőereje megmarad."
         }
       ],
       "teaches": [
-        "participle-actions"
+        "concessive-indefinites"
+      ]
+    },
+    {
+      "id": "b2-06-consolidation-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A korabeli kritika értetlenül állt, az utókor viszont remekműnek látja a festményt.",
+      "english": "Contemporary critics stood baffled, whereas posterity sees the painting as a masterpiece.",
+      "teaches": [
+        "b2-contrastive-topic"
       ]
     }
   ]

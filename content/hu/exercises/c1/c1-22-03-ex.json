@@ -4,17 +4,17 @@
     {
       "id": "c1-22-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mi az 'algoritmikus torzítás'?",
+      "question": "Which independent spoken warning correctly tells a friend 'Don't you rush into the decision!'?",
       "options": [
-        "A gép előítéletet vesz át.",
-        "A számítógép lassú működése.",
-        "A gép nem kapcsol be."
+        "Nehogy elkapkodd a döntést!",
+        "Nehogy kapkodd el a döntést!",
+        "Nehogy elkapkodod a döntést!"
       ],
       "correct": 0,
       "teaches": [
-        "c1-computational-linguistics-vocab"
+        "optative-subjunctive"
       ]
     },
     {
@@ -22,15 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A digitális nyelvtechnológia fejlődése _____ forradalmasítja a fordítói szakmát.",
-      "hint": "undoubtedly",
-      "english": "The development of digital language technology undoubtedly revolutionizes the translation profession.",
+      "sentence": "Induljunk tíz perccel korábban, csak nehogy _____ az utolsó csatlakozásról!",
+      "hint": "lemarad, 1pl subjunctive, preverb stays attached",
+      "answer": "lemaradjunk",
+      "english": "Let's leave ten minutes earlier, just so we don't miss the last connection!",
       "teaches": [
-        "epistemic-hedging"
-      ],
-      "answers": [
-        "kétségtelenül",
-        "vitathatatlanul"
+        "optative-subjunctive"
       ]
     },
     {
@@ -40,24 +37,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "technológiai szingularitás",
-          "az a pont, amikor a gépi intelligencia meghaladja az emberi képességeket"
+          "elszalaszt",
+          "to miss an opportunity"
         ],
         [
-          "algoritmikus torzítás",
-          "a tanítóadatokból átvett és felerősített előítéletek"
+          "elkapkod",
+          "to rush into, to botch by hurrying"
         ],
         [
-          "nyelvi kreativitás",
-          "egyedi, váratlan gondolatok és metaforák teremtése"
+          "pórul jár",
+          "to come off badly, to get burned"
         ],
         [
-          "stilisztikai utánzás",
-          "meglévő írói hangok mechanikus lemásolása"
+          "megbán",
+          "to regret"
+        ],
+        [
+          "lemarad",
+          "to miss out on, to fall behind"
         ]
       ],
       "teaches": [
-        "c1-computational-linguistics-vocab"
+        "c1-wishes-hypotheticals-vocab"
       ]
     },
     {
@@ -65,15 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A szintetikus szövegek tömeges terjedése _____ átalakítja az irodalmi művek befogadását.",
-      "hint": "probably",
-      "english": "The mass spread of synthetic texts plausibly transforms the reception of literary works.",
+      "sentence": "Olvasd át az apró betűs részt is, aztán nehogy pórul _____ a végén!",
+      "hint": "jár, 2sg subjunctive",
+      "answer": "járj",
+      "english": "Read through the fine print too — mind you don't get burned in the end!",
       "teaches": [
-        "epistemic-hedging"
-      ],
-      "answers": [
-        "vélhetően",
-        "feltehetőleg"
+        "optative-subjunctive"
       ]
     },
     {
@@ -82,84 +80,101 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "kód",
-        "vitathatatlanul",
-        "átalakítja",
-        "az",
-        "emberi",
-        "kultúra",
-        "világát."
+        "Csak",
+        "nehogy",
+        "elszalasszuk",
+        "ezt",
+        "a",
+        "ritka",
+        "lehetőséget!"
       ],
       "solution": [
-        "A",
-        "kód",
-        "vitathatatlanul",
-        "átalakítja",
-        "az",
-        "emberi",
-        "kultúra",
-        "világát."
+        "Csak",
+        "nehogy",
+        "elszalasszuk",
+        "ezt",
+        "a",
+        "ritka",
+        "lehetőséget!"
       ],
-      "english": "Code inarguably transforms the world of human culture.",
+      "english": "Let's just hope we don't miss this rare opportunity!",
       "teaches": [
-        "epistemic-hedging"
+        "optative-subjunctive"
       ]
     },
     {
-      "id": "c1-22-03-dialogue-6",
+      "id": "c1-22-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Gondold át még egyszer az ajánlatot, csak nehogy később megbánd!",
+      "options": [
+        "Accept the offer immediately so nobody else takes the position first.",
+        "Think the offer through once more, just so you don't regret it later.",
+        "You must have regretted turning down last week's job offer already."
+      ],
+      "correct": 1,
+      "teaches": [
+        "optative-subjunctive"
+      ]
+    },
+    {
+      "id": "c1-22-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Irodalomtörténész",
-          "text": "Képes lehet-e egy algoritmus igazi verset írni?"
+          "speaker": "Anna",
+          "text": "Még ma este aláírom a bérleti szerződést, bár még nem láttam a lakást."
         },
         {
-          "speaker": "Informatikus",
-          "text": "A rímeket vitathatatlanul jól utánozza, ám a valódi emberi fájdalom kifejezése _____ nem sikerül neki."
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "feltehetőleg",
-        "feltehető",
-        "feltehetőség"
+        "Várj vele holnapig! Hadd kapkodd el, mert könnyen pórul járhatsz!",
+        "Várj vele holnapig! Bárcsak elkapkodd, mert könnyen pórul járhatsz!",
+        "Várj vele holnapig! Nehogy elkapkodd, mert könnyen pórul járhatsz!"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "epistemic-hedging"
-      ]
+        "optative-subjunctive"
+      ],
+      "distractor_skills": {
+        "1": "barcsak-wish"
+      }
     },
     {
-      "id": "c1-22-03-production-7",
+      "id": "c1-22-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a computer and poetry with an adverb such as 'feltehetőleg' or 'vitathatatlanul'.",
-          "answer": "A gép vitathatatlanul jól utánozza a verseket, de a költői mélység feltehetőleg emberi marad."
+          "prompt": "Warn a friend using 'Csak nehogy...' not to miss ('elszalaszt') the deadline.",
+          "answer": "Csak nehogy elszalaszd a jelentkezési határidőt!"
         }
       ],
       "teaches": [
-        "epistemic-hedging"
+        "optative-subjunctive"
       ]
     },
     {
-      "id": "c1-22-03-check-8",
+      "id": "c1-22-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat fejez ki teljes bizonyosságot?",
+      "question": "Why is *Nehogy megbánjátok!* grammatical while *Nehogy bánjátok meg!* is not?",
       "options": [
-        "A gép kétségtelenül jól fordít.",
-        "A gép talán jól fordít.",
-        "A gép valószínűleg jól fordít."
+        "Because nehogy keeps the verbal prefix before the subjunctive verb.",
+        "Because megbán can only be conjugated in the indicative mood.",
+        "Because plural imperatives in Hungarian never separate prefixes."
       ],
       "correct": 0,
       "teaches": [
-        "epistemic-hedging"
+        "optative-subjunctive"
       ]
     }
   ]

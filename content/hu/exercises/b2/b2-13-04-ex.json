@@ -112,33 +112,33 @@
     {
       "id": "b2-13-04-practice-1",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Aligha",
-        "hinné",
-        "bárki,",
-        "hogy",
-        "ez",
+        "Nyilvánosan",
+        "erényt",
+        "hirdet,",
+        "bezzeg",
         "a",
-        "bohózat",
-        "valóság",
-        "."
+        "szatíra",
+        "leleplezi",
+        "képmutató",
+        "álszentségét."
       ],
       "solution": [
-        "Aligha",
-        "hinné",
-        "bárki,",
-        "hogy",
-        "ez",
+        "Nyilvánosan",
+        "erényt",
+        "hirdet,",
+        "bezzeg",
         "a",
-        "bohózat",
-        "valóság",
-        "."
+        "szatíra",
+        "leleplezi",
+        "képmutató",
+        "álszentségét."
       ],
-      "english": "Hardly would anyone believe that this farce is reality.",
+      "english": "In public he preaches virtue, whereas satire unmasks his hypocritical sanctimony.",
       "teaches": [
-        "b2-irony-satire-vocab"
+        "discourse-particles"
       ]
     },
     {
@@ -196,6 +196,17 @@
       ]
     },
     {
+      "id": "b2-13-04-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A szatíra éles gúnnyal bírál, hiszen a képmutató álszentséget leplezi le.",
+      "english": "Satire criticizes with sharp mockery, since it unmasks hypocritical sanctimony.",
+      "teaches": [
+        "discourse-particles"
+      ]
+    },
+    {
       "id": "b2-13-04-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
@@ -227,22 +238,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Szerkesztő",
-          "text": "Nem lesz ez túl éles a bírálatban?"
+          "speaker": "Károly",
+          "text": "Nem volt túlságosan éles és kíméletlen ennek az új színdarabnak a gúnya?"
         },
         {
-          "speaker": "Cikkíró",
-          "text": "____"
+          "speaker": "Eszter",
+          "text": "_____"
         }
       ],
       "options": [
-        "Nem gúny lesz, hanem finom irónia.",
-        "Nem gúny lesz, hanem finom iróniát.",
-        "Nem gúnyt lesz, hanem finom irónia."
+        "Dehogynem, hiszen a szelíd dicséret sokszor jóval képmutatóbb a nyílt álszentségnél.",
+        "Aligha, hiszen a társadalmi szatíra ugyebár éppen a képmutató álszentséget bírálja.",
+        "Valóban, bezzeg a szerző egyetlen szóval sem bírált konkrét társadalmi jelenséget."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "how-the-accusative-t-works"
+        "discourse-particles"
       ]
     },
     {
@@ -267,12 +278,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write: Satire shows hypocrisy through subtle irony.",
-          "answer": "A szatíra finom iróniával mutatja meg az álszentséget."
+          "prompt": "Write a concessive sentence ('Bármilyen ... is ...') using 'éles', 'szatíra' (or 'bírálat'), and 'álszentség'.",
+          "answer": "Bármilyen éles bírálatot fogalmaz is meg a szatíra, célja a képmutató álszentség leleplezése."
         }
       ],
       "teaches": [
-        "b2-irony-satire-vocab"
+        "concessive-indefinites"
       ]
     },
     {

@@ -82,12 +82,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A kötet átütő ____ a titka a pontos megfigyelésben rejlett.",
-      "hint": "siker, its, dative",
-      "answer": "sikerének",
-      "english": "The secret of the volume's breakthrough success lay in accurate observation.",
+      "sentence": "A pontos mondatfűzés egyik fő erénye a gondolati _____.",
+      "hint": "clarity",
+      "answer": "világosság",
+      "english": "One chief virtue of precise syntax is conceptual clarity.",
       "teaches": [
-        "nominalization"
+        "sag-seg-nouns"
       ]
     },
     {
@@ -182,16 +182,20 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "practice",
-      "question": "Which double possessive chain means 'the difficulty of rephrasing the text'?",
+      "question": "Which sentence uses an abstract quality noun in '-ság/-ség' rather than an action noun in '-ás/-és'?",
       "options": [
-        "a szöveg átfogalmazásának a nehézsége",
-        "a szöveg átfogalmazása a nehézsége",
-        "a szöveget átfogalmazásának a nehézsége"
+        "A kifejezés tömörsége erősítette az érvelés hatását.",
+        "A szöveg átfogalmazása javította a fejezet ritmusát.",
+        "A hibák szétválasztása megkönnyítette a javítást."
       ],
       "correct": 0,
       "teaches": [
-        "nominalization"
-      ]
+        "sag-seg-nouns"
+      ],
+      "distractor_skills": {
+        "1": "nominalization",
+        "2": "nominalization"
+      }
     },
     {
       "id": "b2-03-02-dialogue-1",
@@ -225,22 +229,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Olvasó",
-          "text": "Miért olyan jó ez a könyv?"
+          "speaker": "Tanár",
+          "text": "Mikor tűnt fel neked a két jelentésárnyalat közti különbség?"
         },
         {
-          "speaker": "Kritikus",
+          "speaker": "Hallgató",
           "text": "_____"
         }
       ],
       "options": [
-        "Mert a mondatok utánzásának a titka a pontos munka.",
-        "Mert a mondatok utánzásnak a titka a pontos munka.",
-        "Mert a mondatokat utánzásának a titka a pontos munka."
+        "Csak a második átfogalmazás után észrevettem a különbséget.",
+        "Csak a második átfogalmazás után vettem észre a különbséget.",
+        "A második átfogalmazás után csak észrevettem a különbséget."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "nominalization"
+        "b2-focus-inversion"
       ]
     },
     {
@@ -265,12 +269,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a double possessive chain: The secret of the book's success lay in accurate observation.",
-          "answer": "A könyv sikerének a titka a pontos megfigyelésben rejlett."
+          "prompt": "Write an essayistic sentence stating that excessive imitation destroys a writer's originality ('eredetiség').",
+          "answer": "A túlzott utánzás lerombolja az író nyelvi eredetiségét."
         }
       ],
       "teaches": [
-        "nominalization"
+        "sag-seg-nouns"
       ]
     },
     {
@@ -300,6 +304,17 @@
       "english": "Before the writing of the book, Karinthy read a lot.",
       "teaches": [
         "nominalization"
+      ]
+    },
+    {
+      "id": "b2-03-02-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A gondos mondatfűzés világosságot és arányosságot ad a tudományos értekezésnek.",
+      "english": "Careful sentence construction gives clarity and proportion to the scholarly treatise.",
+      "teaches": [
+        "sag-seg-nouns"
       ]
     }
   ]

@@ -81,12 +81,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Jó művész ____, azonnal meglátta a hibát a képen.",
-      "hint": "lenni (being)",
-      "answer": "lévén",
-      "english": "Being a good artist, he saw the mistake in the picture immediately.",
+      "sentence": "A magányos műteremben _____ látomás egész életében kísérte Csontváryt.",
+      "hint": "born",
+      "answer": "megszületett",
+      "english": "The vision born in the solitary studio accompanied Csontváry throughout his life.",
       "teaches": [
-        "participle-actions"
+        "participial-clauses"
       ]
     },
     {
@@ -137,12 +137,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Nem ____ megzavarni a mestert, lábujjhegyen mentünk be a műterembe.",
-      "hint": "akar",
-      "answer": "akarván",
-      "english": "Not wishing to disturb the master, we went into the studio on tiptoe.",
+      "sentence": "A festő türelmesen _____ a vázlatfüzetébe a libanoni cédrus ágait.",
+      "hint": "kept sketching",
+      "answer": "rajzolgatta",
+      "english": "The painter patiently kept sketching the branches of the Lebanese cedar in his sketchbook.",
       "teaches": [
-        "participle-actions"
+        "b2-frequentative-verbs"
       ]
     },
     {
@@ -220,21 +220,21 @@
       "prompt": [
         {
           "speaker": "Kritikus",
-          "text": "Miért látta ilyen gyorsan, hogy ez nem az eredeti kép?"
+          "text": "Sokan furcsállották Csontváry szokatlan, monumentális látomásait."
         },
         {
-          "speaker": "Szakértő",
-          "text": "____"
+          "speaker": "Művészettörténész",
+          "text": "_____"
         }
       ],
       "options": [
-        "Jó művész lévén azonnal láttam, hogy ez nem az eredeti kép.",
-        "Jó művész lenni azonnal láttam, hogy ez nem az eredeti kép.",
-        "Jó művész lévén azonnal látva, hogy ez nem az eredeti kép."
+        "Bárki kételkedjék is bennük, minden ecsetvonása őszinte ihletből fakad.",
+        "Bárki kételkedni is bennük, minden ecsetvonása őszinte ihletből fakad.",
+        "Bárki kételkedett volna bennük, minden ecsetvonása őszinte ihletből fakad."
       ],
       "correct": 0,
       "teaches": [
-        "participle-actions"
+        "concessive-indefinites"
       ]
     },
     {
@@ -263,12 +263,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence starting with 'Látván a...' describing how a visitor reacted to the picture in the studio.",
-          "answer": "Látván a műteremben a nagy képet, a vendég szinte egy szót sem szólt."
+          "prompt": "Write a sentence saying that solitude ('magányosság') and inner immersion ('elmélyültség') shaped the studio's atmosphere.",
+          "answer": "A magányosság és a belső elmélyültség határozta meg a műterem hangulatát."
         }
       ],
       "teaches": [
-        "participle-actions"
+        "sag-seg-nouns"
       ]
     },
     {
@@ -298,6 +298,22 @@
       "correct": 0,
       "teaches": [
         "b2-aesthetics-vision-creative-obsession-vocab"
+      ]
+    },
+    {
+      "id": "b2-06-03-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Legyen bármilyen merész is a látomás, minden ecsetvonás tudatos rendet követ.",
+      "options": [
+        "Whenever inspiration struck at dawn, the painter locked his quiet studio.",
+        "However bold the vision may be, every brushstroke follows a conscious order.",
+        "Although contemporary critics mocked him, his late canvases won lasting fame."
+      ],
+      "correct": 1,
+      "teaches": [
+        "concessive-indefinites"
       ]
     }
   ]

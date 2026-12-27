@@ -4,30 +4,34 @@
     {
       "id": "c1-22-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'digitális nyelvkihalás'?",
+      "question": "Which question uses the deliberative subjunctive to ask 'Should I bring this up now, or wait?'?",
       "options": [
-        "A nyelv eltűnik a digitális eszközökből.",
-        "Az internet egy napig nem működik.",
-        "A betűk eltűnnek a billentyűzetről."
+        "Szóba hoznám ezt most, vagy várnék holnapig?",
+        "Szóba hozzam ezt most, vagy várjak holnapig?",
+        "Szóba hoztam ezt most, vagy vártam holnapig?"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-computational-linguistics-vocab"
-      ]
+        "optative-subjunctive"
+      ],
+      "distractor_skills": {
+        "0": "nek-conditional",
+        "2": "definite-past"
+      }
     },
     {
       "id": "c1-22-04-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Ha nem fejlesztenénk magyar modelleket, nyelvünk a háttérbe _____.",
-      "hint": "szorul, 3sg",
-      "answer": "szorulna",
-      "english": "If we did not develop Hungarian models, our language would be pushed into the background.",
+      "sentence": "Bárcsak ne _____ volna el a tegnapi választ!",
+      "hint": "elsiet, 1sg past before volna, prefix moves after volna",
+      "answer": "siettem",
+      "english": "If only I hadn't rushed yesterday's answer!",
       "teaches": [
-        "hypothetical-ha-conditional"
+        "past-conditional-volna"
       ]
     },
     {
@@ -37,24 +41,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "digitális nyelvkihalás",
-          "egy nyelv kirekesztődése a gépi kommunikációs terekből"
+          "tétovázik",
+          "to hesitate, to waver"
         ],
         [
-          "angolszász hegemónia",
-          "az angol nyelv totális uralma az interneten és a mesterséges intelligenciában"
+          "elsiet",
+          "to rush prematurely"
         ],
         [
-          "korpuszszegénység",
-          "a minőségi digitális anyanyelvi szövegkészlet hiánya"
+          "helyrehoz",
+          "to put right, to make amends for"
         ],
         [
-          "nyelvtechnológiai szuverenitás",
-          "az önálló nemzeti szoftveres nyelvi infrastruktúra joga"
+          "szóba hoz",
+          "to bring up a topic"
+        ],
+        [
+          "rávilágít",
+          "to shed light on, to point out"
         ]
       ],
       "teaches": [
-        "c1-computational-linguistics-vocab"
+        "c1-wishes-hypotheticals-vocab"
       ]
     },
     {
@@ -62,12 +70,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Ha időben elkezdtük volna a munkát, a modell már tavaly kész _____.",
-      "hint": "lesz, 3sg",
-      "answer": "lett volna",
-      "english": "If we had started the work in time, the model would have been ready last year.",
+      "sentence": "Tanácstalanok vagyunk: hogyan _____ helyre ezt a kellemetlen mulasztást?",
+      "hint": "helyrehoz, 1pl definite subjunctive, prefix follows blank",
+      "answer": "hozzuk",
+      "english": "We are at a loss: how are we to put this awkward oversight right?",
       "teaches": [
-        "past-conditional-volna"
+        "optative-subjunctive"
       ]
     },
     {
@@ -76,85 +84,100 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Ha",
-        "nem",
-        "fejlesztenénk,",
-        "nyelvünk",
-        "láthatatlanná",
-        "válna",
+        "Bár",
+        "tudnám,",
+        "miért",
+        "tétovázik",
+        "még",
+        "mindig",
         "a",
-        "hálózaton."
+        "válasszal!"
       ],
       "solution": [
-        "Ha",
-        "nem",
-        "fejlesztenénk,",
-        "nyelvünk",
-        "láthatatlanná",
-        "válna",
+        "Bár",
+        "tudnám,",
+        "miért",
+        "tétovázik",
+        "még",
+        "mindig",
         "a",
-        "hálózaton."
+        "válasszal!"
       ],
-      "english": "If we did not develop, our language would become invisible on the network.",
+      "english": "If only I knew why he/she is still hesitating with the answer!",
       "teaches": [
-        "hypothetical-ha-conditional"
+        "barcsak-wish"
       ]
     },
     {
-      "id": "c1-22-04-dialogue-6",
+      "id": "c1-22-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Hadd világítsak rá egy részletre, mielőtt elsietnénk a döntést!",
+      "english": "Let me point out one detail before we rush the decision prematurely!",
+      "teaches": [
+        "optative-subjunctive"
+      ]
+    },
+    {
+      "id": "c1-22-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Nyelvpolitikai szakértő",
-          "text": "Miért kell magyar modell?"
+          "speaker": "Meg",
+          "text": "Szerinted beszéljek a főnökkel a csúszásról még ma délután?"
         },
         {
-          "speaker": "Számítógépes nyelvész",
-          "text": "Ha nem építenénk saját modellt, a gép nem _____ jól magyarul."
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "tudna",
-        "tudott",
-        "tudni"
+        "Igen, ne tétovázz tovább: jobb, ha te magad hozod szóba a dolgot!",
+        "Igen, ne tétovázz tovább: kár, hogy eddig nem hoztad szóba ezt!",
+        "Nem, inkább siessük el, mielőtt bárki más szóba hozná a csúszást!"
       ],
       "correct": 0,
       "teaches": [
-        "hypothetical-ha-conditional"
+        "c1-wishes-hypotheticals-vocab"
       ]
     },
     {
-      "id": "c1-22-04-production-7",
+      "id": "c1-22-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one counterfactual sentence with 'Ha nem … volna' about collecting Hungarian texts.",
-          "answer": "Ha nem gyűjtöttünk volna magyar szövegeket, a gépek ma nem értenék a nyelvünket."
+          "prompt": "Ask a deliberative question in the 1st person ('Mit tegyek...' or 'Kinek szóljak...') about putting a mistake right ('helyrehoz').",
+          "answer": "Mit tegyek most, hogy még ma helyrehozzam a hibát?"
         }
       ],
       "teaches": [
-        "mixed-conditionals"
+        "optative-subjunctive"
       ]
     },
     {
-      "id": "c1-22-04-check-8",
+      "id": "c1-22-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence expresses an exclamation of wish ('If only the rain would stop!') rather than concession ('Although...')?",
       "options": [
-        "Ha nem építenénk modellt, anyanyelvünk háttérbe szorulna.",
-        "Ha nem építenénk modellt, anyanyelvünk háttérbe szorul volna.",
-        "Ha nem építünk modellt, anyanyelvünk háttérbe szorulna."
+        "Bár esik az eső, mégis gyalog indulunk el!",
+        "Bár elállna végre ez a szakadó eső!",
+        "Bár elállt az eső, hideg maradt a levegő!"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "hypothetical-ha-conditional"
-      ]
+        "barcsak-wish"
+      ],
+      "distractor_skills": {
+        "0": "concessive-annak-ellenere",
+        "2": "concessive-annak-ellenere"
+      }
     }
   ]
 }

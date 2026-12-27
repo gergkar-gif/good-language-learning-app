@@ -101,12 +101,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A helyi közösségek kiemelt figyelmet fordítanak a sváb népszokások ____.",
-      "hint": "to the preservation of traditions",
-      "answer": "hagyományőrzésére",
-      "english": "Local communities pay highlighted attention to the preservation of Swabian folk customs.",
+      "sentence": "A vegyes lakosságú mezővárosokban évszázadokon _____ fennmaradt a békés együttélés.",
+      "hint": "across / throughout",
+      "answer": "keresztül",
+      "english": "In the mixed-population market towns, peaceful coexistence endured across centuries.",
       "teaches": [
-        "verb-government-ra-re"
+        "b2-spatial-postpositions"
       ]
     },
     {
@@ -125,29 +125,37 @@
     {
       "id": "b2-26-03-practice-2",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
+        "Iskolahálózat",
+        "működik,",
+        "amely",
+        "által",
+        "megvalósul",
+        "a",
         "kulturális",
         "autonómia",
-        "megerősíti",
+        "és",
         "a",
-        "kisebbségek",
-        "megmaradását."
+        "hagyományőrzés."
       ],
       "solution": [
-        "A",
+        "Iskolahálózat",
+        "működik,",
+        "amely",
+        "által",
+        "megvalósul",
+        "a",
         "kulturális",
         "autonómia",
-        "megerősíti",
+        "és",
         "a",
-        "kisebbségek",
-        "megmaradását."
+        "hagyományőrzés."
       ],
-      "english": "Cultural autonomy strengthens the preservation of minorities.",
+      "english": "A school network operates by means of which cultural autonomy and the preservation of traditions are realized.",
       "teaches": [
-        "b2-pluralism-heritage-minority-perspectives-vocab"
+        "b2-relative-postpositions"
       ]
     },
     {
@@ -192,6 +200,22 @@
       ]
     },
     {
+      "id": "b2-26-03-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A történelmi folyóvölgy mentén a kulturális autonómia segítette a nemzetiségeket a hagyományőrzés fenntartásában.",
+      "options": [
+        "Across the border region, central authorities merged minority schools into single programs.",
+        "Along the historic river valley, cultural autonomy helped nationalities keep folk traditions.",
+        "Outside the capital city, local self-governance ended funding for traditional folk ensembles."
+      ],
+      "correct": 1,
+      "teaches": [
+        "b2-spatial-postpositions"
+      ]
+    },
+    {
       "id": "b2-26-03-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
@@ -199,25 +223,22 @@
       "prompt": [
         {
           "speaker": "Polgármester",
-          "text": "Hogyan támogatja a város a helyi nemzetiségi közösségeket?"
+          "text": "Milyen témában kért szakvéleményt a helyi kisebbségi testület?"
         },
         {
           "speaker": "Kulturális alpolgármester",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "Biztosítjuk a kulturális autonómia feltételeit és támogatjuk az iskolák hagyományőrző munkáját.",
-        "Biztosítjuk a kulturális autonómiát feltételeit és támogatjuk az iskolák hagyományőrző munkáját.",
-        "Biztosítjuk a kulturális autonómia feltételeit és támogatnánk az iskolák hagyományőrző munkáját."
+        "A nemzetiségi önkormányzatiságra kapcsolatban kértek állásfoglalást az iskolák fenntartásáról.",
+        "A nemzetiségi önkormányzatisággal kapcsolatban kértek állásfoglalást az iskolák fenntartásáról.",
+        "A nemzetiségi önkormányzatiságtól kapcsolatban kértek állásfoglalást az iskolák fenntartásáról."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "how-the-accusative-t-works"
-      ],
-      "distractor_skills": {
-        "2": "nek-conditional"
-      }
+        "b2-relational-compounds"
+      ]
     },
     {
       "id": "b2-26-03-dialogue-2",
@@ -227,21 +248,21 @@
       "prompt": [
         {
           "speaker": "Egyetemi hallgató",
-          "text": "Milyen szerepet töltenek be a nemzetiségi önkormányzatok?"
+          "text": "Hogyan segítik a tájházak a helyi nemzetiségek hagyományőrzését?"
         },
         {
           "speaker": "Oktató",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "Közvetlen döntési jogkörrel rendelkeznek saját kulturális és oktatási intézményeik irányításában.",
-        "Közvetlen döntési jogkörre rendelkeznek saját kulturális és oktatási intézményeik irányításában.",
-        "Közvetlen döntési jogkörrel rendelkeznek saját kulturális és oktatási intézményeik irányítására."
+        "Olyan műhelyeket tartanak, amelyek keretében a fiatalok elsajátítják a népi mesterségeket.",
+        "Olyan műhelyeket tartanak, amelyeket keretében a fiatalok elsajátítják a népi mesterségeket.",
+        "Olyan műhelyeket tartanak, amelyekre keretében a fiatalok elsajátítják a népi mesterségeket."
       ],
       "correct": 0,
       "teaches": [
-        "verb-government-val-vel"
+        "b2-relative-postpositions"
       ]
     },
     {
@@ -279,12 +300,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "check",
-      "sentence": "A népek több évszázados ____ gazdag kultúrát eredményezett.",
-      "hint": "coexistence (possessive)",
-      "answer": "együttélése",
-      "english": "The centuries-long coexistence of the peoples resulted in a rich culture.",
+      "sentence": "A történelmi régió határain _____ több nemzetiség őrzi saját kétnyelvű hagyományait.",
+      "hint": "within",
+      "answer": "belül",
+      "english": "Within the borders of the historic region, several nationalities preserve their own bilingual traditions.",
       "teaches": [
-        "3rd-person-possessive"
+        "b2-spatial-postpositions"
       ]
     },
     {

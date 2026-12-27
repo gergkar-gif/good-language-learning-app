@@ -65,16 +65,20 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Choose the sentence that sets two reports side by side:",
+      "question": "Which sentence contrasts biased hoaxes with careful orientation using a B2 discourse connector?",
       "options": [
-        "Míg a rendőrség szerint nyugalom volt, addig a szemtanúk szerint baj volt.",
-        "A rendőrség szerint nyugalom volt, mert a szemtanúk szerint baj volt.",
-        "Míg a rendőrség szerint nyugalom volt, tehát a szemtanúk szerint baj volt."
+        "Az álhír érzelmekre játszik; ezzel szemben a hiteles tájékozódás tényeket mérlegel.",
+        "Amint megjelenik egy álhír, a tudatos tájékozódás azonnal tényeket kezd mérlegelni.",
+        "Miközben terjed az álhír, a hiteles tájékozódás higgadtan mérlegeli a bizonyítékot."
       ],
       "correct": 0,
       "teaches": [
-        "evidentials"
-      ]
+        "contrastive-discourse-markers"
+      ],
+      "distractor_skills": {
+        "1": "miutan-mielott",
+        "2": "mig-egyidejuseg"
+      }
     },
     {
       "id": "b2-17-05-controlled-3",
@@ -114,16 +118,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A jelek szerint a helyzet jobb, ____ a hírek megerősítésre szorulnak.",
-      "hint": "nonetheless / nevertheless",
-      "english": "By all appearances the situation is better; nonetheless, the reports need confirmation.",
+      "sentence": "Az esti kiadásban végül _____ a sérültek számáról szóló ellentmondásos adatokat.",
+      "hint": "corrected without naming the doer, past 3pl definite",
+      "answer": "pontosították",
+      "english": "In the evening edition, the conflicting figures regarding the number of injured people were finally corrected.",
       "teaches": [
-        "evidentials"
-      ],
-      "answers": [
-        "mindazonáltal",
-        "ugyanakkor",
-        "viszont"
+        "agentless-constructions"
       ]
     },
     {
@@ -230,21 +230,21 @@
       "prompt": [
         {
           "speaker": "Gyakornok",
-          "text": "Miért van a cikkben két különböző állítás a balesetről?"
+          "text": "Hogyan kerülhetjük el a politikai elfogultság látszatát a cikkben?"
         },
         {
-          "speaker": "Újságíró",
-          "text": "____"
+          "speaker": "Főszerkesztő",
+          "text": "_____"
         }
       ],
       "options": [
-        "Mert a rendőrség és a szemtanúk mást mondanak, és mindkettőt megírjuk.",
-        "Mert a rendőrség és a szemtanúk mást mondanak, és mindkettő megírjuk.",
-        "Mert a rendőrség és a szemtanúk mást mondanak, és mindkettőnek megírjuk."
+        "Úgy, ha a reggeli hírzajban gyorsabban tesszük közzé a rövid címeket.",
+        "Úgy, ha ügyelünk arra, hogy mindkét fél érveit tárgyilagosan mérlegeljük.",
+        "Úgy, ha a holnapi számban kevesebb fotót választunk a beszámoló mellé."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "evidentials"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -286,12 +286,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "check",
-      "sentence": "A két szemtanú mást mond, ezért a hírek ellenőrzésre ____.",
-      "hint": "szorul, plural present",
-      "answer": "szorulnak",
-      "english": "The two eyewitnesses say different things, so the reports need checking.",
+      "sentence": "A független vizsgálat nyomán hamar _____, honnan indult a megtévesztő álhír.",
+      "hint": "came to light on its own, past 3sg intransitive outcome verb",
+      "answer": "kiderült",
+      "english": "Following the independent investigation, it quickly came to light where the misleading hoax had originated.",
       "teaches": [
-        "evidentials"
+        "agentless-constructions"
       ]
     },
     {
@@ -348,6 +348,22 @@
         "Szerinte maga Seneca akar bajt okozni neki a szenátusban."
       ],
       "correct": 0
+    },
+    {
+      "id": "b2-17-05-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az online hírzajban óvatosan kell mérlegelnünk, hiszen az álhírek pillanatok alatt elterjednek.",
+      "options": [
+        "Despite strong public pressure the television channel refused to reveal its confidential tip.",
+        "Without reliable witnesses the editorial board postponed the article until the next morning.",
+        "Amid online information noise we must weigh claims carefully, since hoaxes spread in seconds."
+      ],
+      "correct": 2,
+      "teaches": [
+        "discourse-particles"
+      ]
     }
   ]
 }

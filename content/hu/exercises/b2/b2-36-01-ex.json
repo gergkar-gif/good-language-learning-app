@@ -6,10 +6,10 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Which word means 'focus position'?",
+      "question": "Which adjective describes a statement that gets straight to the point without wasted words?",
       "options": [
-        "fókuszpozíció",
-        "mondatszerkezet",
+        "lényegretörő",
+        "közérthető",
         "kifejezőerő"
       ],
       "correct": 0,
@@ -22,13 +22,13 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Which compound noun denotes the expressive impact and communicative strength of language?",
+      "question": "Which adjective describes an explanation that is clear and accessible to a wide audience?",
       "options": [
         "kifejezőerő",
-        "mondatszerkezet",
-        "hangsúlyeltolódás"
+        "közérthető",
+        "lényegretörő"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "b2-mastery-voice-vocab"
       ]
@@ -40,24 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "fókuszpozíció",
-          "focus position / emphatic slot"
-        ],
-        [
-          "hangsúlyeltolódás",
-          "shift of emphasis"
-        ],
-        [
-          "mondatszerkezet",
-          "sentence structure / syntax"
-        ],
-        [
           "kifejezőerő",
-          "expressive power"
+          "expressive power / expressiveness"
         ],
         [
           "nyelvi finomság",
           "linguistic nuance / subtlety"
+        ],
+        [
+          "hangsúly",
+          "stress / emphasis"
+        ],
+        [
+          "lényegretörő",
+          "concise / straight to the point"
+        ],
+        [
+          "közérthető",
+          "clear / accessible to a general audience"
         ]
       ],
       "teaches": [
@@ -98,15 +98,18 @@
     },
     {
       "id": "b2-36-01-controlled-4",
-      "type": "fill-blank",
-      "category": "vocabulary",
+      "type": "multiple-choice",
+      "category": "grammar",
       "stage": "controlled",
-      "sentence": "Ez a ____ nem változtat a szavakon, mégis megváltoztatja a mondat értelmét.",
-      "hint": "shift of emphasis",
-      "answer": "hangsúlyeltolódás",
-      "english": "This shift of emphasis changes none of the words, yet it changes the meaning of the sentence.",
+      "question": "Which sentence uses contrastive topic and focus inversion naturally?",
+      "options": [
+        "A bevezető ugyan hosszú lett, a következtetést azonban LÉNYEGRETÖRŐEN foglalta össze.",
+        "A bevezető ugyan hosszú lett, a következtetést azonban LÉNYEGRETÖRŐEN összefoglalta.",
+        "A bevezető ugyan hosszú lett, azonban összefoglalta LÉNYEGRETÖRŐEN a következtetést."
+      ],
+      "correct": 0,
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "b2-contrastive-topic"
       ]
     },
     {
@@ -114,10 +117,10 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Nem a tanár, hanem a diák ____ meg a feladatot.",
-      "hint": "solve (megold), 3sg past definite",
-      "answer": "oldotta",
-      "english": "Not the teacher but the student solved the task.",
+      "sentence": "Nem a hangerő, hanem a pontos hangsúly _____ ki az érvelés lényegét.",
+      "hint": "highlights, inverted stem of kiemel in 3sg present definite",
+      "answer": "emeli",
+      "english": "Not volume, but precise emphasis highlights the essence of the reasoning.",
       "teaches": [
         "b2-focus-inversion"
       ]
@@ -153,14 +156,14 @@
     {
       "id": "b2-36-01-practice-3",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "A költő ____ nagyon egyszerűek, ezért mindenki érti őket.",
-      "hint": "sentence structure, 3sg possessor, plural",
-      "answer": "mondatszerkezetei",
-      "english": "The poet's sentence structures are very simple, so everyone understands them.",
+      "sentence": "A szakértő lényegretörő példákkal javította az elemzés _____.",
+      "hint": "accessibility, abstract noun from közérthető with 3sg possessor accusative",
+      "answer": "közérthetőségét",
+      "english": "With concise examples, the expert improved the accessibility of the analysis.",
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "sag-seg-nouns"
       ]
     },
     {
@@ -194,32 +197,45 @@
       ]
     },
     {
+      "id": "b2-36-01-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Nem a díszes jelzők, hanem a lényegretörő gondolatok adják meg a beszéd igazi kifejezőerejét.",
+      "options": [
+        "Concise thoughts rather than ornate adjectives give a speech its real expressive power.",
+        "Ornate adjectives and emotional volume matter more in a speech than concise reasoning.",
+        "Technical jargon makes an address sound authoritative even when its emphasis is vague."
+      ],
+      "correct": 0,
+      "teaches": [
+        "b2-focus-inversion"
+      ]
+    },
+    {
       "id": "b2-36-01-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Nyelvész",
-          "text": "Miért nehéz a magyar szórend a külföldi tanulóknak?"
+          "speaker": "Szerkesztő",
+          "text": "Hogyan tette ilyen hatásossá a cikk záró bekezdését?"
         },
         {
-          "speaker": "Tanár",
-          "text": "____"
+          "speaker": "Publicista",
+          "text": "_____"
         }
       ],
       "options": [
-        "Mert a hangsúlyeltolódás megváltoztatja az igekötő helyét is.",
-        "Mert a hangsúlyeltolódás megváltoztatja az igekötő helyére is.",
-        "Mert a hangsúlyeltolódás megváltoztatja az igekötő helyének is."
+        "A szakmai adatokat hátrébb soroltam, a fő érvet viszont közérthetően emeltem ki.",
+        "A szakmai adatokat hátrébb soroltam, a fő érvet viszont közérthetően kiemeltem.",
+        "A szakmai adatokat hátrébb soroltam, viszont kiemeltem közérthetően a fő érvet."
       ],
       "correct": 0,
       "teaches": [
-        "acc-poss"
-      ],
-      "distractor_skills": {
-        "1": "verb-government-ra-re"
-      }
+        "b2-contrastive-topic"
+      ]
     },
     {
       "id": "b2-36-01-dialogue-2",
@@ -228,27 +244,23 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Költő",
-          "text": "Mivel éred el, hogy a prózád zenei legyen?"
+          "speaker": "Műsorvezető",
+          "text": "Mitől lesz igazán emlékezetes egy nyilvános felszólalás?"
         },
         {
-          "speaker": "Író",
-          "text": "____"
+          "speaker": "Szónok",
+          "text": "_____"
         }
       ],
       "options": [
-        "A mondatok ritmusával, és azzal, hogy máshová teszem a hangsúlyt.",
-        "A mondatok ritmusára, és azzal, hogy máshová teszem a hangsúlyt.",
-        "A mondatok ritmusában, és azzal, hogy máshová teszem a hangsúlyt."
+        "A jó felszólalásban fontos szerepet kap a hangsúly és a természetes kifejezőerő.",
+        "Éppen a jókor elhelyezett hangsúly az, ami valódi kifejezőerőt ad a gondolatnak.",
+        "Ha megfelelő helyre kerül a hangsúly, erősebb lesz a felszólalás kifejezőereje."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "verb-government-val-vel"
-      ],
-      "distractor_skills": {
-        "1": "verb-government-ra-re",
-        "2": "ban-ben-in"
-      }
+        "b2-cleft-identification"
+      ]
     },
     {
       "id": "b2-36-01-writing-1",
@@ -257,12 +269,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence with a focused time word before the verb and the preverb behind it.",
-          "answer": "Tegnap olvastam el a könyvet."
+          "prompt": "Write a sentence with focus-triggered preverb inversion ('kiemel' -> 'emeli ki') using 'hangsúly' and 'kifejezőerő'.",
+          "answer": "A tudatos hangsúly emeli ki igazán a beszéd kifejezőerejét."
         }
       ],
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "b2-focus-inversion"
       ]
     },
     {
@@ -272,12 +284,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence with 'nem' and a verb that has a preverb.",
-          "answer": "Péter nem jött el a találkozóra."
+          "prompt": "Write a sentence using 'annyira ..., hogy ...' with 'közérthető' and 'lényegretörő'.",
+          "answer": "A tájékoztató annyira közérthető és lényegretörő volt, hogy a bizottság kérdés nélkül elfogadta."
         }
       ],
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "annyira-hogy"
       ]
     },
     {
@@ -285,28 +297,28 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "check",
-      "sentence": "Az író tisztában van a mondat minden rejtett ____.",
-      "hint": "nuance, with",
-      "answer": "finomságával",
-      "english": "The writer is aware of every hidden nuance of the sentence.",
+      "sentence": "Az esszé olyan nyelvi finomságokkal él, _____ révén az érvelés sokkal meggyőzőbbé válik.",
+      "hint": "plural relative pronoun before révén",
+      "answer": "amelyek",
+      "english": "The essay employs linguistic nuances thanks to which the reasoning becomes much more persuasive.",
       "teaches": [
-        "verb-government-val-vel"
+        "b2-relative-postpositions"
       ]
     },
     {
       "id": "b2-36-01-check-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "Which term denotes the linear syntax and clause architecture of a sentence?",
+      "question": "Which sentence uses a cataphoric demonstrative clause cleanly?",
       "options": [
-        "mondatszerkezet",
-        "hangsúlyeltolódás",
-        "kifejezőerő"
+        "A beszéd attól válik közérthetővé, ha az érvelés világos és lényegretörő marad.",
+        "A beszéd azért válik közérthetővé, hogy az érvelés világos és lényegretörő volt.",
+        "A beszéd azon válik közérthetővé, mert az érvelés világos és lényegretörő marad."
       ],
       "correct": 0,
       "teaches": [
-        "b2-mastery-voice-vocab"
+        "b2-cataphoric-clauses"
       ]
     }
   ]

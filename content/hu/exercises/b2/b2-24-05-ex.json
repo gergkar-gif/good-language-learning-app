@@ -85,15 +85,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Choose the sentence expressing an aim to avoid environmental damage:",
+      "question": "Which sentence forms a possessive relative postpositional clause with 'keretében'?",
       "options": [
-        "A természetkárosítás elkerülése végett a vasútvonal alagútban halad a nemzeti park alatt.",
-        "A természetkárosítás elkerülésében végett a vasútvonal alagútban halad a nemzeti park alatt.",
-        "A természetkárosítás elkerülését végett a vasútvonal alagútban halad a nemzeti park alatt."
+        "Közmeghallgatást tartottak, amely keretében bemutatták a tervezett beruházás részleteit.",
+        "Közmeghallgatást tartottak, amelyet keretében bemutatták a tervezett beruházás részleteit.",
+        "Közmeghallgatást tartottak, amelynek keretében bemutatták a tervezett beruházás részleteit."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "formal-purpose"
+        "b2-relative-postpositions"
       ]
     },
     {
@@ -101,16 +101,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A lakosság tiltakozásának ____ módosították az autópálya nyomvonalát.",
-      "hint": "under the effect of",
-      "english": "Under the effect of the residents' protest, they modified the route of the motorway.",
+      "sentence": "A tervezett energetikai beruházással _____ számos szakmai javaslat hangzott el a közmeghallgatáson.",
+      "hint": "in connection with",
+      "answer": "kapcsolatban",
+      "english": "In connection with the planned energy investment, numerous professional proposals were voiced at the public hearing.",
       "teaches": [
-        "causal-postpositions"
-      ],
-      "answers": [
-        "hatására",
-        "eredményeképpen",
-        "következtében"
+        "b2-relational-compounds"
       ]
     },
     {
@@ -208,6 +204,22 @@
       ]
     },
     {
+      "id": "b2-24-05-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Noha a beruházás vitát váltott ki a közmeghallgatáson, a gondos tájrendezés végül meggyőzte a lakosokat.",
+      "options": [
+        "Residents rejected the renewable energy project before holding any public consultation.",
+        "Developers skipped landscape restoration after winning approval at the public hearing.",
+        "Although the investment sparked debate at the public hearing, careful landscaping won support."
+      ],
+      "correct": 2,
+      "teaches": [
+        "contrastive-discourse-markers"
+      ]
+    },
+    {
       "id": "b2-24-05-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
@@ -215,21 +227,21 @@
       "prompt": [
         {
           "speaker": "Civil szervezet elnöke",
-          "text": "Miért tiltakoznak a lakosok az autópálya ellen?"
+          "text": "Hogyan fogadták a helyiek az új napelempark tervét?"
         },
         {
           "speaker": "Helyi képviselő",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "A tájrombolás elkerülése végett másik nyomvonalat követelünk.",
-        "A tájrombolás elkerülésében végett másik nyomvonalat követelünk.",
-        "A tájrombolás elkerülését végett másik nyomvonalat követelünk."
+        "A megújuló energia fontos ugyan, a gondos tájrendezéshez azonban ragaszkodunk.",
+        "A megújuló energia fontos ugyan, és a gondos tájrendezéshez emiatt ragaszkodunk.",
+        "A megújuló energia fontos tehát, a gondos tájrendezéshez ugyanis ragaszkodunk."
       ],
       "correct": 0,
       "teaches": [
-        "formal-purpose"
+        "contrastive-discourse-markers"
       ]
     },
     {
@@ -264,12 +276,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence combining 'megvalósítása céljából' with 'elkerülése végett' in an infrastructure compromise.",
-          "answer": "A beruházás megvalósítása céljából közmeghallgatást tartottak, de a tájrombolás elkerülése végett módosították a nyomvonalat."
+          "prompt": "Write an impersonal sentence using 'összeegyeztethető' linking 'beruházás' and 'környezettudatosság'.",
+          "answer": "Átlátható tervezéssel a korszerű beruházás maradéktalanul összeegyeztethető a helyi közösség környezettudatosságával."
         }
       ],
       "teaches": [
-        "formal-purpose"
+        "agentless-constructions"
       ]
     },
     {

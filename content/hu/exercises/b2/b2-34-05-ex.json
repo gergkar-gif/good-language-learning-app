@@ -69,15 +69,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Which case does the verb 'élcelődik' govern when indicating the subject of teasing?",
+      "question": "How does the twin-verb 'izeg-mozog' conjugate in 3rd person plural past tense?",
       "options": [
-        "superessive (-on/-en/-ön)",
-        "inessive (-ban/-ben)",
-        "sublative (-ra/-re)"
+        "A nézők türelmetlenül izeg-mozogtak a kabaré szünetében.",
+        "A nézők türelmetlenül izgett-mozogtak a kabaré szünetében.",
+        "A nézők türelmetlenül izegtek-mozogtak a kabaré szünetében."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "on-en-on"
+        "twin-words-colloquial"
       ]
     },
     {
@@ -196,6 +196,22 @@
       ]
     },
     {
+      "id": "b2-34-05-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A szellemes előadó finom öniróniával oszlatta el a mendemondák okozta kínos zűrzavart.",
+      "options": [
+        "The strict critic dismissed humorous wordplay because it distracted from serious debate.",
+        "The nervous presenter repeated unverified rumors that caused confusion in the audience.",
+        "The witty speaker used gentle self-irony to dispel the awkward confusion from rumors."
+      ],
+      "correct": 2,
+      "teaches": [
+        "twin-words-colloquial"
+      ]
+    },
+    {
       "id": "b2-34-05-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
@@ -203,26 +219,22 @@
       "prompt": [
         {
           "speaker": "Gergő",
-          "text": "Hogy viseled el a sok gondot a munkahelyeden?"
+          "text": "Hogy sikerült feloldani a költözés körüli káoszt a szerkesztőségben?"
         },
         {
           "speaker": "Bori",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "Egy kis öniróniával és humorral: ha az ember képes nevetni a nehézségeken, minden könnyebb.",
-        "Egy kis öniróniával és humorral: ha az ember képes nevetni a nehézségekben, minden könnyebb.",
-        "Egy kis öniróniával és humorral: ha az ember képes nevetni a nehézségekre, minden könnyebb."
+        "Egy kis öniróniával: a nagy zűrzavarban is találtunk néhány szellemes szójátékot.",
+        "Egy kis öniróniával: a nagy zűrben-zavarban találtunk néhány szellemes szójátékot.",
+        "Egy kis öniróniával: a nagy zűrt-zavart követően élcelődtünk a szójátékokon."
       ],
       "correct": 0,
       "teaches": [
-        "on-en-on"
-      ],
-      "distractor_skills": {
-        "1": "ban-ben-in",
-        "2": "ra-re"
-      }
+        "twin-words-colloquial"
+      ]
     },
     {
       "id": "b2-34-05-dialogue-2",
@@ -232,26 +244,22 @@
       "prompt": [
         {
           "speaker": "Feri",
-          "text": "Tetszett a tegnapi színházi előadás?"
+          "text": "Miért nevetett olyan hangosan a közönség a konferencia végén?"
         },
         {
           "speaker": "Zsófi",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "Nagyon, a főszereplő szellemes szójátékai tetszettek a közönségnek.",
-        "Nagyon, a főszereplő szellemes szójátékai tetszettek a közönséget.",
-        "Nagyon, a főszereplő szellemes szójátékai tetszettek a közönségen."
+        "Az előadó olyan komolyan élcelődött, mintha komoly tudományos vitát vezetett.",
+        "Az előadó olyan száraz arccal élcelődött, mintha komoly vitát vezetne a színpadon.",
+        "Az előadó olyan száraz arccal élcelődött, mintha komoly vitát fog vezetni ott."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "verb-government-nak-nek"
-      ],
-      "distractor_skills": {
-        "1": "how-the-accusative-t-works",
-        "2": "on-en-on"
-      }
+        "mintha"
+      ]
     },
     {
       "id": "b2-34-05-writing-1",
@@ -275,12 +283,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence using 'önirónia' to say that it helps in hard moments.",
-          "answer": "Az egészséges önirónia segít elviselni a nehéz pillanatokat."
+          "prompt": "Write a humorous remark using 'önirónia' and 'zűrzavar' (in the inessive '-ban') about surviving a hectic week.",
+          "answer": "A hétvégi nagy zűrzavarban az egészséges önirónia mentette meg a jókedvünket."
         }
       ],
       "teaches": [
-        "b2-slang-register-vocab"
+        "twin-words-colloquial"
       ]
     },
     {

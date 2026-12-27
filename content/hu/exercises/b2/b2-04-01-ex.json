@@ -223,22 +223,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Tanácsadó",
-          "text": "Szerinted aláírjam ezt a levelet még ma este?"
+          "speaker": "Képviselő",
+          "text": "Mikor szólította fel az elnök a termet nyugalomra?"
         },
         {
-          "speaker": "Elnök",
+          "speaker": "Jegyző",
           "text": "_____"
         }
       ],
       "options": [
-        "Óva intelek attól, hogy még ma este aláírd!",
-        "Óva intelek attól, hogy még ma este aláírod!",
-        "Óva intelek arra, hogy még ma este aláírd!"
+        "Csak a harmadik bekiabálás után szólította fel a képviselőket.",
+        "Csak a harmadik bekiabálás után felszólította a képviselőket.",
+        "A harmadik bekiabálás után csak felszólította a képviselőket."
       ],
       "correct": 0,
       "teaches": [
-        "hogy-jon-jen"
+        "b2-focus-inversion"
       ]
     },
     {
@@ -267,12 +267,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Report a demand that the director tell the whole truth now (use 'azt követelték, hogy').",
-          "answer": "Azt követelték, hogy a rendező most mondja el a teljes igazságot."
+          "prompt": "Use a pre-nominal participial phrase ('az elhamarkodott lépéstől óva intő beszéd') to say: The speech warning against the hasty step convinced the council.",
+          "answer": "Az elhamarkodott lépéstől óva intő beszéd meggyőzte a tanácsot."
         }
       ],
       "teaches": [
-        "hogy-jon-jen"
+        "participial-clauses"
       ]
     },
     {
@@ -302,6 +302,22 @@
       "english": "The palatine called upon the envoys to leave the castle immediately.",
       "teaches": [
         "hogy-jon-jen"
+      ]
+    },
+    {
+      "id": "b2-04-01-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az elhamarkodott követelés komolytalanságot és türelmetlenséget árult el a vitában.",
+      "options": [
+        "The hasty demand revealed frivolity and impatience during the debate.",
+        "The emphatic warning prevented confusion and disorder in the chamber.",
+        "The calm proposal inspired confidence and unity among the delegates."
+      ],
+      "correct": 0,
+      "teaches": [
+        "sag-seg-nouns"
       ]
     }
   ]

@@ -67,14 +67,14 @@
     {
       "id": "b2-13-03-controlled-2",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "sentence": "A professzor előadása ____ jó volt.",
-      "hint": "not exactly",
-      "answer": "nem éppen",
-      "english": "The professor's lecture was not exactly good.",
+      "sentence": "Senki sem vette szó szerint a fanyar megjegyzést, _____ nyilvánvalóan ironikus enyhítés volt.",
+      "hint": "discourse particle introducing shared obvious justification meaning after all or since",
+      "answer": "hiszen",
+      "english": "Nobody took the wry remark literally, since it was obviously an ironic understatement.",
       "teaches": [
-        "b2-irony-satire-vocab"
+        "discourse-particles"
       ]
     },
     {
@@ -177,17 +177,33 @@
     {
       "id": "b2-13-03-practice-4",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "question": "What does 'A szálloda nem éppen a kényelem csúcsa volt' suggest?",
+      "question": "Which sentence uses 'ugyebár' to invite the listener into an ironic understatement?",
       "options": [
-        "The hotel was rather uncomfortable.",
-        "The hotel was the most comfortable one.",
-        "The hotel was closed that week."
+        "A háromórás késés mondhatni nem volt túlzott sietség, ezt ugyebár senki sem vitatja.",
+        "A vonat ugyebár pontosan érkezett, mert semmilyen ironikus enyhítés nem hangzott el.",
+        "Ugyebár kérdezte a jegyvizsgálót, hogy mikor indul tovább a következő gyorsvonat."
       ],
       "correct": 0,
       "teaches": [
-        "b2-irony-satire-vocab"
+        "discourse-particles"
+      ]
+    },
+    {
+      "id": "b2-13-03-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A kritikus mondhatni fanyar enyhítéssel fogalmazott, bezzeg a közönség azonnal értette a túlzást.",
+      "options": [
+        "The critic praised the performance enthusiastically, and the audience took every word literally.",
+        "The critic phrased things with wry understatement, whereas the audience grasped the irony at once.",
+        "Neither the critic nor the audience noticed the subtle exaggeration hidden in the opening scene."
+      ],
+      "correct": 1,
+      "teaches": [
+        "discourse-particles"
       ]
     },
     {
@@ -262,12 +278,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write: His answer was, so to speak, not exactly kind.",
-          "answer": "A válasza, mondhatni, nem volt éppen kedves."
+          "prompt": "Write an ironic sentence combining 'ugyan ... de' (or 'bezzeg') with 'fanyar', 'enyhítés', or 'túlzás'.",
+          "answer": "A szónok szavai ugyan szelíd enyhítésnek hangzottak, fanyar mosolya mögött azonban tudatos túlzás rejlett."
         }
       ],
       "teaches": [
-        "b2-irony-satire-vocab"
+        "discourse-particles"
       ]
     },
     {

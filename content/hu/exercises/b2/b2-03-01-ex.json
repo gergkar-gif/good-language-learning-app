@@ -95,16 +95,19 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Which suffix turns the verb 'átfogalmaz' (to rephrase) into an action noun?",
+      "question": "Which abstract noun in '-ság/-ség' is formed with proper vowel harmony from 'következetes' (consistent)?",
       "options": [
-        "-ás -> átfogalmazás",
-        "-és -> átfogalmazés",
-        "-ság -> átfogalmazság"
+        "következetesság",
+        "következetesség",
+        "következetés"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "nominalization"
-      ]
+        "sag-seg-nouns"
+      ],
+      "distractor_skills": {
+        "2": "nominalization"
+      }
     },
     {
       "id": "b2-03-01-practice-1",
@@ -223,22 +226,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Író",
-          "text": "Nem félsz, hogy ez a mondat túl hosszú?"
+          "speaker": "Szerkesztő",
+          "text": "Mi hiányzik még ebből a kritikai tanulmányból?"
         },
         {
-          "speaker": "Szerkesztő",
+          "speaker": "Kritikus",
           "text": "_____"
         }
       ],
       "options": [
-        "Igen, túl sok szó halmozása könnyen modorossággá válik.",
-        "Igen, túl sok szó halmozás könnyen modorossággá válik.",
-        "Igen, túl sok szó halmozását könnyen modorossággá válik."
+        "A fogalmi pontosítás és a belső arányosítás hiányzik belőle.",
+        "A fogalmi pontosség és a belső arányosség hiányzik belőle.",
+        "A fogalmi pontosság és a belső arányosság hiányzik belőle."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "nominalization"
+        "sag-seg-nouns"
       ]
     },
     {
@@ -292,12 +295,28 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "check",
-      "sentence": "Egy kedvelt szó állandó ____ unalmassá válik.",
-      "hint": "repetition, its",
-      "answer": "ismétlése",
-      "english": "The constant repetition of a favorite word becomes tedious.",
+      "sentence": "A jó műfordításban a nyelvi _____ és a hűség egyensúlyban marad.",
+      "hint": "flexibility",
+      "answer": "rugalmasság",
+      "english": "In a good literary translation, linguistic flexibility and fidelity remain in balance.",
       "teaches": [
-        "nominalization"
+        "sag-seg-nouns"
+      ]
+    },
+    {
+      "id": "b2-03-01-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A kritikus szerint a szöveg legnagyobb erénye a nyelvi rugalmasság.",
+      "options": [
+        "According to the critic, the text's greatest virtue is linguistic flexibility.",
+        "According to the editor, the essay's main flaw is excessive mannerism.",
+        "According to the author, the translation's real strength is strict brevity."
+      ],
+      "correct": 0,
+      "teaches": [
+        "sag-seg-nouns"
       ]
     }
   ]

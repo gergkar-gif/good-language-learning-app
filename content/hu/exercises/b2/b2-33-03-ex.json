@@ -4,33 +4,37 @@
     {
       "id": "b2-33-03-intro-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "In this lesson, what is 'politikai hisztéria'?",
+      "question": "Which verb form must follow 'mintha' in 'Úgy beszél a szomszédokkal, mintha évek óta itt _____'?",
       "options": [
-        "a shared fear that distorts how a society sees reality",
-        "a noisy argument between two members of parliament",
-        "a mental illness that affects one person at a time"
+        "lakik",
+        "lakna",
+        "lakott"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-political-philosophy-vocab"
-      ]
+        "mintha"
+      ],
+      "distractor_skills": {
+        "0": "present-tense-routine-language",
+        "2": "past-tense-indefinite"
+      }
     },
     {
       "id": "b2-33-03-intro-2",
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Which term denotes blaming an innocent group or minority for systemic national failures?",
+      "question": "What does it mean if a newcomer already 'otthonosan mozog' in a foreign city?",
       "options": [
-        "bűnbakképzés",
-        "önkritika",
-        "jogállamiság"
+        "They refuse to leave their flat because of severe culture shock.",
+        "They pack their furniture to move back to their hometown.",
+        "They feel at ease and navigate everyday life comfortably there."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-political-philosophy-vocab"
+        "b2-travel-living-abroad-vocab"
       ]
     },
     {
@@ -40,71 +44,39 @@
       "stage": "controlled",
       "pairs": [
         [
-          "politikai hisztéria",
-          "political hysteria"
+          "kultúrsokk",
+          "culture shock"
         ],
         [
-          "valóságérzék",
-          "sense of reality"
+          "nyelvi akadály",
+          "language barrier"
         ],
         [
-          "bűnbakképzés",
-          "scapegoating"
+          "helyismeret",
+          "local knowledge"
         ],
         [
-          "önbecsapás",
-          "self-deception"
+          "idegenkedik",
+          "to feel uneasy about, to shy away from"
         ],
         [
-          "téveszme",
-          "delusion / false belief"
+          "otthonosan mozog",
+          "to feel at ease, to navigate comfortably"
         ]
       ],
       "teaches": [
-        "b2-political-philosophy-vocab"
+        "b2-travel-living-abroad-vocab"
       ]
     },
     {
       "id": "b2-33-03-controlled-2",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Select the sentence using cleft identification to define political scapegoating:",
-      "options": [
-        "A bűnbakképzés az nem más, mint külső ellenséget keresni a saját hibáinkra.",
-        "A bűnbakképzés az nem más, hogy külső ellenséget keresni a saját hibáinkra.",
-        "A bűnbakképzés az nem más, mert külső ellenséget keresni a saját hibáinkra."
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-cleft-identification"
-      ]
-    },
-    {
-      "id": "b2-33-03-controlled-3",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Which sentence uses formal causal syntagms to explain the loss of reality sense?",
-      "options": [
-        "A valóságérzék elvesztése abból adódott, hogy a társadalom félelemből a téveszméket választotta.",
-        "A valóságérzék elvesztése azzal adódott, hogy a társadalom félelemből a téveszméket választotta.",
-        "A valóságérzék elvesztése annak adódott, hogy a társadalom félelemből a téveszméket választotta."
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-cataphoric-clauses"
-      ]
-    },
-    {
-      "id": "b2-33-03-controlled-4",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Éppen az a józan ____ hiányzott a közéletből, ami megakadályozta volna a hisztériát.",
-      "hint": "sense of reality",
-      "answer": "valóságérzék",
-      "english": "Precisely that sober sense of reality was missing from public life which would have prevented the hysteria.",
+      "sentence": "Az első hónapban a legnehezebb próbatétel nem más, _____ a nyelvi akadály leküzdése.",
+      "hint": "than, conjunction in nem más cleft",
+      "answer": "mint",
+      "english": "In the first month, the hardest test is none other than overcoming the language barrier.",
       "teaches": [
         "b2-cleft-identification"
       ]
@@ -114,134 +86,100 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Nem az a baj, hogy van félelem, ____ az, hogy a félelem eltorzítja a valóságérzéket.",
-      "hint": "but rather",
-      "answer": "hanem",
-      "english": "The trouble is not that there is fear, but that fear distorts the sense of reality.",
+      "sentence": "Az első munkanapon olyan érzésem volt, _____ egy idegen bolygóra csöppentem volna.",
+      "hint": "as if, conjunction before past conditional",
+      "answer": "mintha",
+      "english": "On my first workday I felt as if I had dropped onto an alien planet.",
       "teaches": [
-        "b2-cleft-identification"
+        "mintha"
       ]
     },
     {
       "id": "b2-33-03-practice-2",
-      "type": "sentence-builder",
+      "type": "fill-blank",
       "category": "vocabulary",
       "stage": "practice",
-      "tiles": [
-        "A",
-        "téveszmék",
-        "akadályozták",
-        "a",
-        "megbékélést."
-      ],
-      "solution": [
-        "A",
-        "téveszmék",
-        "akadályozták",
-        "a",
-        "megbékélést."
-      ],
-      "english": "Delusions hindered reconciliation.",
+      "sentence": "Károly eleinte kissé _____ a szokatlan hivatali szokásoktól, de hamar belejött.",
+      "hint": "idegenkedik, 3sg indefinite past",
+      "answer": "idegenkedett",
+      "english": "At first Károly felt somewhat uneasy about the unfamiliar administrative customs, but he quickly got the hang of them.",
       "teaches": [
-        "b2-political-philosophy-vocab"
+        "b2-travel-living-abroad-vocab"
       ]
     },
     {
       "id": "b2-33-03-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
+      "type": "sentence-builder",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "A hisztéria idején sokan veszélyes ____ hisznek a valóság helyett.",
-      "hint": "delusions",
-      "answer": "téveszmékben",
-      "english": "In times of hysteria many people believe in dangerous delusions instead of reality.",
+      "tiles": [
+        "Úgy",
+        "tájékozódik,",
+        "mintha",
+        "komoly",
+        "helyismerete",
+        "lenne",
+        "a",
+        "kerületben."
+      ],
+      "solution": [
+        "Úgy",
+        "tájékozódik,",
+        "mintha",
+        "komoly",
+        "helyismerete",
+        "lenne",
+        "a",
+        "kerületben."
+      ],
+      "english": "She finds her way around as if she had thorough local knowledge in the district.",
       "teaches": [
-        "b2-political-philosophy-vocab"
+        "mintha"
       ]
     },
     {
-      "id": "b2-33-03-practice-4",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "stage": "practice",
-      "tiles": [
-        "A",
-        "politikai",
-        "hisztéria",
-        "állapotában",
-        "a",
-        "félelem",
-        "felülírja",
-        "az",
-        "erkölcsi",
-        "gátlásokat."
+      "id": "b2-33-03-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A kollégák úgy fogadták Meget az irodában, mintha már évek óta egy csapatban dolgoztak volna.",
+      "options": [
+        "The colleagues welcomed Meg at the office as if they had already worked on the same team for years.",
+        "The colleagues avoided Meg at the office because the language barrier made teamwork impossible.",
+        "Meg felt as if her new colleagues expected full local knowledge on her very first morning."
       ],
-      "solution": [
-        "A",
-        "politikai",
-        "hisztéria",
-        "állapotában",
-        "a",
-        "félelem",
-        "felülírja",
-        "az",
-        "erkölcsi",
-        "gátlásokat."
-      ],
-      "english": "In a state of political hysteria fear overrides moral inhibitions.",
+      "correct": 0,
       "teaches": [
-        "b2-political-philosophy-vocab"
+        "mintha"
       ]
     },
     {
       "id": "b2-33-03-dialogue-1",
       "type": "dialogue-complete",
-      "category": "dialogue",
+      "category": "grammar",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Egyetemi hallgató",
-          "text": "Mit jelent a gyógyulás egy hisztérikus társadalom számára?"
+          "speaker": "Károly",
+          "text": "Nehéz volt megszoknod az új várost az első külföldi félév során?"
         },
         {
-          "speaker": "Politikaelmélet-kutató",
-          "text": "____"
+          "speaker": "Anna",
+          "text": "_____"
         }
       ],
       "options": [
-        "A gyógyulás az nem más, mint a józan valóságérzék és a párbeszéd a szomszédos népekkel.",
-        "A gyógyulás az nem más, hogy a józan valóságérzék és a párbeszéd a szomszédos népekkel.",
-        "A gyógyulás az nem más, mert a józan valóságérzék és a párbeszéd a szomszédos népekkel."
+        "Eleinte beleütköznék néhány nyelvi akadályba, ha nem esnék túl a váratlan járattörlésen.",
+        "Eleinte beleütköztem néhány nyelvi akadályba, de miután átestem a kultúrsokkon, otthonosan mozogtam.",
+        "Eleinte kikerültem minden helyismeretet, ezért továbbra is idegenkedem a saját szülővárosomtól."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-cleft-identification"
-      ]
-    },
-    {
-      "id": "b2-33-03-dialogue-2",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Újságíró",
-          "text": "Miért olyan vonzó a politikai vezetés számára a bűnbakképzés módszere?"
-        },
-        {
-          "speaker": "Szociológus",
-          "text": "____"
-        }
+        "b2-figurative-preverbs"
       ],
-      "options": [
-        "Főként abból adódóan, hogy egyszerű ellenséget kínál, és eltereli a figyelmet a saját hibákról.",
-        "Főként arra adódóan, hogy egyszerű ellenséget kínál, és eltereli a figyelmet a saját hibákról.",
-        "Főként abból adódóan, mert egyszerű ellenséget kínál, és eltereli a figyelmet a saját hibákról."
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-cataphoric-clauses"
-      ]
+      "distractor_skills": {
+        "0": "nek-conditional"
+      }
     },
     {
       "id": "b2-33-03-writing-1",
@@ -250,59 +188,28 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence analyzing 'önbecsapás' using the cleft formula 'az nem más, mint...'.",
-          "answer": "A politikai önbecsapás az nem más, mint kényelmes menekülés a történelmi felelősségvállalás és a valóság elől."
+          "prompt": "Write a sentence with 'mintha' saying that after gaining local knowledge ('helyismeret'), Meg navigates as comfortably ('otthonosan mozog') as if she had been born in Budapest.",
+          "answer": "A helyismeret megszerzése után Meg olyan otthonosan mozog, mintha Budapesten született volna."
         }
       ],
       "teaches": [
-        "b2-cleft-identification"
-      ]
-    },
-    {
-      "id": "b2-33-03-writing-2",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write a sentence with 'abból adódik, hogy' about where political hysteria comes from.",
-          "answer": "A politikai hisztéria abból adódik, hogy a félelem eltorzítja a nemzet valóságérzékét."
-        }
-      ],
-      "teaches": [
-        "b2-cataphoric-clauses"
+        "mintha"
       ]
     },
     {
       "id": "b2-33-03-check-1",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "sentence": "Éppen az a józan valóságérzék az, ____ megakadályozta a hisztériát.",
-      "hint": "which / that",
-      "english": "Precisely that sober sense of reality is what prevented the hysteria.",
+      "question": "Which contrastive cleft naturally reframes worry about culture shock?",
+      "options": [
+        "Nem az a kérdés, hogy ér-e minket kultúrsokk, mintha milyen nyitottan kezeltük.",
+        "Nem más a kérdés, hogy ér-e minket kultúrsokk, mint hogy nyitottan kezelnénk.",
+        "Nem az a kérdés, hogy ér-e minket kultúrsokk, hanem az, hogy milyen nyitottan kezeljük."
+      ],
+      "correct": 2,
       "teaches": [
         "b2-cleft-identification"
-      ],
-      "answers": [
-        "ami",
-        "amely"
-      ]
-    },
-    {
-      "id": "b2-33-03-check-2",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "check",
-      "question": "Which term denotes systematic self-delusion where reality is ignored in favor of comforting lies?",
-      "options": [
-        "önbecsapás",
-        "önismeret",
-        "jogállam"
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-political-philosophy-vocab"
       ]
     }
   ]

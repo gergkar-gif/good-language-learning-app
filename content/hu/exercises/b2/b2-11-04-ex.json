@@ -2,78 +2,50 @@
   "lesson": "b2-11-04",
   "exercises": [
     {
-      "id": "b2-11-04-intro-1",
+      "id": "b2-11-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does the noun 'önámítás' mean?",
+      "question": "Which sentence correctly expresses 'At the weekend I finally got a proper rest'?",
       "options": [
-        "self-deception",
-        "self-confidence",
-        "self-sacrifice"
+        "A hétvégén végre alaposan kipihentem magam.",
+        "A hétvégén végre alaposan kipihentek magam.",
+        "A hétvégén végre alaposan kipihentem magamra."
       ],
       "correct": 0,
       "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
+        "reflexive-magam"
       ]
     },
     {
-      "id": "b2-11-04-intro-2",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "introduce",
-      "question": "What does the expression 'magába zárkózik' describe?",
-      "options": [
-        "Withdrawing emotionally into oneself and refusing to open up",
-        "Locking the front door of an apartment from the outside",
-        "Celebrating loudly with strangers"
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
-      ]
-    },
-    {
-      "id": "b2-11-04-controlled-1",
+      "id": "b2-11-04-introduce-2",
       "type": "matching",
       "category": "vocabulary",
-      "stage": "controlled",
+      "stage": "introduce",
       "pairs": [
         [
-          "önvizsgálat",
-          "self-examination / introspection"
+          "magától",
+          "on its own, by itself"
         ],
         [
-          "önámítás",
-          "self-deception / self-delusion"
+          "fáradékonyság",
+          "susceptibility to fatigue, persistent tiredness"
         ],
         [
-          "magába zárkózik",
-          "to withdraw into oneself"
+          "túlérzékenység",
+          "hypersensitivity, intolerance"
         ],
         [
-          "megbékél",
-          "to make peace / be reconciled (-val/-vel)"
+          "kipiheni magát",
+          "to get a proper rest, to rest up"
+        ],
+        [
+          "regenerálódik",
+          "to recover, to regenerate"
         ]
       ],
       "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
-      ]
-    },
-    {
-      "id": "b2-11-04-controlled-2",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Which verb form is required with the first-person reflexive pronoun 'magamat'?",
-      "options": [
-        "Definite conjugation: 'Alaposan próbára teszem magamat.'",
-        "Indefinite conjugation: 'Alaposan próbára teszek magamat.'",
-        "-lak/-lek conjugation: 'Alaposan próbára teszlek magamat.'"
-      ],
-      "correct": 0,
-      "teaches": [
-        "definite-vs-indefinite-conjugation"
+        "b2-healthcare-medical-consultations-vocab"
       ]
     },
     {
@@ -81,12 +53,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Ne ____ magad, mert mindent megtettél!",
-      "hint": "kínoz, imperative 2sg definite",
-      "answer": "kínozd",
-      "english": "Do not torment yourself, since you did everything you could!",
+      "sentence": "Az orvos rákérdezett a hónapok óta fennálló, szokatlan _____ okaira.",
+      "hint": "fáradékony, abstract quality noun in nominative singular",
+      "answer": "fáradékonyság",
+      "english": "The doctor asked about the causes of the unusual persistent fatigue that had lasted for months.",
       "teaches": [
-        "mediopassive-verbs-odik"
+        "sag-seg-nouns"
       ]
     },
     {
@@ -94,207 +66,143 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A hosszú önvizsgálat végén a kapitány végre megbékélt ____.",
-      "hint": "önmaga, instrumental",
-      "answer": "önmagával",
-      "english": "At the end of the long self-examination, the captain finally made peace with himself.",
+      "sentence": "A betegtájékoztató külön kitér az esetleges gyógyszeres _____ tüneteire.",
+      "hint": "túlérzékeny, abstract state noun in nominative singular",
+      "answer": "túlérzékenység",
+      "english": "The patient leaflet specifically addresses the symptoms of potential drug hypersensitivity.",
       "teaches": [
-        "mediopassive-verbs-odik"
+        "sag-seg-nouns"
       ]
     },
     {
-      "id": "b2-11-04-practice-1",
+      "id": "b2-11-04-practice-5",
       "type": "sentence-builder",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
       "tiles": [
-        "A",
-        "kapitány",
+        "Ez",
+        "a",
+        "makacs",
+        "panasz",
+        "sajnos",
         "nem",
-        "akarta",
-        "közömbösnek",
-        "tettetni",
-        "magát."
+        "múlik",
+        "el",
+        "magától."
       ],
       "solution": [
-        "A",
-        "kapitány",
+        "Ez",
+        "a",
+        "makacs",
+        "panasz",
+        "sajnos",
         "nem",
-        "akarta",
-        "közömbösnek",
-        "tettetni",
-        "magát."
+        "múlik",
+        "el",
+        "magától."
       ],
-      "english": "The captain did not want to pretend to be indifferent.",
+      "english": "Unfortunately, this stubborn complaint will not go away on its own.",
       "teaches": [
-        "mediopassive-verbs-odik"
+        "b2-healthcare-medical-consultations-vocab"
       ]
     },
     {
-      "id": "b2-11-04-practice-2",
-      "type": "fill-blank",
+      "id": "b2-11-04-practice-6",
+      "type": "multiple-choice",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Ha folyton ____ zárkózol, senki sem tud segíteni neked.",
-      "hint": "te, reflexive pronoun, illative",
-      "answer": "magadba",
-      "english": "If you constantly withdraw into yourself, nobody will be able to help you.",
+      "question": "Which imperative correctly tells a tired friend 'Get a proper rest this weekend!'?",
+      "options": [
+        "Pihenj ki magad ezen a hétvégén!",
+        "Pihend ki magad ezen a hétvégén!",
+        "Pihenjed magadat ki ezen a hétvégén!"
+      ],
+      "correct": 1,
       "teaches": [
         "reflexive-magam"
-      ]
-    },
-    {
-      "id": "b2-11-04-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "practice",
-      "sentence": "A gyógyuláshoz őszinte ____ és bátorságra van szükség.",
-      "hint": "önvizsgálat, for",
-      "answer": "önvizsgálatra",
-      "english": "Healing requires honest self-examination and courage.",
-      "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
-      ]
-    },
-    {
-      "id": "b2-11-04-practice-4",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "stage": "practice",
-      "tiles": [
-        "Az",
-        "önámítás",
-        "nem",
-        "oldja",
-        "meg",
-        "a",
-        "problémát."
       ],
-      "solution": [
-        "Az",
-        "önámítás",
-        "nem",
-        "oldja",
-        "meg",
-        "a",
-        "problémát."
-      ],
-      "english": "Self-deception does not solve the problem.",
+      "distractor_skills": {
+        "0": "imperative-indefinite"
+      }
+    },
+    {
+      "id": "b2-11-04-listening-7",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Ha alaposan kipihened magad, a szervezeted sokkal gyorsabban regenerálódik.",
+      "english": "If you get a proper rest, your body regenerates much faster.",
       "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
+        "b2-healthcare-medical-consultations-vocab"
       ]
     },
     {
-      "id": "b2-11-04-dialogue-1",
+      "id": "b2-11-04-dialogue-8",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Barát",
-          "text": "Miért nem mondtál senkinek semmit a veszteségedről?"
+          "speaker": "Meg",
+          "text": "Szerinted várjak még egy hetet, hátha elmúlik ez az állandó kimerültség?"
         },
         {
-          "speaker": "Üzletember",
-          "text": "____"
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "Hibát követtem el: teljesen magamba zárkóztam, és még magamnak sem mertem bevallani az igazságot.",
-        "Hibát követtem el: teljesen magamban zárkóztam, és még magamnak sem mertem bevallani az igazságot.",
-        "Hibát követtem el: teljesen magamba zárkóztam, és még magamat sem mertem bevallani az igazságot."
+        "Ne várj tovább: az ilyen tartós fáradékonyság ritkán oldódik meg magától!",
+        "Várj nyugodtan: az ilyen tartós túlérzékenység gyorsan megoldotta magát!",
+        "Ne várj tovább: az ilyen tartós fáradékonyság kipiheni magát az orvosnál!"
       ],
       "correct": 0,
       "teaches": [
-        "mediopassive-verbs-odik"
+        "sag-seg-nouns"
       ]
     },
     {
-      "id": "b2-11-04-dialogue-2",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Lizzy",
-          "text": "Tényleg azt hitted, hogy nem látom a feszültségedet?"
-        },
-        {
-          "speaker": "Störr kapitány",
-          "text": "____"
-        }
-      ],
-      "options": [
-        "Hiába próbáltam nyugodtnak tettetni magam, belül nagyon izgultam.",
-        "Hiába próbáltam nyugodtnak tettetni engem, belül nagyon izgultam.",
-        "Hiába próbáltam nyugodtan tettetni magam, belül nagyon izgultam."
-      ],
-      "correct": 0,
-      "teaches": [
-        "mediopassive-verbs-odik"
-      ]
-    },
-    {
-      "id": "b2-11-04-writing-1",
+      "id": "b2-11-04-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence advising a friend not to withdraw into himself ('ne zárkózz magadba') and not to torment himself ('ne kínozd magad').",
-          "answer": "Ne zárkózz magadba, és ne kínozd magad alaptalan gyanakvással!"
-        },
-        {
-          "prompt": "Write a sentence saying that through honest self-examination ('önvizsgálat') she finally made peace with herself ('megbékélt önmagával').",
-          "answer": "Az őszinte önvizsgálat révén végül sikerült megbékélnie önmagával."
+          "prompt": "Write a sentence using 'magától' and either 'fáradékonyság' or 'regenerálódik' about everyday recovery.",
+          "answer": "Megfelelő alvás nélkül a szervezet nem regenerálódik, és a fáradékonyság sem múlik el magától."
         }
       ],
       "teaches": [
-        "mediopassive-verbs-odik"
+        "sag-seg-nouns"
       ]
     },
     {
-      "id": "b2-11-04-writing-2",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "State in Hungarian that I no longer delude myself ('áltatom magam') with empty promises.",
-          "answer": "Már nem áltatom magam üres ígéretekkel, hanem szembenézek a tényekkel."
-        }
-      ],
-      "teaches": [
-        "mediopassive-verbs-odik"
-      ]
-    },
-    {
-      "id": "b2-11-04-check-1",
+      "id": "b2-11-04-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which sentence is grammatically correct?",
+      "question": "Which pair shows the standard B2 `-ság/-ség` nouns derived from *fáradékony* and *túlérzékeny*?",
       "options": [
-        "Sokáig áltattam magam, pedig tudtam az igazságot.",
-        "Sokáig áltattam engem, pedig tudtam az igazságot.",
-        "Sokáig áltattak magamat, pedig tudtam az igazságot."
+        "fáradékonyság és túlérzékenyság",
+        "fáradékonság és túlérzékenyiség",
+        "fáradékonyság és túlérzékenység"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "reflexive-magam"
+        "sag-seg-nouns"
       ]
     },
     {
-      "id": "b2-11-04-check-2",
+      "id": "b2-11-04-check-11",
       "type": "fill-blank",
       "category": "vocabulary",
       "stage": "check",
-      "sentence": "A belső béke első feltétele, hogy az ember megbékéljen ____.",
-      "hint": "önmaga, instrumental",
-      "answer": "önmagával",
-      "english": "The first condition of inner peace is that a person make peace with himself.",
+      "sentence": "Az enyhe izomláz kezelés nélkül, _____ is elmúlt két nap alatt.",
+      "hint": "adverb meaning on its own or by itself",
+      "answer": "magától",
+      "english": "The mild muscle soreness went away on its own within two days without treatment.",
       "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
+        "b2-healthcare-medical-consultations-vocab"
       ]
     }
   ]

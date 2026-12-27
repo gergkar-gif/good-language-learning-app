@@ -125,31 +125,33 @@
     {
       "id": "b2-34-01-practice-2",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "fiú",
-        "csak",
-        "ímmel-ámmal",
-        "végezte",
-        "el",
+        "Végre",
+        "megszabadultunk",
         "a",
-        "feladatot."
+        "felesleges",
+        "limlomtól",
+        "és",
+        "a",
+        "csip-csup",
+        "apróságoktól."
       ],
       "solution": [
-        "A",
-        "fiú",
-        "csak",
-        "ímmel-ámmal",
-        "végezte",
-        "el",
+        "Végre",
+        "megszabadultunk",
         "a",
-        "feladatot."
+        "felesleges",
+        "limlomtól",
+        "és",
+        "a",
+        "csip-csup",
+        "apróságoktól."
       ],
-      "english": "The boy did the task only half-heartedly.",
+      "english": "We finally got rid of the unnecessary junk and the trivial little odds and ends.",
       "teaches": [
-        "b2-slang-register-vocab"
+        "twin-words-colloquial"
       ]
     },
     {
@@ -167,28 +169,31 @@
     },
     {
       "id": "b2-34-01-practice-4",
-      "type": "sentence-builder",
-      "category": "vocabulary",
+      "type": "fill-blank",
+      "category": "grammar",
       "stage": "practice",
-      "tiles": [
-        "A",
-        "polc",
-        "tele",
-        "volt",
-        "csillogó",
-        "csecsebecsével."
-      ],
-      "solution": [
-        "A",
-        "polc",
-        "tele",
-        "volt",
-        "csillogó",
-        "csecsebecsével."
-      ],
-      "english": "The shelf was full of glittering trinkets.",
+      "sentence": "A garázsban felhalmozott _____ és a törött csecsebecséktől nehéz volt elférni.",
+      "hint": "junk, twin noun with ablative case on second stem",
+      "answer": "limlomtól",
+      "english": "It was hard to fit in the garage because of the accumulated junk and broken trinkets.",
       "teaches": [
-        "b2-slang-register-vocab"
+        "twin-words-colloquial"
+      ]
+    },
+    {
+      "id": "b2-34-01-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Hétvégén megszabadultunk a pincében felgyűlt limlomtól, bár a sok csip-csup csecsebecsét sajnáltuk kidobni.",
+      "options": [
+        "Over the weekend we cleared out the basement junk, though we hated tossing small trinkets.",
+        "During the move we stored old furniture in the attic and sold valuable porcelain dishes.",
+        "After the renovation we bought decorative trinkets to fill the empty living room shelves."
+      ],
+      "correct": 0,
+      "teaches": [
+        "twin-words-colloquial"
       ]
     },
     {
@@ -228,21 +233,21 @@
       "prompt": [
         {
           "speaker": "Mihály",
-          "text": "Miért haladsz ilyen lassan a munkával?"
+          "text": "Miért haladtatok ilyen lassan a kerti munkával?"
         },
         {
           "speaker": "Katalin",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "Őszintén szólva ma csak ímmel-ámmal dolgozom, mert nagyon kimerült vagyok.",
-        "Őszintén szólva ma csak ímmel-ámra dolgozom, mert nagyon kimerült vagyok.",
-        "Őszintén szólva ma csak ímmel-ámmal dolgozom, mikor nagyon kimerült vagyok."
+        "Annyira sűrű volt a gizgaz az udvaron, hogy délutánra már ímmel-ámmal gyomláltunk.",
+        "Annyira sűrű lett a gizgaz az udvaron, mert délutánra már ímmel-ámmal gyomláltunk.",
+        "Annyira sűrű volt a gizgaz az udvaron, mintha délután már ímmel-ámmal gyomlálnánk."
       ],
       "correct": 0,
       "teaches": [
-        "b2-slang-register-vocab"
+        "annyira-hogy"
       ]
     },
     {
@@ -291,17 +296,17 @@
     {
       "id": "b2-34-01-check-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "Which adverb means 'half-heartedly' or 'reluctantly'?",
+      "question": "Which sentence inflects a Hungarian expressive twin-word accurately?",
       "options": [
-        "ímmel-ámmal",
-        "hercehurca",
-        "gizgaz"
+        "A költözéskor sok hercehurcától és limlomtól szabadultunk meg.",
+        "A költözéskor sok hercétől-hurcától és limtől-lomtól szabadultunk meg.",
+        "A költözéskor sok hercehurcáktól és limtól-lomtól szabadultunk meg."
       ],
       "correct": 0,
       "teaches": [
-        "b2-slang-register-vocab"
+        "twin-words-colloquial"
       ]
     }
   ]

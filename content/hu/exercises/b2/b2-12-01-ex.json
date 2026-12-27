@@ -97,12 +97,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A bizottság a jövő hétig három ____ tervet kapott.",
-      "hint": "kidolgoz, future participle",
-      "answer": "kidolgozandó",
-      "english": "By next week the committee received three plans to be worked out.",
+      "sentence": "A projektvezető egy független mérnökkel _____ a kidolgozandó biztonsági előírásokat.",
+      "hint": "3sg definite past causative of felülvizsgál",
+      "answer": "felülvizsgáltatta",
+      "english": "The project manager had an independent engineer review the safety specifications to be developed.",
       "teaches": [
-        "future-participle-ando"
+        "causative-verbal-derivations"
       ]
     },
     {
@@ -140,12 +140,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A tervezéskor minden figyelembe ____ tényezőt gondosan mérlegeltünk.",
-      "hint": "vesz, future participle (figyelembe vesz)",
-      "answer": "veendő",
-      "english": "During planning, we carefully weighed every factor to be taken into account.",
+      "sentence": "A műszaki vezető szigorúan ügyel _____, hogy minden sürgős teendő megfeleljen az előírásnak.",
+      "hint": "cataphoric demonstrative governed by ügyel before hogy",
+      "answer": "arra",
+      "english": "The technical lead strictly makes sure that every urgent task complies with the specification.",
       "teaches": [
-        "future-participle-ando"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -192,6 +192,22 @@
       ]
     },
     {
+      "id": "b2-12-01-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A főmérnök a szigorú biztonsági előírások szerint átdolgoztatta a kidolgozandó műszaki tervet.",
+      "options": [
+        "The chief engineer had the technical plan revised in accordance with the strict safety regulations.",
+        "The chief engineer drafted the new safety regulations himself before reviewing the action items.",
+        "The design team postponed the urgent engineering tasks because the safety rules remained unclear."
+      ],
+      "correct": 0,
+      "teaches": [
+        "causative-verbal-derivations"
+      ]
+    },
+    {
       "id": "b2-12-01-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
@@ -223,26 +239,23 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Pályázó",
-          "text": "Mire ügyeljünk a terv benyújtásakor?"
+          "speaker": "Anna",
+          "text": "Saját kezűleg módosítottad a csarnok kidolgozandó szellőzési tervét?"
         },
         {
-          "speaker": "Bíráló",
-          "text": "____"
+          "speaker": "Gábor",
+          "text": "_____"
         }
       ],
       "options": [
-        "Minden betartandó előírást és elvégzendő mérést ellenőrizzenek kétszer!",
-        "Minden betartandók előírást és elvégzendő mérést ellenőrizzenek kétszer!",
-        "Minden betartani előírást és elvégezni mérést ellenőrizzenek kétszer!"
+        "Nem, az új előírások miatt a szakértő tervezőirodával dolgoztattam át az egészet.",
+        "Nem, az új előírások miatt a szakértő tervezőirodát saját magam építettem fel.",
+        "Igen, minden megoldandó teendőt ellenőrzés nélkül hagytam a régi tervrajzon."
       ],
       "correct": 0,
       "teaches": [
-        "future-participle-ando"
-      ],
-      "distractor_skills": {
-        "1": "past-participle-adjective"
-      }
+        "causative-verbal-derivations"
+      ]
     },
     {
       "id": "b2-12-01-writing-1",
@@ -270,12 +283,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "State that the team received the measurements to be carried out this week ('az elvégzendő méréseket').",
-          "answer": "A csapat megkapta a héten elvégzendő méréseket."
+          "prompt": "Write a sentence with a pre-nominal participial modifier (e.g. 'az előírás szerint összeállított jegyzék') mentioning 'megoldandó' or 'teendő'.",
+          "answer": "Az új előírás szerint összeállított jegyzék pontosan felsorolja az összes megoldandó teendőt."
         }
       ],
       "teaches": [
-        "future-participle-ando"
+        "participial-clauses"
       ]
     },
     {

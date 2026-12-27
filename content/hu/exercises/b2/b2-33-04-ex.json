@@ -4,33 +4,37 @@
     {
       "id": "b2-33-04-intro-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What are 'fékek és egyensúlyok' in a state?",
+      "question": "Which sentence expresses 'Customs clearance dragged on so long that we missed the afternoon train'?",
       "options": [
-        "rules that stop one part of the state from ruling alone",
-        "rules that let one leader decide everything alone",
-        "rules that fix how much money the state may spend"
+        "Annyira elhúzódott a vámkezelés, hogy lekéstük a délutáni vonatot.",
+        "Annyira elhúzódna a vámkezelés, mintha lekéstük volna a vonatot.",
+        "Ha elhúzódott is a vámkezelés, mégsem késtük le a délutáni vonatot."
       ],
       "correct": 0,
       "teaches": [
-        "b2-political-philosophy-vocab"
-      ]
+        "annyira-hogy"
+      ],
+      "distractor_skills": {
+        "1": "mintha",
+        "2": "even-if-ha-is"
+      }
     },
     {
       "id": "b2-33-04-intro-2",
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Which adjective describes governance based on unquestioned hierarchy and suppression of dissent?",
+      "question": "When do travellers at an airport check-in counter have to pay a 'túlsúlydíj'?",
       "options": [
-        "tekintélyelvű",
-        "demokratikus",
-        "pluralista"
+        "When they reserve temporary accommodation near the railway station.",
+        "When their checked suitcase exceeds the permitted weight limit.",
+        "When a moving company unpacks boxes in their new apartment."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-political-philosophy-vocab"
+        "b2-travel-living-abroad-vocab"
       ]
     },
     {
@@ -40,73 +44,44 @@
       "stage": "controlled",
       "pairs": [
         [
-          "legitimitás",
-          "legitimacy"
+          "költöztetőcég",
+          "moving company, removals firm"
         ],
         [
-          "fékek és egyensúlyok",
-          "checks and balances"
+          "vámkezelés",
+          "customs clearance"
         ],
         [
-          "tekintélyelvű",
-          "authoritarian"
+          "túlsúlydíj",
+          "excess baggage fee"
         ],
         [
-          "jogállamiság",
-          "rule of law"
+          "ideiglenes szállás",
+          "temporary accommodation"
         ],
         [
-          "elszámoltathatóság",
-          "accountability"
+          "berendezkedik",
+          "to settle in, to set up home"
         ]
       ],
       "teaches": [
-        "b2-political-philosophy-vocab"
+        "b2-travel-living-abroad-vocab"
       ]
     },
     {
       "id": "b2-33-04-controlled-2",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Which sentence uses cleft identification to define the rule of law?",
-      "options": [
-        "A jogállamiság az nem más, mint a törvény előtti egyenlőség garanciája.",
-        "A jogállamiság az nem más, hogy a törvény előtti egyenlőség garanciája.",
-        "A jogállamiság az nem más, mert a törvény előtti egyenlőség garanciája."
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-cleft-identification"
-      ]
-    },
-    {
-      "id": "b2-33-04-controlled-3",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Select the sentence explaining authoritarian tendencies with formal causal syntagms:",
-      "options": [
-        "A tekintélyelvű kísértés abból adódott, hogy a válságban gyors megoldásokat vártak a vezetőktől.",
-        "A tekintélyelvű kísértés azzal adódott, hogy a válságban gyors megoldásokat vártak a vezetőktől.",
-        "A tekintélyelvű kísértés annak adódott, hogy a válságban gyors megoldásokat vártak a vezetőktől."
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-cataphoric-clauses"
-      ]
-    },
-    {
-      "id": "b2-33-04-controlled-4",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A demokratikus intézmények stabilitása ____ volt tulajdonítható, hogy a hatalommegosztás hatékonyan érvényesült.",
-      "hint": "to that",
-      "answer": "annak",
-      "english": "The stability of democratic institutions was attributable to the fact that the separation of powers prevailed effectively.",
+      "sentence": "Éppen az az ideiglenes szállás mentett meg minket, _____ indulás előtt foglaltunk le.",
+      "hint": "which, accusative relative pronoun after az",
+      "answers": [
+        "amit",
+        "amelyet"
+      ],
+      "english": "The very temporary accommodation that saved us was the one we booked before departure.",
       "teaches": [
-        "b2-cataphoric-clauses"
+        "b2-cleft-identification"
       ]
     },
     {
@@ -114,134 +89,99 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Éppen az a független igazságszolgáltatás az, ____ garantálja az állampolgárok jogbiztonságát.",
-      "hint": "which / that",
-      "answer": "ami",
-      "english": "Precisely that independent judiciary is that which guarantees the legal certainty of citizens.",
+      "sentence": "_____ nehéz lett a két nagy bőrönd, hogy a pultnál külön túlsúlydíjat számítottak fel.",
+      "hint": "so, degree adverb before adjective and hogy",
+      "answers": [
+        "Annyira",
+        "Olyannyira"
+      ],
+      "english": "The two large suitcases turned out so heavy that an extra excess baggage fee was charged at the counter.",
       "teaches": [
-        "b2-cleft-identification"
+        "annyira-hogy"
       ]
     },
     {
       "id": "b2-33-04-practice-2",
-      "type": "sentence-builder",
-      "category": "grammar",
+      "type": "fill-blank",
+      "category": "vocabulary",
       "stage": "practice",
-      "tiles": [
-        "A",
-        "demokratikus",
-        "legitimitás",
-        "alapja",
-        "a",
-        "szabad",
-        "választások."
-      ],
-      "solution": [
-        "A",
-        "demokratikus",
-        "legitimitás",
-        "alapja",
-        "a",
-        "szabad",
-        "választások."
-      ],
-      "english": "The basis of democratic legitimacy is free elections.",
+      "sentence": "Miután a költöztetőcég felhozta a dobozokat, két nap alatt kényelmesen _____ az új lakásban.",
+      "hint": "berendezkedik, 1pl past",
+      "answer": "berendezkedtünk",
+      "english": "After the moving company brought up the boxes, within two days we settled comfortably into the new flat.",
       "teaches": [
-        "b2-cleft-identification"
+        "b2-travel-living-abroad-vocab"
       ]
     },
     {
       "id": "b2-33-04-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
+      "type": "sentence-builder",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "A vezetők nyilvános ____ a jogállam garanciája.",
-      "hint": "accountability",
-      "answer": "elszámoltathatósága",
-      "english": "The public accountability of leaders is a guarantee of the rule of law.",
+      "tiles": [
+        "Ha",
+        "csúszik",
+        "is",
+        "a",
+        "vámkezelés,",
+        "hétvégére",
+        "nyugodtan",
+        "berendezkedünk."
+      ],
+      "solution": [
+        "Ha",
+        "csúszik",
+        "is",
+        "a",
+        "vámkezelés,",
+        "hétvégére",
+        "nyugodtan",
+        "berendezkedünk."
+      ],
+      "english": "Even if customs clearance runs late, by the weekend we will settle in calmly.",
       "teaches": [
-        "b2-political-philosophy-vocab"
+        "even-if-ha-is"
       ]
     },
     {
-      "id": "b2-33-04-practice-4",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "stage": "practice",
-      "tiles": [
-        "A",
-        "fékek",
-        "és",
-        "egyensúlyok",
-        "rendszere",
-        "nélkülözhetetlen",
-        "a",
-        "jogállamban."
-      ],
-      "solution": [
-        "A",
-        "fékek",
-        "és",
-        "egyensúlyok",
-        "rendszere",
-        "nélkülözhetetlen",
-        "a",
-        "jogállamban."
-      ],
-      "english": "The system of checks and balances is indispensable in a state governed by the rule of law.",
+      "id": "b2-33-04-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Annyira elhúzódott a vámkezelés, hogy ideiglenes szállást kellett foglalnunk.",
+      "english": "Customs clearance dragged on so long that we had to book temporary accommodation.",
       "teaches": [
-        "b2-political-philosophy-vocab"
+        "annyira-hogy"
       ]
     },
     {
       "id": "b2-33-04-dialogue-1",
       "type": "dialogue-complete",
-      "category": "dialogue",
+      "category": "grammar",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Alkotmányjogász",
-          "text": "Miért elengedhetetlen a fékek és egyensúlyok rendszere egy érett demokráciában?"
+          "speaker": "Meg",
+          "text": "Megéri szerinted profi költöztetőcéget fogadni a nemzetközi szállításhoz?"
         },
         {
-          "speaker": "Egyetemi dékán",
-          "text": "____"
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "Mert a hatalom korlátozása az nem más, mint a polgári szabadságjogok legfőbb garanciája.",
-        "Mert a hatalom korlátozása az nem más, hogy a polgári szabadságjogok legfőbb garanciája.",
-        "Mert a hatalom korlátozása az nem más, mintha a polgári szabadságjogok legfőbb garanciája."
+        "Mindenképpen, még akkor megérné őket választani, mintha külön túlsúlydíjat fizettünk volna.",
+        "Mindenképpen, bár annyira olcsó volt a túlsúlydíj, hogy inkább lemondtuk az új bérleményt.",
+        "Mindenképpen, még akkor is megéri őket választani, ha külön díjat kérnek a hétvégi rakodásért."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-cleft-identification"
-      ]
-    },
-    {
-      "id": "b2-33-04-dialogue-2",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Kutató",
-          "text": "Miből adódik a demokratikus intézmények stabilitása?"
-        },
-        {
-          "speaker": "Politikai elemző",
-          "text": "____"
-        }
+        "even-if-ha-is"
       ],
-      "options": [
-        "Főként abból adódóan, hogy a hatalommegosztás elve érvényesül a gyakorlatban.",
-        "Főként arra adódóan, hogy a hatalommegosztás elve érvényesül a gyakorlatban.",
-        "Főként abból adódóan, mert a hatalommegosztás elve érvényesül a gyakorlatban."
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-cataphoric-clauses"
-      ]
+      "distractor_skills": {
+        "0": "mintha",
+        "1": "annyira-hogy"
+      }
     },
     {
       "id": "b2-33-04-writing-1",
@@ -250,56 +190,28 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence defining 'jogállamiság' using 'az nem más, mint...'.",
-          "answer": "A jogállamiság az nem más, mint a törvény előtti egyenlőség és a hatalom korlátozása."
+          "prompt": "Write a sentence with 'annyira ..., hogy' explaining that the moving company ('költöztetőcég') worked so fast that you settled in ('berendezkedik') the very same evening.",
+          "answer": "A költöztetőcég annyira gyorsan dolgozott, hogy még aznap este berendezkedtünk."
         }
       ],
       "teaches": [
-        "b2-cleft-identification"
-      ]
-    },
-    {
-      "id": "b2-33-04-writing-2",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write a constitutional analysis using 'fékek és egyensúlyok' and 'elszámoltathatóság'.",
-          "answer": "A fékek és egyensúlyok rendszere biztosítja a kormányzati elszámoltathatóságot és megakadályozza a tekintélyelvű túlhatalmat."
-        }
-      ],
-      "teaches": [
-        "b2-cleft-identification"
+        "annyira-hogy"
       ]
     },
     {
       "id": "b2-33-04-check-1",
-      "type": "fill-blank",
+      "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "sentence": "A tekintélyelvű rendszer veszélye az nem más, mint a polgári szabadságjogok fokozatos ____.",
-      "hint": "curtailment / restriction",
-      "answer": "korlátozása",
-      "english": "The danger of an authoritarian system is none other than the gradual restriction of civic liberties.",
+      "question": "Which sentence identifies the root cause of a moving delay using 'nem más, mint'?",
+      "options": [
+        "A csúszás fő oka nem más volt, hogy a határon elrendelték a vámkezelést.",
+        "A csúszás fő oka nem más volt, mint a határon elrendelt tételes vámkezelés.",
+        "A csúszás fő oka éppen más volt, mintha a határon vámkezelés zajlott volna."
+      ],
+      "correct": 1,
       "teaches": [
         "b2-cleft-identification"
-      ]
-    },
-    {
-      "id": "b2-33-04-check-2",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "check",
-      "question": "Which term denotes institutional requirement for leaders to justify and take responsibility for actions?",
-      "options": [
-        "elszámoltathatóság",
-        "hatalommegosztás",
-        "jogállamiság"
-      ],
-      "correct": 0,
-      "teaches": [
-        "b2-political-philosophy-vocab"
       ]
     }
   ]

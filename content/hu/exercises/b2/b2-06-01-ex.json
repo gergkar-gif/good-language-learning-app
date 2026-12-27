@@ -81,12 +81,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A mester szelíden ____ mutatott a kert közepén álló kútra.",
-      "hint": "elmosolyodik",
-      "answer": "elmosolyodva",
-      "english": "Breaking into a gentle smile, the master pointed toward the fountain standing in the middle of the garden.",
+      "sentence": "A hatalmas vászon előtt _____ látogatók percekig meg sem szólaltak.",
+      "hint": "standing",
+      "answer": "álló",
+      "english": "The visitors standing before the immense canvas did not speak for minutes.",
       "teaches": [
-        "participle-actions"
+        "participial-clauses"
       ]
     },
     {
@@ -137,12 +137,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A műtermébe ____ a festő azonnal munkához látott.",
-      "hint": "visszatér",
-      "answer": "visszatérve",
-      "english": "Returning to his studio, the painter immediately set to work.",
+      "sentence": "A mester hosszú órákon át _____ a különleges színárnyalatokat a palettán.",
+      "hint": "kept mixing",
+      "answer": "kevergette",
+      "english": "For long hours the master kept patiently mixing the special hues on the palette.",
       "teaches": [
-        "participle-actions"
+        "b2-frequentative-verbs"
       ]
     },
     {
@@ -224,21 +224,21 @@
       "prompt": [
         {
           "speaker": "Látogató",
-          "text": "Hogyan kereste a festő a legszebb színárnyalatot?"
+          "text": "Melyik részlet ragadta meg leginkább a figyelmedet a képen?"
         },
         {
           "speaker": "Kurátor",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "A vászon előtt állva, mosolyogva kereste órákig.",
-        "A vászon előtt állva, mosolyogni kereste órákig.",
-        "A vászon előtt állva, mosolyogve kereste órákig."
+        "A horizont fölött izzanak színárnyalatok ragadtak meg azonnal.",
+        "A horizont fölött izzó színárnyalatok ragadtak meg azonnal.",
+        "A horizont fölött izzottak színárnyalatok ragadtak meg azonnal."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participle-actions"
+        "participial-clauses"
       ]
     },
     {
@@ -267,12 +267,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence describing how the painter walked into the room clutching his sketchbook under his arm ('szorítva').",
-          "answer": "Vázlatfüzetét a hóna alá szorítva lépett be a terembe."
+          "prompt": "Write an art-criticism sentence praising the precision ('pontosság') and proportion ('arányosság') of the contours ('körvonalak').",
+          "answer": "A körvonalak pontossága és a kompozíció arányossága lenyűgözte a nézőket."
         }
       ],
       "teaches": [
-        "participle-actions"
+        "sag-seg-nouns"
       ]
     },
     {
@@ -302,6 +302,22 @@
       "correct": 0,
       "teaches": [
         "b2-aesthetics-vision-creative-obsession-vocab"
+      ]
+    },
+    {
+      "id": "b2-06-01-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A mester által kikevert izzó színárnyalatok azonnal magukra vonták a tekintetet.",
+      "options": [
+        "The glowing hues mixed by the master immediately drew the viewer's gaze.",
+        "The dark outlines sketched on paper gradually faded in the bright hall.",
+        "The massive canvases hung near the entrance overwhelmed the young critic."
+      ],
+      "correct": 0,
+      "teaches": [
+        "participial-clauses"
       ]
     }
   ]

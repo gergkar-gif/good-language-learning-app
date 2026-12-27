@@ -81,16 +81,20 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Select the sentence where \"állítólag\" works as a reportative marker:",
+      "question": "Which sentence reports the refutation of a rumor using natural Hungarian agentless 3rd-person plural?",
       "options": [
-        "A polgármester állítólag lemondott.",
-        "A polgármester állt a ház előtt.",
-        "A polgármester álláspontja világos volt."
+        "A déli híradóban hivatalosan is cáfolták az alaptalan híresztelést.",
+        "A déli híradóban a szóvivő szívesen cáfolná a tegnapi híresztelést.",
+        "A déli híradó után a szerkesztő cáfoltatta a kellemetlen szóbeszédet."
       ],
       "correct": 0,
       "teaches": [
-        "evidentials"
-      ]
+        "agentless-constructions"
+      ],
+      "distractor_skills": {
+        "1": "nek-conditional",
+        "2": "causative-verbal-derivations"
+      }
     },
     {
       "id": "b2-17-01-controlled-4",
@@ -127,30 +131,28 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
+        "botrányt",
+        "mindazonáltal",
         "szóbeszéd",
-        "szerint",
+        "terjedt.",
+        "A",
+        "elsimították,",
         "a",
-        "minisztérium",
-        "új",
-        "főnököt",
-        "kap",
-        "."
+        "tovább"
       ],
       "solution": [
         "A",
-        "szóbeszéd",
-        "szerint",
+        "botrányt",
+        "elsimították,",
+        "mindazonáltal",
         "a",
-        "minisztérium",
-        "új",
-        "főnököt",
-        "kap",
-        "."
+        "szóbeszéd",
+        "tovább",
+        "terjedt."
       ],
-      "english": "According to rumor, the ministry is getting a new boss.",
+      "english": "The scandal was hushed up; nonetheless, the rumor kept spreading.",
       "teaches": [
-        "evidentials"
+        "contrastive-discourse-markers"
       ]
     },
     {
@@ -231,21 +233,21 @@
       "prompt": [
         {
           "speaker": "Kolléga A",
-          "text": "Igaz, hogy bezár az iroda?"
+          "text": "Miért nem osztod meg ezt az izgalmas internetes bejegyzést?"
         },
         {
           "speaker": "Kolléga B",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "A szóbeszéd szerint igen, de az igazgató szerint ez csak híresztelés.",
-        "Biztosan bezár, hiszen az igazgató szerint ez csak híresztelés.",
-        "A szóbeszéd szerint igen, ezért az igazgató szerint ez csak híresztelés."
+        "Mert a reggeli értekezleten már megbeszéltük az új heti munkarendet.",
+        "Mert üres híresztelésnek tűnik, hiszen egyetlen forrást sem jelöl meg.",
+        "Mert a szerkesztőség péntek reggel teszi közzé a hivatalos interjút."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "evidentials"
+        "discourse-particles"
       ]
     },
     {
@@ -287,12 +289,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "check",
-      "sentence": "A szomszéd városban ____ nagy baleset történt.",
-      "hint": "allegedly / reportedly",
-      "answer": "állítólag",
-      "english": "In the neighbouring town a big accident has reportedly happened.",
+      "sentence": "A hivatalos vizsgálat végére minden kellemetlen félreértés békésen _____.",
+      "hint": "became cleared up on its own, past 3sg middle verb",
+      "answer": "tisztázódott",
+      "english": "By the end of the official inquiry, every unpleasant misunderstanding was amicably cleared up.",
       "teaches": [
-        "evidentials"
+        "agentless-constructions"
       ]
     },
     {
@@ -309,6 +311,22 @@
       "correct": 0,
       "teaches": [
         "b2-information-overload-rumor-verification-vocab"
+      ]
+    },
+    {
+      "id": "b2-17-01-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A délutáni sajtótájékoztatón határozottan cáfolták az igazgató lemondásáról szóló híresztelést.",
+      "options": [
+        "At the afternoon press briefing, the rumor about the director's resignation was firmly denied.",
+        "In the morning newspaper, the reporter personally confirmed the minister's sudden departure.",
+        "During the evening broadcast, the host quietly repeated the unverified neighborhood gossip."
+      ],
+      "correct": 0,
+      "teaches": [
+        "agentless-constructions"
       ]
     }
   ]

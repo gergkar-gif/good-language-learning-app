@@ -81,12 +81,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Új látomással ____ hagyta el a kertet, és a műtermébe sietett.",
-      "hint": "eltelik",
-      "answer": "eltelve",
-      "english": "Filled with a new vision, he left the garden and hurried to his studio.",
+      "sentence": "A belső viharokból _____ remekmű végül mély harmóniát áraszt.",
+      "hint": "feeding on",
+      "answer": "táplálkozó",
+      "english": "The masterpiece feeding on inner storms ultimately radiates deep harmony.",
       "teaches": [
-        "participle-actions"
+        "participial-clauses"
       ]
     },
     {
@@ -135,12 +135,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A mester ____ figyelte a kertet.",
-      "hint": "lecsendesedik",
-      "answer": "lecsendesedve",
-      "english": "Growing quiet, the master watched the garden.",
+      "sentence": "Az idős gyűjtő csendben _____ a falon függő cédrusfestmény részleteit.",
+      "hint": "kept examining",
+      "answer": "nézegette",
+      "english": "The elderly collector quietly kept examining the details of the cedar painting hanging on the wall.",
       "teaches": [
-        "participle-actions"
+        "b2-frequentative-verbs"
       ]
     },
     {
@@ -223,22 +223,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Tanár",
-          "text": "Hogyan dolgozott a festő az éjszaka a műteremben?"
+          "speaker": "Látogató",
+          "text": "Mikor csendesedett le végül a művész nyugtalan, megszállott lelke?"
         },
         {
-          "speaker": "Diák",
-          "text": "____"
+          "speaker": "Kurátor",
+          "text": "_____"
         }
       ],
       "options": [
-        "Lecsendesedve figyelt, aztán új látomással eltelve festett egész éjjel.",
-        "Lecsendesedni figyelt, aztán új látomással eltelve festett egész éjjel.",
-        "Lecsendesedve figyelt, aztán új látomással eltelva festett egész éjjel."
+        "A nagy remekmű befejezésekor csak lecsendesedett igazán.",
+        "Csak a nagy remekmű befejezésekor lecsendesedett igazán.",
+        "Csak a nagy remekmű befejezésekor csendesedett le igazán."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "participle-actions"
+        "b2-focus-inversion"
       ]
     },
     {
@@ -267,12 +267,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence saying that the garden gate was not locked, only pulled shut, and the painter walked in.",
-          "answer": "A kapu nem volt zárva, csak be volt hajtva, ezért a festő belépett."
+          "prompt": "Use a concessive clause ('Hozzon bármekkora áldozatot is az alkotói megszállottság...') to say that a true masterpiece creates lasting harmony.",
+          "answer": "Hozzon bármekkora áldozatot is az alkotói megszállottság, az igazi remekmű maradandó harmóniát teremt."
         }
       ],
       "teaches": [
-        "participle-actions"
+        "concessive-indefinites"
       ]
     },
     {
@@ -342,6 +342,22 @@
         "Lefekszik aludni, és másnap elfelejti a kertet."
       ],
       "correct": 0
+    },
+    {
+      "id": "b2-06-05-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Csak évtizedekkel később ismerték fel a magányos művész remekműveinek harmóniáját.",
+      "options": [
+        "Contemporary collectors immediately praised the harmony of his early sketches.",
+        "Even his closest friends doubted the meaning of his monumental landscapes.",
+        "Decades passed before people recognized the harmony of the lone artist's masterpieces."
+      ],
+      "correct": 2,
+      "teaches": [
+        "b2-focus-inversion"
+      ]
     }
   ]
 }

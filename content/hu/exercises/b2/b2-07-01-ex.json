@@ -69,12 +69,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "____ az adatok pontosak, akkor a számítás is jó.",
-      "hint": "if",
-      "answer": "Ha",
-      "english": "If the data are accurate, then the calculation is good too.",
+      "sentence": "A szigorú előfeltételek mellett _____ kísérleti vizsgálat igazolta az új feltevést.",
+      "hint": "past participle of elvégez used as a prenominal modifier",
+      "answer": "elvégzett",
+      "english": "The experimental study carried out under strict prerequisites confirmed the new hypothesis.",
       "teaches": [
-        "ha-clause"
+        "participial-clauses"
       ]
     },
     {
@@ -93,17 +93,17 @@
     {
       "id": "b2-07-01-controlled-4",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "question": "Select the phrase that means 'in the specific event that':",
+      "question": "Which sentence uses correct focus word order and preverb inversion for 'Only when every prerequisite holds is the hypothesis confirmed'?",
       "options": [
-        "abban az esetben, ha",
-        "annak ellenére, hogy",
-        "abból a célból, hogy"
+        "Csak minden előfeltétel teljesülésekor igazolódik be a kísérleti feltevés.",
+        "Csak minden előfeltétel teljesülésekor beigazolódik a kísérleti feltevés.",
+        "Minden előfeltétel teljesülésekor csak beigazolódik a kísérleti feltevés."
       ],
       "correct": 0,
       "teaches": [
-        "b2-scientific-discovery-hypothesis-vocab"
+        "b2-focus-inversion"
       ]
     },
     {
@@ -192,6 +192,22 @@
       ]
     },
     {
+      "id": "b2-07-01-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A szigorú előfeltételek mellett elvégzett kísérleti mérés végül maradéktalanul beigazolódott.",
+      "options": [
+        "The experimental measurement carried out under strict prerequisites finally proved completely true.",
+        "The preliminary hypothesis proposed without clear prerequisites was rejected before the first test.",
+        "The experimental measurement failed because the required laboratory conditions were never met."
+      ],
+      "correct": 0,
+      "teaches": [
+        "participial-clauses"
+      ]
+    },
+    {
       "id": "b2-07-01-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
@@ -223,22 +239,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Orvos",
-          "text": "Mikor vizsgáljuk meg újra a beteget?"
+          "speaker": "Professzor",
+          "text": "Elfogadhatjuk már ezt az ígéretes kísérleti feltevést?"
         },
         {
-          "speaker": "Kollégája",
-          "text": "____"
+          "speaker": "Kutató",
+          "text": "_____"
         }
       ],
       "options": [
-        "Abban az esetben, ha a beteg újra rosszul lesz.",
-        "Abban az esetben, ha a beteg újra rosszul lett.",
-        "Abban az esetben a beteg újra rosszul lesz."
+        "Bármilyen ígéretesnek tűnik is a feltevés, csak akkor érvényes, amennyiben a mérés pontos.",
+        "Bármilyen ígéretesnek tűnik a feltevés, amennyiben minden előfeltétel azonnal elmarad.",
+        "Akármennyire ígéretes volt a feltevés, mert egyetlen kísérleti előfeltétel sem számít."
       ],
       "correct": 0,
       "teaches": [
-        "b2-scientific-discovery-hypothesis-vocab"
+        "concessive-indefinites"
       ]
     },
     {
@@ -263,12 +279,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write that the experiment succeeds provided that every figure is accurate.",
-          "answer": "A kísérlet sikerül, amennyiben minden adat pontos."
+          "prompt": "Write a Hungarian sentence stating that accuracy ('pontosság') and reliability ('megbízhatóság') are prerequisites ('előfeltétel') if ('amennyiben') a hypothesis ('feltevés') is tested.",
+          "answer": "A pontosság és a megbízhatóság alapvető előfeltétel, amennyiben egy kísérleti feltevést vizsgálunk."
         }
       ],
       "teaches": [
-        "b2-scientific-discovery-hypothesis-vocab"
+        "sag-seg-nouns"
       ]
     },
     {

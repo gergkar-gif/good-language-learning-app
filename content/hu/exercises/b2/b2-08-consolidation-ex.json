@@ -38,15 +38,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "What does 'Meg lehetett volna előzni a bajt' mean?",
+      "question": "Which sentence contains a well-formed pre-nominal participial clause?",
       "options": [
-        "The trouble could have been prevented.",
-        "The trouble was impossible to prevent.",
-        "We must prevent the trouble tomorrow."
+        "A beteg által aláíró beleegyező nyilatkozat az orvosi dokumentáció része.",
+        "A nyilatkozat beteg által aláírt beleegyező az orvosi dokumentáció része.",
+        "A beteg által aláírt beleegyező nyilatkozat az orvosi dokumentáció része."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "kellett-volna"
+        "participial-clauses"
       ]
     },
     {
@@ -78,14 +78,14 @@
     {
       "id": "b2-08-consolidation-6",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "____ sejtette a család, hogy a láz mögött nagy baj lappang.",
-      "hint": "probably",
-      "answer": "Valószínűleg",
-      "english": "The family probably suspected that a serious trouble was lurking behind the fever.",
+      "sentence": "Bármilyen nehéz döntés előtt _____ is az orvos, a beteg önrendelkezését tiszteletben kell tartania.",
+      "hint": "3sg present indicative verb meaning stands or faces",
+      "answer": "áll",
+      "english": "Whatever difficult decision the physician faces, the patient's autonomy must be respected.",
       "teaches": [
-        "b2-medicine-ethics-responsibility-vocab"
+        "concessive-indefinites"
       ]
     },
     {
@@ -118,15 +118,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "in-context",
-      "question": "Choose the sentence that accurately contrasts past hindsight with present duty:",
+      "question": "Which sentence uses contrastive topic structure to weigh clinical intent against an adverse outcome?",
       "options": [
-        "Nem szabadott volna halogatnunk a vizsgálatot, most viszont azonnal segítenünk kell.",
-        "Nem szabadott volna halogatnunk a vizsgálatot, most viszont azonnal segítenünk kellett volna.",
-        "Nem kellett volna szabadnunk halogatni a vizsgálatot, most segítenünk kell."
+        "A gondosság ugyan példás volt, a váratlan szövődményt mégsem lehetett teljesen megelőzni.",
+        "Mivel a gondosság példás volt, ezért egyetlen szövődmény sem alakult ki a kezelés alatt.",
+        "Sem a szakmai gondosság nem hiányzott, sem a műtéti kockázatot nem kellett mérlegelni."
       ],
       "correct": 0,
       "teaches": [
-        "kellett-volna"
+        "b2-contrastive-topic"
       ]
     },
     {
@@ -143,6 +143,17 @@
       "correct": 0,
       "teaches": [
         "b2-medicine-ethics-responsibility-vocab"
+      ]
+    },
+    {
+      "id": "b2-08-consolidation-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A kellő gondossággal meghozott orvosi döntés tiszteletben tartja a beteg önrendelkezését.",
+      "english": "A medical decision made with due care respects the patient's self-determination.",
+      "teaches": [
+        "participial-clauses"
       ]
     },
     {
@@ -179,30 +190,32 @@
       "category": "grammar",
       "stage": "produce",
       "tiles": [
-        "Korai",
-        "kezeléssel",
-        "el",
-        "lehetett",
-        "volna",
-        "kerülni",
+        "Csak",
         "a",
-        "szövődményt",
-        "."
+        "kockázatok",
+        "mérlegelése",
+        "után",
+        "hozható",
+        "meg",
+        "a",
+        "felelős",
+        "döntés."
       ],
       "solution": [
-        "Korai",
-        "kezeléssel",
-        "el",
-        "lehetett",
-        "volna",
-        "kerülni",
+        "Csak",
         "a",
-        "szövődményt",
-        "."
+        "kockázatok",
+        "mérlegelése",
+        "után",
+        "hozható",
+        "meg",
+        "a",
+        "felelős",
+        "döntés."
       ],
-      "english": "With early treatment, the complication could have been avoided.",
+      "english": "Only after weighing the risks can the responsible decision be made.",
       "teaches": [
-        "kellett-volna"
+        "b2-focus-inversion"
       ]
     },
     {

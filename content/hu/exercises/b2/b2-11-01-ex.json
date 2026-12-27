@@ -2,78 +2,58 @@
   "lesson": "b2-11-01",
   "exercises": [
     {
-      "id": "b2-11-01-intro-1",
+      "id": "b2-11-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does the transitive verb 'felzaklat' mean?",
+      "question": "Which sentence expresses 'Károly had a complete blood panel done before the specialist appointment'?",
       "options": [
-        "to disturb deeply",
-        "to soothe to sleep",
-        "to reward generously"
+        "Károly teljes vérképet csináltatott a szakrendelés előtt.",
+        "Károly teljes vérképet csinált a szakrendelés előtt.",
+        "Károly teljes vérképe megjavult a szakrendelés előtt."
       ],
       "correct": 0,
       "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
-      ]
-    },
-    {
-      "id": "b2-11-01-intro-2",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "introduce",
-      "question": "Which noun means 'anxiety / anguish'?",
-      "options": [
-        "szorongás",
-        "öröm",
-        "nyugalom"
+        "causative-verbal-derivations"
       ],
-      "correct": 0,
-      "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
-      ]
+      "distractor_skills": {
+        "1": "definite-past",
+        "2": "past-tense-indefinite"
+      }
     },
     {
-      "id": "b2-11-01-controlled-1",
+      "id": "b2-11-01-introduce-2",
       "type": "matching",
       "category": "vocabulary",
-      "stage": "controlled",
+      "stage": "introduce",
       "pairs": [
         [
-          "felzaklat",
-          "to upset / to agitate"
+          "szakrendelés",
+          "specialist clinic, outpatient consultation"
         ],
         [
-          "feloldódik",
-          "to dissolve / be released (of tension)"
+          "beutaló",
+          "medical referral"
         ],
         [
-          "elmélyül",
-          "to become absorbed in (-ban/-ben)"
+          "előjegyzés",
+          "appointment booking, advance registration"
         ],
         [
-          "elidegenedik",
-          "to become estranged (-tól/-től)"
+          "vérkép",
+          "blood count, blood panel"
+        ],
+        [
+          "megvizsgáltat",
+          "to have examined"
+        ],
+        [
+          "felírat",
+          "to have prescribed"
         ]
       ],
       "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
-      ]
-    },
-    {
-      "id": "b2-11-01-controlled-2",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Choose the correct verb form: 'A váratlan levél mélyen ____ a családot.' (transitive: upset)",
-      "options": [
-        "felzaklatta",
-        "felzaklatódott",
-        "megnyugodott"
-      ],
-      "correct": 0,
-      "teaches": [
-        "mediopassive-verbs-odik"
+        "b2-healthcare-medical-consultations-vocab"
       ]
     },
     {
@@ -81,12 +61,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A feszültség lassan ____ a teremben, amikor mindenki őszintén megszólalt.",
-      "hint": "feloldódik, past 3sg",
-      "answer": "feloldódott",
-      "english": "The tension slowly dissolved in the room when everyone spoke up honestly.",
+      "sentence": "Mivel elfogyott a gyógyszere, Anna telefonon _____ egy újabb dobozt a háziorvossal.",
+      "hint": "felírat, 3sg indefinite past",
+      "answer": "felíratott",
+      "english": "Since her medicine had run out, Anna had a new box prescribed by the GP over the phone.",
       "teaches": [
-        "mediopassive-verbs-odik"
+        "causative-verbal-derivations"
       ]
     },
     {
@@ -94,209 +74,146 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A jó szavak hatására a beteg végre ____.",
-      "hint": "megnyugszik, past 3sg",
-      "answer": "megnyugodott",
-      "english": "Because of the kind words, the patient finally calmed down.",
+      "sentence": "Meg nem halogatta tovább a dolgot: pénteken _____ magát a belgyógyásszal.",
+      "hint": "megvizsgáltat, 3sg definite past",
+      "answer": "megvizsgáltatta",
+      "english": "Meg did not put the matter off any longer: on Friday she had herself examined by the internist.",
       "teaches": [
-        "mediopassive-verbs-odik"
+        "causative-verbal-derivations"
       ]
     },
     {
-      "id": "b2-11-01-practice-1",
+      "id": "b2-11-01-practice-5",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "kölcsönös",
-        "hallgatás",
-        "fokozatosan",
-        "elidegenítette",
-        "őket",
-        "egymástól."
+        "Előjegyzés",
+        "nélkül",
+        "csak",
+        "sürgős",
+        "beutalóval",
+        "vizsgáltathatod",
+        "meg",
+        "magad."
       ],
       "solution": [
-        "A",
-        "kölcsönös",
-        "hallgatás",
-        "fokozatosan",
-        "elidegenítette",
-        "őket",
-        "egymástól."
+        "Előjegyzés",
+        "nélkül",
+        "csak",
+        "sürgős",
+        "beutalóval",
+        "vizsgáltathatod",
+        "meg",
+        "magad."
       ],
-      "english": "Mutual silence gradually alienated them from each other.",
+      "english": "Without an advance booking, you can only have yourself examined with an urgent referral.",
       "teaches": [
-        "mediopassive-verbs-odik"
+        "causative-verbal-derivations"
       ]
     },
     {
-      "id": "b2-11-01-practice-2",
-      "type": "fill-blank",
+      "id": "b2-11-01-practice-6",
+      "type": "multiple-choice",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Az orvos csendben figyelte, ahogy a beteg ____ az emlékeiben.",
-      "hint": "to become absorbed (present, 3sg)",
-      "answer": "elmélyül",
-      "english": "The doctor quietly watched as the patient became absorbed in his memories.",
-      "teaches": [
-        "mediopassive-verbs-odik"
-      ]
-    },
-    {
-      "id": "b2-11-01-practice-3",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "practice",
-      "sentence": "A kimondatlan gondokból gyakran nagy belső ____ születik.",
-      "hint": "anxiety",
-      "answer": "szorongás",
-      "english": "Unspoken worries often give rise to great inner anxiety.",
-      "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
-      ]
-    },
-    {
-      "id": "b2-11-01-practice-4",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "stage": "practice",
-      "tiles": [
-        "Az",
-        "őszinte",
-        "vallomás",
-        "után",
-        "a",
-        "szorongás",
-        "feloldódott",
-        "benne."
+      "question": "Which sentence contrasts an arranged causative action with a spontaneous bodily improvement?",
+      "options": [
+        "Miután friss vérképet csináltatott, látszott, hogy szépen javult az állapota.",
+        "Miután friss vérképet csinált, látszott, hogy szépen javított az állapota.",
+        "Miután friss vérképet csináltatott, látszott, hogy szépen javított az állapota."
       ],
-      "solution": [
-        "Az",
-        "őszinte",
-        "vallomás",
-        "után",
-        "a",
-        "szorongás",
-        "feloldódott",
-        "benne."
-      ],
-      "english": "After the honest confession, the anxiety dissolved within him.",
+      "correct": 0,
       "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
+        "causative-verbal-derivations"
       ]
     },
     {
-      "id": "b2-11-01-dialogue-1",
+      "id": "b2-11-01-listening-7",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A kardiológiai szakrendelésre beutalót kell kérni, és online előjegyzés is szükséges.",
+      "options": [
+        "You can walk into the cardiology clinic without a referral or an online booking.",
+        "You must request a referral for the cardiology clinic, and an online booking is needed too.",
+        "You only need an online booking for the cardiology clinic if you have no blood panel."
+      ],
+      "correct": 1,
+      "teaches": [
+        "b2-healthcare-medical-consultations-vocab"
+      ]
+    },
+    {
+      "id": "b2-11-01-dialogue-8",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Barát",
-          "text": "Miért voltál olyan nyugtalan tegnap a találkozón?"
+          "speaker": "Meg",
+          "text": "Sikerült már időpontot foglalnod a bőrgyógyászati szakrendelésre?"
         },
         {
-          "speaker": "Kapitány",
-          "text": "____"
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "Egy régi emlék felzaklatott, de mire véget ért a beszélgetésünk, megnyugodtam.",
-        "Egy régi emlék felzaklatódott engem, de mire véget ért a beszélgetésünk, megnyugodtam.",
-        "Egy régi emlék felzaklatott, de mire véget ért a beszélgetésünk, megnyugtattam."
+        "Még nem, előbb beutalót kell írnom a saját háziorvosomnak a vizsgálathoz.",
+        "Igen, már kértem előjegyzést, és a háziorvossal felírattam az új kenőcsöt is.",
+        "Igen, már megvizsgáltam a szakorvost, és felírtam neki a friss vérképet is."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "mediopassive-verbs-odik"
+        "causative-verbal-derivations"
       ]
     },
     {
-      "id": "b2-11-01-dialogue-2",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Terapeuta",
-          "text": "Hogyan változott a kapcsolatuk mostanában?"
-        },
-        {
-          "speaker": "Páciens",
-          "text": "____"
-        }
-      ],
-      "options": [
-        "Sajnos egyre jobban elidegenedtünk egymástól, mert a hallgatás csak elmélyítette a félreértéseket.",
-        "Sajnos egyre jobban elidegenítettünk egymástól, mert a hallgatás csak elmélyítette a félreértéseket.",
-        "Sajnos egyre jobban elidegenedtünk egymástól, mert a hallgatás csak elmélyült a félreértéseket."
-      ],
-      "correct": 0,
-      "teaches": [
-        "mediopassive-verbs-odik"
-      ]
-    },
-    {
-      "id": "b2-11-01-writing-1",
+      "id": "b2-11-01-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence contrasting 'megnyugtat' and 'megnyugszik' (e.g. her words calmed him, so he finally calmed down).",
-          "answer": "A felesége szavai megnyugtatták a kapitányt, így végre ő is megnyugodott."
-        },
-        {
-          "prompt": "Write a sentence using 'elmélyít' (transitive) or 'elmélyül' (intransitive) in a psychological context.",
-          "answer": "A közös önvizsgálat nem elidegenítette őket, hanem elmélyítette a bizalmukat."
+          "prompt": "Write a Hungarian sentence saying that you had a full blood panel done ('vérképet csináltat') before the specialist clinic ('szakrendelés').",
+          "answer": "A szakrendelés előtt teljes vérképet csináltattam a kerületi laborban."
         }
       ],
       "teaches": [
-        "mediopassive-verbs-odik"
+        "causative-verbal-derivations"
       ]
     },
     {
-      "id": "b2-11-01-writing-2",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "State that once he spoke openly about his dream, the inner anxiety dissolved ('feloldódott').",
-          "answer": "Miután őszintén beszélt az álmáról, a belső szorongás lassan feloldódott benne."
-        }
-      ],
-      "teaches": [
-        "mediopassive-verbs-odik"
-      ]
-    },
-    {
-      "id": "b2-11-01-check-1",
+      "id": "b2-11-01-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which sentence correctly uses an intransitive middle verb?",
+      "question": "How do you correctly say 'I had my regular medication prescribed by the GP'?",
       "options": [
-        "A két régi barát az évek során teljesen elidegenedett egymástól.",
-        "A két régi barát az évek során teljesen elidegenített egymástól.",
-        "A két régi barát az évek során teljesen felzaklatott egymástól."
+        "Felírtam az állandó gyógyszeremet a háziorvossal.",
+        "Felírtattam az állandó gyógyszeremet a háziorvossal.",
+        "Felírattam az állandó gyógyszeremet a háziorvossal."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "mediopassive-verbs-odik"
-      ]
+        "causative-verbal-derivations"
+      ],
+      "distractor_skills": {
+        "0": "definite-past"
+      }
     },
     {
-      "id": "b2-11-01-check-2",
+      "id": "b2-11-01-check-11",
       "type": "fill-blank",
       "category": "vocabulary",
       "stage": "check",
-      "sentence": "A hirtelen jött rossz hír mindenkit mélyen ____.",
-      "hint": "felzaklat, past 3sg indefinite",
-      "answer": "felzaklatott",
-      "english": "The sudden bad news deeply upset everyone.",
+      "sentence": "A reumatológiai szakrendelésre nem elég az online előjegyzés: háziorvosi _____ is kell.",
+      "hint": "medical referral, nominative singular",
+      "answer": "beutaló",
+      "english": "An online booking is not enough for the rheumatology clinic: a GP referral is also required.",
       "teaches": [
-        "b2-unconscious-dreams-inner-conflict-vocab"
+        "b2-healthcare-medical-consultations-vocab"
       ]
     }
   ]

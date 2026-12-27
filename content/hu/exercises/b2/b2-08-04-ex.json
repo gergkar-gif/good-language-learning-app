@@ -67,14 +67,14 @@
     {
       "id": "b2-08-04-controlled-2",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "sentence": "____ tudta a főnök, hogy a régi szabályok veszélyesek.",
-      "hint": "probably",
-      "answer": "Valószínűleg",
-      "english": "The boss probably knew that the old rules were dangerous.",
+      "sentence": "A szakmai _____ és a makacs előítélet sokáig akadályozta Semmelweis felfedezésének elfogadását.",
+      "hint": "abstract noun in ság meaning figurative blindness from vak",
+      "answer": "vakság",
+      "english": "Professional blindness and stubborn prejudice hindered the acceptance of Semmelweis's discovery for a long time.",
       "teaches": [
-        "b2-medicine-ethics-responsibility-vocab"
+        "sag-seg-nouns"
       ]
     },
     {
@@ -93,17 +93,17 @@
     {
       "id": "b2-08-04-controlled-4",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "question": "Which sentence says 'It may be that he did not notice the signs'?",
+      "question": "Which sentence places a pre-nominal participial modifier correctly before 'fertőzést'?",
       "options": [
-        "Lehet, hogy nem vette észre a jeleket.",
-        "Lehet, hogy nem veszi észre a jeleket.",
-        "Lehet, hogy nem észrevette a jeleket."
+        "Az orvosok nem ismerték fel a kórtermekben észrevétlenül lappangott fertőzést.",
+        "Az orvosok nem ismerték fel a kórtermekben észrevétlenül lappangó fertőzést.",
+        "Az orvosok nem ismerték fel a fertőzést kórtermekben észrevétlenül lappangó."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-medicine-ethics-responsibility-vocab"
+        "participial-clauses"
       ]
     },
     {
@@ -190,6 +190,17 @@
       ]
     },
     {
+      "id": "b2-08-04-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Csak kellő előrelátással ismerhető fel időben a sokáig tünetmentesen lappangó fertőzés.",
+      "english": "Only with due foresight can the infection lurking asymptomatically for a long time be recognized in time.",
+      "teaches": [
+        "b2-focus-inversion"
+      ]
+    },
+    {
       "id": "b2-08-04-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
@@ -221,22 +232,22 @@
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Nelli",
-          "text": "Biztosan hibás vagyok, mert nem vettem észre a bajt?"
+          "speaker": "Péter",
+          "text": "Miért nem fogadták el azonnal a kézmosás életmentő jelentőségét?"
         },
         {
-          "speaker": "Orvos",
-          "text": "____"
+          "speaker": "Dóra",
+          "text": "_____"
         }
       ],
       "options": [
-        "Kétlem, hogy ezt a bajt bárki észrevette volna.",
-        "Kétlem, hogy ezt a bajt bárki észrevett volna.",
-        "Igen, kétlem, hogy ezt a bajt bárki észrevette volna."
+        "Mert bármilyen erős előítélet élt bennük, a szakma azonnal felismerte az igazságot.",
+        "Mert a korabeli klinikai osztályokon alig tapasztaltak súlyos, lappangó betegséget.",
+        "Mert bármilyen világos volt is az előrelátás, a szakmai vakság erősebbnek bizonyult."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-medicine-ethics-responsibility-vocab"
+        "concessive-indefinites"
       ]
     },
     {
@@ -261,12 +272,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write: Perhaps they knew about the trouble.",
-          "answer": "Talán tudtak a bajról."
+          "prompt": "Write a contrastive-topic sentence ('... ugyan ..., ... azonban ...') using 'felismer', 'lappang', and 'előítélet'.",
+          "answer": "Semmelweis ugyan korán felismerte a lappangó veszély okát, kortársai előítélete azonban sokáig megmaradt."
         }
       ],
       "teaches": [
-        "b2-medicine-ethics-responsibility-vocab"
+        "b2-contrastive-topic"
       ]
     },
     {

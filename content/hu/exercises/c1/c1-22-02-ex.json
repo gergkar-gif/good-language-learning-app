@@ -4,30 +4,34 @@
     {
       "id": "c1-22-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit csinál a modell a tokenizálással?",
+      "question": "Which sentence politely asks for the floor to add a specific point using *hadd*?",
       "options": [
-        "A szöveget kis egységekre bontja.",
-        "A régi könyveket eladja a boltnak.",
-        "Az új szavakat hangosan mondja."
+        "Hadd fűzzem hozzá ezt a fontos részletet!",
+        "Hadd fűzöm hozzá ezt a fontos részletet!",
+        "Hadd fűzném hozzá ezt a fontos részletet!"
       ],
       "correct": 0,
       "teaches": [
-        "c1-computational-linguistics-vocab"
-      ]
+        "optative-subjunctive"
+      ],
+      "distractor_skills": {
+        "1": "definite-vs-indefinite-conjugation",
+        "2": "nek-conditional"
+      }
     },
     {
       "id": "c1-22-02-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A neurális hálózat másodpercek alatt _____ a nyers szöveget.",
-      "hint": "feldolgoz, 3sg",
-      "answer": "feldolgozza",
-      "english": "The neural network processes the raw text in seconds. (English would say: the raw text is processed by the neural network.)",
+      "sentence": "Ne haragudj, hogy közbevágok, de hadd _____ egy rövid kérdést!",
+      "hint": "kérdez, 1sg indefinite subjunctive",
+      "answer": "kérdezzek",
+      "english": "Sorry to cut in, but let me ask a quick question!",
       "teaches": [
-        "agentless-constructions"
+        "optative-subjunctive"
       ]
     },
     {
@@ -37,24 +41,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "tokenizálás",
-          "szövegek matematikai egységekre darabolása"
+          "hadd",
+          "let (me/us), allow to"
         ],
         [
-          "szóbeágyazás",
-          "a szavak jelentése számokkal leírva"
+          "közbevág",
+          "to cut in, to interject"
         ],
         [
-          "tanítókorpusz",
-          "a gép tanulásához használt nagy szöveggyűjtemény"
+          "szóhoz jut",
+          "to get a word in"
         ],
         [
-          "neurális hálózat",
-          "az agyat utánzó gépi tanulási rendszer"
+          "hozzáfűz",
+          "to add a remark"
+        ],
+        [
+          "szót kér",
+          "to ask for the floor"
         ]
       ],
       "teaches": [
-        "c1-computational-linguistics-vocab"
+        "c1-wishes-hypotheticals-vocab"
       ]
     },
     {
@@ -62,17 +70,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A modellben minden beírt mondat számsorrá _____.",
-      "hint": "turns into, intransitive",
-      "answers": [
-        "alakul",
-        "alakul át",
-        "változik",
-        "változik át"
-      ],
-      "english": "In the model, every typed sentence is turned into a sequence of numbers.",
+      "sentence": "Péter még alig jutott szóhoz a vitában; hadd _____ el ő is a véleményét!",
+      "hint": "elmond, 3sg definite subjunctive, preverb stays in front after hadd",
+      "answer": "mondja",
+      "english": "Péter has barely got a word in during the debate; let him state his opinion too!",
       "teaches": [
-        "agentless-constructions"
+        "optative-subjunctive"
       ]
     },
     {
@@ -81,80 +84,101 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Az",
-        "adatokat",
-        "titkosított",
-        "szervereken",
-        "tárolják."
+        "Kérlek,",
+        "ne",
+        "vágj",
+        "közbe,",
+        "hadd",
+        "mondjam",
+        "végig",
+        "a",
+        "gondolatot!"
       ],
-      "solutions": [
-        [
-          "Az",
-          "adatokat",
-          "titkosított",
-          "szervereken",
-          "tárolják."
-        ]
+      "solution": [
+        "Kérlek,",
+        "ne",
+        "vágj",
+        "közbe,",
+        "hadd",
+        "mondjam",
+        "végig",
+        "a",
+        "gondolatot!"
       ],
-      "english": "The data is stored on encrypted servers.",
+      "english": "Please don't cut in, let me finish the thought!",
       "teaches": [
-        "agentless-constructions"
+        "optative-subjunctive"
       ]
     },
     {
-      "id": "c1-22-02-dialogue-6",
+      "id": "c1-22-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Mielőtt szavaznánk, hadd kérjek szót egy percre!",
+      "english": "Before we vote, let me ask for the floor for a minute!",
+      "teaches": [
+        "optative-subjunctive"
+      ]
+    },
+    {
+      "id": "c1-22-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Informatikus",
-          "text": "Hogyan működik a gépi fordítóprogram?"
+          "speaker": "Károly",
+          "text": "Szerintem ezzel le is zárhatjuk a mai megbeszélést."
         },
         {
-          "speaker": "Algoritmusfejlesztő",
-          "text": "Először tokenekre bontja a mondatot, aztán valószínűségek alapján _____ meg a választ."
+          "speaker": "Meg",
+          "text": "_____"
         }
       ],
       "options": [
-        "fogalmazza",
-        "fogalmaz",
-        "fogalmazva"
+        "Várj még egy percet, bárcsak hozzáfűzzek egy fontos észrevételt!",
+        "Várj még egy percet, hadd fűzzek hozzá egy fontos észrevételt!",
+        "Várj még egy percet, nehogy hozzáfűzzek egy fontos észrevételt!"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "agentless-constructions"
-      ]
+        "optative-subjunctive"
+      ],
+      "distractor_skills": {
+        "0": "barcsak-wish",
+        "2": "nehogy-purpose"
+      }
     },
     {
-      "id": "c1-22-02-production-7",
+      "id": "c1-22-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write this in natural modern Hungarian, without a passive: 'The user data is analysed and converted into vectors.'",
-          "answer": "A rendszer elemzi a felhasználói adatokat, és vektorokká alakítja őket."
+          "prompt": "Politely ask a group to let Anna finish speaking because she barely got a word in ('szóhoz jut').",
+          "answer": "Kérlek, hadd fejezze be Anna is, mert eddig alig jutott szóhoz!"
         }
       ],
       "teaches": [
-        "agentless-constructions"
+        "optative-subjunctive"
       ]
     },
     {
-      "id": "c1-22-02-check-8",
+      "id": "c1-22-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat hangzik természetesen egy mai informatikai szövegben?",
+      "question": "Which word order and verb form are natural after *hadd* when offering to explain everything?",
       "options": [
-        "A gép éjszaka tárolja az adatokat.",
-        "Az adatok éjszaka tárolva lesznek.",
-        "Az adatok éjszaka tárolásra kerülnek."
+        "Hadd magyarázom el az egészet elejétől fogva!",
+        "Hadd elmagyarázzam az egészet elejétől fogva!",
+        "Hadd magyarázzam el az egészet elejétől fogva!"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "agentless-constructions"
+        "optative-subjunctive"
       ]
     }
   ]

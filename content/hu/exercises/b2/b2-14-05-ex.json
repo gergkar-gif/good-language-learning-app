@@ -20,18 +20,21 @@
     {
       "id": "b2-14-05-intro-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does 'jelenet' mean?",
+      "question": "Which sentence uses a causative verb showing that the director had a task performed by someone else?",
       "options": [
-        "scene",
-        "price",
-        "ticket"
+        "A rendező órákig nézegette a feszült jelenet megmaradt filmkockáit.",
+        "A rendező digitálisan felújíttatta a feszült jelenet sérült filmkockáit.",
+        "A rendező saját kezűleg válogatta ki a feszült jelenet filmkockáit."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-visual-storytelling-perspective-time-vocab"
-      ]
+        "causative-verbal-derivations"
+      ],
+      "distractor_skills": {
+        "0": "b2-frequentative-verbs"
+      }
     },
     {
       "id": "b2-14-05-controlled-1",
@@ -178,18 +181,15 @@
     },
     {
       "id": "b2-14-05-practice-4",
-      "type": "multiple-choice",
-      "category": "vocabulary",
+      "type": "fill-blank",
+      "category": "grammar",
       "stage": "practice",
-      "question": "What does 'feszes tempójú jelenet' mean?",
-      "options": [
-        "a tightly paced scene",
-        "a very long scene",
-        "a scene with no sound"
-      ],
-      "correct": 0,
+      "sentence": "A filmtörténész kockáról kockára _____ a hatásos jelenet pontos vágásait.",
+      "hint": "examined repeatedly in detail, past 3sg definite",
+      "answer": "vizsgálgatta",
+      "english": "Frame by frame, the film historian kept examining the precise cuts of the striking scene.",
       "teaches": [
-        "b2-visual-storytelling-perspective-time-vocab"
+        "b2-frequentative-verbs"
       ]
     },
     {
@@ -200,21 +200,21 @@
       "prompt": [
         {
           "speaker": "Egyetemista",
-          "text": "Hogy tetszett a film?"
+          "text": "Mit emel ki a kritika a feszült záró jelenet rendezéséből?"
         },
         {
-          "speaker": "Docens",
-          "text": "____"
+          "speaker": "Filmesztéta",
+          "text": "_____"
         }
       ],
       "options": [
-        "A rendezés hatásos volt, a vágások gyorsak, a jelenetek feszesek.",
-        "A rendezés hatásos volt, a vágások gyors, a jelenetek feszesek.",
-        "A rendezés hatásos volt, a vágások gyorsak, a jelenetek feszesen."
+        "A vetítés végén a közönség hosszan tapsolt a hatásos alakításoknak.",
+        "A gyors vágások után a nézők csendben ülve maradtak a nagyteremben.",
+        "Azt hangsúlyozza, hogy minden egyes vágás a belső fegyelmet tükrözi."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "plural-predicate-adjectives-k"
+        "b2-cataphoric-clauses"
       ]
     },
     {
@@ -225,26 +225,22 @@
       "prompt": [
         {
           "speaker": "Kezdő kritikus",
-          "text": "Mire figyeljek egy filmben?"
+          "text": "Nem túl lassú ennek a fekete és fehér filmnek az eleje?"
         },
         {
           "speaker": "Szerkesztő",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "A rendezésre, a vágásra és a jelenetek ritmusára.",
-        "A rendezésre, a vágásra és a jelenetek ritmusát.",
-        "A rendezésre, a vágásban és a jelenetek ritmusára."
+        "Dehogy, hiszen éppen a kimért rendezés építi fel a hatásos drámát.",
+        "A második jelenetben az operatőr egészen közel viszi a kameráját.",
+        "A vágó a második részben lerövidíti az előzetes hosszabb változatát."
       ],
       "correct": 0,
       "teaches": [
-        "verb-government-ra-re"
-      ],
-      "distractor_skills": {
-        "1": "how-the-accusative-t-works",
-        "2": "ban-ben-in"
-      }
+        "discourse-particles"
+      ]
     },
     {
       "id": "b2-14-05-writing-1",
@@ -343,6 +339,22 @@
         "Szigorú statisztikai adatok és történelmi évszámok felsorolása."
       ],
       "correct": 0
+    },
+    {
+      "id": "b2-14-05-listening-1",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A gondos rendezés érdekében a mester kétszer is újravágatta a feszült záró jelenetet.",
+      "options": [
+        "After the screening, the critic reviewed every frame of the opening sequence.",
+        "During the rehearsal, the actors practiced the dramatic final dialogue twice.",
+        "For careful direction, the master had the tense closing scene re-edited twice."
+      ],
+      "correct": 2,
+      "teaches": [
+        "causative-verbal-derivations"
+      ]
     }
   ]
 }

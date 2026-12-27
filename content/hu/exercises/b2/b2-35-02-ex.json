@@ -69,19 +69,16 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "controlled",
-      "question": "Which word completes the sentence? Ha időben észrevették ____ a hibát, a gép ma is működne.",
+      "question": "Which sentence expresses an unreal comparison with 'mintha' about a computer simulation?",
       "options": [
-        "volna",
-        "lenne",
-        "lett"
+        "A szimuláció úgy számol, mintha előre ismeri a piaci kockázatokat.",
+        "A szimuláció úgy számol, mintha előre ismerné a piaci kockázatokat.",
+        "A szimuláció úgy számol, mintha előre fogja ismerni a kockázatokat."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "past-conditional-volna"
-      ],
-      "distractor_skills": {
-        "1": "irregular-nek-conditional"
-      }
+        "mintha"
+      ]
     },
     {
       "id": "b2-35-02-controlled-3",
@@ -208,6 +205,17 @@
       ]
     },
     {
+      "id": "b2-35-02-listening-1",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Még ha a szimuláció pontos is, számolnunk kell előre nem látható következményekkel.",
+      "english": "Even if the simulation is accurate, we must reckon with unforeseen consequences.",
+      "teaches": [
+        "even-if-ha-is"
+      ]
+    },
+    {
       "id": "b2-35-02-dialogue-1",
       "type": "dialogue-complete",
       "category": "dialogue",
@@ -215,25 +223,22 @@
       "prompt": [
         {
           "speaker": "Elemző",
-          "text": "Megelőzhető lett volna a baleset?"
+          "text": "Kizárhatjuk-e a rendszerhibát a részletes számítógépes modell alapján?"
         },
         {
           "speaker": "Mérnök",
-          "text": "____"
+          "text": "_____"
         }
       ],
       "options": [
-        "Igen, ha időben megjavították volna a gépet, a baleset nem történt volna meg.",
-        "Igen, ha időben megjavítanák a gépet, a baleset nem történt volna meg.",
-        "Igen, ha időben megjavították volna a gépet, a baleset nem volna történt meg."
+        "Nem: még ha három forgatókönyvet tesztelünk is, maradhat előre nem látható kockázat.",
+        "Nem: ha három forgatókönyvet tesztelünk majd, marad előre nem látható kockázatunk.",
+        "Nem: bár három forgatókönyvet teszteltünk is, maradt előre nem látható kockázatunk."
       ],
       "correct": 0,
       "teaches": [
-        "past-conditional-volna"
-      ],
-      "distractor_skills": {
-        "1": "nek-conditional"
-      }
+        "even-if-ha-is"
+      ]
     },
     {
       "id": "b2-35-02-dialogue-2",
@@ -270,12 +275,12 @@
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence with 'ha ... volna' about an error the engineers could have prevented.",
-          "answer": "Ha a mérnökök megcsinálták volna a szimulációt, időben észrevették volna a hibát."
+          "prompt": "Write an identifying cleft sentence using 'nem más, mint' with 'kockázat' and 'következmény'.",
+          "answer": "A legnagyobb kockázat nem más, mint a technológiai hiba előre nem látható következménye."
         }
       ],
       "teaches": [
-        "b2-technology-futurism-human-agency-vocab"
+        "b2-cleft-identification"
       ]
     },
     {
