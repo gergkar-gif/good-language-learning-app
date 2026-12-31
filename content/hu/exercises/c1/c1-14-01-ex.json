@@ -4,30 +4,33 @@
     {
       "id": "c1-14-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does *reziliencia* (resilience) mean?",
+      "question": "Which sentence uses the *-va/-ve* participle smoothly to add a consequence?",
       "options": [
-        "A rendszer baj után is helyre tud állni.",
-        "Az állatok számának mérése egy területen.",
-        "A víz mennyisége a folyóban egy évben."
+        "A szárazság évek óta tart, komoly aszálykárokat okozva a gazdáknak.",
+        "A szárazság évek óta tart, komoly aszálykárokat okozni a gazdáknak.",
+        "A szárazság évek óta tart, komoly aszálykárokat okozottan a gazdáknak."
       ],
       "correct": 0,
       "teaches": [
-        "c1-energy-transition-vocab"
-      ]
+        "non-finite-stylistics-c1"
+      ],
+      "distractor_skills": {
+        "2": "past-participle-adjective"
+      }
     },
     {
       "id": "c1-14-01-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A nagy út átmegy az erdőn, nagy kárt _____ a természetnek.",
-      "hint": "okoz, adverbial participle",
-      "answer": "okozva",
-      "english": "The big road goes through the forest, causing great damage to nature.",
+      "sentence": "A vizek visszatartása csökkenti a talaj kiszáradását, _____ a helyi élővilágot.",
+      "hint": "véd, -va/-ve participle",
+      "answer": "védve",
+      "english": "Retaining water reduces soil drying, protecting local wildlife.",
       "teaches": [
-        "participle-actions"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -37,20 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "biodiverzitás",
-          "biodiversity"
-        ],
-        [
-          "élőhelyfragmentáció",
+          "élőhely-feldarabolódás",
           "habitat fragmentation"
         ],
         [
-          "vízvisszatartás",
+          "vízmegtartás",
           "water retention"
         ],
         [
           "özönfaj",
           "invasive species"
+        ],
+        [
+          "lápvidék",
+          "marshland, fen"
+        ],
+        [
+          "aszálykár",
+          "drought damage"
         ]
       ],
       "teaches": [
@@ -60,15 +67,15 @@
     {
       "id": "c1-14-01-practice-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "A mocsár a vizet nem engedi el: ez a _____.",
-      "hint": "water retention",
-      "english": "The marsh does not let the water go: this is water retention.",
+      "sentence": "Az _____ gyorsan kiszorítja az őshonos növényeket, átalakítva a teljes nádast.",
+      "hint": "invasive species (noun)",
+      "answer": "özönfaj",
+      "english": "The invasive species rapidly pushes out native plants, reshaping the entire reedbed.",
       "teaches": [
-        "c1-energy-transition-vocab"
-      ],
-      "answer": "vízvisszatartás"
+        "non-finite-stylistics-c1"
+      ]
     },
     {
       "id": "c1-14-01-practice-5",
@@ -76,86 +83,106 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Vizet",
-        "adva",
+        "A",
+        "lápvidék",
+        "megőrzése",
+        "erősíti",
         "a",
-        "tájnak,",
-        "a",
-        "mocsár",
-        "védi",
+        "vízmegtartást,",
+        "enyhítve",
         "az",
-        "erdőt."
+        "aszálykárt."
       ],
       "solution": [
-        "Vizet",
-        "adva",
+        "A",
+        "lápvidék",
+        "megőrzése",
+        "erősíti",
         "a",
-        "tájnak,",
-        "a",
-        "mocsár",
-        "védi",
+        "vízmegtartást,",
+        "enyhítve",
         "az",
-        "erdőt."
+        "aszálykárt."
       ],
-      "english": "Giving water to the landscape, the marsh protects the forest.",
+      "english": "Preserving the marshland strengthens water retention, easing drought damage.",
       "teaches": [
-        "participle-actions"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-14-01-dialogue-6",
+      "id": "c1-14-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az utak építése miatt gyakori az élőhely-feldarabolódás, ami megnehezíti az állatok mozgását.",
+      "options": [
+        "Because of rising rainfall, wetlands are expanding faster than expected.",
+        "Because of road construction, habitat fragmentation is common and hinders animal movement.",
+        "Because of strict protections, invasive species cannot enter the forest."
+      ],
+      "correct": 1,
+      "teaches": [
+        "essay-oratory-style"
+      ]
+    },
+    {
+      "id": "c1-14-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Ökológus",
-          "text": "Mit jelent a vízvisszatartás?"
+          "speaker": "Kertész",
+          "text": "Miért hagyjátok meg a régi árkokat a rét szélén?"
         },
         {
-          "speaker": "Hidrológus",
-          "text": "Azt, hogy a víz nem folyik el gyorsan, hanem a tájban _____."
+          "speaker": "Ökológus",
+          "text": "Így természetes marad a vízmegtartás, _____."
         }
       ],
       "options": [
-        "marad",
-        "változik"
+        "amelyből a víz hamar elszivárgott",
+        "mert a szárazság ritkán jelent gondot",
+        "csökkentve a nyári aszálykárt"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-energy-transition-vocab"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-14-01-production-7",
+      "id": "c1-14-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence about habitat fragmentation with a participle.",
-          "answer": "Az utak keresztül mennek az erdőn, nagy kárt okozva az állatoknak."
+          "prompt": "Write one sentence about wetlands using 'vízmegtartás' and a '-va/-ve' result participle.",
+          "answer": "A lápvidék helyreállítása javítja a vízmegtartást, megóvva a környék mezőgazdaságát a súlyos aszálykártól."
         }
       ],
       "teaches": [
-        "c1-energy-transition-vocab"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-14-01-check-8",
+      "id": "c1-14-01-check-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "What are *ökoszisztéma-szolgáltatások* (ecosystem services)?",
+      "question": "Which sentence keeps the governed case of *függ* correct?",
       "options": [
-        "Amit a természet ingyen ad az embernek: tiszta víz, tiszta levegő.",
-        "Amit az állam fizet a természetvédőknek minden évben.",
-        "Amit az erdőgazdaság a boltokban árul az embereknek."
+        "A térség vízkészlete közvetlenül függ a téli csapadéktól.",
+        "A térség vízkészlete közvetlenül függ a téli csapadékra.",
+        "A térség vízkészlete közvetlenül függ a téli csapadékkal."
       ],
       "correct": 0,
       "teaches": [
-        "c1-energy-transition-vocab"
-      ]
+        "verb-case-governance-c1"
+      ],
+      "distractor_skills": {
+        "1": "verb-government-ra-re"
+      }
     }
   ]
 }

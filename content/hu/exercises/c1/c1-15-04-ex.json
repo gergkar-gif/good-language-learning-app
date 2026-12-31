@@ -4,17 +4,17 @@
     {
       "id": "c1-15-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What is a risk of automated decisions in administration?",
+      "question": "Which sentence uses a measured probability adverb accurately when diagnosing bias?",
       "options": [
-        "A régi adatok torzítása a döntésekben is megmarad.",
-        "Az irodák számítógépei túl sok áramot használnak.",
-        "A hivatalnokok mindenhol ugyanazt a döntést hozzák."
+        "A pontozási rendszer vélhetően adattorzítás miatt adott hibás eredményt.",
+        "A pontozási rendszer biztosan hibátlan lesz a következő hónapra.",
+        "A pontozási rendszer aligha kapott pontos adatot korábban."
       ],
       "correct": 0,
       "teaches": [
-        "c1-artificial-intelligence-vocab"
+        "epistemic-hedging"
       ]
     },
     {
@@ -22,17 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A pontozási rendszer _____ a régi adatok torzítását is megtanulja.",
-      "hint": "presumably",
-      "english": "The scoring system presumably also learns the bias of the old data.",
+      "sentence": "A gyenge _____ minden bizonnyal rontja a kockázatbesorolás megbízhatóságát.",
+      "hint": "data quality (noun)",
+      "answer": "adatminőség",
+      "english": "Weak data quality in all likelihood worsens the reliability of risk classification.",
       "teaches": [
         "epistemic-hedging"
-      ],
-      "answers": [
-        "vélhetően",
-        "feltehetőleg",
-        "minden bizonnyal",
-        "valószínűleg"
       ]
     },
     {
@@ -42,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "prediktív elemzés",
-          "predictive analytics"
-        ],
-        [
-          "kockázatértékelés",
-          "risk assessment"
-        ],
-        [
           "pontozási rendszer",
           "scoring system"
         ],
         [
-          "felügyeleti mechanizmus",
-          "oversight mechanism"
+          "adattorzítás",
+          "data bias"
+        ],
+        [
+          "kockázatbesorolás",
+          "risk classification"
+        ],
+        [
+          "adatminőség",
+          "data quality"
+        ],
+        [
+          "téves riasztás",
+          "false alarm"
         ]
       ],
       "teaches": [
@@ -67,17 +66,15 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "_____ szigorúbb ellenőrzésre lesz szükség.",
-      "hint": "in all likelihood",
-      "english": "In all likelihood stricter oversight will be needed.",
+      "sentence": "Egy rosszul beállított szűrő _____ gyakran küld téves riasztást a moderátoroknak.",
+      "hint": "presumably / probably (adverb)",
+      "answers": [
+        "feltehetőleg",
+        "vélhetően"
+      ],
+      "english": "A poorly tuned filter presumably often sends false alarms to moderators.",
       "teaches": [
         "epistemic-hedging"
-      ],
-      "answers": [
-        "Minden bizonnyal",
-        "Vélhetően",
-        "Feltehetőleg",
-        "Valószínűleg"
       ]
     },
     {
@@ -87,80 +84,96 @@
       "stage": "practice",
       "tiles": [
         "Az",
-        "algoritmus",
-        "vélhetően",
+        "adattorzítás",
+        "feltehetőleg",
+        "egyszerűsíthető,",
+        "ha",
+        "javítjuk",
         "a",
-        "korábbi",
-        "adatokból",
-        "tanul."
+        "források",
+        "adatminőségét."
       ],
       "solution": [
         "Az",
-        "algoritmus",
-        "vélhetően",
+        "adattorzítás",
+        "feltehetőleg",
+        "egyszerűsíthető,",
+        "ha",
+        "javítjuk",
         "a",
-        "korábbi",
-        "adatokból",
-        "tanul."
+        "források",
+        "adatminőségét."
       ],
-      "english": "The algorithm presumably learns from earlier data.",
+      "english": "Data bias can presumably be reduced if we improve the quality of source data.",
+      "teaches": [
+        "productive-word-formation"
+      ]
+    },
+    {
+      "id": "c1-15-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A kockázatbesorolás vélhetően pontosabb lesz, ha rendszeresen kiszűrjük a téves riasztásokat.",
+      "english": "The risk classification will probably be more accurate if we regularly filter out false alarms.",
       "teaches": [
         "epistemic-hedging"
       ]
     },
     {
-      "id": "c1-15-04-dialogue-6",
+      "id": "c1-15-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Jogvédő",
-          "text": "Hogyan lehet megvédeni az embereket az algoritmus hibáitól?"
+          "speaker": "Elemző",
+          "text": "Miért kaptunk ilyen sok panaszt az új pontozási rendszerre?"
         },
         {
-          "speaker": "Szakértő",
-          "text": "Emberi felülvizsgálattal és egy _____ mechanizmussal."
+          "speaker": "Kolléga",
+          "text": "_____ túl régi adatokon tanították be, így torzít."
         }
       ],
       "options": [
-        "felügyeleti",
-        "pontozási"
+        "Alighanem nem",
+        "Minden bizonnyal",
+        "Kivéve azért, mert"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-artificial-intelligence-vocab"
+        "epistemic-hedging"
       ]
     },
     {
-      "id": "c1-15-04-production-7",
+      "id": "c1-15-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence with a probability adverb about automated decisions.",
-          "answer": "Az automatizált döntések vélhetően gyorsak, de minden bizonnyal ellenőrizni kell őket."
+          "prompt": "Write one hedged sentence assessing a scoring system using 'vélhetően' or 'feltehetőleg' and 'adattorzítás'.",
+          "answer": "Az új pontozási rendszer vélhetően adattorzítás miatt jelez több téves riasztást, ezért felülvizsgálatra szorul."
         }
       ],
       "teaches": [
-        "c1-artificial-intelligence-vocab"
+        "epistemic-hedging"
       ]
     },
     {
-      "id": "c1-15-04-check-8",
+      "id": "c1-15-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which adverb means 'presumably'?",
+      "question": "Which sentence shows understated caution (*litotes*) about an automated decision?",
       "options": [
-        "vélhetően",
-        "biztosan",
-        "gyakran"
+        "Ez a kockázatbesorolás meglehetősen pontatlan lett.",
+        "Ez a kockázatbesorolás elsőre igen pontosnak tűnt.",
+        "Ez a kockázatbesorolás korántsem tekinthető pontosnak."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "epistemic-hedging"
+        "litotes-understatement"
       ]
     }
   ]

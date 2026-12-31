@@ -4,53 +4,51 @@
     {
       "id": "c1-14-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What is a *körforgásos gazdaság* (circular economy)?",
+      "question": "Which word uses *-sít* to form a causative verb meaning 'to make modern / modernise'?",
       "options": [
-        "Az anyagokat újra és újra használja, ezért kevés a hulladék.",
-        "Az anyagokat egyszer használja, majd kidobja a hulladékot.",
-        "Sok hulladékot termel, és azt kidobja külföldre a gyárakból."
+        "korszerűsít",
+        "korszerűtlen",
+        "korszerűség"
       ],
       "correct": 0,
       "teaches": [
-        "c1-energy-transition-vocab"
-      ]
+        "productive-word-formation"
+      ],
+      "distractor_skills": {
+        "2": "sag-seg-nouns"
+      }
     },
     {
       "id": "c1-14-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A természetben nincs hulladék: ez a _____ gazdaság mintája.",
-      "hint": "körforgás, circulation; adjective with -s",
-      "answer": "körforgásos",
-      "english": "There is no waste in nature: this is the model of the circular economy.",
-      "teaches": [
-        "having-s"
-      ]
-    },
-    {
-      "id": "c1-14-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "körforgásos gazdaság",
-          "circular economy"
+          "villamosít",
+          "to electrify"
         ],
         [
-          "vizes élőhely",
-          "wetland"
+          "tudatosít",
+          "to raise awareness of"
         ],
         [
-          "életciklus-elemzés",
-          "life cycle assessment"
+          "újrahasznosít",
+          "to recycle"
         ],
         [
-          "alázat",
-          "humility"
+          "kihasználatlan",
+          "unused, untapped"
+        ],
+        [
+          "pótolhatatlan",
+          "irreplaceable"
+        ],
+        [
+          "körforgásos",
+          "circular (economy)"
         ]
       ],
       "teaches": [
@@ -58,17 +56,30 @@
       ]
     },
     {
-      "id": "c1-14-05-reading-4",
-      "type": "multiple-choice",
-      "category": "reading",
+      "id": "c1-14-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "A régi mocsárvidék elvesztése sajnos _____ kár lenne a természet számára.",
+      "hint": "visszafordít + -hatatlan",
+      "answer": "visszafordíthatatlan",
+      "english": "The loss of the old marshland would sadly be an irreversible loss for nature.",
+      "teaches": [
+        "productive-word-formation"
+      ]
+    },
+    {
+      "id": "c1-14-05-practice-4",
+      "type": "fill-blank",
+      "category": "grammar",
       "stage": "practice",
-      "question": "A szöveg szerint mit tud Matula bácsi a természetről?",
-      "options": [
-        "Tudja, hogy a mocsár állatai és növényei egymástól függenek.",
-        "Tudja, hogy a szúnyog és a gém felesleges a mocsárban.",
-        "Tudja, hogy a Berek vizét ki kell vinni a mocsárból."
-      ],
-      "correct": 0
+      "sentence": "A lakosságban is fontos _____ azt, hogy mennyi víz vész el pazarlás miatt.",
+      "hint": "tudatos + -ít (infinitive)",
+      "answer": "tudatosítani",
+      "english": "It is also important to make the public aware of how much water is lost to waste.",
+      "teaches": [
+        "productive-word-formation"
+      ]
     },
     {
       "id": "c1-14-05-practice-5",
@@ -76,58 +87,105 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "körforgásos",
-        "gazdaságban",
+        "Életszerű",
+        "és",
+        "célszerű",
+        "lépés",
         "a",
-        "hulladékot",
-        "újra",
-        "használják."
+        "kihasználatlan",
+        "anyagok",
+        "újrahasznosítása."
       ],
       "solution": [
-        "A",
-        "körforgásos",
-        "gazdaságban",
+        "Életszerű",
+        "és",
+        "célszerű",
+        "lépés",
         "a",
-        "hulladékot",
-        "újra",
-        "használják."
+        "kihasználatlan",
+        "anyagok",
+        "újrahasznosítása."
       ],
-      "english": "In a circular economy waste is used again.",
+      "english": "Recycling unused materials is a realistic and practical step.",
       "teaches": [
-        "ban-ben-in"
+        "productive-word-formation"
       ]
     },
     {
-      "id": "c1-14-05-production-6",
+      "id": "c1-14-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "A szöveg szerint mit tud Matula bácsi a Berek élővilágáról?",
+      "options": [
+        "Azt, hogy a mocsárban csak a nagy testű madarak számítanak.",
+        "Azt, hogy a mocsárban nincs felesleges lény, minden egymástól függ.",
+        "Azt, hogy a lápvidéket érdemes lecsapolni a gyorsabb közlekedésért."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-14-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Miért kapcsolódik a *Tüskevár* üzenete a modern körforgásos gazdasághoz?",
+      "options": [
+        "Mert a természetben sincs hulladék, és az ember felelős az élővilágért.",
+        "Mert a regény főszereplői napelemeket építenek a nádas szélén.",
+        "Mert Fekete István szerint a természetet erővel kell irányítani."
+      ],
+      "correct": 0
+    },
+    {
+      "id": "c1-14-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A pazarló életmód fenntarthatatlansága ma már nyilvánvaló, ezért rendszerszerű változtatásra és villamosításra van szükség.",
+      "options": [
+        "Wasteful habits can safely continue forever because natural sites renew overnight.",
+        "Only minor decorative changes are needed rather than systematic electrification.",
+        "The unsustainability of wasteful living is now clear, requiring systematic change and electrification."
+      ],
+      "correct": 2,
+      "teaches": [
+        "productive-word-formation"
+      ]
+    },
+    {
+      "id": "c1-14-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence about what the text says on people and nature.",
-          "answer": "A szöveg szerint az ember nem az ura a természetnek, hanem felelős érte."
+          "prompt": "Write one sentence pairing a '-sít' verb with a '-hatatlan/-hetetlen' or '-atlan/-etlen' adjective about nature protection.",
+          "answer": "Célszerű újrahasznosítani a csomagolást és megóvni a pótolhatatlan, érintetlen élőhelyeket."
         }
       ],
       "teaches": [
-        "c1-energy-transition-vocab"
+        "productive-word-formation"
       ]
     },
     {
-      "id": "c1-14-05-check-7",
+      "id": "c1-14-05-check-10",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "What is *életciklus-elemzés* (life cycle assessment) for?",
+      "question": "Which word correctly stacks *-ság/-ség* onto a *-hatatlan* adjective?",
       "options": [
-        "Megmutatja, mit okoz egy termék a környezetnek a gyártástól a hulladékig.",
-        "Megmutatja, hány évig lehet használni a terméket a boltban.",
-        "Megmutatja, mennyibe kerül a termék reklámja a gyárnak."
+        "fenntarthatóan",
+        "fenntarthatatlenység",
+        "fenntarthatatlanság"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-energy-transition-vocab"
-      ]
+        "productive-word-formation"
+      ],
+      "distractor_skills": {
+        "0": "sag-seg-nouns"
+      }
     }
   ]
 }

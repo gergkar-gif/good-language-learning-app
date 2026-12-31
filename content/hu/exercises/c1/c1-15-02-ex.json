@@ -4,17 +4,17 @@
     {
       "id": "c1-15-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What is the key idea of the transformer architecture?",
+      "question": "Which sentence uses *figyelembe véve* and *révén* idiomatically about an AI tool?",
       "options": [
-        "A modell az egész szöveget egyszerre nézi, és figyel a fontos szavakra.",
-        "A modell a szavakat egymás után olvassa, egy szót egyszerre.",
-        "A modell előre megadott nyelvtani szabályok szerint dolgozik."
+        "Figyelembe véni a promptot, a jó eredmény gyorsan megszületik.",
+        "Figyelembe véve a korlátokat, a célzott finomhangolás révén javul a válasz.",
+        "Figyelembe vett a korlátokat, a finomhangolás miatt által javul a válasz."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-artificial-intelligence-vocab"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -22,15 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "_____ a modell méretét, a tanítás nagyon hosszú.",
-      "hint": "to take into account, adverbial participle",
-      "english": "Taking the size of the model into account, the training is very long.",
+      "sentence": "Alapos _____ révén elkerülhető, hogy egy nyelvi modell pontatlan adatot idézzen.",
+      "hint": "background verification (noun)",
+      "answer": "háttérellenőrzés",
+      "english": "Through thorough background verification, we can avoid a language model citing inaccurate data.",
       "teaches": [
-        "participle-actions"
-      ],
-      "answers": [
-        "Figyelembe véve",
-        "Számításba véve"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -40,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "látens tér",
-          "latent space"
+          "nyelvi modell",
+          "language model"
         ],
         [
-          "beágyazás",
-          "embedding"
+          "finomhangol",
+          "to fine-tune"
         ],
         [
-          "finomhangolás",
-          "fine-tuning"
+          "promptérzékeny",
+          "sensitive to prompts"
         ],
         [
-          "paraméterszám",
-          "parameter count"
+          "háttérellenőrzés",
+          "background verification"
+        ],
+        [
+          "ellenőrző lista",
+          "checklist"
         ]
       ],
       "teaches": [
@@ -65,12 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "_____ a költségektől, a modell nagyon jó.",
-      "hint": "eltekint, adverbial participle",
-      "answer": "Eltekintve",
-      "english": "Disregarding the costs, the model is very good.",
+      "sentence": "A csapat célzottan _____ a rendszert, hogy pontosabban kezelje a rövid ügyfélkéréseket.",
+      "hint": "fine-tune (3sg past)",
+      "answer": "finomhangolta",
+      "english": "The team specifically fine-tuned the system so it would handle short customer requests more accurately.",
       "teaches": [
-        "participle-actions"
+        "productive-word-formation"
       ]
     },
     {
@@ -79,88 +80,103 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "figyelem-mechanizmus",
+        "Egy",
+        "egyszerű",
+        "ellenőrző",
+        "lista",
         "révén",
+        "csökkenthető",
         "a",
-        "modell",
-        "az",
-        "egész",
-        "mondatot",
-        "egyszerre",
-        "látja."
+        "promptérzékeny",
+        "hibák",
+        "száma."
       ],
       "solution": [
-        "A",
-        "figyelem-mechanizmus",
+        "Egy",
+        "egyszerű",
+        "ellenőrző",
+        "lista",
         "révén",
+        "csökkenthető",
         "a",
-        "modell",
-        "az",
-        "egész",
-        "mondatot",
-        "egyszerre",
-        "látja."
+        "promptérzékeny",
+        "hibák",
+        "száma."
       ],
-      "english": "Through the attention mechanism the model sees the whole sentence at once.",
+      "english": "By means of a simple checklist, the number of prompt-sensitive errors can be reduced.",
       "teaches": [
-        "postpositions-altal-reven"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-15-02-dialogue-6",
+      "id": "c1-15-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Figyelembe véve, hogy a nyelvi modell promptérzékeny, mindig nézzük át a forrásokat.",
+      "english": "Taking into account that the language model is prompt-sensitive, let us always review the sources.",
+      "teaches": [
+        "non-finite-stylistics-c1"
+      ]
+    },
+    {
+      "id": "c1-15-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "MI-mérnök",
-          "text": "Hogyan lehet jobbá tenni a modellt jogi szövegeken?"
+          "speaker": "László",
+          "text": "Elég egyszer megkérdezni a modellt, és már küldhetem is a jelentést?"
         },
         {
-          "speaker": "Architekt",
-          "text": "Jogi szövegeken végzett _____ révén."
+          "speaker": "Judit",
+          "text": "Semmiképp: egy gyors _____ mindig célszerű előtte."
         }
       ],
       "options": [
-        "finomhangolás",
-        "paraméterszám"
+        "háttérellenőrzés",
+        "túlillesztés",
+        "sablonfeladat"
       ],
       "correct": 0,
       "teaches": [
-        "c1-artificial-intelligence-vocab"
+        "productive-word-formation"
       ]
     },
     {
-      "id": "c1-15-02-production-7",
+      "id": "c1-15-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence with a participle about the size of a model.",
-          "answer": "Figyelembe véve a paraméterszámot, a tanítás hosszú és drága."
+          "prompt": "Write one practical tip for using a language model with 'figyelembe véve' and 'ellenőrző lista'.",
+          "answer": "Figyelembe véve, hogy a nyelvi modell promptérzékeny, mindig érdemes egy rövid ellenőrző lista révén átnézni a tényeket."
         }
       ],
       "teaches": [
-        "c1-artificial-intelligence-vocab"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-15-02-check-8",
+      "id": "c1-15-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which participle means 'taking into account'?",
+      "question": "Which sentence replaces stiff wording with clear, practical Hungarian?",
       "options": [
-        "Figyelembe véve",
-        "Eltekintve ettől",
-        "Összevetve ezt"
+        "Az ellenőrzés elvégzése a lista igénybevételével kerül megvalósításra.",
+        "Az ellenőrző lista segítségével gyorsan kiszűrhetjük a hibákat.",
+        "A lista által való ellenőrzés történik minden esetben."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participle-actions"
-      ]
+        "register-shifting-c1"
+      ],
+      "distractor_skills": {
+        "0": "official-register"
+      }
     }
   ]
 }

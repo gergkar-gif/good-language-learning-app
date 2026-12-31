@@ -4,17 +4,17 @@
     {
       "id": "c1-09-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit nevezünk 'morális csapdahelyzetnek'?",
+      "question": "Which sentence uses antithesis to frame a bioethical dilemma?",
       "options": [
-        "Olyan helyzetet, ahol minden döntés árt valakinek, de dönteni kell.",
-        "Olyan helyzetet, ahol az orvos hibázik, és vizsgálat indul ellene.",
-        "Olyan helyzetet, ahol a kórház nem kap engedélyt egy új gyógyszerre."
+        "A kórház egyszerre vásárolt új gépeket és festette ki a folyosókat.",
+        "Nem az a kérdés, mi kényelmesebb, hanem az, mi véd meg több beteget.",
+        "A beteg megérkezett, leült a váróba, majd átnyújtotta a beutalóját."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-bioethics-vocab"
+        "rhetorical-argument"
       ]
     },
     {
@@ -22,10 +22,10 @@
       "type": "fill-blank",
       "category": "vocabulary",
       "stage": "controlled",
-      "sentence": "Az orvos _____ van: a beteg életét és a beteg akaratát nem tudja egyszerre védeni.",
-      "hint": "conflict of values",
-      "answer": "értékkonfliktusban",
-      "english": "The doctor is in a conflict of values: he cannot protect the patient's life and the patient's will at the same time.",
+      "sentence": "A nehéz _____ idején nem hagyhatjuk figyelmen kívül az alapvető emberi méltóságot.",
+      "hint": "difficult bind, state of necessity",
+      "answer": "kényszerhelyzet",
+      "english": "In times of a difficult bind, we must not ignore basic human dignity.",
       "teaches": [
         "c1-bioethics-vocab"
       ]
@@ -37,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "morális csapdahelyzet",
-          "moral trap"
+          "értékkonfliktus",
+          "conflict of values"
+        ],
+        [
+          "lelkiismereti kifogás",
+          "conscientious objection"
         ],
         [
           "erőforrás-szűkösség",
           "resource scarcity"
         ],
         [
-          "triage",
-          "triage prioritization"
+          "prioritási sorrend",
+          "order of priority"
         ],
         [
-          "értékkonfliktus",
-          "conflict of values"
+          "kényszerhelyzet",
+          "difficult bind, state of necessity"
         ]
       ],
       "teaches": [
@@ -60,17 +64,14 @@
     {
       "id": "c1-09-03-practice-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "Katasztrófahelyzetben az orvosnak gyakran a két rossz közül a _____ kell választania.",
-      "hint": "smaller, of the two",
-      "english": "In a disaster the doctor often has to choose the lesser of two evils.",
+      "sentence": "_____ kinek a sorsát helyezhetjük előbbre egy valódi értékkonfliktus közepén?",
+      "hint": "rhetorical question particle",
+      "answer": "Vajon",
+      "english": "Whose fate, really, can we place ahead in the middle of a genuine conflict of values?",
       "teaches": [
-        "c1-bioethics-vocab"
-      ],
-      "answers": [
-        "kisebbiket",
-        "kisebbet"
+        "rhetorical-questions"
       ]
     },
     {
@@ -79,88 +80,100 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Bármelyik",
-        "döntést",
-        "hozza",
-        "is",
-        "az",
-        "orvos,",
-        "erkölcsi",
-        "terhet",
-        "vesz",
-        "magára."
+        "Az",
+        "erőforrás-szűkösséget",
+        "ismervén",
+        "átlátható",
+        "prioritási",
+        "sorrendre",
+        "van",
+        "szükségünk."
       ],
       "solution": [
-        "Bármelyik",
-        "döntést",
-        "hozza",
-        "is",
-        "az",
-        "orvos,",
-        "erkölcsi",
-        "terhet",
-        "vesz",
-        "magára."
+        "Az",
+        "erőforrás-szűkösséget",
+        "ismervén",
+        "átlátható",
+        "prioritási",
+        "sorrendre",
+        "van",
+        "szükségünk."
       ],
-      "english": "Whichever decision the doctor makes, he takes on a moral burden.",
+      "english": "Knowing the resource scarcity, we need a transparent order of priority.",
       "teaches": [
-        "concessive-indefinites"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-09-03-dialogue-6",
+      "id": "c1-09-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A lelkiismereti kifogást tiszteletben tartjuk, ám a beteg sürgős ellátása nem maradhat el.",
+      "options": [
+        "Doctors may ignore urgent care whenever they dislike a hospital rule.",
+        "Patients lose urgent care if staff disagree about the treatment plan.",
+        "Conscientious objection is respected, yet urgent care must not fail."
+      ],
+      "correct": 2,
+      "teaches": [
+        "rhetorical-argument"
+      ]
+    },
+    {
+      "id": "c1-09-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Főorvos",
-          "text": "Hogyan döntsünk az egyetlen szabad ágyról?"
+          "speaker": "Ápoló",
+          "text": "Egyszerre csak egy intenzív ágy szabadult fel, és két sürgős beteg vár."
         },
         {
-          "speaker": "Etikai felelős",
-          "text": "Bármelyik beteget választjuk _____, valakitől elvesszük az esélyt."
+          "speaker": "Főorvos",
+          "text": "_____: kizárólag szakmai és etikai szempontok dönthetnek."
         }
       ],
       "options": [
-        "is",
-        "se",
-        "ugyan"
+        "Nem alaptalan a feszültség ebben a kényszerhelyzetben",
+        "Nincs értelme megbeszélni a mai ügyeleti beosztásunkat",
+        "Talán holnapig várhatunk a két beteg vizsgálatával is"
       ],
       "correct": 0,
       "teaches": [
-        "concessive-indefinites"
+        "litotes-understatement"
       ]
     },
     {
-      "id": "c1-09-03-production-7",
+      "id": "c1-09-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Describe the dilemma of choosing who gets the only free bed.",
-          "answer": "Ha egyetlen szabad ágy van, bármelyik beteget választja is az orvos, valaki ellátás nélkül marad, és ez lelkiismereti konfliktust jelent."
+          "prompt": "Write one rhetorical question highlighting a conflict between speed and fairness in triage.",
+          "answer": "Vajon megengedhetjük-e, hogy a gyorsaság felülírja a méltányos prioritási sorrendet?"
         }
       ],
       "teaches": [
-        "concessive-indefinites"
+        "rhetorical-questions"
       ]
     },
     {
-      "id": "c1-09-03-check-8",
+      "id": "c1-09-03-check-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "Mi segít az orvosnak egy nehéz döntésben?",
+      "question": "Which sentence uses understatement (litotes) diplomatically during an ethics review?",
       "options": [
-        "Előre megállapított, mindenkire egyformán érvényes szabályok.",
-        "Az orvos pillanatnyi érzése, előre megállapított szabályok nélkül.",
-        "A döntés átadása a hozzátartozóknak, a kórház helyett."
+        "Az osztály döntése súlyosan félrevezető és szakmailag nagyon hibás volt.",
+        "Az osztály döntése nem mentes minden ellentmondástól ebben az értékkonfliktusban.",
+        "Az osztály döntése minden szempontból hibátlan és példaértékű megoldás maradt."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-bioethics-vocab"
+        "litotes-understatement"
       ]
     }
   ]

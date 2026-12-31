@@ -20669,87 +20669,92 @@
     "c1-09-01": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: What the Hospital Should Have Done",
-      "scenario": "You and a friend talk about a news story: a hospital did not tell a patient's relatives in time.",
-      "prompt": "Say that telling the relatives was the hospital's duty, and that the harm would have been avoidable.",
+      "title": "Patient Rights Briefing",
+      "scenario": "A clinic asks you to explain why a patient’s chart cannot be shared without permission.",
+      "prompt": "Draft a calm two-sentence explanation referencing medical confidentiality and informed consent.",
       "cues": [
-        "Say whose duty it was",
-        "Say what would have been avoided"
+        "orvosi titoktartás",
+        "tájékozott beleegyezés",
+        "kórlap"
       ],
-      "target": "A kórháznak kötelessége lett volna azonnal értesíteni a hozzátartozókat. Ha időben értesítették volna őket, a baj elkerülhető lett volna.",
-      "english": "It would have been the hospital's duty to notify the relatives at once. If they had been notified in time, the harm would have been avoidable.",
-      "canDo": "I can say that a harm would have been avoidable if someone had acted (*Ha … volna, elkerülhető lett volna …*)."
+      "target": "Az orvosi titoktartás értelmében a kórlap tartalmát a beteg engedélye nélkül nem adjuk ki. Ha a tájékoztatás időben megtörtént volna, a félreértés elkerülhető lett volna.",
+      "english": "Under medical confidentiality, we do not disclose the chart contents without the patient's permission. If the briefing had happened in time, the misunderstanding would have been avoidable.",
+      "canDo": "I can explain informed consent, medical confidentiality and patient rights in clear formal Hungarian."
     },
     "c1-09-02": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Likely, but Not Enough",
-      "scenario": "A friend says that an operation will surely succeed, so the patient's consent hardly matters.",
-      "prompt": "Answer that the operation will probably succeed, but informed consent is still a duty.",
+      "title": "Weighing a Second Opinion",
+      "scenario": "A patient is unsure whether to accept a proposed surgery or request a second opinion.",
+      "prompt": "Respond carefully using epistemic hedging and conditional framing.",
       "cues": [
-        "Say how likely the success is",
-        "Say what is still a duty"
+        "másodvélemény",
+        "feltehetőleg",
+        "kockázat-haszon arány"
       ],
-      "target": "A kezelés minden bizonnyal sikeres lesz, de a tájékozott beleegyezés akkor is etikai kötelesség.",
-      "english": "The treatment will almost certainly succeed, but informed consent is still an ethical duty.",
-      "canDo": "I can tell what is likely from what is a duty (*minden bizonnyal sikeres*, *etikai kötelesség*)."
+      "target": "Feltéve, hogy a kockázat-haszon arány kedvező, érdemes megfontolni a műtétet. Egy másodvélemény azonban feltehetőleg segít pontosabban látni a prognózist.",
+      "english": "Provided that the risk-benefit ratio is favourable, it is worth considering the surgery. However, a second opinion will presumably help you see the prognosis more clearly.",
+      "canDo": "I can hedge a prognosis responsibly without blurring realistic forecasts and professional duty."
     },
     "c1-09-03": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: One Free Bed",
-      "scenario": "You and a friend talk about a hospital with one free bed and two patients.",
-      "prompt": "Say that whichever patient the doctor chooses, the other loses a chance.",
+      "title": "Ethics Committee Dilemma",
+      "scenario": "Your hospital team must decide how to allocate limited intensive-care capacity fairly.",
+      "prompt": "State the ethical tension with antithesis and a thoughtful rhetorical question.",
       "cues": [
-        "Use the 'whichever … ' pattern",
-        "Say what the choice costs"
+        "értékkonfliktus",
+        "erőforrás-szűkösség",
+        "prioritási sorrend"
       ],
-      "target": "Bármelyik beteget választja is az orvos, a másik elveszíti az esélyét. Ez nagy lelkiismereti konfliktus.",
-      "english": "Whichever patient the doctor chooses, the other loses his chance. This is a serious conflict of conscience.",
-      "canDo": "I can describe a hard choice where every decision has a moral cost (*két rossz közül a kisebbik*)."
+      "target": "Erőforrás-szűkösség idején nem az számít, ki követelőzik hangosabban, hanem az átlátható prioritási sorrend. Vajon kinek a szempontját sorolhatnánk előre egy ilyen értékkonfliktusban?",
+      "english": "In times of resource scarcity, what matters is not who demands more loudly, but a transparent order of priority. Whose perspective could we place first in such a conflict of values?",
+      "canDo": "I can frame a conflict of values using balanced antithesis and rhetorical questions."
     },
     "c1-09-04": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: What a Patient May Refuse",
-      "scenario": "A friend asks what an incurably ill patient may refuse by law.",
-      "prompt": "Say that under strict conditions the patient may refuse life-sustaining treatment, and say what a living will is.",
+      "title": "Clarifying an Advance Directive",
+      "scenario": "A family member asks when a living will applies and whether pain relief continues.",
+      "prompt": "Give a respectful, precise reply using kivéve, ha and palliative-care vocabulary.",
       "cues": [
-        "Say what the patient has the right to refuse",
-        "Say what a living will does"
+        "élő végrendelet",
+        "kivéve, ha",
+        "palliatív ellátás"
       ],
-      "target": "Szigorú feltételek mellett a betegnek joga van visszautasítani az életfenntartó kezelést. Az élő végrendeletben előre leírhatja az akaratát.",
-      "english": "Under strict conditions the patient has the right to refuse life-sustaining treatment. In a living will he can write down his wishes in advance.",
-      "canDo": "I can say what a patient may refuse and decide (*önrendelkezési jog*, *az életfenntartó kezelés visszautasítása*)."
+      "target": "Az élő végrendelet köti az orvosi csapatot, kivéve, ha kétség merül fel az érvényességében. A palliatív ellátás és a fájdalomcsillapítás természetesen minden esetben megilleti a beteget.",
+      "english": "The living will binds the medical team unless doubt arises about its validity. Palliative care and pain relief are of course due to the patient in every case.",
+      "canDo": "I can specify conditions and exceptions in advance directives using feltéve, hogy and kivéve, ha."
     },
     "c1-09-05": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: What the Text Says About the Doctor",
-      "scenario": "You have read a short text about László Németh, a writer who also worked as a physician, and a friend asks what it says about the doctor's work.",
-      "prompt": "Tell your friend what the text says the doctor must not become and what the doctor should do.",
+      "title": "Summarizing Németh László",
+      "scenario": "You are leading a reading discussion on László Németh’s reflections on healing.",
+      "prompt": "Summarize his core claim about the medical ethos in two balanced sentences.",
       "cues": [
-        "Say what the doctor must not become",
-        "Say what the doctor should do instead"
+        "A szöveg szerint",
+        "orvosi etosz",
+        "odaadás"
       ],
-      "target": "A szöveg szerint az orvos nem lehet puszta szerelő. Az egész embert kell gyógyítania.",
-      "english": "According to the text, the doctor cannot be a mere mechanic. He has to treat the whole person.",
-      "canDo": "I can report what a text says about a writer's ideas (*A szöveg szerint …*)."
+      "target": "A szöveg szerint az orvosi etosz nem szabályzatok rideg betartása, hanem emberközpontú odaadás. Németh úgy látja, hogy a műszeres pontosság soha nem pótolhatja a lelkiismeretességet.",
+      "english": "According to the text, the medical ethos is not rigid adherence to regulations, but people-centred devotion. Németh argues that instrumental precision can never replace conscientiousness.",
+      "canDo": "I can report László Németh's views on patient-centred care using A szöveg szerint."
     },
     "c1-09-consolidation": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Likely, but the Patient Decides",
-      "scenario": "A friend asks what you remember from this unit about a treatment and the patient.",
-      "prompt": "Say that the treatment will probably help, but the patient decides and the doctor must inform him.",
+      "title": "Patient-Centred Care Forum",
+      "scenario": "You are presenting closing recommendations at a hospital patient-rights roundtable.",
+      "prompt": "Combine informed consent, hedging, and antithesis in a short formal closing statement.",
       "cues": [
-        "Say how likely the help is",
-        "Say who decides",
-        "Say what the doctor must do"
+        "tájékozott beleegyezés",
+        "kockázatértékelés",
+        "nem …, hanem …"
       ],
-      "target": "A kezelés feltehetőleg segít, de a döntés a betegé. Az orvosnak kötelessége szólni neki.",
-      "english": "The treatment will presumably help, but the decision is the patient's. It is the doctor's duty to inform him.",
-      "canDo": "I can look back on a harm and say what would have been avoidable."
+      "target": "A gondos kockázatértékelés feltehetőleg csökkenti a félreértéseket, ám önmagában nem elég. A valódi bizalom nem a gyors rutinból, hanem a tájékozott beleegyezésből és az őszinte odaadásból épül fel.",
+      "english": "Careful risk assessment presumably reduces misunderstandings, though by itself it is not enough. Genuine trust is built not from fast routine, but from informed consent and sincere devotion.",
+      "canDo": "I can discuss informed consent, risk-benefit ratios, dilemmas and palliative care clearly."
     },
     "c1-bioetika-01": {
       "tier": "tier1",
@@ -20838,85 +20843,92 @@
     "c1-10-01": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Checking a Contract",
-      "scenario": "A friend asks you to read a short contract between two firms.",
-      "prompt": "Say that the parties agree on the price and that the annexes are part of the contract.",
+      "title": "Freelance Contract Check",
+      "scenario": "A designer asks how to keep an annex binding and protect the contract if one line becomes invalid.",
+      "prompt": "Write two concise sentences in official register explaining both clauses.",
       "cues": [
-        "Say what the parties agree on",
-        "Say what the annexes are"
+        "megbízási szerződés",
+        "elválaszthatatlan rész",
+        "részleges érvénytelenség"
       ],
-      "target": "A felek kölcsönösen megállapodnak a vételár összegében. A mellékletek a szerződés elválaszthatatlan részét képezik.",
-      "english": "The parties mutually agree on the purchase price. The annexes form an inseparable part of the contract.",
-      "canDo": "I can write the key clauses of a contract (*megállapodnak*, *kötelezettséget vállal*)."
+      "target": "Az árajánlat a jelen megbízási szerződés elválaszthatatlan részét képezi. A részleges érvénytelenség elve biztosítja, hogy egy hibás pont ne érvénytelenítse a többi kikötést.",
+      "english": "The quote forms an inseparable part of this service contract. The severability principle ensures that one flawed point does not invalidate the remaining stipulations.",
+      "canDo": "I can draft and read practical clauses for service contracts, annexes and severability."
     },
     "c1-10-02": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: A Polite Counter-offer",
-      "scenario": "A friend's firm has received a supplier's offer with a price it cannot accept.",
-      "prompt": "Say that the offer is not acceptable now, but you would make a concession if the payment terms were better.",
+      "title": "Sending a Counter-Offer",
+      "scenario": "You agree on the total fee for a translation project, but the single payment at the end feels too risky.",
+      "prompt": "Send a polite counter-offer using feltéve, hogy and a proposed payment schedule.",
       "cues": [
-        "Say the offer is not a basis now",
-        "Make the concession depend on a condition"
+        "ellenajánlat",
+        "feltéve, hogy",
+        "fizetési ütemezés"
       ],
-      "target": "Jelenlegi formájában az ajánlat nem képezheti tárgyalási alapunkat. Hajlandóak volnánk engedményt tenni, amennyiben a fizetési feltételek kedvezőbbek.",
-      "english": "In its present form the offer cannot be a basis for negotiation. We would be willing to make a concession if the payment terms were better.",
-      "canDo": "I can answer an offer politely and keep the negotiation open (*jelenlegi formájában …, mindazonáltal …*)."
+      "target": "Az ellentételezés összege elfogadható, feltéve, hogy módosítják a fizetési ütemezést. Ellenajánlatunk szerint két egyenlő részlet reális kompromisszumos megoldást jelentene.",
+      "english": "The fee amount is acceptable provided that you modify the payment schedule. Under our counter-offer, two equal instalments would represent a realistic compromise solution.",
+      "canDo": "I can make diplomatic counter-offers tied to clear conditions with feltéve, hogy."
     },
     "c1-10-03": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Who Is Liable for the Delay",
-      "scenario": "A storm has delayed a building job and a friend asks whether the builder is liable.",
-      "prompt": "Say that the builder is released from liability if the storm was an unavoidable external cause.",
+      "title": "Clarifying Force Majeure",
+      "scenario": "A supplier claims that severe flooding delayed delivery and asks to waive the contractual penalty.",
+      "prompt": "Explain when the penalty applies and when force majeure excuses the delay.",
       "cues": [
-        "Say who is released from liability",
-        "Say the condition"
+        "kötbér",
+        "kivéve, ha",
+        "vis maior"
       ],
-      "target": "A vállalkozó mentesül a felelősség alól, ha a vihar elháríthatatlan külső ok volt.",
-      "english": "The builder is released from liability if the storm was an unavoidable external cause.",
-      "canDo": "I can name the clauses that limit or exclude liability (*felelősségkizárás*, *kötbér*, *vis maior*)."
+      "target": "Szerződésszegés esetén kötbér és késedelmi kamat jár, kivéve, ha igazolt vis maior akadályozta a teljesítést. A súlyos gondatlanság azonban soha nem tekinthető elfogadható kifogásnak.",
+      "english": "In the event of breach of contract, a penalty and late-payment interest are due unless verified force majeure obstructed performance. However, gross negligence can never count as an acceptable excuse.",
+      "canDo": "I can state exceptions to penalties and late-payment interest using kivéve, ha."
     },
     "c1-10-04": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Who Decides in a Company",
-      "scenario": "A friend asks who decides about changing the articles of association of a company.",
-      "prompt": "Say that this is for the general meeting, and that the officer must act in the company's interest.",
+      "title": "Handover & Confidentiality",
+      "scenario": "A project is wrapping up and both sides want a crisp summary of remaining duties.",
+      "prompt": "Use köteles to state the client's handover duty and the contractor's ongoing confidentiality obligation.",
       "cues": [
-        "Say which organ decides",
-        "Say what the officer must do"
+        "köteles",
+        "teljesítési igazolás",
+        "titoktartási záradék"
       ],
-      "target": "A társasági szerződés módosítása a közgyűlés hatáskörébe tartozik. A vezető tisztségviselő köteles a társaság érdekében eljárni.",
-      "english": "Changing the articles of association falls within the competence of the general meeting. The executive officer must act in the company's interest.",
-      "canDo": "I can name the organs of a company (*közgyűlés*, *igazgatóság*, *felügyelőbizottság*)."
+      "target": "A megbízó köteles időben kiadni a teljesítési igazolást a munka átvétele után. A vállalkozó szintén köteles betartani a titoktartási záradékot a szerződés megszűnését követően is.",
+      "english": "The client is obliged to issue the certificate of completion promptly after handover. The contractor is likewise obliged to observe the confidentiality clause after the contract ends.",
+      "canDo": "I can specify handover duties using köteles and official-register phrasing."
     },
     "c1-10-05": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: What the Text Says About the Given Word",
-      "scenario": "You have read a short text about Márai Sándor, and a friend asks what it says about the given word.",
-      "prompt": "Tell your friend what the text says about the given word.",
+      "title": "Reflecting on Márai Sándor",
+      "scenario": "At a book club, you explain how Márai's theme of the given word relates to everyday agreements.",
+      "prompt": "Contrast loopholes with personal trustworthiness in two balanced sentences.",
       "cues": [
-        "Say what the text says the given word is"
+        "A szöveg szerint",
+        "adott szó",
+        "kibúvó"
       ],
-      "target": "A szöveg szerint az adott szó szentsége a polgári világ alapköve.",
-      "english": "According to the text, the sanctity of the given word is the cornerstone of the bourgeois world.",
-      "canDo": "I can report what a text says about a writer's idea (*A szöveg szerint …*)."
+      "target": "A szöveg szerint a jó szerződés nem kibúvók gyűjteménye, hanem a kölcsönös bizalom kerete. Az adott szó becsületét ismervén a felek nem keresnek olcsó kifogásokat.",
+      "english": "According to the text, a good contract is not a collection of loopholes, but a framework of mutual trust. Knowing the honour of the given word, the parties do not search for cheap excuses.",
+      "canDo": "I can summarize what a text says about trust and the given word using A szöveg szerint."
     },
     "c1-10-consolidation": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Before Signing",
-      "scenario": "A friend asks what you learned in this unit about negotiating a contract.",
-      "prompt": "Say that the parties agree on the price, but you cannot accept the offer in its present form.",
+      "title": "Agreement Review Summary",
+      "scenario": "You are sending a closing note before both sides sign a one-year service agreement.",
+      "prompt": "Combine a clear condition, a handover duty and a brief note on mutual trust.",
       "cues": [
-        "Say what the parties agree on",
-        "Say what is not acceptable now"
+        "feltéve, hogy",
+        "köteles",
+        "szavahihetőség"
       ],
-      "target": "A felek megállapodnak az árban. Jelenlegi formájában az ajánlatot nem fogadjuk el, de nyitottak vagyunk az egyeztetésre.",
-      "english": "The parties agree on the price. We do not accept the offer in its present form, but we are open to discussion.",
-      "canDo": "I can write the key clauses of a contract."
+      "target": "Elfogadjuk a tervezetet, feltéve, hogy pontosan rögzítjük a fizetési ütemezést. Mindkét fél köteles betartani a vállalt határidőket, hiszen a valódi együttműködés alapja a szavahihetőség.",
+      "english": "We accept the draft provided that we specify the payment schedule precisely. Both parties are obliged to keep the agreed deadlines, since genuine cooperation rests on trustworthiness.",
+      "canDo": "I can handle everyday contracts, counter-offers, penalties and termination clauses clearly."
     },
     "c1-szerzodesek-01": {
       "tier": "tier1",
@@ -21005,86 +21017,92 @@
     "c1-11-01": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Rights Nobody Can Take Away",
-      "scenario": "A friend asks what it means that human rights are 'inalienable'.",
-      "prompt": "Say that human rights are rights that, as such, nobody can take away.",
+      "title": "Explaining Fundamental Rights",
+      "scenario": "A student asks whether any fundamental rights can be suspended during an emergency.",
+      "prompt": "Answer clearly using official register and antithesis.",
       "cues": [
-        "Use the 'rights that as such …' pattern",
-        "Say who cannot take them away"
+        "elidegeníthetetlen",
+        "korlátozhatatlan",
+        "személyi méltóság"
       ],
-      "target": "Az emberi jogok olyan jogok, amelyek mint ilyenek senkitől nem vonhatók el.",
-      "english": "Human rights are rights that as such cannot be taken away from anyone.",
-      "canDo": "I can say that rights belong to everyone and cannot be taken away (*elidegeníthetetlen*)."
+      "target": "A személyi méltóság nem ajándék, hanem elidegeníthetetlen alapjog. A legfontosabb jogok korlátozhatatlanok, ezért válság idején sem szüntethetők meg.",
+      "english": "Personal dignity is not a gift, but an inalienable fundamental right. The most important rights are non-derogable, so they cannot be abolished even during a crisis.",
+      "canDo": "I can state inalienable and non-derogable rights clearly in formal Hungarian."
     },
     "c1-11-02": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Minorities in Hungary",
-      "scenario": "A friend asks what status national minorities have in Hungary.",
-      "prompt": "Say that the national minorities are constituent parts of the state and may use their mother tongue.",
+      "title": "Supporting Local Language Rights",
+      "scenario": "You are speaking at a town meeting about bilingual signs and accessible municipal notices.",
+      "prompt": "Connect the right to information and preservation of identity using feltéve, hogy.",
       "cues": [
-        "Say what the minorities are in the state",
-        "Say what language right they have"
+        "anyanyelvhasználat joga",
+        "feltéve, hogy",
+        "érdekvédelem"
       ],
-      "target": "A nemzetiségek államalkotó tényezők. Joguk van az anyanyelvük használatára.",
-      "english": "The nationalities are constituent parts of the state. They have the right to use their mother tongue.",
-      "canDo": "I can say what status national minorities have in Hungary (*államalkotó tényező*)."
+      "target": "Az identitás megőrzése akkor sikeres, feltéve, hogy az intézmények támogatják az anyanyelvhasználat jogát. A hiteles tájékoztatási jog minden hatékony érdekvédelem alapja.",
+      "english": "Preservation of identity succeeds provided that institutions support the right to use one's mother tongue. A reliable right to information is the foundation of all effective advocacy.",
+      "canDo": "I can discuss the right to use one's mother tongue, minority protection and advocacy clearly."
     },
     "c1-11-03": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Crimes That Never Lapse",
-      "scenario": "A friend asks whether war crimes can lapse after many years.",
-      "prompt": "Say that war crimes never lapse, so the perpetrators can be held to account later too.",
+      "title": "Explaining an Appeal Procedure",
+      "scenario": "A resident asks why a formal complaint might not receive a full investigation.",
+      "prompt": "State the rule and the deadline exception using kivéve, ha.",
       "cues": [
-        "Say that they never lapse",
-        "Say what that means for the perpetrators"
+        "panasztétel",
+        "érdemi kivizsgálás",
+        "kivéve, ha"
       ],
-      "target": "A háborús bűncselekmények el nem évülő bűncselekmények. Az elkövetőket később is felelősségre lehet vonni.",
-      "english": "War crimes are crimes that never lapse. The perpetrators can be held to account later too.",
-      "canDo": "I can name the main crimes of international law (*háborús bűncselekmény*, *emberiesség elleni bűncselekmény*)."
+      "target": "A szabályszerű panasztétel után érdemi kivizsgálás indul, kivéve, ha lejárt a fellebbezési határidő. A pártatlan eljárás szabályainak biztosítása a jogalkotó felelőssége.",
+      "english": "After a properly filed complaint, a substantive investigation begins unless the appeal deadline has expired. Ensuring rules for impartial procedure is the lawmaker's responsibility.",
+      "canDo": "I can explain complaints, appeal deadlines and substantive investigations using kivéve, ha."
     },
     "c1-11-04": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: From Treaty to Law",
-      "scenario": "A friend asks how an international treaty becomes part of Hungarian law.",
-      "prompt": "Say that the treaty is promulgated, and that a court reads domestic law in harmony with the convention.",
+      "title": "Submitting a Civic Request",
+      "scenario": "Your neighbourhood group wants budget details before a public renovation forum.",
+      "prompt": "Write a polite formal request using definite conjugation before hogy and calm hedging.",
       "cues": [
-        "Say how it becomes law",
-        "Say how the court reads domestic law"
+        "közérdekű adatigénylés",
+        "nyilvános vitafórum",
+        "feltehetőleg"
       ],
-      "target": "A nemzetközi szerződést kihirdetik. A bíróságnak a hazai jogot az egyezménnyel összhangban kell értelmeznie.",
-      "english": "The international treaty is promulgated. The court must interpret domestic law in harmony with the convention.",
-      "canDo": "I can say how an international treaty becomes part of Hungarian law (*kihirdetés*)."
+      "target": "A csoport azt kéri, hogy az önkormányzat adjon választ a közérdekű adatigénylésre. A nyilvános vitafórum feltehetőleg sokkal erősebb közösségi részvételhez vezet.",
+      "english": "The group asks that the municipality respond to the freedom-of-information request. The public forum for debate will presumably lead to much stronger community participation.",
+      "canDo": "I can discuss freedom-of-information requests, citizens' initiatives and public forums."
     },
     "c1-11-05": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: What the Text Says About Guilt",
-      "scenario": "You have read a short text about Bibó István, and a friend asks what it says about guilt.",
-      "prompt": "Tell your friend what the text says about guilt and responsibility.",
+      "title": "Discussing Bibó István",
+      "scenario": "You are introducing Bibó István's 1948 essay at a civic history seminar.",
+      "prompt": "Contrast collective guilt and political responsibility in two balanced sentences.",
       "cues": [
-        "Say who can be guilty",
-        "Say what society must do"
+        "A szöveg szerint",
+        "kollektív bűnösség",
+        "politikai felelősség"
       ],
-      "target": "A szöveg szerint bűnös csak az egyén lehet, de a társadalomnak felelősséget kell vállalnia.",
-      "english": "According to the text, only an individual can be guilty, but society must take responsibility.",
-      "canDo": "I can report what a text says about guilt and responsibility (*A szöveg szerint …*)."
+      "target": "A szöveg szerint a kollektív bűnösség elmélete hamis, ám a politikai felelősség közös. Nem a bűnbakkeresés, hanem a történelmi önvizsgálat alapozza meg a józan közbeszédet.",
+      "english": "According to the text, the theory of collective guilt is false, yet political responsibility is shared. Not scapegoating, but historical self-examination lays the basis for sober public discourse.",
+      "canDo": "I can summarize István Bibó's distinction between collective guilt and political responsibility."
     },
     "c1-11-consolidation": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Rights and Responsibility",
-      "scenario": "A friend asks what you remember from this unit.",
-      "prompt": "Say that nobody can take human rights away, and that the text says society must take responsibility.",
+      "title": "Active Citizenship Closing Statement",
+      "scenario": "You are closing a workshop on civic tools, fair institutions and solidarity.",
+      "prompt": "Combine civic participation, fair procedure and essay-style contrast in two sentences.",
       "cues": [
-        "Say what nobody can do with human rights",
-        "Say what the text says society must do"
+        "közösségi részvétel",
+        "pártatlan eljárás",
+        "emberi szolidaritás"
       ],
-      "target": "Az emberi jogokat senki sem veheti el. A szöveg szerint a társadalomnak felelősséget kell vállalnia.",
-      "english": "Nobody can take human rights away. According to the text, society must take responsibility.",
-      "canDo": "I can say that rights cannot be taken away and cannot be limited."
+      "target": "A pártatlan eljárás és a közösségi részvétel együtt erősítik az intézmények hitelességét. A valódi demokrácia nem puszta jelszavakból, hanem nyílt vitából és emberi szolidaritásból épül.",
+      "english": "Impartial procedure and community participation together strengthen institutional credibility. Genuine democracy is built not from empty slogans, but from open debate and human solidarity.",
+      "canDo": "I can discuss fundamental rights, community advocacy, fair procedure and civic tools clearly."
     },
     "c1-emberijogok-01": {
       "tier": "tier1",
@@ -21341,86 +21359,98 @@
     "c1-13-01": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Growth and Expectations",
-      "scenario": "Károly shows you an economic report. It says the economy grew by three percent, more than the experts expected.",
-      "prompt": "Tell Károly what the report says about growth and expectations.",
+      "title": "Household Budget Reset",
+      "scenario": "You are reviewing monthly household expenses with your partner after an unexpected surcharge.",
+      "prompt": "Explain what you struggle with, what you refrain from, and what rule you insist on using governed C1 cases.",
       "cues": [
-        "Say how much the economy grew",
-        "Say that it was better than expected"
+        "küzd vmivel",
+        "tartózkodik vmitől",
+        "ragaszkodik ahhoz, hogy…",
+        "pótdíj"
       ],
-      "target": "A gazdaság a várakozásokat felülmúlva három százalékkal nőtt.",
-      "english": "Exceeding expectations, the economy grew by three percent.",
-      "canDo": "I can compare figures in an economic report with a participle (*összevetve a tavalyi évvel, a várakozásokat felülmúlva*)."
+      "target": "Küzdünk az inflációval, ezért tartózkodunk a kockázatos hiteltől, és ragaszkodom ahhoz, hogy elkerüljük a pótdíjakat és a túlköltekezést.",
+      "english": "We struggle with inflation, so we refrain from risky loans, and I insist that we avoid surcharges and overspending.",
+      "canDo": "I can pair high-frequency C1 verbs and adjectives with the exact Hungarian case they govern."
     },
     "c1-13-02": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Why the Rate Stayed",
-      "scenario": "Károly asks why the central bank kept the base rate unchanged.",
-      "prompt": "Tell Károly the purpose of the decision.",
+      "title": "Weighing a Rate Decision",
+      "scenario": "A friend asks why interest rates have not dropped quickly despite slowing inflation.",
+      "prompt": "Give a balanced answer pairing érdekében with noha and naming interest-rate risk.",
       "cues": [
-        "Name the purpose",
-        "Say what the bank did"
+        "érdekében",
+        "noha",
+        "dezinfláció",
+        "kamatkockázat"
       ],
-      "target": "Az árstabilitás megőrzése érdekében a jegybank szinten tartotta az alapkamatot.",
-      "english": "To preserve price stability, the central bank kept the base rate unchanged.",
-      "canDo": "I can explain a central bank decision with its purpose (*az árstabilitás megőrzése érdekében*)."
+      "target": "Az árstabilitás megőrzése érdekében a jegybank óvatos maradt, noha elindult a dezinfláció, így továbbra is figyelnünk kell a kamatkockázatra.",
+      "english": "To preserve price stability the central bank stayed cautious, even though disinflation has started, so we still need to watch interest-rate risk.",
+      "canDo": "I can combine érdekében and noha to weigh policy trade-offs and everyday price changes."
     },
     "c1-13-03": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: If the Debt Grows",
-      "scenario": "Károly asks what happens to the public debt if the government does not cut spending.",
-      "prompt": "Tell Károly what follows, with a condition.",
+      "title": "Credit Terms & Emergency Fund",
+      "scenario": "You advise a colleague considering buying an expensive laptop on credit.",
+      "prompt": "State a clear condition with amennyiben …, úgy … and warn about exceeding the credit limit.",
       "cues": [
-        "Give the condition",
-        "Say what happens to the debt"
+        "amennyiben …, úgy …",
+        "hitelkeret",
+        "tartalékalap",
+        "impulzusvásárlás"
       ],
-      "target": "Amennyiben a kormány nem csökkenti a kiadásokat, úgy az államadósság nő.",
-      "english": "If the government does not cut spending, the public debt grows.",
-      "canDo": "I can state a fiscal condition with *amennyiben …, úgy …*."
+      "target": "Amennyiben lemondasz az impulzusvásárlásról és építesz egy tartalékalapot, úgy nem léped túl a hitelkeretet és elkerülöd a súlyos adósságterhet.",
+      "english": "If you give up impulse buying and build an emergency fund, you will not exceed your credit limit and you will avoid heavy debt.",
+      "canDo": "I can frame household budget rules with amennyiben …, úgy …, feltéve, hogy and kivéve, ha."
     },
     "c1-13-04": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: The Price-Wage Spiral",
-      "scenario": "Károly asks what a price-wage spiral is.",
-      "prompt": "Explain it in one sentence.",
+      "title": "Explaining Higher Shop Prices",
+      "scenario": "In a workplace discussion, someone claims prices rose purely because shoppers bought too much.",
+      "prompt": "Distinguish a cost-side shock from demand-side pressure and link a clause with ami.",
       "cues": [
-        "Say what happens to wages",
-        "Say what that does to prices"
+        "költségoldali sokk",
+        "keresleti nyomás",
+        "reálbér",
+        "ami"
       ],
-      "target": "A bérek nőnek, ami az árakat is növeli: ez az ár-bér spirál.",
-      "english": "Wages rise, which also raises prices: this is the price-wage spiral.",
-      "canDo": "I can say what one price change causes with *ami* (*a bérek nőnek, ami az árakat is növeli*)."
+      "target": "Nemcsak keresleti nyomásról van szó, hanem költségoldali sokkról is, ami csökkentette a reálbért és fokozta az árérzékenységet.",
+      "english": "It is not only demand-side pressure but also a cost-side shock, which reduced real wages and increased price sensitivity.",
+      "canDo": "I can link causes and consequences using emiatt, következtében and clause-referring ami."
     },
     "c1-13-05": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Why the Firm Does Not Worry",
-      "scenario": "You have read the text about Kornai János. Károly asks what it says about loss-making firms.",
-      "prompt": "Tell Károly what the text says about these firms.",
+      "title": "Kornai's Budget Limit Lesson",
+      "scenario": "You summarise János Kornai's core insight for a reading group.",
+      "prompt": "Contrast soft and hard budget constraints and mention bailouts and bankruptcy risk.",
       "cues": [
-        "Say what the state does",
-        "Say what the firms do not fear"
+        "puha költségvetési korlát",
+        "kisegítés",
+        "csődkockázat",
+        "költségfegyelem"
       ],
-      "target": "A szöveg szerint az állam kisegíti a veszteséges vállalatokat, ezért azok nem félnek a csődtől.",
-      "english": "According to the text, the state rescues the loss-making firms, so they do not fear bankruptcy.",
-      "canDo": "I can explain Kornai's soft budget constraint in a few sentences."
+      "target": "A puha költségvetési korlát miatt a vállalatok biztos kisegítésre számítanak, így eltűnik a csődkockázat és gyengül a költségfegyelem.",
+      "english": "Because of the soft budget constraint, firms count on guaranteed bailouts, so bankruptcy risk disappears and cost discipline weakens.",
+      "canDo": "I can follow an essayistic text on János Kornai's A hiány and the soft budget constraint."
     },
     "c1-13-consolidation": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Summing Up the Report",
-      "scenario": "Károly asks you to sum up the economic report you have read.",
-      "prompt": "Say how the economy did and what limits the government.",
+      "title": "Practical Financial Verdict",
+      "scenario": "You deliver a brief closing remark on keeping both household and public budgets disciplined.",
+      "prompt": "Combine two governed verb frames with a formal condition or clause-referring ami.",
       "cues": [
-        "Say the economy grew more than expected",
-        "Name what narrows the government's room"
+        "ragaszkodik ahhoz, hogy…",
+        "tartózkodik vmitől",
+        "ami",
+        "árstabilitás"
       ],
-      "target": "A gazdaság a várakozásokat felülmúlva nőtt, de a nagy kamatteher szűkíti a költségvetési mozgásteret.",
-      "english": "The economy grew, exceeding expectations, but the large interest burden narrows the fiscal room for manoeuvre.",
-      "canDo": "I can compare figures in an economic report with a participle."
+      "target": "Amennyiben minden szereplő ragaszkodik ahhoz, hogy valódi költségfegyelmet tartson, és tartózkodik a fedezetlen költekezéstől, úgy hosszú távon javul az árstabilitás, ami mindenkinek előnyös.",
+      "english": "If every actor insists on real spending discipline and refrains from uncovered spending, price stability improves in the long run, which benefits everyone.",
+      "canDo": "I can apply C1 verb and adjective case governance reliably across financial topics."
     },
     "c1-monetaris-01": {
       "tier": "tier1",
@@ -21509,86 +21539,98 @@
     "c1-14-01": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: A Road Through the Marsh",
-      "scenario": "Károly asks what happens to the animals of a marsh when a road cuts through it.",
-      "prompt": "Tell Károly what the road does and what follows, in one sentence.",
+      "title": "Saving a Local Wetland",
+      "scenario": "You explain at a town meeting why keeping a small marshland matters during dry summers.",
+      "prompt": "Use a -va/-ve result clause together with vízmegtartás and aszálykár.",
       "cues": [
-        "Say what the road does to the habitat",
-        "Say what that does to the animals"
+        "lápvidék",
+        "vízmegtartás",
+        "aszálykár",
+        "-va/-ve"
       ],
-      "target": "Az út átmegy az erdőn, nagy kárt okozva az állatoknak.",
-      "english": "The road goes through the forest, causing great harm to the animals.",
-      "canDo": "I can link a cause and its result with a participle (*kárt okozva, vizet visszatartva*)."
+      "target": "A lápvidék megőrzése javítja a helyi vízmegtartást, jelentősen csökkentve a nyári aszálykárt.",
+      "english": "Preserving the marshland improves local water retention, significantly reducing summer drought damage.",
+      "canDo": "I can attach a clear result to a main clause using the -va/-ve participle."
     },
     "c1-14-02": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Too Much Sun",
-      "scenario": "Károly asks what happens to the power grid if there is a lot of solar energy.",
-      "prompt": "Tell Károly what becomes more important, with a condition.",
+      "title": "Balancing Solar Peak Demand",
+      "scenario": "A neighbour asks why solar panels alone cannot guarantee power every evening.",
+      "prompt": "Frame the explanation with amennyiben …, úgy … and mention grid balancing and storage.",
       "cues": [
-        "Give the condition",
-        "Say what becomes more important"
+        "amennyiben …, úgy …",
+        "időjárásfüggő",
+        "hálózatkiegyenlítés",
+        "villamosenergia-tárolás"
       ],
-      "target": "Amennyiben sok a napenergia, úgy a tárolók még fontosabbak lesznek.",
-      "english": "If there is a lot of solar energy, storage units will be even more important.",
-      "canDo": "I can state a condition about the power grid with *amennyiben …, úgy …*."
+      "target": "Amennyiben az időjárásfüggő termelés hullámzik, úgy a hálózatkiegyenlítéshez és az esti csúcsidőszakhoz megbízható villamosenergia-tárolásra van szükség.",
+      "english": "When weather-dependent generation fluctuates, reliable electricity storage is needed for grid balancing and the evening peak.",
+      "canDo": "I can describe energy-grid responses with amennyiben …, úgy … and által."
     },
     "c1-14-03": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: A Company That Says It Is Green",
-      "scenario": "Károly asks what greenwashing is.",
-      "prompt": "Explain it in one sentence.",
+      "title": "Challenging a Green Claim",
+      "scenario": "A company advertises a product as eco-friendly without providing independent data.",
+      "prompt": "State their obligation using köteles and distinguish real emissions reduction from greenwashing.",
       "cues": [
-        "Say what the company says about itself",
-        "Say what it does not do"
+        "köteles",
+        "zöldre mosás",
+        "tanúsítvány",
+        "kibocsátás-csökkentés"
       ],
-      "target": "Egyes nagyvállalatok kötelesek fenntarthatósági jelentést készíteni.",
-      "english": "Some large companies are obliged to prepare a sustainability report.",
-      "canDo": "I can say that a company is obliged to do something (*kötelesek fenntarthatósági jelentést készíteni*)."
+      "target": "A cég köteles független tanúsítvánnyal igazolni a kibocsátás-csökkentést, különben a kampány könnyen zöldre mosásnak tűnik.",
+      "english": "The firm is obliged to verify emissions reduction with an independent certificate, otherwise the campaign easily looks like greenwashing.",
+      "canDo": "I can state sustainability obligations clearly using köteles and -ás/-és nouns."
     },
     "c1-14-04": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Who Checks the Power Plant",
-      "scenario": "Károly asks who examines the lifetime extension of a nuclear power plant.",
-      "prompt": "Tell Károly which authority does it.",
+      "title": "Explaining Safety Oversight",
+      "scenario": "A local resident worries about extending a power plant's operating life.",
+      "prompt": "Describe the oversight calmly using által and naming the safety margin.",
       "cues": [
-        "Name the thing that is examined",
-        "Name the authority"
+        "üzemidő-hosszabbítás",
+        "által",
+        "hatósági ellenőrzés",
+        "biztonsági tartalék"
       ],
-      "target": "Az üzemidő-hosszabbítást az Országos Atomenergia Hivatal vizsgálja meg.",
-      "english": "The lifetime extension is examined by the Hungarian Atomic Energy Authority.",
-      "canDo": "I can say which authority examines a nuclear power plant's lifetime extension."
+      "target": "Az üzemidő-hosszabbítást a hatóság által végzett szigorú ellenőrzés előzi meg, hogy a biztonsági tartalék változatlan maradjon.",
+      "english": "An operating-life extension is preceded by strict regulatory inspection by the authority so the safety margin stays unchanged.",
+      "canDo": "I can identify responsible authorities cleanly with által before a participle."
     },
     "c1-14-05": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Man and Nature in the Text",
-      "scenario": "You have read the text about Fekete István. Károly asks what it says about people and nature.",
-      "prompt": "Tell Károly what the text says.",
+      "title": "Building with Productive Suffixes",
+      "scenario": "You summarise what Tüskevár teaches about caring for irreplaceable habitats.",
+      "prompt": "Use at least one -sít verb, one -hatatlan/-hetetlen adjective, and one -szerű adjective.",
       "cues": [
-        "Say what people are not",
-        "Say what people are instead"
+        "tudatosít / újrahasznosít",
+        "pótolhatatlan",
+        "életszerű / célszerű",
+        "körforgásos"
       ],
-      "target": "A körforgásos gazdaság újra használja az anyagokat, mint a természet.",
-      "english": "The circular economy reuses materials, as nature does.",
-      "canDo": "I can explain the circular economy in a few sentences."
+      "target": "Fontos tudatosítani, hogy az érintetlen élőhelyek pótolhatatlanok, ezért célszerű körforgásos és életszerű megoldásokra váltani.",
+      "english": "It is important to raise awareness that untouched habitats are irreplaceable, so it is practical to switch to circular, realistic solutions.",
+      "canDo": "I can form and unpack C1 words with -sít, -atlan/-etlen, -hatatlan/-hetetlen and -szerű."
     },
     "c1-14-consolidation": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: What I Learned",
-      "scenario": "Károly asks what you have learned about energy and nature in this unit.",
-      "prompt": "Say something about the circular economy and about solar power.",
+      "title": "Practical Climate Responsibility",
+      "scenario": "You conclude a short panel on realistic steps cities and households can take.",
+      "prompt": "Combine two productive suffixes with a -va/-ve result clause or condition.",
       "cues": [
-        "Say what the circular economy does with materials",
-        "Say what solar power needs"
+        "korszerűsít / villamosít",
+        "kihasználatlan",
+        "aszálykár",
+        "-va/-ve"
       ],
-      "target": "A körforgásos gazdaság újra használja az anyagokat, a napenergiához pedig tárolók kellenek.",
-      "english": "The circular economy uses materials again, and solar energy needs storage.",
-      "canDo": "I can link a cause and its result with a participle and state a condition about the grid."
+      "target": "Amennyiben korszerűsítjük az épületeket és felhasználjuk a kihasználatlan energiát, úgy kevesebbet pazarlunk, csökkentve a jövőbeli aszálykárt is.",
+      "english": "If we modernise buildings and use untapped energy, we waste less, reducing future drought damage as well.",
+      "canDo": "I can apply productive C1 word-formation suffixes accurately in climate and energy contexts."
     },
     "c1-energetika-01": {
       "tier": "tier1",
@@ -21677,86 +21719,98 @@
     "c1-15-01": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: When the Model Fails",
-      "scenario": "Károly asks when a machine learning model does not work well.",
-      "prompt": "Tell Károly the exception.",
+      "title": "Limits of Automation",
+      "scenario": "Your team debates automating all customer-email replies at once.",
+      "prompt": "State where automation works and add an exception using kivéve, ha.",
       "cues": [
-        "Say that the model works well",
-        "Name the exception"
+        "munkafolyamat-automatizálás",
+        "sablonfeladat",
+        "kivéve, ha",
+        "adathalmaz"
       ],
-      "target": "A modell jól működik, kivéve, ha az új adatok nagyon mások.",
-      "english": "The model works well, unless the new data are very different.",
-      "canDo": "I can state an exception about a model with *kivéve, ha*."
+      "target": "A munkafolyamat-automatizálás jól kezeli a sablonfeladatokat, kivéve, ha hiányos az adathalmaz vagy egyedi döntés kell.",
+      "english": "Workflow automation handles routine tasks well unless the dataset is incomplete or a custom decision is needed.",
+      "canDo": "I can define limits and exceptions accurately using kivéve, ha and feltéve, hogy."
     },
     "c1-15-02": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: A Very Large Model",
-      "scenario": "Károly asks why training a large language model takes so long.",
-      "prompt": "Give the background, then say the result.",
+      "title": "Verifying AI Drafts",
+      "scenario": "A junior colleague wants to send an unedited language-model draft straight to a client.",
+      "prompt": "Warn them calmly using figyelembe véve and révén.",
       "cues": [
-        "Give the background first",
-        "Then say what follows"
+        "figyelembe véve",
+        "nyelvi modell",
+        "promptérzékeny",
+        "ellenőrző lista"
       ],
-      "target": "Figyelembe véve a modell méretét, a tanítás nagyon hosszú.",
-      "english": "Taking the size of the model into account, the training is very long.",
-      "canDo": "I can add a background to a sentence with a participle (*figyelembe véve, eltekintve*)."
+      "target": "Figyelembe véve, hogy a nyelvi modell promptérzékeny, mindig érdemes egy rövid ellenőrző lista révén elvégezni a háttérellenőrzést.",
+      "english": "Taking into account that the language model is prompt-sensitive, it is always worth doing a background check using a short checklist.",
+      "canDo": "I can frame practical AI caveats using figyelembe véve and révén."
     },
     "c1-15-03": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: A Network Nobody Understands",
-      "scenario": "Károly asks why a big neural network is hard to understand.",
-      "prompt": "Explain it with a pair of connected phrases.",
+      "title": "Beyond the Black Box",
+      "scenario": "Someone argues that a bigger model automatically solves trust issues.",
+      "prompt": "Respond using nem annyira …, mint inkább … and mention human review.",
       "cues": [
-        "Say how big the network is",
-        "Say what happens to understanding"
+        "nem annyira …, mint inkább …",
+        "feketedoboz-jelenség",
+        "visszakövethető",
+        "emberi felülvizsgálat"
       ],
-      "target": "Minél nagyobb a hálózat, annál nehezebb megérteni a döntéseit.",
-      "english": "The bigger the network, the harder it is to understand its decisions.",
-      "canDo": "I can say how two things grow together with *minél … annál*."
+      "target": "A bizalomhoz nem annyira nagyobb modell kell, mint inkább visszakövethető működés és valódi emberi felülvizsgálat.",
+      "english": "Trust requires not so much a bigger model as traceable operation and real human review.",
+      "canDo": "I can link trade-offs using minél … annál and nem annyira … mint inkább."
     },
     "c1-15-04": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Old Data",
-      "scenario": "Károly asks where an algorithm in a scoring system gets its knowledge from.",
-      "prompt": "Say what you think, with a probability adverb.",
+      "title": "Diagnosing Bias Carefully",
+      "scenario": "An automated filter suddenly flags twice as many applications as usual.",
+      "prompt": "Give a cautious assessment with vélhetően or feltehetőleg and mention data bias.",
       "cues": [
-        "Name the source of its knowledge",
-        "Show that you are not completely sure"
+        "vélhetően / feltehetőleg",
+        "pontozási rendszer",
+        "adattorzítás",
+        "téves riasztás"
       ],
-      "target": "Az algoritmus vélhetően a korábbi adatokból tanul.",
-      "english": "The algorithm presumably learns from earlier data.",
-      "canDo": "I can say how likely something is about an algorithm (*vélhetően, feltehetőleg, minden bizonnyal*)."
+      "target": "A pontozási rendszer vélhetően adattorzítás miatt küldött ennyi téves riasztást, ezért javítani kell az adatminőséget.",
+      "english": "The scoring system probably sent so many false alarms because of data bias, so data quality must be improved.",
+      "canDo": "I can calibrate claims about automated systems using vélhetően, feltehetőleg and minden bizonnyal."
     },
     "c1-15-05": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: The Brain and the Machine",
-      "scenario": "You have read the text about Neumann János. Károly asks what it says about the brain.",
-      "prompt": "Tell Károly what the text says about the brain.",
+      "title": "Neumann's Two Architectures",
+      "scenario": "You explain the central contrast of A számítógép és az agy in two sentences.",
+      "prompt": "Use mégpedig or nevezetesen to name serial computation and parallel processing.",
       "cues": [
-        "Say whether the brain is fast or slow",
-        "Say what the brain does at the same time"
+        "nevezetesen / mégpedig",
+        "soros számítás",
+        "párhuzamos feldolgozás",
+        "hibatűrés"
       ],
-      "target": "Az agy és a gép különbözik, mégpedig a sebességben.",
-      "english": "The brain and the machine differ, namely in speed.",
-      "canDo": "I can explain a point with *mégpedig* or *nevezetesen*."
+      "target": "Neumann két eltérő elvet állít szembe, nevezetesen a gyors soros számítást és a párhuzamos feldolgozást, amely kiváló hibatűrést ad az agynak.",
+      "english": "Neumann contrasts two distinct principles, namely fast serial computation and parallel processing, which gives the brain strong fault tolerance.",
+      "canDo": "I can specify key distinctions cleanly with mégpedig and nevezetesen."
     },
     "c1-15-consolidation": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: What I Know About AI",
-      "scenario": "Károly asks you to sum up what you have learned about models.",
-      "prompt": "Say when a model works and what makes it hard to understand.",
+      "title": "Practical AI Guideline",
+      "scenario": "You wrap up a workshop on realistic, trustworthy use of AI at work.",
+      "prompt": "Combine a correlative or exception clause with one word formed with -sít/-atlan/-hatatlan/-szerű.",
       "cues": [
-        "State an exception",
-        "Say how size and understanding are linked"
+        "nem annyira …, mint inkább …",
+        "életszerű",
+        "visszakövethető",
+        "háttérellenőrzés"
       ],
-      "target": "A modell jól tanul, kivéve, ha az adatok mások; minél nagyobb, annál nehezebb megérteni.",
-      "english": "The model learns well unless the data are different; the bigger it is, the harder it is to understand.",
-      "canDo": "I can state an exception and a background about a model."
+      "target": "Az életszerű cél nem annyira a teljes automatizálás, mint inkább a visszakövethető segítség, feltéve, hogy nem hagyjuk ki a háttérellenőrzést.",
+      "english": "The realistic goal is not so much total automation as traceable assistance, provided we do not skip background verification.",
+      "canDo": "I can combine exception clauses, correlatives, hedging and appositives on technology topics."
     },
     "c1-mestersegesintelligencia-01": {
       "tier": "tier1",
@@ -21845,86 +21899,98 @@
     "c1-16-01": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: A Heated Debate",
-      "scenario": "Károly asks how the debate between the two parties went.",
-      "prompt": "Tell Károly that it was heated, but that the parties still listened to each other.",
+      "title": "Keeping Debate Constructive",
+      "scenario": "A neighbourhood meeting turns tense while residents argue over an unclear plan.",
+      "prompt": "Acknowledge the tension using mindazonáltal or dacára and propose fact-based dialogue.",
       "cues": [
-        "Say the debate was heated",
-        "Say what the parties still did"
+        "mindazonáltal",
+        "közösségi fórum",
+        "tényalapú",
+        "konszenzuskeresés"
       ],
-      "target": "A vita heves volt, mindazonáltal a felek meghallgatták egymást.",
-      "english": "The debate was heated; nevertheless the parties listened to each other.",
-      "canDo": "I can grant a point in a public debate with *mindazonáltal* or *annak ellenére, hogy*."
+      "target": "A vita heves volt; mindazonáltal a közösségi fórumon tényalapú konszenzuskeresésre és álláspont-közelítésre törekedtünk.",
+      "english": "The debate was heated; nevertheless, at the community forum we strove for fact-based consensus building and bridging of positions.",
+      "canDo": "I can grant an opposing view calmly using mindazonáltal and dacára."
     },
     "c1-16-02": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: A Question for the Audience",
-      "scenario": "At a meeting about the press, Károly asks you to say something that makes the audience think.",
-      "prompt": "Ask a rhetorical question about a debate and a free press.",
+      "title": "Spotting Leading Framing",
+      "scenario": "A TV host asks a loaded question designed to push one conclusion.",
+      "prompt": "Comment on the framing with a rhetorical question using vajon …-e or nemde éppen …?",
       "cues": [
-        "Open with a word that marks a rhetorical question",
-        "Name the two things in the question"
+        "vajon …-e / nemde éppen …?",
+        "retorikai keretezés",
+        "tematizáció",
+        "kérdésfelvetés"
       ],
-      "target": "Vajon elképzelhető-e valódi vita szabad sajtó nélkül?",
-      "english": "Is a real debate conceivable without a free press?",
-      "canDo": "I can ask a rhetorical question in a political text (*vajon …?, nemde éppen …?*)."
+      "target": "Nemde éppen az elfogult kérdésfelvetés és a retorikai keretezés torzítja el a valódi közvélemény-formálást?",
+      "english": "Isn't it precisely the biased framing of the question and rhetorical framing that distort public opinion?",
+      "canDo": "I can spot and compose pointed rhetorical questions with vajon …-e and nemde éppen …?"
     },
     "c1-16-03": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: What the Report Says",
-      "scenario": "Károly asks what the audit report says about a question that is still unclear and about the errors it found.",
-      "prompt": "Tell Károly what is to be done.",
+      "title": "Calling for an Audit",
+      "scenario": "A local oversight committee reviews incomplete spending documents.",
+      "prompt": "Use -andó/-endő and X-ra/-re szorul to state what still must be checked.",
       "cues": [
-        "Say what is still to be clarified",
-        "Say what the errors need"
+        "-andó/-endő",
+        "szorul",
+        "közpénzfelhasználás",
+        "számvevői vizsgálat"
       ],
-      "target": "A kérdés még tisztázandó, a hibák pedig kivizsgálásra szorulnak.",
-      "english": "The question is still to be clarified, and the errors need investigation.",
-      "canDo": "I can say that something is still to be done with *-andó/-endő* (*tisztázandó*)."
+      "target": "A közpénzfelhasználás több tétele még tisztázandó, ezért az ügy független számvevői vizsgálatra szorul.",
+      "english": "Several items of public spending still need to be clarified, so the case requires an independent audit inspection.",
+      "canDo": "I can express unfinished duties and needs using -andó/-endő and X-ra/-re szorul."
     },
     "c1-16-04": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Where Does the News Come From",
-      "scenario": "Károly asks where a news report gets its information.",
-      "prompt": "Name the source and say what the report claims.",
+      "title": "Reporting a Leak Responsibly",
+      "scenario": "An editor asks how to summarise an unconfirmed leak before publication.",
+      "prompt": "Attribute the claim carefully using szerint or állítólag and mention source verification.",
       "cues": [
-        "Name the source of the information",
-        "Say what was decided"
+        "információink szerint",
+        "állítólag",
+        "kiszivárogtatás",
+        "forrásellenőrzés"
       ],
-      "target": "Információink szerint a döntést már előbb meghozták.",
-      "english": "According to our information, the decision had been made earlier.",
-      "canDo": "I can name the source of a news claim (*információink szerint, állítólag*)."
+      "target": "Információink szerint a kiszivárogtatás egy állítólagos hibára utal, de a közlés előtt alapos forrásellenőrzés szükséges.",
+      "english": "According to our information, the leak points to an alleged error, but thorough source verification is required before publication.",
+      "canDo": "I can attribute claims accurately using szerint, állítólag and úgy tűnik."
     },
     "c1-16-05": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Fear and Freedom",
-      "scenario": "You have read the text about Bibó István. Károly asks what it says about fear.",
-      "prompt": "Tell Károly what the text says about fear and freedom.",
+      "title": "Bibó's Lesson on Fear",
+      "scenario": "You close a seminar on István Bibó's 1946 essay.",
+      "prompt": "Use a -va/-ve background clause and contrast the climate of fear with self-critical maturity.",
       "cues": [
-        "Say what is hard in a climate of fear",
-        "Say who says it, according to the text"
+        "-va/-ve",
+        "félelem légköre",
+        "önkritikus",
+        "demokratikus érettség"
       ],
-      "target": "A szöveg szerint a félelem légkörében nehéz szabadnak lenni.",
-      "english": "According to the text, it is hard to be free in a climate of fear.",
-      "canDo": "I can add a background to a sentence with a *-va/-ve* participle (*a félelmeket elemezve*)."
+      "target": "A félelem légkörét felismerve érthetjük meg, miért követel a valódi szabadság önkritikus gondolkodást és demokratikus érettséget.",
+      "english": "By recognising the climate of fear we can understand why true freedom demands self-critical thought and democratic maturity.",
+      "canDo": "I can frame civic analysis using -va/-ve background participles."
     },
     "c1-16-consolidation": {
       "tier": "tier1",
       "level": "C1",
-      "title": "Communicative Challenge: Summing Up the Public Sphere",
-      "scenario": "Károly asks you to sum up a report you have read about a bill.",
-      "prompt": "Grant a point about the bill and say what is to happen to the errors.",
+      "title": "Closing Civic Statement",
+      "scenario": "You deliver a short closing note after a public-affairs debate.",
+      "prompt": "Combine a source-checking point with an optative-subjunctive wish for open debate.",
       "cues": [
-        "Grant that the bill is not flawless",
-        "Say what the errors need"
+        "forrásellenőrzés",
+        "retorikai keretezés",
+        "optative-subjunctive",
+        "tényalapú"
       ],
-      "target": "A javaslat nem hibátlan, mindazonáltal fontos előrelépés.",
-      "english": "The proposal is not flawless; nevertheless it is an important step forward.",
-      "canDo": "I can grant a point and ask a rhetorical question about public life."
+      "target": "A retorikai keretezést felismerve legyen mindig erőnk a forrásellenőrzéshez, hogy tényalapú és nyugodt maradhasson a közös vita!",
+      "english": "Recognising rhetorical framing, may we always have the strength to verify sources so shared debate can remain fact-based and calm!",
+      "canDo": "I can combine concession, rhetorical questions, source attribution and -va/-ve clauses in debate."
     },
     "c1-mediakritika-01": {
       "tier": "tier1",

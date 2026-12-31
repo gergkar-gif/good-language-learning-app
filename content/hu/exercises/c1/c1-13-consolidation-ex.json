@@ -6,34 +6,34 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Which sentence is correct?",
+      "question": "Which sentence pairs *hozzájárul* with its required dummy pronoun before *hogy*?",
       "options": [
-        "A termelés a várakozásokat felülmúlva nőtt.",
-        "A termelés a várakozásokat felülmúlni nőtt.",
-        "A termelés a várakozásoknak felülmúlva nőtt."
+        "A költségfegyelem hozzájárul arról, hogy stabil maradjon a családi kassza.",
+        "A költségfegyelem hozzájárul ahhoz, hogy stabil maradjon a családi kassza.",
+        "A költségfegyelem hozzájárul attól, hogy stabil maradjon a családi kassza."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participle-actions"
+        "verb-case-governance-c1"
       ],
       "distractor_skills": {
-        "1": "building-the-infinitive-the-suffix-ni"
+        "0": "verb-government-rol-rel"
       }
     },
     {
       "id": "c1-13-consolidation-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recognize",
-      "question": "Why does a central bank keep the base rate high?",
+      "question": "Which option expresses understatement (*litotes*) about an expensive purchase?",
       "options": [
-        "Azt akarja, hogy az árak lassabban nőjenek.",
-        "Azt akarja, hogy az árak gyorsabban nőjenek.",
-        "Azt akarja, hogy a hiány nagyobb legyen."
+        "Ez az ajánlat nagyon drága volt a többihez képest.",
+        "Ez az ajánlat kicsit olcsóbb a tavalyi árnál.",
+        "Ez az ajánlat korántsem volt pénztárcabarát választás."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-macroeconomics-vocab"
+        "litotes-understatement"
       ]
     },
     {
@@ -43,24 +43,24 @@
       "stage": "recognize",
       "pairs": [
         [
-          "bruttó hazai termék",
-          "GDP"
+          "túlköltekezés",
+          "overspending"
         ],
         [
-          "irányadó kamat",
-          "benchmark rate"
+          "kamatkockázat",
+          "interest-rate risk"
         ],
         [
-          "elsődleges egyenleg",
-          "primary budget balance"
+          "adósságteher",
+          "debt burden"
         ],
         [
-          "maginfláció",
-          "core inflation"
+          "reálbér",
+          "real wage"
         ],
         [
-          "puha költségvetési korlát",
-          "soft budget constraint"
+          "kisegítés",
+          "bailout, rescue"
         ]
       ],
       "teaches": [
@@ -72,25 +72,25 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "Összevetve a múlt évvel, a gazdaság három százalékkal _____.",
-      "hint": "nő, past 3sg",
-      "answer": "nőtt",
-      "english": "Compared with the previous year, the economy grew by three percent.",
+      "sentence": "A vezetőség elhatárolódott a kockázatos _____ és a rövid távú spekulációtól.",
+      "hint": "árképzés + -tól/-től",
+      "answer": "árképzéstől",
+      "english": "Management distanced itself from risky pricing and short-term speculation.",
       "teaches": [
-        "past-tense-indefinite"
+        "verb-case-governance-c1"
       ]
     },
     {
       "id": "c1-13-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Ha a kamatteher nagy, szűk a költségvetési _____.",
-      "hint": "room for manoeuvre",
-      "answer": "mozgástér",
-      "english": "If the interest burden is large, the fiscal room for manoeuvre is narrow.",
+      "sentence": "A magyar piac jelenleg bővelkedik olyan _____, amelyek alapos összehasonlítást igényelnek.",
+      "hint": "ajánlatok + -ban/-ben",
+      "answer": "ajánlatokban",
+      "english": "The Hungarian market currently abounds in offers that require careful comparison.",
       "teaches": [
-        "c1-macroeconomics-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -98,112 +98,139 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A jegybank az előretekintő _____ azt mondta, hogy a kamat nem változik.",
-      "hint": "iránymutatás, guidance, 'in'",
-      "answer": "iránymutatásban",
-      "english": "In its forward guidance the central bank said that the rate will not change.",
+      "sentence": "Végre hozzáláttunk a családi _____ átnézéséhez, mielőtt nagyobb kiadásról döntünk.",
+      "hint": "budget (noun)",
+      "answer": "költségvetés",
+      "english": "We finally got down to reviewing the family budget before deciding on a major expense.",
       "teaches": [
-        "ban-ben-in"
+        "verb-case-governance-c1"
       ]
     },
     {
       "id": "c1-13-consolidation-7",
-      "type": "fill-blank",
-      "category": "vocabulary",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "A _____ az élelmiszerek és az energia ára nélkül mutatja az inflációt.",
-      "hint": "core inflation",
-      "answer": "maginfláció",
-      "english": "Core inflation shows inflation without food and energy prices.",
+      "sentence": "Ha rábukkansz egy túlárazott ajánlatra, ne félj lemondani a vásárlásról.",
+      "english": "If you stumble on an overpriced offer, do not hesitate to give up on the purchase.",
       "teaches": [
-        "c1-macroeconomics-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
       "id": "c1-13-consolidation-8",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "context",
-      "sentence": "A puha költségvetési korlát miatt a vállalatoknál nincs pénzügyi _____.",
-      "hint": "discipline",
-      "answer": "fegyelem",
-      "english": "Because of the soft budget constraint there is no financial discipline in the firms.",
+      "sentence": "A jegybank tartózkodik _____, hogy elhamarkodottan vágja vissza az irányadó kamatot.",
+      "hint": "az + -tól/-től before hogy",
+      "answer": "attól",
+      "english": "The central bank refrains from cutting the policy rate hastily.",
       "teaches": [
-        "c1-macroeconomics-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
       "id": "c1-13-consolidation-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "context",
-      "question": "How does fiscal discipline help the central bank?",
+      "question": "Which sentence shifts from casual speech into balanced policy register?",
       "options": [
-        "Kisebb a kereslet, ezért az árak lassabban nőnek.",
-        "Nagyobb a kereslet, ezért az árak lassabban nőnek.",
-        "Kisebb a kereslet, ezért az árak gyorsabban nőnek."
+        "A kamatok eléggé elszálltak, és emiatt minden hitel nagyon durva lett.",
+        "A megemelkedett kamatok miatt sok háztartás óvatosabban kezelte az adósságterhét.",
+        "Hát, az árak felmentek, úgyhogy most alig akar valaki költekezni."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-macroeconomics-vocab"
+        "register-shifting-c1"
       ]
     },
     {
       "id": "c1-13-consolidation-10",
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Ügyfél",
+          "text": "Biztos, hogy eltekintenek a pótdíjtól ezen a hónapon?"
+        },
+        {
+          "speaker": "Ügyintéző",
+          "text": "Igen, _____, hogy a következő részlet időben beérkezik."
+        }
+      ],
+      "options": [
+        "feltéve",
+        "kivéve",
+        "noha"
+      ],
+      "correct": 0,
+      "teaches": [
+        "felteve-hogy-kiveve-ha"
+      ]
+    },
+    {
+      "id": "c1-13-consolidation-11",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "produce",
       "tiles": [
         "A",
-        "külső",
-        "egyensúly",
-        "fontos",
-        "a",
-        "stabil",
-        "gazdaságnak."
+        "vállalat",
+        "nem",
+        "számíthat",
+        "állandó",
+        "kisegítésre,",
+        "ezért",
+        "költségfegyelemre",
+        "törekszik."
       ],
       "solution": [
         "A",
-        "külső",
-        "egyensúly",
-        "fontos",
-        "a",
-        "stabil",
-        "gazdaságnak."
+        "vállalat",
+        "nem",
+        "számíthat",
+        "állandó",
+        "kisegítésre,",
+        "ezért",
+        "költségfegyelemre",
+        "törekszik."
       ],
-      "english": "External balance is important for a stable economy.",
+      "english": "The company cannot count on constant bailouts, so it strives for spending discipline.",
       "teaches": [
-        "basic-hungarian-word-order"
-      ]
-    },
-    {
-      "id": "c1-13-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write a sentence about the interest burden with *amennyiben … úgy …*.",
-          "answer": "Amennyiben a kamatteher nagy, úgy kicsi a költségvetési mozgástér."
-        }
-      ],
-      "teaches": [
-        "c1-macroeconomics-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
       "id": "c1-13-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write one sentence about Kornai's idea of the soft budget constraint.",
-          "answer": "Kornai szerint a puha költségvetési korlát miatt a vállalatok nem félnek a csődtől."
+          "prompt": "Give two lines of practical financial advice using 'tartózkodik vmitől' and 'hozzájárul ahhoz, hogy...'.",
+          "answer": "Tartózkodj a kockázatos hiteltől, mert a hitelkeret túllépése gyorsan növeli a terhet. A rendszeres tartalékalap hozzájárul ahhoz, hogy váratlan kiadás esetén is nyugodt maradj."
         }
       ],
       "teaches": [
-        "c1-macroeconomics-vocab"
+        "verb-case-governance-c1"
+      ]
+    },
+    {
+      "id": "c1-13-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Write a brief comparison of hard and soft budget limits using clause-referring 'ami' and 'ragaszkodik vmihez'.",
+          "answer": "A kemény költségvetési korlát mellett mindenki ragaszkodik a költségvetéshez, ami felelős döntésekhez vezet; puha korlát esetén viszont a kisegítés reménye gyengíti a fegyelmet."
+        }
+      ],
+      "teaches": [
+        "essay-oratory-style"
       ]
     }
   ]

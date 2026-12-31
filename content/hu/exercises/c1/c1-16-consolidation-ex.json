@@ -6,35 +6,31 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Which phrase grants a point?",
+      "question": "Which sentence pairs a rhetorical question with a critique of framing?",
       "options": [
-        "annak ellenére, hogy",
-        "abból a célból, hogy",
-        "abban az esetben, ha"
+        "Mikor kezdődik a következő nyilvános közösségi fórum?",
+        "Nemde éppen az elfogult kérdésfelvetés zárja ki a valódi vitát?",
+        "Hány résztvevő regisztrált előre a meghirdetett vitára?"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "concessive-annak-ellenere"
-      ],
-      "distractor_skills": {
-        "1": "azert-hogy-purpose",
-        "2": "ha-clause"
-      }
+        "rhetorical-questions"
+      ]
     },
     {
       "id": "c1-16-consolidation-2",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "What does the form *tisztázandó* express?",
+      "question": "Which option expresses understated skepticism (*litotes*) about an unverified leak?",
       "options": [
-        "Azt, hogy valamit még meg kell tenni.",
-        "Azt, hogy valamit már megtettek.",
-        "Azt, hogy valaki szeretne valamit tenni."
+        "Ez a kiszivárogtatás nagyon bizonytalan állításokat tartalmaz.",
+        "Ez a kiszivárogtatás biztosan minden részletben hamis hír.",
+        "Ez a kiszivárogtatás korántsem nevezhető hiteles bizonyítéknak."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "future-participle-ando"
+        "litotes-understatement"
       ]
     },
     {
@@ -44,24 +40,24 @@
       "stage": "recognize",
       "pairs": [
         [
-          "deliberatív demokrácia",
-          "deliberative democracy"
+          "konszenzuskeresés",
+          "consensus building"
         ],
         [
-          "retorikai keretezés",
-          "framing"
+          "tematizáció",
+          "agenda-setting"
         ],
         [
-          "közérdekű adat",
-          "data of public interest"
+          "közpénzfelhasználás",
+          "use of public funds"
         ],
         [
-          "állítólag",
-          "allegedly"
+          "forrásellenőrzés",
+          "source verification"
         ],
         [
-          "politikai hisztéria",
-          "political hysteria"
+          "önkritikus",
+          "self-critical"
         ]
       ],
       "teaches": [
@@ -71,27 +67,27 @@
     {
       "id": "c1-16-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A vitában a személyes támadás nem érv: ez klasszikus érvelési _____.",
-      "hint": "fallacy",
-      "answer": "hiba",
-      "english": "In a debate a personal attack is not an argument: it is a classic fallacy.",
+      "sentence": "A sajtó csak alapos _____ után hozhat nyilvánosságra egy érzékeny értesülést.",
+      "hint": "forrás + ellenőrzés",
+      "answer": "forrásellenőrzés",
+      "english": "The press may publish a sensitive report only after thorough source verification.",
       "teaches": [
-        "c1-public-sphere-vocab"
+        "official-register"
       ]
     },
     {
       "id": "c1-16-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A szöveg szerint a félelem és a hamis _____ torzítja a közéletet.",
-      "hint": "realism",
-      "answer": "realizmus",
-      "english": "According to the text, fear and false realism distort public life.",
+      "sentence": "A gyanús kiadások független számvevői _____ szorulnak.",
+      "hint": "vizsgálat + -ra/-re",
+      "answer": "vizsgálatra",
+      "english": "The suspicious expenses require an independent audit inspection.",
       "teaches": [
-        "c1-public-sphere-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -99,25 +95,23 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "_____ ellenére, hogy a vita heves volt, az érvek számítottak.",
-      "hint": "that (the pronoun before *ellenére*)",
-      "answer": "Annak",
-      "english": "Although the debate was heated, the arguments counted.",
+      "sentence": "Az indulatos hangnem ellenére a fórum résztvevői _____ törekedtek.",
+      "hint": "álláspont-közelítés + -ra/-re",
+      "answer": "álláspont-közelítésre",
+      "english": "Despite the heated tone, the forum participants strove to bridge their positions.",
       "teaches": [
-        "concessive-annak-ellenere"
+        "verb-case-governance-c1"
       ]
     },
     {
       "id": "c1-16-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "A hibák kivizsgálásra _____.",
-      "hint": "szorul, 3pl",
-      "answer": "szorulnak",
-      "english": "The errors need investigation.",
+      "sentence": "A tényeket ellenőrizve könnyebben felismerjük a manipulatív retorikai keretezést.",
+      "english": "By checking the facts, we more easily spot manipulative rhetorical framing.",
       "teaches": [
-        "verb-government-ra-re"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -125,15 +119,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "Minden jel _____ a dokumentumok hitelesek.",
-      "hint": "according to",
-      "english": "By all indications, the documents are authentic.",
+      "sentence": "Bárcsak _____, hogy a közösségi fórumokon mindig az észérvek döntsenek!",
+      "hint": "megvalósul (conditional 3sg)",
+      "answer": "megvalósulna",
+      "english": "If only it would come true that rational arguments always decide at community forums!",
       "teaches": [
-        "evidentials"
-      ],
-      "answers": [
-        "szerint",
-        "alapján"
+        "optative-subjunctive"
       ]
     },
     {
@@ -141,73 +132,104 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "context",
-      "question": "What does a rhetorical question do?",
+      "question": "Which sentence shifts from angry sloganizing into calm, civic C1 register?",
       "options": [
-        "A hallgatót egy következtetés felé vezeti.",
-        "Nyitott kérdést tesz fel a vitapartnernek.",
-        "A szónok bizonytalanságát mutatja."
+        "Aligha igaz bármi, szóval felesleges bármiről is vitatkozni.",
+        "Az állítás forrása még tisztázandó, ezért várjunk a hivatalos cáfolattal.",
+        "Total kamu az egész hír, ne higgyetek el belőle semmit!"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "rhetorical-questions"
+        "register-shifting-c1"
       ]
     },
     {
       "id": "c1-16-consolidation-10",
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Hallgató",
+          "text": "Biztosan igaz, amit a kiszivárgott levél állít?"
+        },
+        {
+          "speaker": "Szerkesztő",
+          "text": "Egyelőre óvatosan kezeljük; _____ még folyik az ellenőrzés."
+        }
+      ],
+      "options": [
+        "információink szerint",
+        "kivéve, ha tévedek,",
+        "mindazonáltal most"
+      ],
+      "correct": 0,
+      "teaches": [
+        "epistemic-hedging"
+      ]
+    },
+    {
+      "id": "c1-16-consolidation-11",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "produce",
       "tiles": [
         "A",
-        "javaslat",
-        "nem",
-        "hibátlan,",
-        "mindazonáltal",
-        "fontos",
-        "előrelépés."
+        "múltat",
+        "megismerve",
+        "önkritikus",
+        "módon",
+        "őrizhetjük",
+        "meg",
+        "a",
+        "szabad",
+        "vitát."
       ],
       "solution": [
         "A",
-        "javaslat",
-        "nem",
-        "hibátlan,",
-        "mindazonáltal",
-        "fontos",
-        "előrelépés."
+        "múltat",
+        "megismerve",
+        "önkritikus",
+        "módon",
+        "őrizhetjük",
+        "meg",
+        "a",
+        "szabad",
+        "vitát."
       ],
-      "english": "The proposal is not flawless, nevertheless it is an important step forward.",
+      "english": "Knowing the past, we can protect free debate in a self-critical way.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "c1-16-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write one sentence about what the text says on fear and public life.",
-          "answer": "A szöveg szerint a félelem és a hamis realizmus torzítja a közéletet."
-        }
-      ],
-      "teaches": [
-        "c1-public-sphere-vocab"
+        "non-finite-stylistics-c1"
       ]
     },
     {
       "id": "c1-16-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write a sentence about public spending with *szorul*.",
-          "answer": "A közpénzek elköltésének átláthatósága fontos, a hibák kivizsgálásra szorulnak."
+          "prompt": "Write a brief civic reflection combining 'mindazonáltal' and a rhetorical question about framing.",
+          "answer": "A vita gyakran hangos; mindazonáltal vajon nem éppen a türelmes kérdezés révén ismerjük fel a retorikai keretezést?"
         }
       ],
       "teaches": [
-        "c1-public-sphere-vocab"
+        "rhetorical-questions"
+      ]
+    },
+    {
+      "id": "c1-16-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Write one closing sentence expressing a constructive wish for journalism or public debate using the optative-subjunctive.",
+          "answer": "Erősödjön a médiaetika és a bejelentővédelem, hogy a közönség valóban tényalapú vitákban vehessen részt!"
+        }
+      ],
+      "teaches": [
+        "optative-subjunctive"
       ]
     }
   ]

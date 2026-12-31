@@ -4,53 +4,48 @@
     {
       "id": "c1-09-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "A szöveg szerint mit jelent 'a minőség forradalma'?",
+      "question": "Which sentence reflects balanced C1 essay style using antithesis?",
       "options": [
-        "Belső erkölcsi változást: minden munkát a legmagasabb mérce szerint végezni.",
-        "Politikai mozgalmat, amely a kórházak vezetését akarja átvenni.",
-        "Új orvosi műszereket, amelyek gyorsabban gyógyítanak."
+        "Az orvos minden reggel belép a rendelőbe és átnézi a napi időpontokat.",
+        "A kórház új műszereket kapott, amelyek gyorsan elkészítik a vérképet.",
+        "Az orvosi etosz nem hideg szabálykövetés, hanem élő emberközpontú odaadás."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-bioethics-vocab"
+        "essay-oratory-style"
       ]
     },
     {
       "id": "c1-09-05-controlled-2",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "controlled",
-      "sentence": "A szöveg szerint az orvosi munkában a _____ szemlélet fontos: az egész embert nézi, nem csak a betegséget.",
-      "hint": "whole-person (adjective)",
-      "english": "According to the text, the holistic view matters in medical work: it looks at the whole person, not only at the illness.",
-      "teaches": [
-        "c1-bioethics-vocab"
-      ],
-      "answer": "holisztikus"
-    },
-    {
-      "id": "c1-09-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
           "orvosi etosz",
-          "healer's ethos"
+          "medical ethos"
         ],
         [
-          "hivatástudat",
-          "sense of vocation"
+          "lelkiismeretesség",
+          "conscientiousness"
         ],
         [
-          "a minőség forradalma",
-          "revolution of quality"
+          "odaadás",
+          "devotion, dedication"
         ],
         [
-          "holisztikus szemlélet",
-          "holistic view"
+          "holisztikus",
+          "holistic"
+        ],
+        [
+          "emberközpontú",
+          "patient- or people-centred"
+        ],
+        [
+          "szenvedésenyhítés",
+          "relief of suffering"
         ]
       ],
       "teaches": [
@@ -58,17 +53,30 @@
       ]
     },
     {
-      "id": "c1-09-05-reading-4",
-      "type": "multiple-choice",
-      "category": "reading",
+      "id": "c1-09-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "A beteg gyengeségét _____, a gyógyító nem távolodhat el a párbeszédtől.",
+      "hint": "lát, formal -ván/-vén participle",
+      "answer": "látván",
+      "english": "Seeing the patient's weakness, the healer must not step away from dialogue.",
+      "teaches": [
+        "non-finite-stylistics-c1"
+      ]
+    },
+    {
+      "id": "c1-09-05-practice-4",
+      "type": "fill-blank",
+      "category": "grammar",
       "stage": "practice",
-      "question": "Mi óvta meg Némethet az üres elméletektől?",
-      "options": [
-        "A betegséggel és a szegénységgel való mindennapi találkozás.",
-        "A politikai pártokban és a minisztériumban végzett munka.",
-        "A külföldi egyetemeken töltött hosszú évek tanulmányai."
-      ],
-      "correct": 0
+      "sentence": "Németh László szerint a szakmai tudás nem választható el a belső _____.",
+      "hint": "conscientiousness, ablative -tól/-től",
+      "answer": "lelkiismeretességtől",
+      "english": "According to László Németh, professional knowledge cannot be separated from inner conscientiousness.",
+      "teaches": [
+        "essay-oratory-style"
+      ]
     },
     {
       "id": "c1-09-05-practice-5",
@@ -77,60 +85,105 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "szöveg",
-        "szerint",
+        "holisztikus",
+        "orvoslás",
+        "célja",
         "a",
-        "technika",
-        "nem",
-        "pótolhatja",
+        "szenvedésenyhítés",
+        "és",
         "az",
-        "emberi",
-        "figyelmet."
+        "őszinte",
+        "odaadás."
       ],
       "solution": [
         "A",
-        "szöveg",
-        "szerint",
+        "holisztikus",
+        "orvoslás",
+        "célja",
         "a",
-        "technika",
-        "nem",
-        "pótolhatja",
+        "szenvedésenyhítés",
+        "és",
         "az",
-        "emberi",
-        "figyelmet."
+        "őszinte",
+        "odaadás."
       ],
-      "english": "According to the text, technology cannot replace human attention.",
+      "english": "The goal of holistic medicine is the relief of suffering and sincere devotion.",
       "teaches": [
-        "evidentials"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-09-05-production-6",
+      "id": "c1-09-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Miért válik veszélyessé Németh gondolatmenete szerint, ha a gyógyító puszta technikus lesz?",
+      "options": [
+        "Mert megfeledkezik a kórlap mögött álló egyedi emberi életről és bizalomról.",
+        "Mert a modern diagnosztikai műszerek túl drágák a kis vidéki rendelőknek.",
+        "Mert a tanulmányok szerint a betegek ritkán igénylik a hosszú párbeszédet."
+      ],
+      "correct": 0
+    },
+    {
+      "id": "c1-09-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Mit jelent a szövegben a minőség forradalma kifejezés?",
+      "options": [
+        "Új egészségügyi törvények és szigorúbb kórházi szabályzatok elfogadását.",
+        "Személyes belső elhatározást a tisztességes, emberközpontú munkára.",
+        "A hagyományos orvosi rendelői vizsgálatok teljes megszüntetését."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-09-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A legpontosabb műszer sem pótolhatja a figyelmes párbeszédet és az emberközpontú odaadást.",
+      "options": [
+        "Modern machines have replaced most personal talks inside hospitals.",
+        "Doctors should avoid talking directly when diagnostic data is ready.",
+        "Not even the sharpest tool replaces attentive talk and caring devotion."
+      ],
+      "correct": 2,
+      "teaches": [
+        "essay-oratory-style"
+      ]
+    },
+    {
+      "id": "c1-09-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Say in one sentence what the text says about the doctor's work.",
-          "answer": "A szöveg szerint a gyógyítás nem pusztán technikai feladat, hanem felelősség az egész emberért."
+          "prompt": "Summarize Németh László's view of the medical ethos in one sentence starting with \"A szöveg szerint...\".",
+          "answer": "A szöveg szerint az orvosi etosz nem szabályzatok rideg követése, hanem holisztikus odaadás és felelősség."
         }
       ],
       "teaches": [
-        "evidentials"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-09-05-check-7",
+      "id": "c1-09-05-check-10",
       "type": "multiple-choice",
-      "category": "reading",
+      "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat adja vissza helyesen a szöveg gondolatát?",
+      "question": "Which sentence uses a figurative phrase (metaphor) accurately in an essay on healthcare?",
       "options": [
-        "A szöveg szerint a tudomány nagysága abban látszik, hogy segít a gyengéknek.",
-        "A szöveg szerint a tudomány nagysága abban látszik, hogy gyors és olcsó.",
-        "A szöveg szerint a tudomány nagysága abban látszik, hogy sok új műszere van."
+        "A minőség forradalma belső iránytűként tartja ébren az orvos lelkiismeretét.",
+        "A kórlap papírjait reggel nyolckor átvitték a harmadik emeleti irattárba.",
+        "A rendelési idő hétköznap reggel nyolctól délután négy óráig tart."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "metaphor"
+      ]
     }
   ]
 }

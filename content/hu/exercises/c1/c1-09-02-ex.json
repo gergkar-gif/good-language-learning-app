@@ -4,30 +4,33 @@
     {
       "id": "c1-09-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'tájékozott beleegyezés'?",
+      "question": "Which statement uses epistemic hedging responsibly when discussing a prognosis?",
       "options": [
-        "A beteg döntése a kezelésről, miután megismerte a kockázatokat.",
-        "Az állam előzetes jóváhagyása minden orvosi beavatkozáshoz.",
-        "A család döntése a beteg helyett, ha a beteg nem akarja."
+        "A kezelés száz százalékig garantálja a gyors és teljes gyógyulást már holnapra.",
+        "A kezelés feltehetőleg mérsékli a panaszokat, de biztos ígéretet nem tehetünk.",
+        "A kezelés biztosan felesleges lesz, ezért nem is beszélünk más lehetőségekről."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-bioethics-vocab"
+        "epistemic-hedging"
       ]
     },
     {
       "id": "c1-09-02-controlled-2",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "sentence": "Az orvostól _____ gondosság elmulasztása hibának számít.",
-      "hint": "expected, reasonable to demand",
-      "answer": "elvárható",
-      "english": "Failing to show the care that can be expected of a doctor counts as a mistake.",
+      "sentence": "A korai terápia _____ javítja a beteg hosszú távú prognózisát.",
+      "hint": "presumably, epistemic adverb",
+      "answers": [
+        "feltehetőleg",
+        "valószínűleg"
+      ],
+      "english": "Early therapy presumably improves the patient's long-term prognosis.",
       "teaches": [
-        "c1-bioethics-vocab"
+        "epistemic-hedging"
       ]
     },
     {
@@ -37,20 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "tájékozott beleegyezés",
-          "informed consent"
-        ],
-        [
-          "elvárható magatartás",
-          "conduct expected"
+          "másodvélemény",
+          "second opinion"
         ],
         [
           "kockázatértékelés",
           "risk assessment"
         ],
         [
-          "etikai kötelesség",
-          "ethical duty"
+          "aránytalan kockázat",
+          "disproportionate risk"
+        ],
+        [
+          "prognózis",
+          "prognosis"
+        ],
+        [
+          "kockázat-haszon arány",
+          "risk-benefit ratio"
         ]
       ],
       "teaches": [
@@ -62,18 +69,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Bár a terápia _____ sikeres lesz, a mellékhatások komoly terhet jelentenek a betegnek.",
-      "hint": "very likely",
-      "english": "Although the therapy will in all likelihood be successful, the side effects are a serious burden for the patient.",
+      "sentence": "Az új gyógyszert csak akkor írjuk fel, _____, hogy a kockázat-haszon arány kedvező.",
+      "hint": "provided, conjunction stem",
+      "answer": "feltéve",
+      "english": "We only prescribe the new medicine provided that the risk-benefit ratio is favourable.",
       "teaches": [
-        "epistemic-hedging"
-      ],
-      "answers": [
-        "minden bizonnyal",
-        "valószínűleg",
-        "feltehetőleg",
-        "vélhetően",
-        "biztosan"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -82,64 +83,75 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "kezelés",
-        "feltehetőleg",
-        "meghosszabbítja",
-        "az",
-        "életet,",
-        "de",
-        "kockázatos."
+        "Minden",
+        "valószínűség",
+        "szerint",
+        "hasznos",
+        "lesz",
+        "egy",
+        "másodvélemény",
+        "kérése."
       ],
       "solution": [
-        "A",
-        "kezelés",
-        "feltehetőleg",
-        "meghosszabbítja",
-        "az",
-        "életet,",
-        "de",
-        "kockázatos."
+        "Minden",
+        "valószínűség",
+        "szerint",
+        "hasznos",
+        "lesz",
+        "egy",
+        "másodvélemény",
+        "kérése."
       ],
-      "english": "The treatment will presumably prolong life, but it is risky.",
+      "english": "In all probability, asking for a second opinion will be useful.",
       "teaches": [
         "epistemic-hedging"
       ]
     },
     {
-      "id": "c1-09-02-dialogue-6",
+      "id": "c1-09-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az alapos kockázatértékelés alapján ez a műtét sajnos aránytalan kockázattal járna.",
+      "english": "Based on thorough risk assessment, this surgery would unfortunately carry a disproportionate risk.",
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-09-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Orvos",
-          "text": "A kezelés sikere biztos?"
+          "speaker": "Beteg",
+          "text": "Szeretnék másodvéleményt kérni, mielőtt döntök a műtétről."
         },
         {
-          "speaker": "Etikai tanácsadó",
-          "text": "Nem, csak _____ sikeres, és a beteg beleegyezése így is kötelező."
+          "speaker": "Orvos",
+          "text": "_____, hogy ezt a lépést mérlegeli a döntés előtt."
         }
       ],
       "options": [
-        "feltehetőleg",
-        "kötelezően",
-        "szükségszerűen"
+        "Nem vagyok hajlandó figyelembe venni ezt",
+        "Teljes mértékben feleslegesnek vélem ezt",
+        "Egyáltalán nem tartom alaptalannak ezt"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-bioethics-vocab"
+        "litotes-understatement"
       ]
     },
     {
-      "id": "c1-09-02-production-7",
+      "id": "c1-09-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence that contrasts what is probable with what is a duty.",
-          "answer": "A kezelés feltehetőleg sikeres lesz, de a beteg beleegyezése nélkül az orvosnak nem szabad elvégeznie."
+          "prompt": "Write one hedged sentence explaining that a second opinion may clarify the prognosis.",
+          "answer": "Egy független másodvélemény feltehetőleg pontosabban megmutatja a kezelés prognózisát."
         }
       ],
       "teaches": [
@@ -147,20 +159,23 @@
       ]
     },
     {
-      "id": "c1-09-02-check-8",
+      "id": "c1-09-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondatban a legbiztosabb a beszélő?",
+      "question": "Which sentence cleanly separates uncertain forecast from professional obligation?",
       "options": [
-        "A kezelés minden bizonnyal segít a betegen.",
-        "A kezelés feltehetőleg segít a betegen.",
-        "A kezelés talán segít a betegen."
+        "A terápia talán segít, de a kockázatértékelést kötelességünk elvégezni.",
+        "A terápia kötelességünk szerint segít, így a vizsgálat talán elmaradhat.",
+        "A terápia mindenképpen beválik, mert az orvos köteles így nyilatkozni."
       ],
       "correct": 0,
       "teaches": [
         "epistemic-hedging"
-      ]
+      ],
+      "distractor_skills": {
+        "1": "formal-obligation"
+      }
     }
   ]
 }

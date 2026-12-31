@@ -4,31 +4,49 @@
   "sections": [
     {
       "type": "text",
-      "title": "What you know: probability adverbs",
-      "content": "You know the adverbs of probability from C1 Unit 3: *feltehetőleg*, *vélhetően* and *minden bizonnyal*. They show how sure the writer is about an algorithm: `Az algoritmus vélhetően a korábbi adatokból tanul.` (The algorithm presumably learns from earlier data.)"
-    },
-    {
-      "type": "text",
-      "title": "What this lesson adds",
-      "content": "The words of automated decisions: *kockázatértékelés*, *pontozási rendszer*, *torzítás*, *felügyeleti mechanizmus*. A scoring system is biased (*torzít*) if the data do not show reality."
+      "title": "Expressing Measured Confidence",
+      "content": "You know probability adverbs from C1 Unit 3: **feltehetőleg** (presumably), **vélhetően** (probably), and **minden bizonnyal** (most certainly). When assessing a scoring system (*pontozási rendszer*) or risk classification (*kockázatbesorolás*), these adverbs separate measured estimates from hype."
     },
     {
       "type": "table",
-      "title": "Patterns in Context",
+      "title": "Probability and Risk Phrases",
       "rows": [
         [
-          "Az algoritmus vélhetően a korábbi adatokból tanul.",
-          "The algorithm presumably learns from earlier data."
+          "vélhetően / feltehetőleg",
+          "probably / presumably (hedged)"
         ],
         [
-          "Minden bizonnyal szigorúbb ellenőrzésre lesz szükség.",
-          "Stricter oversight will in all likelihood be needed."
+          "minden bizonnyal",
+          "in all likelihood (stronger)"
         ],
         [
-          "A pontozási rendszer torzít, ha az adatok nem mutatják a valóságot.",
-          "The scoring system is biased if the data do not show reality."
+          "adattorzítás",
+          "skewed results from unrepresentative data"
+        ],
+        [
+          "téves riasztás",
+          "false alarm raised by automated filtering"
         ]
       ]
+    },
+    {
+      "type": "examples",
+      "title": "In Natural Context",
+      "items": [
+        {
+          "hungarian": "A pontozási rendszer vélhetően adattorzítás miatt adott túl sok téves riasztást.",
+          "english": "The scoring system probably gave too many false alarms because of data bias."
+        },
+        {
+          "hungarian": "Jobb adatminőség nélkül a kockázatbesorolás feltehetőleg megbízhatatlan marad.",
+          "english": "Without better data quality, the risk classification will presumably remain unreliable."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": "Combine Hedging with Productive Suffixes",
+      "content": "Pairs like *vélhetően elkerülhető* (probably avoidable) or *visszakövethetetlen* (untraceable) keep evaluations crisp without overstating certainty."
     }
   ]
 }

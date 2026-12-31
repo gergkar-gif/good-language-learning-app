@@ -4,30 +4,33 @@
     {
       "id": "c1-09-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az, hogy 'megelőzhető lett volna'?",
+      "question": "Which sentence uses the formal official register naturally for patient confidentiality?",
       "options": [
-        "A múltban egy elmaradt lépés miatt nem sikerült megelőzni a bajt.",
-        "A jelenben még meg lehet előzni a bajt, ha gyorsan döntenek.",
-        "A baj megelőzése senkinek sem volt a kötelessége a kórházban."
+        "Az orvosi titoktartás értelmében a kórlapot harmadik félnek nem adjuk ki.",
+        "A beteg adatait majd elintézzük valahogy titokban a folyosón.",
+        "Szólunk a kórlapról minden ismerősnek, aki érdeklődik a kórházban."
       ],
       "correct": 0,
       "teaches": [
-        "c1-bioethics-vocab"
-      ]
+        "official-register"
+      ],
+      "distractor_skills": {
+        "1": "discourse-particles"
+      }
     },
     {
       "id": "c1-09-01-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Ha a döntéshozók másként döntöttek volna, a baj elkerülhető _____ volna.",
-      "hint": "to be, past",
-      "answer": "lett",
-      "english": "If the decision-makers had decided differently, the harm would have been avoidable.",
+      "sentence": "A beteg _____ beleegyezés hiányában nem végezhető el a tervezett beavatkozás.",
+      "hint": "informed, past participle adjective",
+      "answer": "tájékozott",
+      "english": "In the absence of informed consent from the patient, the planned procedure cannot be carried out.",
       "teaches": [
-        "past-conditional-volna"
+        "official-register"
       ]
     },
     {
@@ -37,20 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "elkerülhető lett volna",
-          "would have been avoidable"
+          "tájékozott beleegyezés",
+          "informed consent"
         ],
         [
-          "mulasztás",
-          "omission / neglect"
+          "önrendelkezési jog",
+          "right to self-determination"
         ],
         [
-          "felelősségre vonás",
-          "holding accountable"
+          "orvosi titoktartás",
+          "medical confidentiality"
         ],
         [
-          "visszatekintve",
-          "in retrospect"
+          "kórlap",
+          "medical chart, patient record"
+        ],
+        [
+          "betegjogi képviselő",
+          "patient rights advocate"
         ]
       ],
       "teaches": [
@@ -62,15 +69,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A kórháznak első _____ lett volna azonnal értesíteni a hozzátartozókat.",
-      "hint": "duty",
-      "english": "The hospital's first duty would have been to notify the relatives at once.",
+      "sentence": "A beteg azt _____, hogy a betegjogi képviselő is részt vegyen a megbeszélésen.",
+      "hint": "kér, 3sg definite present",
+      "answer": "kéri",
+      "english": "The patient asks that the patient rights advocate also join the meeting.",
       "teaches": [
-        "past-conditional-volna"
-      ],
-      "answers": [
-        "kötelessége",
-        "feladata"
+        "definite-indefinite-complex"
       ]
     },
     {
@@ -80,83 +84,99 @@
       "stage": "practice",
       "tiles": [
         "Az",
-        "orvosnak",
-        "azonnal",
-        "szólnia",
-        "kellett",
-        "volna",
+        "önrendelkezési",
+        "jog",
+        "alapján",
         "a",
-        "betegnek."
+        "beteg",
+        "szabadon",
+        "dönthet."
       ],
       "solution": [
         "Az",
-        "orvosnak",
-        "azonnal",
-        "szólnia",
-        "kellett",
-        "volna",
+        "önrendelkezési",
+        "jog",
+        "alapján",
         "a",
-        "betegnek."
+        "beteg",
+        "szabadon",
+        "dönthet."
       ],
-      "english": "The doctor should have told the patient at once.",
+      "english": "On the basis of the right to self-determination, the patient may decide freely.",
       "teaches": [
-        "kellett-volna"
+        "official-register"
       ]
     },
     {
-      "id": "c1-09-01-dialogue-6",
+      "id": "c1-09-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Ha a kórlapot idejében átolvasták volna, elkerülhető lett volna a kellemetlen félreértés.",
+      "options": [
+        "Since the chart was read late, the patient refused all further medical checks.",
+        "If the chart had been read in time, the awkward mistake would have been avoided.",
+        "Even after reading the chart quickly, the nurse asked for a fresh patient report."
+      ],
+      "correct": 1,
+      "teaches": [
+        "past-conditional-volna"
+      ]
+    },
+    {
+      "id": "c1-09-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Bioetikus",
-          "text": "Csak a véletlen a hibás abban, ami történt?"
+          "speaker": "Beteg",
+          "text": "Szeretném megérteni, miért van szükség erre a vizsgálatra."
         },
         {
-          "speaker": "Bizottsági elnök",
-          "text": "Nem, mert a kockázat ismeretében az orvosnak más döntést kellett _____ hoznia."
+          "speaker": "Orvos",
+          "text": "Természetesen, mert a tájékozott beleegyezéshez _____."
         }
       ],
       "options": [
-        "volna",
-        "lenne",
-        "lesz"
+        "elég egy gyors aláírás a recepción ma délután",
+        "nincs szükség a vizsgálati terv megismerésére",
+        "a kockázatokról szóló érthető magyarázat is kell"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "past-conditional-volna"
+        "official-register"
       ]
     },
     {
-      "id": "c1-09-01-production-7",
+      "id": "c1-09-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence: what would have been avoided if the hospital had informed the patient in time? Start with *Ha …*.",
-          "answer": "Ha a kórház időben tájékoztatta volna a beteget, a baj elkerülhető lett volna."
+          "prompt": "Write one formal sentence explaining that medical confidentiality protects the patient chart.",
+          "answer": "Az orvosi titoktartás értelmében a kórlap tartalma a beteg engedélye nélkül nem adható ki."
         }
       ],
       "teaches": [
-        "past-conditional-volna"
+        "official-register"
       ]
     },
     {
-      "id": "c1-09-01-check-8",
+      "id": "c1-09-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja azt, hogy a baj elkerülhető lett volna?",
+      "question": "Which clause pairs definite conjugation properly with a forward-pointing *azt*?",
       "options": [
-        "Ha a klinika időben megállapította volna a diagnózist, elkerülhető lett volna a baj.",
-        "Ha a klinika időben megállapítja a diagnózist, elkerülhető a baj.",
-        "Mivel a klinika időben megállapította a diagnózist, elkerülhető volt a baj."
+        "A beteg azt kéri, hogy nézzék meg újra a kórlapot.",
+        "A beteg azt kér, hogy nézzék meg újra a kórlapot.",
+        "A beteg egy kórlapot kéri, amelyet még nem látott."
       ],
       "correct": 0,
       "teaches": [
-        "past-conditional-volna"
+        "definite-indefinite-complex"
       ]
     }
   ]

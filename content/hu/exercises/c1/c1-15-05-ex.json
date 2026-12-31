@@ -4,56 +4,48 @@
     {
       "id": "c1-15-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What is *kibernetika* (cybernetics)?",
+      "question": "Which sentence uses *mégpedig* with matching accusative case to specify Neumann's two traits?",
       "options": [
-        "Az irányítás és a kommunikáció tudománya gépekben és állatokban.",
-        "A számítógépek gyártása és eladása a nagy boltokban.",
-        "Az állatok betegségeinek gyógyítása sok gép segítségével."
+        "Két erényt emel ki, mégpedig a párhuzamos feldolgozással és a hibatűrésről.",
+        "Két erényt emel ki, mégpedig a párhuzamos feldolgozás és a hibatűrésben.",
+        "Két erényt emel ki, mégpedig a párhuzamos feldolgozást és a hibatűrést."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-artificial-intelligence-vocab"
+        "essay-oratory-style"
       ]
     },
     {
       "id": "c1-15-05-controlled-2",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "controlled",
-      "sentence": "Két különbséget látunk, _____ a sebességet és a pontosságot.",
-      "hint": "namely",
-      "english": "We see two differences, namely speed and accuracy.",
-      "teaches": [
-        "c1-artificial-intelligence-vocab"
-      ],
-      "answers": [
-        "mégpedig",
-        "nevezetesen"
-      ]
-    },
-    {
-      "id": "c1-15-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "automataelmélet",
-          "automata theory"
+          "párhuzamos feldolgozás",
+          "parallel processing"
         ],
         [
-          "kibernetika",
-          "cybernetics"
+          "mintázatfelismerés",
+          "pattern recognition"
         ],
         [
-          "sztochasztikus folyamat",
-          "stochastic process"
+          "hibatűrés",
+          "fault tolerance"
         ],
         [
-          "architektúra",
-          "computer architecture"
+          "soros számítás",
+          "serial computation"
+        ],
+        [
+          "idegi impulzus",
+          "neural impulse"
+        ],
+        [
+          "kézzel fogható",
+          "tangible, practical"
         ]
       ],
       "teaches": [
@@ -61,17 +53,33 @@
       ]
     },
     {
-      "id": "c1-15-05-reading-4",
-      "type": "multiple-choice",
-      "category": "reading",
-      "stage": "practice",
-      "question": "A szöveg szerint miben különbözik az agy a számítógéptől?",
-      "options": [
-        "Lassú, de sok folyamat fut benne egyszerre.",
-        "Gyors, és a számolásban nagyon pontos.",
-        "Lassú, és egy lépést tesz egy időben."
+      "id": "c1-15-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "A gép és az agy két külön módszert használ, _____ a soros számítást és a párhuzamos feldolgozást.",
+      "hint": "namely (formal connector)",
+      "answers": [
+        "nevezetesen",
+        "mégpedig"
       ],
-      "correct": 0
+      "english": "The machine and the brain use two distinct methods, namely serial computation and parallel processing.",
+      "teaches": [
+        "essay-oratory-style"
+      ]
+    },
+    {
+      "id": "c1-15-05-practice-4",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "practice",
+      "sentence": "Az idegsejtek gyors _____ révén alkalmazkodnak, így az agy kisebb hibáktól sem áll le.",
+      "hint": "pattern recognition (noun)",
+      "answer": "mintázatfelismerés",
+      "english": "Nerve cells adapt through rapid pattern recognition, so the brain does not stop from minor errors.",
+      "teaches": [
+        "non-finite-stylistics-c1"
+      ]
     },
     {
       "id": "c1-15-05-practice-5",
@@ -79,59 +87,108 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "gép",
-        "egy",
-        "dologban",
-        "erős,",
-        "nevezetesen",
+        "Az",
+        "idegi",
+        "impulzus",
+        "lassabb,",
+        "mégis",
+        "kézzel",
+        "fogható",
+        "előnyt",
+        "ad",
         "a",
-        "pontos",
-        "számolásban."
+        "hibatűrésben."
       ],
       "solution": [
-        "A",
-        "gép",
-        "egy",
-        "dologban",
-        "erős,",
-        "nevezetesen",
+        "Az",
+        "idegi",
+        "impulzus",
+        "lassabb,",
+        "mégis",
+        "kézzel",
+        "fogható",
+        "előnyt",
+        "ad",
         "a",
-        "pontos",
-        "számolásban."
+        "hibatűrésben."
       ],
-      "english": "The machine is strong in one thing, namely exact calculation.",
+      "english": "The neural impulse is slower, yet it gives a tangible advantage in fault tolerance.",
       "teaches": [
-        "basic-hungarian-word-order"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-15-05-production-6",
+      "id": "c1-15-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "A szöveg szerint hogyan működik az agy a számítógéppel szemben?",
+      "options": [
+        "Gyorsabban és hibamentesen végez szigorúan soros számításokat.",
+        "Lassabb, de párhuzamosan dolgozik, és kisebb hibáktól sem áll le.",
+        "Csak egyetlen tiszta digitális kódot használ minden helyzetben."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-15-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Mikor adták ki Neumann János *A számítógép és az agy* című művét?",
+      "options": [
+        "Neumann életében, a Yale-előadások előtt.",
+        "Neumann halála után több mint húsz évvel.",
+        "Neumann halála után, 1958-ban."
+      ],
+      "correct": 2
+    },
+    {
+      "id": "c1-15-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Bár a modern neurális hálózatok mintázatfelismerésben erősek, ez nem jelenti azt, hogy úgy gondolkodnak, mint az ember.",
+      "options": [
+        "Modern neural networks are strong at pattern recognition, yet that does not mean they think like humans.",
+        "Modern neural networks fail completely at pattern recognition on any practical task.",
+        "Pattern recognition proves that computers have replaced human memory and judgment."
+      ],
+      "correct": 0,
+      "teaches": [
+        "rhetorical-argument"
+      ]
+    },
+    {
+      "id": "c1-15-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence about the computer and the brain with *mégpedig*.",
-          "answer": "A gép és az agy különbözik, mégpedig abban, hogy az agy egyszerre sok dolgot csinál."
+          "prompt": "Write one sentence contrasting serial computation and parallel processing using 'mégpedig' or 'nevezetesen'.",
+          "answer": "Neumann két eltérő működést állított szembe, nevezetesen a gyors soros számítást és az agy hibatűrő, párhuzamos feldolgozását."
         }
       ],
       "teaches": [
-        "c1-artificial-intelligence-vocab"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-15-05-check-7",
+      "id": "c1-15-05-check-10",
       "type": "multiple-choice",
-      "category": "reading",
+      "category": "grammar",
       "stage": "check",
-      "question": "A szöveg szerint mikor adták ki *A számítógép és az agy* című könyvet?",
+      "question": "Which adjective uses *-szerű* accurately to mean 'systematic' in a tech review?",
       "options": [
-        "Neumann halála után, 1958-ban.",
-        "Neumann életében, 1950-ben.",
-        "Neumann halála előtt két évvel."
+        "rendszertelen",
+        "rendszerszerű",
+        "rendszerhiba"
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "productive-word-formation"
+      ]
     }
   ]
 }

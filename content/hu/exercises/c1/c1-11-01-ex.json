@@ -4,33 +4,33 @@
     {
       "id": "c1-11-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az, hogy az emberi jogok 'elidegeníthetetlenek'?",
+      "question": "Which sentence states a fundamental right in clear official register?",
       "options": [
-        "Az ember születésétől fogva rendelkezik velük, és senki sem veheti el őket.",
-        "Az államtól kapja őket az, aki állampolgár és adót fizet.",
-        "Az állam bármikor szabadon felfüggesztheti őket egy törvénnyel."
+        "A személyi méltóság elidegeníthetetlen, és minden embert egyformán megillet.",
+        "A személyi méltóság nagyjából olyan dolog, ami majd később kiderül.",
+        "A személyi méltóság csak akkor él, ha azt külön irodában jóváhagyták."
       ],
       "correct": 0,
       "teaches": [
-        "c1-human-rights-law-vocab"
-      ]
+        "official-register"
+      ],
+      "distractor_skills": {
+        "1": "discourse-particles"
+      }
     },
     {
       "id": "c1-11-01-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Minden ember olyan alapvető szabadságjogokkal bír, amelyek mint _____ elidegeníthetetlenek.",
-      "hint": "as such",
-      "english": "Every human being possesses fundamental liberties that as such are inalienable.",
+      "sentence": "A hátrányos _____ tilalma minden demokratikus jogállam alappillére.",
+      "hint": "discrimination noun part",
+      "answer": "megkülönböztetés",
+      "english": "The prohibition of discrimination is a cornerstone of every democratic rule-of-law state.",
       "teaches": [
-        "relative-clauses-aki-ami-amely"
-      ],
-      "answers": [
-        "ilyenek",
-        "olyanok"
+        "official-register"
       ]
     },
     {
@@ -45,15 +45,19 @@
         ],
         [
           "korlátozhatatlan",
-          "non-derogable"
+          "non-derogable, unlimitable"
         ],
         [
-          "megkülönböztetés tilalma",
-          "prohibition of discrimination"
+          "hátrányos megkülönböztetés",
+          "discrimination"
         ],
         [
-          "jogalanyiság",
-          "legal personhood"
+          "egyetemes érvényű",
+          "universally valid"
+        ],
+        [
+          "személyi méltóság",
+          "personal dignity"
         ]
       ],
       "teaches": [
@@ -63,14 +67,14 @@
     {
       "id": "c1-11-01-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "A kínzás tilalmát semmilyen körülmények között sem lehet korlátozni: ez a jog _____.",
-      "hint": "cannot be limited (adjective)",
-      "answer": "korlátozhatatlan",
-      "english": "The prohibition of torture cannot be limited under any circumstances: this right is non-derogable.",
+      "sentence": "Bizonyos alapvető jogok _____, tehát válság idején sem szüntethetők meg.",
+      "hint": "unlimitable, plural predicate adjective",
+      "answer": "korlátozhatatlanok",
+      "english": "Certain fundamental rights are unlimitable, so they cannot be abolished even in a crisis.",
       "teaches": [
-        "verbal-adjectives-hatatlan-hetetlen"
+        "c1-human-rights-law-vocab"
       ]
     },
     {
@@ -82,81 +86,97 @@
         "Az",
         "emberi",
         "méltóság",
-        "minden",
-        "törvényhozó",
-        "hatalmat",
-        "megelőző",
-        "alapérték."
+        "egyetemes",
+        "érvényű",
+        "és",
+        "elidegeníthetetlen",
+        "alapjog."
       ],
       "solution": [
         "Az",
         "emberi",
         "méltóság",
-        "minden",
-        "törvényhozó",
-        "hatalmat",
-        "megelőző",
-        "alapérték."
+        "egyetemes",
+        "érvényű",
+        "és",
+        "elidegeníthetetlen",
+        "alapjog."
       ],
-      "english": "Human dignity is a fundamental value preceding every legislative power.",
+      "english": "Human dignity is a universally valid and inalienable fundamental right.",
       "teaches": [
-        "present-participle"
+        "official-register"
       ]
     },
     {
-      "id": "c1-11-01-dialogue-6",
+      "id": "c1-11-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A személyi méltóság nem ajándék, amelyet a hatalom adhat, hanem elidegeníthetetlen alapjog.",
+      "options": [
+        "Personal dignity depends entirely on local office decisions and votes.",
+        "Personal dignity is not a gift from power, but an inalienable right.",
+        "Authorities may grant basic dignity only after an official hearing."
+      ],
+      "correct": 1,
+      "teaches": [
+        "rhetorical-argument"
+      ]
+    },
+    {
+      "id": "c1-11-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Jogvédő",
-          "text": "Korlátozható a véleményszabadság vészhelyzetben?"
+          "speaker": "Diák",
+          "text": "Szabad rendkívüli helyzetben minden alapjogot felfüggeszteni?"
         },
         {
-          "speaker": "Alkotmányjogász",
-          "text": "Bizonyos mértékig igen, de a kínzás tilalma semmi esetre sem _____."
+          "speaker": "Jogász",
+          "text": "Nem, mert a legfontosabbak _____."
         }
       ],
       "options": [
-        "korlátozható",
-        "korlátozhatatlan",
-        "korlátozás"
+        "a helyi hivatal döntése szerint törölhetők",
+        "csak békeidőben olvashatók ki a könyvből",
+        "korlátozhatatlanok és mindenkit megilletnek"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "verbal-adjectives-hatatlan-hetetlen"
+        "official-register"
       ]
     },
     {
-      "id": "c1-11-01-production-7",
+      "id": "c1-11-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Draft a solemn human rights clause using 'olyan..., amelyek mint ilyenek...'.",
-          "answer": "Minden személyt megilletnek olyan elidegeníthetetlen jogok, amelyek mint ilyenek származásra, nyelvre és vallásra való tekintet nélkül védelmet élveznek."
+          "prompt": "Write one formal sentence explaining why discrimination violates personal dignity.",
+          "answer": "A hátrányos megkülönböztetés sérti az egyetemes érvényű és elidegeníthetetlen személyi méltóságot."
         }
       ],
       "teaches": [
-        "relative-clauses-aki-ami-amely"
+        "official-register"
       ]
     },
     {
-      "id": "c1-11-01-check-8",
+      "id": "c1-11-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat írja le a korlátozhatatlan jogokat?",
+      "question": "Which sentence uses antithesis cleanly about equal civic rights?",
       "options": [
-        "Olyan jogok, amelyeket még háborúban sem lehet felfüggeszteni.",
-        "Olyan jogok, amelyek korlátozásához nagy parlamenti többség kell.",
-        "Olyan jogok, amelyek csak a diplomatákat illetik meg."
+        "Az esélyegyenlőség nem kiváltság keveseknek, hanem közös alap minden polgár számára.",
+        "A városi ügyfélszolgálat hétfőtől péntekig délután négy óráig tart nyitva.",
+        "Az új tájékoztató füzet tizenhat oldalas és kék borítót kapott a nyomdában."
       ],
       "correct": 0,
       "teaches": [
-        "relative-clauses-aki-ami-amely"
+        "rhetorical-argument"
       ]
     }
   ]

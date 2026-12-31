@@ -4,30 +4,30 @@
     {
       "id": "c1-14-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Why are *időjárásfüggő megújulók* (solar and wind power) a challenge for the grid?",
+      "question": "Which sentence states a grid condition accurately using *amennyiben …, úgy …*?",
       "options": [
-        "A termelésük változik, de a fogyasztók igénye máskor nagy.",
-        "A termelésük állandó, ezért a hálózatnak nincs dolga vele.",
-        "A termelésük drága, ezért a fogyasztók nem használják."
+        "Amennyiben sok a napfény, viszont leáll a hálózatkiegyenlítés.",
+        "Amennyiben kevés a szél, úgy a tartalék tárolók pótolják a kieső áramot.",
+        "Amennyiben nő a fogyasztás, mert a csúcsidőszak véget ért."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-energy-transition-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
       "id": "c1-14-02-controlled-2",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "sentence": "A rendszerirányító feladata a _____: egyensúlyban tartja a termelést és a fogyasztást.",
-      "hint": "grid balancing",
-      "answer": "hálózatkiegyenlítés",
-      "english": "The system operator's task is grid balancing: it keeps production and consumption in balance.",
+      "sentence": "Az _____ termelés aránya nő, ezért megbízható akkumulátorokra van szükség.",
+      "hint": "weather-dependent (adjective)",
+      "answer": "időjárásfüggő",
+      "english": "The share of weather-dependent generation is growing, so reliable batteries are needed.",
       "teaches": [
-        "c1-energy-transition-vocab"
+        "official-register"
       ]
     },
     {
@@ -37,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "karbontalanítás",
-          "decarbonization"
+          "hálózatkiegyenlítés",
+          "grid balancing"
         ],
         [
-          "energiamix",
-          "energy mix"
+          "időjárásfüggő",
+          "weather-dependent"
         ],
         [
-          "rendszerirányító",
-          "system operator"
+          "csúcsidőszak",
+          "peak-demand period"
         ],
         [
-          "energiatárolás",
-          "energy storage"
+          "villamosenergia-tárolás",
+          "electricity storage"
+        ],
+        [
+          "szigetüzem",
+          "islanded grid operation"
         ]
       ],
       "teaches": [
@@ -60,14 +64,14 @@
     {
       "id": "c1-14-02-practice-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "Napos délben sok az áram, este kevés: ezért kell az _____.",
-      "hint": "storing energy",
-      "answer": "energiatárolás",
-      "english": "At sunny noon there is a lot of power, in the evening little: that is why energy storage is needed.",
+      "sentence": "A szakértők ragaszkodnak _____, hogy a bővítés előtt erősítsék meg a hálózatkiegyenlítést.",
+      "hint": "az + -hoz/-hez/-höz before hogy",
+      "answer": "ahhoz",
+      "english": "Experts insist that grid balancing be strengthened before expansion.",
       "teaches": [
-        "c1-energy-transition-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -76,87 +80,97 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Amennyiben",
-        "sok",
+        "A",
+        "csúcsidőszakban",
         "a",
-        "napenergia,",
-        "úgy",
+        "villamosenergia-tárolás",
+        "jelentősen",
+        "csökkenti",
         "a",
-        "tárolók",
-        "még",
-        "fontosabbak",
-        "lesznek."
+        "hálózat",
+        "terhelését."
       ],
       "solution": [
-        "Amennyiben",
-        "sok",
+        "A",
+        "csúcsidőszakban",
         "a",
-        "napenergia,",
-        "úgy",
+        "villamosenergia-tárolás",
+        "jelentősen",
+        "csökkenti",
         "a",
-        "tárolók",
-        "még",
-        "fontosabbak",
-        "lesznek."
+        "hálózat",
+        "terhelését."
       ],
-      "english": "If there is a lot of solar energy, storage units will be even more important.",
+      "english": "During peak demand, electricity storage significantly reduces the load on the grid.",
       "teaches": [
-        "ha-clause"
+        "official-register"
       ]
     },
     {
-      "id": "c1-14-02-dialogue-6",
+      "id": "c1-14-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Áramkimaradás esetén az intézmény biztonságos szigetüzemben működik tovább.",
+      "english": "In case of a power outage, the institution keeps running in safe islanded mode.",
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-14-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Energetikus",
-          "text": "Mi a rendszerirányító dolga?"
+          "speaker": "Mérnök",
+          "text": "Elég lesz a napelem az esti fűtéshez télen is?"
         },
         {
-          "speaker": "Mérnök",
-          "text": "Az, hogy a termelés és a fogyasztás mindig _____ legyen."
+          "speaker": "Tervező",
+          "text": "Csak akkor, _____."
         }
       ],
       "options": [
-        "egyenlő",
-        "nagyobb"
+        "ha megbízható tárolást is kiépítünk",
+        "mert a csúcsidőszakban nincs fogyasztás",
+        "kivéve, ha nő a napsütéses órák száma"
       ],
       "correct": 0,
       "teaches": [
-        "c1-energy-transition-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-14-02-production-7",
+      "id": "c1-14-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence about solar power with *amennyiben … úgy …*.",
-          "answer": "Amennyiben sok napenergia érkezik a hálózatba, úgy a tárolók segítenek."
+          "prompt": "Explain how solar power and storage cooperate during peak demand using 'amennyiben …, úgy …'.",
+          "answer": "Amennyiben a naperőművek délben többletet termelnek, úgy a villamosenergia-tárolás segítségével az esti csúcsidőszak is biztosítható."
         }
       ],
       "teaches": [
-        "c1-energy-transition-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-14-02-check-8",
+      "id": "c1-14-02-check-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "What does the *rendszerirányító* (system operator) do?",
+      "question": "Which sentence expresses balanced caution about expanding weather-dependent power?",
       "options": [
-        "Egyensúlyban tartja a termelést és a fogyasztást.",
-        "Minden nap ő mondja meg az áram árát a tőzsdén.",
-        "Bezárja a régi erőműveket, és újakat épít helyettük."
+        "A napenergia minden problémát azonnal és végleg megold.",
+        "A tárolókapacitás nélkül a hálózat egyensúlya nehezen tartható fenn.",
+        "A szélkerék télen alig termel áramot a síkságon."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-energy-transition-vocab"
+        "epistemic-hedging"
       ]
     }
   ]

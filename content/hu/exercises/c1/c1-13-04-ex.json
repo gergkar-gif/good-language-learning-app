@@ -4,30 +4,33 @@
     {
       "id": "c1-13-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What is *maginfláció* (core inflation)?",
+      "question": "Which relative pronoun properly refers back to the entire previous clause?",
       "options": [
-        "Az infláció az élelmiszerek és az energia ára nélkül.",
-        "Az infláció csak az élelmiszerek és a ruhák árával.",
-        "Az infláció a szolgáltatások és az energia ára nélkül."
+        "A nyersanyagok drágultak, aki megemelte a bolti árakat.",
+        "A nyersanyagok drágultak, amely megemelte a bolti árakat.",
+        "A nyersanyagok drágultak, ami megemelte a bolti árakat."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-macroeconomics-vocab"
-      ]
+        "essay-oratory-style"
+      ],
+      "distractor_skills": {
+        "1": "vonatkozoi-nevmas-esetei"
+      }
     },
     {
       "id": "c1-13-04-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A jegybank legfontosabb célja a várakozások _____.",
-      "hint": "lehorgonyzás, anchoring, 3sg possessive",
-      "answer": "lehorgonyzása",
-      "english": "The central bank's most important aim is the anchoring of expectations.",
+      "sentence": "Az energia drágulása komoly _____ indított el az élelmiszeriparban.",
+      "hint": "cost-side shock (two words)",
+      "answer": "költségoldali sokkot",
+      "english": "Rising energy prices triggered a serious cost-side shock in the food industry.",
       "teaches": [
-        "3rd-person-possessive"
+        "official-register"
       ]
     },
     {
@@ -37,20 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "maginfláció",
-          "core inflation"
-        ],
-        [
-          "ár-bér spirál",
-          "price-wage spiral"
+          "költségoldali sokk",
+          "cost-side shock"
         ],
         [
           "keresleti nyomás",
-          "demand-pull pressure"
+          "demand-side pressure"
         ],
         [
-          "költségoldali sokk",
-          "cost-push shock"
+          "lehorgonyzott várakozások",
+          "anchored expectations"
+        ],
+        [
+          "reálbér",
+          "real wage (adjusted for inflation)"
+        ],
+        [
+          "árérzékenység",
+          "price sensitivity"
         ]
       ],
       "teaches": [
@@ -60,14 +67,14 @@
     {
       "id": "c1-13-04-practice-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "Az év eleji _____ miatt az árak gyorsan nőttek.",
-      "hint": "repricing",
-      "answer": "átárazás",
-      "english": "Because of the repricing at the start of the year, prices rose quickly.",
+      "sentence": "A csökkenő _____ miatt a vásárlók sokkal alaposabban figyelik az akciókat.",
+      "hint": "real wage (noun)",
+      "answer": "reálbér",
+      "english": "Because of the falling real wage, shoppers watch promotions much more closely.",
       "teaches": [
-        "c1-macroeconomics-vocab"
+        "rhetorical-argument"
       ]
     },
     {
@@ -77,82 +84,94 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "bérek",
-        "nőnek,",
-        "ami",
-        "az",
-        "árakat",
-        "is",
-        "növeli."
+        "tartós",
+        "keresleti",
+        "nyomás",
+        "fokozta",
+        "a",
+        "fogyasztók",
+        "árérzékenységét."
       ],
       "solution": [
         "A",
-        "bérek",
-        "nőnek,",
-        "ami",
-        "az",
-        "árakat",
-        "is",
-        "növeli."
+        "tartós",
+        "keresleti",
+        "nyomás",
+        "fokozta",
+        "a",
+        "fogyasztók",
+        "árérzékenységét."
       ],
-      "english": "Wages rise, which also raises prices.",
+      "english": "Sustained demand-side pressure heightened consumers' price sensitivity.",
       "teaches": [
-        "relative-clauses-aki-ami-amely"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-13-04-dialogue-6",
+      "id": "c1-13-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A lehorgonyzott várakozások segítenek abban, hogy ne szabaduljon el az infláció.",
+      "english": "Anchored expectations help keep inflation from breaking loose.",
+      "teaches": [
+        "verb-case-governance-c1"
+      ]
+    },
+    {
+      "id": "c1-13-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Elemző",
-          "text": "Az árak már nem nőnek olyan gyorsan."
+          "speaker": "Gábor",
+          "text": "Szerinted megáll már az árak emelkedése az év végére?"
         },
         {
-          "speaker": "Közgazdász",
-          "text": "Igen, ez a _____: az infláció lassabb, de az árak még nőnek."
+          "speaker": "Eszter",
+          "text": "_____ megállhat, ha nem érkezik újabb költségoldali sokk."
         }
       ],
       "options": [
-        "dezinfláció",
-        "defláció"
+        "Vélhetően",
+        "Kétségtelenül tilos, hogy",
+        "Elfogadhatatlan lenne, hogy"
       ],
       "correct": 0,
       "teaches": [
-        "c1-macroeconomics-vocab"
+        "epistemic-hedging"
       ]
     },
     {
-      "id": "c1-13-04-production-7",
+      "id": "c1-13-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Explain core inflation (*maginfláció*) in one sentence.",
-          "answer": "A maginfláció az élelmiszerek és az energia ára nélkül mutatja az árak változását."
+          "prompt": "Write a sentence linking 'reálbér' and 'árérzékenység' with clause-referring 'ami'.",
+          "answer": "Az infláció miatt csökkent a reálbér, ami érezhetően fokozta a vásárlók árérzékenységét."
         }
       ],
       "teaches": [
-        "c1-macroeconomics-vocab"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-13-04-check-8",
+      "id": "c1-13-04-check-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "What is a *költségoldali sokk* (cost-push shock)?",
+      "question": "Which sentence expresses hedged economic caution rather than certainty?",
       "options": [
-        "A cégek költsége hirtelen nő, ezért az árak is nőnek.",
-        "Az emberek hirtelen többet vesznek, ezért az árak nőnek.",
-        "A kormány hirtelen kisebb adót kér, ezért az árak nőnek."
+        "A reálbér biztosan megduplázódik még ezen a nyáron.",
+        "A lehorgonyzott várakozások alighanem fékezik a drágulást.",
+        "A keresleti nyomás gyorsan eltűnt a legtöbb piacról."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-macroeconomics-vocab"
+        "epistemic-hedging"
       ]
     }
   ]

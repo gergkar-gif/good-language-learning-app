@@ -4,33 +4,33 @@
     {
       "id": "c1-14-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What is the main task of the Hungarian Atomic Energy Authority (OAH)?",
+      "question": "Which phrase places the inspecting authority cleanly with *által* before the participle?",
       "options": [
-        "Hatóságként ellenőrzi az atomenergia biztonságos használatát.",
-        "Eladja az atomerőműben termelt áramot a háztartásoknak.",
-        "Az állam helyett ő fizeti ki az atomerőmű építési költségeit."
+        "a hatóság által jóváhagyott engedélyezési eljárás",
+        "az által hatóság jóváhagyott engedélyezési eljárás",
+        "a jóváhagyott hatóság által engedélyezési eljárás"
       ],
       "correct": 0,
       "teaches": [
-        "c1-energy-transition-vocab"
-      ]
+        "official-register"
+      ],
+      "distractor_skills": {
+        "2": "participial-clauses"
+      }
     },
     {
       "id": "c1-14-04-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A kiégett fűtőelemet hosszú ideig kell tárolni, például egy _____ geológiai tárolóban.",
-      "hint": "mélység, depth, adjective",
-      "english": "Spent fuel must be stored for a long time, for example in a deep geological repository.",
+      "sentence": "Az _____ előtt több éven át vizsgálják a berendezések állapotát.",
+      "hint": "operating-life extension (noun)",
+      "answer": "üzemidő-hosszabbítás",
+      "english": "Before an operating-life extension, experts examine the condition of the equipment for several years.",
       "teaches": [
-        "i-adjectives"
-      ],
-      "answers": [
-        "mélységi",
-        "mély"
+        "official-register"
       ]
     },
     {
@@ -41,19 +41,23 @@
       "pairs": [
         [
           "üzemidő-hosszabbítás",
-          "lifetime extension"
+          "operating-life extension"
         ],
         [
-          "kiégett fűtőelem",
-          "spent fuel assembly"
+          "engedélyezési eljárás",
+          "licensing procedure"
         ],
         [
-          "alapterhelés",
-          "baseload"
+          "hatósági ellenőrzés",
+          "regulatory inspection"
         ],
         [
-          "leszerelés",
-          "decommissioning"
+          "fűtőelem",
+          "nuclear fuel element"
+        ],
+        [
+          "biztonsági tartalék",
+          "safety margin"
         ]
       ],
       "teaches": [
@@ -63,14 +67,14 @@
     {
       "id": "c1-14-04-practice-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "Az atomerőmű éjjel-nappal egyenletesen termel áramot: ez az _____.",
-      "hint": "baseload",
-      "answer": "alapterhelés",
-      "english": "The nuclear plant produces power evenly day and night: this is the baseload.",
+      "sentence": "A mérnökök ragaszkodnak a megfelelő _____ minden egyes karbantartás után.",
+      "hint": "biztonsági tartalék + -hoz/-hez/-höz",
+      "answer": "biztonsági tartalékhoz",
+      "english": "Engineers insist on an adequate safety margin after every maintenance cycle.",
       "teaches": [
-        "c1-energy-transition-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -79,88 +83,97 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Az",
-        "üzemidő-hosszabbítást",
-        "az",
-        "Országos",
-        "Atomenergia",
-        "Hivatal",
-        "vizsgálja",
-        "meg."
+        "A",
+        "fűtőelem",
+        "cseréjét",
+        "minden",
+        "alkalommal",
+        "szigorú",
+        "hatósági",
+        "ellenőrzés",
+        "kíséri."
       ],
       "solution": [
-        "Az",
-        "üzemidő-hosszabbítást",
-        "az",
-        "Országos",
-        "Atomenergia",
-        "Hivatal",
-        "vizsgálja",
-        "meg."
+        "A",
+        "fűtőelem",
+        "cseréjét",
+        "minden",
+        "alkalommal",
+        "szigorú",
+        "hatósági",
+        "ellenőrzés",
+        "kíséri."
       ],
-      "english": "The lifetime extension is examined by the Hungarian Atomic Energy Authority.",
+      "english": "The replacement of a fuel element is always accompanied by strict regulatory inspection.",
       "teaches": [
-        "prefix-word-order"
+        "official-register"
       ]
     },
     {
-      "id": "c1-14-04-dialogue-6",
+      "id": "c1-14-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az engedélyezési eljárás biztosítja, hogy semmi ne kerülje el a szakértők figyelmét.",
+      "english": "The licensing procedure ensures that nothing escapes the experts' attention.",
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-14-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Környezetvédő",
-          "text": "Hol lehet biztonságosan tárolni a kiégett fűtőelemet?"
+          "speaker": "Lakossági képviselő",
+          "text": "Ki felel azért, hogy ne csökkenjen a biztonsági tartalék?"
         },
         {
-          "speaker": "Geológus",
-          "text": "Egy mélységi geológiai _____."
+          "speaker": "Szóvivő",
+          "text": "A rendszeres _____ ellenőrzi ezt minden negyedévben."
         }
       ],
       "options": [
-        "tárolóban",
-        "tárolóba",
-        "tárolóból"
+        "zöldre mosási kampány",
+        "hatósági ellenőrzés",
+        "súlyos aszálykár"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "ban-ben-in"
-      ],
-      "distractor_skills": {
-        "1": "movement-with-ba-be",
-        "2": "elative-bol-bel"
-      }
+        "register-shifting-c1"
+      ]
     },
     {
-      "id": "c1-14-04-production-7",
+      "id": "c1-14-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence about nuclear safety and economic considerations.",
-          "answer": "A nukleáris biztonság fontosabb a gazdasági szempontoknál."
+          "prompt": "Write one neutral report sentence naming the authority with 'által' and mentioning 'üzemidő-hosszabbítás'.",
+          "answer": "A hatóság által elvégzett vizsgálat nélkül egyetlen üzemidő-hosszabbítás sem kaphat végleges jóváhagyást."
         }
       ],
       "teaches": [
-        "c1-energy-transition-vocab"
+        "official-register"
       ]
     },
     {
-      "id": "c1-14-04-check-8",
+      "id": "c1-14-04-check-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "What is *alapterhelés* (baseload)?",
+      "question": "Which sentence keeps *szigorúan* in calm, factual safety register?",
       "options": [
-        "Az az áram, amelyre a rendszernek mindig szüksége van.",
-        "Az az áram, amelyet csak a hideg téli napokon használnak.",
-        "Az az áram, amelyet a háztartások maguk termelnek."
+        "Több hibát elhallgatnak, hátha kevesen veszik észre őket.",
+        "Valószínűleg gond nélkül fut a rendszer, ne ellenőrizzük.",
+        "A biztonsági tartalékot folyamatosan mérik a szabályok szerint."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-energy-transition-vocab"
+        "evaluative-stance"
       ]
     }
   ]

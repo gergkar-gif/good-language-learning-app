@@ -4,31 +4,49 @@
   "sections": [
     {
       "type": "text",
-      "title": "What you know: exceptions",
-      "content": "You know *kivéve, ha* from C1 Unit 7. In a text about machine learning it says when a result does not hold: `A modell jól működik, kivéve, ha az új adatok nagyon mások, mint a tanító adatok.` (The model works well, unless the new data are very different from the training data.)"
-    },
-    {
-      "type": "text",
-      "title": "What this lesson adds",
-      "content": "The restricting words *csupán*, *mindössze* and *pusztán* (only, merely) mark the limit of a claim: `A modell mindössze annyiban korlátozott, hogy sok adat kell hozzá.` (The model is limited only in that it needs a lot of data.) You know *eltekintve* (disregarding) from B2 Unit 27."
+      "title": "Setting Clear Conditions and Exceptions",
+      "content": "You know *kivéve, ha* and *feltéve, hogy* from C1 Unit 7. In practical descriptions of automation and AI tools, these connectors clarify exactly when a workflow saves time and when it fails: *A munkafolyamat-automatizálás felgyorsítja a sablonfeladatokat, kivéve, ha az adathalmaz hiányos.*"
     },
     {
       "type": "table",
-      "title": "Patterns in Context",
+      "title": "Exception and Condition Phrases",
       "rows": [
         [
-          "A modell stabil marad, kivéve, ha váratlan zaj van az adatokban.",
-          "The model stays stable unless there is unexpected noise in the data."
+          "kivéve, ha + clause",
+          "except if / unless"
         ],
         [
-          "A modell mindössze annyiban korlátozott, hogy sok adat kell hozzá.",
-          "The model is limited only in that it needs a lot of data."
+          "feltéve, hogy + clause",
+          "provided that / assuming that"
         ],
         [
-          "Eltekintve a szélsőséges értékektől, a modell gyorsan tanul.",
-          "Disregarding extreme values, the model learns quickly."
+          "túlillesztés",
+          "memorising examples without generalising"
+        ],
+        [
+          "sablonfeladat",
+          "routine task suited to automation"
         ]
       ]
+    },
+    {
+      "type": "examples",
+      "title": "In Natural Context",
+      "items": [
+        {
+          "hungarian": "A program jól általánosít új esetekre, kivéve, ha túlillesztés alakul ki.",
+          "english": "The program generalises well to new cases unless overfitting develops."
+        },
+        {
+          "hungarian": "Hasznos a munkafolyamat-automatizálás, feltéve, hogy rendszeresen tisztítjuk az adathalmazt.",
+          "english": "Workflow automation is useful provided that we clean the dataset regularly."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": "Don't Drop the Comma Before ha",
+      "content": "In Hungarian, *kivéve, ha* and *feltéve, hogy* standardly carry a comma before *ha* / *hogy*."
     }
   ]
 }

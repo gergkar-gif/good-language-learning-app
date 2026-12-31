@@ -4,17 +4,17 @@
     {
       "id": "c1-16-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Why is *forráskritika* (source checking) important in investigative journalism?",
+      "question": "Which sentence properly distances the journalist from an unverified leak?",
       "options": [
-        "Mert a közölt állítások többszörösen ellenőrzött tényeken alapulnak.",
-        "Mert így a szerkesztőség több hirdetési bevételt kap.",
-        "Mert így gyorsabban lehet hírt közölni ellenőrzés nélkül."
+        "Állítólag módosítják a tervezetet, de ezt még nem erősítették meg.",
+        "A kiszivárogtatás bizonyítja, hogy biztosan minden állítás igaz.",
+        "Sok forrás úgy véli, hogy a tervezetet titokban átírták korábban."
       ],
       "correct": 0,
       "teaches": [
-        "c1-public-sphere-vocab"
+        "epistemic-hedging"
       ]
     },
     {
@@ -22,12 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A tárcavezető _____ tudott a szabálytalan kifizetésekről, ám ezt a sajtótájékoztatón cáfolta.",
-      "hint": "allegedly",
-      "answer": "állítólag",
-      "english": "The minister allegedly knew about the irregular payments, but refuted this at the press briefing.",
+      "sentence": "Alapos _____ nélkül egyetlen szerkesztőség sem közölhet névtelen vádat.",
+      "hint": "source verification (noun)",
+      "answer": "forrásellenőrzés",
+      "english": "Without thorough source verification, no newsroom may publish an anonymous accusation.",
       "teaches": [
-        "evidentials"
+        "official-register"
       ]
     },
     {
@@ -37,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "forráskritika",
-          "source checking"
+          "forrásellenőrzés",
+          "source verification"
         ],
         [
           "kiszivárogtatás",
           "leak"
         ],
         [
-          "közérdekű bejelentő",
-          "whistleblower"
+          "sajtóhelyreigazítás",
+          "press correction, right of reply"
         ],
         [
-          "cáfolat",
-          "denial"
+          "bejelentővédelem",
+          "whistleblower protection"
+        ],
+        [
+          "médiaetika",
+          "media ethics"
         ]
       ],
       "teaches": [
@@ -62,15 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Minden jel _____ hiba történt a pénzek elosztásakor.",
-      "hint": "according to",
-      "english": "By all indications, a mistake occurred when the funds were distributed.",
+      "sentence": "A szerkesztőség elismerte a hibát, és másnap _____ tett közzé a címlapon.",
+      "hint": "press correction (accusative)",
+      "answer": "sajtóhelyreigazítást",
+      "english": "The newsroom admitted the mistake and published a press correction on the front page the next day.",
       "teaches": [
-        "evidentials"
-      ],
-      "answers": [
-        "szerint",
-        "alapján"
+        "official-register"
       ]
     },
     {
@@ -79,81 +80,99 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Információink",
-        "szerint",
+        "A",
+        "médiaetika",
+        "megköveteli,",
+        "hogy",
         "a",
-        "döntést",
-        "már",
-        "előbb",
-        "meghozták."
+        "kiszivárogtatás",
+        "mögött",
+        "álljon",
+        "valódi",
+        "forrásellenőrzés."
       ],
       "solution": [
-        "Információink",
-        "szerint",
+        "A",
+        "médiaetika",
+        "megköveteli,",
+        "hogy",
         "a",
-        "döntést",
-        "már",
-        "előbb",
-        "meghozták."
+        "kiszivárogtatás",
+        "mögött",
+        "álljon",
+        "valódi",
+        "forrásellenőrzés."
       ],
-      "english": "According to our information, the decision had been made earlier.",
+      "english": "Media ethics requires that real source verification stand behind a leak.",
       "teaches": [
-        "evidentials"
+        "evaluative-stance"
       ]
     },
     {
-      "id": "c1-16-04-dialogue-6",
+      "id": "c1-16-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Információink szerint erősíteni kell a bejelentővédelmet, hogy bátran szólhassanak a tanúk.",
+      "english": "According to our information, whistleblower protection must be strengthened so witnesses can speak out safely.",
+      "teaches": [
+        "epistemic-hedging"
+      ]
+    },
+    {
+      "id": "c1-16-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Főszerkesztő",
-          "text": "Írjuk meg a hírt holnap?"
+          "speaker": "Szerkesztő",
+          "text": "Megírtuk már, hogy biztosan igaz a névtelen levél?"
         },
         {
-          "speaker": "Rovatvezető",
-          "text": "Csak akkor, ha két független forrással tudjuk _____ a tényeket."
+          "speaker": "Újságíró",
+          "text": "Nem, csak úgy közöljük, hogy _____ vizsgálják az ügyet."
         }
       ],
       "options": [
-        "igazolni",
-        "tagadni"
+        "alighanem",
+        "állítólag",
+        "bizonyára"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-public-sphere-vocab"
+        "epistemic-hedging"
       ]
     },
     {
-      "id": "c1-16-04-production-7",
+      "id": "c1-16-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a news sentence that uses *állítólag*.",
-          "answer": "A cég állítólag tudott a hibáról, a vezetője azonban cáfolta ezt."
+          "prompt": "Write one cautious news sentence attributing a leak with 'információink szerint' or 'állítólag'.",
+          "answer": "Információink szerint a szerkesztőség a kiszivárogtatás után előbb alapos forrásellenőrzést végez."
         }
       ],
       "teaches": [
-        "c1-public-sphere-vocab"
+        "epistemic-hedging"
       ]
     },
     {
-      "id": "c1-16-04-check-8",
+      "id": "c1-16-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which phrase names the source and keeps a distance from the claim?",
+      "question": "Which sentence uses definite/indefinite conjugation accurately in a reporting clause?",
       "options": [
-        "tudomásunk szerint",
-        "egyértelműen és vitathatatlanul",
-        "minden kétséget kizáróan"
+        "A lap ellenőriz egy új forrást, mielőtt megjelenteti a cikket.",
+        "A lap ellenőrzi egy új forrást, mielőtt megjelentet a cikket.",
+        "A lap ellenőriz az új forrást, mielőtt megjelentet a cikket."
       ],
       "correct": 0,
       "teaches": [
-        "evidentials"
+        "definite-indefinite-complex"
       ]
     }
   ]

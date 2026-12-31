@@ -4,32 +4,34 @@
     {
       "id": "c1-13-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does *bázishatás* (base effect) mean?",
+      "question": "Which sentence uses the correct governed case with *tartózkodik* and *törekszik*?",
       "options": [
-        "Ha tavaly kicsi volt a szám, idén nagyobbnak látszik a növekedés.",
-        "Ha a bérek nőnek, az emberek többet költenek a boltban.",
-        "Ha az árak nőnek, az emberek kevesebbet vesznek a boltban."
+        "A család tartózkodik a kockázatos hitellel, és az egyensúlyról törekszik.",
+        "A család tartózkodik a kockázatos hiteltől, és az egyensúlyra törekszik.",
+        "A család tartózkodik a kockázatos hitelhez, és az egyensúlyban törekszik."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-macroeconomics-vocab"
-      ]
+        "verb-case-governance-c1"
+      ],
+      "distractor_skills": {
+        "0": "verb-government-ra-re",
+        "2": "verb-government-hoz-hez"
+      }
     },
     {
       "id": "c1-13-01-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A bruttó hazai termék a várakozásokat _____ három százalékkal nőtt.",
-      "hint": "felülmúl, to exceed, adverbial participle",
-      "english": "Exceeding expectations, gross domestic product grew by three percent.",
+      "sentence": "A bank kivételesen eltekintett a _____, mert időben jeleztük a problémát.",
+      "hint": "pótdíj + -tól/-től",
+      "answer": "pótdíjtól",
+      "english": "The bank exceptionally waived the surcharge because we reported the problem in time.",
       "teaches": [
-        "participle-actions"
-      ],
-      "answers": [
-        "felülmúlva"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -39,20 +41,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "bruttó hazai termék",
-          "GDP"
+          "túlköltekezés",
+          "overspending"
         ],
         [
-          "bázishatás",
-          "base effect"
+          "költségfegyelem",
+          "spending discipline"
         ],
         [
-          "konjunktúra",
-          "economic boom"
+          "árstabilitás",
+          "price stability"
         ],
         [
-          "kibocsátási rés",
-          "output gap"
+          "pótdíj",
+          "surcharge, extra fee"
+        ],
+        [
+          "tartózkodik vmitől",
+          "to refrain from something"
         ]
       ],
       "teaches": [
@@ -64,12 +70,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A mostani adatok szerint a termelés nem nőtt és nem csökkent: _____.",
-      "hint": "stagnál, past 3sg",
-      "answer": "stagnált",
-      "english": "According to the latest figures, production neither grew nor fell: it stagnated.",
+      "sentence": "A pénzügyi vezető ragaszkodik _____, hogy tartsuk magunkat a költségvetéshez.",
+      "hint": "az + -hoz/-hez/-höz before hogy",
+      "answer": "ahhoz",
+      "english": "The finance manager insists that we stick to the budget.",
       "teaches": [
-        "past-tense-indefinite"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -78,81 +84,107 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Kiszűrve",
+        "Sokan",
+        "küzdöttek",
+        "az",
+        "inflációval,",
+        "ezért",
+        "tartózkodtak",
         "a",
-        "bázishatást,",
-        "a",
-        "termelés",
-        "stagnál."
+        "túlköltekezéstől."
       ],
       "solution": [
-        "Kiszűrve",
+        "Sokan",
+        "küzdöttek",
+        "az",
+        "inflációval,",
+        "ezért",
+        "tartózkodtak",
         "a",
-        "bázishatást,",
-        "a",
-        "termelés",
-        "stagnál."
+        "túlköltekezéstől."
       ],
-      "english": "Filtering out the base effect, production stagnates.",
+      "english": "Many struggled with inflation, so they refrained from overspending.",
       "teaches": [
-        "participle-actions"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-13-01-dialogue-6",
+      "id": "c1-13-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A tanácsadó meggyőzte a házaspárt arról, hogy a szigorú költségfegyelem hosszú távon árstabilitást teremt a családi kasszában.",
+      "options": [
+        "The adviser persuaded the couple that strict spending discipline brings long-term stability to the family budget.",
+        "The adviser warned the couple that strict spending discipline reduces their income and blocks any savings.",
+        "The adviser told the couple that taking out a larger loan would protect them from rising household fees."
+      ],
+      "correct": 0,
+      "teaches": [
+        "verb-case-governance-c1"
+      ]
+    },
+    {
+      "id": "c1-13-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Elemző",
-          "text": "Mit mutatnak a mostani számok?"
+          "speaker": "Klára",
+          "text": "Megint túlléptük a havi keretet, pedig már óvatosabban vásároltunk."
         },
         {
-          "speaker": "Közgazdász",
-          "text": "A recesszió után végre a _____ jeleit látjuk."
+          "speaker": "Péter",
+          "text": "Igazad van, én is hajlamos vagyok _____."
         }
       ],
       "options": [
-        "konjunktúra",
-        "bázishatás",
-        "kibocsátási rés"
+        "a túlköltekezéssel",
+        "a túlköltekezéstől",
+        "a túlköltekezésre"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-macroeconomics-vocab"
-      ]
+        "verb-case-governance-c1"
+      ],
+      "distractor_skills": {
+        "1": "verb-government-bol-bol"
+      }
     },
     {
-      "id": "c1-13-01-production-7",
+      "id": "c1-13-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence for an economic report with a participle: compare this year with last year (*összevetve a tavalyi évvel*).",
-          "answer": "Összevetve a tavalyi évvel, a gazdaság enyhén nőtt."
+          "prompt": "Write one C1 sentence using 'ragaszkodik ahhoz, hogy...' and 'tartózkodik vmitől' about managing a household budget.",
+          "answer": "Ragaszkodom ahhoz, hogy vezessük a kiadásokat, és tartózkodjunk a felesleges túlköltekezéstől."
         }
       ],
       "teaches": [
-        "c1-macroeconomics-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-13-01-check-8",
+      "id": "c1-13-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which phrase says that the result was better than the forecast?",
+      "question": "Which dummy pronoun fits before *hogy* in: *A bizottság ___ törekszik, hogy elkerülje a hiányt.*",
       "options": [
-        "a várakozásokat felülmúlva",
-        "a várakozásoktól elmaradva",
-        "a várakozások nélkül"
+        "arról",
+        "arra",
+        "attól"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participle-actions"
-      ]
+        "verb-case-governance-c1"
+      ],
+      "distractor_skills": {
+        "0": "verb-government-rol-rel"
+      }
     }
   ]
 }

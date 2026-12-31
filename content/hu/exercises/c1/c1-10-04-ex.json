@@ -4,30 +4,33 @@
     {
       "id": "c1-10-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Melyik a társaság legfőbb szerve?",
+      "question": "Which sentence states a handover duty cleanly using *köteles* and official register?",
       "options": [
-        "A tulajdonosok közgyűlése.",
-        "A felügyelőbizottság elnöke egyedül.",
-        "Az igazgatóság titkára és az egyik alkalmazott."
+        "A megbízó úgy döntött, hogy nem ad ki ilyen igazolást határidőre.",
+        "A megbízó majd valamikor átküldi a teljesítési igazolást ha ráér.",
+        "A megbízó köteles öt napon belül kiadni a teljesítési igazolást."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-contracts-negotiation-vocab"
-      ]
+        "official-register"
+      ],
+      "distractor_skills": {
+        "1": "discourse-particles"
+      }
     },
     {
       "id": "c1-10-04-controlled-2",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "sentence": "A vezető tisztségviselő köteles eljárni a jogszabályi _____ szellemében.",
-      "hint": "compliance",
-      "answer": "megfelelés",
-      "english": "The executive officer must act in the spirit of statutory compliance.",
+      "sentence": "A vállalkozó _____ betartani a titoktartási záradékot a projekt lezárása után is.",
+      "hint": "obliged, duty adjective",
+      "answer": "köteles",
+      "english": "The contractor is obliged to observe the confidentiality clause even after the project closes.",
       "teaches": [
-        "c1-contracts-negotiation-vocab"
+        "formal-obligation"
       ]
     },
     {
@@ -37,20 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "közgyűlés",
-          "general meeting"
+          "teljesítési igazolás",
+          "certificate of completion"
         ],
         [
-          "igazgatóság",
-          "board of directors"
+          "egyoldalú felmondás",
+          "unilateral termination"
         ],
         [
-          "felügyelőbizottság",
-          "supervisory board"
+          "titoktartási záradék",
+          "confidentiality clause"
         ],
         [
-          "vezető tisztségviselő",
-          "executive officer"
+          "felelősségkizárás",
+          "exclusion of liability"
+        ],
+        [
+          "visszavonhatatlan",
+          "irrevocable"
         ]
       ],
       "teaches": [
@@ -60,14 +67,14 @@
     {
       "id": "c1-10-04-practice-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "A közgyűlés hatáskörébe tartozik a társasági _____ módosítása.",
-      "hint": "articles of association",
-      "answer": "szerződés",
-      "english": "Changing the articles of association falls within the competence of the general meeting.",
+      "sentence": "A határidőt figyelembe _____, az egyoldalú felmondást csak írásban közölhetjük.",
+      "hint": "vesz, adverbial participle",
+      "answer": "véve",
+      "english": "Taking the deadline into account, we may communicate unilateral termination only in writing.",
       "teaches": [
-        "c1-contracts-negotiation-vocab"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -77,63 +84,76 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "vezető",
-        "tisztségviselő",
-        "felelősséggel",
-        "tartozik",
-        "az",
-        "okozott",
-        "károkért."
+        "felelősségkizárás",
+        "nem",
+        "érinti",
+        "a",
+        "szándékos",
+        "károkozásból",
+        "eredő",
+        "igényeket."
       ],
       "solution": [
         "A",
-        "vezető",
-        "tisztségviselő",
-        "felelősséggel",
-        "tartozik",
-        "az",
-        "okozott",
-        "károkért."
+        "felelősségkizárás",
+        "nem",
+        "érinti",
+        "a",
+        "szándékos",
+        "károkozásból",
+        "eredő",
+        "igényeket."
       ],
-      "english": "The executive officer is liable for damages caused.",
+      "english": "Exclusion of liability does not affect claims arising from intentional damage.",
       "teaches": [
-        "verb-government-ert"
+        "official-register"
       ]
     },
     {
-      "id": "c1-10-04-dialogue-6",
+      "id": "c1-10-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az aláírás után ez a nyilatkozat visszavonhatatlan, ezért olvassuk át alaposan.",
+      "english": "After signing, this declaration is irrevocable, so let us read it through carefully.",
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-10-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Részvényes",
-          "text": "Ki dönt a társasági szerződés módosításáról?"
+          "speaker": "Szakértő",
+          "text": "Mikortól számlázhatok az átadott munkarész után?"
         },
         {
-          "speaker": "Társasági jogász",
-          "text": "A közgyűlés dönt _____."
+          "speaker": "Projektvezető",
+          "text": "A kifizetés elindulhat, _____."
         }
       ],
       "options": [
-        "róla",
-        "neki",
-        "vele"
+        "feltéve, hogy aláírtuk az átvételi iratot",
+        "miután írásban visszamondtuk a díjazást",
+        "ha a felek félreteszik a szerződéses munkát"
       ],
       "correct": 0,
       "teaches": [
-        "verb-government-rol-rel"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-10-04-production-7",
+      "id": "c1-10-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a formal resolution that approves the company's financial report.",
-          "answer": "A közgyűlés elfogadja a társaság múlt évi pénzügyi beszámolóját."
+          "prompt": "Write one sentence using \"köteles\" and \"titoktartási záradék\".",
+          "answer": "Mindkét fél köteles betartani a titoktartási záradékot a szerződés megszűnését követően is."
         }
       ],
       "teaches": [
@@ -141,20 +161,24 @@
       ]
     },
     {
-      "id": "c1-10-04-check-8",
+      "id": "c1-10-04-check-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "Mit kell tennie az igazgatónak, ha a döntés a saját érdekét is érinti?",
+      "question": "Which sentence uses a formal participle cleanly for contract closeout?",
       "options": [
-        "Be kell jelentenie az érdekeltségét, és nem vehet részt a döntésben.",
-        "Titokban kell tartania az érdekeltségét, és részt kell vennie a döntésben.",
-        "Az érdekeltségét a következő évi beszámolóban kell megemlítenie."
+        "A teljesítési igazolást megkaptuk volna a vállalkozó benyújthatja a számlát.",
+        "A teljesítési igazolást megkapván a vállalkozó benyújthatja a végszámlát.",
+        "A teljesítési igazolást megkapniuk a vállalkozó benyújthatja a végszámlát."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-contracts-negotiation-vocab"
-      ]
+        "non-finite-stylistics-c1"
+      ],
+      "distractor_skills": {
+        "0": "past-conditional-volna",
+        "2": "inflected-infinitives"
+      }
     }
   ]
 }

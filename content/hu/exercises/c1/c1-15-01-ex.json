@@ -4,17 +4,17 @@
     {
       "id": "c1-15-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What is *túlilleszkedés* (overfitting)?",
+      "question": "Which sentence uses *kivéve, ha* correctly to state an exception for automation?",
       "options": [
-        "A modell csak a tanító adatokat tudja, újakat nem.",
-        "A számítógép memóriája túl kicsi a programhoz.",
-        "A program minden helyzetben hibátlanul működik."
+        "A rendszer gyorsan intézi a sablonfeladatot, kivéve, ha az adathalmaz hiányos.",
+        "A rendszer gyorsan intézi a sablonfeladatot, kivéve, hogy az adathalmaz jó.",
+        "A rendszer gyorsan intézi a sablonfeladatot, feltéve, ha az adathalmaz eltűnt."
       ],
       "correct": 0,
       "teaches": [
-        "c1-artificial-intelligence-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -22,15 +22,15 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A modell jól működik, _____ az új adatok nagyon mások.",
-      "hint": "unless",
-      "english": "The model works well, unless the new data are very different.",
+      "sentence": "A munkafolyamat-automatizálás megbízható marad, _____, hogy rendszeresen ellenőrizzük az adathalmazt.",
+      "hint": "provided that (two words with comma)",
+      "answers": [
+        "feltéve, hogy",
+        "feltéve hogy"
+      ],
+      "english": "Workflow automation stays reliable provided that we regularly check the dataset.",
       "teaches": [
         "felteve-hogy-kiveve-ha"
-      ],
-      "answers": [
-        "kivéve, ha",
-        "kivéve ha"
       ]
     },
     {
@@ -40,20 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "veszteségfüggvény",
-          "loss function"
+          "adathalmaz",
+          "dataset"
         ],
         [
-          "gradiens-csökkentés",
-          "gradient descent"
+          "túlillesztés",
+          "overfitting"
         ],
         [
-          "tanító adathalmaz",
-          "training dataset"
+          "általánosít",
+          "to generalise"
         ],
         [
-          "regularizáció",
-          "regularization"
+          "munkafolyamat-automatizálás",
+          "workflow automation"
+        ],
+        [
+          "sablonfeladat",
+          "routine, template-based task"
         ]
       ],
       "teaches": [
@@ -63,18 +67,14 @@
     {
       "id": "c1-15-01-practice-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "A modell _____ annyiban korlátozott, hogy sok adat kell hozzá.",
-      "hint": "only",
-      "english": "The model is limited only in that it needs a lot of data.",
+      "sentence": "A túlillesztés miatt a modell képtelen új példákra _____, mert csak bemagolta a régieket.",
+      "hint": "generalise (infinitive)",
+      "answer": "általánosítani",
+      "english": "Because of overfitting, the model is unable to generalise to new examples since it only memorised old ones.",
       "teaches": [
-        "c1-artificial-intelligence-vocab"
-      ],
-      "answers": [
-        "mindössze",
-        "csupán",
-        "pusztán"
+        "productive-word-formation"
       ]
     },
     {
@@ -84,89 +84,107 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "modell",
-        "stabil",
-        "marad,",
+        "sablonfeladatok",
+        "gyorsan",
+        "automatizálhatók,",
         "kivéve,",
         "ha",
-        "váratlan",
-        "zaj",
-        "van",
-        "az",
-        "adatokban."
+        "hiányzik",
+        "a",
+        "tiszta",
+        "adathalmaz."
       ],
       "solution": [
         "A",
-        "modell",
-        "stabil",
-        "marad,",
+        "sablonfeladatok",
+        "gyorsan",
+        "automatizálhatók,",
         "kivéve,",
         "ha",
-        "váratlan",
-        "zaj",
-        "van",
-        "az",
-        "adatokban."
+        "hiányzik",
+        "a",
+        "tiszta",
+        "adathalmaz."
       ],
-      "english": "The model stays stable unless there is unexpected noise in the data.",
+      "english": "Routine tasks can be automated quickly unless a clean dataset is missing.",
       "teaches": [
         "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-15-01-dialogue-6",
+      "id": "c1-15-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A munkafolyamat-automatizálás sok időt megtakarít, de túlillesztés esetén könnyen hibás eredményt ad.",
+      "options": [
+        "Workflow automation removes the need to inspect any dataset before deployment.",
+        "Workflow automation saves much time, yet in case of overfitting it easily yields flawed output.",
+        "Overfitting guarantees that an automated workflow handles rare cases accurately."
+      ],
+      "correct": 1,
+      "teaches": [
+        "rhetorical-argument"
+      ]
+    },
+    {
+      "id": "c1-15-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Adattudós",
-          "text": "Miért nem működik jól a modell az új adatokon?"
+          "speaker": "Vezető",
+          "text": "Rábízhatjuk ezt az új ügyfélszolgálati folyamatot teljesen a programra?"
         },
         {
-          "speaker": "Kutató",
-          "text": "Valószínűleg túlilleszkedett, _____ nem használtunk regularizációt."
+          "speaker": "Fejlesztő",
+          "text": "A sablonfeladatokat igen, _____."
         }
       ],
       "options": [
-        "mivel",
-        "noha"
+        "mert a túlillesztés általában javítja a választ",
+        "hiszen az adathalmaz minősége nem számít",
+        "kivéve, ha bonyolult egyedi kérés érkezik"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-artificial-intelligence-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-15-01-production-7",
+      "id": "c1-15-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence about when a model fails, with *kivéve, ha*.",
-          "answer": "A modell jól tanul, kivéve, ha túl kevés az adat."
+          "prompt": "Write one sentence about workflow automation using 'kivéve, ha' and 'adathalmaz' or 'túlillesztés'.",
+          "answer": "A munkafolyamat-automatizálás jól működik a sablonfeladatoknál, kivéve, ha az adathalmaz torzított vagy túlillesztés történik."
         }
       ],
       "teaches": [
-        "c1-artificial-intelligence-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-15-01-check-8",
+      "id": "c1-15-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which sentence states an exception?",
+      "question": "Which word formed with *-atlan/-etlen* describes a dataset nobody has checked or cleaned yet?",
       "options": [
-        "A modell jól működik, kivéve, ha az adatok mások.",
-        "A modell jól működik, mivel az adatok mások.",
-        "A modell jól működik, és az adatok mások."
+        "feldolgozatlan",
+        "feldolgozott",
+        "feldolgozás"
       ],
       "correct": 0,
       "teaches": [
-        "felteve-hogy-kiveve-ha"
-      ]
+        "productive-word-formation"
+      ],
+      "distractor_skills": {
+        "1": "past-participle-adjective"
+      }
     }
   ]
 }

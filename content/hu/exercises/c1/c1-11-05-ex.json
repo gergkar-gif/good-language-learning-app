@@ -4,53 +4,48 @@
     {
       "id": "c1-11-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "A szöveg szerint hogyan viszonyult Bibó a kollektív bűnösséghez?",
+      "question": "Which sentence captures Bibó István's contrast accurately in essay prose?",
       "options": [
-        "Elutasította, de felelősségvállalást kért a társadalomtól.",
-        "Elfogadta, és az egész nemzetet bűnösnek mondta.",
-        "Elutasította, és szerinte a megszállók felelősek mindenért."
+        "A szerző rövid ideig egyetemi tanárként dolgozott a fővárosban.",
+        "A folyóirat negyvennyolcas száma zöld borítóval jelent meg Budapesten.",
+        "Nem a kollektív bűnösség, hanem a közös politikai felelősség visz előre."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-human-rights-law-vocab"
+        "essay-oratory-style"
       ]
     },
     {
       "id": "c1-11-05-controlled-2",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "controlled",
-      "sentence": "A szöveg szerint, aki nem néz szembe a múlttal, könnyen a _____ és a politikai hisztéria csapdájába esik.",
-      "hint": "scapegoating",
-      "answer": "bűnbakkeresés",
-      "english": "According to the text, whoever does not face the past easily falls into the trap of scapegoating and political hysteria.",
-      "teaches": [
-        "c1-human-rights-law-vocab"
-      ]
-    },
-    {
-      "id": "c1-11-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "erkölcsi elszámolás",
-          "moral reckoning"
-        ],
-        [
           "kollektív bűnösség",
           "collective guilt"
         ],
         [
-          "politikai felelősség",
-          "political responsibility"
+          "bűnbakkeresés",
+          "scapegoating"
         ],
         [
-          "morális vakság",
-          "moral blindness"
+          "történelmi önvizsgálat",
+          "historical self-examination"
+        ],
+        [
+          "társadalmi cinkosság",
+          "societal complicity"
+        ],
+        [
+          "emberi szolidaritás",
+          "human solidarity"
+        ],
+        [
+          "politikai felelősség",
+          "political responsibility"
         ]
       ],
       "teaches": [
@@ -58,17 +53,30 @@
       ]
     },
     {
-      "id": "c1-11-05-reading-4",
-      "type": "multiple-choice",
-      "category": "reading",
+      "id": "c1-11-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "A múlt terhét _____, a közösség nem menekülhet a történelmi önvizsgálat elől.",
+      "hint": "lát, formal -ván/-vén participle",
+      "answer": "látván",
+      "english": "Seeing the burden of the past, the community cannot flee from historical self-examination.",
+      "teaches": [
+        "non-finite-stylistics-c1"
+      ]
+    },
+    {
+      "id": "c1-11-05-practice-4",
+      "type": "fill-blank",
+      "category": "grammar",
       "stage": "practice",
-      "question": "Mi történik a szöveg szerint, ha egy közösség nem néz szembe a múlttal?",
-      "options": [
-        "A bűnbakkeresés és a politikai hisztéria csapdájába esik.",
-        "Azonnal megszűnik a közösség minden belső vitája.",
-        "A múlt gyorsan és fájdalom nélkül feledésbe merül."
-      ],
-      "correct": 0
+      "sentence": "_____ szabad-e a bűnbakkeresésre építeni egy társadalom jövőjét?",
+      "hint": "rhetorical question particle",
+      "answer": "Vajon",
+      "english": "Is it really permissible to build a society's future on scapegoating?",
+      "teaches": [
+        "rhetorical-questions"
+      ]
     },
     {
       "id": "c1-11-05-practice-5",
@@ -76,59 +84,104 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "szöveg",
-        "szerint",
+        "Az",
+        "emberi",
+        "szolidaritás",
+        "nélkül",
         "a",
-        "demokrácia",
-        "az",
-        "igazság",
-        "kimondásából",
-        "épül."
+        "társadalmi",
+        "cinkosság",
+        "elhallgathatatlan",
+        "marad."
       ],
       "solution": [
-        "A",
-        "szöveg",
-        "szerint",
+        "Az",
+        "emberi",
+        "szolidaritás",
+        "nélkül",
         "a",
-        "demokrácia",
-        "az",
-        "igazság",
-        "kimondásából",
-        "épül."
+        "társadalmi",
+        "cinkosság",
+        "elhallgathatatlan",
+        "marad."
       ],
-      "english": "According to the text, democracy is built on speaking the truth.",
+      "english": "Without human solidarity, societal complicity remains impossible to silence.",
       "teaches": [
-        "evidentials"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-11-05-production-6",
+      "id": "c1-11-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Mit utasít el Bibó tanulmánya a szöveg gondolatmenete szerint?",
+      "options": [
+        "A kollektív bűnösség elméletét, miközben politikai felelősséget kér.",
+        "A történelmi önvizsgálat szükségességét a háború utáni időszakban.",
+        "A nyílt párbeszédet és a kölcsönös tiszteletre épülő közbeszédet."
+      ],
+      "correct": 0
+    },
+    {
+      "id": "c1-11-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Mire figyelmeztet Bibó diagnózisa, ha egy közösség elfojtja a múltját?",
+      "options": [
+        "Azt jósolja, hogy a nyilvános viták maguktól gyorsan elcsitulnak.",
+        "Arra, hogy a közösség könnyen a bűnbakkeresés csapdájába eshet.",
+        "Arra, hogy a jogi előírások önmagukban megoldanak minden kérdést."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-11-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A demokrácia nem üres jelszavakból épül, hanem nyílt párbeszédből és emberi szolidaritásból.",
+      "options": [
+        "Empty slogans keep public trust stronger than open discussions do.",
+        "Solidarity becomes unnecessary once formal laws exist in writing.",
+        "Democracy grows from open dialogue and solidarity, not empty slogans."
+      ],
+      "correct": 2,
+      "teaches": [
+        "rhetorical-argument"
+      ]
+    },
+    {
+      "id": "c1-11-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Say in one sentence what the text says about guilt and responsibility.",
-          "answer": "A szöveg szerint bűnös csak az egyén lehet, de a társadalomnak politikai és erkölcsi felelősséget kell vállalnia."
+          "prompt": "Summarize Bibó István's distinction between guilt and responsibility in one sentence starting with \"A szöveg szerint...\".",
+          "answer": "A szöveg szerint nem létezik kollektív bűnösség, de a társadalom egészétől elvárható a politikai felelősség."
         }
       ],
       "teaches": [
-        "evidentials"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-11-05-check-7",
+      "id": "c1-11-05-check-10",
       "type": "multiple-choice",
-      "category": "reading",
+      "category": "grammar",
       "stage": "check",
-      "question": "Melyik állítás adja vissza helyesen a szöveg gondolatát?",
+      "question": "Which sentence uses metaphor effectively in an essay on civic memory?",
       "options": [
-        "A szöveg szerint a valódi demokrácia az igazság bátor kimondásából épül.",
-        "A szöveg szerint a stabilitást az biztosítja, ha a múltról nem beszélnek.",
-        "A szöveg szerint a demokrácia alapja a gazdasági növekedés."
+        "Bibó tanulmánya tiszta tükörként tartotta a nemzet elé a múlt tanulságait.",
+        "Bibó tanulmánya ezerkilencszáznegyvennyolcban jelent meg nyomtatásban.",
+        "Bibó előadásai hétköznap délelőtt zajlottak az egyetemi előadóteremben."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "metaphor"
+      ]
     }
   ]
 }

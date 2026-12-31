@@ -4,48 +4,40 @@
     {
       "id": "c1-10-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "A szöveg szerint mit jelent az 'adott szó szentsége'?",
+      "question": "Which sentence captures Márai-inspired essay contrast effectively?",
       "options": [
-        "Azt, hogy az ember akkor is betartja az ígéretét, ha nem kényszerítik.",
-        "Azt, hogy az ember pontosan követi a törvény betűjét, mert kényszerítik.",
-        "Azt, hogy az ember ügyes beszéddel növeli az üzleti hasznát."
+        "A szerződés harmadik melléklete tartalmazza a számlázási cím adatait.",
+        "A szerződést két példányban nyomtatták ki és aláírták az irodai asztalon.",
+        "A szerződés nem puszta aláírt papír, hanem az adott szó és a becsület próbája."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-contracts-negotiation-vocab"
+        "essay-oratory-style"
       ]
     },
     {
       "id": "c1-10-05-controlled-2",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "controlled",
-      "sentence": "A szöveg szerint a szerződéses hűség nem puszta jogi formalizmus, hanem a polgári _____ alapja.",
-      "hint": "a way of life and values",
-      "english": "According to the text, contractual fidelity is not mere legal formalism but the basis of the bourgeois ethos.",
-      "teaches": [
-        "c1-contracts-negotiation-vocab"
-      ],
-      "answers": [
-        "ethosz",
-        "étosz"
-      ]
-    },
-    {
-      "id": "c1-10-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "polgári ethosz",
-          "civic ethos"
+          "adott szó",
+          "given word, promise"
         ],
         [
-          "adott szó szentsége",
-          "sanctity of given word"
+          "szavahihetőség",
+          "trustworthiness, credibility"
+        ],
+        [
+          "becsület",
+          "honour"
+        ],
+        [
+          "kibúvó",
+          "loophole, pretext"
         ],
         [
           "szerződéses hűség",
@@ -53,7 +45,7 @@
         ],
         [
           "belső mérték",
-          "internal moral compass"
+          "internal moral standard"
         ]
       ],
       "teaches": [
@@ -61,17 +53,30 @@
       ]
     },
     {
-      "id": "c1-10-05-reading-4",
-      "type": "multiple-choice",
-      "category": "reading",
+      "id": "c1-10-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "Az adott szó súlyát _____, a felek nem keresnek olcsó kibúvókat.",
+      "hint": "ismer, formal -ván/-vén participle",
+      "answer": "ismervén",
+      "english": "Knowing the weight of the given word, the parties do not search for cheap loopholes.",
+      "teaches": [
+        "non-finite-stylistics-c1"
+      ]
+    },
+    {
+      "id": "c1-10-05-practice-4",
+      "type": "fill-blank",
+      "category": "grammar",
       "stage": "practice",
-      "question": "Mit bizonyít a szöveg szerint a szerződéses hűség?",
-      "options": [
-        "Hogy az ember tiszteli mások szabadságát, és ura az ösztöneinek.",
-        "Hogy az állam hatalma nagyobb, mint a polgárok szabadsága.",
-        "Hogy a vagyonos emberek biztonságát védeni kell a többiekkel szemben."
-      ],
-      "correct": 0
+      "sentence": "Vajon megmaradhat-e a _____ egy olyan kapcsolatban, ahol mindenki csak kibúvót keres?",
+      "hint": "trustworthiness, noun",
+      "answer": "szavahihetőség",
+      "english": "Can trustworthiness really survive in a relationship where everyone only looks for loopholes?",
+      "teaches": [
+        "rhetorical-questions"
+      ]
     },
     {
       "id": "c1-10-05-practice-5",
@@ -80,60 +85,105 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "szöveg",
-        "szerint",
+        "szerződéses",
+        "hűség",
+        "nem",
+        "száraz",
+        "forma,",
+        "hanem",
         "a",
-        "szabad",
-        "társadalom",
-        "alapja",
-        "az",
-        "adott",
-        "szó."
+        "becsület",
+        "alapja."
       ],
       "solution": [
         "A",
-        "szöveg",
-        "szerint",
+        "szerződéses",
+        "hűség",
+        "nem",
+        "száraz",
+        "forma,",
+        "hanem",
         "a",
-        "szabad",
-        "társadalom",
-        "alapja",
-        "az",
-        "adott",
-        "szó."
+        "becsület",
+        "alapja."
       ],
-      "english": "According to the text, the basis of a free society is the given word.",
+      "english": "Contractual fidelity is not a dry formality, but the basis of honour.",
       "teaches": [
-        "evidentials"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-10-05-production-6",
+      "id": "c1-10-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Mit jelent a szöveg szerint a polgárság fogalma Márai világának értelmezésében?",
+      "options": [
+        "Belső mértéken és becsületen alapuló fegyelmezett magatartást.",
+        "Elsősorban nagy vagyoni helyzetet és befolyásos társadalmi rangot.",
+        "Főként a régi hivatalok szabályainak pontosabb követését."
+      ],
+      "correct": 0
+    },
+    {
+      "id": "c1-10-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Miért válik törékennyé minden megállapodás a szöveg érvelése szerint?",
+      "options": [
+        "Ha a felek túl rövid és közérthető magyar mondatokkal írják meg.",
+        "Ha a szerződés betűje elszakad a személyes felelősségtől és bizalomtól.",
+        "Ha a mindennapi levelezésben megjelenik az udvarias megszólítás."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-10-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A megbízható együttműködés alapja nem a kibúvók keresése, hanem az adott szó becsülete.",
+      "options": [
+        "Partners should search for clever loopholes before signing any deal.",
+        "Written contracts have no role once two partners shake hands once.",
+        "Reliable cooperation rests on keeping one's word, not seeking loopholes."
+      ],
+      "correct": 2,
+      "teaches": [
+        "rhetorical-argument"
+      ]
+    },
+    {
+      "id": "c1-10-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Say in one sentence what the text says about the given word.",
-          "answer": "A szöveg szerint az adott szó szentsége azt jelenti, hogy az ember akkor is betartja az ígéretét, ha nem kényszerítik."
+          "prompt": "Write one balanced sentence summarizing what the text says about contractual fidelity.",
+          "answer": "A szöveg szerint a szerződéses hűség nem puszta formalizmus, hanem a belső mérték és a bizalom próbája."
         }
       ],
       "teaches": [
-        "evidentials"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-10-05-check-7",
+      "id": "c1-10-05-check-10",
       "type": "multiple-choice",
-      "category": "reading",
+      "category": "grammar",
       "stage": "check",
-      "question": "Melyik állítás adja vissza helyesen a szöveg gondolatát?",
+      "question": "Which sentence uses metaphor effectively to describe honest agreements?",
       "options": [
-        "A szöveg szerint a jogállam az emberek jellemén és az ígéretek betartásán is múlik.",
-        "A szöveg szerint a társadalmat a szigorú büntetések és a rendőrség tartják egyben.",
-        "A szöveg szerint a törvények betartása külső dolog, amely nem érinti az embert."
+        "A belső mérték iránytűként tartja egyenesben a szerződéses hűséget.",
+        "A szerződés minden egyes oldalát sorszámmal látták el a nyomdában.",
+        "A határidő péntek délután négy órakor jár le a jelen megállapodásban."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "metaphor"
+      ]
     }
   ]
 }

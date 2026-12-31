@@ -4,17 +4,17 @@
     {
       "id": "c1-09-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit tehet a halálosan beteg ember a magyar törvény szerint?",
+      "question": "Which sentence uses *feltéve, hogy* accurately for an advance directive?",
       "options": [
-        "Szigorú feltételek mellett nemet mondhat az életfenntartó kezelésre.",
-        "Szigorú feltételek mellett kérheti az orvostól, hogy segítsen meghalni.",
-        "Szigorú feltételek mellett kérhet a kórháztól minden kezelést."
+        "Az élő végrendelet érvényes, mert a hozzátartozók sokat beszéltek róla.",
+        "Az élő végrendelet érvényes, kivéve, ha a kórházban megőrizték a másolatot.",
+        "Az élő végrendelet érvényes, feltéve, hogy a beteg előzetesen aláírta."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-bioethics-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -22,12 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Sokan a méltóságteljes _____ való jogról beszélnek az élet végén.",
-      "hint": "death",
-      "answer": "halálhoz",
-      "english": "Many people speak of a right to a dignified death at the end of life.",
+      "sentence": "A visszautasítás joga érvényesíthető, _____, ha a döntés nem veszélyeztet másokat.",
+      "hint": "unless, exception conjunction",
+      "answer": "kivéve",
+      "english": "The right to refuse can be exercised unless the decision endangers others.",
       "teaches": [
-        "verb-government-hoz-hez"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -37,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "önrendelkezési jog",
-          "right to self-determination"
-        ],
-        [
           "palliatív ellátás",
           "palliative care"
+        ],
+        [
+          "élő végrendelet",
+          "living will, advance directive"
+        ],
+        [
+          "fájdalomcsillapítás",
+          "pain relief"
         ],
         [
           "életfenntartó kezelés",
           "life-sustaining treatment"
         ],
         [
-          "élő végrendelet",
-          "living will"
+          "visszautasítás joga",
+          "right to refuse treatment"
         ]
       ],
       "teaches": [
@@ -62,12 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A beteg előre leírja az akaratát egy úgynevezett élő _____.",
-      "hint": "will (document), in",
-      "answer": "végrendeletben",
-      "english": "The patient writes down his wishes in advance in a so-called living will.",
+      "sentence": "A beteg akaratát tiszteletben _____, az orvosi csapat a méltó fájdalomcsillapításra összpontosít.",
+      "hint": "tart, formal -ván/-vén",
+      "answer": "tartván",
+      "english": "Respecting the patient's wish, the medical team focuses on dignified pain relief.",
       "teaches": [
-        "ban-ben-in"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -79,83 +83,92 @@
         "A",
         "palliatív",
         "ellátás",
-        "célja",
+        "feltétele",
         "a",
-        "szenvedés",
-        "enyhítése."
+        "fájdalomcsillapítás",
+        "folyamatos",
+        "biztosítása."
       ],
       "solution": [
         "A",
         "palliatív",
         "ellátás",
-        "célja",
+        "feltétele",
         "a",
-        "szenvedés",
-        "enyhítése."
+        "fájdalomcsillapítás",
+        "folyamatos",
+        "biztosítása."
       ],
-      "english": "The aim of palliative care is to ease suffering.",
+      "english": "A condition of palliative care is the continuous provision of pain relief.",
       "teaches": [
-        "nominalization"
+        "official-register"
       ]
     },
     {
-      "id": "c1-09-04-dialogue-6",
+      "id": "c1-09-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az életfenntartó kezelés visszautasításának joga szigorú törvényi feltételekhez kötött.",
+      "english": "The right to refuse life-sustaining treatment is tied to strict statutory conditions.",
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-09-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Jogász",
-          "text": "Mit jelent az önrendelkezési jog?"
+          "speaker": "Hozzátartozó",
+          "text": "Akkor is kap édesanyám fájdalomcsillapítást, ha leállítják a többi kezelést?"
         },
         {
-          "speaker": "Etikus",
-          "text": "Azt, hogy a betegnek joga van _____ a kezelést."
+          "speaker": "Orvos",
+          "text": "Igen, mert a palliatív ellátás _____."
         }
       ],
       "options": [
-        "visszautasítani",
-        "visszautasít",
-        "visszautasítás"
+        "minden esetben biztosítja a szenvedés enyhítését",
+        "gyakran elmarad a kezelés leállítása után",
+        "csak külön bírósági engedéllyel kérhető"
       ],
       "correct": 0,
       "teaches": [
-        "building-the-infinitive-the-suffix-ni"
-      ],
-      "distractor_skills": {
-        "1": "present-tense-routine-language",
-        "2": "nominalization"
-      }
+        "official-register"
+      ]
     },
     {
-      "id": "c1-09-04-production-7",
+      "id": "c1-09-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Say in one sentence when a patient may refuse treatment.",
-          "answer": "A halálos beteg szigorú feltételek mellett nemet mondhat az életfenntartó kezelésre, mert joga van dönteni a saját életéről."
+          "prompt": "Write one sentence using \"kivéve, ha\" about a patient's living will and emergency care.",
+          "answer": "Az élő végrendelet kötelezi az orvosi csapatot, kivéve, ha kétség merül fel a dokumentum érvényességében."
         }
       ],
       "teaches": [
-        "nominalization"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-09-04-check-8",
+      "id": "c1-09-04-check-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "Mi a palliatív ellátás célja?",
+      "question": "Which sentence expresses an exception to a treatment refusal rule cleanly?",
       "options": [
-        "A szenvedésenyhítés és a beteg méltóságának megőrzése az élet végén.",
-        "A betegség gyógyítása a beteg akarata ellenére is, bármi áron.",
-        "A beteg és a család elválasztása a kórházban."
+        "A kezelés elutasítható, feltéve, hogy a beteg már elvesztette öntudatát.",
+        "A kezelés elutasítható, kivéve, ha közvetlen életveszély miatt nincs írásos nyilatkozat.",
+        "A kezelés elutasítható, ám az orvos bármelyik esetben figyelmen kívül hagyhatja."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-bioethics-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     }
   ]

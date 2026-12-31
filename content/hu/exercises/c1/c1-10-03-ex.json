@@ -4,28 +4,31 @@
     {
       "id": "c1-10-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Milyen körülmény minősül 'vis maior'-nak?",
+      "question": "Which sentence correctly uses *kivéve, ha* for a force-majeure exception?",
       "options": [
-        "Külső, előre nem látható és elháríthatatlan esemény, például árvíz.",
-        "A cég saját hibájából kialakult pénzügyi nehézség.",
-        "A piaci árak ismert, szokásos változása a szerződés alatt."
+        "Szerződésszegés esetén kötbér jár, feltéve, ha igazolt vis maior történt.",
+        "Szerződésszegés esetén kötbér jár, kivéve, ha igazolt vis maior történt.",
+        "Szerződésszegés esetén kötbér jár, noha a teljesítés időben lezárult."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-contracts-negotiation-vocab"
-      ]
+        "felteve-hogy-kiveve-ha"
+      ],
+      "distractor_skills": {
+        "2": "concessive-annak-ellenere"
+      }
     },
     {
       "id": "c1-10-03-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A szerződésszegő fél _____ a kártérítési felelősség alól, ha a kárt vis maior okozta.",
-      "hint": "is exempted",
-      "answer": "mentesül",
-      "english": "The breaching party is exempted from damage liability if the damage was caused by force majeure.",
+      "sentence": "A késedelmes fizetés után _____ kamat terheli a mulasztó felet.",
+      "hint": "late-payment, adjective",
+      "answer": "késedelmi",
+      "english": "After late payment, late-payment interest falls on the defaulting party.",
       "teaches": [
         "official-register"
       ]
@@ -37,16 +40,20 @@
       "stage": "controlled",
       "pairs": [
         [
-          "felelősségkizárás",
-          "limitation of liability"
+          "kötbér",
+          "contractual penalty"
+        ],
+        [
+          "szerződésszegés",
+          "breach of contract"
+        ],
+        [
+          "késedelmi kamat",
+          "late-payment interest"
         ],
         [
           "vis maior",
           "force majeure"
-        ],
-        [
-          "kötbér",
-          "contractual penalty"
         ],
         [
           "súlyos gondatlanság",
@@ -62,12 +69,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A szerződésben nem lehet előre kizárni a szándékos károkozásért való _____.",
-      "hint": "liability (object)",
-      "answer": "felelősséget",
-      "english": "In a contract one cannot exclude in advance liability for intentional harm.",
+      "sentence": "A megbízott a kötbér megfizetésére köteles, _____, ha vis maior akadályozta a munkát.",
+      "hint": "unless, exception word",
+      "answer": "kivéve",
+      "english": "The contractor is obliged to pay the penalty unless force majeure obstructed the work.",
       "teaches": [
-        "how-the-accusative-t-works"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -76,80 +83,104 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Késedelem",
-        "esetén",
+        "A",
+        "súlyos",
+        "gondatlanságból",
+        "eredő",
+        "kárért",
+        "nem",
+        "lehet",
+        "kizárni",
         "a",
-        "megrendelő",
-        "kötbért",
-        "kérhet."
+        "felelősséget."
       ],
       "solution": [
-        "Késedelem",
-        "esetén",
+        "A",
+        "súlyos",
+        "gondatlanságból",
+        "eredő",
+        "kárért",
+        "nem",
+        "lehet",
+        "kizárni",
         "a",
-        "megrendelő",
-        "kötbért",
-        "kérhet."
+        "felelősséget."
       ],
-      "english": "In case of delay the customer may demand a penalty.",
-      "teaches": [
-        "potential-hat-het"
-      ]
-    },
-    {
-      "id": "c1-10-03-dialogue-6",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Kivitelező",
-          "text": "Mi felelünk azért, hogy a vihar miatt késik a munka?"
-        },
-        {
-          "speaker": "Ügyvéd",
-          "text": "Nem, mert a természeti csapás elháríthatatlan külső _____ számít."
-        }
-      ],
-      "options": [
-        "akadálynak",
-        "akadály",
-        "akadályt"
-      ],
-      "correct": 0,
-      "teaches": [
-        "verb-government-nak-nek"
-      ]
-    },
-    {
-      "id": "c1-10-03-production-7",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Draft a standard contractual force majeure clause in Hungarian.",
-          "answer": "Egyik fél sem felelős a szerződéses kötelezettségek elmulasztásáért, amennyiben azt bizonyíthatóan elháríthatatlan külső vis maior esemény okozta."
-        }
-      ],
+      "english": "Liability for damage arising from gross negligence cannot be excluded.",
       "teaches": [
         "official-register"
       ]
     },
     {
-      "id": "c1-10-03-check-8",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "check",
-      "question": "Melyik kikötés nem érvényes a magyar polgári jog szerint?",
+      "id": "c1-10-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Súlyos szerződésszegés esetén a késedelmi kamat mellett kötbér is érvényesíthető.",
       "options": [
-        "Az, amely előre kizárja a szándékos károkozásért való felelősséget.",
-        "Az, amely a kötbér összegét egy meghatározott összegig korlátozza.",
-        "Az, amely határidőt szab a vis maior esemény jelzésére."
+        "A minor delay automatically erases every penalty and interest fee.",
+        "Late interest applies only if the client forgets to sign the annex.",
+        "For serious breach, both late interest and a penalty can be claimed."
+      ],
+      "correct": 2,
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-10-03-dialogue-7",
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "dialogue",
+      "prompt": [
+        {
+          "speaker": "Vállalkozó",
+          "text": "Egy váratlan árvíz miatt két napot csúszott a szállítás."
+        },
+        {
+          "speaker": "Megbízó",
+          "text": "Ilyen esetben _____, ezért eltekintünk a kötbértől."
+        }
+      ],
+      "options": [
+        "vis maior helyzetet állapíthatunk meg",
+        "indokolatlan a késedelmi kamat emelése",
+        "súlyos gondatlanság miatt felmondunk"
       ],
       "correct": 0,
       "teaches": [
-        "c1-contracts-negotiation-vocab"
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-10-03-production-8",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "production",
+      "template": [
+        {
+          "prompt": "Write one clause linking contractual penalty (kötbér) with a force majeure exception.",
+          "answer": "Késedelem esetén kötbér fizetendő, kivéve, ha bizonyított vis maior okozta a csúszást."
+        }
+      ],
+      "teaches": [
+        "felteve-hogy-kiveve-ha"
+      ]
+    },
+    {
+      "id": "c1-10-03-check-9",
+      "type": "multiple-choice",
+      "category": "grammar",
+      "stage": "check",
+      "question": "Which sentence frames liability fairly with rhetorical contrast?",
+      "options": [
+        "A vis maior záradék gyakran a második oldal alján szerepel a szerződésben.",
+        "A vis maior nem kényelmes kifogás, hanem valóban elháríthatatlan külső akadály.",
+        "A vis maior szót a felek legtöbbször zárójelben tüntetik fel a mellékletben."
+      ],
+      "correct": 1,
+      "teaches": [
+        "rhetorical-argument"
       ]
     }
   ]

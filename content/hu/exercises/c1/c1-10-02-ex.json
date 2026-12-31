@@ -4,17 +4,17 @@
     {
       "id": "c1-10-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Hogyan utasítja el az ajánlatot egy udvarias tárgyaló?",
+      "question": "Which reply pairs a conditional offer with *feltéve, hogy* naturally?",
       "options": [
-        "Nem fogadja el, de megírja, milyen feltétellel tárgyalna tovább.",
-        "Egy szóval elutasítja, és rögtön befejezi a tárgyalást is.",
-        "Nem válaszol, és egy héttel később új ajánlatot küld."
+        "Aláírjuk a szerződést, mert az előző terv túl későn érkezett meg.",
+        "Aláírjuk a szerződést, feltéve, hogy módosítják a fizetési ütemezést.",
+        "Aláírjuk a szerződést, kivéve, ha elfogadják a módosító javaslatunkat."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-contracts-negotiation-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -22,17 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Cégünk kész lenne engedményt tenni az árban, _____ a megrendelt mennyiség eléri a tízezer darabot.",
-      "hint": "provided that",
-      "english": "Our firm would be willing to make a price concession, provided that the ordered quantity reaches ten thousand units.",
+      "sentence": "A díjazást elfogadjuk, _____, hogy a két részlet határideje világos marad.",
+      "hint": "provided, condition word",
+      "answer": "feltéve",
+      "english": "We accept the fee provided that the deadline for the two instalments remains clear.",
       "teaches": [
         "felteve-hogy-kiveve-ha"
-      ],
-      "answers": [
-        "feltéve hogy",
-        "feltéve, hogy",
-        "amennyiben",
-        "ha"
       ]
     },
     {
@@ -42,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
+          "ellenajánlat",
+          "counter-offer"
+        ],
+        [
+          "fizetési ütemezés",
+          "payment schedule"
+        ],
+        [
+          "módosító javaslat",
+          "proposed amendment"
+        ],
+        [
           "kompromisszumos megoldás",
           "compromise solution"
         ],
         [
           "ellentételezés",
-          "consideration / compensation"
-        ],
-        [
-          "tárgyalási alap",
-          "basis for negotiation"
-        ],
-        [
-          "holtpont",
-          "deadlock / impasse"
+          "consideration, fee in return"
         ]
       ],
       "teaches": [
@@ -65,102 +64,113 @@
     {
       "id": "c1-10-02-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
-      "stage": "practice",
-      "sentence": "A tárgyalások a vitás pontok miatt sajnos _____ jutottak.",
-      "hint": "deadlock",
-      "answer": "holtpontra",
-      "english": "Due to contested points the negotiations unfortunately reached a deadlock.",
-      "teaches": [
-        "ra-re"
-      ]
-    },
-    {
-      "id": "c1-10-02-practice-5",
-      "type": "sentence-builder",
       "category": "vocabulary",
       "stage": "practice",
-      "tiles": [
-        "A",
-        "hosszú",
-        "távú",
-        "együttműködés",
-        "mindkét",
-        "fél",
-        "részéről",
-        "rugalmasságot",
-        "kíván."
-      ],
-      "solution": [
-        "A",
-        "hosszú",
-        "távú",
-        "együttműködés",
-        "mindkét",
-        "fél",
-        "részéről",
-        "rugalmasságot",
-        "kíván."
-      ],
-      "english": "Long-term cooperation requires flexibility on the part of both parties.",
+      "sentence": "Az új _____ feltehetőleg mindkét fél számára elfogadható kompromisszumos megoldást hoz.",
+      "hint": "counter-offer, noun",
+      "answer": "ellenajánlat",
+      "english": "The new counter-offer presumably brings a compromise solution acceptable to both sides.",
       "teaches": [
         "c1-contracts-negotiation-vocab"
       ]
     },
     {
-      "id": "c1-10-02-dialogue-6",
+      "id": "c1-10-02-practice-5",
+      "type": "sentence-builder",
+      "category": "grammar",
+      "stage": "practice",
+      "tiles": [
+        "A",
+        "módosító",
+        "javaslat",
+        "minden",
+        "bizonnyal",
+        "közelebb",
+        "visz",
+        "a",
+        "megállapodáshoz."
+      ],
+      "solution": [
+        "A",
+        "módosító",
+        "javaslat",
+        "minden",
+        "bizonnyal",
+        "közelebb",
+        "visz",
+        "a",
+        "megállapodáshoz."
+      ],
+      "english": "The proposed amendment will in all likelihood bring us closer to an agreement.",
+      "teaches": [
+        "epistemic-hedging"
+      ]
+    },
+    {
+      "id": "c1-10-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az ellentételezés összege valószínűleg megfelelő, ha a fizetési ütemezés pontosan rögzített.",
+      "english": "The amount of the fee is probably suitable if the payment schedule is precisely fixed.",
+      "teaches": [
+        "epistemic-hedging"
+      ]
+    },
+    {
+      "id": "c1-10-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Beszállító",
-          "text": "Elfogadják a harmincnapos határidőt?"
+          "speaker": "Partner",
+          "text": "Elfogadhatónak tartják a pénteki módosító javaslatunkat?"
         },
         {
-          "speaker": "Beszerzési igazgató",
-          "text": "Ez a feltétel jelenlegi formájában nem képezheti tárgyalási _____."
+          "speaker": "Beszerző",
+          "text": "_____, ám a fizetési ütemezést még finomítanánk."
         }
       ],
       "options": [
-        "alapunkat",
-        "alapunk",
-        "alapunkra"
+        "Semmilyen közös pontot nem találtunk",
+        "A tervezet teljesen értékelhetetlen",
+        "Az irány egyáltalán nem kedvezőtlen"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "how-the-accusative-t-works"
+        "litotes-understatement"
       ]
     },
     {
-      "id": "c1-10-02-production-7",
+      "id": "c1-10-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a diplomatic counter-offer: thank for the offer, then name one condition.",
-          "answer": "Köszönöm az ajánlatukat, mindazonáltal csak akkor tudunk szerződést kötni, ha engedményt adnak a vételárból."
+          "prompt": "Write one diplomatic counter-offer using \"feltéve, hogy\" and \"fizetési ütemezés\".",
+          "answer": "Elfogadjuk az ellenajánlatot, feltéve, hogy a fizetési ütemezés két egyenlő részletből áll."
         }
       ],
       "teaches": [
-        "diplomatic-softening"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-10-02-check-8",
+      "id": "c1-10-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat udvarias, de nem zárja be a tárgyalást?",
+      "question": "Which sentence softens criticism diplomatically using litotes?",
       "options": [
-        "Bár az ajánlat jó, szívesen beszélnénk még a fizetési feltételekről.",
-        "Az ajánlat elfogadhatatlan, ezért itt be is fejezzük a tárgyalást.",
-        "Az ajánlat jó, ezért a feltételekről most nem akarunk beszélni."
+        "A fizetési ütemezésről szóló javaslat nem mentes néhány nyitott kérdéstől.",
+        "A fizetési ütemezésről szóló javaslat teljességgel hibás és elfogadhatatlan.",
+        "A fizetési ütemezésről szóló javaslat minden részlete véglegesnek látszik."
       ],
       "correct": 0,
       "teaches": [
-        "diplomatic-softening"
+        "litotes-understatement"
       ]
     }
   ]

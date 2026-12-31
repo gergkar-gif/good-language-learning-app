@@ -4,53 +4,51 @@
     {
       "id": "c1-16-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What is *politikai hisztéria* (political hysteria)?",
+      "question": "Which sentence uses a *-va/-ve* background participle in the calm style of Bibó's analysis?",
       "options": [
-        "Egy közösség félelme, amely miatt elhagyja az erkölcsi mércéket.",
-        "Egy parlamenti vita, amelyben a felek nyugodtan beszélnek.",
-        "Egy gazdasági szabály arról, hogy mennyi adót fizetünk."
+        "A múltat megismerni jobban értjük a mai félelem légkörét.",
+        "A múltat megismert jobban értjük a mai félelem légkörét.",
+        "A múltat megismerve jobban értjük a mai félelem légkörét."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-public-sphere-vocab"
-      ]
+        "non-finite-stylistics-c1"
+      ],
+      "distractor_skills": {
+        "1": "past-participle-adjective"
+      }
     },
     {
       "id": "c1-16-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A történelmi tényeket _____, világossá válik a félelem romboló hatása.",
-      "hint": "elemez, adverbial participle",
-      "answer": "elemezve",
-      "english": "Analysing the historical facts, the destructive effect of fear becomes clear.",
-      "teaches": [
-        "participle-actions"
-      ]
-    },
-    {
-      "id": "c1-16-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "politikai hisztéria",
-          "political hysteria"
+          "félelem légköre",
+          "climate of fear"
         ],
         [
           "hamis realizmus",
           "false realism"
         ],
         [
-          "félelem légköre",
-          "climate of fear"
+          "sérelmi politika",
+          "grievance politics"
+        ],
+        [
+          "vezérkultusz",
+          "cult of leadership"
         ],
         [
           "demokratikus érettség",
           "democratic maturity"
+        ],
+        [
+          "önkritikus",
+          "self-critical"
         ]
       ],
       "teaches": [
@@ -58,17 +56,30 @@
       ]
     },
     {
-      "id": "c1-16-05-reading-4",
-      "type": "multiple-choice",
-      "category": "reading",
+      "id": "c1-16-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "A _____ légkörében könnyen terjed a hamis realizmus és a bizalmatlanság.",
+      "hint": "fear (noun)",
+      "answer": "félelem",
+      "english": "In a climate of fear, false realism and mistrust spread easily.",
+      "teaches": [
+        "metaphor"
+      ]
+    },
+    {
+      "id": "c1-16-05-practice-4",
+      "type": "fill-blank",
+      "category": "grammar",
       "stage": "practice",
-      "question": "A szöveg szerint mit tesz a félelem a nyilvánossággal?",
-      "options": [
-        "A vita helyét az ellenségkép-gyártás veszi át.",
-        "A vita továbbra is nyugodt és racionális marad.",
-        "A vita a parlamentből a szerkesztőségekbe megy."
-      ],
-      "correct": 0
+      "sentence": "Az _____ gondolkodás segít felismerni a saját hibáinkat, mielőtt másokat hibáztatnánk.",
+      "hint": "self-critical (adjective)",
+      "answer": "önkritikus",
+      "english": "Self-critical thinking helps recognise our own mistakes before blaming others.",
+      "teaches": [
+        "evaluative-stance"
+      ]
     },
     {
       "id": "c1-16-05-practice-5",
@@ -77,56 +88,102 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "félelmeket",
-        "elemezve",
-        "megérthetjük",
-        "a",
-        "politikai",
-        "hisztériát."
+        "sérelmi",
+        "politika",
+        "helyett",
+        "valódi",
+        "demokratikus",
+        "érettségre",
+        "van",
+        "szükség."
       ],
       "solution": [
         "A",
-        "félelmeket",
-        "elemezve",
-        "megérthetjük",
-        "a",
-        "politikai",
-        "hisztériát."
+        "sérelmi",
+        "politika",
+        "helyett",
+        "valódi",
+        "demokratikus",
+        "érettségre",
+        "van",
+        "szükség."
       ],
-      "english": "By analysing fears we can understand political hysteria.",
+      "english": "Instead of grievance politics, genuine democratic maturity is needed.",
       "teaches": [
-        "participle-actions"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-16-05-production-6",
+      "id": "c1-16-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "A szöveg szerint mit jelent Bibó István felfogásában demokratának lenni?",
+      "options": [
+        "Mindenekelőtt azt, hogy a közösség nem fél, és őrzi a belső tartását.",
+        "Azt, hogy minden vitát gyorsan el kell hallgattatni az egységért.",
+        "Azt, hogy a polgárok lemondanak a szabadságjogaikról a biztonságért."
+      ],
+      "correct": 0
+    },
+    {
+      "id": "c1-16-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Mi veszi át a racionális vita helyét Bibó szerint a félelem légkörében?",
+      "options": [
+        "A higgadt önkritika és a kölcsönös tisztelet.",
+        "Az ellenségkép-gyártás, a demagógia és a vezérkultusz.",
+        "A gazdasági adatok tárgyilagos összehasonlítása."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-16-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A belső szabadság feladása Bibó szerint soha nem teremt valódi biztonságot, csupán elmélyíti a félelem légkörét.",
+      "options": [
+        "Suppressing open criticism quickly restores calm and lasting public security.",
+        "Giving up democratic debate appears necessary whenever times turn difficult.",
+        "According to Bibó, surrendering inner freedom never brings real safety, only fear."
+      ],
+      "correct": 2,
+      "teaches": [
+        "essay-oratory-style"
+      ]
+    },
+    {
+      "id": "c1-16-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence with a participle about fear and freedom.",
-          "answer": "A félelem légkörét elemezve megérthetjük, miért nehéz szabadnak lenni."
+          "prompt": "Write one sentence about Bibó's view of civic debate using a '-va/-ve' participle and 'önkritikus' or 'félelem légköre'.",
+          "answer": "A félelem légkörét elemezve beláthatjuk, hogy a szabad nyilvánossághoz bátor és önkritikus gondolkodás kell."
         }
       ],
       "teaches": [
-        "c1-public-sphere-vocab"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-16-05-check-7",
+      "id": "c1-16-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which sentence has a participle that gives the background?",
+      "question": "Which sentence expresses a balanced optative wish drawn from Bibó's essay?",
       "options": [
-        "A félelmeket elemezve megérthetjük a hisztériát.",
-        "A félelmeket elemzik, és megértik a hisztériát.",
-        "A félelmek elemzése után megértjük a hisztériát."
+        "Legyen merszünk önállóan gondolkodni a sérelmi politika helyett.",
+        "Bibó 1946-ban írta meg híres tanulmányát a félelemről.",
+        "A vezérkultusz gyakran megjelenik a modern történelemben."
       ],
       "correct": 0,
       "teaches": [
-        "participle-actions"
+        "optative-subjunctive"
       ]
     }
   ]

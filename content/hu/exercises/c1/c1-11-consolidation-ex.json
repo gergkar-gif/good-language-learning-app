@@ -4,33 +4,33 @@
     {
       "id": "c1-11-consolidation-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recognize",
-      "question": "Mit fejez ki a 'mint ilyenek' az emberi jogi nyelvben?",
+      "question": "Which sentence states a core civic principle in official register?",
       "options": [
-        "Azt, hogy a jogok önmagukban, természetüknél fogva érvényesek.",
-        "Azt, hogy a jogok gyakorlásához hatósági engedély kell.",
-        "Azt, hogy az alapjogok tanácsok, nem kötelező szabályok."
+        "Az alapjogok alkalmazását néha elhalasztjuk kényelmesebb időpontokra.",
+        "A hátrányos megkülönböztetés tilalma mindenkit egyformán védő alapelv.",
+        "A közösségi szabályokat csak az olvassa el, aki külön kér másolatot."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-human-rights-law-vocab"
+        "official-register"
       ]
     },
     {
       "id": "c1-11-consolidation-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recognize",
-      "question": "Milyen státuszt biztosít az Alaptörvény a nemzetiségeknek?",
+      "question": "Which sentence uses *kivéve, ha* properly for an appeal rule?",
       "options": [
-        "Államalkotó tényezők, egyéni és közösségi jogokkal.",
-        "Vallási közösségek, amelyek egyesületként működnek.",
-        "Egyszerű nyelvi kisebbségek, kulturális autonómia nélkül."
+        "Érdemi kivizsgálás indul, mert a lakók kérték a nyilvános vitafórumot.",
+        "Érdemi kivizsgálás indul, feltéve, ha lejárt a fellebbezési határidő.",
+        "Érdemi kivizsgálás indul, kivéve, ha lejárt a fellebbezési határidő."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-human-rights-law-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -44,20 +44,20 @@
           "inalienable"
         ],
         [
-          "államalkotó tényező",
-          "constituent state factor"
+          "érdekvédelem",
+          "advocacy, protection of interests"
         ],
         [
-          "kulturális autonómia",
-          "cultural autonomy"
+          "pártatlan eljárás",
+          "impartial procedure"
         ],
         [
-          "egyetemes joghatóság",
-          "universal jurisdiction"
+          "polgári kezdeményezés",
+          "citizens' initiative"
         ],
         [
-          "erkölcsi elszámolás",
-          "moral accounting"
+          "emberi szolidaritás",
+          "human solidarity"
         ]
       ],
       "teaches": [
@@ -69,27 +69,28 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "Az emberiesség elleni bűncselekmények el nem _____ tettek a nemzetközi jogban.",
-      "hint": "to lapse (participle)",
-      "english": "Crimes against humanity are imprescriptible acts in international law.",
+      "sentence": "A lakosság azt _____, hogy a hivatal biztosítsa a tájékoztatási jogot.",
+      "hint": "kér, 3sg definite present",
+      "answer": "kéri",
+      "english": "The population asks that the office ensure the right to information.",
       "teaches": [
-        "present-participle"
-      ],
-      "answers": [
-        "évülő"
+        "definite-indefinite-complex"
       ]
     },
     {
       "id": "c1-11-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A szöveg szerint Bibó elutasította a kollektív bűnösséget, de azt kérte, hogy a társadalom vállalja az erkölcsi _____.",
-      "hint": "responsibility (object)",
-      "answer": "felelősséget",
-      "english": "According to the text, Bibó rejected collective guilt but asked society to take on moral responsibility.",
+      "sentence": "A helyi ügyeket áttekintve _____ fontos erősíteni a közösségi részvételt.",
+      "hint": "presumably, epistemic adverb",
+      "answers": [
+        "feltehetőleg",
+        "valószínűleg"
+      ],
+      "english": "Reviewing local affairs, it is presumably important to strengthen community participation.",
       "teaches": [
-        "c1-human-rights-law-vocab"
+        "epistemic-hedging"
       ]
     },
     {
@@ -97,119 +98,137 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "Minden embernek vannak olyan alapjogai, amelyek mint _____ korlátozhatatlanok.",
-      "hint": "as such",
-      "english": "Every person has fundamental rights that as such are non-derogable.",
+      "sentence": "A jogalkotó világos határidőt szab, _____, hogy a panasztétel megfelel a szabályoknak.",
+      "hint": "provided, condition stem",
+      "answer": "feltéve",
+      "english": "The lawmaker sets a clear deadline provided that the complaint filing meets the rules.",
       "teaches": [
-        "relative-clauses-aki-ami-amely"
-      ],
-      "answers": [
-        "ilyenek",
-        "olyanok"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
       "id": "c1-11-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "A nemzetközi szerződés kihirdetéssel válik a magyar jog _____.",
-      "hint": "part, becoming",
-      "english": "An international treaty becomes part of Hungarian law by promulgation.",
+      "sentence": "A közösségi részvétel erősödik, ha a közérdekű adatigénylésre érdemi válasz érkezik.",
+      "english": "Community participation grows stronger when a substantive reply arrives to a freedom-of-information request.",
       "teaches": [
-        "translative-morphology"
-      ],
-      "answer": "részévé"
+        "official-register"
+      ]
     },
     {
       "id": "c1-11-consolidation-8",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "A nemzetiségek védelme kizárja az erőszakos asszimilációt és garantálja az anyanyelvhasználat _____.",
-      "hint": "right",
-      "answer": "jogát",
-      "english": "Protection of nationalities excludes forced assimilation and guarantees the right to mother-tongue usage.",
+      "sentence": "A jogsértést _____, a polgárok bátran élhetnek a panasztétel jogával.",
+      "hint": "felismer, formal -ván/-vén participle",
+      "answer": "felismervén",
+      "english": "Recognising the rights violation, citizens can confidently exercise their right to file a complaint.",
       "teaches": [
-        "3rd-person-possessive"
+        "non-finite-stylistics-c1"
       ]
     },
     {
       "id": "c1-11-consolidation-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "context",
-      "question": "Melyik állítás igaz az emberiesség elleni bűncselekményekről?",
+      "question": "Which sentence contrasts scapegoating and responsibility effectively?",
       "options": [
-        "Évek múlva is felelősségre lehet vonni az elkövetőket.",
-        "Öt év múlva már nem lehet felelősségre vonni az elkövetőket.",
-        "Háború nélkül nem lehet felelősségre vonni az elkövetőket."
+        "Nem a bűnbakkeresés, hanem a történelmi önvizsgálat segít feldolgozni a múltat.",
+        "A városi könyvtár csütörtökönként esti előadást szervez a helyi történelemről.",
+        "A levéltár új digitális katalógusa három év alatt készült el az archívumban."
       ],
       "correct": 0,
       "teaches": [
-        "c1-human-rights-law-vocab"
+        "rhetorical-argument"
       ]
     },
     {
       "id": "c1-11-consolidation-10",
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Lakó",
+          "text": "Aggódom, hogy a közérdekű adatigénylésünkre nem jön válasz."
+        },
+        {
+          "speaker": "Szakértő",
+          "text": "_____, ám érdemes nyilvános vitafórumot is kezdeményezni."
+        }
+      ],
+      "options": [
+        "Ez a kérdés minden bizonnyal érdektelen",
+        "Ez az aggodalom egyáltalán nem alaptalan",
+        "Erről nem szabad senkivel sem beszélni"
+      ],
+      "correct": 1,
+      "teaches": [
+        "litotes-understatement"
+      ]
+    },
+    {
+      "id": "c1-11-consolidation-11",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "produce",
       "tiles": [
         "A",
-        "nemzetközi",
-        "szerződés",
-        "kihirdetéssel",
-        "válik",
+        "személyi",
+        "méltóság",
+        "és",
         "a",
-        "magyar",
-        "jog",
-        "részévé."
+        "szolidaritás",
+        "egymástól",
+        "elválaszthatatlanok."
       ],
       "solution": [
         "A",
-        "nemzetközi",
-        "szerződés",
-        "kihirdetéssel",
-        "válik",
+        "személyi",
+        "méltóság",
+        "és",
         "a",
-        "magyar",
-        "jog",
-        "részévé."
+        "szolidaritás",
+        "egymástól",
+        "elválaszthatatlanok."
       ],
-      "english": "An international treaty becomes part of Hungarian law by promulgation.",
+      "english": "Personal dignity and solidarity are inseparable from each other.",
       "teaches": [
-        "valik-verb"
-      ]
-    },
-    {
-      "id": "c1-11-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Draft a solemn statement on the primacy of human rights over state power.",
-          "answer": "Az emberi jogok olyan veleszületett alapértékek, amelyek mint ilyenek minden állami hatalmat megelőznek, és amelyek tiszteletben tartása a jogállam létezésének feltétele."
-        }
-      ],
-      "teaches": [
-        "relative-clauses-aki-ami-amely"
+        "essay-oratory-style"
       ]
     },
     {
       "id": "c1-11-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Say in one sentence what the text says about facing the past.",
-          "answer": "A szöveg szerint a nemzet nagyságát az mutatja, hogy szembenéz a múlttal, nem az, hogy hallgat róla."
+          "prompt": "Write one sentence linking impartial procedure and the right to information.",
+          "answer": "A pártatlan eljárás és a tájékoztatási jog együtt garantálják a valós érdekvédelmet."
         }
       ],
       "teaches": [
-        "evidentials"
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-11-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Write one essay-style sentence explaining why rejecting collective guilt differs from avoiding responsibility.",
+          "answer": "A kollektív bűnösség elutasítása nem felelőtlenség, hanem a személyes és politikai felelősség világos vállalása."
+        }
+      ],
+      "teaches": [
+        "essay-oratory-style"
       ]
     }
   ]

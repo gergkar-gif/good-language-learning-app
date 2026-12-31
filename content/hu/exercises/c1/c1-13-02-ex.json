@@ -4,30 +4,33 @@
     {
       "id": "c1-13-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What is the *kamatfolyosó* (interest rate corridor)?",
+      "question": "Which sentence expresses both purpose and concession accurately in a rate-decision report?",
       "options": [
-        "A jegybank alsó és felső határt szab a bankok közötti kamatnak.",
-        "A jegybank megmondja, mennyi legyen a lakáshitel kamata minden bankban.",
-        "A jegybank kifizeti minden bank adósságát az állam helyett."
+        "Az árstabilitás érdekében a bank szinten tartotta a kamatot, noha a gazdaság lassult.",
+        "Az árstabilitás által a bank szinten tartotta a kamatot, mert a gazdaság lassult.",
+        "Az árstabilitás ellenére a bank szinten tartotta a kamatot, nehogy nőjön a bér."
       ],
       "correct": 0,
       "teaches": [
-        "c1-macroeconomics-vocab"
-      ]
+        "rhetorical-argument"
+      ],
+      "distractor_skills": {
+        "2": "concessive-postpositions"
+      }
     },
     {
       "id": "c1-13-02-controlled-2",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "sentence": "A jegybank magas kamatot akar, ezért a monetáris _____ mellett döntött.",
-      "hint": "tightening",
-      "answer": "szigorítás",
-      "english": "The central bank wants a high rate, so it decided in favour of monetary tightening.",
+      "sentence": "Az előretekintő iránymutatás hozzájárul _____, hogy csökkenjen a piaci bizonytalanság.",
+      "hint": "az + -hoz/-hez/-höz before hogy",
+      "answer": "ahhoz",
+      "english": "Forward guidance contributes to reducing market uncertainty.",
       "teaches": [
-        "c1-macroeconomics-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -37,20 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "irányadó kamat",
-          "benchmark policy rate"
+          "kamatkockázat",
+          "interest-rate risk"
         ],
         [
-          "kamatfolyosó",
-          "interest rate corridor"
+          "ár-bér spirál",
+          "wage-price spiral"
         ],
         [
-          "transzmissziós mechanizmus",
-          "transmission mechanism"
+          "dezinfláció",
+          "disinflation (slower price growth)"
         ],
         [
-          "hitelkondíció",
-          "credit condition"
+          "előretekintő iránymutatás",
+          "forward guidance"
+        ],
+        [
+          "túlárazott",
+          "overpriced"
         ]
       ],
       "teaches": [
@@ -62,15 +69,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Az árstabilitás megőrzése _____ a jegybank szinten tartotta az alapkamatot.",
-      "hint": "for the sake of",
-      "english": "To preserve price stability, the central bank kept the base rate unchanged.",
+      "sentence": "A családok egy része függ a _____, különösen a változó kamatozású hiteleknél.",
+      "hint": "kamatkockázat + -tól/-től",
+      "answer": "kamatkockázattól",
+      "english": "Some households depend on interest-rate risk, especially with variable-rate loans.",
       "teaches": [
-        "formal-purpose"
-      ],
-      "answers": [
-        "érdekében",
-        "céljából"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -80,87 +84,98 @@
       "stage": "practice",
       "tiles": [
         "Noha",
-        "az",
-        "infláció",
-        "lassul,",
+        "elindult",
         "a",
-        "jegybank",
-        "szinten",
-        "tartja",
-        "az",
-        "alapkamatot."
+        "dezinfláció,",
+        "sok",
+        "szolgáltatás",
+        "még",
+        "túlárazott."
       ],
       "solution": [
         "Noha",
-        "az",
-        "infláció",
-        "lassul,",
+        "elindult",
         "a",
-        "jegybank",
-        "szinten",
-        "tartja",
-        "az",
-        "alapkamatot."
+        "dezinfláció,",
+        "sok",
+        "szolgáltatás",
+        "még",
+        "túlárazott."
       ],
-      "english": "Although inflation is slowing, the central bank keeps the base rate unchanged.",
+      "english": "Although disinflation has begun, many services are still overpriced.",
       "teaches": [
-        "contrastive-discourse-markers"
+        "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-13-02-dialogue-6",
+      "id": "c1-13-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az ár-bér spirál elkerülése érdekében a jegybank a szigorítás mellett döntött.",
+      "english": "In order to avoid a wage-price spiral, the central bank decided in favour of tightening.",
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-13-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Kötvénykereskedő",
-          "text": "Mit vár a jövő heti ülésen?"
+          "speaker": "Újságíró",
+          "text": "Miért nem vágta vissza azonnal a kamatot a tanács?"
         },
         {
-          "speaker": "Portfóliókezelő",
-          "text": "Az infláció lassul, ezért a jegybank folytatja _____ ciklust."
+          "speaker": "Elemző",
+          "text": "Mert nem akarták elveszíteni a hitelességet, és _____."
         }
       ],
       "options": [
-        "az enyhítési",
-        "a szigorítási"
+        "eltekintettek a drágulástól",
+        "meggyőztek mindenkit a hitelről",
+        "tartózkodtak a túl korai lépéstől"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-macroeconomics-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-13-02-production-7",
+      "id": "c1-13-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence about a rate decision with *érdekében*.",
-          "answer": "Az árstabilitás megőrzése érdekében a jegybank szinten tartotta az irányadó kamatot."
+          "prompt": "Write one formal sentence explaining a central bank decision using 'érdekében' and 'noha'.",
+          "answer": "Az árstabilitás érdekében a tanács óvatos maradt, noha a dezinfláció már több hónapja tart."
         }
       ],
       "teaches": [
-        "c1-macroeconomics-vocab"
+        "official-register"
       ]
     },
     {
-      "id": "c1-13-02-check-8",
+      "id": "c1-13-02-check-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "What does the *reálkamat* (real interest rate) show?",
+      "question": "Which option completes *A tanács ragaszkodik az óvatos ___* idiomatically?",
       "options": [
-        "A kamat és az infláció közötti különbség.",
-        "A bank havi díja az ügyfél számlájáért.",
-        "A részvények ára a tőzsdén egy napon."
+        "előretekintő iránymutatáshoz",
+        "előretekintő iránymutatásról",
+        "előretekintő iránymutatástól"
       ],
       "correct": 0,
       "teaches": [
-        "c1-macroeconomics-vocab"
-      ]
+        "verb-case-governance-c1"
+      ],
+      "distractor_skills": {
+        "1": "verb-government-rol-rel"
+      }
     }
   ]
 }

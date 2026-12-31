@@ -4,17 +4,17 @@
     {
       "id": "c1-13-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What is the *elsődleges egyenleg* (primary balance)?",
+      "question": "Which sentence states a formal financial condition using *amennyiben …, úgy …* correctly?",
       "options": [
-        "A bevételek és a kiadások különbsége a kamatok nélkül.",
-        "A bevételek és a kiadások különbsége a kamatokkal együtt.",
-        "Az állam adósságának és a GDP-nek az aránya."
+        "Amennyiben nő az adósságteher, viszont azonnal fel kell függeszteni a díjakat.",
+        "Amennyiben nem fizetsz időben, úgy túlléped a hitelkeretet és drágább lesz a számla.",
+        "Amennyiben csökken a tartalékalap, mert a vásárlások olcsóbbak lettek."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-macroeconomics-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -22,12 +22,15 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A nagy kamatteher szűkíti a kormány költségvetési _____.",
-      "hint": "mozgástér, room for manoeuvre",
-      "answer": "mozgásterét",
-      "english": "The large interest burden narrows the government's fiscal room for manoeuvre.",
+      "sentence": "A család csak akkor vesz fel újabb kölcsönt, _____, hogy nem növekszik az adósságteher.",
+      "hint": "assuming that (two words with comma)",
+      "answers": [
+        "feltéve, hogy",
+        "feltéve hogy"
+      ],
+      "english": "The family takes out another loan only provided that the debt burden does not grow.",
       "teaches": [
-        "acc-poss"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -37,20 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "költségvetési hiány",
-          "budget deficit"
+          "adósságteher",
+          "debt burden"
         ],
         [
-          "államadósság-ráta",
-          "debt-to-GDP ratio"
+          "hitelkeret",
+          "credit limit"
         ],
         [
-          "elsődleges egyenleg",
-          "primary budget balance"
+          "impulzusvásárlás",
+          "impulse buying"
         ],
         [
-          "fiskális konszolidáció",
-          "fiscal consolidation"
+          "tartalékalap",
+          "reserve fund, emergency savings"
+        ],
+        [
+          "megfizethetetlen",
+          "unaffordable"
         ]
       ],
       "teaches": [
@@ -60,17 +67,14 @@
     {
       "id": "c1-13-03-practice-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "Amikor a gazdaság nem nő, az _____ költségvetési politika növeli a kiadásokat.",
-      "hint": "counter-cyclical",
-      "english": "When the economy is not growing, counter-cyclical fiscal policy increases spending.",
+      "sentence": "Már hónapok óta próbálok leszokni az _____ és félretenni a váratlan kiadásokra.",
+      "hint": "impulzusvásárlás + -ról/-ről",
+      "answer": "impulzusvásárlásról",
+      "english": "For months I have been trying to break the habit of impulse buying and save for unexpected expenses.",
       "teaches": [
-        "c1-macroeconomics-vocab"
-      ],
-      "answers": [
-        "anticiklikus",
-        "ellenciklikus"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -79,88 +83,108 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Amennyiben",
+        "Késés",
+        "esetén",
+        "számíts",
+        "szigorú",
+        "díjakra,",
+        "kivéve,",
+        "ha",
+        "betartod",
         "a",
-        "hiány",
-        "kicsi,",
-        "úgy",
-        "az",
-        "adósság",
-        "is",
-        "kisebb",
-        "lesz."
+        "hitelkeretedet."
       ],
       "solution": [
-        "Amennyiben",
+        "Késés",
+        "esetén",
+        "számíts",
+        "szigorú",
+        "díjakra,",
+        "kivéve,",
+        "ha",
+        "betartod",
         "a",
-        "hiány",
-        "kicsi,",
-        "úgy",
-        "az",
-        "adósság",
-        "is",
-        "kisebb",
-        "lesz."
+        "hitelkeretedet."
       ],
-      "english": "If the deficit is small, the debt will also be smaller.",
+      "english": "In case of delay, expect strict fees unless you stay within your credit limit.",
       "teaches": [
-        "ha-clause"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-13-03-dialogue-6",
+      "id": "c1-13-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Ha nem építesz tartalékalapot, egy váratlan javítás hamar megfizethetetlen kiadássá válik.",
+      "options": [
+        "If you cut back on impulse buying, you will pay off your entire loan ahead of schedule.",
+        "If you wait until prices fall further, unexpected repairs will be covered by the seller.",
+        "If you fail to build a reserve fund, an unexpected repair quickly becomes unaffordable."
+      ],
+      "correct": 2,
+      "teaches": [
+        "evaluative-stance"
+      ]
+    },
+    {
+      "id": "c1-13-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Újságíró",
-          "text": "Mi szűkíti a kormány mozgásterét?"
+          "speaker": "Anna",
+          "text": "Tényleg megvegyem most ezt a drága laptopot részletre?"
         },
         {
-          "speaker": "Pénzügyminiszter",
-          "text": "A nagy _____, mert sok pénzt kell fizetnünk a hitelek után."
+          "speaker": "Bence",
+          "text": "Csak akkor érdemes, _____."
         }
       ],
       "options": [
-        "kamatteher",
-        "konjunktúra"
+        "ha nem függ a kamattól a havi kereted",
+        "mert a hitelkeret csökkenti a terhet",
+        "feltéve, hogy azonnal lemondasz a tartalékalapról"
       ],
       "correct": 0,
       "teaches": [
-        "c1-macroeconomics-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-13-03-production-7",
+      "id": "c1-13-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence about the deficit with *amennyiben … úgy …*.",
-          "answer": "Amennyiben a költségvetési hiány kicsi, úgy az államadósság-ráta is kisebb lesz."
+          "prompt": "Write a formal budget rule using 'amennyiben …, úgy …' and 'tartalékalap' or 'adósságteher'.",
+          "answer": "Amennyiben a háztartás rendszeresen félretesz a tartalékalapba, úgy elkerülhető a súlyos adósságteher."
         }
       ],
       "teaches": [
-        "c1-macroeconomics-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-13-03-check-8",
+      "id": "c1-13-03-check-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "What does the *adósságfék* (debt brake) do?",
+      "question": "Which sentence replaces a stiff noun chain with clear, natural C1 Hungarian?",
       "options": [
-        "Az alaptörvény korlátozza, mekkora lehet az államadósság.",
-        "A jegybank megmondja, mekkora hitelt adhat a kormánynak.",
-        "A kormány minden évben csökkenti az adók mértékét."
+        "Az impulzusvásárlás csökkentésének megvalósítása céljából tervet készítünk.",
+        "Azért készítünk tervet, hogy leszokjunk az impulzusvásárlásról.",
+        "A tervkészítés elvégzése a csökkentés irányába történik."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-macroeconomics-vocab"
-      ]
+        "register-shifting-c1"
+      ],
+      "distractor_skills": {
+        "0": "official-register"
+      }
     }
   ]
 }

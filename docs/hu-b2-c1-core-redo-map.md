@@ -60,7 +60,7 @@
 | **U35** (`c1-35`) | `digital-ethics` | **`public-speaking-presentations`** — *Presentations, Speeches & Structured Monologues* | **DONE 2026-12-31** | Drills `essay-oratory-style`, `rhetorical-questions`, `rhetorical-argument`; 26 lemmas; 59 ex (89.5% C1gr, 8 C1 skills, 6 listening); `c1-35-eloadas.json`; frozen. |
 | **U36** (`c1-36`) | `democratic-tradition` | **`own-voice-c1-hu`** — *Synthesis: Your Own Voice in C1 Hungarian* | **DONE 2026-12-31** | Full **22 / 22** C1 grammar skill synthesis; 26 lemmas; 59 ex (89.5% C1gr, 6 listening); `c1-36-sajathang.json`; frozen. |
 
-### 3B. 27 Reframed HU C1 Core Units (`c1-02` + Batch 1 `c1-01, 03..08` DONE; 19 Remaining)
+### 3B. 27 Reframed HU C1 Core Units (`c1-02` + Batch 1 `c1-01, 03..08` + Batch 2 `c1-09..11, 13..16` DONE; 12 Remaining)
 Permanent `id` and `c1-<id>-vocab` retained; trim vocab from ~49 → 25–30 practical lemmas, strip PhD/linguistics metalanguage, add 1 listening item/lesson, and drill C1 grammar skills >= 30%:
 - **DONE (2026-12-24):** `U02 syntactic-compression` (*Concise Formal Writing & Participial Style*, teaches `non-finite-stylistics-c1` @ `c1-02-02-a-gr`, 26 lemmas, 6 listening items, frozen).
 - **DONE (2026-12-31, Batch 1):**
@@ -71,14 +71,15 @@ Permanent `id` and `c1-<id>-vocab` retained; trim vocab from ~49 → 25–30 pra
   - `U06 metaphor-idiom` → *Everyday Idioms, Proverbs & Figurative Speech* (26 lemmas, 59 ex, 6 listening, `82.5%` C1gr; preserves `metaphor` @ `c1-06-01-a-gr`; frozen).
   - `U07 legal-language` → *Formal Letters, Complaints & Official Appeals* (26 lemmas, 59 ex, 6 listening, `59.6%` C1gr; preserves `felteve-hogy-kiveve-ha` @ `c1-07-03-a-gr`, `*feltéve, hogy*`, `*kivéve, ha*`; frozen).
   - `U08 passive-avoidance` → *Dealing with Institutions & Public Administration* (26 lemmas, 59 ex, 6 listening, `66.7%` C1gr; preserves `official-register` @ `c1-08-03-a-gr`; **teaches `definite-indefinite-complex` @ `c1-08-04-a-gr`**, 19 exercises; frozen).
-- **Open (19):**
-  - `U09 bioethics` → *Modern Healthcare, Patient Rights & Bioethics*
-  - `U10 contracts-negotiation` → *Agreements, Conditions & Practical Contracts*
-  - `U11 human-rights-law` → *Civic Rights, Institutions & Active Citizenship*
-  - `U13 macroeconomics` → *Economy, Prices, Consumerism & Financial Decisions* (**teach `verb-case-governance-c1` @ `c1-13-01-a-gr`**)
-  - `U14 energy-transition` → *Climate, Energy & Environmental Responsibility* (**teach `productive-word-formation` @ `c1-14-05-a-gr`**)
-  - `U15 artificial-intelligence` → *AI, Automation & Practical Technology*
-  - `U16 public-sphere` → *Public Forums, Framing & Community Debate*
+- **DONE (2026-12-31, Batch 2):**
+  - `U09 bioethics` → *Modern Healthcare, Patient Rights & Bioethics* (26 lemmas, 59 ex, 6 listening, `86.0%` C1gr; frozen).
+  - `U10 contracts-negotiation` → *Agreements, Conditions & Practical Contracts* (26 lemmas, 59 ex, 6 listening, `84.2%` C1gr; preserves `*köteles*` on `c1-10-04-a-gr`; frozen).
+  - `U11 human-rights-law` → *Civic Rights, Institutions & Active Citizenship* (26 lemmas, 59 ex, 6 listening, `87.7%` C1gr; frozen).
+  - `U13 macroeconomics` → *Economy, Prices, Consumerism & Financial Decisions* (26 lemmas, 59 ex, 6 listening, `89.5%` C1gr; **teaches `verb-case-governance-c1` @ `c1-13-01-a-gr`**, 27 ex; fixed `c1-13-04` `*ami*` A2 Unit 12 ref; frozen).
+  - `U14 energy-transition` → *Climate, Energy & Environmental Responsibility* (26 lemmas, 59 ex, 6 listening, `89.5%` C1gr; preserves `*-va/-ve*` on `c1-14-01-a-gr`; **teaches `productive-word-formation` @ `c1-14-05-a-gr`**, 14 ex; frozen).
+  - `U15 artificial-intelligence` → *AI, Automation & Practical Technology* (26 lemmas, 59 ex, 6 listening, `89.5%` C1gr; preserves `*nem annyira … mint inkább*` on `c1-15-03-a-gr`; frozen).
+  - `U16 public-sphere` → *Public Forums, Framing & Community Debate* (26 lemmas, 59 ex, 6 listening, `89.5%` C1gr; preserves `*-va/-ve*` on `c1-16-05-a-gr`; frozen).
+- **Open (12):**
   - `U17 regional-geopolitics` → *Hungary in Europe, Migration & Regional Ties* (keep `*miként … akként*`)
   - `U18 digital-sovereignty` → *Digital Privacy, Online Security & Living Language* (**keep `*elengedhetetlen*` on `c1-18-02-a-gr`** for 3 frozen culture recaps)
   - `U19 social-stratification` → *Social Mobility, Data Trends & Demographics* (preserve `scalar-adverbs` @ `c1-19-05-a-gr`, + `*számottevően*`, `*drasztikusan*`)

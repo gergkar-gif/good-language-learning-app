@@ -6,36 +6,35 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Which phrase states an exception?",
+      "question": "Which sentence shows an accurate *nem annyira …, mint inkább …* contrast?",
       "options": [
-        "kivéve, ha",
-        "minél … annál",
-        "egyrészt … másrészt"
+        "Nem annyira a sebesség, mint inkább a megmagyarázhatóság hiányzik.",
+        "Nem annyira a sebesség, kivéve a megmagyarázhatóság hiányzik.",
+        "Nem annyira a sebesség, mert inkább a megmagyarázhatóság hiányzik."
       ],
       "correct": 0,
       "teaches": [
-        "felteve-hogy-kiveve-ha"
-      ],
-      "distractor_skills": {
-        "1": "correlative-minel-annal",
-        "2": "egyreszt-masreszt"
-      }
+        "rhetorical-argument"
+      ]
     },
     {
       "id": "c1-15-consolidation-2",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Which participle means 'disregarding'?",
+      "question": "Which word formed with *-hatatlan/-hetetlen* means 'untraceable'?",
       "options": [
-        "Eltekintve",
-        "Figyelembe véve",
-        "Összevetve ezt"
+        "visszakövethetőség",
+        "visszakövethetetlen",
+        "visszakövetésed"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participle-actions"
-      ]
+        "productive-word-formation"
+      ],
+      "distractor_skills": {
+        "2": "past-participle-adjective"
+      }
     },
     {
       "id": "c1-15-consolidation-3",
@@ -44,24 +43,24 @@
       "stage": "recognize",
       "pairs": [
         [
-          "gradiens-csökkentés",
-          "gradient descent"
+          "adathalmaz",
+          "dataset"
         ],
         [
-          "látens tér",
-          "latent space"
+          "promptérzékeny",
+          "sensitive to prompts"
         ],
         [
-          "heurisztika",
-          "heuristic"
+          "emberi felülvizsgálat",
+          "human review"
         ],
         [
-          "feketedoboz-jelenség",
-          "black-box problem"
+          "adattorzítás",
+          "data bias"
         ],
         [
-          "nevezetesen",
-          "namely"
+          "hibatűrés",
+          "fault tolerance"
         ]
       ],
       "teaches": [
@@ -71,60 +70,51 @@
     {
       "id": "c1-15-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A modell nem tud új adatokon dolgozni, mert súlyos _____ lépett fel.",
-      "hint": "overfitting",
-      "answer": "túlilleszkedés",
-      "english": "The model cannot work on new data, because severe overfitting occurred.",
+      "sentence": "A csapat _____, hogy minden kritikus döntés előtt történjen emberi felülvizsgálat.",
+      "hint": "insists on (verb + dummy az, 3sg)",
+      "answer": "ragaszkodik ahhoz",
+      "english": "The team insists that human review take place before every critical decision.",
       "teaches": [
-        "c1-artificial-intelligence-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
       "id": "c1-15-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A nagy nyelvi modell tanítása után jön a _____: a modellt egy feladatra tanítjuk tovább.",
-      "hint": "fine-tuning",
-      "answer": "finomhangolás",
-      "english": "After the training of the large language model comes fine-tuning: we train the model further for one task.",
+      "sentence": "A _____ eredményt egy rövid ellenőrző lista segítségével könnyen kijavíthatjuk.",
+      "hint": "false positive (two words)",
+      "answer": "fals pozitív",
+      "english": "We can easily correct a false positive result with the help of a short checklist.",
       "teaches": [
-        "c1-artificial-intelligence-vocab"
+        "official-register"
       ]
     },
     {
       "id": "c1-15-consolidation-6",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A tanulás jó volt, _____ annyi volt a gond, hogy sok adat kellett hozzá.",
-      "hint": "only",
-      "english": "The training was good; the only problem was that it needed a lot of data.",
+      "sentence": "A munkafolyamat gyorsítása _____ célszerű, ha közben romlik az adatminőség.",
+      "hint": "not at all / by no means (litotes adverb)",
+      "answer": "korántsem",
+      "english": "Speeding up the workflow is by no means practical if data quality worsens meanwhile.",
       "teaches": [
-        "c1-artificial-intelligence-vocab"
-      ],
-      "answers": [
-        "mindössze",
-        "csupán",
-        "pusztán"
+        "litotes-understatement"
       ]
     },
     {
       "id": "c1-15-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "_____ az ismeretlen adatokat, a modell sokszor téved.",
-      "hint": "to take into account, adverbial participle",
-      "english": "Taking the unknown data into account, the model is often wrong.",
+      "sentence": "A rendszer vélhetően gyorsabb, mégis elengedhetetlen a rendszeres háttérellenőrzés.",
+      "english": "The system is probably faster, yet regular background verification is indispensable.",
       "teaches": [
-        "participle-actions"
-      ],
-      "answers": [
-        "Figyelembe véve",
-        "Számításba véve"
+        "epistemic-hedging"
       ]
     },
     {
@@ -132,77 +122,120 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "Minél nagyobb a tanító adathalmaz, _____ pontosabb a modell.",
-      "hint": "the more … the (correlative)",
-      "answer": "annál",
-      "english": "The larger the training dataset, the more accurate the model.",
+      "sentence": "A modern eszköz két előnyt kínál, _____ a gyorsaságot és a jó mintázatfelismerést.",
+      "hint": "namely (connector)",
+      "answers": [
+        "mégpedig",
+        "nevezetesen"
+      ],
+      "english": "The modern tool offers two advantages, namely speed and good pattern recognition.",
       "teaches": [
-        "correlative-minel-annal"
+        "essay-oratory-style"
       ]
     },
     {
       "id": "c1-15-consolidation-9",
       "type": "multiple-choice",
-      "category": "reading",
+      "category": "grammar",
       "stage": "context",
-      "question": "A szöveg szerint mit gondolt Neumann az agyról?",
+      "question": "Which option keeps the register balanced and free of hype?",
       "options": [
-        "Szerinte az agy lassú, de sok dolgot csinál egyszerre.",
-        "Szerinte az agy gyors a számolásban, a gép pedig lassú.",
-        "Szerinte az agy digitális jeleket használ, analógot nem."
+        "Ez az automata minden emberi tudást simán kivált egy nap alatt.",
+        "Ez az új app őrületesen zseniális, szinte varázslatos.",
+        "A program hasznos a sablonfeladatoknál, de emberi ellenőrzést igényel."
       ],
-      "correct": 0
+      "correct": 2,
+      "teaches": [
+        "register-shifting-c1"
+      ]
     },
     {
       "id": "c1-15-consolidation-10",
-      "type": "sentence-builder",
-      "category": "grammar",
-      "stage": "produce",
-      "tiles": [
-        "A",
-        "modell",
-        "vélhetően",
-        "túlilleszkedett."
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Tervező",
+          "text": "Tényleg korszerűsíteni kell az egész ügyintézést egyszerre?"
+        },
+        {
+          "speaker": "Menedzser",
+          "text": "Elég apránként, _____, hogy minden lépés visszakövethető maradjon."
+        }
       ],
-      "solution": [
-        "A",
-        "modell",
-        "vélhetően",
-        "túlilleszkedett."
+      "options": [
+        "feltéve",
+        "kivéve",
+        "noha"
       ],
-      "english": "The model has presumably overfitted.",
+      "correct": 0,
       "teaches": [
-        "epistemic-hedging"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
       "id": "c1-15-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write a sentence about a black-box model with *kivéve, ha*.",
-          "answer": "A modellben nem bízunk, kivéve, ha meg tudjuk magyarázni a döntéseit."
-        }
+      "type": "sentence-builder",
+      "category": "grammar",
+      "stage": "produce",
+      "tiles": [
+        "Életszerű",
+        "cél",
+        "egyszerűsíteni",
+        "a",
+        "munkát,",
+        "és",
+        "kiszűrni",
+        "a",
+        "téves",
+        "riasztásokat."
       ],
+      "solution": [
+        "Életszerű",
+        "cél",
+        "egyszerűsíteni",
+        "a",
+        "munkát,",
+        "és",
+        "kiszűrni",
+        "a",
+        "téves",
+        "riasztásokat."
+      ],
+      "english": "It is a realistic goal to simplify work and filter out false alarms.",
       "teaches": [
-        "c1-artificial-intelligence-vocab"
+        "productive-word-formation"
       ]
     },
     {
       "id": "c1-15-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write one sentence about what the text says on the brain and the computer.",
-          "answer": "A szöveg szerint az agy lassabb, mint a gép, de sok dolgot csinál egyszerre."
+          "prompt": "Write a two-line practical guideline combining 'kivéve, ha' and 'emberi felülvizsgálat'.",
+          "answer": "A sablonfeladatoknál érdemes bevezetni a munkafolyamat-automatizálást, kivéve, ha az adathalmaz hiányos. Fontos döntéseknél mindig maradjon lehetőség emberi felülvizsgálatra."
         }
       ],
       "teaches": [
-        "c1-artificial-intelligence-vocab"
+        "felteve-hogy-kiveve-ha"
+      ]
+    },
+    {
+      "id": "c1-15-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Contrast the brain and a computer using 'nem annyira …, mint inkább …' and 'hibatűrés'.",
+          "answer": "Az agy nem annyira a soros számítás gyorsaságában erős, mint inkább a párhuzamos feldolgozásban és a hibatűrésben."
+        }
+      ],
+      "teaches": [
+        "essay-oratory-style"
       ]
     }
   ]

@@ -4,17 +4,17 @@
     {
       "id": "c1-14-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What is *zöldrefestés* (greenwashing)?",
+      "question": "Which sentence uses the correct plural obligation form and avoids greenwashing?",
       "options": [
-        "A cég zöldnek mondja magát, de valójában nem tesz semmit a természetért.",
-        "A cég az épületeit zöldre festi, hogy szebbek legyenek az utcán.",
-        "A cég pénzt ad az állami erdőknek a törvény szerint, évente."
+        "A nagyvállalatok köteles jelentést tenni a színes plakátokról.",
+        "A nagyvállalatok kötelesek szép szlogennel meggyőzni a vevőket.",
+        "A nagyvállalatok kötelesek hiteles adatokkal igazolni a lépéseket."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-energy-transition-vocab"
+        "official-register"
       ]
     },
     {
@@ -22,12 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A zöld projekt nem tehet jelentős kárt: ez a jelentős károkozás _____ elve.",
-      "hint": "elkerülés, avoidance; the possessor of *elve*",
-      "answer": "elkerülésének",
-      "english": "A green project must not do significant harm: this is the principle of avoiding significant harm.",
+      "sentence": "A valódi fejlesztés nem okozhat _____ más környezeti területeken.",
+      "hint": "significant harm (two words, accusative)",
+      "answer": "jelentős kárt",
+      "english": "A genuine upgrade must not cause significant harm in other environmental areas.",
       "teaches": [
-        "dative-possessor"
+        "official-register"
       ]
     },
     {
@@ -37,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "taxonómia-rendelet",
-          "EU Taxonomy Regulation"
-        ],
-        [
-          "zöldrefestés",
+          "zöldre mosás",
           "greenwashing"
         ],
         [
-          "zöldkötvény",
-          "green bond"
+          "energiatakarékos",
+          "energy-saving"
         ],
         [
-          "karbonlábnyom",
-          "carbon footprint"
+          "kibocsátás-csökkentés",
+          "emissions reduction"
+        ],
+        [
+          "jelentős kár",
+          "significant harm"
+        ],
+        [
+          "tanúsítvány",
+          "certificate, verification"
         ]
       ],
       "teaches": [
@@ -60,14 +64,14 @@
     {
       "id": "c1-14-03-practice-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "A _____ megmutatja, mennyi szén-dioxid kerül a levegőbe egy termék miatt.",
-      "hint": "carbon footprint",
-      "answer": "karbonlábnyom",
-      "english": "The carbon footprint shows how much carbon dioxide is produced because of a product.",
+      "sentence": "A fogyasztók már elhatárolódnak az olyan reklámoktól, amelyek _____ próbálják eladni a terméket.",
+      "hint": "zöldre mosás + -val/-vel",
+      "answer": "zöldre mosással",
+      "english": "Consumers now distance themselves from ads that try to sell products through greenwashing.",
       "teaches": [
-        "c1-energy-transition-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -76,84 +80,104 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Egyes",
-        "nagyvállalatok",
-        "kötelesek",
-        "fenntarthatósági",
-        "jelentést",
-        "készíteni."
+        "A",
+        "valódi",
+        "energiatakarékos",
+        "megoldás",
+        "hiteles",
+        "tanúsítványt",
+        "igényel,",
+        "nem",
+        "üres",
+        "szlogent."
       ],
       "solution": [
-        "Egyes",
-        "nagyvállalatok",
-        "kötelesek",
-        "fenntarthatósági",
-        "jelentést",
-        "készíteni."
+        "A",
+        "valódi",
+        "energiatakarékos",
+        "megoldás",
+        "hiteles",
+        "tanúsítványt",
+        "igényel,",
+        "nem",
+        "üres",
+        "szlogent."
       ],
-      "english": "Some large companies are obliged to prepare a sustainability report.",
+      "english": "A genuine energy-saving solution requires credible certification, not an empty slogan.",
       "teaches": [
-        "formal-obligation"
+        "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-14-03-dialogue-6",
+      "id": "c1-14-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Egyetlen zöld címke még korántsem jelent valódi kibocsátás-csökkentést, ha hiányzik a független ellenőrzés.",
+      "options": [
+        "A single green label by no means implies real emissions reduction if independent checking is missing.",
+        "Every green label automatically proves that a firm has eliminated all energy use.",
+        "Independent inspectors no longer require proof of emissions reduction from small shops."
+      ],
+      "correct": 0,
+      "teaches": [
+        "litotes-understatement"
+      ]
+    },
+    {
+      "id": "c1-14-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Befektető",
-          "text": "Honnan tudom, hogy a projekt tényleg zöld?"
+          "speaker": "Dóra",
+          "text": "Elhihetjük ennek a cégnek, hogy teljesen zöld lett a szállítása?"
         },
         {
-          "speaker": "Bankár",
-          "text": "Meg kell nézni, hogy megfelel-e az uniós _____."
+          "speaker": "Máté",
+          "text": "Addig legyünk óvatosak, _____."
         }
       ],
       "options": [
-        "taxonómiának",
-        "taxonómiához",
-        "taxonómiával"
+        "mert a tanúsítvány csak felesleges papír",
+        "amíg nem mutatnak be független tanúsítványt",
+        "hiszen a zöldre mosás általában őszinte"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "verb-government-nak-nek"
-      ],
-      "distractor_skills": {
-        "1": "hoz-suffix",
-        "2": "val-vel"
-      }
+        "epistemic-hedging"
+      ]
     },
     {
-      "id": "c1-14-03-production-7",
+      "id": "c1-14-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence about greenwashing.",
-          "answer": "A zöldrefestés megtéveszti a befektetőket, mert a cég zöldnek mondja magát."
+          "prompt": "Write one critical sentence distinguishing real 'kibocsátás-csökkentés' from 'zöldre mosás'.",
+          "answer": "A puszta zöldre mosás nem helyettesíti a mérhető kibocsátás-csökkentést, amelyet független tanúsítvánnyal kell alátámasztani."
         }
       ],
       "teaches": [
-        "c1-energy-transition-vocab"
+        "evaluative-stance"
       ]
     },
     {
-      "id": "c1-14-03-check-8",
+      "id": "c1-14-03-check-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "What does ESG stand for in judging a company?",
+      "question": "Which sentence asks a persuasive rhetorical question about green claims?",
       "options": [
-        "A környezet, a társadalmi felelősség és a cég vezetése együtt.",
-        "A cég éves adója, a cég hitele és a cég tőzsdei ára.",
-        "A cég dolgozóinak száma, fizetése és szabadsága."
+        "Melyik nagyvárosban épült meg tavasszal az új szélerőmű?",
+        "Hány oldalas lett az idei vállalati környezetvédelmi jelentés?",
+        "Vajon valóban segít a bolygónak egy ellenőrizetlen zöld szlogen?"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-energy-transition-vocab"
+        "rhetorical-questions"
       ]
     }
   ]

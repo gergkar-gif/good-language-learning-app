@@ -4,17 +4,17 @@
     {
       "id": "c1-16-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What is *deliberatív demokrácia* (deliberative democracy)?",
+      "question": "Which sentence uses *mindazonáltal* to concede disagreement while keeping debate constructive?",
       "options": [
-        "A döntést a polgárok nyílt vitája készíti elő, jó érvekkel.",
-        "A döntést a polgárok népszavazáson hozzák meg vita nélkül.",
-        "A szakértők döntenek zárt ajtók mögött, a polgárok nélkül."
+        "A közösségi fórumon éles vita alakult ki; mindazonáltal elindult a konszenzuskeresés.",
+        "A közösségi fórumon éles vita alakult ki, mindazonáltal azért, mert egyetértettek.",
+        "A közösségi fórumon kevesen szóltak hozzá; mindazonáltal a többség csendben maradt."
       ],
       "correct": 0,
       "teaches": [
-        "c1-public-sphere-vocab"
+        "rhetorical-argument"
       ]
     },
     {
@@ -22,16 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A vita heves volt, _____ a felek meghallgatták egymást.",
-      "hint": "nevertheless",
-      "english": "The debate was heated, nevertheless the parties listened to each other.",
+      "sentence": "Az _____ eljárás dacára a helyiek tényalapú javaslatokkal érkeztek a fórumra.",
+      "hint": "opaque, untransparent (adjective)",
+      "answer": "átláthatatlan",
+      "english": "Despite the opaque procedure, locals arrived at the forum with fact-based proposals.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "mindazonáltal",
-        "ennek ellenére",
-        "mégis"
+        "productive-word-formation"
       ]
     },
     {
@@ -42,19 +38,23 @@
       "pairs": [
         [
           "konszenzuskeresés",
-          "consensus seeking"
+          "consensus building"
         ],
         [
-          "racionális diskurzus",
-          "rational discourse"
+          "átláthatatlan",
+          "opaque, untransparent"
         ],
         [
-          "érvelési hiba",
-          "fallacy"
+          "tényalapú",
+          "evidence-based, fact-based"
         ],
         [
-          "elszámoltathatóság",
-          "accountability"
+          "álláspont-közelítés",
+          "bridging of positions"
+        ],
+        [
+          "közösségi fórum",
+          "community forum"
         ]
       ],
       "teaches": [
@@ -66,15 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Annak _____, hogy a részvétel alacsony volt, a konzultáció hasznos volt.",
-      "hint": "despite",
-      "english": "Although participation was low, the consultation was useful.",
+      "sentence": "A moderátor arra törekszik, hogy ezen a _____ legyen valódi álláspont-közelítés.",
+      "hint": "közösségi fórum + -on/-en/-ön",
+      "answer": "közösségi fórumon",
+      "english": "The moderator strives for real bridging of positions at every community forum.",
       "teaches": [
-        "concessive-annak-ellenere"
-      ],
-      "answers": [
-        "ellenére",
-        "dacára"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -84,84 +81,101 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "vita",
-        "heves",
-        "volt,",
-        "mindazonáltal",
+        "tényalapú",
+        "párbeszéd",
+        "elősegíti",
         "a",
-        "felek",
-        "meghallgatták",
-        "egymást."
+        "konszenzuskeresést",
+        "a",
+        "viták",
+        "dacára."
       ],
       "solution": [
         "A",
-        "vita",
-        "heves",
-        "volt,",
-        "mindazonáltal",
+        "tényalapú",
+        "párbeszéd",
+        "elősegíti",
         "a",
-        "felek",
-        "meghallgatták",
-        "egymást."
+        "konszenzuskeresést",
+        "a",
+        "viták",
+        "dacára."
       ],
-      "english": "The debate was heated, nevertheless the parties listened to each other.",
+      "english": "Evidence-based dialogue promotes consensus building despite disagreements.",
       "teaches": [
-        "contrastive-discourse-markers"
+        "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-16-01-dialogue-6",
+      "id": "c1-16-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Noha a lakók eltérő álláspontot képviselnek, a közösségi fórum valódi álláspont-közelítést hozhat.",
+      "options": [
+        "Because all residents agree already, the community forum was cancelled this week.",
+        "Even though residents hold different views, the community forum can bring genuine bridging of positions.",
+        "Sharp disagreement makes consensus building permanently impossible in local politics."
+      ],
+      "correct": 1,
+      "teaches": [
+        "rhetorical-argument"
+      ]
+    },
+    {
+      "id": "c1-16-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Politológus",
-          "text": "Mitől jó egy közéleti vita?"
+          "speaker": "Zsófia",
+          "text": "Szerinted van értelme még egy vitát rendezni a park felújításáról?"
         },
         {
-          "speaker": "Szociológus",
-          "text": "A jó vita alapja a jó érvek és a kölcsönös _____."
+          "speaker": "András",
+          "text": "A feszültségek _____ szerintem érdemes, ha tényalapú marad."
         }
       ],
       "options": [
-        "tisztelet",
-        "félelem"
+        "révén",
+        "miatt",
+        "dacára"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-public-sphere-vocab"
+        "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-16-01-production-7",
+      "id": "c1-16-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence about a public debate with *mindazonáltal*.",
-          "answer": "A vita heves volt, mindazonáltal a felek közös megoldást találtak."
+          "prompt": "Write one balanced sentence about a community forum using 'mindazonáltal' and 'konszenzuskeresés'.",
+          "answer": "Az első közösségi fórumon sok indulat gyűlt össze; mindazonáltal elindult a tényalapú konszenzuskeresés."
         }
       ],
       "teaches": [
-        "c1-public-sphere-vocab"
+        "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-16-01-check-8",
+      "id": "c1-16-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which word means 'nevertheless'?",
+      "question": "Which sentence expresses a constructive civic wish using the optative-subjunctive?",
       "options": [
-        "mindazonáltal",
-        "következésképpen",
-        "ennélfogva"
+        "A nyilvános vitákat a késő esti órákban zárták le.",
+        "Az eddigi nyilvános viták rendre tényalapúak voltak.",
+        "Legyen minden nyilvános vita tényalapú és átlátható."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "contrastive-discourse-markers"
+        "optative-subjunctive"
       ]
     }
   ]

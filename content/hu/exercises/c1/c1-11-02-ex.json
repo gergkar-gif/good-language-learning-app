@@ -4,33 +4,33 @@
     {
       "id": "c1-11-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mi a nemzetiségek jogállása az Alaptörvény szerint?",
+      "question": "Which sentence uses *feltéve, hogy* accurately for language rights?",
       "options": [
-        "A magyar politikai közösség részei: államalkotó tényezők.",
-        "Kulturális egyesületek, amelyeket egyes emberek alapítottak.",
-        "Külföldi állampolgárok, akik menedéket kértek Magyarországon."
+        "Az anyanyelvhasználat joga érvényesül, kivéve, ha az intézmény támogatja a fordítást.",
+        "Az anyanyelvhasználat joga érvényesül, feltéve, hogy az intézmény biztosítja a feltételeket.",
+        "Az anyanyelvhasználat joga érvényesül, noha sehol sem lehet hivatalosan kérni."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-human-rights-law-vocab"
-      ]
+        "felteve-hogy-kiveve-ha"
+      ],
+      "distractor_skills": {
+        "2": "concessive-annak-ellenere"
+      }
     },
     {
       "id": "c1-11-02-controlled-2",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "sentence": "A törvény garantálja a nemzetiségi közösségek számára a kulturális _____ és az anyanyelvi oktatás jogát.",
-      "hint": "autonomy",
-      "english": "The statute guarantees cultural autonomy and the right to mother-tongue education for nationality communities.",
+      "sentence": "A helyi közösségek _____ csak akkor erősödik, ha biztosított a tájékoztatási jog.",
+      "hint": "advocacy, protection of interests",
+      "answer": "érdekvédelme",
+      "english": "Local communities' advocacy grows stronger only if the right to information is ensured.",
       "teaches": [
-        "c1-human-rights-law-vocab"
-      ],
-      "answers": [
-        "autonómia",
-        "önállóság"
+        "official-register"
       ]
     },
     {
@@ -40,20 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "államalkotó tényező",
-          "constituent state factor"
-        ],
-        [
-          "kulturális autonómia",
-          "cultural autonomy"
-        ],
-        [
           "anyanyelvhasználat joga",
-          "right to native language"
+          "right to use one's mother tongue"
         ],
         [
-          "asszimiláció",
-          "assimilation"
+          "identitás megőrzése",
+          "preservation of identity"
+        ],
+        [
+          "kisebbségi védelem",
+          "minority protection"
+        ],
+        [
+          "érdekvédelem",
+          "advocacy, protection of interests"
+        ],
+        [
+          "tájékoztatási jog",
+          "right to information"
         ]
       ],
       "teaches": [
@@ -65,12 +69,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A nemzetiségek védelme magában foglalja az erőszakos asszimilációval szembeni fellépést és a saját önazonosság _____ jogát.",
-      "hint": "preservation",
-      "answer": "megőrzésének",
-      "english": "The protection of nationalities includes acting against forced assimilation and the right of preservation of their own identity.",
+      "sentence": "A kisebbségi védelem erősödik, _____, hogy az érintettek beleszólhatnak a döntésekbe.",
+      "hint": "provided, condition stem",
+      "answer": "feltéve",
+      "english": "Minority protection grows stronger provided that those affected can have a say in decisions.",
       "teaches": [
-        "nominalization"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -79,86 +83,97 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "nemzetiségi",
-        "önkormányzatok",
-        "saját",
-        "iskolákat",
-        "és",
-        "intézményeket",
-        "tarthatnak",
-        "fenn."
+        "Az",
+        "identitás",
+        "megőrzése",
+        "nem",
+        "zárja",
+        "ki",
+        "a",
+        "nyitott",
+        "párbeszédet."
       ],
       "solution": [
-        "A",
-        "nemzetiségi",
-        "önkormányzatok",
-        "saját",
-        "iskolákat",
-        "és",
-        "intézményeket",
-        "tarthatnak",
-        "fenn."
+        "Az",
+        "identitás",
+        "megőrzése",
+        "nem",
+        "zárja",
+        "ki",
+        "a",
+        "nyitott",
+        "párbeszédet."
       ],
-      "english": "Nationality self-governments may maintain their own schools and institutions.",
+      "english": "Preservation of identity does not rule out open dialogue.",
       "teaches": [
-        "potential-hat-het"
+        "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-11-02-dialogue-6",
+      "id": "c1-11-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A tájékoztatási jog és a kisebbségi védelem egyaránt erősíti a helyi bizalmat.",
+      "english": "The right to information and minority protection both strengthen local trust.",
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-11-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Képviselő",
-          "text": "Használhatja-e a nemzetiségi polgár az anyanyelvét a hivatalban?"
+          "speaker": "Lakó",
+          "text": "Elég egyszer évente egy rövid közleményt kirakni a hirdetőtáblára?"
         },
         {
-          "speaker": "Jegyző",
-          "text": "Igen, a törvény biztosítja az anyanyelv _____ jogát."
+          "speaker": "Képviselő",
+          "text": "_____, ha valódi érdekvédelemre törekszünk."
         }
       ],
       "options": [
-        "használatának",
-        "használata",
-        "használni"
+        "Ennél több tájékoztatásra nincs szükség",
+        "Ez minden további kérdést lezár végleg",
+        "Ez önmagában nem igazán kielégítő"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "nominalization"
+        "litotes-understatement"
       ]
     },
     {
-      "id": "c1-11-02-production-7",
+      "id": "c1-11-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a formal statement affirming the rights of linguistic minorities in Hungary.",
-          "answer": "A magyar jogrend elismeri a honos nemzetiségeket mint államalkotó tényezőket, garantálva anyanyelvük szabad használatát és kulturális önrendelkezésüket."
+          "prompt": "Write one sentence linking the right to use one's mother tongue with preservation of identity.",
+          "answer": "Az anyanyelvhasználat joga elengedhetetlen a helyi közösségek identitásának megőrzéséhez."
         }
       ],
       "teaches": [
-        "nominalization"
+        "official-register"
       ]
     },
     {
-      "id": "c1-11-02-check-8",
+      "id": "c1-11-02-check-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "Melyik állítás igaz a nemzetiségek jogairól?",
+      "question": "Which sentence uses understatement diplomatically in a community consultation?",
       "options": [
-        "A nemzetiségi jogokat az egyén és a közösség is használhatja.",
-        "A nemzetiségi jogokat egyéni keresettel lehet érvényesíteni, közösségként nem.",
-        "A nemzetiségi jogokról a külügyminisztérium dönt."
+        "A jelenlegi tájékoztatás nem teljes körű az anyanyelvhasználat jogáról.",
+        "A jelenlegi tájékoztatás rendkívül hiányos és nehezen értelmezhető.",
+        "A jelenlegi tájékoztatás minden lakó számára tökéletes eredményt hozott."
       ],
       "correct": 0,
       "teaches": [
-        "c1-human-rights-law-vocab"
+        "litotes-understatement"
       ]
     }
   ]

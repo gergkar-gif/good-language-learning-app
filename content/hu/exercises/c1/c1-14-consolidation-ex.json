@@ -4,34 +4,37 @@
     {
       "id": "c1-14-consolidation-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recognize",
-      "question": "What does the DNSH principle say?",
+      "question": "Which adjective uses *-szerű* to mean 'realistic, close to everyday life'?",
       "options": [
-        "A zöld projekt nem tehet nagy kárt más környezeti céloknak.",
-        "A zöld projektet az állam segíti, a bank nem segíti.",
-        "A cég kárát a biztosító fizeti meg a törvény szerint."
+        "élettelen",
+        "életszerű",
+        "életmentő"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-energy-transition-vocab"
+        "productive-word-formation"
       ]
     },
     {
       "id": "c1-14-consolidation-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recognize",
-      "question": "Why does solar power need storage?",
+      "question": "Which option expresses 'untapped, unused' using the privative suffix *-atlan/-etlen*?",
       "options": [
-        "Mert napos délben sok áram van, este pedig kevés.",
-        "Mert a napelem éjjel is annyit termel, mint nappal.",
-        "Mert a hálózat vezetékei a hidegben megnőnek."
+        "kihasználhatatlan",
+        "kihasználás",
+        "kihasználatlan"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-energy-transition-vocab"
-      ]
+        "productive-word-formation"
+      ],
+      "distractor_skills": {
+        "0": "verbal-adjectives-hatatlan-hetetlen"
+      }
     },
     {
       "id": "c1-14-consolidation-3",
@@ -40,24 +43,24 @@
       "stage": "recognize",
       "pairs": [
         [
-          "biodiverzitás",
-          "biodiversity"
+          "vízmegtartás",
+          "water retention"
         ],
         [
-          "karbontalanítás",
-          "decarbonization"
+          "hálózatkiegyenlítés",
+          "grid balancing"
         ],
         [
-          "zöldrefestés",
+          "zöldre mosás",
           "greenwashing"
         ],
         [
-          "alapterhelés",
-          "baseload"
+          "biztonsági tartalék",
+          "safety margin"
         ],
         [
-          "körforgásos gazdaság",
-          "circular economy"
+          "újrahasznosít",
+          "to recycle"
         ]
       ],
       "teaches": [
@@ -67,16 +70,14 @@
     {
       "id": "c1-14-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Ha egy területen kevesebb állat és növény él, csökken a _____.",
-      "hint": "biodiversity",
-      "english": "If fewer animals and plants live in an area, biodiversity falls.",
+      "sentence": "A városi fűtés _____ jelentősen csökkenti a helyi légszennyezést.",
+      "hint": "villamosít + -ás (noun)",
+      "answer": "villamosítása",
+      "english": "Electrifying urban heating significantly reduces local air pollution.",
       "teaches": [
-        "c1-energy-transition-vocab"
-      ],
-      "answers": [
-        "biodiverzitás"
+        "productive-word-formation"
       ]
     },
     {
@@ -84,128 +85,152 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "Az OAH megvizsgálja az atomerőmű _____.",
-      "hint": "üzemidő-hosszabbítás, object",
-      "answer": "üzemidő-hosszabbítását",
-      "english": "The OAH examines the lifetime extension of the nuclear power plant.",
+      "sentence": "Egyes őshonos fajok elvesztése sajnos _____ veszteség.",
+      "hint": "pótol + -hatatlan",
+      "answer": "pótolhatatlan",
+      "english": "The loss of certain native species is sadly an irreplaceable loss.",
       "teaches": [
-        "acc-poss"
+        "productive-word-formation"
       ]
     },
     {
       "id": "c1-14-consolidation-6",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Az _____ megmutatja, hogy milyen forrásokból jön az áram.",
-      "hint": "energy mix",
-      "answer": "energiamix",
-      "english": "The energy mix shows what sources the power comes from.",
+      "sentence": "A _____ gazdaság alapja, hogy a hulladék új alapanyaggá válik.",
+      "hint": "körforgás + -os",
+      "answer": "körforgásos",
+      "english": "The basis of a circular economy is that waste becomes new raw material.",
       "teaches": [
-        "c1-energy-transition-vocab"
+        "productive-word-formation"
       ]
     },
     {
       "id": "c1-14-consolidation-7",
-      "type": "fill-blank",
-      "category": "vocabulary",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "A cég zöldnek mondja magát, de nem az: ez a _____.",
-      "hint": "greenwashing",
-      "english": "The company calls itself green, but it is not: this is greenwashing.",
+      "sentence": "A mérnökök egyszerűsítik a hálózatot, megőrizve a biztonsági tartalékot.",
+      "english": "Engineers simplify the grid while preserving the safety margin.",
       "teaches": [
-        "c1-energy-transition-vocab"
-      ],
-      "answers": [
-        "zöldrefestés",
-        "zöldre festés"
+        "non-finite-stylistics-c1"
       ]
     },
     {
       "id": "c1-14-consolidation-8",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "context",
-      "sentence": "A szöveg szerint a természettel szemben fontos az _____.",
-      "hint": "humility",
-      "answer": "alázat",
-      "english": "According to the text, humility towards nature is important.",
+      "sentence": "A közös fellépés hozzájárul _____, hogy mérséklődjön az aszálykár.",
+      "hint": "az + -hoz/-hez/-höz before hogy",
+      "answer": "ahhoz",
+      "english": "Joint action contributes to moderating drought damage.",
       "teaches": [
-        "c1-energy-transition-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
       "id": "c1-14-consolidation-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "context",
-      "question": "Why is nuclear power mentioned in debates about the climate?",
+      "question": "Which sentence shows natural C1 evaluation of an energy-saving proposal?",
       "options": [
-        "Nem bocsát ki szén-dioxidot, miközben folyamatosan termel áramot.",
-        "Gyorsan változtatja a termelését a nap ritmusa szerint.",
-        "Az atomerőmű a levegőből veszi ki a szén-dioxidot."
+        "A javaslat elég életszerű, és hosszú távon csökkenti a pazarlást.",
+        "A javaslat megvalósítása irányában lépések történnek.",
+        "Hát, tök jó lenne, ha végre nem pazarolnánk ennyit."
       ],
       "correct": 0,
       "teaches": [
-        "c1-energy-transition-vocab"
+        "register-shifting-c1"
       ]
     },
     {
       "id": "c1-14-consolidation-10",
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Nóra",
+          "text": "Nem túl költséges most az összes régi lámpát lecserélni?"
+        },
+        {
+          "speaker": "Tomi",
+          "text": "Elsőre igen, de hosszú távon _____."
+        }
+      ],
+      "options": [
+        "fenntarthatatlan marad a rendszer",
+        "korszerűsíteni és takarékoskodni életszerű",
+        "pótolhatatlan kárt okoz a spórolás"
+      ],
+      "correct": 1,
+      "teaches": [
+        "productive-word-formation"
+      ]
+    },
+    {
+      "id": "c1-14-consolidation-11",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "produce",
       "tiles": [
         "A",
-        "környezeti",
-        "fenntarthatóság",
-        "fontos",
+        "vízmegtartás",
+        "javítja",
         "a",
-        "jövő",
-        "gazdaságának."
+        "talajt,",
+        "csökkentve",
+        "a",
+        "jövőbeli",
+        "aszálykárt."
       ],
       "solution": [
         "A",
-        "környezeti",
-        "fenntarthatóság",
-        "fontos",
+        "vízmegtartás",
+        "javítja",
         "a",
-        "jövő",
-        "gazdaságának."
+        "talajt,",
+        "csökkentve",
+        "a",
+        "jövőbeli",
+        "aszálykárt."
       ],
-      "english": "Environmental sustainability is important for the economy of the future.",
+      "english": "Water retention improves the soil, reducing future drought damage.",
       "teaches": [
-        "basic-hungarian-word-order"
-      ]
-    },
-    {
-      "id": "c1-14-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write a sentence about a nuclear plant and solar power.",
-          "answer": "Az atomerőmű folyamatosan termel áramot, a napenergiához viszont tárolók kellenek."
-        }
-      ],
-      "teaches": [
-        "c1-energy-transition-vocab"
+        "non-finite-stylistics-c1"
       ]
     },
     {
       "id": "c1-14-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write one sentence about the circular economy and nature, as the text sees it.",
-          "answer": "A szöveg szerint a jövő gazdasága körforgásos lehet, mert a természetben nincs hulladék."
+          "prompt": "Write a short proposal using two words formed with '-sít', '-atlan/-etlen', '-hatatlan/-hetetlen' or '-szerű'.",
+          "answer": "Célszerű korszerűsíteni a szigetelést, hogy ne hagyjunk kihasználatlan tartalékot a téli fűtésben."
         }
       ],
       "teaches": [
-        "c1-energy-transition-vocab"
+        "productive-word-formation"
+      ]
+    },
+    {
+      "id": "c1-14-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Contrast verified emissions reduction with greenwashing in one formal sentence.",
+          "answer": "Míg a zöldre mosás csak látszat, a hiteles tanúsítvány valódi kibocsátás-csökkentést igazol."
+        }
+      ],
+      "teaches": [
+        "rhetorical-argument"
       ]
     }
   ]

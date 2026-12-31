@@ -4,30 +4,33 @@
     {
       "id": "c1-16-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What is *közérdekű adat* (data of public interest)?",
+      "question": "Which sentence uses *-andó/-endő* and *szorul* with the correct case?",
       "options": [
-        "Nyilvános adat arról, mire költ pénzt az állam vagy az önkormányzat.",
-        "Egy cég titkos adata a saját termékeiről és az árairól.",
-        "Egy beteg személyes adata, amelyet az orvos kezel a kórházban."
+        "A szerződés még tisztázni való, és a jelentés megfontolásról szorul.",
+        "A szerződés még tisztázott, és a jelentés megfontolással szorul.",
+        "A szerződés még tisztázandó, és a jelentés megfontolásra szorul."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-public-sphere-vocab"
-      ]
+        "official-register"
+      ],
+      "distractor_skills": {
+        "1": "past-participle-adjective"
+      }
     },
     {
       "id": "c1-16-03-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A hibák sürgős _____ szorulnak.",
-      "hint": "remedy",
-      "answer": "orvoslásra",
-      "english": "The errors need urgent remedy.",
+      "sentence": "A közpénzfelhasználás részletei nyilvános _____ szorulnak a vita előtt.",
+      "hint": "magyarázat + -ra/-re",
+      "answer": "magyarázatra",
+      "english": "The details of the use of public funds require public explanation before the debate.",
       "teaches": [
-        "verb-government-ra-re"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -37,20 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "számvevőszék",
-          "state audit office"
-        ],
-        [
-          "alapvető jogok biztosa",
-          "commissioner for fundamental rights"
-        ],
-        [
-          "közérdekű adat",
-          "data of public interest"
-        ],
-        [
           "közpénzfelhasználás",
           "use of public funds"
+        ],
+        [
+          "ellenőrzési jogkör",
+          "oversight mandate"
+        ],
+        [
+          "számvevői vizsgálat",
+          "audit inspection"
+        ],
+        [
+          "intézményi fék",
+          "institutional check"
+        ],
+        [
+          "feltáró jelentés",
+          "investigative report"
         ]
       ],
       "teaches": [
@@ -62,12 +69,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Mielőtt döntenek, ez a kérdés még _____.",
-      "hint": "tisztáz, to clarify; 'is to be …'",
-      "answer": "tisztázandó",
-      "english": "Before they decide, this question is still to be clarified.",
+      "sentence": "Erős _____ nélkül egyetlen hatóság sem tudja valóban számonkérni a döntéseket.",
+      "hint": "institutional check (two words)",
+      "answer": "intézményi fék",
+      "english": "Without a strong institutional check, no authority can genuinely hold decisions accountable.",
       "teaches": [
-        "future-participle-ando"
+        "metaphor"
       ]
     },
     {
@@ -77,76 +84,103 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "hibák",
-        "alapos",
-        "kivizsgálásra",
-        "szorulnak."
+        "feltáró",
+        "jelentés",
+        "nyilvánvalóvá",
+        "tette,",
+        "hogy",
+        "szükséges",
+        "a",
+        "számvevői",
+        "vizsgálat."
       ],
       "solution": [
         "A",
-        "hibák",
-        "alapos",
-        "kivizsgálásra",
-        "szorulnak."
+        "feltáró",
+        "jelentés",
+        "nyilvánvalóvá",
+        "tette,",
+        "hogy",
+        "szükséges",
+        "a",
+        "számvevői",
+        "vizsgálat."
       ],
-      "english": "The errors need a thorough investigation.",
+      "english": "The investigative report made it clear that an audit inspection is necessary.",
       "teaches": [
-        "verb-government-ra-re"
+        "official-register"
       ]
     },
     {
-      "id": "c1-16-03-dialogue-6",
+      "id": "c1-16-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A bizottság ellenőrzési jogköre még bővítendő, hogy a közpénzfelhasználás valóban visszakövethető legyen.",
+      "options": [
+        "The committee's oversight mandate still needs expanding so public spending is truly traceable.",
+        "The committee decided to drop its oversight mandate over public spending.",
+        "Public spending can no longer be audited under any existing mandate."
+      ],
+      "correct": 0,
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-16-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Oknyomozó",
-          "text": "Miért fontos a közérdekű adat?"
+          "speaker": "Képviselő",
+          "text": "Miért nem fogadták el azonnal a pénzügyi beszámolót?"
         },
         {
-          "speaker": "Hivatalnok",
-          "text": "Mert megmutatja, hogyan használják fel a _____."
+          "speaker": "Ellenőr",
+          "text": "Mert több tétel még _____."
         }
       ],
       "options": [
-        "közpénzt",
-        "magánpénzt"
+        "bejelentette a vitát",
+        "alapos tisztázásra szorul",
+        "kikerülte a sajtót"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-public-sphere-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-16-03-production-7",
+      "id": "c1-16-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a formal sentence with *szorul* about public spending.",
-          "answer": "A közpénzek elköltése alapos kivizsgálásra szorul."
+          "prompt": "Write one audit-style sentence using '-andó/-endő' or 'szorul' together with 'közpénzfelhasználás'.",
+          "answer": "A közpénzfelhasználás részletes kimutatása még közzéteendő, és a beruházás független számvevői vizsgálatra szorul."
         }
       ],
       "teaches": [
-        "c1-public-sphere-vocab"
+        "official-register"
       ]
     },
     {
-      "id": "c1-16-03-check-8",
+      "id": "c1-16-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which phrase says that something needs clarification?",
+      "question": "Which sentence expresses a firm civic wish about oversight?",
       "options": [
-        "tisztázásra szorul",
-        "tisztázták a dolgot",
-        "amikor tisztázzák"
+        "Már lezárult a független számvevői vizsgálat.",
+        "A vizsgálat eredményeit pénteken küldik el.",
+        "Maradjon meg minden valódi intézményi fék."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "verb-government-ra-re"
+        "optative-subjunctive"
       ]
     }
   ]

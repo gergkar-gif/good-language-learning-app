@@ -4,33 +4,33 @@
     {
       "id": "c1-10-consolidation-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik záradék biztosítja, hogy egy pont érvénytelensége ne rontsa le a teljes szerződést?",
+      "question": "Which clause states a severability rule in official register?",
       "options": [
-        "érvénytelenségi záradék",
-        "titoktartási záradék",
-        "kötbérre vonatkozó záradék"
+        "Ha egyetlen mondat hibás, azonnal eldobjuk az egész megbízási szerződést.",
+        "A részleges érvénytelenség nem érinti a megbízási szerződés fennmaradó pontjait.",
+        "Majd meglátjuk később, marad-e valami érvényben a régi megállapodásból."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-contracts-negotiation-vocab"
+        "official-register"
       ]
     },
     {
       "id": "c1-10-consolidation-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recognize",
-      "question": "Mi a vis maior következménye?",
+      "question": "Which sentence pairs a conditional clause and counter-offer cleanly?",
       "options": [
-        "A fél mentesül a felelősség alól, ha bizonyítja a külső okot.",
-        "A fél ilyenkor kétszeres kötbért fizet a másiknak.",
-        "A fél kénytelen azonnal új szerződést kötni a másikkal."
+        "Elfogadjuk az ellenajánlatot, noha még nem írták le a teljesítési feltételeket.",
+        "Elfogadjuk az ellenajánlatot, kivéve, ha a két fél megegyezik az ütemezésben.",
+        "Elfogadjuk az ellenajánlatot, feltéve, hogy pontosítják a fizetési ütemezést."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-contracts-negotiation-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -40,24 +40,24 @@
       "stage": "recognize",
       "pairs": [
         [
-          "kölcsönösen megállapodnak",
-          "mutually agree"
+          "megbízási szerződés",
+          "service or mandate contract"
         ],
         [
-          "vis maior",
-          "force majeure"
+          "ellenajánlat",
+          "counter-offer"
         ],
         [
-          "tárgyalási alap",
-          "negotiation basis"
+          "kötbér",
+          "contractual penalty"
         ],
         [
-          "közgyűlés",
-          "general meeting"
+          "teljesítési igazolás",
+          "certificate of completion"
         ],
         [
-          "polgári ethosz",
-          "civic ethos"
+          "szavahihetőség",
+          "trustworthiness, credibility"
         ]
       ],
       "teaches": [
@@ -67,27 +67,27 @@
     {
       "id": "c1-10-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A jelen szerződés mellékletei annak elválaszthatatlan részét _____.",
-      "hint": "form / képez + -ik",
-      "answer": "képezik",
-      "english": "The annexes of the present contract form an inseparable part thereof.",
+      "sentence": "Szerződésszegés esetén kötbér fizetendő, _____, ha vis maior akadályozta a teljesítést.",
+      "hint": "unless, exception word",
+      "answer": "kivéve",
+      "english": "In the event of breach of contract, a penalty is payable unless force majeure prevented performance.",
       "teaches": [
-        "c1-contracts-negotiation-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
       "id": "c1-10-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A polgári világ legfőbb alapköve az adott szó _____.",
-      "hint": "sanctity / szentség + -e",
-      "answer": "szentsége",
-      "english": "The chief cornerstone of the bourgeois world is the sanctity of the given word.",
+      "sentence": "A vállalkozó _____ időben átadni a dokumentációt és betartani a titoktartási záradékot.",
+      "hint": "obliged, duty adjective",
+      "answer": "köteles",
+      "english": "The contractor is obliged to hand over the documentation on time and observe the confidentiality clause.",
       "teaches": [
-        "c1-contracts-negotiation-vocab"
+        "formal-obligation"
       ]
     },
     {
@@ -95,25 +95,23 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A felek a vitás kérdéseket tárgyalások _____ rendezik.",
-      "hint": "via / by means of",
-      "answer": "útján",
-      "english": "The parties attempt to settle their legal disputes primarily via peaceful negotiations.",
+      "sentence": "A megbízó azt _____, hogy a módosító javaslat javítja az együttműködést.",
+      "hint": "remél, 3sg definite present",
+      "answer": "reméli",
+      "english": "The client hopes that the proposed amendment will improve the cooperation.",
       "teaches": [
-        "official-register"
+        "definite-indefinite-complex"
       ]
     },
     {
       "id": "c1-10-consolidation-7",
-      "type": "fill-blank",
-      "category": "vocabulary",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "A cég akkor mutat _____ a szerződés megkötésére, ha engedményt kap.",
-      "hint": "willingness (object)",
-      "answer": "hajlandóságot",
-      "english": "The company shows willingness to conclude the contract if it gets a concession.",
+      "sentence": "A részleteket áttekintve ez a kompromisszumos megoldás valószínűleg mindkét félnek megfelel.",
+      "english": "Reviewing the details, this compromise solution probably suits both sides.",
       "teaches": [
-        "c1-contracts-negotiation-vocab"
+        "epistemic-hedging"
       ]
     },
     {
@@ -121,12 +119,15 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "A fél mentesül a felelősség _____, ha vis maior okozta a kárt.",
-      "hint": "from under",
-      "answer": "alól",
-      "english": "The party is released from liability if force majeure caused the damage.",
+      "sentence": "Az egyoldalú felmondást csak alapos okkal _____ érdemes megtenni.",
+      "hint": "mérlegel, adverbial participle",
+      "answers": [
+        "mérlegelve",
+        "átgondolván"
+      ],
+      "english": "Unilateral termination is worth taking only after carefully weighing a solid reason.",
       "teaches": [
-        "official-register"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -134,60 +135,81 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "context",
-      "question": "Melyik mondat kéri udvariasan a feltételek módosítását?",
+      "question": "Which sentence uses antithesis cleanly about trust and contracts?",
       "options": [
-        "Bár az ajánlat érdekes, a szállítási feltételeket át kellene gondolnunk.",
-        "A feltételek így elfogadhatatlanok, ezért nem tárgyalunk.",
-        "A feltételek módosítása nélkül is készek vagyunk az azonnali aláírásra."
+        "A szerződés nem kibúvók gyűjteménye, hanem a kölcsönös szavahihetőség kerete.",
+        "A szerződést két héttel ezelőtt e-mailben továbbították a pénzügynek.",
+        "A szerződés melléklete felsorolja a kifizetési dátumokat és összegeket."
       ],
       "correct": 0,
       "teaches": [
-        "diplomatic-softening"
+        "rhetorical-argument"
       ]
     },
     {
       "id": "c1-10-consolidation-10",
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Ügyfél",
+          "text": "Szerintük túl szigorú a késedelmi kamat mértéke?"
+        },
+        {
+          "speaker": "Jogász",
+          "text": "_____, ezért érdemes kompromisszumos megoldást javasolni."
+        }
+      ],
+      "options": [
+        "Teljesen indokolt minden egyes százalék",
+        "Nem teljesen arányos ez a kikötés",
+        "Soha nem olvastam még ezt a részt"
+      ],
+      "correct": 1,
+      "teaches": [
+        "litotes-understatement"
+      ]
+    },
+    {
+      "id": "c1-10-consolidation-11",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "produce",
       "tiles": [
         "A",
-        "szöveg",
-        "szerint",
+        "feltételeket",
+        "ismervén",
+        "mindkét",
+        "fél",
+        "alátámasztotta",
         "a",
-        "szerződéses",
-        "hűség",
-        "az",
-        "emberi",
-        "méltóság",
-        "próbája."
+        "megállapodást."
       ],
       "solution": [
         "A",
-        "szöveg",
-        "szerint",
+        "feltételeket",
+        "ismervén",
+        "mindkét",
+        "fél",
+        "alátámasztotta",
         "a",
-        "szerződéses",
-        "hűség",
-        "az",
-        "emberi",
-        "méltóság",
-        "próbája."
+        "megállapodást."
       ],
-      "english": "According to the text, contractual fidelity is the test of human dignity.",
+      "english": "Knowing the terms, both parties supported the agreement.",
       "teaches": [
-        "evidentials"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-10-consolidation-11",
+      "id": "c1-10-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write a severability clause: one invalid point does not make the others invalid.",
-          "answer": "Ha a szerződés egyik pontja érvénytelen, ez nem érinti a többi pont érvényességét."
+          "prompt": "Write one clause combining \"teljesítési igazolás\" and \"késedelmi kamat\".",
+          "answer": "A teljesítési igazolás kiadása után lejárt számlára késedelmi kamat számítható fel."
         }
       ],
       "teaches": [
@@ -195,18 +217,18 @@
       ]
     },
     {
-      "id": "c1-10-consolidation-12",
+      "id": "c1-10-consolidation-13",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Say in one sentence what the text says about contracts and the given word.",
-          "answer": "A szöveg szerint a polgári társadalom az adott szó szentségén és a belső erkölcsi mércén nyugszik."
+          "prompt": "Write one essay-style sentence contrasting loopholes (kibúvó) with keeping one's word (adott szó).",
+          "answer": "A jó együttműködés nem kibúvók keresésére, hanem az adott szó becsületére épül."
         }
       ],
       "teaches": [
-        "evidentials"
+        "essay-oratory-style"
       ]
     }
   ]

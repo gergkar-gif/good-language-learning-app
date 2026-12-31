@@ -6,31 +6,31 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik szerkezet fejez ki múltbeli elmaradt etikai kötelezettséget?",
+      "question": "Which sentence combines formal register with patient self-determination?",
       "options": [
-        "kötelessége lett volna megtenni",
-        "joga van felülvizsgálni a döntést",
-        "szándékában áll megvizsgálni az esetet"
+        "Majd meglátjuk, hogy a beteg beleegyezik-e a kezelésbe, amikor bejön.",
+        "Az önrendelkezési jog alapján a beteg tájékozott beleegyezését adja a terápiához.",
+        "A betegnek egyszerűen el kell fogadnia mindent, amit az ügyeletes mond."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "past-conditional-volna"
+        "official-register"
       ]
     },
     {
       "id": "c1-09-consolidation-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recognize",
-      "question": "Mit jelent a 'tájékozott beleegyezés' elve?",
+      "question": "Which sentence uses hedging accurately to avoid over-promising?",
       "options": [
-        "A beteg a kockázatok ismeretében dönt a kezelésről.",
-        "A kezelés kötelező végrehajtása tiltakozás ellenére is.",
-        "Az orvos felmentése minden felelősség alól."
+        "A kezelés biztosan haszontalan lesz, ezért nincs értelme másodvéleményt kérni.",
+        "A kezelés minden kétséget kizáróan meggyógyít minden pácienst három napon belül.",
+        "A kezelés bizonyára javíthatja az életminőséget, de figyelnünk kell a kockázatokra."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-bioethics-vocab"
+        "epistemic-hedging"
       ]
     },
     {
@@ -40,16 +40,16 @@
       "stage": "recognize",
       "pairs": [
         [
-          "elkerülhető lett volna",
-          "would have been avoidable"
-        ],
-        [
           "tájékozott beleegyezés",
           "informed consent"
         ],
         [
-          "morális csapdahelyzet",
-          "moral trap"
+          "másodvélemény",
+          "second opinion"
+        ],
+        [
+          "prioritási sorrend",
+          "order of priority"
         ],
         [
           "palliatív ellátás",
@@ -57,7 +57,7 @@
         ],
         [
           "orvosi etosz",
-          "healer's ethos"
+          "medical ethos"
         ]
       ],
       "teaches": [
@@ -67,33 +67,27 @@
     {
       "id": "c1-09-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A bíróság megállapította, hogy a tragédia gondos eljárással _____ lett volna.",
-      "hint": "preventable",
-      "english": "The court established that the tragedy would have been preventable with careful procedure.",
+      "sentence": "A beteg biztonságát szem előtt _____, érdemes áttekinteni a kockázat-haszon arányt.",
+      "hint": "tart, adverbial participle",
+      "answer": "tartva",
+      "english": "Keeping the patient's safety in mind, it is worth reviewing the risk-benefit ratio.",
       "teaches": [
-        "c1-bioethics-vocab"
-      ],
-      "answers": [
-        "megelőzhető",
-        "elhárítható",
-        "elkerülhető"
+        "non-finite-stylistics-c1"
       ]
     },
     {
       "id": "c1-09-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A beteg emberi méltóságának sérthetetlensége a _____ ellátás legfőbb etikai alapköve.",
-      "hint": "palliative",
-      "english": "The inviolability of patient human dignity is the chief ethical cornerstone of palliative care.",
+      "sentence": "Az élő végrendelet irányadó marad, _____, ha a beteg maga visszavonja.",
+      "hint": "unless, exception marker",
+      "answer": "kivéve",
+      "english": "The living will remains guiding unless the patient withdraws it personally.",
       "teaches": [
-        "c1-bioethics-vocab"
-      ],
-      "answers": [
-        "palliatív"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -101,114 +95,140 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "Ha a döntéshozók jobban odafigyeltek volna, a mulasztás elkerülhető _____ volna.",
-      "hint": "would have been / lenni, past part",
-      "answer": "lett",
-      "english": "If decision-makers had been more circumspect the omission would have been avoidable.",
+      "sentence": "A szakember azt _____, hogy a betegjogi képviselő tájékoztassa a családot.",
+      "hint": "javasol, 3sg definite present",
+      "answer": "javasolja",
+      "english": "The specialist recommends that the patient rights advocate inform the family.",
       "teaches": [
-        "past-conditional-volna"
+        "definite-indefinite-complex"
       ]
     },
     {
       "id": "c1-09-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "Az orvos részéről az elvárható gondosság elmulasztása súlyos hibának _____.",
-      "hint": "counts as",
-      "english": "Failing to show the care expected of the doctor counts as a serious mistake.",
+      "sentence": "A szűkös erőforrásokat látván nem egyszerű igazságos prioritási sorrendet felállítanunk.",
+      "english": "Seeing the scarce resources, it is not easy for us to establish a fair order of priority.",
       "teaches": [
-        "verb-government-nak-nek"
-      ],
-      "answer": "minősül"
+        "non-finite-stylistics-c1"
+      ]
     },
     {
       "id": "c1-09-consolidation-8",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "context",
-      "sentence": "A szöveg szerint az orvosi _____ nem a szabályok rideg betartása, hanem teljes figyelem a beteg iránt.",
-      "hint": "ethos",
-      "english": "According to the text, the healer's ethos is not cold rule-following but complete devotion.",
-      "teaches": [
-        "c1-bioethics-vocab"
+      "sentence": "A kezelés _____ kedvezőbb prognózist ad, ám kockázatmentesnek nem nevezhető.",
+      "hint": "presumably, epistemic adverb",
+      "answers": [
+        "feltehetőleg",
+        "valószínűleg"
       ],
-      "answer": "etosz"
+      "english": "The treatment presumably gives a better prognosis, though it cannot be called risk-free.",
+      "teaches": [
+        "epistemic-hedging"
+      ]
     },
     {
       "id": "c1-09-consolidation-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "context",
-      "question": "Melyik állítás igaz a bioetikai dilemmákról?",
+      "question": "Which sentence uses antithesis cleanly to express patient-centred care?",
       "options": [
-        "Erőforrás-szűkösség idején az orvosnak gyakran két rossz közül kell választania.",
-        "Erőforrás-szűkösség idején az orvos döntése nem jár erkölcsi teherrel.",
-        "Erőforrás-szűkösség idején az orvosnak nincs lehetősége választani."
+        "A jó ellátás nem gyors rutin, hanem emberközpontú figyelem és őszinte párbeszéd.",
+        "A jó ellátás során gyorsan elvégzik a laborvizsgálatot és kiadják a leletet.",
+        "A jó ellátás ára sokszor magasabb, mint az előző évben jóváhagyott keretösszeg."
       ],
       "correct": 0,
       "teaches": [
-        "c1-bioethics-vocab"
+        "rhetorical-argument"
       ]
     },
     {
       "id": "c1-09-consolidation-10",
-      "type": "sentence-builder",
-      "category": "grammar",
-      "stage": "produce",
-      "tiles": [
-        "A",
-        "betegnek",
-        "joga",
-        "van",
-        "visszautasítani",
-        "az",
-        "életfenntartó",
-        "kezelést."
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Beteg",
+          "text": "Aggódom, hogy nem értem eléggé a vizsgálat kockázatait."
+        },
+        {
+          "speaker": "Orvos",
+          "text": "Ez _____: minden kérdését átbeszéljük a beleegyezés előtt."
+        }
       ],
-      "solution": [
-        "A",
-        "betegnek",
-        "joga",
-        "van",
-        "visszautasítani",
-        "az",
-        "életfenntartó",
-        "kezelést."
+      "options": [
+        "teljesen felesleges aggodalom",
+        "egyáltalán nem alaptalan",
+        "szükségtelen késlekedés"
       ],
-      "english": "The patient has the right to refuse life-sustaining treatment.",
+      "correct": 1,
       "teaches": [
-        "building-the-infinitive-the-suffix-ni"
+        "litotes-understatement"
       ]
     },
     {
       "id": "c1-09-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write one sentence: what would have been avoided if the hospital had told the patient in time?",
-          "answer": "Ha a kórház időben szólt volna a betegnek, a baj elkerülhető lett volna."
-        }
+      "type": "sentence-builder",
+      "category": "grammar",
+      "stage": "produce",
+      "tiles": [
+        "Feltéve,",
+        "hogy",
+        "a",
+        "beteg",
+        "tájékoztatást",
+        "kap,",
+        "szabadon",
+        "dönthet."
       ],
+      "solution": [
+        "Feltéve,",
+        "hogy",
+        "a",
+        "beteg",
+        "tájékoztatást",
+        "kap,",
+        "szabadon",
+        "dönthet."
+      ],
+      "english": "Provided that the patient receives information, they may decide freely.",
       "teaches": [
-        "past-conditional-volna"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
       "id": "c1-09-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Say in one sentence what the text about Németh László says about the doctor's work.",
-          "answer": "A szöveg szerint a gyógyítás nem csupán technikai feladat, hanem felelősség az egész emberért."
+          "prompt": "Write one formal sentence combining a second opinion and risk assessment.",
+          "answer": "A másodvélemény és a gondos kockázatértékelés segít elkerülni az aránytalan kockázatokat."
         }
       ],
       "teaches": [
-        "evidentials"
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-09-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Write a short essay-style sentence about why the medical ethos requires conscientiousness.",
+          "answer": "Az orvosi etosz nem pusztán szabályok betartása, hanem lelkiismeretesség és szenvedésenyhítés."
+        }
+      ],
+      "teaches": [
+        "essay-oratory-style"
       ]
     }
   ]

@@ -4,28 +4,31 @@
     {
       "id": "c1-10-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit mond ki az 'érvénytelenségi záradék'?",
+      "question": "Which sentence uses the formal official register correctly for a service contract annex?",
       "options": [
-        "Ha egy pont érvénytelen, a szerződés többi része érvényes marad.",
-        "Ha egy pont vitatott, az egész szerződés azonnal megszűnik.",
-        "Ha vita van, a felek nem mehetnek bíróságra."
+        "A csatolt melléklet a megbízási szerződés elválaszthatatlan részét képezi.",
+        "A csatolt melléklet csak úgy mellékesen oda van tűzve a szerződéshez.",
+        "A csatolt melléklet majd később eldől, hogy számít-e a szerződésben."
       ],
       "correct": 0,
       "teaches": [
-        "c1-contracts-negotiation-vocab"
-      ]
+        "official-register"
+      ],
+      "distractor_skills": {
+        "1": "discourse-particles"
+      }
     },
     {
       "id": "c1-10-01-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A szerződő felek kölcsönösen _____ a vételár összegében.",
-      "hint": "to agree, 3pl",
-      "answer": "megállapodnak",
-      "english": "The contracting parties mutually agree on the amount of the purchase price.",
+      "sentence": "A szerződésben foglalt kötelezettségek a felek _____ is kiterjednek.",
+      "hint": "legal successors, sublative -ra/-re",
+      "answer": "jogutódjaira",
+      "english": "The obligations laid down in the contract also extend to the parties' legal successors.",
       "teaches": [
         "official-register"
       ]
@@ -37,20 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "kölcsönösen megállapodnak",
-          "mutually agree"
+          "megbízási szerződés",
+          "service or mandate contract"
         ],
         [
-          "kötelezettséget vállal",
-          "undertakes obligation"
+          "szerződésszerű teljesítés",
+          "proper performance of a contract"
+        ],
+        [
+          "részleges érvénytelenség",
+          "partial invalidity, severability"
         ],
         [
           "jogutód",
           "legal successor"
         ],
         [
-          "szerződésszerű teljesítés",
-          "contractual performance"
+          "elválaszthatatlan rész",
+          "inseparable part"
         ]
       ],
       "teaches": [
@@ -62,12 +69,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A jelen szerződés mellékletei annak elválaszthatatlan részét _____.",
-      "hint": "to form, 3pl, definite",
-      "answer": "képezik",
-      "english": "The annexes of the present contract form an inseparable part thereof.",
+      "sentence": "A megbízó azt _____, hogy a vállalkozó dokumentálja a szerződésszerű teljesítést.",
+      "hint": "elvár, 3sg definite present",
+      "answer": "elvárja",
+      "english": "The client expects that the contractor document proper performance of the contract.",
       "teaches": [
-        "official-register"
+        "definite-indefinite-complex"
       ]
     },
     {
@@ -77,63 +84,79 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "felek",
+        "részleges",
+        "érvénytelenség",
+        "nem",
+        "érinti",
         "a",
-        "vitás",
-        "kérdéseket",
-        "tárgyalások",
-        "útján",
-        "rendezik."
+        "többi",
+        "pontot."
       ],
       "solution": [
         "A",
-        "felek",
+        "részleges",
+        "érvénytelenség",
+        "nem",
+        "érinti",
         "a",
-        "vitás",
-        "kérdéseket",
-        "tárgyalások",
-        "útján",
-        "rendezik."
+        "többi",
+        "pontot."
       ],
-      "english": "The parties settle the disputed questions through negotiations.",
+      "english": "Partial invalidity does not affect the other points.",
       "teaches": [
         "official-register"
       ]
     },
     {
-      "id": "c1-10-01-dialogue-6",
+      "id": "c1-10-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A felek megállapodnak abban, hogy az árlista a megbízási szerződés elválaszthatatlan része marad.",
+      "options": [
+        "The parties cancel the price list right before signing the main contract.",
+        "The parties agree that the price list remains an integral contract part.",
+        "The parties plan to draft a separate price list once the job concludes."
+      ],
+      "correct": 1,
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-10-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Jogtanácsos",
-          "text": "Mikor tekinthető teljesítettnek a megrendelés?"
+          "speaker": "Ügyfél",
+          "text": "Mi történik, ha egyetlen sor ellentmond egy új szabálynak?"
         },
         {
-          "speaker": "Projektvezető",
-          "text": "Az átadás-átvételi jegyzőkönyv mindkét fél _____ után."
+          "speaker": "Tanácsadó",
+          "text": "A _____ miatt a szerződés többi része érvényben marad."
         }
       ],
       "options": [
-        "aláírása",
-        "aláírás",
-        "aláírni"
+        "későbbi szóbeli jóváhagyás elve",
+        "teljes és azonnali leállás elve",
+        "részleges érvénytelenség elve"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "3rd-person-possessive"
+        "official-register"
       ]
     },
     {
-      "id": "c1-10-01-production-7",
+      "id": "c1-10-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a formal clause: the contractor undertakes a binding obligation.",
-          "answer": "A vállalkozó kötelezettséget vállal arra, hogy a munkát a szerződésnek megfelelően, határidőre elvégzi."
+          "prompt": "Write one formal clause stating that an annex forms an inseparable part of a service contract.",
+          "answer": "Az árajánlat a jelen megbízási szerződés elválaszthatatlan részét képezi."
         }
       ],
       "teaches": [
@@ -141,19 +164,19 @@
       ]
     },
     {
-      "id": "c1-10-01-check-8",
+      "id": "c1-10-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat illik egy szerződésbe?",
+      "question": "Which sentence uses definite conjugation accurately before a *hogy* clause?",
       "options": [
-        "A szerződés a felek aláírásának napján lép hatályba.",
-        "A szerződés akkor lép hatályba, ha az egyik fél úgy érzi.",
-        "A szerződés hatályba lépéséről a felek majd valamikor megegyeznek."
+        "A jogutód azt vállalja, hogy továbbviszi a megbízási szerződést.",
+        "A jogutód azt vállal, hogy továbbviszi a megbízási szerződést.",
+        "A jogutód egy új szerződést vállalja a régi megállapodás helyett."
       ],
       "correct": 0,
       "teaches": [
-        "official-register"
+        "definite-indefinite-complex"
       ]
     }
   ]

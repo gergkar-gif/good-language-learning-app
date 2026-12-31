@@ -4,17 +4,17 @@
     {
       "id": "c1-11-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az 'egyetemes joghatóság'?",
+      "question": "Which sentence states an exception to an investigation rule accurately?",
       "options": [
-        "Egy ország bírósága akkor is dönthet, ha máshol történt a bűncselekmény.",
-        "Az az ország dönt az ügyben, ahol a bűncselekmény történt.",
-        "Az az ország dönt az ügyben, amelynek állampolgára a sértett."
+        "A beadvány után érdemi kivizsgálás indul, feltéve, ha a fellebbezési határidő lejárt.",
+        "A beadvány után érdemi kivizsgálás indul, kivéve, ha a fellebbezési határidő lejárt.",
+        "A beadvány után érdemi kivizsgálás indul, mert a dokumentum elveszett a postán."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-human-rights-law-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -22,14 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A háborús bűncselekmények el nem _____ tettek, ezért évek múlva is felelősségre lehet vonni az elkövetőket.",
-      "hint": "to lapse (participle)",
-      "english": "War crimes are acts that never lapse, so the perpetrators can be held to account even years later.",
+      "sentence": "A szabályos _____ után a hivatalnak meghatározott időn belül válaszolnia kell.",
+      "hint": "filing a complaint, noun",
+      "answer": "panasztétel",
+      "english": "After a properly filed complaint, the office must respond within a set time.",
       "teaches": [
-        "present-participle"
-      ],
-      "answers": [
-        "évülő"
+        "official-register"
       ]
     },
     {
@@ -39,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "emberiesség elleni bűncselekmény",
-          "crime against humanity"
+          "panasztétel",
+          "filing a complaint"
         ],
         [
-          "háborús bűncselekmény",
-          "war crime"
+          "fellebbezési határidő",
+          "appeal deadline"
         ],
         [
-          "egyetemes joghatóság",
-          "universal jurisdiction"
+          "pártatlan eljárás",
+          "impartial procedure"
         ],
         [
-          "polgári lakosság",
-          "civilian population"
+          "érdemi kivizsgálás",
+          "substantive investigation"
+        ],
+        [
+          "jogalkotó",
+          "legislator, lawmaker"
         ]
       ],
       "teaches": [
@@ -64,12 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A polgári lakosság elleni támadás háborús _____ minősül.",
-      "hint": "crime",
-      "answer": "bűncselekménynek",
-      "english": "An attack on the civilian population counts as a war crime.",
+      "sentence": "A fellebbezési határidőt _____, a kérelmező időben kérte a döntés felülvizsgálatát.",
+      "hint": "betart, formal -ván/-vén participle",
+      "answer": "betartván",
+      "english": "Observing the appeal deadline, the applicant requested a review of the decision in time.",
       "teaches": [
-        "verb-government-nak-nek"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -79,82 +81,106 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "háborús",
-        "bűncselekmények",
-        "elkövetőit",
-        "felelősségre",
-        "kell",
-        "vonni."
+        "jogalkotó",
+        "feladata,",
+        "hogy",
+        "biztosítsa",
+        "a",
+        "pártatlan",
+        "eljárás",
+        "feltételeit."
       ],
       "solution": [
         "A",
-        "háborús",
-        "bűncselekmények",
-        "elkövetőit",
-        "felelősségre",
-        "kell",
-        "vonni."
+        "jogalkotó",
+        "feladata,",
+        "hogy",
+        "biztosítsa",
+        "a",
+        "pártatlan",
+        "eljárás",
+        "feltételeit."
       ],
-      "english": "The perpetrators of war crimes must be held to account.",
+      "english": "It is the lawmaker's task to ensure the conditions for an impartial procedure.",
       "teaches": [
-        "kell-infinitive"
+        "official-register"
       ]
     },
     {
-      "id": "c1-11-03-dialogue-6",
+      "id": "c1-11-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A pártatlan eljárás és az érdemi kivizsgálás hiánya megingatja az intézmények iránti bizalmat.",
+      "options": [
+        "Fast paperwork guarantees trust even without investigating a complaint.",
+        "Citizens lose interest in deadlines once a complaint reaches the court.",
+        "Lack of impartial review and real inquiry weakens trust in institutions."
+      ],
+      "correct": 2,
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-11-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Ügyész",
-          "text": "Elég, ha a katona azt mondja: parancsot kaptam?"
+          "speaker": "Állampolgár",
+          "text": "Megkérdezhetem, miért utasították el a kérelmemet vizsgálat nélkül?"
         },
         {
-          "speaker": "Bíró",
-          "text": "Nem, a parancs nem szünteti meg az egyéni _____."
+          "speaker": "Ügyintéző",
+          "text": "Csak _____ történik ilyen, ha letelt a fellebbezési határidő."
         }
       ],
       "options": [
-        "felelősséget",
-        "hatáskört",
-        "joghatóságot"
+        "abban a kivételes esetben",
+        "minden egyes munkanapon",
+        "mindenféle indoklás nélkül"
       ],
       "correct": 0,
       "teaches": [
-        "c1-human-rights-law-vocab"
+        "official-register"
       ]
     },
     {
-      "id": "c1-11-03-production-7",
+      "id": "c1-11-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Explain why crimes against humanity are not subject to statutory limitation.",
-          "answer": "Az emberiesség elleni bűncselekmények az egész emberi nemet sértik, ezért az igazságszolgáltatás elől az idő múlása nem nyújthat menekvést."
+          "prompt": "Write one sentence using \"kivéve, ha\" about a substantive investigation and an appeal deadline.",
+          "answer": "Minden panasztételt érdemi kivizsgálás követ, kivéve, ha a benyújtó elmulasztotta a fellebbezési határidőt."
         }
       ],
       "teaches": [
-        "present-participle"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-11-03-check-8",
+      "id": "c1-11-03-check-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "Melyik bíróság foglalkozik a legsúlyosabb nemzetközi bűntettekkel?",
+      "question": "Which sentence uses a formal *-ván/-vén* participle accurately?",
       "options": [
-        "A Nemzetközi Büntetőbíróság.",
-        "Az Európai Unió Bírósága Luxembourgban.",
-        "A Nemzetközi Tengerjogi Törvényszék Hamburgban."
+        "Az érdemi kivizsgálás szükségességét látniuk a hivatal meghallgatást hívott össze.",
+        "Az érdemi kivizsgálás szükségességét látván a hivatal meghallgatást hívott össze.",
+        "Az érdemi kivizsgálás szükségességét láttak volna a hivatal meghallgatást tartott."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-human-rights-law-vocab"
-      ]
+        "non-finite-stylistics-c1"
+      ],
+      "distractor_skills": {
+        "0": "inflected-infinitives",
+        "2": "past-conditional-volna"
+      }
     }
   ]
 }

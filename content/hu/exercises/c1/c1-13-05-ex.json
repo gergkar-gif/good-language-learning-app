@@ -4,37 +4,24 @@
     {
       "id": "c1-13-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What is Kornai's *puha költségvetési korlát* (soft budget constraint)?",
+      "question": "Which sentence uses the right governed case to describe Kornai's soft budget constraint?",
       "options": [
-        "Az állam kisegíti a veszteséges vállalatot.",
-        "Az állam bezárja a veszteséges vállalatot.",
-        "A vállalat maga fizeti ki a veszteségét."
+        "Ha a cég számít a kisegítésről, nem fél a csődkockázattól.",
+        "Ha a cég számít a kisegítéssel, nem fél a csődkockázatba.",
+        "Ha a cég számít a kisegítésre, nem fél a csődkockázattól."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-macroeconomics-vocab"
-      ]
+        "verb-case-governance-c1"
+      ],
+      "distractor_skills": {
+        "0": "verb-government-rol-rel"
+      }
     },
     {
       "id": "c1-13-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "Kornai szerint a hiány a puha költségvetési korlátból _____.",
-      "hint": "to stem from",
-      "english": "According to Kornai, shortage stems from the soft budget constraint.",
-      "teaches": [
-        "verb-government-bol-bol"
-      ],
-      "answers": [
-        "fakad",
-        "fakadt"
-      ]
-    },
-    {
-      "id": "c1-13-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
@@ -44,16 +31,24 @@
           "soft budget constraint"
         ],
         [
-          "hiánygazdaság",
-          "economy of shortage"
+          "kényszerhelyettesítés",
+          "forced substitution"
         ],
         [
-          "fizetési mérleg",
-          "balance of payments"
+          "beruházási éhség",
+          "investment hunger"
         ],
         [
-          "bürokratikus koordináció",
-          "bureaucratic coordination"
+          "kisegítés",
+          "bailout, rescue"
+        ],
+        [
+          "árképzés",
+          "pricing"
+        ],
+        [
+          "csődkockázat",
+          "bankruptcy risk"
         ]
       ],
       "teaches": [
@@ -61,17 +56,30 @@
       ]
     },
     {
-      "id": "c1-13-05-reading-4",
-      "type": "multiple-choice",
-      "category": "reading",
+      "id": "c1-13-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "Kornai meggyőzte az olvasókat _____, hogy a hiány a rendszer saját ösztönzőiből ered.",
+      "hint": "az + -ról/-ről before hogy",
+      "answer": "arról",
+      "english": "Kornai convinced readers that shortage stems from the system's own incentives.",
+      "teaches": [
+        "verb-case-governance-c1"
+      ]
+    },
+    {
+      "id": "c1-13-05-practice-4",
+      "type": "fill-blank",
+      "category": "grammar",
       "stage": "practice",
-      "question": "A szöveg szerint mi okozza a hiányt?",
-      "options": [
-        "Az állam kisegíti a veszteséges vállalatokat.",
-        "A vállalatok nem akarnak gépeket felhalmozni.",
-        "A boltok túl magas árakat kérnek a termékekért."
-      ],
-      "correct": 0
+      "sentence": "Állandó támogatás mellett a vállalatok nem szembesülnek valódi _____, ezért lazul a fegyelem.",
+      "hint": "csődkockázat + -val/-vel",
+      "answer": "csődkockázattal",
+      "english": "With constant subsidies, firms do not face real bankruptcy risk, so discipline loosens.",
+      "teaches": [
+        "verb-case-governance-c1"
+      ]
     },
     {
       "id": "c1-13-05-practice-5",
@@ -83,62 +91,103 @@
         "puha",
         "költségvetési",
         "korlát",
-        "miatt",
+        "táplálja",
         "a",
-        "vállalat",
-        "nem",
-        "fél",
-        "a",
-        "csődtől."
+        "tartós",
+        "beruházási",
+        "éhséget."
       ],
       "solution": [
         "A",
         "puha",
         "költségvetési",
         "korlát",
-        "miatt",
+        "táplálja",
         "a",
-        "vállalat",
-        "nem",
-        "fél",
-        "a",
-        "csődtől."
+        "tartós",
+        "beruházási",
+        "éhséget."
       ],
-      "english": "Because of the soft budget constraint the firm does not fear bankruptcy.",
+      "english": "The soft budget constraint feeds persistent investment hunger.",
       "teaches": [
-        "basic-hungarian-word-order"
+        "metaphor"
       ]
     },
     {
-      "id": "c1-13-05-production-6",
+      "id": "c1-13-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "A szöveg szerint miért alakult ki állandó hiány a tervgazdaságban?",
+      "options": [
+        "Mert az állam kisegítette a veszteséges cégeket, és lazult a fegyelem.",
+        "Mert a gyárak ritkán igényeltek új gépeket vagy nyersanyagot.",
+        "Mert a piac magasabb kamatokkal sújtotta a sikeres vállalatokat."
+      ],
+      "correct": 0
+    },
+    {
+      "id": "c1-13-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Melyik fogalmat alkalmazzák a közgazdászok ma is a modern bankmentések elemzéséhez?",
+      "options": [
+        "Az ár-bér spirál elméletét.",
+        "A puha költségvetési korlát fogalmát.",
+        "A dezinflációs iránymutatás fogalmát."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-13-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A kényszerhelyettesítés azt jelenti, hogy a vásárló a keresett áru hiányában egy kevésbé megfelelő terméket kénytelen választani.",
+      "options": [
+        "Forced substitution happens when shops lower prices sharply to clear unsold inventory.",
+        "Forced substitution occurs when state planners refuse to subsidise a profitable company.",
+        "Forced substitution means a buyer must pick a less suitable item because the wanted one is missing."
+      ],
+      "correct": 2,
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-13-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Summarize Kornai's idea of the soft budget constraint in one sentence.",
-          "answer": "Kornai szerint az állam kisegíti a veszteséges vállalatokat, ezért hiány van."
+          "prompt": "Summarise in one sentence why hard budget constraints encourage responsible pricing ('árképzés') and cost discipline.",
+          "answer": "Kemény költségvetési korlát mellett a cégek kénytelenek felelős árképzést alkalmazni, mivel nem számíthatnak automatikus kisegítésre."
         }
       ],
       "teaches": [
-        "c1-macroeconomics-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-13-05-check-7",
+      "id": "c1-13-05-check-10",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "What does the soft budget constraint do to *allokációs hatékonyság* (allocative efficiency)?",
+      "question": "Which sentence shows an objective essayistic judgement about Kornai's writing style?",
       "options": [
-        "Rosszabbá teszi, mert a pénz nem a legjobb vállalatokhoz kerül.",
-        "Jobbá teszi, mert a vállalatok jobban figyelnek a költségeikre.",
-        "Nem változtat rajta, mert az állam semmit sem támogat."
+        "Kornai jelszavak helyett pontos fogalmakkal világítja meg az összefüggéseket.",
+        "Kornai könyve azért jó, mert nagyon híres lett külföldön is.",
+        "A hiány egy jó kötet, bár sok nehéz gazdasági szó van benne."
       ],
       "correct": 0,
       "teaches": [
-        "c1-macroeconomics-vocab"
-      ]
+        "essay-oratory-style"
+      ],
+      "distractor_skills": {
+        "2": "register-shifting-c1"
+      }
     }
   ]
 }
