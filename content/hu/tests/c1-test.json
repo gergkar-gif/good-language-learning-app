@@ -2,62 +2,62 @@
   "id": "test.c1",
   "level": "C1",
   "title": "C1 Szintfelmérő Záróvizsga",
-  "intro": "Átfogó CEFR C1 szintfelmérő záróvizsga a magyar felsőfokú nyelvi kompetenciák mérésére: tömörítő participiális és igeneves szerkezetek (-va/-ve, -ván/-vén, -andó/-endő), episztemikus modalitás és evidenciális határozók, jogi és alkotmányos szintaxis, absztrakt normakontroll, deontikus modális struktúrák, arányos és ellentétes korrelációk, retorikai diskurzusjelölők, valamint önálló esszé- és szövegértési feladatok.",
+  "intro": "Átfogó CEFR C1 szintfelmérő záróvizsga a magyar felsőfokú nyelvi készségek mérésére: tömörített igeneves szerkezetek (-va/-ve, -ván/-vén, -andó/-endő), összetett alanyi és tárgyas ragozás, ige- és melléknévvonzatok, produktív szóképzés, elvont igekötők, élőbeszédes diskurzusjelölők, bizonytalanság és modalitás kifejezése, stílusregiszter-váltás, érveléstechnika, valamint szövegértési, hallásértési, írásbeli és szóbeli feladatok.",
   "passMark": 0.8,
   "questions": [
     {
-      "id": "c1-test-concessive-mindazonaltal",
+      "id": "c1-test-rhetorical-argument",
       "type": "dropdown",
-      "sentence": "A gazdasági mutatók kétségtelenül javulást jeleznek, _____ a társadalmi egyenlőtlenségek mélyülése komoly aggodalomra ad okot.",
+      "sentence": "A távmunka jelentősen csökkenti az ingázási időt, _____ a személyes szakmai eszmecseréket sok csapatban nehéz pótolni.",
       "options": [
-        "mindazonáltal",
-        "ezért",
+        "tehát",
         "minthogy",
-        "tehát"
+        "ezzel szemben",
+        "ezért"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-test-correlative-nemcsak",
+      "id": "c1-test-essay-oratory-style",
       "type": "dropdown",
-      "sentence": "A modern jogállamban _____ a törvények betűjét kell tiszteletben tartani, hanem azok erkölcsi szellemiségét is követni kell.",
+      "sentence": "A javaslat sokak szerint merésznek tűnik; _____, hogy a hosszú távú megtérülés igazolja a kezdeti kiadásokat.",
       "options": [
-        "nemcsak",
-        "bár",
-        "minthogy",
-        "egyfelől"
+        "kétségtelenül reménykedem",
+        "bizton állítható azonban",
+        "esetleg sejthetjük már",
+        "talán gondolhatjuk még"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "egyreszt-masreszt"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-test-participle-van-ven",
+      "id": "c1-test-non-finite-stylistics",
       "type": "dropdown",
-      "sentence": "Az alkotmánybírósági határozat indokolását alaposan áttekint_____, a testület egyhangúlag elutasította a beadványt.",
+      "sentence": "A várható költségeket előre _____, a bizottság elhalasztotta a beruházás indítását.",
       "options": [
-        "vén",
-        "ván",
-        "endő",
-        "vénként"
+        "átlátott",
+        "átlátták",
+        "átlátni",
+        "átlátván"
       ],
-      "correct": 0,
+      "correct": 3,
       "teaches": [
-        "participial-clauses"
+        "non-finite-stylistics-c1"
       ]
     },
     {
       "id": "c1-test-epistemic-hedging",
       "type": "dropdown",
-      "sentence": "A rendelkezésre álló források még hiányosak, ezért a kormányzat döntése _____ nemzetközi jogi normákba ütközik.",
+      "sentence": "A szakértői becslések még eltérnek, így a lakásárak _____ nem csökkennek jelentősen az év végéig.",
       "options": [
-        "feltehetően",
+        "feltehetőleg",
         "teljességgel",
-        "sohasem",
+        "kizárólag",
         "feltétlenül"
       ],
       "correct": 0,
@@ -66,269 +66,191 @@
       ]
     },
     {
-      "id": "c1-test-normative-participle-ando",
+      "id": "c1-test-rhetorical-questions",
       "type": "dropdown",
-      "sentence": "A környezetvédelmi katasztrófa elkerülése érdekében az ipari kibocsátások szigorúan csökkent_____.",
+      "sentence": "Húsz év tapasztalata után _____ egyáltalán, hogy a megelőzés olcsóbb a későbbi kezelésnél?",
       "options": [
-        "endők",
-        "endőek",
-        "endőként",
-        "őek"
+        "tagadná bárki",
+        "ki tagadhatná",
+        "senki tagadná",
+        "nem tagadható"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "future-participle-ando"
+        "rhetorical-questions"
       ]
     },
     {
-      "id": "c1-test-statutory-predicate-koteles",
-      "type": "dropdown",
-      "sentence": "A hatóság a közérdekű adatok megismerésére irányuló kérelmet tizenöt napon belül teljesíteni _____.",
+      "id": "c1-test-litotes-understatement",
+      "type": "choice",
+      "prompt": "Mit fejez ki ez a megjegyzés egy értekezleten: „Ez a határidő enyhén szólva nem éppen kényelmes”?",
       "options": [
-        "köteles",
-        "jogosult",
-        "szabad",
-        "hajlandó"
+        "A határidő kifejezetten rugalmas és könnyen tartható.",
+        "A beszélő szerint a határidő teljesen lényegtelen.",
+        "A beszélő visszafogottan azt mondja, hogy a határidő túl szoros.",
+        "A határidőt már korábban elfogadta minden résztvevő."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "formal-obligation"
+        "litotes-understatement"
       ]
     },
     {
-      "id": "c1-test-legal-condition-amennyiben",
-      "type": "dropdown",
-      "sentence": "A minisztériumi határozat bírósági felülvizsgálata kizárólag akkor kezdeményezhető, _____ az ügyfél kimerítette a fellebbezési jogot.",
+      "id": "c1-test-satire-parody",
+      "type": "choice",
+      "prompt": "Melyik mondat él ironikus stílustöréssel (emelkedett hivatali stílus egy hétköznapi kellemetlenségre)?",
       "options": [
-        "amennyiben",
-        "minthogy",
+        "A projekt csúszik két hetet, ezért új ütemtervre lesz szükségünk.",
+        "A lift ismét nem működik, így gyalog kell felmennünk a negyedikre.",
+        "Kérem, jelezze írásban, ha változik a találkozó időpontja.",
+        "A kávégép ünnepélyesen felfüggesztette stratégiai együttműködését az irodával."
+      ],
+      "correct": 3,
+      "teaches": [
+        "satire-parody"
+      ]
+    },
+    {
+      "id": "c1-test-metaphor",
+      "type": "dropdown",
+      "sentence": "Az új szabályozás _____: csökkenti ugyan az adminisztrációt, de nehezebbé teszi az ellenőrzést.",
+      "options": [
+        "kétélű fegyver",
+        "nyitott ablak",
+        "sima ösvény",
+        "szabad pálya"
+      ],
+      "correct": 0,
+      "teaches": [
+        "metaphor"
+      ]
+    },
+    {
+      "id": "c1-test-felteve-kiveve",
+      "type": "dropdown",
+      "sentence": "A csere harminc napon belül ingyenes, _____, hogy a készüléken nincs külső sérülés.",
+      "options": [
         "jóllehet",
-        "noha"
+        "kivéve",
+        "feltéve",
+        "holott"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-test-normative-modality",
+      "id": "c1-test-official-register",
       "type": "dropdown",
-      "sentence": "A közigazgatási eljárás során a pártatlanság és a tisztességes eljárás követelménye feltétlenül _____.",
+      "sentence": "_____ a hiányzó mellékletet öt munkanapon belül elektronikus úton pótolni.",
       "options": [
-        "érvényesítendő",
-        "érvényesülő",
-        "érvényesült",
-        "érvényesítve"
+        "Kérnénk szólni",
+        "Szíveskedjék",
+        "Tessék adni",
+        "Lehessen még"
       ],
-      "correct": 0,
-      "teaches": [
-        "formal-obligation"
-      ]
-    },
-    {
-      "id": "c1-test-constitutional-discourse",
-      "type": "dropdown",
-      "sentence": "A magyar történeti alkotmány szerves fejlődésének alapköve az Aranybulla híres ellenállási _____ (jus resistendi) volt.",
-      "options": [
-        "záradéka",
-        "ítélete",
-        "szokása",
-        "kérvénye"
-      ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "official-register"
       ]
     },
     {
-      "id": "c1-test-evaluative-adv-cybernetics",
-      "type": "dropdown",
-      "sentence": "A digitális neurális hálózatok működését információelméleti szempontból _____, a tanulás az entrópia minimalizálásaként írható le.",
+      "id": "c1-test-definite-indefinite-complex",
+      "type": "text-input",
+      "sentence": "A szerződés, amelyet Anna tegnap gondosan (átnéz - múlt idő, 3sg) _____, két pontban még módosításra szorul.",
+      "answer": "átnézett",
+      "teaches": [
+        "definite-indefinite-complex"
+      ]
+    },
+    {
+      "id": "c1-test-register-shifting",
+      "type": "choice",
+      "prompt": "Egy hivatalos megbeszélés után jó viszonyban lévő kollégádhoz fordulsz. Melyik váltás természetes?",
       "options": [
-        "vizsgálva",
-        "vizsgáltatva",
-        "vizsgálandó",
-        "vizsgálattal"
+        "A jegyzőkönyv alapján kérem, szíveskedjék holnap átnézni a kávét.",
+        "Hát figyelj, erről a kérelemről jogalap hiányában el kell döntened, hogy ebédelünk-e.",
+        "Önnek jogában áll most egy kicsit pihenni, te pedig adja ide a számokat.",
+        "Akkor a hivatalos részt lezártuk – te mondd meg őszintén, mit gondolsz az egész ötletről?"
       ],
-      "correct": 0,
+      "correct": 3,
+      "teaches": [
+        "register-shifting-c1"
+      ]
+    },
+    {
+      "id": "c1-test-evaluative-stance",
+      "type": "dropdown",
+      "sentence": "_____, hogy a kórházi várólisták nem csökkennek tartósan új szakorvosok nélkül.",
+      "options": [
+        "Tévedésből szólva",
+        "Véleményem szerint",
+        "Véletlenül nézve",
+        "Közvetve haladva"
+      ],
+      "correct": 1,
       "teaches": [
         "evaluative-stance"
       ]
     },
     {
-      "id": "c1-test-participle-algorithmic",
-      "type": "dropdown",
-      "sentence": "A digitális monopóliumok a felhasználók viselkedését szisztematikusan _____ korlátozzák az egyéni autonómiát.",
-      "options": [
-        "profilozva",
-        "profiloztak",
-        "profilozandó",
-        "profilozás"
-      ],
-      "correct": 0,
+      "id": "c1-test-verb-case-governance",
+      "type": "text-input",
+      "sentence": "A pénzügyi tanácsadó meggyőzte Károlyt (az -ról/-ről) _____, hogy csökkentse a kockázatos kiadásokat.",
+      "answer": "arról",
       "teaches": [
-        "participial-clauses"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-test-adv-norm-control",
-      "type": "dropdown",
-      "sentence": "Az Alkotmánybíróság a vitatott törvényt anyagi jogi alapon _____ semmisnek nyilvánította.",
-      "options": [
-        "eljárva",
-        "eljárt",
-        "eljárandó",
-        "eljárás"
-      ],
-      "correct": 0,
+      "id": "c1-test-productive-word-formation",
+      "type": "text-input",
+      "sentence": "Ha egy ipari folyamat hosszú távon nem tartható fenn, akkor (fenntart + -hatatlan) _____.",
+      "answer": "fenntarthatatlan",
       "teaches": [
-        "evaluative-stance"
+        "productive-word-formation"
       ]
     },
     {
-      "id": "c1-test-participle-proportionality",
+      "id": "c1-test-optative-subjunctive",
       "type": "dropdown",
-      "sentence": "A taláros testület az ütköző alapjogokat mérlegre _____, a szükségesség és arányosság tesztjét alkalmazta.",
+      "sentence": "_____ nyugodtan megbeszéljük ezt holnap reggel, mielőtt bármit aláírunk!",
       "options": [
-        "téve",
-        "tett",
-        "teendő",
-        "tételben"
+        "Hadd",
+        "Csak",
+        "Alig",
+        "Már"
       ],
       "correct": 0,
       "teaches": [
-        "participial-clauses"
+        "optative-subjunctive"
       ]
     },
     {
-      "id": "c1-test-human-dignity-absoluteness",
+      "id": "c1-test-scalar-adverbs",
       "type": "dropdown",
-      "sentence": "Az Alkotmánybíróság az emberi méltósághoz való jogot minden más alapjog _____ tekinti, amelyből a többi levezethető.",
+      "sentence": "Az elmúlt öt évben _____ nőtt azoknak a száma, akik részben otthonról dolgoznak.",
       "options": [
-        "anyajogának",
-        "melléktermékének",
-        "kivételének",
-        "ellentétének"
+        "véletlenül",
+        "helytelenül",
+        "számottevően",
+        "hiába"
       ],
-      "correct": 0,
-      "teaches": [
-        "evaluative-stance"
-      ]
-    },
-    {
-      "id": "c1-test-causal-ratio-decidendi",
-      "type": "dropdown",
-      "sentence": "A testület döntése nem esetleges politikai megfontolásokra, hanem szigorúan a korábbi határozatok ratio decidendi-jére _____ épült.",
-      "options": [
-        "támaszkodva",
-        "támaszkodott",
-        "támaszkodni",
-        "támaszkodandó"
-      ],
-      "correct": 0,
-      "teaches": [
-        "participial-clauses"
-      ]
-    },
-    {
-      "id": "c1-test-invisible-constitution",
-      "type": "dropdown",
-      "sentence": "Sólyom László doktrínája szerint az írott alaptörvény mögött meghúzódó láthatatlan alkotmány az alkotmányosság erkölcsi és elvi _____ biztosítja.",
-      "options": [
-        "koherenciáját",
-        "szétesését",
-        "törlését",
-        "másolatát"
-      ],
-      "correct": 0,
-      "teaches": [
-        "essay-oratory-style"
-      ]
-    },
-    {
-      "id": "c1-test-constitutional-tradition-adv",
-      "type": "dropdown",
-      "sentence": "A nemzet az alkotmányos jogfolytonosság talaján szilárdan _____ utasította el az oktrojált olmützi alkotmányt.",
-      "options": [
-        "állva",
-        "állt",
-        "állandó",
-        "állvánként"
-      ],
-      "correct": 0,
-      "teaches": [
-        "evaluative-stance"
-      ]
-    },
-    {
-      "id": "c1-test-passive-resistance-participle",
-      "type": "dropdown",
-      "sentence": "Az önkényuralmi hatalommal való kollaborációt elvből _____ polgárok megóvták a nemzet jogi méltóságát.",
-      "options": [
-        "megtagadó",
-        "megtagadott",
-        "megtagadandó",
-        "megtagadva"
-      ],
-      "correct": 0,
-      "teaches": [
-        "participial-clauses"
-      ]
-    },
-    {
-      "id": "c1-test-deontic-szabad",
-      "type": "dropdown",
-      "sentence": "A hatóságnak senkit sem _____ megkülönböztetnie származása miatt.",
-      "options": [
-        "szabad",
-        "kell",
-        "lehet",
-        "érdemes"
-      ],
-      "correct": 0,
-      "teaches": [
-        "formal-obligation"
-      ]
-    },
-    {
-      "id": "c1-test-comparative-compromise",
-      "type": "dropdown",
-      "sentence": "Deák Ferenc politikája sokkal _____ a nemzet polgári megmaradását, semmint a heroikus nemzethalált választotta.",
-      "options": [
-        "inkább",
-        "jobban",
-        "kevésbé",
-        "többet"
-      ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "scalar-adverbs"
       ]
     },
     {
-      "id": "c1-test-democratic-renewal-syntax",
+      "id": "c1-test-framing-markers",
       "type": "dropdown",
-      "sentence": "_____ mértékben erősödik a társadalmi szolidaritás, olyan mértékben szorul vissza a politikai önkény.",
+      "sentence": "_____ a lakhatási költségeket illeti, a pályakezdők egyre gyakrabban bérelnek közösen lakást.",
       "options": [
-        "Amilyen",
-        "Milyen",
-        "Amennyi",
-        "Akkora"
-      ],
-      "correct": 0,
-      "teaches": [
-        "evaluative-stance"
-      ]
-    },
-    {
-      "id": "c1-test-civil-disobedience-framing",
-      "type": "dropdown",
-      "sentence": "A törvényes sztrájkjog adminisztratív ellehetetlenítésére _____, a pedagógusok a polgári engedetlenség eszközéhez nyúltak.",
-      "options": [
-        "válaszul",
-        "tekintettel",
-        "viszont",
-        "céljából"
+        "Ami",
+        "Amely",
+        "Aki",
+        "Az"
       ],
       "correct": 0,
       "teaches": [
@@ -336,178 +258,233 @@
       ]
     },
     {
-      "id": "c1-test-grassroots-municipal-critique",
+      "id": "c1-test-preverb-nuance",
       "type": "dropdown",
-      "sentence": "A központi kormányzat a forrásokat politikai bosszúból _____ próbálta megtörni a szabad városok autonómiáját.",
+      "sentence": "András sokáig próbálta _____ a félreértést, de csak a személyes találkozó után tisztázódott minden.",
       "options": [
-        "elvonva",
-        "elvont",
-        "elvonandó",
-        "elvonásra"
+        "elkönyvelni",
+        "lebeszélni",
+        "túlélni",
+        "kibogozni"
       ],
-      "correct": 0,
+      "correct": 3,
       "teaches": [
-        "evaluative-stance"
+        "preverb-nuance-c1"
       ]
     },
     {
-      "id": "c1-test-environmental-sovereignty-modal",
+      "id": "c1-test-conclusive-markers",
       "type": "dropdown",
-      "sentence": "Az államnak feltétlenül kötelessége _____ a polgárok egészséges ivóvízkészlethez való alkotmányos jogát.",
+      "sentence": "_____ az új közlekedési rend gyorsabbá és kiszámíthatóbbá tette a reggeli bejutást.",
       "options": [
-        "garantálnia",
-        "garantálja",
-        "garantált",
-        "garantálandó"
+        "Ellenben",
+        "Összességében",
+        "Ámbár",
+        "Holott"
       ],
-      "correct": 0,
+      "correct": 1,
+      "teaches": [
+        "conclusive-markers"
+      ]
+    },
+    {
+      "id": "c1-test-epistemic-modality",
+      "type": "dropdown",
+      "sentence": "Meg még mindig nem válaszolt az üzenetemre; biztosan hosszú megbeszélésen _____.",
+      "options": [
+        "lennie",
+        "lesz már",
+        "lehet",
+        "legyen"
+      ],
+      "correct": 2,
+      "teaches": [
+        "epistemic-modality"
+      ]
+    },
+    {
+      "id": "c1-test-spoken-discourse-particles",
+      "type": "choice",
+      "prompt": "Egy baráti beszélgetésben melyik mondat használja természetesen a „végül is” kifejezést?",
+      "options": [
+        "A végül is szerint a szerződés érvényben marad harminc napig.",
+        "Hát, végül is nem volt rossz ötlet előbb vonatra szállni, így elkerültük a dugót.",
+        "Végül is tizenöt napon belül kérjük a hiánypótlás benyújtását.",
+        "A bíróság végül is elutasításban részesítette a kereseti kérelmet."
+      ],
+      "correct": 1,
+      "teaches": [
+        "spoken-discourse-particles"
+      ]
+    },
+    {
+      "id": "c1-test-formal-obligation",
+      "type": "dropdown",
+      "sentence": "A bérbeadónak szerződés szerint _____ időben elvégeznie a fűtésrendszer éves karbantartását.",
+      "options": [
+        "szabad",
+        "érdemes",
+        "lehet",
+        "kötelessége"
+      ],
+      "correct": 3,
       "teaches": [
         "formal-obligation"
       ]
     },
     {
-      "id": "c1-test-conclusive-democratic-horizon",
+      "id": "c1-test-future-participle-ando",
+      "type": "text-input",
+      "sentence": "A pályázathoz a határidőig (benyújt + -andó) _____ dokumentumok listája a honlapon elérhető.",
+      "answer": "benyújtandó",
+      "teaches": [
+        "future-participle-ando"
+      ]
+    },
+    {
+      "id": "c1-test-participial-clauses",
       "type": "dropdown",
-      "sentence": "_____ soron a magyar társadalom szabadságszeretete és európai elkötelezettsége megkérdőjelezhetetlen.",
+      "sentence": "A független kutatócsoport által tavaly _____ jelentés egyértelműen cáfolja a korábbi becslést.",
       "options": [
-        "Végső",
-        "Első",
-        "Köztes",
-        "Minden"
+        "publikált",
+        "publikálva",
+        "publikálni",
+        "publikálták"
       ],
       "correct": 0,
       "teaches": [
-        "conclusive-markers"
+        "participial-clauses"
       ]
     }
   ],
   "writingTask": {
     "id": "hu-c1-writing",
-    "title": "Akadémiai és közéleti esszé: A jogállam és a cselekvő állampolgárság jövője",
-    "prompt": "Írj egy 120–180 szavas akadémiai vagy közéleti esszét a jogállami intézmények védelméről és a cselekvő állampolgárság szerepéről Magyarországon! Alkalmazz tömörítő participiális szerkezeteket, fejts ki érveket és ellenérveket skálaszerű határozókkal és korrelatív mondatokkal, vonj le megalapozott következtetést konkluzív diskurzusjelölőkkel!",
-    "context": "Használj emelkedett C1 szintű stílusregisztert, tömörítő igeneveket, deontikus modális elemeket és arányos korrelációkat.",
-    "minWords": 120,
+    "title": "Érvelő esszé: Munka, kiégés és mesterséges intelligencia",
+    "prompt": "Írj egy 200–250 szavas érvelő esszét vagy véleménycikket a következő kérdésről: Hogyan őrizhető meg a munka és a magánélet egyensúlya egy olyan világban, ahol a mesterséges intelligencia és a folyamatos elérhetőség egyre nagyobb tempót diktál? Mutass be legalább két különböző nézőpontot, reagálj egy lehetséges ellenérvre, használj árnyaló és következtető kifejezéseket, és fogalmazz meg konkrét, életszerű javaslatokat a munkáltatóknak és a munkavállalóknak!",
+    "context": "Alkalmazz világos, igényes C1 szintű stílust: tömörített szerkezeteket, pontos vonzatokat, távolságtartó és értékelő fordulatokat, valamint jól felépített bekezdéseket.",
+    "minWords": 200,
     "targetKeywords": [
       "mindazonáltal",
-      "jogállamiság",
-      "kötelesség",
-      "tekintettel",
-      "végső soron"
+      "feltehető",
+      "számottevő",
+      "felelősség",
+      "végső soron",
+      "szempont"
     ],
     "teaches": [
+      "rhetorical-argument",
       "evaluative-stance",
-      "conclusive-markers",
-      "formal-obligation"
+      "conclusive-markers"
     ]
   },
   "speakingTask": {
     "id": "hu-c1-speaking",
-    "title": "Retorikai expozé: Technológiai etika, környezetvédelem vagy jogállami megújulás",
-    "prompt": "Tarts egy 60–90 másodperces retorikai felszólalást vagy vitaindító beszédet! Fejtsd ki álláspontodat a mesterséges intelligencia etikai határairól, a természeti erőforrások védelméről vagy a független intézmények megőrzéséről. Alkalmazz retorikai cáfolatot, episztemikus távolságtartást és emelkedett értékelő határozókat!",
-    "minSeconds": 45,
+    "title": "Véleménykifejtés: Mai kihívások élőbeszédben",
+    "prompt": "Tarts egy 90–120 másodperces összefüggő beszédet! Válassz egyet a következő három témából: (1) Városi lakhatás és tömegközlekedés – hogyan lehetne élhetőbbé tenni az ingázást? (2) Generációs különbségek a munkahelyen – mit tanulhatnak egymástól a fiatalok és a tapasztalt kollégák? (3) Tájékozódás a médiában – hogyan ismerjük fel a megbízható forrásokat és a félrevezető főcímeket? Használj természetes összekötő és árnyaló fordulatokat, mérlegelj érveket és ellenérveket, majd vond le a saját következtetésedet!",
+    "minSeconds": 60,
     "targetKeywords": [
-      "feltehetően",
-      "kibernetikailag",
-      "véleményem szerint",
-      "nélkülözhetetlen",
-      "mindent egybevetve"
+      "tulajdonképpen",
+      "feltehető",
+      "szempont",
+      "érdemes",
+      "összességében"
     ],
     "teaches": [
-      "evaluative-stance",
+      "spoken-discourse-particles",
       "framing-markers",
       "conclusive-markers"
     ]
   },
   "readingSection": {
     "id": "rs-c1-hu",
-    "title": "Olvasásértés: A szabadság intézményei és a társadalmi felelősség",
-    "passage": "A modern közép-európai demokráciák történelmi tapasztalata azt bizonyítja, hogy az alkotmányos jogállam nem pusztán jogszabályok és formális intézmények összessége, hanem a polgárok mindennapi erkölcsi felelősségvállalásán alapuló élő kultúra. Deák Ferenc és Bibó István közjogi gondolkodása egyaránt arra figyelmeztet, hogy amint a társadalom feladja az elvi ellenállást a hatalmi önkénnyel szemben, a szabadságjogok visszaszerzése rendkívül nehézzé és bizonytalanná válik.\nA huszonegyedik század kihívásai – a digitális megfigyelő állam kiépülése, az információs ökoszisztéma algoritmusok általi monopolizálása, valamint a természeti erőforrások ipari feláldozása – új próbák elé állítják a polgári önrendelkezést. A független igazságszolgáltatás, a szabad sajtó és a helyi önkormányzatiság megroppantása nem elszigetelt jelenség, hanem a hatalom centralizációjának szerves része. A jogállam megvédése ezért nem szűkíthető le a választásokon való részvételre: a cselekvő állampolgárság, a civil engedetlenség és az ökológiai felelősségvállalás nélkülözhetetlen eszközökké váltak.\nVégső soron a demokratikus megújulás kulcsa a bibói értelemben vett félelemmentességben és a kölcsönös szolidaritásban rejlik. Amilyen mértékben képes a társadalom felülemelkedni a polarizáción és megfogalmazni a jogállami normák sérthetetlen minimumát, olyan mértékben válik megdönthetetlenné Magyarország helye az európai demokratikus közösségben.",
+    "title": "Olvasásértés: Városi mobilitás, lakhatás és élhető közterek",
+    "passage": "Az utóbbi évtizedben a nagyvárosok és vonzáskörzetük közötti mindennapi ingázás alaposan átalakította a családok időbeosztását és a lakáspiacot. Ahogyan a belvárosi bérleti díjak és lakásárak egyre nehezebben elérhetővé váltak, sok fiatal pár és középkorú család költözött ki az agglomerációba, abban bízva, hogy nyugodtabb környezetre és nagyobb élettérre talál. Ugyanakkor a kiköltözés rejtett költségei gyakran csak hónapokkal később mutatkoznak meg: a napi két-három órás út, az állandó torlódások és az iskolába vagy edzésre való szállítás kiszámíthatatlansága számottevően csökkenti a szabadidőt és növeli a feszültséget.\nSzámos városrendező szerint a megoldás nem pusztán az utak szélesítésében rejlik, hiszen a nagyobb kapacitás általában újabb autókat vonz. Sokkal inkább arra volna szükség, hogy a kötöttpályás tömegközlekedés – a vasút, a helyiérdekű vonalak és a villamoshálózat – sűrűbben, pontosabban és kényelmesebb átszállásokkal kapcsolja össze a külvárosokat a munkahelyi központokkal. Ezzel párhuzamosan az élhető közterek, az árnyékos parkok, a biztonságos kerékpárutak és a helyi kisboltok arra ösztönzik a lakókat, hogy ne csak aludni járjanak haza, hanem valódi közösségi életet építsenek a saját negyedükben.\nTermészetesen egyetlen közlekedési vagy lakáspolitikai döntés sem old meg minden nehézséget egyik napról a másikra. Feltéve azonban, hogy az önkormányzatok, a közlekedési szolgáltatók és a helyi lakosok rendszeresen egyeztetnek egymással, a kis lépésekben megvalósított fejlesztések hosszú távon érezhetően javíthatják a városi életminőséget. Összességében nem csupán gyorsabb utazásról van szó, hanem arról, hogy milyen városban akarunk élni tíz vagy húsz év múlva.",
     "questions": [
       {
         "id": "rs-c1-hu-01",
         "type": "reading-mc",
-        "question": "A szöveg szerint miért nem elegendő pusztán az intézmények létezése a jogállam fenntartásához?",
+        "question": "A szöveg szerint miért okoz gyakran csalódást az agglomerációba való kiköltözés?",
         "options": [
-          "Mert az intézmények fenntartása túl sok költségvetési forrást emészt fel.",
-          "Mert a jogállam élő polgári kultúrát és mindennapi erkölcsi felelősségvállalást követel.",
-          "Mert a digitális korban az összes hagyományos intézményt szoftverek váltják fel.",
-          "Mert a jogszabályokat a nemzetközi szervezetek írják a helyi parlamentek helyett."
+          "Mert a külvárosokban szigorúan tilos új parkokat és kerékpárutakat létesíteni.",
+          "Mert a magasabb fűtési számlák azonnal meghaladják a belvárosi bérleti díjakat.",
+          "Mert a hosszú napi ingázás és a torlódások elveszik a szabadidőt és fokozzák a stresszt.",
+          "Mert a családok többsége néhány hét után elveszíti a munkahelyét."
         ],
-        "correct": 1
+        "correct": 2
       },
       {
         "id": "rs-c1-hu-02",
         "type": "reading-mc",
-        "question": "Milyen összefüggést állapít meg a szerző a társadalmi szolidaritás és a hatalmi önkény között?",
+        "question": "Miért nem tartják a városrendezők tartós megoldásnak pusztán az utak szélesítését?",
         "options": [
-          "A gazdasági fejlődés automatikusan felszámolja az önkényuralmi törekvéseket.",
-          "A szolidaritás és a félelemmentesség erősödésével arányosan gyengül az önkény mozgástere.",
-          "A civil szervezeteknek nem szabad politikai kérdésekkel foglalkozniuk.",
-          "A központi hatalom mindig garantálja a helyi közösségek független működését."
+          "Mert a nagyobb kapacitás jellemzően még több autós forgalmat vonz.",
+          "Mert az autók már teljesen eltűntek a belvárosi negyedekből.",
+          "Mert az önkormányzatoknak nincs joguk közúti fejlesztésekről dönteni.",
+          "Mert a kerékpárosok gyorsabbak, mint a távolsági vasúti járatok."
         ],
-        "correct": 1
+        "correct": 0
       },
       {
         "id": "rs-c1-hu-03",
         "type": "true-false-not-stated",
-        "statement": "Deák Ferenc és Bibó István közjogi gondolkodása szerint az elvi ellenállás feladása veszélyezteti a szabadságjogok megmaradását.",
-        "correct": 0
+        "statement": "A szerző szerint a lakáspolitikai és közlekedési fejlesztések azonnal, egyetlen intézkedéssel megoldanak minden gondot.",
+        "correct": 1
       },
       {
         "id": "rs-c1-hu-04",
         "type": "true-false-not-stated",
-        "statement": "A szerző szerint a legtöbb közép-európai ország már elvesztette a jogállamiságát.",
+        "statement": "A szöveg szerint a budapesti ingázók átlagosan negyven percet töltenek vonaton naponta.",
         "correct": 2
       },
       {
         "id": "rs-c1-hu-05",
         "type": "gapped-text",
-        "textWithGap": "A huszonegyedik század kihívásai új próbák elé állítják a polgári önrendelkezést. [___] A jogállam megvédése ezért nem szűkíthető le a választásokon való részvételre: a cselekvő állampolgárság nélkülözhetetlen eszközzé vált.",
+        "textWithGap": "Sok fiatal pár költözött ki az agglomerációba, abban bízva, hogy nyugodtabb környezetre talál. [___] Sokkal inkább arra volna szükség, hogy a kötöttpályás tömegközlekedés pontosabban kapcsolja össze a külvárosokat a központokkal.",
         "options": [
-          "A független igazságszolgáltatás, a szabad sajtó és a helyi önkormányzatiság megroppantása a hatalom centralizációjának szerves része.",
-          "Az ipari termelés növekedése minden korábbinál tisztábbá tette a Kárpát-medence természetes folyóit és tavait.",
-          "A modern európai államokban a technológia teljesen feleslegessé tette az emberi döntéshozatalt és a törvényhozást."
+          "A belvárosi mozik és színházak látogatottsága ezért rekordot döntött az elmúlt nyáron.",
+          "Ugyanakkor a rejtett költségek hamar jelentkeznek, és az utak puszta szélesítése sem jelent tartós választ.",
+          "Emiatt minden önkormányzat leállította a parkok és játszóterek felújítását."
         ],
-        "correct": 0
+        "correct": 1
       }
     ]
   },
   "listeningSection": {
-    "id": "ls-c1-jogallam",
-    "title": "Rádióinterjú a jogállamiságról",
-    "context": "Egy rádióműsor vendége alkotmányjogász.",
+    "id": "ls-c1-munkahely",
+    "title": "Podcastbeszélgetés a kiégésről és a négynapos munkahétről",
+    "context": "Egy munkahelyi életmóddal foglalkozó podcast műsorvezetője egy munkapszichológussal beszélget.",
     "previewSeconds": 40,
     "audio": {
       "turns": [
         {
           "speaker": "Műsorvezető",
           "gender": "female",
-          "text": "Vendégünk Kovács Gábor alkotmányjogász. Professzor úr, miért hangsúlyozza, hogy a jogállam nem pusztán intézmények összessége?"
+          "text": "Ma arról beszélgetünk Károllyal, hogy a négynapos munkahét valóban megoldás-e a kiégésre. Mondd, Károly, tényleg ennyire egyszerű a képlet?"
         },
         {
-          "speaker": "Professzor",
+          "speaker": "Károly",
           "gender": "male",
-          "text": "Mert a törvények betűje önmagában nem véd meg senkit. Ha a polgárok nem érzik magukénak a jogállami normákat, azok kiüresedhetnek, mindazonáltal formálisan továbbra is érvényben maradnak."
+          "text": "Hát, végül is bárcsak ilyen egyszerű volna! A négynapos hét sokat segíthet, feltéve, hogy a cég valóban átgondolja a munkafolyamatokat, és nem egyszerűen öt napnyi feladatot próbál belesűríteni négybe."
         },
         {
           "speaker": "Műsorvezető",
           "gender": "female",
-          "text": "Tehát az intézmények védelme önmagában kevés?"
+          "text": "Tehát ha csak rövidebb lesz a hét, de minden megbeszélés megmarad, akkor visszájára fordul a kísérlet?"
         },
         {
-          "speaker": "Professzor",
+          "speaker": "Károly",
           "gender": "male",
-          "text": "Úgy van. Az Alkotmánybíróság, a független bíróságok és a szabad sajtó nélkülözhetetlenek, ám tartósan csak akkor működnek, ha a társadalom elvárja tőlük a pártatlanságot. Feltehetően ez a legnagyobb tanulság az elmúlt évtizedekből."
+          "text": "Pontosan. Feltehetőleg még nagyobb lenne a nyomás, és estére mindenki teljesen kimerülne. Ami igazán számít, az a felesleges értesítések és az állandó elérhetőség visszaszorítása."
         },
         {
           "speaker": "Műsorvezető",
           "gender": "female",
-          "text": "És mit tehet az egyszerű állampolgár?"
+          "text": "Mit mondasz azoknak a vezetőknek, akik attól tartanak, hogy pénteken megáll a munka és csökken a bevétel?"
         },
         {
-          "speaker": "Professzor",
+          "speaker": "Károly",
           "gender": "male",
-          "text": "Nem szabad lemondania a részvételről: a választás mellett a civil szerveződés és a tájékozott közbeszéd is a jogállam védelmét szolgálja."
+          "text": "Érthető az óvatosságuk, viszont egyelőre több hazai és nemzetközi próbaidőszak is arra utal, hogy a kipihentebb csapat ritkábban hibázik és kisebb a fluktuáció. Összességében nem csodaszer, de érdemes kis lépésben kipróbálni, például rugalmasabb ügyeleti beosztással."
         }
       ]
     },
@@ -515,50 +492,54 @@
       {
         "id": "ls-c1-hu-01",
         "type": "listening-mc",
-        "question": "Mit állít a professzor a törvények betűjéről?",
+        "question": "Milyen feltétellel segíthet Károly szerint a négynapos munkahét?",
         "options": [
-          "Önmagában nem nyújt elegendő védelmet",
-          "Teljes védelmet biztosít a polgároknak",
-          "Fölösleges, ha vannak független bíróságok"
+          "Ha a dolgozók hétvégén is válaszolnak az üzenetekre.",
+          "Ha a cég átszervezi a munkafolyamatokat, és nem sűríti öt nap munkáját négybe.",
+          "Ha minden csapat azonnal csökkenti a fizetéseket."
         ],
-        "correct": 0,
-        "evidence": "A törvények betűje önmagában nem véd meg senkit."
+        "correct": 1,
+        "evidence": "Feltéve, hogy a cég valóban átgondolja a munkafolyamatokat, és nem egyszerűen öt napnyi feladatot próbál belesűríteni négybe.",
+        "explanation": "Károly kiemeli, hogy a munkaszervezés átalakítása nélkül a négynapos munkahét nem csökkenti a terhelést."
       },
       {
         "id": "ls-c1-hu-02",
         "type": "listening-mc",
-        "question": "Mi történhet a jogállami normákkal, ha a polgárok nem érzik magukénak őket?",
+        "question": "Mi történne Károly szerint, ha a felesleges megbeszélések és az állandó elérhetőség megmaradna?",
         "options": [
-          "Kiüresedhetnek, bár formálisan érvényben maradnak",
-          "Automatikusan hatályukat vesztik",
-          "A bíróságok újra megalkotják őket"
+          "Még nagyobb lenne a nyomás, és estére mindenki kimerülne.",
+          "A csapat azonnal kétszer olyan gyorsan dolgozna.",
+          "Teljesen megszűnne a kiégés veszélye."
         ],
         "correct": 0,
-        "evidence": "Kiüresedhetnek, mindazonáltal formálisan továbbra is érvényben maradnak."
+        "evidence": "Feltehetőleg még nagyobb lenne a nyomás, és estére mindenki teljesen kimerülne.",
+        "explanation": "Ha a régi terhelés változatlan marad, a rövidebb hét ellenkező hatást ér el."
       },
       {
         "id": "ls-c1-hu-03",
         "type": "listening-mc",
-        "question": "Mikor működnek tartósan az intézmények a professzor szerint?",
+        "question": "Milyen eredményekre utalnak Károly szerint az eddigi próbaidőszakok?",
         "options": [
-          "Ha a társadalom elvárja tőlük a pártatlanságot",
-          "Ha minél több törvény szabályozza őket",
-          "Ha a sajtó nem foglalkozik velük"
+          "Minden cégnél teljesen megállt az ügyfélszolgálat pénteken.",
+          "A vezetők mindenhol eltörölték a szabadságokat.",
+          "A kipihentebb csapat ritkábban hibázik, és kisebb a fluktuáció."
         ],
-        "correct": 0,
-        "evidence": "Csak akkor működnek, ha a társadalom elvárja tőlük a pártatlanságot."
+        "correct": 2,
+        "evidence": "A kipihentebb csapat ritkábban hibázik és kisebb a fluktuáció.",
+        "explanation": "Károly a jobb munkaminőséget és az alacsonyabb munkahelyi elvándorlást említi."
       },
       {
         "id": "ls-c1-hu-04",
         "type": "true-false-not-stated",
-        "statement": "A professzor szerint az állampolgárok szerepe a szavazásra korlátozódik.",
+        "statement": "Károly szerint a négynapos munkahét minden vállalatnál csodaszerként azonnal működik.",
         "correct": 1,
-        "evidence": "A választás mellett a civil szerveződés és a közbeszéd is a jogállam védelmét szolgálja."
+        "evidence": "Összességében nem csodaszer, de érdemes kis lépésben kipróbálni.",
+        "explanation": "Károly kifejezetten árnyalja a képet: nem csodaszernek, hanem óvatosan kipróbálható eszköznek tartja."
       },
       {
         "id": "ls-c1-hu-05",
         "type": "true-false-not-stated",
-        "statement": "A professzor jelenleg az Alkotmánybíróság tagja.",
+        "statement": "Károly maga már három éve négynapos munkahéten dolgozik.",
         "correct": 2
       }
     ]

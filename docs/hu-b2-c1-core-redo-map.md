@@ -1,6 +1,6 @@
 # Hungarian B2 & C1 Core-Only Surgical Redo — Locked Map & Spec (2026-12-24)
 
-**Signed off by user:** 2026-12-24 (`ROADMAP.md` Item 168).  
+**Signed off by user:** 2026-12-24 (`ROADMAP.md` Item 168). **COMPLETED 2026-12-31** (36/36 HU B2 core + 36/36 HU C1 core + `content/hu/tests/c1-test.json` + Phase 4 HU Sync & audio audit).  
 **Scope:** HU B2 `core` (36 units) + HU C1 `core` (36 units) + `content/hu/tests/c1-test.json`. Both 36-unit `culture` tracks remain frozen and untouched.  
 **Listening audio cap (signed off 2026-12-24):** **1 listening item per lesson** (`listening-choice` / `dictation` alternating) across HU B2 core (216 items) and HU C1 core (216 items; 10.2% share in C1; ~34.5k chars one-time R2 `TTS_CACHE` synthesis = 3.5% of Chirp 3: HD's 1M char/month free tier).
 
