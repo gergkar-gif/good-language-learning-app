@@ -31,8 +31,12 @@ APIs behind `Capacitor.isNativePlatform()` so the web app stays untouched.
   `https://localhost`. Allow `https://localhost` in Worker CORS headers
   (`sync`, `stt`, `tts`, `bugreport`, `gloss-ai`) and handle Turnstile for
   native builds.
-- **Optional native polish:** Android Back button (`@capacitor/app`), safe-area
-  / status bar (`@capacitor/status-bar`), haptics (`@capacitor/haptics`), local
+- **Optional native polish:** Android Back button (`@capacitor/app`), system bar
+  style (`Capacitor.Plugins.SystemBars.setStyle` in `engine/theme.js`, with
+  `"SystemBars": { "insetsHandling": "disable" }` in `capacitor.config.json` so
+  Capacitor 9's `DecorView` listener does not strip native padding on WebView ≥
+  140 when `viewport-fit=cover` is set — `MainActivity.java` pads
+  `android.R.id.content` directly), haptics (`@capacitor/haptics`), local
   review reminders (`@capacitor/local-notifications`).
 
 ## 2. Build and sign the `.aab` (you)
