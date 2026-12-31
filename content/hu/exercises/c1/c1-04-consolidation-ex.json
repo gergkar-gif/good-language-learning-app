@@ -6,15 +6,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Which opening grants a point before a refutation?",
+      "question": "Which sentence uses a rhetorical question to argue that action is urgent?",
       "options": [
-        "Bármennyire is vonzónak tűnik az elképzelés...",
-        "Mivel az elképzelés vonzónak tűnik...",
-        "Ezért az elképzelés vonzónak tűnik..."
+        "Mikor kezdődik a délutáni sajtótájékoztató?",
+        "Ki tagadhatná, hogy a reform ma már elodázhatatlan?",
+        "Hány oldal terjedelmű a leadott jegyzőkönyv?"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "concessive-indefinites"
+        "rhetorical-questions"
       ]
     },
     {
@@ -22,15 +22,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "What does *épp ellenkezőleg* do?",
+      "question": "Which sentence properly uses korántsem and épp ellenkezőleg?",
       "options": [
-        "It reverses the thesis that the opponent has set up.",
-        "It creates a balanced compromise between the two sides.",
-        "It expresses slight uncertainty about the force of the arguments."
+        "A kérdés korántsem nem egyszerű; épp ellenkezőleg, biztosan az.",
+        "Korántsem a válasz épp ellenkezőleg érkezett meg péntek reggel.",
+        "A kérdés korántsem egyszerű; épp ellenkezőleg, alapos mérlegelést kíván."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "discourse-particles"
+        "rhetorical-argument"
       ]
     },
     {
@@ -40,24 +40,24 @@
       "stage": "recognize",
       "pairs": [
         [
-          "bármennyire is",
-          "no matter how much"
+          "tetszetős",
+          "appealing, plausible-sounding"
         ],
         [
-          "korántsem",
-          "by no means"
-        ],
-        [
-          "épp ellenkezőleg",
-          "quite the contrary"
+          "mellébeszélés",
+          "evasion"
         ],
         [
           "önellentmondás",
           "self-contradiction"
         ],
         [
-          "ostoroz",
-          "to scourge"
+          "szembesítés",
+          "confrontation"
+        ],
+        [
+          "kérlelhetetlen",
+          "relentless"
         ]
       ],
       "teaches": [
@@ -67,32 +67,27 @@
     {
       "id": "c1-04-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A reformok ügye mostanra _____ feladattá vált.",
-      "hint": "unpostponable",
-      "english": "The matter of the reforms has by now become an urgent task that cannot be put off.",
+      "sentence": "Legyen _____ így, a javaslat akkor sem oldja meg a fő problémát.",
+      "hint": "even if that were so",
+      "answer": "bár",
+      "english": "Even if that were so, the proposal still does not solve the main problem.",
       "teaches": [
-        "c1-polemics-refutation-vocab"
-      ],
-      "answers": [
-        "elodázhatatlan",
-        "halaszthatatlan"
+        "rhetorical-argument"
       ]
     },
     {
       "id": "c1-04-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A bírálók elmélete nyilvánvaló belső _____ torkollik.",
-      "hint": "önellentmondás, noun, 'into'",
-      "english": "The critics' theory ends in an obvious internal self-contradiction.",
+      "sentence": "Ha nem hagyunk teret a vitának, a szabályozás könnyen a _____ fordul.",
+      "hint": "backfires, turns into its opposite",
+      "answer": "visszájára",
+      "english": "If we leave no room for debate, the regulation easily backfires.",
       "teaches": [
-        "c1-polemics-refutation-vocab"
-      ],
-      "answers": [
-        "önellentmondásba"
+        "rhetorical-argument"
       ]
     },
     {
@@ -100,26 +95,21 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A helyzet _____ volt olyan egyszerű, mint ahogyan a hivatalos jelentések állították.",
-      "hint": "by no means",
-      "english": "The situation was by no means as simple as the official reports claimed.",
+      "sentence": "_____ joggal állítható-e, hogy a hallgatás segít a válság megoldásában?",
+      "hint": "rhetorical question opener",
+      "answer": "Vajon",
+      "english": "Can it rightly be claimed that silence helps resolve the crisis?",
       "teaches": [
-        "discourse-particles"
-      ],
-      "answers": [
-        "korántsem",
-        "egyáltalán nem"
+        "rhetorical-questions"
       ]
     },
     {
       "id": "c1-04-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "Ha ezt elfogadnánk, abból az _____, hogy a felelősség teljesen megszűnik.",
-      "hint": "would follow / következik, cond 3sg",
-      "answer": "következne",
-      "english": "If we accepted this, from that it would follow that responsibility ceases entirely.",
+      "sentence": "A túlzott szigor könnyen visszájára fordul, ezért józan észre van szükség.",
+      "english": "Excessive strictness easily backfires, so common sense is needed.",
       "teaches": [
         "rhetorical-argument"
       ]
@@ -129,14 +119,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "_____ joggal állítható-e, hogy a társadalom felkészült a változásokra?",
-      "hint": "I wonder",
-      "english": "Can it indeed rightly be claimed that society is prepared for the changes?",
+      "sentence": "A cikk állítása _____ igaz; pontosításra és hiteles forrásokra van szükség.",
+      "hint": "by no means, far from",
+      "answer": "korántsem",
+      "english": "The article's claim is by no means true; clarification and credible sources are needed.",
       "teaches": [
         "rhetorical-questions"
-      ],
-      "answers": [
-        "Vajon"
       ]
     },
     {
@@ -144,75 +132,106 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "context",
-      "question": "What is the most important step in a reductio ad absurdum?",
+      "question": "Which sentence answers a shaky policy with calm consequence-testing?",
       "options": [
-        "Starting from the opponent's claim and deriving an absurd consequence.",
-        "Doubting the opponent's credibility because of his earlier words.",
-        "Steering the partner's attention away from the main arguments."
+        "Ha minden kritikát elhallgattatnánk, abból az következne, hogy vakon haladnánk.",
+        "Az ilyen szép ötletek általában jól működnek az egész országban.",
+        "Felesleges tovább gondolkodni, hiszen már a vezetőség aláírta a papírt."
       ],
       "correct": 0,
       "teaches": [
-        "rhetorical-argument"
+        "rhetorical-questions"
       ]
     },
     {
       "id": "c1-04-consolidation-10",
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Kérdező",
+          "text": "Nem fél attól, hogy az éles bírálat elijeszti az olvasókat?"
+        },
+        {
+          "speaker": "Publicista",
+          "text": "_____: az őszinte szó nélkül az újság elveszíti a hitelességét."
+        }
+      ],
+      "options": [
+        "Némiképp igen",
+        "Épp ellenkezőleg",
+        "Mindeddig nem"
+      ],
+      "correct": 1,
+      "teaches": [
+        "rhetorical-questions"
+      ],
+      "distractor_skills": {
+        "0": "epistemic-hedging",
+        "2": "epistemic-hedging"
+      }
+    },
+    {
+      "id": "c1-04-consolidation-11",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "produce",
       "tiles": [
         "A",
-        "tisztánlátás",
-        "és",
-        "az",
-        "önámítás",
-        "nem",
-        "fér",
-        "össze."
+        "bátor",
+        "publicisztika",
+        "sarkított",
+        "szólamok",
+        "helyett",
+        "valódi",
+        "szembesítést",
+        "kínál."
       ],
       "solution": [
         "A",
-        "tisztánlátás",
-        "és",
-        "az",
-        "önámítás",
-        "nem",
-        "fér",
-        "össze."
+        "bátor",
+        "publicisztika",
+        "sarkított",
+        "szólamok",
+        "helyett",
+        "valódi",
+        "szembesítést",
+        "kínál."
       ],
-      "english": "Clear sight and self-delusion do not go together.",
+      "english": "Brave opinion journalism offers genuine confrontation instead of overstated slogans.",
       "teaches": [
         "essay-oratory-style"
-      ]
-    },
-    {
-      "id": "c1-04-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write a tactical refutation using 'Bármennyire is... mégis...'.",
-          "answer": "Bármennyire is vonzó a gyors siker, a hosszú távú kockázatok mégis elfogadhatatlanok."
-        }
-      ],
-      "teaches": [
-        "rhetorical-argument"
       ]
     },
     {
       "id": "c1-04-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write a reductio ad absurdum argument exposing an internal contradiction.",
-          "answer": "Ha elfogadnánk ezt a tételt, abból az következne, hogy az igazság a többség szeszélye szerint változik."
+          "prompt": "Write a two-part rebuttal granting an idea with 'bármennyire is' and rejecting it clearly.",
+          "answer": "Bármennyire is tetszetős a javaslat, a gyakorlati csőd miatt határozottan visszautasítjuk."
         }
       ],
       "teaches": [
-        "rhetorical-argument"
+        "rhetorical-questions"
+      ]
+    },
+    {
+      "id": "c1-04-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Close a debate comment with a rhetorical question using 'ki tagadhatná' or 'vajon …-e'.",
+          "answer": "Ki tagadhatná, hogy az elodázhatatlan kérdéseket végre őszintén meg kell vitatnunk?"
+        }
+      ],
+      "teaches": [
+        "rhetorical-questions"
       ]
     }
   ]

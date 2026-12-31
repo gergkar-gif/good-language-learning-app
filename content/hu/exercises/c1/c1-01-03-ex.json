@@ -4,33 +4,38 @@
     {
       "id": "c1-01-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does 'csakhogy' typically introduce in a critique?",
+      "question": "Which connector introduces the decisive flaw that punctures an attractive claim?",
       "options": [
-        "a critical snag or fatal flaw in the argument",
-        "an irrelevant historical date added for decoration",
-        "full agreement with the opponent's main point"
+        "továbbá",
+        "csakhogy",
+        "ráadásul"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-argument-cohesion-vocab"
-      ]
+        "rhetorical-argument"
+      ],
+      "distractor_skills": {
+        "0": "additive-connectors",
+        "2": "additive-connectors"
+      }
     },
     {
-      "id": "c1-01-03-introduce-2",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "introduce",
-      "question": "Which adjective describes an argument that sounds honest but is really deceptive?",
-      "options": [
-        "álságos",
-        "megalapozott",
-        "pártatlan"
-      ],
-      "correct": 0,
+      "id": "c1-01-03-controlled-2",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "A beszámoló sima haladást ígért, _____ több súlyos következetlenségre is fény derült.",
+      "hint": "by contrast, literary connector",
+      "english": "The report promised smooth progress; by contrast, several serious inconsistencies came to light.",
       "teaches": [
-        "c1-argument-cohesion-vocab"
+        "rhetorical-argument"
+      ],
+      "answers": [
+        "ellenben",
+        "viszont",
+        "azonban"
       ]
     },
     {
@@ -40,24 +45,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "ezzel szemben",
-          "by contrast"
-        ],
-        [
           "ellenben",
-          "on the other hand / however"
+          "by contrast, on the other hand"
         ],
         [
-          "csakhogy",
-          "the snag is that"
+          "álságos",
+          "hypocritical, disingenuous"
         ],
         [
-          "az ellentmondás",
-          "contradiction"
+          "következetlenség",
+          "inconsistency"
         ],
         [
-          "leleplez",
-          "to unmask"
+          "csúsztatás",
+          "distortion, misleading slant"
+        ],
+        [
+          "megdönthetetlen",
+          "irrefutable, watertight"
         ]
       ],
       "teaches": [
@@ -65,197 +70,102 @@
       ]
     },
     {
-      "id": "c1-01-03-controlled-4",
+      "id": "c1-01-03-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A hagyományos elmélet a stabilitást hangsúlyozza; _____ a modern megközelítés a változást tekinti alapnak.",
-      "hint": "in contrast to this",
-      "english": "The traditional theory emphasizes stability; in contrast, the modern approach takes change as its basis.",
-      "teaches": [
-        "rhetorical-argument"
-      ],
-      "answers": [
-        "ezzel szemben",
-        "ezzel ellentétben",
-        "ellenben",
-        "viszont"
-      ]
-    },
-    {
-      "id": "c1-01-03-controlled-5",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "Az elmélet hibátlannak tűnt, _____ az új adatok hamar megcáfolták.",
-      "hint": "except that / the snag is that",
-      "english": "The theory seemed flawless, except that new data soon refuted it.",
-      "teaches": [
-        "rhetorical-argument"
-      ],
-      "answers": [
-        "csakhogy",
-        "de",
-        "azonban"
-      ]
-    },
-    {
-      "id": "c1-01-03-controlled-6",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Which sentence sets two opposite views side by side?",
-      "options": [
-        "A régi iskola a hagyományra épít; ezzel szemben az új iskola a változásra.",
-        "A régi iskola a hagyományra épít; ezért az új iskola a változásra.",
-        "A régi iskola a hagyományra épít; tehát az új iskola a változásra."
-      ],
-      "correct": 0,
-      "teaches": [
-        "rhetorical-argument"
-      ]
-    },
-    {
-      "id": "c1-01-03-practice-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "A merev gondolkodás szabályokat követ; a kritikus szellem _____ mindig megkérdezi az okokat.",
-      "hint": "on the other hand / however",
-      "english": "Rigid thinking follows rules; the critical mind, on the other hand, always asks for the reasons.",
+      "sentence": "A cikkben szereplő adat nem tévedés, hanem szándékos _____, amely félrevezeti az olvasót.",
+      "hint": "distortion, misleading slant",
+      "answer": "csúsztatás",
+      "english": "The figure in the article is not an error, but a deliberate distortion that misleads the reader.",
       "teaches": [
-        "rhetorical-argument"
-      ],
-      "answers": [
-        "ellenben",
-        "viszont"
+        "c1-argument-cohesion-vocab"
       ]
     },
     {
-      "id": "c1-01-03-practice-8",
+      "id": "c1-01-03-practice-5",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "practice",
       "tiles": [
         "A",
         "terv",
-        "jónak",
-        "látszott,",
+        "megdönthetetlennek",
+        "tűnt,",
         "csakhogy",
-        "senki",
-        "sem",
-        "vállalta",
-        "a",
-        "munkát."
+        "álságos",
+        "feltételezésre",
+        "épült."
       ],
       "solution": [
         "A",
         "terv",
-        "jónak",
-        "látszott,",
+        "megdönthetetlennek",
+        "tűnt,",
         "csakhogy",
-        "senki",
-        "sem",
-        "vállalta",
-        "a",
-        "munkát."
+        "álságos",
+        "feltételezésre",
+        "épült."
       ],
-      "english": "The plan seemed good, except that no one took on the work.",
+      "english": "The plan seemed irrefutable, except that it rested on a disingenuous assumption.",
       "teaches": [
         "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-01-03-practice-9",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "practice",
-      "question": "What does an antithesis do in an argument?",
+      "id": "c1-01-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az első javaslat rövid távra szól; ezzel szemben a második hosszú távon is tartható.",
       "options": [
-        "It sets two opposite views side by side so that the difference is clear.",
-        "It joins two similar views so that nobody can see any difference.",
-        "It hides the writer's own position behind a long list of details."
+        "The first proposal runs smoothly; in addition, the second takes less time to pass.",
+        "Both proposals target the long term; however, neither has been formally reviewed.",
+        "The first proposal covers the short term; in contrast, the second is sustainable long term."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-01-03-practice-10",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "practice",
-      "sentence": "A cikk pontról pontra _____ a vita hamis érveit.",
-      "hint": "leleplez, past 3sg, definite",
-      "english": "The article exposed the false arguments of the debate point by point.",
-      "teaches": [
-        "c1-argument-cohesion-vocab"
-      ],
-      "answers": [
-        "leleplezte",
-        "megcáfolta"
-      ]
-    },
-    {
-      "id": "c1-01-03-dialogue-11",
+      "id": "c1-01-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Bíráló",
-          "text": "Úgy tűnik, a szerző következtetései logikusak."
+          "speaker": "Szerkesztő",
+          "text": "Meggyőzőnek találod az új pénzügyi összefoglalót?"
         },
         {
-          "speaker": "Recenzens",
-          "text": "Igen, a gondolatmenet helytálló, _____ maga a kiinduló premissza hamis."
+          "speaker": "Elemző",
+          "text": "Szép számokkal dolgozik, _____ két kulcsfontosságú tétel teljesen hiányzik belőle."
         }
       ],
       "options": [
         "csakhogy",
-        "következésképpen",
-        "ráadásul"
+        "egyfelől",
+        "továbbá"
       ],
       "correct": 0,
       "teaches": [
         "rhetorical-argument"
-      ]
+      ],
+      "distractor_skills": {
+        "1": "egyreszt-masreszt",
+        "2": "additive-connectors"
+      }
     },
     {
-      "id": "c1-01-03-dialogue-12",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Filozófus",
-          "text": "Hogyan határozná meg a két iskola viszonyát?"
-        },
-        {
-          "speaker": "Vitapartner",
-          "text": "Az egyik a külső okokat tartja fontosnak; a másik _____ az emberi szabadságot hirdeti."
-        }
-      ],
-      "options": [
-        "ellenben",
-        "hiszen",
-        "következésképpen"
-      ],
-      "correct": 0,
-      "teaches": [
-        "rhetorical-argument"
-      ]
-    },
-    {
-      "id": "c1-01-03-production-13",
+      "id": "c1-01-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write an antithesis setting up two opposing approaches using 'Ezzel szemben'.",
-          "answer": "A régi vezetés sokáig várt; ezzel szemben az új vezetés azonnal döntött."
+          "prompt": "Write one formal contrast using 'ezzel szemben' or 'csakhogy' to expose a flaw in a proposal.",
+          "answer": "A javaslat gyors eredményt ígér, csakhogy súlyos következetlenségre épül."
         }
       ],
       "teaches": [
@@ -263,49 +173,19 @@
       ]
     },
     {
-      "id": "c1-01-03-production-14",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Formulate a rebuttal using 'csakhogy' to point out a fundamental flaw.",
-          "answer": "Az érvelés elsőre meggyőző, csakhogy hibás adatokra épül."
-        }
-      ],
-      "teaches": [
-        "rhetorical-argument"
-      ]
-    },
-    {
-      "id": "c1-01-03-check-15",
+      "id": "c1-01-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which word fits: *Szép terv, … senki sem vállalja.*?",
+      "question": "Which sentence uses ellenben in natural C1 Hungarian prose?",
       "options": [
-        "csakhogy",
-        "ugyanis",
-        "vagyis"
+        "A vezetőség ellenben nem hagyta el a termet a vita végén.",
+        "A vezetőség elutasította a tervet, a szakértők ellenben támogatták.",
+        "Az ellenben jelentés már pénteken megérkezett a szerkesztőségbe."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "rhetorical-argument"
-      ]
-    },
-    {
-      "id": "c1-01-03-check-16",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "check",
-      "sentence": "A cikk célja az volt, hogy megmutassa az érvelés belső _____.",
-      "hint": "ellentmondás, plural, possessed by the argument",
-      "english": "The aim of the article was to show the internal contradictions of the argument.",
-      "teaches": [
-        "c1-argument-cohesion-vocab"
-      ],
-      "answers": [
-        "ellentmondásait"
       ]
     }
   ]

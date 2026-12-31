@@ -4,30 +4,33 @@
     {
       "id": "c1-08-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit kérhet a polgár a bíróságtól közigazgatási perben?",
+      "question": "Which relative clause uses the **correct** conjugation inside an *amelyet* clause?",
       "options": [
-        "A jogsértő határozat megsemmisítését vagy megváltoztatását.",
-        "Az eljárási illetékek teljes és azonnali eltörlését.",
-        "A hivatalnok azonnali és végleges elbocsátását."
+        "A határozat, amelyet a hivatal kiküldte, hibás.",
+        "A határozat, amelyet a hivatal kiküldött, hibás.",
+        "A határozat, amelyet a hivatal küldje ki, hibás."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-passive-avoidance-vocab"
-      ]
+        "definite-indefinite-complex"
+      ],
+      "distractor_skills": {
+        "0": "definite-past"
+      }
     },
     {
       "id": "c1-08-04-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A bíróság a határozatot hatályon kívül helyezte, és a hatóságot új _____ kötelezte.",
-      "hint": "proceeding, 'to' (for)",
-      "answer": "eljárásra",
-      "english": "The court established the infringement, set aside the resolution, and ordered the authority to conduct a new proceeding.",
+      "sentence": "Az ellenőrök _____, hogy a helyszíni szemle rendben lezajlott.",
+      "hint": "igazol, 3pl present definite",
+      "answer": "igazolják",
+      "english": "The inspectors confirm that the on-site inspection proceeded smoothly.",
       "teaches": [
-        "verb-government-ra-re"
+        "definite-indefinite-complex"
       ]
     },
     {
@@ -37,20 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "közigazgatási per",
-          "administrative lawsuit"
+          "helyszíni szemle",
+          "on-site inspection"
         ],
         [
-          "megsemmisítés",
-          "annulment"
+          "kereseti kérelem",
+          "statement of claim (in court)"
         ],
         [
           "mérlegelési jogkör",
           "discretionary power"
         ],
         [
-          "kereseti kérelem",
-          "statement of claim"
+          "jogszerűtlenség",
+          "unlawfulness"
+        ],
+        [
+          "új eljárásra kötelezés",
+          "order to conduct a new procedure"
         ]
       ],
       "teaches": [
@@ -60,102 +67,120 @@
     {
       "id": "c1-08-04-practice-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "A hatóság a döntés során túllépte törvényes _____ jogkörét.",
-      "hint": "discretionary",
-      "english": "In the decision the authority exceeded its statutory discretionary power.",
+      "sentence": "Az ügyintéző, akit tegnap _____, azonnal ellenőrizte a kereseti kérelmet.",
+      "hint": "megkérdez, 1pl past indefinite",
+      "answer": "megkérdeztünk",
+      "english": "The clerk whom we asked yesterday checked the statement of claim immediately.",
       "teaches": [
-        "c1-passive-avoidance-vocab"
-      ],
-      "answers": [
-        "mérlegelési"
+        "definite-indefinite-complex"
       ]
     },
     {
       "id": "c1-08-04-practice-5",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "bírósági",
-        "felülvizsgálat",
-        "a",
-        "polgárok",
-        "jogainak",
-        "védelmét",
-        "szolgálja."
+        "El",
+        "akarjuk",
+        "intézni",
+        "az",
+        "ügyet,",
+        "de",
+        "be",
+        "akarunk",
+        "adni",
+        "egy",
+        "kérelmet."
       ],
       "solution": [
-        "A",
-        "bírósági",
-        "felülvizsgálat",
-        "a",
-        "polgárok",
-        "jogainak",
-        "védelmét",
-        "szolgálja."
+        "El",
+        "akarjuk",
+        "intézni",
+        "az",
+        "ügyet,",
+        "de",
+        "be",
+        "akarunk",
+        "adni",
+        "egy",
+        "kérelmet."
       ],
-      "english": "Court review serves to protect citizens' rights.",
+      "english": "We want to settle the matter, but we want to submit a request.",
       "teaches": [
-        "c1-passive-avoidance-vocab"
+        "definite-indefinite-complex"
       ]
     },
     {
-      "id": "c1-08-04-dialogue-6",
+      "id": "c1-08-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A két osztály tájékoztatja egymást, és mindent időben átnéz.",
+      "english": "The two departments inform each other, and review everything on time.",
+      "teaches": [
+        "definite-indefinite-complex"
+      ]
+    },
+    {
+      "id": "c1-08-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
           "speaker": "Ügyvéd",
-          "text": "Hogyan döntött a bíróság a hatóság határozatáról?"
+          "text": "Megkapta már a bíróság a kiegészítő beadványt?"
         },
         {
           "speaker": "Ügyfél",
-          "text": "A bíróság a határozatot teljes egészében _____ helyezte."
+          "text": "Igen, a jogszerűtlenség, amit tegnap _____, már szerepel az iratban."
         }
       ],
       "options": [
-        "hatályon kívül",
-        "érvényen felül",
-        "jogszabályon kívül"
+        "észrevettünk",
+        "észrevettük",
+        "észrevesszük"
       ],
       "correct": 0,
       "teaches": [
-        "c1-passive-avoidance-vocab"
-      ]
+        "definite-indefinite-complex"
+      ],
+      "distractor_skills": {
+        "1": "definite-past"
+      }
     },
     {
-      "id": "c1-08-04-production-7",
+      "id": "c1-08-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Draft a short formal claim asking the court to annul an administrative decision.",
-          "answer": "Kérem a bíróságot, hogy a hatóság jogsértő határozatát helyezze hatályon kívül, és kötelezze új eljárásra."
+          "prompt": "Write one sentence contrasting an infinitive chain with a definite object ('az ügyet') and one with an indefinite object ('egy kérelmet').",
+          "answer": "Le akarjuk zárni az ügyet, ezért holnap be akarunk adni egy kérelmet."
         }
       ],
       "teaches": [
-        "c1-passive-avoidance-vocab"
+        "definite-indefinite-complex"
       ]
     },
     {
-      "id": "c1-08-04-check-8",
+      "id": "c1-08-04-check-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "Mit vizsgál a bíróság a mérlegelési jogkör felülvizsgálatakor?",
+      "question": "Which sentence handles *egymást* and *mindent* accurately?",
       "options": [
-        "Azt, hogy a hatóság döntése nem volt-e önkényes.",
-        "Azt, hogy a határidőt betartották-e, a döntés okát nem.",
-        "Azt, hogy a hatóság hány embert hallgatott meg."
+        "A hivatalok tájékoztatnak egymást, és mindent pontosan ellenőrzik.",
+        "A hivatalok tájékoztatják egymást, és mindent pontosan ellenőrzik.",
+        "A hivatalok tájékoztatják egymást, és mindent pontosan ellenőriznek."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-passive-avoidance-vocab"
+        "definite-indefinite-complex"
       ]
     }
   ]

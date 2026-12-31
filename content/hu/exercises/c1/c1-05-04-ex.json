@@ -4,32 +4,30 @@
     {
       "id": "c1-05-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mi az a 'bürokrata bikkfanyelv'?",
+      "question": "Which sentence creates satire by contrasting pompous official phrasing with plain reality?",
       "options": [
-        "Száraz, bonyolult hivatali nyelv, amely szebben mondja a rosszat.",
-        "Gyors és egyszerű beszéd, amelyet a hivatalokban használnak.",
-        "Pontos és rövid szavak, amelyeket a tudósok használnak."
+        "A projekt költségkeretét a vezetőség módosította.",
+        "A nagy stratégiai átcsoportosítás magyarán szólva annyit jelentett, hogy elfogyott a pénz.",
+        "A belső körlevélben részletesen ismertették a következő negyedév terveit."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-irony-understatement-vocab"
+        "satire-parody"
       ]
     },
     {
       "id": "c1-05-04-controlled-2",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "sentence": "A jelentés _____ stílusa nem tudta elfedni a valóság kisszerűségét.",
-      "hint": "bombastic",
-      "english": "The bombastic style of the report could not conceal the pettiness of reality.",
+      "sentence": "A hosszú körítés után _____ szólva csak azt közölték, hogy elhalasztják a beruházást.",
+      "hint": "adverb: in plain Hungarian",
+      "answer": "magyarán",
+      "english": "After the long window dressing, in plain Hungarian they just announced the investment is postponed.",
       "teaches": [
-        "c1-irony-understatement-vocab"
-      ],
-      "answers": [
-        "dagályos"
+        "satire-parody"
       ]
     },
     {
@@ -39,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "stílustörés",
-          "register clash"
-        ],
-        [
-          "eufemizmus",
-          "euphemism"
-        ],
-        [
-          "dagályos",
-          "turgid / bombastic"
-        ],
-        [
           "kisszerű",
-          "petty"
+          "petty, small-minded"
+        ],
+        [
+          "bikkfanyelv",
+          "wooden bureaucratese, jargon"
+        ],
+        [
+          "lelepleződés",
+          "exposure, being unmasked"
+        ],
+        [
+          "magyarán szólva",
+          "to put it in plain Hungarian"
+        ],
+        [
+          "körítés",
+          "window dressing, verbal padding"
         ]
       ],
       "teaches": [
@@ -64,10 +66,10 @@
       "type": "fill-blank",
       "category": "vocabulary",
       "stage": "practice",
-      "sentence": "A vezetés a nagy veszteséget 'átmeneti nehézségnek' _____.",
-      "hint": "nevez, past 3sg, definite",
-      "answer": "nevezte",
-      "english": "The leadership called the big loss a 'temporary difficulty'.",
+      "sentence": "A jegyzőkönyv sűrű _____ mögül alig látszott ki a valódi döntés.",
+      "hint": "wooden bureaucratese, with possessive -e",
+      "answer": "bikkfanyelve",
+      "english": "Behind the dense wooden bureaucratese of the minutes, the actual decision was barely visible.",
       "teaches": [
         "c1-irony-understatement-vocab"
       ]
@@ -79,63 +81,79 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "fennkölt",
-        "szavak",
+        "hangzatos",
+        "közlemény",
         "mögött",
-        "csak",
-        "önző",
-        "érdekek",
-        "húzódtak."
+        "igen",
+        "kisszerű",
+        "vita",
+        "húzódott",
+        "meg."
       ],
       "solution": [
         "A",
-        "fennkölt",
-        "szavak",
+        "hangzatos",
+        "közlemény",
         "mögött",
-        "csak",
-        "önző",
-        "érdekek",
-        "húzódtak."
+        "igen",
+        "kisszerű",
+        "vita",
+        "húzódott",
+        "meg."
       ],
-      "english": "Behind the lofty words lay only selfish interests.",
+      "english": "Behind the grand-sounding announcement lay a very petty dispute.",
       "teaches": [
         "satire-parody"
       ]
     },
     {
-      "id": "c1-05-04-dialogue-6",
+      "id": "c1-05-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Magyarán szólva a nagy stratégiai átütemezés csak két hét késést takar.",
+      "english": "In plain Hungarian, the grand strategic rescheduling simply hides a two-week delay.",
+      "teaches": [
+        "satire-parody"
+      ]
+    },
+    {
+      "id": "c1-05-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Hivatalnok",
-          "text": "Az ügyét a megfelelő szervek vizsgálják."
+          "speaker": "Újságíró",
+          "text": "A közlemény szerint 'kommunikációs kihívás lépett fel'. Ez mit jelent?"
         },
         {
-          "speaker": "Polgár",
-          "text": "Magyarán szólva: _____."
+          "speaker": "Szóvivő",
+          "text": "Hát, _____ szólva senki sem olvasta el az e-mailt."
         }
       ],
       "options": [
-        "senki sem foglalkozik vele",
-        "az ügyem már kész van",
-        "az ügyem fontos mindenkinek"
+        "enyhén",
+        "tisztelettel",
+        "magyarán"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "satire-parody"
-      ]
+      ],
+      "distractor_skills": {
+        "0": "litotes-understatement"
+      }
     },
     {
-      "id": "c1-05-04-production-7",
+      "id": "c1-05-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a satirical translation of a bureaucratic excuse into plain Hungarian.",
-          "answer": "A 'stratégiai átütemezés' a gyakorlatban azt jelenti, hogy a projekt teljesen leállt."
+          "prompt": "Pair one piece of inflated official jargon with a plain-speech drop introduced by 'magyarán szólva'.",
+          "answer": "Az étkezési lehetőségek optimalizálása magyarán szólva annyit jelent, hogy bezárt a büfé."
         }
       ],
       "teaches": [
@@ -143,15 +161,15 @@
       ]
     },
     {
-      "id": "c1-05-04-check-8",
+      "id": "c1-05-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat alkalmaz szándékos stílustörést a nevetségessé tétel céljából?",
+      "question": "Why does dropping into *magyarán szólva* make a satirical passage land cleanly?",
       "options": [
-        "A világ vezetői a nagy találkozón végül összevesztek a pogácsán.",
-        "A világ vezetői a találkozón megbeszélték a fontos kérdéseket.",
-        "A vezetők a találkozó után közös közleményt adtak ki."
+        "It strips away grand official padding to expose the petty fact beneath.",
+        "It adds extra abstract nouns so the reader sounds more bureaucratic.",
+        "It proves the writer supports the official statement without irony."
       ],
       "correct": 0,
       "teaches": [

@@ -1,34 +1,61 @@
 {
-  "id": "grammar.c1.08.04.administrative-remedy",
-  "title": "Administrative lawsuit: *megsemmisítés*, *megváltoztatás*",
+  "id": "grammar.c1.08.04.definite-indefinite-complex",
+  "title": "Definite vs. Indefinite Conjugation in Complex Clauses",
   "sections": [
     {
       "type": "text",
-      "title": "The Structural Mechanism",
-      "content": "When administrative authorities violate statutory bounds, citizens initiate a *közigazgatási per*. The judicial petition (*kereseti kérelem*) requests the court either to annul the decision (*megsemmisítés*) or alter it (*megváltoztatás*)."
+      "title": "1. Matrix Verbs Taking hogy-Clauses → Definite",
+      "content": "When a transitive verb takes an entire *hogy*-clause as its object, Hungarian treats that clause as specific and puts the verb in **definite** conjugation: *Tudjuk, hogy a határidő lejár* ('We know that the deadline is expiring'); *Az ellenőrök igazolják, hogy a helyszíni szemle megtörtént*; *Belátjuk, hogy hiba csúszott a számításba*; *Nem tagadhatjuk, hogy a kereseti kérelem alapos*."
     },
     {
       "type": "text",
-      "title": "Rhetorical Application & Stance",
-      "content": "Courts scrutinize discretionary powers (*mérlegelési jogkör*): discretionary freedom does not mean arbitrariness (*önkény*); an abuse of discretion constitutes unlawfulness (*jogszerűtlenség*)."
+      "title": "2. Infinitive Chains: Definiteness Travels Upward",
+      "content": "When a finite auxiliary or intention verb (*akar, tud, próbál, szeretne, fog, elkezd*) governs an infinitive, the **finite verb** matches the definiteness of the infinitive's object: *El akarjuk intézni az ügyet* (definite: *az ügyet*) vs. *Be akarunk adni egy kérelmet* (indefinite: *egy kérelmet*). In a nested chain, the outer verb still tracks that object: *Megpróbáljuk megérteni, hogy mit várnak el tőlünk* (definite, because the *hogy*-clause is the object of *megérteni*)."
+    },
+    {
+      "type": "text",
+      "title": "3. Relative Pronouns akit / amit / amelyet → Indefinite",
+      "content": "Inside a relative clause introduced by *akit*, *amit*, or *amelyet*, the verb **always takes indefinite conjugation** — even when it refers to a specific office, decision, or person: *A határozat, amelyet a hivatal kiküldött* (NOT *kiküldte*); *Az ügyintéző, akit tegnap megkérdeztünk* (NOT *megkérdeztük*); *Az a jogszerűtlenség, amit a bíróság megállapított* (NOT *megállapította*)."
+    },
+    {
+      "type": "text",
+      "title": "4. Special Objects: egymást / magát vs. mindent / valamit / semmit",
+      "content": "Reciprocal *egymást* ('each other') and reflexive *magát* ('himself/herself/yourself formal') trigger **definite** conjugation: *A két osztály tájékoztatja egymást*; *A kérelmező képviseli magát*. By contrast, *mindent* ('everything'), *valamit* ('something'), and *semmit* ('nothing') trigger **indefinite** conjugation: *Mindent átnézünk*; *Semmit nem hagytunk ki*."
     },
     {
       "type": "table",
-      "title": "Patterns in Context",
+      "title": "Definiteness Triggers in Administrative Hungarian",
       "rows": [
         [
-          "A bíróság a jogsértő határozatot megsemmisítette és új eljárásra kötelezte a hatóságot.",
-          "The court annulled the unlawful decision and ordered the authority to conduct a new proceeding."
+          "Igazolják, hogy a helyszíni szemle megtörtént.",
+          "Definite (*hogy*-clause object)"
         ],
         [
-          "A mérlegelési jogkörrel való visszaélés törvénysértést valósít meg.",
-          "Abuse of discretionary power constitutes a violation of law."
+          "El akarjuk intézni az ügyet.",
+          "Definite (*az ügyet* via infinitive)"
         ],
         [
-          "A felperes kereseti kérelmében a határozat felülvizsgálatát kéri.",
-          "In the statement of claim the plaintiff requests review of the resolution."
+          "Be akarunk adni egy kereseti kérelmet.",
+          "Indefinite (*egy kérelmet* via infinitive)"
+        ],
+        [
+          "A határozat, amelyet a hivatal kiküldött.",
+          "Indefinite (*amelyet* inside relative clause)"
+        ],
+        [
+          "Az ügyintéző, akit megkérdeztünk.",
+          "Indefinite (*akit* inside relative clause)"
+        ],
+        [
+          "Tájékoztatják egymást, és mindent átnéznek.",
+          "Definite (*egymást*) vs. Indefinite (*mindent*)"
         ]
       ]
+    },
+    {
+      "type": "tip",
+      "title": "Watch Out for 1sg Past Homophony",
+      "content": "In 1sg past, definite and indefinite look identical (*aláírtam*), which hides the rule. In 3sg, 1pl, 2pl, and 3pl the contrast is sharp and unmistakable: *amelyet aláírt* (correct) vs. *amelyet aláírta* (incorrect); *akit megkérdeztünk* (correct) vs. *akit megkérdeztük* (incorrect)."
     }
   ]
 }

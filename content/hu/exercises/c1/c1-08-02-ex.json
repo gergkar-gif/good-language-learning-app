@@ -4,17 +4,17 @@
     {
       "id": "c1-08-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Hogyan tömöríti a hivatali nyelv a mondatot?",
+      "question": "Which plain Hungarian clause unpacks the official compound *hatáskör-átruházás*?",
       "options": [
-        "A cselekvést kifejező szavakat -ás/-és főnevekké alakítja.",
-        "Elhagyja a hosszú mondatokat, és rövid kérdéseket tesz fel.",
-        "Költői képekkel és hasonlatokkal teszi díszesebbé a szöveget."
+        "Az iratokat új borítékban küldték el.",
+        "A hivatal módosította a nyitvatartási időt.",
+        "Átadták a döntési jogot egy másik szervnek."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-passive-avoidance-vocab"
+        "nominalization"
       ]
     },
     {
@@ -22,10 +22,10 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A panasz érdemi _____ során a szakértői véleményt is kérték.",
-      "hint": "investigation, 3sg possessive",
-      "answer": "kivizsgálása",
-      "english": "During the substantive investigation of the complaint the expert opinion was also obtained.",
+      "sentence": "A pontos _____ megkönnyíti, hogy később is ellenőrizzük, mi hangzott el.",
+      "hint": "compound noun: keeping minutes",
+      "answer": "jegyzőkönyvvezetés",
+      "english": "Accurate minute-keeping makes it easier to check later what was said.",
       "teaches": [
         "nominalization"
       ]
@@ -37,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "döntéshozatal",
-          "decision-making"
+          "vagyonnyilatkozat-tétel",
+          "filing an asset declaration"
         ],
         [
           "hatáskör-átruházás",
-          "delegation of authority"
+          "delegation of competence"
         ],
         [
-          "kivizsgálás",
-          "investigation"
+          "jegyzőkönyvvezetés",
+          "keeping official minutes"
         ],
         [
-          "helyszíni szemle",
-          "on-site inspection"
+          "jogorvoslati kérelem",
+          "appeal request"
+        ],
+        [
+          "döntéshozatal",
+          "decision-making"
         ]
       ],
       "teaches": [
@@ -60,14 +64,14 @@
     {
       "id": "c1-08-02-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "A jogszabály kötelezővé teszi az éves vagyonnyilatkozat-_____ minden vezető számára.",
-      "hint": "making, submitting (object)",
-      "answer": "tételt",
-      "english": "Statutory law makes annual asset declaration submission mandatory for every manager.",
+      "sentence": "A hosszadalmas _____ miatt az ügyfelek többsége már írásban reklamált.",
+      "hint": "compound noun: decision-making",
+      "answer": "döntéshozatal",
+      "english": "Because of the drawn-out decision-making, most clients have already complained in writing.",
       "teaches": [
-        "nominalization"
+        "c1-passive-avoidance-vocab"
       ]
     },
     {
@@ -77,77 +81,94 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "pénzügyi",
-        "kötelezettségvállalás",
-        "előzetes",
-        "jóváhagyást",
-        "igényel."
+        "jogorvoslati",
+        "kérelmet",
+        "tizenöt",
+        "napon",
+        "belül",
+        "kell",
+        "írásban",
+        "benyújtani."
       ],
       "solution": [
         "A",
-        "pénzügyi",
-        "kötelezettségvállalás",
-        "előzetes",
-        "jóváhagyást",
-        "igényel."
+        "jogorvoslati",
+        "kérelmet",
+        "tizenöt",
+        "napon",
+        "belül",
+        "kell",
+        "írásban",
+        "benyújtani."
       ],
-      "english": "Financial commitments need prior approval.",
+      "english": "The appeal request must be submitted in writing within fifteen days.",
+      "teaches": [
+        "felteve-hogy-kiveve-ha"
+      ]
+    },
+    {
+      "id": "c1-08-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A hatáskör-átruházás után a kerületi hivatal vette át a teljes ügyintézést.",
+      "english": "After the delegation of competence, the district office took over the entire administration.",
       "teaches": [
         "nominalization"
       ]
     },
     {
-      "id": "c1-08-02-dialogue-6",
+      "id": "c1-08-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Főosztályvezető",
-          "text": "Mikor bocsátjuk ki a hivatalos végzést?"
+          "speaker": "Kolléga",
+          "text": "Miért szerepel kötőjel a 'vagyonnyilatkozat-tétel' szóban?"
         },
         {
-          "speaker": "Referens",
-          "text": "Csak a helyszíni szemle jegyzőkönyvének végleges _____ után."
+          "speaker": "Szerkesztő",
+          "text": "Mert három elemből álló, hat szótagnál hosszabb összetételről van szó."
         }
       ],
       "options": [
-        "jóváhagyása",
-        "eltüntetése",
-        "megsemmisítése"
+        "Értem, így sokkal átláthatóbb marad az írásbeli szöveg.",
+        "Ezeket a szavakat rendszerint külön szóként írjuk egy mondatban.",
+        "Főleg a rövid igéknél használunk kötőjelet a magyar helyesírásban."
       ],
       "correct": 0,
       "teaches": [
-        "nominalization"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-08-02-production-7",
+      "id": "c1-08-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Condense 'Amikor a hatóság megvizsgálta az iratokat' into a nominal prepositional phrase.",
-          "answer": "Az iratok hatósági vizsgálatát követően."
+          "prompt": "Unpack the stacked-noun sentence 'A hatáskör-átruházás következtében a döntéshozatal felgyorsult.' into plain active Hungarian.",
+          "answer": "Miután átadták a hatáskört, gyorsabban hoznak döntést."
         }
       ],
       "teaches": [
-        "nominalization"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-08-02-check-8",
+      "id": "c1-08-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat használ -ás/-és főnevet a hivatali tömörítésre?",
+      "question": "Which compound spelling follows Hungarian hyphenation rules accurately?",
       "options": [
-        "A hatáskör-átruházás ellenőrzése a felügyeleti szerv feladatát képezi.",
-        "A felügyeleti szerv ellenőrzi, hogy ki ruházta át a hatáskört.",
-        "A felügyeleti szerv megnézi, ki ruházta át a hatáskört."
+        "vagyonnyilatkozattétel",
+        "vagyonnyilatkozat-tétel",
+        "vagyon nyilatkozat-tétel"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "nominalization"
       ]

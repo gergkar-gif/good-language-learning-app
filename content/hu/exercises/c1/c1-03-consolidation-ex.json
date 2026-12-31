@@ -6,13 +6,13 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Which sentence expresses careful scholarly doubt?",
+      "question": "Which sentence ranks probability highest based on solid evidence?",
       "options": [
-        "Aligha feltételezhető, hogy a modell mindig érvényes marad.",
-        "A modell csak a szerző téves feltevéseire épül.",
-        "Minden kétséget kizáróan igaz, hogy az elmélet helyes."
+        "A hír aligha lesz pontos.",
+        "A hír minden bizonnyal pontos lesz.",
+        "A hír némiképp pontatlan maradt."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "epistemic-hedging"
       ]
@@ -22,15 +22,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "What does 'a források tanúsága szerint' do?",
+      "question": "Which expression explicitly separates surface impression from reality?",
       "options": [
-        "It shows which documents the stated fact is based on.",
-        "It only avoids repeating the same word in the text.",
-        "It expresses a wish that depends on a condition."
+        "minden bizonnyal",
+        "tanúsága szerint",
+        "látszólag"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "evidentials"
+        "epistemic-hedging"
       ]
     },
     {
@@ -40,24 +40,24 @@
       "stage": "recognize",
       "pairs": [
         [
-          "aligha",
-          "hardly"
+          "sajtóhír",
+          "press report"
         ],
         [
-          "minden bizonnyal",
-          "in all probability"
+          "megalapozatlan",
+          "unfounded"
         ],
         [
-          "nem zárható ki",
-          "cannot be excluded"
+          "mértéktartás",
+          "moderation, restraint"
         ],
         [
-          "látszólag",
-          "seemingly"
+          "megtévesztő",
+          "misleading"
         ],
         [
-          "tudósi alázat",
-          "scholarly humility"
+          "esendőség",
+          "frailty, fallibility"
         ]
       ],
       "teaches": [
@@ -67,33 +67,27 @@
     {
       "id": "c1-03-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A kísérlet eredményei _____ támasztják alá a kutatók hipotézisét.",
-      "hint": "in all probability",
-      "english": "The results of the experiment in all probability corroborate the researchers' hypothesis.",
+      "sentence": "A hivatalos beszámoló _____ szerint a munkálatok két hetet késnek.",
+      "hint": "according to the record",
+      "answer": "tanúsága",
+      "english": "According to the record of the official report, the works are two weeks delayed.",
       "teaches": [
-        "c1-hedging-evidentials-vocab"
-      ],
-      "answers": [
-        "minden bizonnyal",
-        "valószínűleg"
+        "epistemic-hedging"
       ]
     },
     {
       "id": "c1-03-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A történész tartózkodott a végleges _____ megfogalmazásától.",
-      "hint": "judgment",
-      "english": "The historian refrained from formulating a definitive judgment.",
+      "sentence": "Ilyen hiányos adatokkal _____ vonhatunk le végleges következtetést.",
+      "hint": "hardly, scarcely",
+      "answer": "aligha",
+      "english": "With such incomplete data we can hardly draw a final conclusion.",
       "teaches": [
-        "c1-hedging-evidentials-vocab"
-      ],
-      "answers": [
-        "ítélet",
-        "konklúzió"
+        "epistemic-hedging"
       ]
     },
     {
@@ -101,30 +95,23 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "Nem _____ ki, hogy a dokumentumok egy része megsemmisült a háborúban.",
-      "hint": "zár, 'can be'-form",
-      "english": "It cannot be ruled out that part of the documents was destroyed in the war.",
+      "sentence": "A két ország közötti vita _____ nem oldódott meg véglegesen.",
+      "hint": "until now, so far",
+      "answer": "mindeddig",
+      "english": "The dispute between the two countries has not been permanently resolved so far.",
       "teaches": [
         "epistemic-hedging"
-      ],
-      "answers": [
-        "zárható"
       ]
     },
     {
       "id": "c1-03-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "A helyzet _____ stabilnak tűnt, ám a mélyben feszültségek húzódtak.",
-      "hint": "seemingly",
-      "english": "The situation seemingly appeared stable, but tensions lay beneath the surface.",
+      "sentence": "Jelen állás szerint a sajtóhír több fontos részlete még tisztázatlan.",
+      "english": "As things currently stand, several important details of the press report are still unclear.",
       "teaches": [
         "epistemic-hedging"
-      ],
-      "answers": [
-        "látszólag",
-        "látszatra"
       ]
     },
     {
@@ -132,14 +119,16 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "A korabeli levelek _____ szerint a két gondolkodó nem értett egyet.",
-      "hint": "testimony, noun (possessed)",
-      "english": "According to the testimony of contemporary letters, the two thinkers did not agree.",
+      "sentence": "Az új nyilatkozat _____ enyhítette a feszültséget a tárgyalóasztalnál.",
+      "hint": "somewhat, slightly",
+      "english": "The new statement eased the tension at the negotiating table slightly.",
       "teaches": [
-        "evidentials"
+        "epistemic-hedging"
       ],
       "answers": [
-        "tanúsága"
+        "némileg",
+        "némiképp",
+        "valamelyest"
       ]
     },
     {
@@ -147,11 +136,11 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "context",
-      "question": "What is the difference between *minden bizonnyal* and *aligha*?",
+      "question": "Which sentence reports an unconfirmed press rumour responsibly?",
       "options": [
-        "The first one signals high probability, the second one very low probability",
-        "The first one signals low probability, the second one very high probability",
-        "One is only a guess, the other is a proven fact"
+        "Úgy hírlik, hogy változik a szabály, de forrásmegjelölés még nincs.",
+        "Sokan tudják, hogy a változás végleges és megkérdőjelezhetetlen.",
+        "Ez az egyetlen névtelen üzenet száz százalékban bizonyítja a tervet."
       ],
       "correct": 0,
       "teaches": [
@@ -160,41 +149,68 @@
     },
     {
       "id": "c1-03-consolidation-10",
-      "type": "sentence-builder",
-      "category": "grammar",
-      "stage": "produce",
-      "tiles": [
-        "A",
-        "tudományos",
-        "haladás",
-        "a",
-        "kételkedés",
-        "bátorságán",
-        "alapul."
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Szerkesztő",
+          "text": "Kizárjuk, hogy holnapra új nyilatkozat érkezzen?"
+        },
+        {
+          "speaker": "Tudósító",
+          "text": "Semmit sem szabad elhamarkodni: _____, hogy még este reagálnak."
+        }
       ],
-      "solution": [
-        "A",
-        "tudományos",
-        "haladás",
-        "a",
-        "kételkedés",
-        "bátorságán",
-        "alapul."
+      "options": [
+        "mértéktartással",
+        "nem zárható ki",
+        "megalapozatlanul"
       ],
-      "english": "Scientific progress is based on the courage of doubting.",
+      "correct": 1,
       "teaches": [
         "epistemic-hedging"
       ]
     },
     {
       "id": "c1-03-consolidation-11",
+      "type": "sentence-builder",
+      "category": "grammar",
+      "stage": "produce",
+      "tiles": [
+        "A",
+        "túláltalánosítást",
+        "mindig",
+        "fenntartással",
+        "érdemes",
+        "fogadni",
+        "a",
+        "sajtóban."
+      ],
+      "solution": [
+        "A",
+        "túláltalánosítást",
+        "mindig",
+        "fenntartással",
+        "érdemes",
+        "fogadni",
+        "a",
+        "sajtóban."
+      ],
+      "english": "Overgeneralisation is always worth receiving with reservation in the press.",
+      "teaches": [
+        "essay-oratory-style"
+      ]
+    },
+    {
+      "id": "c1-03-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write a hedged conclusion using 'Nem zárható ki, hogy' and 'aligha'.",
-          "answer": "Nem zárható ki, hogy a modell hiányos, ám aligha vitatható az elméleti jelentősége."
+          "prompt": "Write one sentence contrasting a rumour ('úgy hírlik') with what verified records show ('tanúsága szerint').",
+          "answer": "Úgy hírlik, hogy csúszik a projekt, de a jegyzőkönyv tanúsága szerint minden időben halad."
         }
       ],
       "teaches": [
@@ -202,18 +218,18 @@
       ]
     },
     {
-      "id": "c1-03-consolidation-12",
+      "id": "c1-03-consolidation-13",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Formulate a cautious evidentiary remark using 'A források tanúsága szerint'.",
-          "answer": "A források tanúsága szerint a kéziratot két különböző személy írta."
+          "prompt": "Write one cautious assessment combining 'jelen állás szerint' and 'feltehetőleg' or 'aligha'.",
+          "answer": "Jelen állás szerint a vita aligha zárul le a jövő heti sajtótájékoztatóig."
         }
       ],
       "teaches": [
-        "evidentials"
+        "epistemic-hedging"
       ]
     }
   ]

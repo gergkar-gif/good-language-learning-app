@@ -4,17 +4,17 @@
     {
       "id": "c1-07-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'hatáskör' a közigazgatásban?",
+      "question": "Which sentence uses the correct case ending with *hatáskör* and *tartozik*?",
       "options": [
-        "Azoknak az ügyeknek a köre, amelyekkel a hatóság foglalkozik.",
-        "Az a földrajzi terület, ahol a hatóság dolgozik.",
-        "Az a rend, ahogyan a döntések ellen fellebbezni lehet."
+        "Ez a panasz a fogyasztóvédelem hatáskörében tartozik.",
+        "Ez a panasz a fogyasztóvédelem hatásköréről tartozik.",
+        "Ez a panasz a fogyasztóvédelem hatáskörébe tartozik."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-legal-language-vocab"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -22,12 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A döntés a területi hatóság _____ tartozik.",
-      "hint": "jurisdiction, 3sg possessive, 'into'",
-      "answer": "hatáskörébe",
-      "english": "The imposition of an environmental fine falls within the exclusive jurisdiction of the regional environmental authority.",
+      "sentence": "A tényállás ellenőrzése az eljáró szerv feladatát _____.",
+      "hint": "verb: forms, constitutes, 3sg def.",
+      "answer": "képezi",
+      "english": "Checking the facts forms part of the handling authority's mandate.",
       "teaches": [
-        "formal-obligation"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -37,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "hatáskör",
-          "jurisdiction / competence"
+          "hatáskörébe tartozik",
+          "falls within the competence of"
+        ],
+        [
+          "feladatát képezi",
+          "forms part of its mandate"
         ],
         [
           "illetékesség",
-          "venue / territorial competence"
-        ],
-        [
-          "összeférhetetlenség",
-          "conflict of interest"
+          "territorial or institutional jurisdiction"
         ],
         [
           "jogkövetkezmény",
           "legal consequence"
+        ],
+        [
+          "eljáró szerv",
+          "handling authority, acting body"
         ]
       ],
       "teaches": [
@@ -60,18 +64,14 @@
     {
       "id": "c1-07-04-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "A tisztességes eljárás a jogállam _____ eleme.",
-      "hint": "indispensable",
-      "english": "The full enforcement of procedural guarantees is an indispensable element of rule-of-law functioning.",
+      "sentence": "A határidő elmulasztása komoly _____ járhat a későbbi fellebbezés során.",
+      "hint": "jogkövetkezmény + -val/-vel",
+      "answer": "jogkövetkezménnyel",
+      "english": "Missing the deadline may carry serious legal consequences during a later appeal.",
       "teaches": [
-        "formal-obligation"
-      ],
-      "answers": [
-        "mellőzhetetlen",
-        "nélkülözhetetlen",
-        "elengedhetetlen"
+        "c1-legal-language-vocab"
       ]
     },
     {
@@ -80,82 +80,97 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "panasz",
-        "elbírálása",
+        "Ez",
         "a",
-        "hivatal",
-        "feladatát",
-        "képezi."
+        "kérdés",
+        "nem",
+        "a",
+        "helyi",
+        "iroda",
+        "hatáskörébe",
+        "tartozik."
       ],
       "solution": [
-        "A",
-        "panasz",
-        "elbírálása",
+        "Ez",
         "a",
-        "hivatal",
-        "feladatát",
-        "képezi."
+        "kérdés",
+        "nem",
+        "a",
+        "helyi",
+        "iroda",
+        "hatáskörébe",
+        "tartozik."
       ],
-      "english": "Deciding on the complaint is part of the office's task.",
+      "english": "This question does not fall within the competence of the local office.",
       "teaches": [
-        "formal-obligation"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-07-04-dialogue-6",
+      "id": "c1-07-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az illetékesség hiányában az eljáró szerv továbbította a beadványt a megfelelő hivatalhoz.",
+      "english": "Lacking jurisdiction, the handling authority forwarded the submission to the right office.",
+      "teaches": [
+        "non-finite-stylistics-c1"
+      ]
+    },
+    {
+      "id": "c1-07-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Hivatalnok",
-          "text": "Foglalkozunk ezzel az ügyféllel is, aki a szomszédos megyében lakik?"
+          "speaker": "Kérelmező",
+          "text": "Önöknél kell benyújtanom ezt a zajpanaszt?"
         },
         {
-          "speaker": "Osztályvezető",
-          "text": "Nem, mivel az eset a mi területi _____ kívül esik."
+          "speaker": "Titkár",
+          "text": "Nem, az ügy a kerületi hivatal _____ tartozik."
         }
       ],
       "options": [
-        "illetékességünkön",
-        "jogorvoslatunkon",
-        "kötelességünkön"
+        "hatáskörébe",
+        "hatáskörében",
+        "hatáskörétől"
       ],
       "correct": 0,
       "teaches": [
-        "formal-obligation"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-07-04-production-7",
+      "id": "c1-07-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a formal statement declaring an institutional competence limit.",
-          "answer": "A vitás kérdés eldöntése polgári bíróság hatáskörébe tartozik, így közigazgatási úton nem bírálható el."
+          "prompt": "Write one polite sentence asking which authority has jurisdiction ('hatáskörébe tartozik' and 'illetékesség').",
+          "answer": "Kérem tájékoztatásukat, hogy illetékesség alapján melyik eljáró szerv hatáskörébe tartozik az ügy."
         }
       ],
       "teaches": [
-        "formal-obligation"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-07-04-check-8",
+      "id": "c1-07-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja ki, hogy a hatóság a törvény szerint jár el?",
+      "question": "What is the practical difference between *hatáskör* and *illetékesség*?",
       "options": [
-        "A hatóság a törvény szerint, a saját hatáskörében jár el.",
-        "A hatóság a döntései ellen nem engedi a fellebbezést.",
-        "A hatóság az illeték összegét maga választhatja meg."
+        "Hatáskör covers mailing fees, while illetékesség covers paper format.",
+        "Hatáskör marks the issue type; illetékesség marks the local office.",
+        "Both terms were largely replaced in modern letters by jogvesztés."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "formal-obligation"
+        "epistemic-hedging"
       ]
     }
   ]

@@ -4,33 +4,38 @@
     {
       "id": "c1-01-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Which word opens a clause that concedes a point before the main claim?",
+      "question": "Which connector exposes a sharp contradiction between what someone claimed and what actually happened?",
       "options": [
-        "jóllehet",
-        "következésképpen",
-        "ráadásul"
+        "holott",
+        "noha",
+        "ámbár"
       ],
       "correct": 0,
       "teaches": [
-        "c1-argument-cohesion-vocab"
-      ]
+        "concessive-postpositions"
+      ],
+      "distractor_skills": {
+        "1": "concessive-annak-ellenere",
+        "2": "concessive-annak-ellenere"
+      }
     },
     {
-      "id": "c1-01-01-introduce-2",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "introduce",
-      "question": "What is the meaning of the adjective 'megalapozott' in scholarly argumentation?",
-      "options": [
-        "well-founded, solidly justified",
-        "untested and speculative",
-        "hastily assembled"
-      ],
-      "correct": 0,
+      "id": "c1-01-01-controlled-2",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "_____ a terv elsőre kockázatosnak tűnt, a mérések végül igazolták a döntést.",
+      "hint": "formal concession: although",
+      "english": "Although the plan seemed risky at first, the measurements eventually confirmed the decision.",
       "teaches": [
-        "c1-argument-cohesion-vocab"
+        "concessive-postpositions"
+      ],
+      "answers": [
+        "Jóllehet",
+        "Noha",
+        "Ámbár"
       ]
     },
     {
@@ -41,23 +46,23 @@
       "pairs": [
         [
           "jóllehet",
-          "although"
+          "although, even though"
         ],
         [
-          "mindazonáltal",
-          "nevertheless"
+          "noha",
+          "though, although"
+        ],
+        [
+          "ámbár",
+          "albeit, although"
         ],
         [
           "holott",
-          "whereas / even though"
+          "whereas in fact, when actually"
         ],
         [
-          "megcáfol",
-          "to refute"
-        ],
-        [
-          "az álláspont",
-          "standpoint"
+          "megalapozott",
+          "well-founded, substantiated"
         ]
       ],
       "teaches": [
@@ -65,249 +70,122 @@
       ]
     },
     {
-      "id": "c1-01-01-controlled-4",
+      "id": "c1-01-01-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A kutató kitartott az elmélete mellett, _____ a kísérleti eredmények nem igazolták azt.",
-      "hint": "although / even though",
-      "english": "The researcher stuck to his theory, even though the experimental results did not confirm it.",
-      "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "noha",
-        "jóllehet",
-        "ámbár",
-        "bár",
-        "habár"
-      ]
-    },
-    {
-      "id": "c1-01-01-controlled-5",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A politikus elutasította a javaslatot, _____ korábban még támogatta.",
-      "hint": "although in fact",
-      "english": "The politician rejected the proposal, even though he had supported it earlier.",
-      "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "holott",
-        "noha"
-      ]
-    },
-    {
-      "id": "c1-01-01-controlled-6",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Which sentence concedes that the argument seems sound before saying that the claim is wrong?",
-      "options": [
-        "Jóllehet az érvelés megalapozottnak tűnik, az állítás mégis téves.",
-        "Mivel az érvelés megalapozottnak tűnik, az állítás mégis téves.",
-        "Tehát az érvelés megalapozottnak tűnik, az állítás mégis téves."
-      ],
-      "correct": 0,
-      "teaches": [
-        "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "c1-01-01-practice-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "_____ a szerző elismeri ellenfelei érdemeit, mindazonáltal cáfolja az állításaikat.",
-      "hint": "although",
-      "english": "Although the author acknowledges his opponents' merits, he still refutes their claims.",
+      "sentence": "A bizottság azért fogadta el a javaslatot, mert minden adata _____ volt.",
+      "hint": "well-founded, backed by evidence",
+      "answer": "megalapozott",
+      "english": "The committee accepted the proposal because all of its data were well-founded.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "Ámbár",
-        "Noha",
-        "Jóllehet",
-        "Bár",
-        "Habár"
+        "c1-argument-cohesion-vocab"
       ]
     },
     {
-      "id": "c1-01-01-practice-8",
+      "id": "c1-01-01-practice-5",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Jóllehet",
-        "a",
-        "tétel",
-        "vitatott,",
-        "mégis",
-        "sokan",
-        "támogatják."
+        "A",
+        "szerző",
+        "sikernek",
+        "nevezte,",
+        "holott",
+        "senki",
+        "sem",
+        "támogatta."
       ],
       "solution": [
-        "Jóllehet",
-        "a",
-        "tétel",
-        "vitatott,",
-        "mégis",
-        "sokan",
-        "támogatják."
+        "A",
+        "szerző",
+        "sikernek",
+        "nevezte,",
+        "holott",
+        "senki",
+        "sem",
+        "támogatta."
       ],
-      "english": "Although the thesis is contentious, many nevertheless support it.",
+      "english": "The author called it a success, whereas in fact nobody supported it.",
       "teaches": [
         "contrastive-discourse-markers"
       ]
     },
     {
-      "id": "c1-01-01-practice-9",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "practice",
-      "question": "Why is *holott* used here: *Hallgatott a válságról, holott pontosan ismerte a tényeket*?",
+      "id": "c1-01-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Noha a jelentés megalapozott érvekre épül, a tanács mégis halasztotta a szavazást.",
       "options": [
-        "It stresses the contradiction between knowing the facts and staying silent, with a note of blame.",
-        "It only grants a minor point and carries no blame, exactly like a neutral word for 'although'.",
-        "It says that he stayed silent because he knew the facts, so his silence is explained."
+        "Because the report lacks solid evidence, the council cancelled the vote.",
+        "Though the report rests on solid arguments, the council still delayed the vote.",
+        "After the report won broad approval, the council brought the vote forward."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "contrastive-discourse-markers"
+        "concessive-postpositions"
       ]
     },
     {
-      "id": "c1-01-01-practice-10",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "practice",
-      "sentence": "A bizottság új adatokkal _____ a kutató tételét.",
-      "hint": "megcáfol, past 3sg, definite",
-      "english": "With new data the committee refuted the researcher's thesis.",
-      "teaches": [
-        "c1-argument-cohesion-vocab"
-      ],
-      "answers": [
-        "megcáfolta",
-        "cáfolta",
-        "megdöntötte"
-      ]
-    },
-    {
-      "id": "c1-01-01-dialogue-11",
+      "id": "c1-01-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Professzor",
-          "text": "Mit gondol a kolléga hipotéziséről?"
+          "speaker": "Riporter",
+          "text": "A minisztérium azt állította, hogy előzetesen egyeztettek a szakmai szervezetekkel."
         },
         {
-          "speaker": "Kutató",
-          "text": "_____ a hipotézis nagyon eredeti, mindazonáltal nincsenek mögötte szilárd adatok."
+          "speaker": "Szakértő",
+          "text": "Ez nem fedi a valóságot: úgy tettek, mintha nyitottak lennének, _____ senkit sem hívtak meg."
         }
       ],
       "options": [
-        "Jóllehet",
-        "Következésképpen",
-        "Ráadásul"
+        "egyébként",
+        "ráadásul",
+        "holott"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "contrastive-discourse-markers"
-      ]
+      ],
+      "distractor_skills": {
+        "0": "discourse-particles",
+        "1": "additive-connectors"
+      }
     },
     {
-      "id": "c1-01-01-dialogue-12",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Vitavezető",
-          "text": "Egyetért a bizottság álláspontjával?"
-        },
-        {
-          "speaker": "Szerző",
-          "text": "Nem értek egyet, _____ az észrevételek egy része kétségkívül megalapozott."
-        },
-        {
-          "speaker": "Vitavezető",
-          "text": "Értem, tehát a fő állításait továbbra is fenntartja."
-        }
-      ],
-      "options": [
-        "noha",
-        "ezért",
-        "tehát"
-      ],
-      "correct": 0,
-      "teaches": [
-        "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "c1-01-01-production-13",
+      "id": "c1-01-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a formal sentence conceding that a theory is controversial, but asserting that it remains valid using 'Jóllehet'.",
-          "answer": "Jóllehet az elmélet vitatott, mindazonáltal érvényes marad."
+          "prompt": "Write one formal sentence conceding a point with 'jóllehet' or 'ámbár' and closing with a 'mégis' main clause.",
+          "answer": "Ámbár a határidő szoros volt, a kutatócsoport mégis megalapozott jelentést adott le."
         }
       ],
       "teaches": [
-        "contrastive-discourse-markers"
+        "concessive-postpositions"
       ]
     },
     {
-      "id": "c1-01-01-production-14",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write a critical remark using 'holott' to emphasize that someone remained passive despite knowing the danger.",
-          "answer": "Passzív maradt, holott pontosan látta a közeledő veszélyt."
-        }
-      ],
-      "teaches": [
-        "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "c1-01-01-check-15",
+      "id": "c1-01-01-check-9",
       "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "check",
-      "question": "Which pair marks a concession followed by the main claim?",
-      "options": [
-        "Jóllehet …, mégis …",
-        "Mivel …, ezért …",
-        "Ha …, akkor …"
-      ],
-      "correct": 0,
-      "teaches": [
-        "contrastive-discourse-markers"
-      ]
-    },
-    {
-      "id": "c1-01-01-check-16",
-      "type": "fill-blank",
       "category": "vocabulary",
       "stage": "check",
-      "sentence": "A szerző minden állítása szilárdan _____: mindegyik mögött adat áll.",
-      "hint": "well-founded",
-      "english": "Each of the author's claims is well-founded: there is data behind every one.",
+      "question": "Which word best completes a sentence praising a claim backed by verifiable evidence?",
+      "options": [
+        "Megalapozott érvelést mutattak be.",
+        "Ámbár érvelést mutattak be.",
+        "Holott érvelést mutattak be."
+      ],
+      "correct": 0,
       "teaches": [
         "c1-argument-cohesion-vocab"
-      ],
-      "answers": [
-        "megalapozott"
       ]
     }
   ]

@@ -4,36 +4,21 @@
     {
       "id": "c1-03-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does *tudósi alázat* mean in the lesson text?",
+      "question": "In critical reading, why does a writer combine cautious verbs with named sources?",
       "options": [
-        "giving up the pride of knowing everything and approaching sources with care",
-        "following earlier authorities blindly, whatever the sources say",
-        "being obliged to keep one's own results secret"
+        "To avoid making any clear statement on the topic whatsoever.",
+        "To hide missing research behind longer formal expressions.",
+        "To align the strength of each claim with the actual evidence."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-hedging-evidentials-vocab"
+        "epistemic-hedging"
       ]
     },
     {
-      "id": "c1-03-05-practice-2",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "practice",
-      "sentence": "A kutató tartózkodott az elhamarkodott _____.",
-      "hint": "ítéletalkotás, noun, 'refrain from'",
-      "english": "The researcher refrained from forming hasty judgements.",
-      "teaches": [
-        "c1-hedging-evidentials-vocab"
-      ],
-      "answers": [
-        "ítéletalkotástól"
-      ]
-    },
-    {
-      "id": "c1-03-05-controlled-3",
+      "id": "c1-03-05-controlled-2",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
@@ -44,15 +29,23 @@
         ],
         [
           "kételkedés",
-          "skepticism"
+          "scepticism, doubt"
         ],
         [
           "esendőség",
-          "frailty"
+          "frailty, fallibility"
+        ],
+        [
+          "távolságtartás",
+          "detachment, reserve"
         ],
         [
           "tévedhetetlenség",
           "infallibility"
+        ],
+        [
+          "ítéletalkotás",
+          "forming a judgment"
         ]
       ],
       "teaches": [
@@ -60,68 +53,114 @@
       ]
     },
     {
-      "id": "c1-03-05-reading-4",
-      "type": "multiple-choice",
-      "category": "reading",
-      "stage": "practice",
-      "question": "Mi a történész legveszélyesebb kísértése a szöveg szerint?",
-      "options": [
-        "Az utólagos mindentudás gőgje és a kész ítélet.",
-        "A kortárs eszmék kritika nélküli elfogadása.",
-        "Az, hogy túl sok kis részletet vizsgál a kutató."
-      ],
-      "correct": 0
+      "id": "c1-03-05-controlled-3",
+      "type": "fill-blank",
+      "category": "vocabulary",
+      "stage": "controlled",
+      "sentence": "A kiegyensúlyozott _____ megkívánja, hogy több független forrást is megvizsgáljunk.",
+      "hint": "forming a judgment",
+      "answer": "ítéletalkotás",
+      "english": "Balanced judgment formation requires examining several independent sources as well.",
+      "teaches": [
+        "c1-hedging-evidentials-vocab"
+      ]
     },
     {
-      "id": "c1-03-05-reading-5",
-      "type": "multiple-choice",
-      "category": "reading",
+      "id": "c1-03-05-practice-4",
+      "type": "fill-blank",
+      "category": "grammar",
       "stage": "practice",
-      "question": "Milyen szerepe van az iróniának a szöveg szerint?",
-      "options": [
-        "A megértés és a tiszta gondolkodás formája.",
-        "Az ellenfelek kíméletlen megsemmisítését szolgálja.",
-        "Csak szórakoztató tréfa az olvasónak."
-      ],
-      "correct": 0
+      "sentence": "A _____ segít abban, hogy egy új sajtóhírt nyugodt távolságtartással olvassunk.",
+      "hint": "scepticism, doubt",
+      "answer": "kételkedés",
+      "english": "Scepticism helps us read a new press report with calm detachment.",
+      "teaches": [
+        "epistemic-hedging"
+      ]
     },
     {
-      "id": "c1-03-05-practice-6",
+      "id": "c1-03-05-practice-5",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "practice",
       "tiles": [
         "A",
-        "kérdezés",
-        "gyakran",
-        "fontosabb",
-        "a",
-        "kész",
-        "válasznál."
+        "tudósi",
+        "alázat",
+        "mindig",
+        "elismeri",
+        "az",
+        "emberi",
+        "esendőség",
+        "szerepét."
       ],
       "solution": [
         "A",
-        "kérdezés",
-        "gyakran",
-        "fontosabb",
-        "a",
-        "kész",
-        "válasznál."
+        "tudósi",
+        "alázat",
+        "mindig",
+        "elismeri",
+        "az",
+        "emberi",
+        "esendőség",
+        "szerepét."
       ],
-      "english": "Asking questions is often more important than a ready answer.",
+      "english": "Scholarly humility always recognises the role of human fallibility.",
       "teaches": [
         "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-03-05-production-7",
+      "id": "c1-03-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Mi a történész legveszélyesebb kísértése a szöveg szerint?",
+      "options": [
+        "Az, hogy utólag mindentudónak képzeli magát.",
+        "Az, hogy túl sok elsődleges forrást hasonlít össze.",
+        "Az, hogy nyitott marad a különböző emberi indítékokra."
+      ],
+      "correct": 0
+    },
+    {
+      "id": "c1-03-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Milyen szerepe van a kételkedésnek és az iróniának Szerb Antal esszéiben?",
+      "options": [
+        "A mások feletti gyors ítélkezés és gúny eszközei.",
+        "A tisztánlátás, a mértéktartás és a megértés formái.",
+        "Elsősorban a száraz szakzsargon kiegészítő díszítései."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-03-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A tévedhetetlenség illúziója aligha fér össze a hiteles forráselemzéssel.",
+      "options": [
+        "The illusion of infallibility fits naturally with strict press reporting.",
+        "Scholarly doubt prevents writers from judging historical sources at all.",
+        "The illusion of infallibility scarcely fits with credible source analysis."
+      ],
+      "correct": 2,
+      "teaches": [
+        "epistemic-hedging"
+      ]
+    },
+    {
+      "id": "c1-03-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a reflection on intellectual humility.",
-          "answer": "A valódi tudomány a kételkedésen és a tévedések elismerésén alapul."
+          "prompt": "Write one reflective sentence explaining why 'távolságtartás' improves critical reading.",
+          "answer": "A nyugodt távolságtartás segít abban, hogy ne higgyünk el kritika nélkül minden sajtóhírt."
         }
       ],
       "teaches": [
@@ -129,15 +168,15 @@
       ]
     },
     {
-      "id": "c1-03-05-check-8",
+      "id": "c1-03-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which attitude fits the idea of scholarly humility?",
+      "question": "Which sentence reflects Szerb Antal's measured C1 essay style?",
       "options": [
-        "Giving up the illusion of being infallible and asking open questions.",
-        "Pushing one's own truth through, whatever the sources say.",
-        "Ignoring the opinions of other scholars completely."
+        "Aligha lehetünk biztosak minden részletben, de a források sokat elárulnak.",
+        "Az összes történész száz százalékig tévedhetetlen ítéletet hozott.",
+        "Mindeddig egyetlen ember sem tévedett a múlt tanulmányozása során."
       ],
       "correct": 0,
       "teaches": [

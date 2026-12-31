@@ -4,28 +4,31 @@
     {
       "id": "c1-07-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'végrehajtandó' a jogi szövegben?",
+      "question": "Which phrase uses the *-andó/-endő* participle with the right vowel harmony for 'the fee payable'?",
       "options": [
-        "Kötelező: végre kell hajtani.",
-        "Szabadon mérlegelhető: a hatóság maga dönt.",
-        "Már megtörtént: a döntést végrehajtották."
+        "a fizetandó díj",
+        "a fizetendő díj",
+        "a fizetett díj"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-legal-language-vocab"
-      ]
+        "future-participle-ando"
+      ],
+      "distractor_skills": {
+        "2": "past-participle-adjective"
+      }
     },
     {
       "id": "c1-07-01-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A jelen eljárásban az Európai Unió közvetlenül _____ rendelete is érvényes.",
-      "hint": "to be applied",
-      "answer": "alkalmazandó",
-      "english": "In the present proceeding, the directly applicable regulation of the European Union is governing.",
+      "sentence": "A kérelemhez minden _____ mellékletet kérünk egyetlen fájlban csatolni.",
+      "hint": "benyújt + -andó/-endő participle",
+      "answer": "benyújtandó",
+      "english": "Please attach every supplement to be submitted to the request in a single file.",
       "teaches": [
         "future-participle-ando"
       ]
@@ -37,20 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "alkalmazandó",
-          "to be applied"
-        ],
-        [
           "fizetendő",
-          "payable"
+          "to be paid, payable"
         ],
         [
-          "követendő",
-          "to be followed"
+          "benyújtandó",
+          "to be submitted"
         ],
         [
-          "jogszabály",
-          "statute"
+          "teljesítendő",
+          "to be fulfilled, to be completed"
+        ],
+        [
+          "figyelembe veendő",
+          "to be taken into account"
+        ],
+        [
+          "végrehajtandó",
+          "to be carried out, to be executed"
         ]
       ],
       "teaches": [
@@ -62,10 +69,10 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A bíróság döntése minden szerv számára kötelező és haladéktalanul _____.",
-      "hint": "to be executed",
-      "answer": "végrehajtandó",
-      "english": "The court's decision is binding and to be executed without delay for every affected body.",
+      "sentence": "A szerződésben felsorolt _____ feltételeket augusztus végéig kell lezárni.",
+      "hint": "teljesít + -andó/-endő participle",
+      "answer": "teljesítendő",
+      "english": "The conditions to be fulfilled listed in the contract must be closed by the end of August.",
       "teaches": [
         "future-participle-ando"
       ]
@@ -77,82 +84,107 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "döntéshozatal",
-        "során",
-        "minden",
-        "adat",
-        "figyelembe",
-        "veendő."
+        "végrehajtandó",
+        "javítások",
+        "pontos",
+        "listáját",
+        "külön",
+        "melléklet",
+        "tartalmazza."
       ],
       "solution": [
         "A",
-        "döntéshozatal",
-        "során",
-        "minden",
-        "adat",
-        "figyelembe",
-        "veendő."
+        "végrehajtandó",
+        "javítások",
+        "pontos",
+        "listáját",
+        "külön",
+        "melléklet",
+        "tartalmazza."
       ],
-      "english": "In decision-making, every piece of data is to be taken into account.",
+      "english": "A separate attachment contains the exact list of repairs to be carried out.",
       "teaches": [
-        "future-participle-ando"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-07-01-dialogue-6",
+      "id": "c1-07-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A fizetendő összeget kérjük a számla kézhezvételétől számított nyolc napon belül átutalni.",
+      "options": [
+        "Please transfer the amount payable within eight days of receiving the invoice.",
+        "The invoice can be disputed up to eighty days after the initial payment arrives.",
+        "Refunds are sent automatically eight days before the monthly billing period ends."
+      ],
+      "correct": 0,
+      "teaches": [
+        "formal-obligation"
+      ]
+    },
+    {
+      "id": "c1-07-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Jogtanácsos",
-          "text": "Milyen jogszabályt kell figyelembe vennünk a szerződéskötéskor?"
+          "speaker": "Ügyintéző",
+          "text": "Minden irat megvan, vagy hiányzik még valami a csomagból?"
         },
         {
-          "speaker": "Ügyvéd",
-          "text": "A Polgári Törvénykönyv hatályos, kötelezően _____ rendelkezéseit."
+          "speaker": "Ügyfél",
+          "text": "A _____ igazolásokat már tegnap feltöltöttem a rendszerbe."
         }
       ],
       "options": [
-        "alkalmazandó",
-        "mellőzendő",
-        "megoldandó"
+        "benyújtott",
+        "benyújtó",
+        "benyújtandó"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "future-participle-ando"
-      ]
+      ],
+      "distractor_skills": {
+        "0": "past-participle-adjective",
+        "1": "present-participle"
+      }
     },
     {
-      "id": "c1-07-01-production-7",
+      "id": "c1-07-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Formulate a formal legal instruction using an '-andó/-endő' participle.",
-          "answer": "A panasz kivizsgálása során az adatvédelmi szabályok alkalmazandók."
+          "prompt": "Write one formal notice sentence using 'fizetendő' or 'figyelembe veendő'.",
+          "answer": "A döntés során a határidő és a figyelembe veendő mellékletek egyaránt számítanak."
         }
       ],
       "teaches": [
-        "future-participle-ando"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-07-01-check-8",
+      "id": "c1-07-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat fejez ki kötelezést?",
+      "question": "Which phrase correctly expresses 'the aspect to be taken into account'?",
       "options": [
-        "A döntés azonnal végrehajtandó.",
-        "A döntés a felek vitáját írja le.",
-        "A döntés a korábbi iratokat sorolja fel."
+        "a figyelembe vett szempont",
+        "a figyelembe veendő szempont",
+        "a figyelembe venni szempont"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "future-participle-ando"
-      ]
+        "non-finite-stylistics-c1"
+      ],
+      "distractor_skills": {
+        "0": "past-participle-adjective"
+      }
     }
   ]
 }

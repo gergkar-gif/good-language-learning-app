@@ -4,17 +4,17 @@
     {
       "id": "c1-05-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a litotész?",
+      "question": "Which sentence replaces a blunt criticism with dry Hungarian understatement?",
       "options": [
-        "Valami rosszat finoman mondok: 'nem éppen jó'.",
-        "Valamit nagyon erősen mondok: 'a világ legjobbja'.",
-        "Két ellentétes szót teszek egymás mellé."
+        "A beszámoló aligha nevezhető áttekinthetőnek.",
+        "A beszámoló teljes mértékben olvashatatlan lett.",
+        "A beszámolót azonnal újra kell írni ma este."
       ],
       "correct": 0,
       "teaches": [
-        "c1-irony-understatement-vocab"
+        "litotes-understatement"
       ]
     },
     {
@@ -22,14 +22,15 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A politikus beszéde, enyhén _____, nem volt nagy siker.",
-      "hint": "to put it mildly",
-      "english": "The politician's speech, to put it mildly, was not a great success.",
+      "sentence": "A váratlan késés _____ szólva nem segített a tárgyalás hangulatán.",
+      "hint": "adverb: mildly, lightly",
+      "english": "The unexpected delay, to put it mildly, did not help the mood of the negotiation.",
       "teaches": [
         "litotes-understatement"
       ],
       "answers": [
-        "szólva"
+        "enyhén",
+        "finoman"
       ]
     },
     {
@@ -39,20 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "litotész",
-          "understatement"
-        ],
-        [
-          "enyhén szólva",
-          "to put it mildly"
-        ],
-        [
           "aligha nevezhető",
           "can hardly be called"
         ],
         [
           "nem éppen",
           "not exactly"
+        ],
+        [
+          "enyhén szólva",
+          "to put it mildly"
+        ],
+        [
+          "visszafogottság",
+          "restraint, understatement"
+        ],
+        [
+          "finoman szólva",
+          "putting it gently, politely put"
         ]
       ],
       "teaches": [
@@ -64,10 +69,10 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A tárgyalások eredménye aligha _____ áttörésnek.",
-      "hint": "nevez, can be (potential), 3sg",
-      "answer": "nevezhető",
-      "english": "The result of the negotiations can hardly be called a breakthrough.",
+      "sentence": "A javaslat az eddigi adatok alapján aligha nevezhető _____.",
+      "hint": "meggyőző + -nak/-nek case",
+      "answer": "meggyőzőnek",
+      "english": "Based on the data so far, the proposal can hardly be called convincing.",
       "teaches": [
         "litotes-understatement"
       ]
@@ -78,68 +83,78 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "stratégia,",
-        "enyhén",
-        "szólva,",
+        "Finoman",
+        "szólva",
         "nem",
-        "váltotta",
-        "be",
+        "éppen",
+        "erre",
         "a",
-        "hozzáfűzött",
-        "reményeket."
+        "végkifejletre",
+        "számítottunk."
       ],
       "solution": [
-        "A",
-        "stratégia,",
-        "enyhén",
-        "szólva,",
+        "Finoman",
+        "szólva",
         "nem",
-        "váltotta",
-        "be",
+        "éppen",
+        "erre",
         "a",
-        "hozzáfűzött",
-        "reményeket."
+        "végkifejletre",
+        "számítottunk."
       ],
-      "english": "The strategy, to put it mildly, did not fulfill the hopes pinned to it.",
+      "english": "Putting it gently, this is not exactly the outcome we expected.",
       "teaches": [
         "litotes-understatement"
       ]
     },
     {
-      "id": "c1-05-02-dialogue-6",
+      "id": "c1-05-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A projekt ütemterve enyhén szólva aligha nevezhető pontosnak.",
+      "english": "The project schedule, to put it mildly, can hardly be called accurate.",
+      "teaches": [
+        "litotes-understatement"
+      ]
+    },
+    {
+      "id": "c1-05-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Kritikus",
-          "text": "Hogy tetszett a bemutatott új mű?"
+          "speaker": "Anna",
+          "text": "Hogy sikerült a tegnapi bemutató az új ügyfélnek?"
         },
         {
-          "speaker": "Szerkesztő",
-          "text": "Nos, mondjuk úgy, hogy _____."
+          "speaker": "Balázs",
+          "text": "Hát, _____ nem éppen az év prezentációja volt."
         }
       ],
       "options": [
-        "nem éppen a legjobb film, amit láttam",
-        "a legjobb film, amit idén láttam",
-        "a legrosszabb film, amit láttam"
+        "szó szerint",
+        "enyhén szólva",
+        "minden bizonnyal"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "litotes-understatement"
-      ]
+      ],
+      "distractor_skills": {
+        "2": "epistemic-hedging"
+      }
     },
     {
-      "id": "c1-05-02-production-7",
+      "id": "c1-05-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write an understated critique of a poorly organized event using 'aligha nevezhető'.",
-          "answer": "A rendezvény aligha nevezhető sikernek."
+          "prompt": "Soften 'Ez az ötlet rossz és drága volt.' using understatement ('aligha nevezhető...' or 'nem éppen...').",
+          "answer": "Ez az ötlet finoman szólva nem éppen volt olcsó, és aligha nevezhető sikeresnek."
         }
       ],
       "teaches": [
@@ -147,17 +162,17 @@
       ]
     },
     {
-      "id": "c1-05-02-check-8",
+      "id": "c1-05-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik megfogalmazás alkalmaz finom litotészt a nyílt bírálat helyett?",
+      "question": "Which option forms the correct case ending after *aligha nevezhető*?",
       "options": [
-        "A lépés, enyhén szólva, nem volt a legjobb.",
-        "A lépés egyértelműen rossz volt, és mindent elrontott.",
-        "A lépés okairól a cikk részletesen ír."
+        "A rendszer aligha nevezhető egyszerű.",
+        "A rendszer aligha nevezhető egyszerűvel.",
+        "A rendszer aligha nevezhető egyszerűnek."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "litotes-understatement"
       ]

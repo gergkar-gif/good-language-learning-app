@@ -4,33 +4,36 @@
     {
       "id": "c1-01-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does 'egyfelől... másfelől' introduce in an essay?",
+      "question": "Which formal pair balances two impartial perspectives in an essay?",
       "options": [
-        "a pair of contrasting or complementary perspectives",
-        "a sudden change of topic in the middle of the text",
-        "a chronological list of events in a story"
+        "nemhogy … de még … is",
+        "egyfelől … másfelől",
+        "amiatt … hogy"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-argument-cohesion-vocab"
-      ]
+        "egyreszt-masreszt"
+      ],
+      "distractor_skills": {
+        "0": "additive-connectors"
+      }
     },
     {
-      "id": "c1-01-02-introduce-2",
-      "type": "multiple-choice",
-      "category": "vocabulary",
-      "stage": "introduce",
-      "question": "What does 'pártatlan' mean when describing an analyst or judge?",
-      "options": [
-        "impartial, unbiased",
-        "passionate and political",
-        "indifferent and lazy"
-      ],
-      "correct": 0,
+      "id": "c1-01-02-controlled-2",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "_____ érthető a türelmetlenség, másfelől időt kell adnunk a vizsgálatnak.",
+      "hint": "on the one hand",
+      "english": "On the one hand the impatience is understandable, on the other we must give the review time.",
       "teaches": [
-        "c1-argument-cohesion-vocab"
+        "egyreszt-masreszt"
+      ],
+      "answers": [
+        "Egyfelől",
+        "Egyrészt"
       ]
     },
     {
@@ -49,15 +52,15 @@
         ],
         [
           "nemhogy",
-          "far from / let alone"
+          "far from, not only not"
         ],
         [
           "pártatlan",
-          "impartial"
+          "impartial, unbiased"
         ],
         [
-          "a szintézis",
-          "synthesis"
+          "előzmény",
+          "background, precedent"
         ]
       ],
       "teaches": [
@@ -65,186 +68,97 @@
       ]
     },
     {
-      "id": "c1-01-02-controlled-4",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A döntéshozó _____ a gazdasági érdekeket vette figyelembe, másfelől a társadalmi elvárásokat.",
-      "hint": "___ … másfelől",
-      "answer": "egyfelől",
-      "english": "On the one hand the decision-maker took economic interests into account, on the other hand social expectations.",
-      "teaches": [
-        "egyreszt-masreszt"
-      ]
-    },
-    {
-      "id": "c1-01-02-controlled-5",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A szerző _____ visszavonta volna az állítását, de még új adatokat is hozott mellette.",
-      "hint": "far from, let alone",
-      "answer": "nemhogy",
-      "english": "Far from withdrawing his claim, the author even brought new data in its support.",
-      "teaches": [
-        "egyreszt-masreszt"
-      ]
-    },
-    {
-      "id": "c1-01-02-controlled-6",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "controlled",
-      "question": "Which sentence says that he did not help and even made the situation worse?",
-      "options": [
-        "Nemhogy segített volna nekünk, de még rontott is a helyzeten.",
-        "Nemhogy segített volna nekünk, azért rontott is a helyzeten.",
-        "Nemhogy segített volna nekünk, de még javított is a helyzeten."
-      ],
-      "correct": 0,
-      "teaches": [
-        "egyreszt-masreszt"
-      ]
-    },
-    {
-      "id": "c1-01-02-practice-7",
+      "id": "c1-01-02-practice-4",
       "type": "fill-blank",
       "category": "vocabulary",
       "stage": "practice",
-      "sentence": "A tanulmány azért meggyőző, mert a kérdést _____ mérlegelés után vizsgálja.",
-      "hint": "balanced",
-      "answer": "kiegyensúlyozott",
-      "english": "The study is convincing because it examines the question after balanced deliberation.",
+      "sentence": "A szerkesztő _____ beszámolót kért, amely egyik felet sem részesíti előnyben.",
+      "hint": "impartial, unbiased",
+      "answer": "pártatlan",
+      "english": "The editor asked for an impartial report that favours neither side.",
       "teaches": [
         "c1-argument-cohesion-vocab"
       ]
     },
     {
-      "id": "c1-01-02-practice-8",
+      "id": "c1-01-02-practice-5",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "practice",
       "tiles": [
         "Nemhogy",
-        "engedett",
-        "volna",
-        "a",
-        "nyomásnak,",
+        "megoldotta",
+        "volna,",
         "de",
         "még",
-        "keményebben",
-        "kiállt",
-        "az",
-        "igaza",
-        "mellett."
+        "rontott",
+        "is",
+        "rajta."
       ],
       "solution": [
         "Nemhogy",
-        "engedett",
-        "volna",
-        "a",
-        "nyomásnak,",
+        "megoldotta",
+        "volna,",
         "de",
         "még",
-        "keményebben",
-        "kiállt",
-        "az",
-        "igaza",
-        "mellett."
+        "rontott",
+        "is",
+        "rajta."
       ],
-      "english": "Far from yielding to the pressure, he stood up even more firmly for his truth.",
+      "english": "Far from solving it, he even made it worse.",
+      "teaches": [
+        "additive-connectors"
+      ]
+    },
+    {
+      "id": "c1-01-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Egyfelől ismerjük az előzményeket, másfelől pártatlan döntésre van szükségünk.",
+      "english": "On the one hand we know the background, on the other we need an impartial decision.",
       "teaches": [
         "egyreszt-masreszt"
       ]
     },
     {
-      "id": "c1-01-02-practice-9",
-      "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "practice",
-      "question": "What does *nemhogy … de még … is* say about the second clause?",
-      "options": [
-        "It is even stronger, or even worse, than the first one.",
-        "It gives the reason for what the first clause says.",
-        "It makes what the first clause says only a condition."
-      ],
-      "correct": 0,
-      "teaches": [
-        "egyreszt-masreszt"
-      ]
-    },
-    {
-      "id": "c1-01-02-practice-10",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "practice",
-      "sentence": "A bizottság tagjaitól szigorú _____ vártak el.",
-      "hint": "impartiality, noun",
-      "answer": "pártatlanságot",
-      "english": "Strict impartiality was expected from the members of the committee.",
-      "teaches": [
-        "c1-argument-cohesion-vocab"
-      ]
-    },
-    {
-      "id": "c1-01-02-dialogue-11",
+      "id": "c1-01-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Esszéíró",
-          "text": "Hogyan érdemes felépíteni ezt a fejezetet?"
+          "speaker": "Moderátor",
+          "text": "Sikerült lezárni a vitát a tegnapi ülésen?"
         },
         {
-          "speaker": "Szerkesztő",
-          "text": "_____ mutassa be a mai vitákat, másfelől mutassa be a történeti előzményeket is."
+          "speaker": "Képviselő",
+          "text": "_____ lezárta volna a kérdést, de még új vitapontokat is nyitott."
         }
       ],
       "options": [
-        "Egyfelől",
-        "Következésképpen",
-        "Ráadásul"
+        "Másfelől",
+        "Viszont",
+        "Nemhogy"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "egyreszt-masreszt"
-      ]
+        "additive-connectors"
+      ],
+      "distractor_skills": {
+        "0": "egyreszt-masreszt",
+        "1": "contrastive-discourse-markers"
+      }
     },
     {
-      "id": "c1-01-02-dialogue-12",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Kritikus",
-          "text": "Elcsendesedett a vita a könyv megjelenése után?"
-        },
-        {
-          "speaker": "Recenzens",
-          "text": "Dehogy! _____ csendesedett volna a vita, de még erősebb is lett."
-        }
-      ],
-      "options": [
-        "Nemhogy",
-        "Bár",
-        "Mintha"
-      ],
-      "correct": 0,
-      "teaches": [
-        "egyreszt-masreszt"
-      ]
-    },
-    {
-      "id": "c1-01-02-production-13",
+      "id": "c1-01-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a balanced sentence contrasting two aspects using 'Egyfelől... másfelől'.",
-          "answer": "Egyfelől elismeri a reformok szükségességét, másfelől óva int az elhamarkodott döntésektől."
+          "prompt": "Write one balanced sentence weighing two aspects of a public decision using 'egyfelől … másfelől'.",
+          "answer": "Egyfelől fontos figyelembe venni az előzményeket, másfelől pártatlan szempontok szerint kell döntenünk."
         }
       ],
       "teaches": [
@@ -252,49 +166,19 @@
       ]
     },
     {
-      "id": "c1-01-02-production-14",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write a sentence with 'nemhogy... de még... is' showing an unexpected escalation in behavior.",
-          "answer": "Nemhogy bocsánatot kért volna, de még rám is haragudott."
-        }
-      ],
-      "teaches": [
-        "egyreszt-masreszt"
-      ]
-    },
-    {
-      "id": "c1-01-02-check-15",
+      "id": "c1-01-02-check-9",
       "type": "multiple-choice",
-      "category": "grammar",
-      "stage": "check",
-      "question": "What is the term for a long, balanced sentence made of several clauses?",
-      "options": [
-        "körmondat (periodic sentence)",
-        "tőmondat (simple sentence with one clause)",
-        "szóhalmozás (piling up of words)"
-      ],
-      "correct": 0,
-      "teaches": [
-        "egyreszt-masreszt"
-      ]
-    },
-    {
-      "id": "c1-01-02-check-16",
-      "type": "fill-blank",
       "category": "vocabulary",
       "stage": "check",
-      "sentence": "A két elmélet kiindulópontjai szinte teljesen _____: nem lehet őket összehasonlítani.",
-      "hint": "incommensurable, plural",
-      "english": "The starting points of the two theories are almost completely incommensurable: they cannot be compared.",
+      "question": "Which sentence uses előzmény naturally?",
+      "options": [
+        "A vitának hosszú történelmi előzménye van.",
+        "Az előzmény nagyon magas és széles volt.",
+        "A könyvtárban minden előzmény csendes."
+      ],
+      "correct": 0,
       "teaches": [
         "c1-argument-cohesion-vocab"
-      ],
-      "answers": [
-        "összemérhetetlenek"
       ]
     }
   ]

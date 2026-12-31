@@ -6,30 +6,32 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "introduce",
-      "question": "What does *vajon* do in a rhetorical question?",
+      "question": "Which opening turns a statement into a forceful rhetorical question in debate?",
       "options": [
-        "It gives the question an elevated, thoughtful tone.",
-        "It only asks a plain yes/no question in everyday talk.",
-        "It shows that the speaker is uninformed and confused."
+        "A jegyzőkönyv tanúsága szerint",
+        "Minden valószínűség szerint",
+        "Vajon joggal állítható-e, hogy"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "rhetorical-questions"
-      ]
+      ],
+      "distractor_skills": {
+        "0": "evidentials",
+        "1": "epistemic-hedging"
+      }
     },
     {
       "id": "c1-04-04-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "_____ joggal állítható-e, hogy mindent megtettünk a katasztrófa elkerüléséért?",
-      "hint": "I wonder",
-      "english": "Can it indeed rightly be claimed that we did everything to avoid the catastrophe?",
+      "sentence": "_____ joggal állítható-e, hogy a késlekedés senkit sem érintett?",
+      "hint": "formal question opener: I wonder",
+      "answer": "Vajon",
+      "english": "Can it rightly be claimed that the delay affected nobody?",
       "teaches": [
         "rhetorical-questions"
-      ],
-      "answers": [
-        "Vajon"
       ]
     },
     {
@@ -39,16 +41,20 @@
       "stage": "controlled",
       "pairs": [
         [
-          "vajon",
-          "I wonder (rhetorical)"
-        ],
-        [
           "joggal állítható-e",
           "can it rightly be claimed"
         ],
         [
+          "ki tagadhatná",
+          "who could deny"
+        ],
+        [
+          "költői kérdés",
+          "rhetorical question"
+        ],
+        [
           "elodázhatatlan",
-          "unpostponable"
+          "impossible to postpone, urgent"
         ],
         [
           "szembesítés",
@@ -64,15 +70,15 @@
       "type": "fill-blank",
       "category": "vocabulary",
       "stage": "practice",
-      "sentence": "A helyzet tisztázása és a felelősségre vonás most már _____ feladattá vált.",
-      "hint": "unpostponable",
-      "english": "Clarifying the situation and calling to account has now become an urgent task that cannot be put off.",
+      "sentence": "A közös problémák őszinte _____ nélkül nem születhet tartós megoldás.",
+      "hint": "confrontation, facing facts",
+      "english": "Without an honest confrontation with the shared problems, no lasting solution can emerge.",
       "teaches": [
         "c1-polemics-refutation-vocab"
       ],
       "answers": [
-        "elodázhatatlan",
-        "halaszthatatlan"
+        "szembesítése",
+        "szembesítés"
       ]
     },
     {
@@ -81,66 +87,80 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Vajon",
-        "meddig",
-        "lehet",
-        "még",
-        "szemet",
-        "hunyni",
-        "a",
-        "tények",
-        "felett?"
+        "Ki",
+        "tagadhatná,",
+        "hogy",
+        "az",
+        "őszinte",
+        "vita",
+        "ma",
+        "már",
+        "elodázhatatlan?"
       ],
       "solution": [
-        "Vajon",
-        "meddig",
-        "lehet",
-        "még",
-        "szemet",
-        "hunyni",
-        "a",
-        "tények",
-        "felett?"
+        "Ki",
+        "tagadhatná,",
+        "hogy",
+        "az",
+        "őszinte",
+        "vita",
+        "ma",
+        "már",
+        "elodázhatatlan?"
       ],
-      "english": "I wonder how long one can still turn a blind eye to the facts?",
+      "english": "Who could deny that an honest debate can no longer be postponed today?",
       "teaches": [
         "rhetorical-questions"
       ]
     },
     {
-      "id": "c1-04-04-dialogue-6",
+      "id": "c1-04-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Egy jó költői kérdés néha többet mond, mint egy hosszú válasz.",
+      "english": "A good rhetorical question sometimes says more than a long reply.",
+      "teaches": [
+        "rhetorical-questions"
+      ]
+    },
+    {
+      "id": "c1-04-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Felszólaló",
-          "text": "Vajon helyes-e a hallgatás egy ilyen történelmi pillanatban?"
+          "speaker": "Képviselő",
+          "text": "Halasszuk el a döntést még egy negyedévre."
         },
         {
-          "speaker": "Hallgatóság",
-          "text": "Nem, hiszen a _____."
+          "speaker": "Felszólaló",
+          "text": "_____ hogy még egy halasztás nem rontana tovább a helyzeten?"
         }
       ],
       "options": [
-        "hallgatás ma azt jelenti, hogy egyetértünk",
-        "csend a nehéz időkben mindenkinek nyugalmat ad",
-        "kompromisszum ma a legjobb megoldás a vitában"
+        "Ki tagadhatná,",
+        "Jóllehet tudjuk",
+        "Nem zárható ki"
       ],
       "correct": 0,
       "teaches": [
-        "c1-polemics-refutation-vocab"
-      ]
+        "rhetorical-questions"
+      ],
+      "distractor_skills": {
+        "2": "epistemic-hedging"
+      }
     },
     {
-      "id": "c1-04-04-production-7",
+      "id": "c1-04-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a powerful rhetorical question using 'Vajon joggal állítható-e...'.",
-          "answer": "Vajon joggal állítható-e, hogy a jövő nemzedékekre gondolunk, ha minden pénzt ma költünk el?"
+          "prompt": "Write one sharp rhetorical question using 'vajon …-e' or 'ki tagadhatná'.",
+          "answer": "Vajon joggal állítható-e, hogy a hallgatás megoldja a régóta fennálló vitát?"
         }
       ],
       "teaches": [
@@ -148,17 +168,17 @@
       ]
     },
     {
-      "id": "c1-04-04-check-8",
+      "id": "c1-04-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "What effect does a series of rhetorical questions have in a speech?",
+      "question": "Which sentence attaches -e accurately in a formal rhetorical question?",
       "options": [
-        "It builds tension and leads the listener toward the unavoidable truth.",
-        "It breaks up the line of thought and distracts from the main point.",
-        "It only gives the speaker time before answering."
+        "Vajon joggal állítható, hogy-e mindenki időben tájékoztatást kapott?",
+        "Vajon joggal állítható-e, hogy mindenki időben tájékoztatást kapott?",
+        "Vajon-e joggal állítható, hogy mindenki időben tájékoztatást kapott?"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "rhetorical-questions"
       ]

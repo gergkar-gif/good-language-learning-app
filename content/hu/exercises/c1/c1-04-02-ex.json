@@ -4,33 +4,36 @@
     {
       "id": "c1-04-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does *korántsem* express?",
+      "question": "Which phrase flips the opponent's claim to its exact opposite?",
       "options": [
-        "an emphatic denial: the assumption is rejected",
-        "a careful, partial confirmation of a claim",
-        "events that follow each other immediately in time"
+        "vélhetően",
+        "épp ellenkezőleg",
+        "mindezek dacára"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-polemics-refutation-vocab"
-      ]
+        "rhetorical-argument"
+      ],
+      "distractor_skills": {
+        "0": "epistemic-hedging"
+      }
     },
     {
       "id": "c1-04-02-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A feladat megoldása _____ volt olyan egyszerű, mint ahogy a bírálók hitték.",
-      "hint": "by no means",
-      "english": "The solution of the task was by no means as simple as the critics believed.",
+      "sentence": "A kérdés _____ olyan egyszerű, mint ahogyan a közlemény bemutatja.",
+      "hint": "far from, by no means",
+      "english": "The question is by no means as simple as the statement presents it.",
       "teaches": [
-        "discourse-particles"
+        "rhetorical-argument"
       ],
       "answers": [
         "korántsem",
-        "egyáltalán nem"
+        "aligha"
       ]
     },
     {
@@ -40,20 +43,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "korántsem",
-          "by no means"
-        ],
-        [
           "épp ellenkezőleg",
           "quite the contrary"
         ],
         [
-          "téveszme",
-          "misconception"
+          "megfordít",
+          "to invert, to turn around"
         ],
         [
-          "fókuszpozíció",
-          "focus position"
+          "mellébeszélés",
+          "evasion, beating around the bush"
+        ],
+        [
+          "ferdítés",
+          "distortion, twisting of facts"
+        ],
+        [
+          "pontosítás",
+          "clarification, correction"
         ]
       ],
       "teaches": [
@@ -63,17 +70,14 @@
     {
       "id": "c1-04-02-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "Nem vesztettük el a lendületünket; _____ ellenkezőleg, új erővel dolgozunk tovább.",
-      "hint": "exactly",
-      "english": "We have not lost our momentum; quite the contrary, we keep working with new strength.",
+      "sentence": "A nézők konkrét választ vártak, nem pedig udvarias _____.",
+      "hint": "evasion, beating around the bush",
+      "answer": "mellébeszélést",
+      "english": "The audience expected a concrete answer, not polite evasion.",
       "teaches": [
-        "discourse-particles"
-      ],
-      "answers": [
-        "épp",
-        "éppen"
+        "c1-polemics-refutation-vocab"
       ]
     },
     {
@@ -82,84 +86,100 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "vita",
-        "korántsem",
-        "ért",
-        "véget",
-        "a",
-        "tegnapi",
-        "szavazással."
+        "Ez",
+        "nem",
+        "félreértés,",
+        "hanem",
+        "ferdítés,",
+        "amely",
+        "azonnali",
+        "pontosítást",
+        "kíván."
       ],
       "solution": [
-        "A",
-        "vita",
-        "korántsem",
-        "ért",
-        "véget",
-        "a",
-        "tegnapi",
-        "szavazással."
+        "Ez",
+        "nem",
+        "félreértés,",
+        "hanem",
+        "ferdítés,",
+        "amely",
+        "azonnali",
+        "pontosítást",
+        "kíván."
       ],
-      "english": "The debate was by no means over with yesterday's vote.",
+      "english": "This is not a misunderstanding, but a distortion that requires immediate clarification.",
       "teaches": [
-        "discourse-particles"
+        "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-04-02-dialogue-6",
+      "id": "c1-04-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Nem csökkent a feszültség; épp ellenkezőleg, érdemes megfordítani a kérdést.",
+      "english": "Tension did not decrease; quite the contrary, it is worth turning the question around.",
+      "teaches": [
+        "rhetorical-argument"
+      ]
+    },
+    {
+      "id": "c1-04-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Riporter",
-          "text": "Tehát elismerik, hogy a projekt kudarc volt?"
+          "speaker": "Moderátor",
+          "text": "Tehát elismeri, hogy a program végül megbukott?"
         },
         {
-          "speaker": "Képviselő",
-          "text": "_____! Az eddigi eredmények jók."
+          "speaker": "Szóvivő",
+          "text": "_____; csak az első szakasz módosult, a fő cél változatlan."
         }
       ],
       "options": [
-        "Korántsem",
-        "Feltétlenül",
-        "Kétségtelenül"
+        "Mindebből következően",
+        "Úgy hírlik",
+        "Korántsem"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "discourse-particles"
-      ]
+        "rhetorical-argument"
+      ],
+      "distractor_skills": {
+        "1": "evidentials"
+      }
     },
     {
-      "id": "c1-04-02-production-7",
+      "id": "c1-04-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a polemical sentence rejecting an assumption using 'épp ellenkezőleg'.",
-          "answer": "Nem a hagyományok feladásáról van szó; épp ellenkezőleg, azok megőrzéséért küzdünk."
+          "prompt": "Write one clean rebuttal pairing 'korántsem' with 'épp ellenkezőleg'.",
+          "answer": "A vita korántsem ért véget; épp ellenkezőleg, most kérünk pontosítást a tényekről."
         }
       ],
       "teaches": [
-        "discourse-particles"
+        "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-04-02-check-8",
+      "id": "c1-04-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which sentence uses *korántsem* correctly?",
+      "question": "Which sentence rejects a claim cleanly with korántsem?",
       "options": [
-        "A vita korántsem csupán személyes harc, hanem elvi kérdés.",
-        "A résztvevők korántsem nem fogadták el a javaslatot.",
-        "A vita személyes harc korántsem, hanem elvi kérdés."
+        "A beszámoló korántsem támasztja alá a fő állítást.",
+        "A beszámoló korántsem nem bizonyítja a fő állítást.",
+        "Korántsem kérjük, hogy épp ellenkezőleg mondjuk el."
       ],
       "correct": 0,
       "teaches": [
-        "discourse-particles"
+        "rhetorical-argument"
       ]
     }
   ]

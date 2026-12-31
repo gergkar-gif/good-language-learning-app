@@ -4,17 +4,17 @@
     {
       "id": "c1-03-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does *aligha* express?",
+      "question": "Which adverb politely expresses strong doubt without sounding blunt?",
       "options": [
-        "very low probability, or a polite rejection",
-        "complete certainty that cannot be doubted",
-        "urgency and the need to act at once"
+        "minden bizonnyal",
+        "aligha",
+        "feltehetőleg"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-hedging-evidentials-vocab"
+        "epistemic-hedging"
       ]
     },
     {
@@ -22,15 +22,16 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Ezek után _____ várható, hogy a tárgyalások gyorsan véget érnek.",
-      "hint": "hardly",
-      "english": "After this, it is hardly to be expected that the negotiations will end quickly.",
+      "sentence": "A bizonyítékok száma alapján ez a magyarázat _____ helytállónak bizonyul.",
+      "hint": "in all likelihood, two words",
+      "english": "Based on the number of pieces of evidence, this explanation will in all likelihood prove accurate.",
       "teaches": [
         "epistemic-hedging"
       ],
       "answers": [
-        "aligha",
-        "nehezen"
+        "minden bizonnyal",
+        "feltehetőleg",
+        "vélhetően"
       ]
     },
     {
@@ -40,20 +41,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "aligha",
-          "hardly"
-        ],
-        [
           "minden bizonnyal",
-          "in all probability"
+          "in all likelihood, almost certainly"
         ],
         [
           "feltehetőleg",
-          "presumably"
+          "presumably, probably"
         ],
         [
-          "kétely",
-          "doubt"
+          "vélhetően",
+          "presumably, supposedly"
+        ],
+        [
+          "valószínűsíthető",
+          "likely, probable"
+        ],
+        [
+          "megalapozatlan",
+          "unfounded, baseless"
         ]
       ],
       "teaches": [
@@ -63,17 +68,14 @@
     {
       "id": "c1-03-02-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "A kutatócsoport eredményei _____ új távlatokat nyitnak a molekuláris biológiában.",
-      "hint": "in all probability",
-      "english": "The research group's results in all probability open new horizons in molecular biology.",
+      "sentence": "A pletykát azért vonták vissza, mert teljesen _____ állításokra épült.",
+      "hint": "unfounded, baseless",
+      "answer": "megalapozatlan",
+      "english": "The rumour was withdrawn because it rested on completely unfounded claims.",
       "teaches": [
-        "epistemic-hedging"
-      ],
-      "answers": [
-        "minden bizonnyal",
-        "valószínűleg"
+        "c1-hedging-evidentials-vocab"
       ]
     },
     {
@@ -82,62 +84,79 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Aligha",
-        "lehet",
-        "kétségbe",
-        "vonni",
-        "a",
-        "kutatás",
-        "eredményét."
+        "A",
+        "tárgyalások",
+        "feltehetőleg",
+        "jövő",
+        "héten",
+        "indulnak",
+        "újra",
+        "Budapesten."
       ],
       "solution": [
-        "Aligha",
-        "lehet",
-        "kétségbe",
-        "vonni",
-        "a",
-        "kutatás",
-        "eredményét."
+        "A",
+        "tárgyalások",
+        "feltehetőleg",
+        "jövő",
+        "héten",
+        "indulnak",
+        "újra",
+        "Budapesten."
       ],
-      "english": "One can hardly call the result of the research into question.",
+      "english": "The talks will presumably resume next week in Budapest.",
       "teaches": [
         "epistemic-hedging"
       ]
     },
     {
-      "id": "c1-03-02-dialogue-6",
+      "id": "c1-03-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Ilyen kevés adattal aligha állíthatjuk, hogy a következtetés valószínűsíthető.",
+      "english": "With so little data we can hardly claim that the conclusion is probable.",
+      "teaches": [
+        "epistemic-hedging"
+      ]
+    },
+    {
+      "id": "c1-03-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Bíráló",
-          "text": "Elfogadjuk ezt bizonyítékként?"
+          "speaker": "Riporter",
+          "text": "Mikor ad ki végleges nyilatkozatot a bizottság?"
         },
         {
-          "speaker": "Kutató",
-          "text": "_____; a biztos válaszhoz további mérésekre lesz szükség."
+          "speaker": "Tudósító",
+          "text": "Pontos időpont nincs, de _____ a pénteki ülés után szólalnak meg."
         }
       ],
       "options": [
-        "Aligha",
-        "Feltétlenül",
-        "Kétségtelenül"
+        "ellenben",
+        "holott",
+        "vélhetően"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "epistemic-hedging"
-      ]
+      ],
+      "distractor_skills": {
+        "0": "rhetorical-argument",
+        "1": "contrastive-discourse-markers"
+      }
     },
     {
-      "id": "c1-03-02-production-7",
+      "id": "c1-03-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a critical scholarly judgment using 'aligha vitatható'.",
-          "answer": "Aligha vitatható, hogy az új adatok megváltoztatják a korábbi képet."
+          "prompt": "Write one cautious news sentence predicting an outcome using 'vélhetően' or 'aligha'.",
+          "answer": "Az új adatok fényében a bizottság aligha tartja meg a régi határidőt."
         }
       ],
       "teaches": [
@@ -145,15 +164,15 @@
       ]
     },
     {
-      "id": "c1-03-02-check-8",
+      "id": "c1-03-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which sentence expresses a well-founded but not absolute probability?",
+      "question": "Which sentence uses aligha grammatically without double negation?",
       "options": [
-        "Az adatok fényében minden bizonnyal ez a helyes magyarázat.",
-        "Minden kétséget kizáróan ez az egyetlen helyes magyarázat.",
-        "Aligha lehetséges, hogy ez a magyarázat igaz."
+        "Ez a becslés aligha tükrözi a tényleges keresletet.",
+        "A hír aligha nem felel meg a valós tényeknek.",
+        "Minden bizonnyal aligha jön meg pontosan a jelentés."
       ],
       "correct": 0,
       "teaches": [

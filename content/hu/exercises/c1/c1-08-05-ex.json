@@ -4,55 +4,48 @@
     {
       "id": "c1-08-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit bírált Mikszáth a szöveg szerint a vármegyei hivatalokban?",
+      "question": "Which sentence pairs a *hogy*-clause matrix verb with an indefinite relative clause correctly?",
       "options": [
-        "A dzsentri protekcióját: a hivatal a családokat segítette.",
-        "A hivatalok túl nagy szakértelmét és a formaságok hiányát.",
-        "A kormány szigorú ellenőrzését a hivatalok munkája felett."
+        "Tudjuk, hogy a törvényt, amelyet a hivatal említett, mindenki ismeri.",
+        "Tudunk, hogy a törvényt, amelyet a hivatal említette, mindenki ismeri.",
+        "Tudjuk, hogy a törvényt, amelyet a hivatal említette, mindenki ismeri."
       ],
       "correct": 0,
       "teaches": [
-        "c1-passive-avoidance-vocab"
+        "definite-indefinite-complex"
       ]
     },
     {
       "id": "c1-08-05-controlled-2",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "controlled",
-      "sentence": "A szöveg szerint a hivatalos eljárások a családi _____ szolgálatában álltak.",
-      "hint": "patronage",
-      "english": "According to the text, the official procedures served the family's patronage.",
-      "teaches": [
-        "c1-passive-avoidance-vocab"
-      ],
-      "answers": [
-        "protekció"
-      ]
-    },
-    {
-      "id": "c1-08-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
           "vármegyei közigazgatás",
-          "county administration"
+          "county administration (historical)"
         ],
         [
           "protekció",
-          "patronage / pull"
+          "patronage, pulling strings"
         ],
         [
-          "dzsentri",
-          "gentry"
+          "hivatalnoki kar",
+          "corps of officials, civil service staff"
         ],
         [
           "hivatali packázás",
-          "bureaucratic red tape"
+          "petty bureaucratic harassment"
+        ],
+        [
+          "összeköttetés",
+          "personal connections, influence"
+        ],
+        [
+          "átlátható",
+          "transparent, clear to inspect"
         ]
       ],
       "teaches": [
@@ -60,75 +53,133 @@
       ]
     },
     {
-      "id": "c1-08-05-reading-4",
-      "type": "multiple-choice",
-      "category": "reading",
-      "stage": "practice",
-      "question": "Mi volt a vármegyei hivatalok valódi szerepe a lecsúszott nemesség számára?",
-      "options": [
-        "Biztos pénzt és menedéket adott a szegény nemeseknek.",
-        "A függetlenségi mozgalom titkos központja volt.",
-        "A modern, szakszerű közigazgatás mintaintézménye volt."
-      ],
-      "correct": 0
-    },
-    {
-      "id": "c1-08-05-practice-5",
-      "type": "sentence-builder",
+      "id": "c1-08-05-controlled-3",
+      "type": "fill-blank",
       "category": "vocabulary",
-      "stage": "practice",
-      "tiles": [
-        "A",
-        "közszolgálat",
-        "nem",
-        "lehet",
-        "egyetlen",
-        "társadalmi",
-        "osztály",
-        "kiváltsága."
-      ],
-      "solution": [
-        "A",
-        "közszolgálat",
-        "nem",
-        "lehet",
-        "egyetlen",
-        "társadalmi",
-        "osztály",
-        "kiváltsága."
-      ],
-      "english": "Public service cannot be the privilege of a single social class.",
+      "stage": "controlled",
+      "sentence": "A polgárok ma is _____ és tisztességes ügyintézést várnak el a hivataltól.",
+      "hint": "adjective: transparent",
+      "answer": "átlátható",
+      "english": "Citizens today still expect transparent and fair administration from the office.",
       "teaches": [
         "c1-passive-avoidance-vocab"
       ]
     },
     {
-      "id": "c1-08-05-production-6",
+      "id": "c1-08-05-practice-4",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "practice",
+      "sentence": "A pecsét, amelyet a jegyző az iratra _____, valójában semmit nem oldott meg.",
+      "hint": "nyom, 3sg past indefinite",
+      "answer": "nyomott",
+      "english": "The stamp that the clerk pressed onto the document actually solved nothing.",
+      "teaches": [
+        "definite-indefinite-complex"
+      ]
+    },
+    {
+      "id": "c1-08-05-practice-5",
+      "type": "sentence-builder",
+      "category": "grammar",
+      "stage": "practice",
+      "tiles": [
+        "Megpróbáljuk",
+        "megérteni,",
+        "hogy",
+        "mit",
+        "várnak",
+        "el",
+        "a",
+        "kérelmezőtől."
+      ],
+      "solution": [
+        "Megpróbáljuk",
+        "megérteni,",
+        "hogy",
+        "mit",
+        "várnak",
+        "el",
+        "a",
+        "kérelmezőtől."
+      ],
+      "english": "We try to understand what they expect from the applicant.",
+      "teaches": [
+        "definite-indefinite-complex"
+      ]
+    },
+    {
+      "id": "c1-08-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Mi írta felül gyakran a törvények betűjét a regénybeli vármegyei hivatalokban?",
+      "options": [
+        "A modern digitális nyilvántartás és a szigorú ellenőrzés.",
+        "Az úri összeköttetés és a családi protekció.",
+        "A nemzetközi bíróságok gyors beavatkozása."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-08-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Mi adja Mikszáth társadalomképének különleges hitelességét a szöveg szerint?",
+      "options": [
+        "Az, hogy újságíróként és képviselőként belülről ismerte a közélet működését.",
+        "Az, hogy többnyire régi külföldi törvénykönyvekből dolgozott.",
+        "Az, hogy kerülte az iróniát vagy a humort a késői regényeiben."
+      ],
+      "correct": 0
+    },
+    {
+      "id": "c1-08-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A hivatalos iratra hivatkozással szíveskedjék tájékoztatást adni a határidőről.",
+      "options": [
+        "Applicants should ignore earlier case numbers when asking about deadlines.",
+        "The clerk cancelled the deadline after reviewing the historical file.",
+        "With reference to the official document, kindly provide information on the deadline."
+      ],
+      "correct": 2,
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-08-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write two sentences on what the text says about patronage and about modern administration.",
-          "answer": "A szöveg szerint a protekcióra épülő hivatal árt a közéletnek. A modern hivatal alapja a pártatlanság és az átláthatóság."
+          "prompt": "Write one sentence about bureaucracy using 'amelyet' with an indefinite verb (e.g. 'küldött', 'előírt', 'megállapított').",
+          "answer": "Az új űrlap, amelyet a hivatal tegnap előírt, csak tovább lassítja az ügyintézést."
         }
       ],
       "teaches": [
-        "c1-passive-avoidance-vocab"
+        "definite-indefinite-complex"
       ]
     },
     {
-      "id": "c1-08-05-check-7",
+      "id": "c1-08-05-check-10",
       "type": "multiple-choice",
-      "category": "reading",
+      "category": "grammar",
       "stage": "check",
-      "question": "Melyik állítás foglalja össze a szöveg utolsó bekezdését?",
+      "question": "Which sentence matches the measured irony of *A Noszty fiú esete Tóth Marival*?",
       "options": [
-        "A tiszta és nyílt hivatalok az igazságos állam alapja.",
-        "A régi kapcsolatok többet érnek a törvényes eljárásnál.",
-        "A reformok sikere a tisztviselők származásától függ."
+        "Az egész hivatal szörnyen gonosz volt és teljesen rosszul dolgozott.",
+        "A szabályokat természetesen mindenki tisztelte, kivéve, ha egy rokon kért szívességet.",
+        "A vármegyeháza tizenkilencedik századi épületét nemrég felújították."
       ],
-      "correct": 0
+      "correct": 1,
+      "teaches": [
+        "felteve-hogy-kiveve-ha"
+      ]
     }
   ]
 }

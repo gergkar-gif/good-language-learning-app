@@ -4,17 +4,17 @@
     {
       "id": "c1-07-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Melyik kifejezés jelöli a jogi kötelezettség fennállását?",
+      "question": "Which formal sentence places the person in the accusative to state a right correctly?",
       "options": [
-        "terheli a kötelezettség",
-        "illeti meg a jogosultság",
-        "hatályát veszti"
+        "Az ügyfelet panaszjog illeti meg.",
+        "Az ügyfélnek panaszjog illeti meg.",
+        "Az ügyféltől panaszjog illeti meg."
       ],
       "correct": 0,
       "teaches": [
-        "c1-legal-language-vocab"
+        "formal-obligation"
       ]
     },
     {
@@ -22,14 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A szerződő fél súlyos hiba esetén azonnali felmondásra _____.",
-      "hint": "entitled",
-      "english": "The contracting party is entitled to immediate termination in case of gross breach of contract.",
+      "sentence": "A szolgáltatót pontos elszámolási kötelezettség _____ minden számlázási időszak végén.",
+      "hint": "verb: weighs on, obliges, 3sg",
+      "answer": "terheli",
+      "english": "The service provider bears an obligation to account accurately at the end of each billing period.",
       "teaches": [
         "formal-obligation"
-      ],
-      "answers": [
-        "jogosult"
       ]
     },
     {
@@ -39,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "jogosult",
-          "entitled"
+          "illeti meg",
+          "is entitled to, accrues to"
+        ],
+        [
+          "terheli a kötelezettség",
+          "bears the obligation"
+        ],
+        [
+          "hatályát veszti",
+          "loses effect, expires"
         ],
         [
           "köteles",
-          "obligated"
+          "obliged, required (to)"
         ],
         [
-          "jogorvoslat",
-          "legal remedy"
-        ],
-        [
-          "jogerő",
-          "legal force"
+          "jogorvoslati",
+          "relating to legal remedy or appeal"
         ]
       ],
       "teaches": [
@@ -62,14 +64,14 @@
     {
       "id": "c1-07-02-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "A jogszabályi előírások betartásának bizonyítása a kérelmezőt _____.",
-      "hint": "burdens / terhel, pres 3sg",
-      "answer": "terheli",
-      "english": "The burden of proving compliance with statutory rules lies upon the applicant.",
+      "sentence": "A régi engedély a hónap utolsó napján _____ veszti.",
+      "hint": "hatály + 3sg possessive + accusative",
+      "answer": "hatályát",
+      "english": "The old permit loses its effect on the last day of the month.",
       "teaches": [
-        "formal-obligation"
+        "c1-legal-language-vocab"
       ]
     },
     {
@@ -78,88 +80,95 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Minden",
-        "állampolgárt",
-        "illeti",
-        "meg",
-        "a",
-        "tisztességes",
-        "eljáráshoz",
-        "való",
-        "alapvető",
-        "jog."
+        "A",
+        "hatóság",
+        "harminc",
+        "napon",
+        "belül",
+        "köteles",
+        "írásban",
+        "válaszolni."
       ],
       "solution": [
-        "Minden",
-        "állampolgárt",
-        "illeti",
-        "meg",
-        "a",
-        "tisztességes",
-        "eljáráshoz",
-        "való",
-        "alapvető",
-        "jog."
+        "A",
+        "hatóság",
+        "harminc",
+        "napon",
+        "belül",
+        "köteles",
+        "írásban",
+        "válaszolni."
       ],
-      "english": "Every citizen is entitled to the fundamental right to a fair procedure.",
+      "english": "The authority is obliged to respond in writing within thirty days.",
       "teaches": [
         "formal-obligation"
       ]
     },
     {
-      "id": "c1-07-02-dialogue-6",
+      "id": "c1-07-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A fogyasztót két héten belül indokolás nélküli elállási jog illeti meg.",
+      "english": "Within two weeks, the consumer is entitled to withdraw without giving a reason.",
+      "teaches": [
+        "formal-obligation"
+      ]
+    },
+    {
+      "id": "c1-07-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Ügyfél",
-          "text": "Van még lehetőségem vitatni a határozatot?"
+          "speaker": "Bérlő",
+          "text": "Mikor kérhetem vissza a kauciót a kiköltözés után?"
         },
         {
           "speaker": "Ügyvéd",
-          "text": "Igen, a határidőn belül Önt jogorvoslati jog _____ meg."
+          "text": "A bérbeadót elszámolási kötelezettség _____, így írásban kérheti a határidőt."
         }
       ],
       "options": [
-        "illeti",
-        "terheli",
-        "kötelezi"
+        "illeti meg",
+        "veszti el",
+        "terheli"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "formal-obligation"
       ]
     },
     {
-      "id": "c1-07-02-production-7",
+      "id": "c1-07-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a formal contractual clause defining a duty and an entitlement.",
-          "answer": "A bérlő a bér megfizetésére köteles, a bérbeadó pedig a szerződés felmondására jogosult."
+          "prompt": "Write one formal appeal sentence pairing 'illeti meg' with 'köteles' to contrast your right and the office's duty.",
+          "answer": "Engem jogorvoslati jog illeti meg, a hivatal pedig harminc napon belül köteles válaszolni."
         }
       ],
       "teaches": [
-        "formal-obligation"
+        "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-07-02-check-8",
+      "id": "c1-07-02-check-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja ki, hogy a szerződés megszűnik, ha a felek nem értenek egyet?",
+      "question": "Which phrase uses the standard Hungarian expression for 'expires / loses legal effect'?",
       "options": [
-        "A szerződés harminc nap után hatályát veszti, ha a felek nem értenek egyet.",
-        "A szerződés határozatlan ideig tovább él, ha a felek nem értenek egyet.",
-        "A szerződés harminc nap után hatályát veszti, ha a felek egyetértenek."
+        "a határozat hatályát veszti",
+        "a határozat jogát nyeri",
+        "a határozat köteles múlni"
       ],
       "correct": 0,
       "teaches": [
-        "c1-legal-language-vocab"
+        "metaphor"
       ]
     }
   ]

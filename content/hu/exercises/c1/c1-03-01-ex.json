@@ -6,11 +6,11 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "introduce",
-      "question": "What do evidential markers do in academic style?",
+      "question": "Which phrase introduces a verified documentary record rather than unconfirmed rumour?",
       "options": [
-        "They show where the information comes from and how reliable it is.",
-        "They show how strongly the author feels about the topic.",
-        "They mark where one section ends and the next one begins."
+        "a jegyzőkönyv tanúsága szerint",
+        "úgy hírlik a városban, hogy",
+        "állítólag több forrás szerint"
       ],
       "correct": 0,
       "teaches": [
@@ -22,14 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A korabeli dokumentumok _____ szerint a döntést már hónapokkal korábban meghozták.",
-      "hint": "testimony, noun (possessed)",
-      "english": "According to the testimony of contemporary documents, the decision had already been made months earlier.",
+      "sentence": "A hivatalos iratok _____ szerint a döntés csak a hónap végén lép életbe.",
+      "hint": "according to the record/testimony",
+      "answer": "tanúsága",
+      "english": "According to the record of the official documents, the decision takes effect only at month-end.",
       "teaches": [
         "evidentials"
-      ],
-      "answers": [
-        "tanúsága"
       ]
     },
     {
@@ -39,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "úgy hírlik",
-          "word has it"
-        ],
-        [
-          "állítólag",
-          "allegedly"
-        ],
-        [
-          "megbízhatóság",
-          "reliability"
+          "tanúsága szerint",
+          "according to the record of"
         ],
         [
           "elsődleges forrás",
           "primary source"
+        ],
+        [
+          "ellenőrizhetetlen",
+          "unverifiable"
+        ],
+        [
+          "sajtóhír",
+          "press report, news item"
+        ],
+        [
+          "forrásmegjelölés",
+          "source attribution, citation"
         ]
       ],
       "teaches": [
@@ -62,16 +64,14 @@
     {
       "id": "c1-03-01-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "A kézirat _____ évszázadokon át egy kolostor könyvtárában volt.",
-      "hint": "allegedly",
-      "english": "Allegedly, the manuscript was in a monastery library for centuries.",
+      "sentence": "A szerkesztő visszaküldte a cikket, mert a fontos állítások mellől hiányzott a _____.",
+      "hint": "source attribution, citation",
+      "answer": "forrásmegjelölés",
+      "english": "The editor sent back the article because source attribution was missing from the key claims.",
       "teaches": [
-        "evidentials"
-      ],
-      "answers": [
-        "állítólag"
+        "c1-hedging-evidentials-vocab"
       ]
     },
     {
@@ -80,88 +80,100 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "források",
-        "tanúsága",
-        "szerint",
+        "Az",
+        "elsődleges",
+        "forrás",
+        "hiányában",
         "a",
-        "szerző",
-        "nem",
-        "írt",
-        "több",
-        "művet."
+        "sajtóhír",
+        "ellenőrizhetetlen",
+        "maradt."
       ],
       "solution": [
-        "A",
-        "források",
-        "tanúsága",
-        "szerint",
+        "Az",
+        "elsődleges",
+        "forrás",
+        "hiányában",
         "a",
-        "szerző",
-        "nem",
-        "írt",
-        "több",
-        "művet."
+        "sajtóhír",
+        "ellenőrizhetetlen",
+        "maradt."
       ],
-      "english": "According to the testimony of sources, the author wrote no more works.",
+      "english": "In the absence of a primary source, the press report remained unverifiable.",
+      "teaches": [
+        "rhetorical-argument"
+      ]
+    },
+    {
+      "id": "c1-03-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Úgy hírlik, hogy a reggeli sajtóhírt hamarosan pontosítani fogja a minisztérium.",
+      "options": [
+        "The ministry has already retracted the morning press report officially.",
+        "Word has it that the ministry will soon clarify the morning press report.",
+        "Official minutes confirm that the morning report contained no errors."
+      ],
+      "correct": 1,
       "teaches": [
         "evidentials"
       ]
     },
     {
-      "id": "c1-03-01-dialogue-6",
+      "id": "c1-03-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Kutató",
-          "text": "Biztosak lehetünk ebben az adatban?"
+          "speaker": "Újságíró",
+          "text": "Közölhetjük ezt a hírt a címlapon már holnap reggel?"
         },
         {
-          "speaker": "Professzor",
-          "text": "Igen, a levéltári források _____, az esemény pontos dátuma biztos."
+          "speaker": "Főszerkesztő",
+          "text": "Forrásmegjelölés nélkül ez _____ marad; várjuk meg a megerősítést."
         }
       ],
       "options": [
-        "tanúsága szerint",
-        "tanúságával",
-        "tanúsága helyett"
+        "elkerülhetetlen",
+        "elsődleges",
+        "ellenőrizhetetlen"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "evidentials"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-03-01-production-7",
+      "id": "c1-03-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence attributing a claim to primary sources using 'A források tanúsága szerint'.",
-          "answer": "A források tanúsága szerint a két tudós már korábban ismerte egymást."
+          "prompt": "Write one formal sentence attributing a fact to a document using 'tanúsága szerint'.",
+          "answer": "A levéltári irat tanúsága szerint az ülést egy héttel korábban megtartották."
         }
       ],
       "teaches": [
-        "evidentials"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-03-01-check-8",
+      "id": "c1-03-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which phrase gives the most reliable basis for a claim?",
+      "question": "Which sentence combines tanúsága szerint and an elevated -ván/-vén participle accurately?",
       "options": [
-        "az elsődleges források alapján",
-        "egy régi, bizonytalan visszaemlékezés szerint",
-        "Állítólag így történt régen"
+        "Ismervén a sajtóhír gyengéjét, a jegyzőkönyv tanúsága szerint jártak el.",
+        "Látván a forrás hiányát, a cikk tanúsága szerint nem jelent meg.",
+        "Tudván a források, úgy hírlik hogy a bizottság elolvasta a hírt."
       ],
       "correct": 0,
       "teaches": [
-        "evidentials"
+        "non-finite-stylistics-c1"
       ]
     }
   ]

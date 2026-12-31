@@ -4,17 +4,17 @@
     {
       "id": "c1-03-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What does *látszólag* do in a sentence?",
+      "question": "Which adverb marks a claim as valid only up to the present moment?",
       "options": [
-        "It shows that the outer appearance differs from the deeper reality.",
-        "It shows that the facts are proved and cannot be questioned.",
-        "It expresses hurry and says that something is done at once."
+        "némiképp",
+        "látszólag",
+        "mindeddig"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-hedging-evidentials-vocab"
+        "epistemic-hedging"
       ]
     },
     {
@@ -22,15 +22,16 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A jelenség _____ nem követi a fizika törvényeit, ám valójában ritka kölcsönhatásról van szó.",
-      "hint": "seemingly",
-      "english": "The phenomenon seemingly does not follow the laws of physics, but in reality it is a rare interaction.",
+      "sentence": "A kutatási beszámoló _____ mérsékelte a korábbi aggodalmakat, de nem oldott meg mindent.",
+      "hint": "somewhat, to some extent",
+      "english": "The research report eased earlier concerns somewhat, though it did not solve everything.",
       "teaches": [
         "epistemic-hedging"
       ],
       "answers": [
-        "látszólag",
-        "látszatra"
+        "némiképp",
+        "némileg",
+        "valamelyest"
       ]
     },
     {
@@ -41,19 +42,23 @@
       "pairs": [
         [
           "némiképp",
-          "somewhat"
+          "somewhat, to some extent"
         ],
         [
-          "látszólag",
-          "seemingly"
+          "némileg",
+          "slightly, somewhat"
         ],
         [
           "mindeddig",
-          "until now / hitherto"
+          "until now, so far"
         ],
         [
-          "jóformán",
-          "practically / virtually"
+          "megtévesztő",
+          "misleading, deceptive"
+        ],
+        [
+          "tisztázatlan",
+          "unresolved, unclear"
         ]
       ],
       "teaches": [
@@ -63,19 +68,14 @@
     {
       "id": "c1-03-04-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "A kutatás eredményei _____ megváltoztatják a korábbi elméleti modellt.",
-      "hint": "somewhat",
-      "english": "The research results somewhat change the earlier theoretical model.",
+      "sentence": "Az összefoglaló szép átlagot közölt, ám a részletek ismerete nélkül ez a szám _____.",
+      "hint": "misleading, deceptive",
+      "answer": "megtévesztő",
+      "english": "The summary reported a neat average, yet without knowing the details this figure is misleading.",
       "teaches": [
-        "epistemic-hedging"
-      ],
-      "answers": [
-        "némiképp",
-        "valamelyest",
-        "némileg",
-        "kissé"
+        "c1-hedging-evidentials-vocab"
       ]
     },
     {
@@ -85,46 +85,59 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "kérdés",
+        "baleset",
+        "oka",
         "mindeddig",
         "tisztázatlan",
         "maradt",
         "a",
-        "vitában."
+        "vizsgálatban."
       ],
       "solution": [
         "A",
-        "kérdés",
+        "baleset",
+        "oka",
         "mindeddig",
         "tisztázatlan",
         "maradt",
         "a",
-        "vitában."
+        "vizsgálatban."
       ],
-      "english": "The question has remained unclarified so far in the debate.",
+      "english": "The cause of the accident has remained unresolved in the investigation until now.",
       "teaches": [
         "epistemic-hedging"
       ]
     },
     {
-      "id": "c1-03-04-dialogue-6",
+      "id": "c1-03-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A jelentés látszólag végleges, mégis némileg hiányos maradt a dátumok terén.",
+      "english": "The report is seemingly final, yet remained slightly incomplete regarding dates.",
+      "teaches": [
+        "epistemic-hedging"
+      ]
+    },
+    {
+      "id": "c1-03-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Kutató",
-          "text": "Jók az adatok?"
+          "speaker": "Elemző",
+          "text": "Elég nyugodt a piac a tegnapi bejelentés után."
         },
         {
-          "speaker": "Asszisztens",
-          "text": "_____ pontosak az adatok, ám még fenntartásokkal kell kezelnünk őket."
+          "speaker": "Szakértő",
+          "text": "Csak _____ nyugodt; a háttérben több fontos feltétel még tisztázatlan."
         }
       ],
       "options": [
-        "Látszólag",
-        "Kétségtelenül",
-        "Egyértelműen"
+        "látszólag",
+        "mindeddig",
+        "minden bizonnyal"
       ],
       "correct": 0,
       "teaches": [
@@ -132,14 +145,14 @@
       ]
     },
     {
-      "id": "c1-03-04-production-7",
+      "id": "c1-03-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a contrastive sentence using 'Látszólag..., ám a valóságban...'.",
-          "answer": "Látszólag békés volt a helyzet, ám a valóságban komoly nézeteltérések feszültek a felek között."
+          "prompt": "Write one sentence contrasting surface appearance ('látszólag') with an unresolved detail ('tisztázatlan').",
+          "answer": "A megállapodás látszólag kész van, de a kifizetés ütemezése mindeddig tisztázatlan."
         }
       ],
       "teaches": [
@@ -147,17 +160,17 @@
       ]
     },
     {
-      "id": "c1-03-04-check-8",
+      "id": "c1-03-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which phrase limits the validity of our knowledge in time?",
+      "question": "Which sentence uses némileg naturally to soften a critical remark?",
       "options": [
-        "a mindeddig rendelkezésre álló adatok",
-        "az örökké és mindenkire érvényes igazságok",
-        "a jövőben biztosan megtörténő tények"
+        "Az érvelés némileg erősen megdöntötte a korábbi adatokat.",
+        "Az érvelés némileg elnagyolt, ezért érdemes pontosítani a példákat.",
+        "Némileg kérdés, hogy mikor nyit ki a városi könyvtár."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "epistemic-hedging"
       ]

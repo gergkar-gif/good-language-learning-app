@@ -6,35 +6,35 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik végződés mutatja, hogy valamit meg kell tenni, mint a 'végrehajtandó' szóban?",
+      "question": "Which sentence punctuates a conditional exception accurately?",
       "options": [
-        "-andó / -endő",
-        "-hatatlan / -hetetlen",
-        "-kodó / -kedő"
+        "A díj nem jár vissza, kivéve, ha a szolgáltatás bizonyítottan elmaradt.",
+        "A díj nem jár vissza kivéve ha a szolgáltatás bizonyítottan elmaradt.",
+        "A díj nem jár vissza, kivéve ha, a szolgáltatás bizonyítottan elmaradt."
       ],
       "correct": 0,
       "teaches": [
-        "future-participle-ando"
-      ],
-      "distractor_skills": {
-        "1": "verbal-adjectives-hatatlan-hetetlen"
-      }
+        "felteve-hogy-kiveve-ha"
+      ]
     },
     {
       "id": "c1-07-consolidation-2",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik fordulat azt jelenti, hogy valakinek kötelessége van?",
+      "question": "Which phrase uses *-andó/-endő* properly for 'documents to be submitted'?",
       "options": [
-        "terheli a kötelezettség",
-        "illeti meg a jogosultság",
-        "gyakorolja a jogot"
+        "a benyújtendő iratok",
+        "a benyújtandó iratok",
+        "a benyújtó iratok"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "formal-obligation"
-      ]
+        "future-participle-ando"
+      ],
+      "distractor_skills": {
+        "2": "present-participle"
+      }
     },
     {
       "id": "c1-07-consolidation-3",
@@ -43,24 +43,24 @@
       "stage": "recognize",
       "pairs": [
         [
-          "alkalmazandó",
-          "applicable / to be applied"
+          "fizetendő",
+          "payable, to be paid"
         ],
         [
-          "jogosult",
-          "entitled"
+          "hatályát veszti",
+          "loses effect, expires"
         ],
         [
-          "hatáskör",
-          "jurisdiction"
+          "jogvesztés",
+          "forfeiture of a right"
+        ],
+        [
+          "illetékesség",
+          "territorial jurisdiction"
         ],
         [
           "jogállam",
-          "constitutional state"
-        ],
-        [
-          "jogorvoslat",
-          "legal remedy"
+          "rule-of-law state"
         ]
       ],
       "teaches": [
@@ -70,27 +70,27 @@
     {
       "id": "c1-07-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A bíróság döntése mindenki számára kötelező és haladéktalanul _____.",
-      "hint": "to be executed",
-      "answer": "végrehajtandó",
-      "english": "The court's decision is binding and to be executed without delay for everyone.",
+      "sentence": "A kérelem elbírálható, _____, hogy az összes aláírás szerepel rajta.",
+      "hint": "participle meaning provided",
+      "answer": "feltéve",
+      "english": "The request may be reviewed, provided that all signatures appear on it.",
       "teaches": [
-        "c1-legal-language-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
       "id": "c1-07-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A kártérítés megfizetése a károkozót _____.",
-      "hint": "burdens / terhel, pres 3sg",
-      "answer": "terheli",
-      "english": "The payment of damages burdens the tortfeasor.",
+      "sentence": "A bérlőt írásbeli indokolás _____ meg a felmondás esetén.",
+      "hint": "illet, 3sg def., is entitled to",
+      "answer": "illeti",
+      "english": "The tenant is entitled to written justification in the event of termination.",
       "teaches": [
-        "c1-legal-language-vocab"
+        "formal-obligation"
       ]
     },
     {
@@ -98,27 +98,23 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A szerződés módosítása _____ abban az esetben hatályos, amennyiben írásba foglalják.",
-      "hint": "solely",
-      "english": "The modification of the contract is effective solely in the event that it is recorded in writing.",
+      "sentence": "A számlázási hiba kivizsgálása az ügyfélszolgálat _____ tartozik.",
+      "hint": "hatáskör + possessed illative",
+      "answer": "hatáskörébe",
+      "english": "Investigating the billing error falls within customer service's competence.",
       "teaches": [
-        "felteve-hogy-kiveve-ha"
-      ],
-      "answers": [
-        "kizárólag"
+        "non-finite-stylistics-c1"
       ]
     },
     {
       "id": "c1-07-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "A döntéshozatal a bíróság kizárólagos _____ tartozik.",
-      "hint": "jurisdiction, 3sg possessive, 'into'",
-      "answer": "hatáskörébe",
-      "english": "Decision making falls within the exclusive jurisdiction of the court.",
+      "sentence": "A panasz elutasítható, kivéve, ha a határidőt önhibáján kívül mulasztotta el.",
+      "english": "The complaint may be rejected, unless you missed the deadline through no fault of your own.",
       "teaches": [
-        "formal-obligation"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -126,12 +122,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "A szöveg szerint az állam nem válhat korlátlanná, mert a fékek hiánya _____ vezet.",
-      "hint": "tyranny, 'to'",
-      "answer": "önkényuralomhoz",
-      "english": "According to Eötvös the state cannot become limitless, because the lack of checks leads to tyranny.",
+      "sentence": "A _____ költségek pontos összegét az utolsó bekezdésben tüntették fel.",
+      "hint": "fizet + -andó/-endő participle",
+      "answer": "fizetendő",
+      "english": "The exact amount of the costs payable was listed in the final paragraph.",
       "teaches": [
-        "verb-government-hoz-hez"
+        "future-participle-ando"
       ]
     },
     {
@@ -139,81 +135,102 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "context",
-      "question": "Melyik mondat mond ki kivételt?",
+      "question": "Which sentence keeps the person in the accusative with *terheli*?",
       "options": [
-        "A kérelem rendben van, kivéve, ha az ügyfél nem fizeti meg az illetéket.",
-        "A szerződés érvényes, feltéve, hogy a bíróság jóváhagyta a szöveget.",
-        "Az eljárás lezárul, annak ellenére, hogy a felek megkapták a döntést."
+        "A késedelem után a cégnek kártérítési kötelezettség terheli.",
+        "A késedelem után a cégnél kártérítési kötelezettség terheli.",
+        "A késedelem után a céget kártérítési kötelezettség terheli."
       ],
-      "correct": 0,
+      "correct": 2,
+      "teaches": [
+        "formal-obligation"
+      ]
+    },
+    {
+      "id": "c1-07-consolidation-10",
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Ügyfél",
+          "text": "Biztosan érvényes marad a garancia a javítás után is?"
+        },
+        {
+          "speaker": "Ügyintéző",
+          "text": "Igen, _____, hogy a hibát nem külső sérülés okozta."
+        }
+      ],
+      "options": [
+        "kivéve",
+        "hatályát",
+        "feltéve"
+      ],
+      "correct": 2,
       "teaches": [
         "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-07-consolidation-10",
+      "id": "c1-07-consolidation-11",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "produce",
       "tiles": [
         "A",
-        "jogállam",
-        "alapja",
-        "a",
-        "hatalom",
-        "intézményes",
-        "korlátozása",
-        "és",
-        "az",
-        "egyéni",
-        "méltóság."
+        "panaszt",
+        "csak",
+        "akkor",
+        "vizsgáljuk,",
+        "feltéve,",
+        "hogy",
+        "írásban",
+        "érkezik."
       ],
       "solution": [
         "A",
-        "jogállam",
-        "alapja",
-        "a",
-        "hatalom",
-        "intézményes",
-        "korlátozása",
-        "és",
-        "az",
-        "egyéni",
-        "méltóság."
+        "panaszt",
+        "csak",
+        "akkor",
+        "vizsgáljuk,",
+        "feltéve,",
+        "hogy",
+        "írásban",
+        "érkezik."
       ],
-      "english": "The foundation of the rule of law is the institutional limitation of power and individual dignity.",
+      "english": "We review the complaint only provided that it arrives in writing.",
       "teaches": [
-        "c1-legal-language-vocab"
-      ]
-    },
-    {
-      "id": "c1-07-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Draft a formal legal instruction combining a normative participle and a jurisdictional clause.",
-          "answer": "A határozatban foglalt kötelezettségek maradéktalanul végrehajtandók, amennyiben az ügy az eljáró hatóság törvényes hatáskörébe tartozik."
-        }
-      ],
-      "teaches": [
-        "c1-legal-language-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
       "id": "c1-07-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write what the text says about the limits of state power.",
-          "answer": "A szöveg szerint a törvényes fékek nélkül az állam hatalma önkényuralomhoz vezet."
+          "prompt": "Write one concise formal complaint sentence using 'benyújtandó' and 'feltéve, hogy'.",
+          "answer": "A benyújtandó számlamásolatot mellékelem, feltéve, hogy a hivatal megerősíti a határidőt."
         }
       ],
       "teaches": [
-        "c1-legal-language-vocab"
+        "felteve-hogy-kiveve-ha"
+      ]
+    },
+    {
+      "id": "c1-07-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Write one formal appeal sentence pairing 'hatáskörébe tartozik' with 'jogorvoslati'.",
+          "answer": "Kérem jelezni, hogy a jogorvoslati kérelem pontosan melyik eljáró szerv hatáskörébe tartozik."
+        }
+      ],
+      "teaches": [
+        "non-finite-stylistics-c1"
       ]
     }
   ]

@@ -4,32 +4,30 @@
     {
       "id": "c1-06-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'szikár stílus' az irodalomkritikában?",
+      "question": "What does the Hungarian proverb *Lassan járj, tovább érsz* advise?",
       "options": [
-        "Díszek nélküli, rövid és tömör próza.",
-        "Szép, díszes költői nyelv sok jelzővel.",
-        "Vicces történet, tele nevetéssel."
+        "Avoid making plans until everyone else has agreed.",
+        "Steady, unhurried effort gets you further than rushing.",
+        "Walk everywhere instead of using fast public transport."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-metaphor-idiom-vocab"
+        "metaphor"
       ]
     },
     {
       "id": "c1-06-04-controlled-2",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "sentence": "A szerző prózáját a rendkívüli formai fegyelem és a szikár _____ jellemzi.",
-      "hint": "conciseness",
-      "english": "The author's prose is characterized by extraordinary formal discipline and austere conciseness.",
+      "sentence": "A rövid történet ereje éppen abban rejlik, hogy az utolsó mondatban ül a _____.",
+      "hint": "punchline, sharp closing turn",
+      "answer": "csattanó",
+      "english": "The strength of the short story lies precisely in the punchline landing in the final sentence.",
       "teaches": [
-        "c1-metaphor-idiom-vocab"
-      ],
-      "answers": [
-        "tömörség"
+        "essay-oratory-style"
       ]
     },
     {
@@ -39,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "jelentéssűrítés",
-          "semantic compression"
+          "szűkszavúság",
+          "terseness, economy of words"
         ],
         [
           "szikár",
-          "austere / lean"
+          "spare, stark, unadorned"
         ],
         [
-          "kihagyás",
-          "ellipsis"
+          "áttetsző",
+          "translucent, crystal-clear"
         ],
         [
-          "szűkszavúság",
-          "laconicism"
+          "súlyosság",
+          "gravity, weightiness"
+        ],
+        [
+          "csattanó",
+          "punchline, sharp closing turn"
         ]
       ],
       "teaches": [
@@ -62,100 +64,116 @@
     {
       "id": "c1-06-04-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "A mű ereje a kimondatlan szavak súlyában és a csend szándékos _____ rejlik.",
-      "hint": "presence, 'in' (3sg possessive)",
-      "answer": "jelenlétében",
-      "english": "The power of the work lies in the weight of unspoken words and the deliberate presence of silence.",
+      "sentence": "A _____ mondatokból és pontos igékből felépített cikk sokkal tovább megmarad az emlékezetben.",
+      "hint": "spare, stark, unadorned",
+      "english": "An article built from spare sentences and exact verbs stays in memory much longer.",
       "teaches": [
-        "ban-ben-in"
+        "c1-metaphor-idiom-vocab"
+      ],
+      "answers": [
+        "szikár",
+        "áttetsző"
       ]
     },
     {
       "id": "c1-06-04-practice-5",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
       "tiles": [
         "A",
-        "legmélyebb",
-        "igazságok",
-        "gyakran",
-        "szikár",
-        "egyszerűségben",
-        "mutatkoznak",
-        "meg."
+        "szűkszavúság",
+        "nem",
+        "üresség,",
+        "hanem",
+        "tudatos",
+        "figyelem",
+        "a",
+        "lényegre."
       ],
       "solution": [
         "A",
-        "legmélyebb",
-        "igazságok",
-        "gyakran",
-        "szikár",
-        "egyszerűségben",
-        "mutatkoznak",
-        "meg."
+        "szűkszavúság",
+        "nem",
+        "üresség,",
+        "hanem",
+        "tudatos",
+        "figyelem",
+        "a",
+        "lényegre."
       ],
-      "english": "The deepest truths often reveal themselves in austere simplicity.",
+      "english": "Terseness is not emptiness, but conscious attention to the essence.",
       "teaches": [
-        "c1-metaphor-idiom-vocab"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-06-04-dialogue-6",
+      "id": "c1-06-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Nem a hangos túlzás, hanem az áttetsző kép adja a mondat valódi súlyosságát.",
+      "english": "Not loud exaggeration, but the crystal-clear image gives a sentence its real gravity.",
+      "teaches": [
+        "essay-oratory-style"
+      ]
+    },
+    {
+      "id": "c1-06-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Kritikus",
-          "text": "Nem túl száraz ez a szöveg a díszek nélkül?"
+          "speaker": "Szerző",
+          "text": "Nem lett túl rövid ez a záróbekezdés?"
         },
         {
-          "speaker": "Irodalmár",
-          "text": "Ellenkezőleg: a szerző tudatosan _____."
+          "speaker": "Szerkesztő",
+          "text": "Egyáltalán nem: a _____ miatt sokkal nagyobbat üt a csattanó."
         }
       ],
       "options": [
-        "minden felesleges szót elhagyott",
-        "a díszekre építette a szöveget",
-        "csak a külső cselekményre figyelt"
+        "szűkszavúság",
+        "körítés",
+        "kettős mérce"
       ],
       "correct": 0,
       "teaches": [
-        "c1-metaphor-idiom-vocab"
+        "litotes-understatement"
       ]
     },
     {
-      "id": "c1-06-04-production-7",
+      "id": "c1-06-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence reflecting on the power of an austere literary style.",
-          "answer": "A szikár próza ereje abban áll, hogy a szavak dísztelen tisztaságukban ragyognak fel."
+          "prompt": "Tighten a wordy warning about rushing into one short sentence ending with a proverb or crisp image.",
+          "answer": "A kapkodás itt rossz tanácsadó: lassan járj, tovább érsz."
         }
       ],
       "teaches": [
-        "c1-metaphor-idiom-vocab"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-06-04-check-8",
+      "id": "c1-06-04-check-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "Mitől lesz tömör egy szöveg?",
+      "question": "Why does pairing one crisp image with a short closing clause strengthen an essay?",
       "options": [
-        "Minden felesleges szó elhagyásától.",
-        "Sok hosszú, díszes jelzőtől.",
-        "Sok ismétlésből és hasonlatból."
+        "It buries the main idea inside three extra abstract nouns.",
+        "It lets the image and closing rhythm carry the weight cleanly.",
+        "It hides the author's opinion from careful readers."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-metaphor-idiom-vocab"
+        "essay-oratory-style"
       ]
     }
   ]

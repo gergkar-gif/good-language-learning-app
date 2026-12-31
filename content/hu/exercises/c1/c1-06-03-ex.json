@@ -4,17 +4,17 @@
     {
       "id": "c1-06-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'zátonyra fut' metaforikus kifejezés az érvelésben?",
+      "question": "Which verb idiom means 'to collapse or run aground' (of talks or a plan)?",
       "options": [
-        "Egy terv megakadását és kudarcát.",
-        "Egy terv jó megvalósítását.",
-        "A vitapartner váratlan visszalépését."
+        "hidat ver",
+        "zátonyra fut",
+        "tükröt tart"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-metaphor-idiom-vocab"
+        "metaphor"
       ]
     },
     {
@@ -22,10 +22,10 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A két tudós közötti párbeszéd sikeresen _____ vert az elmélet és a gyakorlat között.",
-      "hint": "bridge, object of the verb",
-      "answer": "hidat",
-      "english": "Dialogue between the two scholars successfully built a bridge between theory and practice.",
+      "sentence": "A túl szigorú szabályok _____ kötik a fiatal kutatók kreativitását.",
+      "hint": "noun in illative inside idiom: shackle",
+      "answer": "gúzsba",
+      "english": "Overly strict rules tie young researchers' creativity hand and foot.",
       "teaches": [
         "metaphor"
       ]
@@ -38,19 +38,23 @@
       "pairs": [
         [
           "hidat ver",
-          "to build a bridge"
+          "to build a bridge (figurative)"
         ],
         [
           "zátonyra fut",
-          "to run aground"
+          "to run aground, to fail"
         ],
         [
           "gúzsba köt",
-          "to shackle / fetter"
+          "to tie hand and foot, to shackle"
         ],
         [
-          "gyökeret ver",
-          "to take root"
+          "tükröt tart",
+          "to hold up a mirror"
+        ],
+        [
+          "fátylat borít",
+          "to draw a veil over, to move past"
         ]
       ],
       "teaches": [
@@ -62,10 +66,10 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A túlzott bürokrácia szinte teljesen _____ köti a gazdasági kezdeményezést.",
-      "hint": "shackle, direction (into)",
-      "answer": "gúzsba",
-      "english": "Excessive bureaucracy almost completely fetters economic initiative.",
+      "sentence": "Évek múltán végre sikerült _____ borítani a régi családi vitára.",
+      "hint": "fátyol in accusative",
+      "answer": "fátylat",
+      "english": "After years, they finally managed to draw a veil over the old family dispute.",
       "teaches": [
         "metaphor"
       ]
@@ -78,82 +82,100 @@
       "tiles": [
         "Az",
         "új",
-        "eszmék",
-        "hamar",
-        "mély",
-        "gyökeret",
-        "vertek",
+        "program",
+        "hidat",
+        "ver",
         "a",
-        "társadalomban."
+        "két",
+        "szomszédos",
+        "közösség",
+        "közé."
       ],
       "solution": [
         "Az",
         "új",
-        "eszmék",
-        "hamar",
-        "mély",
-        "gyökeret",
-        "vertek",
+        "program",
+        "hidat",
+        "ver",
         "a",
-        "társadalomban."
+        "két",
+        "szomszédos",
+        "közösség",
+        "közé."
       ],
-      "english": "The new ideas soon took deep root in society.",
+      "english": "The new programme builds a bridge between the two neighbouring communities.",
       "teaches": [
         "metaphor"
       ]
     },
     {
-      "id": "c1-06-03-dialogue-6",
+      "id": "c1-06-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az első két forduló után a tárgyalás sajnos zátonyra futott a pénzügyi feltételek miatt.",
+      "options": [
+        "After the first two rounds, the talks unfortunately ran aground over financial terms.",
+        "Both sides signed the financial agreement immediately after the second round.",
+        "Financial advisers postponed the first round of talks until next month."
+      ],
+      "correct": 0,
+      "teaches": [
+        "metaphor"
+      ]
+    },
+    {
+      "id": "c1-06-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Tárgyalófél",
-          "text": "Hogyan állnak a békefolyamat egyeztetései?"
+          "speaker": "Klára",
+          "text": "Tényleg nem akarunk többé visszatérni a tavalyi félreértésre?"
         },
         {
-          "speaker": "Közvetítő",
-          "text": "Sajnos a _____ a felek merev álláspontja miatt."
+          "speaker": "Gábor",
+          "text": "Szerintem ideje _____ borítani rá, és előre nézni."
         }
       ],
       "options": [
-        "folyamat zátonyra futott",
-        "párbeszéd új lendületet kapott",
-        "megállapodás azonnal életbe lépett"
+        "hidat",
+        "tükröt",
+        "fátylat"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "metaphor"
       ]
     },
     {
-      "id": "c1-06-03-production-7",
+      "id": "c1-06-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence using 'gúzsba köt' to criticize censorship.",
-          "answer": "A cenzúra gúzsba kötötte a szabad gondolatot és a művészetet."
+          "prompt": "Write one sentence describing a stalled negotiation using 'zátonyra fut' or 'gúzsba köt'.",
+          "answer": "A bürokratikus feltételek gúzsba kötötték a feleket, ezért a tárgyalás végül zátonyra futott."
         }
       ],
       "teaches": [
-        "c1-metaphor-idiom-vocab"
+        "metaphor"
       ]
     },
     {
-      "id": "c1-06-03-check-8",
+      "id": "c1-06-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik állítás alkalmaz találó igei metaforát a kultúraközi megértésre?",
+      "question": "Which case pairing is idiomatic for *fátylat borít*?",
       "options": [
-        "A műfordítás hidat ver a különböző nemzetek között.",
-        "A műfordítás sok időt vesz igénybe a fordítótól.",
-        "A műfordítás nehéz munka, és sok türelmet kér."
+        "Fátylat borítanak a régi vitáról.",
+        "Fátylat borítanak a régi vitára.",
+        "Fátylat borítanak a régi vitával."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "metaphor"
       ]

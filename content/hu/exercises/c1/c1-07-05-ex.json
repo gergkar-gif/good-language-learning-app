@@ -4,53 +4,48 @@
     {
       "id": "c1-07-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mi képezi a jogállamiság lényegét Eötvös József gondolatrendszerében?",
+      "question": "Which sentence echoes Eötvös's core argument about limiting state power?",
       "options": [
-        "Az államhatalom intézményes korlátai és az egyén méltósága.",
-        "Az, hogy minden fontos kérdésben a nép szavaz közvetlenül.",
-        "Az, hogy a kormány dönt a bíróságok helyett is minden ügyben."
+        "A jogállam csak akkor él, feltéve, hogy a közhatalom maga is korlátokhoz kötött.",
+        "Az egyéni szabadság egyedül a kormányzat jóakaratától függ minden korban.",
+        "A kormányforma elnevezése önmagában kizárja az önkényuralom kialakulását."
       ],
       "correct": 0,
       "teaches": [
-        "c1-legal-language-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
       "id": "c1-07-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "Eötvös szerint az államhatalom nem válhat korlátlanná, mert a fékek hiánya elkerülhetetlenül _____ torkollik.",
-      "hint": "tyranny, 'into'",
-      "answer": "önkényuralomba",
-      "english": "According to Eötvös, state power must not become unlimited, because the lack of checks inevitably culminates in tyranny.",
-      "teaches": [
-        "movement-with-ba-be"
-      ]
-    },
-    {
-      "id": "c1-07-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
-        [
-          "államhatalom",
-          "state power"
-        ],
-        [
-          "jogállam",
-          "rule of law"
-        ],
         [
           "egyéni szabadság",
           "individual liberty"
         ],
         [
           "önkényuralom",
-          "arbitrary rule / tyranny"
+          "despotism, arbitrary rule"
+        ],
+        [
+          "kormányforma",
+          "form of government"
+        ],
+        [
+          "jogállam",
+          "state governed by the rule of law"
+        ],
+        [
+          "közhatalom",
+          "public authority, state power"
+        ],
+        [
+          "állampolgári jog",
+          "citizen's right, civil right"
         ]
       ],
       "teaches": [
@@ -58,77 +53,137 @@
       ]
     },
     {
-      "id": "c1-07-05-reading-4",
-      "type": "multiple-choice",
-      "category": "reading",
-      "stage": "practice",
-      "question": "Miért áll Eötvös szerint belső feszültségben a szabadság és az egyenlőség eszméje?",
-      "options": [
-        "Mert az egyenlőségért nagy hatalom kell, és az rossz a szabadságnak.",
-        "Mert a gazdasági verseny elveszi az emberek szabadságjogait.",
-        "Mert a nemzetiségi követelések szembe mennek a jogegyenlőséggel."
-      ],
-      "correct": 0
-    },
-    {
-      "id": "c1-07-05-practice-5",
-      "type": "sentence-builder",
+      "id": "c1-07-05-controlled-3",
+      "type": "fill-blank",
       "category": "vocabulary",
-      "stage": "practice",
-      "tiles": [
-        "A",
-        "szabadság",
-        "valódi",
-        "záloga",
-        "a",
-        "hatalom",
-        "törvényes",
-        "korlátozásában",
-        "rejlik."
-      ],
-      "solution": [
-        "A",
-        "szabadság",
-        "valódi",
-        "záloga",
-        "a",
-        "hatalom",
-        "törvényes",
-        "korlátozásában",
-        "rejlik."
-      ],
-      "english": "The true pledge of freedom lies in the lawful limitation of power.",
+      "stage": "controlled",
+      "sentence": "A független bíróságok nélkül az _____ hamar veszélybe kerül.",
+      "hint": "two-word phrase: individual liberty",
+      "answer": "egyéni szabadság",
+      "english": "Without independent courts, individual liberty quickly falls into danger.",
       "teaches": [
         "c1-legal-language-vocab"
       ]
     },
     {
-      "id": "c1-07-05-production-6",
+      "id": "c1-07-05-practice-4",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "practice",
+      "sentence": "A szabályok mindenkit védenek, _____, ha a közhatalom önmaga lép túl rajtuk.",
+      "hint": "participle meaning except / unless",
+      "answer": "kivéve",
+      "english": "The rules protect everyone, unless public authority itself oversteps them.",
+      "teaches": [
+        "felteve-hogy-kiveve-ha"
+      ]
+    },
+    {
+      "id": "c1-07-05-practice-5",
+      "type": "sentence-builder",
+      "category": "grammar",
+      "stage": "practice",
+      "tiles": [
+        "A",
+        "jogállam",
+        "feltétele,",
+        "hogy",
+        "a",
+        "közhatalom",
+        "tiszteletben",
+        "tartsa",
+        "a",
+        "törvényeket."
+      ],
+      "solution": [
+        "A",
+        "jogállam",
+        "feltétele,",
+        "hogy",
+        "a",
+        "közhatalom",
+        "tiszteletben",
+        "tartsa",
+        "a",
+        "törvényeket."
+      ],
+      "english": "A condition of the rule of law is that public authority respects the laws.",
+      "teaches": [
+        "felteve-hogy-kiveve-ha"
+      ]
+    },
+    {
+      "id": "c1-07-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Miben látta Eötvös József az egyéni szabadság igazi garanciáját?",
+      "options": [
+        "A központi kormányzat gyors és határozott rendeleteiben.",
+        "A hatalom birtokosainak személyes jóindulatában és ígéreteiben.",
+        "A jogállam korlátaiban, független bíróságokban és önkormányzatokban."
+      ],
+      "correct": 2
+    },
+    {
+      "id": "c1-07-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Miért feszül egymásnak a szabadság, az egyenlőség és a nemzetiség Eötvös szerint?",
+      "options": [
+        "Mert egyik eszme sem volt jelen a tizenkilencedik századi Európában.",
+        "Mert bármelyik eszme korlátlan érvényesítése veszélyeztetheti a másik kettőt.",
+        "Mert a reformkori törvények kifejezetten megtiltották a vitát róluk."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-07-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Eötvös szerint a szabadság csak akkor marad tartós, feltéve, hogy a közhatalom korlátai világosak.",
+      "options": [
+        "According to Eötvös, freedom lasts only provided the limits on public power are clear.",
+        "Eötvös argued that clear laws make local self-government completely unnecessary.",
+        "Most European thinkers rejected Eötvös's books before they appeared in Hungarian."
+      ],
+      "correct": 0,
+      "teaches": [
+        "felteve-hogy-kiveve-ha"
+      ]
+    },
+    {
+      "id": "c1-07-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Summarize in two sentences what the text says about state power.",
-          "answer": "A szöveg szerint a korlátlan államhatalom önkényuralomhoz vezet. A szabadság feltétele az államhatalom intézményes korlátja."
+          "prompt": "Write one formal sentence linking 'állampolgári jog' and 'feltéve, hogy'.",
+          "answer": "Az állampolgári jog akkor marad valódi védelem, feltéve, hogy az eljáró szervek betartják a szabályokat."
         }
       ],
       "teaches": [
-        "c1-legal-language-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-07-05-check-7",
+      "id": "c1-07-05-check-10",
       "type": "multiple-choice",
-      "category": "reading",
+      "category": "grammar",
       "stage": "check",
-      "question": "Melyik állítás foglalja össze a szöveg lényegét?",
+      "question": "Which sentence applies *-ván/-vén* or concise formal phrasing cleanly in Eötvös's register?",
       "options": [
-        "Csak az az állam maradhat szabad, amely gátat szab a saját hatalmának.",
-        "A szabadság legjobb védője a nemzetközi szövetség.",
-        "A polgárok egyenlősége a magántulajdon korlátozásától függ."
+        "A történelmi tanulságokat ismervén világos, hogy a közhatalmat korlátozni kell.",
+        "A történelmi tanulságokat ismertük világos, hogy a közhatalom korlátoz.",
+        "A történelmi tanulságokat ismerve hogy a közhatalmat korlátoz."
       ],
-      "correct": 0
+      "correct": 0,
+      "teaches": [
+        "non-finite-stylistics-c1"
+      ]
     }
   ]
 }

@@ -6,15 +6,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik mondat helyes?",
+      "question": "Which connector sharpens an exposure of contradiction rather than simply conceding a fact?",
       "options": [
-        "Jóllehet a hipotézis vitatott, mégis sok adat szól mellette.",
-        "Mivel a hipotézis vitatott, mégis sok adat szól mellette.",
-        "Ezért a hipotézis vitatott, mégis sok adat szól mellette."
+        "jóllehet",
+        "holott",
+        "ámbár"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "contrastive-discourse-markers"
+        "rhetorical-argument"
       ]
     },
     {
@@ -22,15 +22,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "What does *nemhogy … de még … is* express?",
+      "question": "Which sentence uses csakhogy to expose the decisive weakness in an argument?",
       "options": [
-        "The first thing did not happen, and something even worse or stronger did.",
-        "The first thing happened, and then the second thing followed it in time.",
-        "The two things are exactly the same and cannot be told apart."
+        "A tervezet gyors megoldást ígér, csakhogy ezért a bizottság elfogadta.",
+        "A tervezet csakhogy gyors megoldást adott a múlt heti ülésen.",
+        "A tervezet gyors megoldást ígér, csakhogy nem számol a valós költségekkel."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "egyreszt-masreszt"
+        "rhetorical-argument"
       ]
     },
     {
@@ -40,24 +40,24 @@
       "stage": "recognize",
       "pairs": [
         [
-          "mindazonáltal",
-          "nevertheless"
+          "megalapozott",
+          "well-founded"
         ],
         [
-          "holott",
-          "whereas / contrary to expectations"
+          "pártatlan",
+          "impartial"
         ],
         [
           "álságos",
-          "specious / hypocritical"
+          "hypocritical"
         ],
         [
-          "kórkép",
-          "diagnostic picture"
+          "csúsztatás",
+          "distortion"
         ],
         [
           "megkerülhetetlen",
-          "inescapable"
+          "unavoidable"
         ]
       ],
       "teaches": [
@@ -67,31 +67,30 @@
     {
       "id": "c1-01-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A szerző nem vett részt a vitában, mert elutasított minden elvtelen _____.",
-      "hint": "megalkuvás, noun (compromise)",
-      "english": "The author did not take part in the debate because he rejected all unprincipled compromise.",
+      "sentence": "A beszámoló több hibát tartalmazott, _____ a szerző megbízhatónak nevezte.",
+      "hint": "whereas in fact, contradiction",
+      "answer": "holott",
+      "english": "The report contained several errors, whereas in fact the author called it reliable.",
       "teaches": [
-        "c1-argument-cohesion-vocab"
-      ],
-      "answers": [
-        "megalkuvást"
+        "rhetorical-argument"
       ]
     },
     {
       "id": "c1-01-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Ha az írástudó a pártérdeket szolgálja, azt mondjuk: ez az írástudók _____.",
-      "hint": "árulás, noun, possessed by the clerks",
-      "english": "If the intellectual serves party interest, we say: this is the treason of the clerks.",
+      "sentence": "_____ megfontolásra érdemes a javaslat, másfelől még hiányzik a finanszírozás.",
+      "hint": "on the one hand",
+      "english": "On the one hand the proposal deserves consideration, on the other the funding is still missing.",
       "teaches": [
-        "c1-argument-cohesion-vocab"
+        "egyreszt-masreszt"
       ],
       "answers": [
-        "árulása"
+        "Egyfelől",
+        "Egyrészt"
       ]
     },
     {
@@ -99,30 +98,23 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A professzor _____ elismerte a hibáját, de még a diákokra is haragudott.",
-      "hint": "far from having",
-      "answer": "nemhogy",
-      "english": "Far from admitting his mistake, the professor was even angry with the students.",
+      "sentence": "A bizonyítékok alapján a kérdés lezárult; mindebből _____ új tervre van szükség.",
+      "hint": "consequently, adverbial participle form",
+      "answer": "következően",
+      "english": "Based on the evidence the question is closed; as a consequence of all this a new plan is needed.",
       "teaches": [
-        "egyreszt-masreszt"
+        "rhetorical-argument"
       ]
     },
     {
       "id": "c1-01-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "A kísérlet első pillantásra sikeresnek látszott; _____ a pontos mérések hibákat mutattak.",
-      "hint": "in contrast to this",
-      "english": "The experiment seemed successful at first glance; in contrast, the exact measurements showed errors.",
+      "sentence": "Ezzel szemben a független írástudó nem kiszolgál, hanem kérdez és mérlegel.",
+      "english": "In contrast, the independent intellectual does not pander, but questions and weighs.",
       "teaches": [
-        "rhetorical-argument"
-      ],
-      "answers": [
-        "ezzel szemben",
-        "ezzel ellentétben",
-        "ellenben",
-        "viszont"
+        "essay-oratory-style"
       ]
     },
     {
@@ -130,14 +122,15 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "Az adatok hiányosak voltak; _____ dacára a kutatók befejezték a munkát.",
-      "hint": "mindez, plural (all these)",
-      "english": "The data were incomplete; in spite of all this, the researchers finished the work.",
+      "sentence": "Mindezek _____ a szerkesztőség megőrizte pártatlan hangnemét a vitában.",
+      "hint": "despite, in spite of",
+      "english": "Despite all of this, the editorial team preserved its impartial tone in the debate.",
       "teaches": [
-        "concessive-postpositions"
+        "rhetorical-argument"
       ],
       "answers": [
-        "mindezek"
+        "dacára",
+        "ellenére"
       ]
     },
     {
@@ -145,11 +138,11 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "context",
-      "question": "What does *csakhogy* do in an argument?",
+      "question": "Which sentence escalates a negative claim cleanly using nemhogy … de még … is?",
       "options": [
-        "It points to the snag that breaks the other side's claim.",
-        "It is just a formal way of saying 'and', with no contrast.",
-        "It can only open a clause that gives a reason for something."
+        "Nemhogy cáfolta volna a vádat, de még rá is erősített a gyanúra.",
+        "Nemhogy cáfolta a vádat, de még rá is erősített a gyanúra.",
+        "Nemhogy cáfolja a vádat, hanem egyébként a többség egyetért."
       ],
       "correct": 0,
       "teaches": [
@@ -158,47 +151,58 @@
     },
     {
       "id": "c1-01-consolidation-10",
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Kritikus",
+          "text": "Miért nem tudod támogatni ezt a rövid, jól hangzó összegzést?"
+        },
+        {
+          "speaker": "Szerző",
+          "text": "Elsőre meggyőző, _____ két lényeges tényből csúsztatást csinál."
+        }
+      ],
+      "options": [
+        "egyfelől",
+        "csakhogy",
+        "mindezek dacára"
+      ],
+      "correct": 1,
+      "teaches": [
+        "rhetorical-argument"
+      ],
+      "distractor_skills": {
+        "0": "egyreszt-masreszt"
+      }
+    },
+    {
+      "id": "c1-01-consolidation-11",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "produce",
       "tiles": [
-        "Mindebből",
-        "következően",
+        "Ennek",
+        "fényében",
         "az",
-        "értelmiségnek",
-        "meg",
-        "kell",
-        "védenie",
-        "a",
-        "függetlenségét."
+        "érvek",
+        "között",
+        "következetlenség",
+        "mutatkozik",
+        "ma."
       ],
       "solution": [
-        "Mindebből",
-        "következően",
+        "Ennek",
+        "fényében",
         "az",
-        "értelmiségnek",
-        "meg",
-        "kell",
-        "védenie",
-        "a",
-        "függetlenségét."
+        "érvek",
+        "között",
+        "következetlenség",
+        "mutatkozik",
+        "ma."
       ],
-      "english": "It follows from all this that the intelligentsia must defend its independence.",
-      "teaches": [
-        "additive-connectors"
-      ]
-    },
-    {
-      "id": "c1-01-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write a long sentence summarizing the duty of an intellectual using 'Jóllehet' and 'mindazonáltal'.",
-          "answer": "Jóllehet a pillanatnyi érdekek mást diktálnak, az írástudó mindazonáltal az egyetemes igazság mellett kötelezi el magát."
-        }
-      ],
+      "english": "In light of this, inconsistency appears among the arguments today.",
       "teaches": [
         "essay-oratory-style"
       ]
@@ -207,11 +211,26 @@
       "id": "c1-01-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Formulate a strong conclusion using 'Ennek fényében'.",
-          "answer": "Ennek fényében világos, hogy a szellem függetlenségének védelme nem luxus, hanem alapvető kötelesség."
+          "prompt": "Write one formal two-clause sentence contrasting a popular claim with reality using 'holott' or 'ellenben'.",
+          "answer": "A jelentés teljes egyetértésről beszél, holott több tag is komoly kifogást emelt."
+        }
+      ],
+      "teaches": [
+        "rhetorical-argument"
+      ]
+    },
+    {
+      "id": "c1-01-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Write a concise closing verdict using 'mindebből következően' or 'mindezek dacára'.",
+          "answer": "Mindebből következően a független gondolkodás megkerülhetetlen alapja a hiteles vitának."
         }
       ],
       "teaches": [

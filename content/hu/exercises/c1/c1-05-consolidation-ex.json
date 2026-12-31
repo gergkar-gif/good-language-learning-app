@@ -6,15 +6,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik részecske hordozza a legerősebb ironikus altextust?",
+      "question": "Which sentence best illustrates ironic understatement rather than neutral reporting?",
       "options": [
-        "ugyebár",
-        "mindazonáltal",
-        "következésképp"
+        "Az értekezlet pontosan kilenc órakor kezdődött a nagyteremben.",
+        "A javaslat aligha nevezhető a hét legbölcsebb ötletének.",
+        "A résztvevők három órán át vitatkoztak a költségvetésről."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "discourse-particles"
+        "litotes-understatement"
       ]
     },
     {
@@ -22,16 +22,20 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Mit fejez ki az 'enyhén szólva nem volt sikeres' fordulat?",
+      "question": "Which opener shifts from pompous bureaucratese straight to blunt reality?",
       "options": [
-        "Litotészt: a kudarcot finoman mondja ki.",
-        "Hogy a felek nagyon elégedettek voltak.",
-        "Hogy a beszélő határozottan cáfol valamit."
+        "Minden tiszteletem mellett",
+        "Bátorkodom megjegyezni",
+        "Magyarán szólva"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "litotes-understatement"
-      ]
+        "satire-parody"
+      ],
+      "distractor_skills": {
+        "0": "litotes-understatement",
+        "1": "litotes-understatement"
+      }
     },
     {
       "id": "c1-05-consolidation-3",
@@ -40,24 +44,24 @@
       "stage": "recognize",
       "pairs": [
         [
-          "ugyebár",
-          "mind you"
+          "szarkazmus",
+          "sarcasm, biting irony"
         ],
         [
-          "elvégre",
-          "after all"
+          "visszafogottság",
+          "restraint, understatement"
         ],
         [
-          "litotész",
-          "understatement"
+          "bikkfanyelv",
+          "wooden bureaucratese"
         ],
         [
-          "groteszk",
-          "grotesque"
+          "kisszerű",
+          "petty, small-minded"
         ],
         [
-          "minden tiszteletem mellett",
-          "with all due respect"
+          "szenvtelen",
+          "deadpan, dispassionate"
         ]
       ],
       "teaches": [
@@ -67,32 +71,30 @@
     {
       "id": "c1-05-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A döntéshozók, _____ mindent a szabályok betartásával magyaráztak.",
-      "hint": "mind you",
-      "english": "The decision-makers, mind you, explained everything by adherence to the rules.",
+      "sentence": "Ne legyél meglepve, _____ magad választottad ezt a rövid határidőt.",
+      "hint": "particle: after all",
+      "english": "Do not be surprised; after all, you chose this tight deadline yourself.",
       "teaches": [
-        "c1-irony-understatement-vocab"
+        "discourse-particles"
       ],
       "answers": [
-        "ugyebár",
-        "ugye"
+        "elvégre",
+        "hiszen"
       ]
     },
     {
       "id": "c1-05-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Az elért eredmény, enyhén _____, elmaradt a nagy ígéretektől.",
-      "hint": "to put it mildly",
-      "english": "The achieved result, to put it mildly, fell short of the big promises.",
+      "sentence": "A megoldás finoman _____ nem éppen időtálló.",
+      "hint": "participle: speaking / putting it",
+      "answer": "szólva",
+      "english": "Putting it gently, the solution is not exactly built to last.",
       "teaches": [
-        "c1-irony-understatement-vocab"
-      ],
-      "answers": [
-        "szólva"
+        "litotes-understatement"
       ]
     },
     {
@@ -100,25 +102,23 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "Minden _____ mellett meg kell jegyeznem, hogy a stratégia elhibázott volt.",
-      "hint": "respect / tisztelet + -em",
-      "answer": "tiszteletem",
-      "english": "With all due respect I must remark that the strategy was mistaken.",
+      "sentence": "A bizottság előtt _____ megjegyezni, hogy két oldal hiányzik a mellékletből.",
+      "hint": "1sg present of bátorkodik",
+      "answer": "bátorkodom",
+      "english": "Before the committee, I make so bold as to note that two pages are missing from the attachment.",
       "teaches": [
-        "diplomatic-softening"
+        "litotes-understatement"
       ]
     },
     {
       "id": "c1-05-consolidation-7",
-      "type": "fill-blank",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "category": "grammar",
-      "sentence": "Hivatalosan a gazdaság nem zuhan, csupán negatív növekedési pályára állt át; _____ szólva: csökken.",
-      "hint": "'in plain words'",
-      "answer": "magyarán",
-      "english": "Officially the economy is not collapsing, it has merely switched to a negative growth path; in plain words: it is shrinking.",
+      "sentence": "Minden tiszteletem mellett, ez a terv aligha nevezhető átgondoltnak.",
+      "english": "With all due respect, this plan can hardly be called well thought out.",
       "teaches": [
-        "satire-parody"
+        "litotes-understatement"
       ]
     },
     {
@@ -126,12 +126,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "A hivatalos bikkfanyelv és a valóság találkozása komikus _____ eredményez.",
-      "hint": "register clash, object of the verb",
-      "answer": "stílustörést",
-      "english": "The collision of official wooden language and reality results in a comical register clash.",
+      "sentence": "A szatirikus cikk görbe _____ tart a hivatali körítés elé.",
+      "hint": "tükör in accusative",
+      "answer": "tükröt",
+      "english": "The satirical article holds a distorting mirror up to bureaucratic window dressing.",
       "teaches": [
-        "how-the-accusative-t-works"
+        "satire-parody"
       ]
     },
     {
@@ -139,11 +139,36 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "context",
-      "question": "Mi a különbség az egyszerű vicc és a közép-európai groteszk között?",
+      "question": "Which sentence asks a teasing rhetorical question rather than seeking new information?",
       "options": [
-        "A groteszk a tragédiából fakad, és segít életben maradni.",
-        "A groteszk a nyelvi formára figyel, a társadalomra nem.",
-        "A groteszk egyenes tanulságot mond ki, mint egy tanmese."
+        "Netalán egész héten elfelejtetted megnyitni a levelet?",
+        "Mikor érkezett meg pontosan a hivatalos levél?",
+        "Ki írta alá a múlt heti belső emlékeztetőt?"
+      ],
+      "correct": 0,
+      "teaches": [
+        "rhetorical-questions"
+      ]
+    },
+    {
+      "id": "c1-05-consolidation-10",
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Igazgató",
+          "text": "Akkor jól halad a rendszer bevezetése?"
+        },
+        {
+          "speaker": "Vezető",
+          "text": "_____ nem éppen zökkenőmentesen, de holnapra javítjuk."
+        }
+      ],
+      "options": [
+        "Enyhén szólva",
+        "Pontosan délben",
+        "Örömmel mondva"
       ],
       "correct": 0,
       "teaches": [
@@ -151,38 +176,46 @@
       ]
     },
     {
-      "id": "c1-05-consolidation-10",
+      "id": "c1-05-consolidation-11",
       "type": "sentence-builder",
-      "stage": "produce",
       "category": "grammar",
+      "stage": "produce",
       "tiles": [
-        "Magyarán",
-        "szólva:",
-        "elfogyott",
-        "a",
-        "pénz."
+        "A",
+        "hosszú",
+        "körítés",
+        "után",
+        "magyarán",
+        "szólva",
+        "nem",
+        "történt",
+        "semmi."
       ],
       "solution": [
-        "Magyarán",
-        "szólva:",
-        "elfogyott",
-        "a",
-        "pénz."
+        "A",
+        "hosszú",
+        "körítés",
+        "után",
+        "magyarán",
+        "szólva",
+        "nem",
+        "történt",
+        "semmi."
       ],
-      "english": "In plain words: the money has run out.",
+      "english": "After the long window dressing, in plain Hungarian nothing happened.",
       "teaches": [
         "satire-parody"
       ]
     },
     {
-      "id": "c1-05-consolidation-11",
+      "id": "c1-05-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write an understated critique with 'enyhén szólva'.",
-          "answer": "A vállalkozás kimenetele, enyhén szólva, nem felelt meg az előzetes várakozásoknak."
+          "prompt": "Write one tactful disagreement using 'minden tiszteletem mellett' and 'aligha nevezhető'.",
+          "answer": "Minden tiszteletem mellett, ez a javaslat aligha nevezhető költséghatékonynak."
         }
       ],
       "teaches": [
@@ -190,18 +223,18 @@
       ]
     },
     {
-      "id": "c1-05-consolidation-12",
+      "id": "c1-05-consolidation-13",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Formulate a polite disagreement starting with 'Minden tiszteletem mellett'.",
-          "answer": "Minden tiszteletem mellett bátorkodom jelezni, hogy az adatok nem elég jók."
+          "prompt": "Contrast a piece of office jargon with plain reality introduced by 'magyarán szólva'.",
+          "answer": "Az ügyintézés egyszerűsítése magyarán szólva egy újabb háromoldalas űrlap bevezetését jelenti."
         }
       ],
       "teaches": [
-        "diplomatic-softening"
+        "satire-parody"
       ]
     }
   ]

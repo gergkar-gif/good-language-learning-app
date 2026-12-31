@@ -4,30 +4,33 @@
     {
       "id": "c1-05-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mire jó a 'minden tiszteletem mellett' fordulat a vitában?",
+      "question": "Which sentence politely cushions a sharp disagreement using a formal disclaimer?",
       "options": [
-        "Udvarias szavak, amelyek után éles kritika jön.",
-        "Azt mondja, hogy a másiknak mindenben igaza van.",
-        "Azt mondja, hogy a beszélő nem akar vitatkozni."
+        "Ezek a számok hibásak és alaptalanok a jelentés szerint.",
+        "Minden tiszteletem mellett, ezekből a számokból más következik.",
+        "Szerintem ezek a számok valószínűleg hibásak lehetnek."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-irony-understatement-vocab"
-      ]
+        "litotes-understatement"
+      ],
+      "distractor_skills": {
+        "2": "epistemic-hedging"
+      }
     },
     {
       "id": "c1-05-03-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Minden _____ mellett meg kell mondanom, hogy a javaslat nem jó.",
-      "hint": "respect / tisztelet + -em",
-      "answer": "tiszteletem",
-      "english": "With all due respect I must say that the proposal is not good.",
+      "sentence": "_____ emlékeztetni a bizottságot, hogy a határidő már tegnap lejárt.",
+      "hint": "1sg present of bátorkodik",
+      "answer": "Bátorkodom",
+      "english": "I make so bold as to remind the committee that the deadline expired yesterday.",
       "teaches": [
-        "diplomatic-softening"
+        "litotes-understatement"
       ]
     },
     {
@@ -42,15 +45,19 @@
         ],
         [
           "ha szabad így fogalmaznom",
-          "if I may put it this way"
+          "if I may put it that way"
         ],
         [
-          "ál-szerénység",
-          "feigned modesty"
+          "álszerénység",
+          "false modesty"
         ],
         [
-          "fennkölt",
-          "lofty / sublime"
+          "bátorkodik",
+          "to venture, to make so bold as to"
+        ],
+        [
+          "finomkodás",
+          "mincing politeness, coy hedging"
         ]
       ],
       "teaches": [
@@ -60,14 +67,17 @@
     {
       "id": "c1-05-03-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "Ha szabad így _____, a szerző kissé összekeverte a kívánságait a valósággal.",
-      "hint": "formulate, inflected infinitive, 1sg",
-      "answer": "fogalmaznom",
-      "english": "If I may put it this way, the author somewhat confused his wishes with reality.",
+      "sentence": "A sok _____ mögött pontosan érezni lehetett, hogy egyik fél sem elégedett.",
+      "hint": "coy hedging, mincing politeness",
+      "english": "Behind all the coy hedging, one could clearly sense that neither side was satisfied.",
       "teaches": [
-        "diplomatic-softening"
+        "c1-irony-understatement-vocab"
+      ],
+      "answers": [
+        "finomkodás",
+        "álszerénység"
       ]
     },
     {
@@ -76,84 +86,102 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Bátorkodom",
-        "megjegyezni,",
-        "hogy",
+        "Minden",
+        "tiszteletem",
+        "mellett,",
+        "ez",
         "a",
-        "számításokból",
-        "hiányzik",
-        "a",
-        "pénz."
+        "terv",
+        "még",
+        "erősen",
+        "hiányos."
       ],
       "solution": [
-        "Bátorkodom",
-        "megjegyezni,",
-        "hogy",
+        "Minden",
+        "tiszteletem",
+        "mellett,",
+        "ez",
         "a",
-        "számításokból",
-        "hiányzik",
-        "a",
-        "pénz."
+        "terv",
+        "még",
+        "erősen",
+        "hiányos."
       ],
-      "english": "I venture to remark that the money is missing from the calculations.",
+      "english": "With all due respect, this plan is still strongly incomplete.",
       "teaches": [
-        "diplomatic-softening"
+        "litotes-understatement"
       ]
     },
     {
-      "id": "c1-05-03-dialogue-6",
+      "id": "c1-05-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Ha szabad így fogalmaznom, a tájékoztató több kérdést vetett fel, mint amennyit megválaszolt.",
+      "options": [
+        "The briefing settled every open concern without needing further discussion.",
+        "If I may put it that way, the briefing raised more questions than it answered.",
+        "The presenter refused to answer questions after the short briefing ended."
+      ],
+      "correct": 1,
+      "teaches": [
+        "litotes-understatement"
+      ]
+    },
+    {
+      "id": "c1-05-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Előadó",
-          "text": "Ez a terv szerintem tökéletes. Van valakinek kérdése?"
+          "speaker": "Kolléga",
+          "text": "Ugye szerinted is kész ez a változat a kiküldésre?"
         },
         {
-          "speaker": "Bíráló",
-          "text": "Minden tiszteletem mellett _____ hogy az adatok hiányosak."
+          "speaker": "Szerkesztő",
+          "text": "_____ még át kellene nézni a harmadik bekezdést."
         }
       ],
       "options": [
-        "bátorkodom jelezni,",
-        "ha szabad így fogalmaznom,",
-        "bátorkodom jelezni, mert"
+        "Enyhén szólva fölösleges",
+        "Elvégre egyedül sem",
+        "Bátorkodom megjegyezni, hogy"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "diplomatic-softening"
+        "litotes-understatement"
       ]
     },
     {
-      "id": "c1-05-03-production-7",
+      "id": "c1-05-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a polite scholarly disagreement using 'Minden tiszteletem mellett megkockáztatom...'.",
-          "answer": "Minden tiszteletem mellett megkockáztatom, hogy a hipotézis nem helyes."
+          "prompt": "Write one tactfully ironic sentence disagreeing with a plan, starting with 'Ha szabad így fogalmaznom,' or 'Minden tiszteletem mellett,'.",
+          "answer": "Ha szabad így fogalmaznom, ez az ütemterv inkább kívánságlista, mint terv."
         }
       ],
       "teaches": [
-        "diplomatic-softening"
+        "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-05-03-check-8",
+      "id": "c1-05-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik fordulat képvisel elegáns, de határozott szellemi ellenkezést?",
+      "question": "Which infinitive construction is grammatical after *bátorkodom*?",
       "options": [
-        "Ha szabad így fogalmaznom, az érvelés inkább kívánság, mint tény.",
-        "Az előadó érvelése logikus, és én is így gondolom, mint ő.",
-        "Az előadás érdekes volt, és sokat tanultam belőle, köszönöm."
+        "Bátorkodom, hogy megkérdeztem a dátumot.",
+        "Bátorkodom felhívni a figyelmét a hibára.",
+        "Bátorkodom felhívom a figyelmét a hibára."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "diplomatic-softening"
+        "non-finite-stylistics-c1"
       ]
     }
   ]

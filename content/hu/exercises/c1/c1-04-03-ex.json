@@ -6,26 +6,29 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "introduce",
-      "question": "What is the core of a *reductio ad absurdum* argument?",
+      "question": "Which expression means a rule or tactic ended up hurting its own intended goal?",
       "options": [
-        "Accepting the opponent's thesis for a moment to show that it leads to absurdity or self-contradiction.",
-        "Attacking the opponent's authority and credibility in person during the debate.",
-        "Steering the debate to an emotional side issue that has nothing to do with it."
+        "ennek fényében",
+        "visszájára fordul",
+        "minden bizonnyal"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "rhetorical-argument"
-      ]
+      ],
+      "distractor_skills": {
+        "2": "epistemic-hedging"
+      }
     },
     {
       "id": "c1-04-03-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Ha elfogadnánk ezt a javaslatot, abból az _____, hogy a törvények mindenkire másként vonatkoznak.",
-      "hint": "would follow / következik, cond 3sg",
-      "answer": "következne",
-      "english": "If we accepted this proposal, from that it would follow that laws apply differently to everyone.",
+      "sentence": "Ha elfogadnánk ezt a szabályt, _____ az következne, hogy senki sem szólhatna hozzá.",
+      "hint": "from that, demonstrative with -ból/-ből",
+      "answer": "abból",
+      "english": "If we accepted this rule, from that it would follow that nobody could comment.",
       "teaches": [
         "rhetorical-argument"
       ]
@@ -37,20 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "képtelenség",
-          "absurdity"
+          "abból az következne",
+          "from that it would follow"
+        ],
+        [
+          "visszájára fordul",
+          "to backfire, to turn opposite"
         ],
         [
           "önellentmondás",
           "self-contradiction"
         ],
         [
-          "tarthatatlan",
-          "untenable"
+          "józan ész",
+          "common sense"
         ],
         [
-          "érvelési hiba",
-          "fallacy"
+          "sarkított",
+          "overstated, pushed to an extreme"
         ]
       ],
       "teaches": [
@@ -62,14 +69,12 @@
       "type": "fill-blank",
       "category": "vocabulary",
       "stage": "practice",
-      "sentence": "Ez az elmélet nyilvánvaló belső _____ torkollik.",
-      "hint": "önellentmondás, noun, 'into'",
-      "english": "This theory ends in an obvious internal self-contradiction.",
+      "sentence": "Ha valaki szabadságot ígér, de tiltja a vitát, az nyilvánvaló _____.",
+      "hint": "self-contradiction",
+      "answer": "önellentmondás",
+      "english": "If someone promises freedom while banning debate, that is an obvious self-contradiction.",
       "teaches": [
         "c1-polemics-refutation-vocab"
-      ],
-      "answers": [
-        "önellentmondásba"
       ]
     },
     {
@@ -78,66 +83,86 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Az",
-        "ilyen",
-        "érvelés",
-        "általában",
-        "a",
+        "A",
+        "túl",
+        "szigorú",
+        "intézkedés",
+        "könnyen",
         "visszájára",
         "fordul",
         "a",
         "gyakorlatban."
       ],
       "solution": [
-        "Az",
-        "ilyen",
-        "érvelés",
-        "általában",
-        "a",
+        "A",
+        "túl",
+        "szigorú",
+        "intézkedés",
+        "könnyen",
         "visszájára",
         "fordul",
         "a",
         "gyakorlatban."
       ],
-      "english": "Such argumentation usually backfires in practice.",
+      "english": "An overly strict measure easily backfires in practice.",
       "teaches": [
         "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-04-03-dialogue-6",
+      "id": "c1-04-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A józan ész hamar megmutatja, hogy ez a sarkított javaslat nem működik.",
+      "options": [
+        "Legal experts confirmed that this moderate proposal works well.",
+        "Further polling is needed before evaluating the final budget.",
+        "Common sense quickly shows that this overstated proposal does not work."
+      ],
+      "correct": 2,
+      "teaches": [
+        "rhetorical-argument"
+      ]
+    },
+    {
+      "id": "c1-04-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Vitavezető",
-          "text": "Miért tartja elfogadhatatlannak az ellenfél elvét?"
+          "speaker": "Vitapartner",
+          "text": "Minden eltérő véleményt azonnal törölnünk kellene a fórumról."
         },
         {
-          "speaker": "Szónok",
-          "text": "Mert ha komolyan vennénk, _____ hogy a törvények többé nem számítanak."
+          "speaker": "Szerkesztő",
+          "text": "Ha így tennénk, _____ hogy a végén egyáltalán nem maradna vita."
         }
       ],
       "options": [
-        "abból az következne,",
-        "abból az következnének,",
-        "abból az következett volna,"
+        "abból az következne",
+        "minden bizonnyal",
+        "látszólag igaz"
       ],
       "correct": 0,
       "teaches": [
         "rhetorical-argument"
-      ]
+      ],
+      "distractor_skills": {
+        "1": "epistemic-hedging",
+        "2": "epistemic-hedging"
+      }
     },
     {
-      "id": "c1-04-03-production-7",
+      "id": "c1-04-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Construct a reductio ad absurdum argument using 'Ha elfogadnánk..., abból az következne...'.",
-          "answer": "Ha elfogadnánk ezt a logikát, abból az következne, hogy senki sem felelős a tetteiért."
+          "prompt": "Write one hypothetical test of an overstated claim using 'Ha elfogadnánk …, abból az következne, hogy …'.",
+          "answer": "Ha elfogadnánk ezt a sarkított elvet, abból az következne, hogy minden kritikát el kellene hallgattatni."
         }
       ],
       "teaches": [
@@ -145,17 +170,17 @@
       ]
     },
     {
-      "id": "c1-04-03-check-8",
+      "id": "c1-04-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which statement successfully points out a logical dead end?",
+      "question": "Which sentence keeps both conditional clauses properly aligned?",
       "options": [
-        "A premissza elfogadása szükségszerűen önellentmondáshoz vezet, tehát tarthatatlan.",
-        "A premisszát csak azért utasítjuk el, mert nem illik a hagyományainkhoz.",
-        "A premissza elfogadása kétségtelenül helyes, noha a következményei kellemetlenek."
+        "Ha elfogadtuk a tervet, abból az következne, hogy most megváltozik.",
+        "Ha elfogadnánk a tervet, abból az következne, hogy minden szabály megváltozna.",
+        "Ha elfogadnánk a tervet, abból az következik, hogy biztosan változna."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "rhetorical-argument"
       ]

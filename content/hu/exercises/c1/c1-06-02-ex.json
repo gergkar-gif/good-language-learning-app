@@ -4,17 +4,17 @@
     {
       "id": "c1-06-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit fejez ki a 'lényeglátás' összetett főnév?",
+      "question": "Which compound noun refers to a person's practical sense of what is realistic?",
       "options": [
-        "Azt a képességet, hogy valaki felismeri a lényeget.",
-        "A részletek aprólékos és hosszú leírásának szándékát.",
-        "A vitapartnerek közötti empátia hiányát."
+        "stílusérzék",
+        "kötelességtudat",
+        "valóságérzék"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-metaphor-idiom-vocab"
+        "metaphor"
       ]
     },
     {
@@ -22,12 +22,15 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A válságban a vezetők elveszítették a _____, és téves döntéseket hoztak.",
-      "hint": "sense of reality (their, object)",
-      "answer": "valóságérzéküket",
-      "english": "In the crisis, leaders lost their sense of reality and made mistaken decisions.",
+      "sentence": "Erős _____ nélkül nehéz döntéseknél is következetesnek maradni.",
+      "hint": "sense of duty",
+      "english": "Without a strong sense of duty, it is hard to stay consistent even in difficult decisions.",
       "teaches": [
-        "acc-poss"
+        "metaphor"
+      ],
+      "answers": [
+        "kötelességtudat",
+        "felelősségtudat"
       ]
     },
     {
@@ -38,19 +41,23 @@
       "pairs": [
         [
           "valóságérzék",
-          "sense of reality"
-        ],
-        [
-          "lényeglátás",
-          "perception of essentials"
-        ],
-        [
-          "felelősségtudat",
-          "sense of responsibility"
+          "sense of reality, realism"
         ],
         [
           "erkölcsi tartás",
-          "moral backbone"
+          "moral backbone, integrity"
+        ],
+        [
+          "kötelességtudat",
+          "sense of duty"
+        ],
+        [
+          "stílusérzék",
+          "sense of style"
+        ],
+        [
+          "életszemlélet",
+          "outlook on life"
         ]
       ],
       "teaches": [
@@ -62,15 +69,12 @@
       "type": "fill-blank",
       "category": "vocabulary",
       "stage": "practice",
-      "sentence": "A nehéz történelmi időkben a tiszta erkölcsi _____ mentette meg a nemzetet.",
-      "hint": "moral ... (backbone)",
-      "english": "In difficult historical times, pure moral backbone saved the nation.",
+      "sentence": "A szerkesztő finom _____ már az első bekezdésben észrevette a hangulati hibát.",
+      "hint": "stílusérzék with possessive -e",
+      "answer": "stílusérzéke",
+      "english": "The editor's fine sense of style caught the tonal flaw in the very first paragraph.",
       "teaches": [
         "c1-metaphor-idiom-vocab"
-      ],
-      "answers": [
-        "tartás",
-        "gerinc"
       ]
     },
     {
@@ -79,84 +83,97 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "tudományos",
-        "kutatás",
-        "mély",
-        "felelősségtudatot",
-        "és",
-        "alázatot",
-        "követel."
+        "Az",
+        "erkölcsi",
+        "tartás",
+        "a",
+        "nehezebb",
+        "időkben",
+        "mutatkozik",
+        "meg",
+        "igazán."
       ],
       "solution": [
-        "A",
-        "tudományos",
-        "kutatás",
-        "mély",
-        "felelősségtudatot",
-        "és",
-        "alázatot",
-        "követel."
+        "Az",
+        "erkölcsi",
+        "tartás",
+        "a",
+        "nehezebb",
+        "időkben",
+        "mutatkozik",
+        "meg",
+        "igazán."
       ],
-      "english": "Scientific research demands deep sense of responsibility and humility.",
+      "english": "Moral backbone truly shows itself in harder times.",
       "teaches": [
-        "noun-compounds"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-06-02-dialogue-6",
+      "id": "c1-06-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A józan valóságérzék és a következetes értékrend ritkán csalja meg az embert.",
+      "english": "A sober sense of reality and a consistent value system rarely deceive a person.",
+      "teaches": [
+        "essay-oratory-style"
+      ]
+    },
+    {
+      "id": "c1-06-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Egyetemi rektor",
-          "text": "Milyen tulajdonságokat kell átadnunk a diákoknak?"
+          "speaker": "Nóra",
+          "text": "Miért bízták rá a legkényesebb ügyfelet is?"
         },
         {
-          "speaker": "Professzor",
-          "text": "Mindenekelőtt _____ és szellemi igényességet."
+          "speaker": "Tamás",
+          "text": "Mert példás a _____ és soha nem kerüli a felelősséget."
         }
       ],
       "options": [
-        "szilárd értékrendet",
-        "szilárd értékrend",
-        "szilárd értékrendnek"
+        "gyors átalakulása",
+        "türelmes stílusa",
+        "kötelességtudata"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "how-the-accusative-t-works"
+        "metaphor"
       ]
     },
     {
-      "id": "c1-06-02-production-7",
+      "id": "c1-06-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence using 'felelősségtudat' and 'értékrend'.",
-          "answer": "A hiteles szellemi ember tetteit a mélységes felelősségtudat és a világos értékrend vezérli."
+          "prompt": "Describe a colleague or leader using two compound nouns from '-érzék' / '-tudat' / 'életszemlélet'.",
+          "answer": "Józan valóságérzéke és nyugodt életszemlélete segíti a csapatot a feszült időszakokban."
         }
       ],
       "teaches": [
-        "c1-metaphor-idiom-vocab"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-06-02-check-8",
+      "id": "c1-06-02-check-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "Melyik fogalom jelöli az erkölcsi szilárdságot?",
+      "question": "Which sentence replaces a wordy clause with a compact *-érzék* or *-tudat* compound?",
       "options": [
-        "Az erkölcsi tartás és a szilárd értékrend.",
-        "A gyors haszon és a pillanatnyi alku.",
-        "A hivatali szabályok pontos betartása."
+        "A vezető gyakran emlékszik rá, hogy milyen feladatot kell elvégeznie.",
+        "A vezető pontosan tudja, hogy a valóságban hogyan működnek a dolgok.",
+        "A vezető ritka valóságérzékkel méri fel a kockázatokat."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-metaphor-idiom-vocab"
+        "metaphor"
       ]
     }
   ]

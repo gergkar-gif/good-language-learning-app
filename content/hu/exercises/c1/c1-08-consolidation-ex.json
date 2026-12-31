@@ -6,31 +6,34 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik fordulat nem nevezi meg hivatalos szövegben, ki cselekedett?",
+      "question": "Which sentence uses the **correct** conjugation inside an *akit* relative clause?",
       "options": [
-        "a -ásra/-ésre került fordulat",
-        "sok jelző egymás után",
-        "az 'én' és a 'mi' gyakori használata"
+        "A tisztviselő, akit tegnap felhívtunk, visszahívott minket.",
+        "A tisztviselő, akit tegnap felhívtuk, visszahívott minket.",
+        "A tisztviselő, akit tegnap felhívjuk, visszahívott minket."
       ],
       "correct": 0,
       "teaches": [
-        "agentless-constructions"
-      ]
+        "definite-indefinite-complex"
+      ],
+      "distractor_skills": {
+        "1": "definite-past"
+      }
     },
     {
       "id": "c1-08-consolidation-2",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Mit jelent a 'jogalap hiányában'?",
+      "question": "Which sentence uses the **correct** definite/indefinite contrast in an infinitive chain?",
       "options": [
-        "Azt, hogy a döntésnek nincs törvényes alapja.",
-        "Azt, hogy a felek nem hoztak ügyvédet.",
-        "Azt, hogy a kérelem nem a megfelelő formában érkezett."
+        "Át akarunk nézni a határozatot, mielőtt beadunk egy kérelmet.",
+        "Át akarjuk nézni a határozatot, mielőtt beadunk egy kérelmet.",
+        "Át akarjuk nézni a határozatot, mielőtt beadjuk egy kérelmet."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "official-register"
+        "definite-indefinite-complex"
       ]
     },
     {
@@ -40,24 +43,24 @@
       "stage": "recognize",
       "pairs": [
         [
-          "megállapításra került",
-          "was established"
+          "megállapítást nyert",
+          "it has been established"
         ],
         [
-          "vagyonnyilatkozat-tétel",
-          "asset declaration"
+          "jogalap hiányában",
+          "for lack of legal basis"
         ],
         [
-          "közigazgatási per",
-          "administrative lawsuit"
+          "helyszíni szemle",
+          "on-site inspection"
         ],
         [
           "mérlegelési jogkör",
           "discretionary power"
         ],
         [
-          "átláthatóság",
-          "transparency"
+          "protekció",
+          "patronage, pulling strings"
         ]
       ],
       "teaches": [
@@ -67,31 +70,31 @@
     {
       "id": "c1-08-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A bíróság a jogszabálysértő közigazgatási határozatot _____ helyezte.",
-      "hint": "out of force",
-      "english": "The court set aside the unlawful administrative resolution.",
+      "sentence": "A bíróság _____, hogy a mérlegelési jogkört jogszerűtlenül használták.",
+      "hint": "belát, 3sg present definite",
+      "english": "The court recognizes that the discretionary power was used unlawfully.",
       "teaches": [
-        "c1-passive-avoidance-vocab"
+        "definite-indefinite-complex"
       ],
       "answers": [
-        "hatályon kívül"
+        "belátja",
+        "látja",
+        "megállapítja"
       ]
     },
     {
       "id": "c1-08-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Az állami pénzzel dolgozó intézmények számára az _____ alapvető követelmény.",
-      "hint": "transparency",
-      "english": "For institutions managing public funds transparency is a fundamental rule-of-law requirement.",
+      "sentence": "A döntés, amelyet az ügyintéző múlt héten _____, új eljárást igényel.",
+      "hint": "hoz, 3sg past indefinite",
+      "answer": "hozott",
+      "english": "The decision that the clerk made last week requires a new procedure.",
       "teaches": [
-        "c1-passive-avoidance-vocab"
-      ],
-      "answers": [
-        "átláthatóság"
+        "definite-indefinite-complex"
       ]
     },
     {
@@ -99,27 +102,23 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A pályázati kérelem a formai vizsgálat után azonnali befogadásra _____.",
-      "hint": "was / kerülni, past 3sg",
-      "answer": "került",
-      "english": "Following formal examination the tender application was accepted.",
+      "sentence": "A hivatalos levélre _____ kérjük a határidő meghosszabbítását.",
+      "hint": "postposition: with reference to",
+      "answer": "hivatkozással",
+      "english": "With reference to the official letter, we request an extension of the deadline.",
       "teaches": [
-        "agentless-constructions"
+        "official-register"
       ]
     },
     {
       "id": "c1-08-consolidation-7",
-      "type": "fill-blank",
-      "category": "vocabulary",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "A hatóság a döntésnél nem mehet túl törvényes _____ jogkörén.",
-      "hint": "discretionary",
-      "english": "During decision making the authority cannot exceed its statutory discretionary power.",
+      "sentence": "Mindent átnéztünk, és semmit nem hagytunk ki a kereseti kérelemből.",
+      "english": "We reviewed everything, and left nothing out of the statement of claim.",
       "teaches": [
-        "c1-passive-avoidance-vocab"
-      ],
-      "answers": [
-        "mérlegelési"
+        "definite-indefinite-complex"
       ]
     },
     {
@@ -127,12 +126,15 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "A felülvizsgálat során megállapítást _____, hogy a tisztviselő helyesen járt el.",
-      "hint": "gain, past 3sg",
-      "answer": "nyert",
-      "english": "During the review it was established beyond doubt that the official acted lawfully.",
+      "sentence": "A beadvány hiányában a hivatal _____, hogy elutasítja a kérelmet.",
+      "hint": "jelez, 3sg present definite",
+      "english": "In the absence of the submission, the office indicates that it rejects the request.",
       "teaches": [
         "official-register"
+      ],
+      "answers": [
+        "jelzi",
+        "közli"
       ]
     },
     {
@@ -140,75 +142,102 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "context",
-      "question": "Melyik mondatban áll -ás/-és főnév a hivatali tömörítésben?",
+      "question": "Why does 1sg past hide the *amelyet* conjugation rule?",
       "options": [
-        "A hatáskör-átruházás kivizsgálását követően intézkedésre került sor.",
-        "A bíróság megnézte a jogszabályokat, majd szakértőt rendelt ki.",
-        "A felügyeleti szerv megállapította, hogy a kérelmezőt terheli a kötelezettség."
+        "Because relative clauses never take past tense verbs in formal Hungarian.",
+        "Because definite and indefinite 1sg past forms look identical (aláírtam).",
+        "Because 1sg subjects always switch to conditional mood inside official letters."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "nominalization"
+        "definite-indefinite-complex"
       ]
     },
     {
       "id": "c1-08-consolidation-10",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "stage": "produce",
-      "tiles": [
-        "A",
-        "közigazgatási",
-        "határozatok",
-        "bírósági",
-        "felülvizsgálata",
-        "a",
-        "jogállam",
-        "alapja."
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Ügyfél",
+          "text": "Hogyan kérjem udvariasan a másolat elküldését?"
+        },
+        {
+          "speaker": "Ügyvéd",
+          "text": "Használja ezt a hivatalos formulát: _____ megküldeni a jegyzőkönyvet."
+        }
       ],
-      "solution": [
-        "A",
-        "közigazgatási",
-        "határozatok",
-        "bírósági",
-        "felülvizsgálata",
-        "a",
-        "jogállam",
-        "alapja."
+      "options": [
+        "Mindenképpen",
+        "Támogatásban",
+        "Szíveskedjék"
       ],
-      "english": "Court review of administrative decisions is the basis of the rule of law.",
+      "correct": 2,
       "teaches": [
-        "c1-passive-avoidance-vocab"
+        "official-register"
       ]
     },
     {
       "id": "c1-08-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write a formal administrative sentence using both an action nominalization and passive-avoidance.",
-          "answer": "A panasz érdemi kivizsgálását követően a határozat a felek részére kézbesítésre került."
-        }
+      "type": "sentence-builder",
+      "category": "grammar",
+      "stage": "produce",
+      "tiles": [
+        "A",
+        "határozat,",
+        "amelyet",
+        "a",
+        "hivatal",
+        "kiküldött,",
+        "még",
+        "nem",
+        "jogerős."
       ],
+      "solution": [
+        "A",
+        "határozat,",
+        "amelyet",
+        "a",
+        "hivatal",
+        "kiküldött,",
+        "még",
+        "nem",
+        "jogerős."
+      ],
+      "english": "The ruling that the office sent out is not yet final.",
       "teaches": [
-        "agentless-constructions"
+        "official-register"
       ]
     },
     {
       "id": "c1-08-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Formulate a concluding thought on fair administration.",
-          "answer": "A közigazgatás valódi hivatása a polgárok pártatlan és átlátható szolgálata, amelyben a protekciónak és a magánérdeknek helye nincs."
+          "prompt": "Write one formal sentence combining 'tudjuk, hogy...' with a relative clause using 'amelyet' and an indefinite verb.",
+          "answer": "Tudjuk, hogy a határozat, amelyet a hivatal tegnap kiküldött, pontos hivatkozást tartalmaz."
         }
       ],
       "teaches": [
-        "c1-passive-avoidance-vocab"
+        "definite-indefinite-complex"
+      ]
+    },
+    {
+      "id": "c1-08-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Write one official request using 'szíveskedjék' and 'jogalap hiányában' or 'hivatkozással'.",
+          "answer": "Az ügyszámra hivatkozással szíveskedjék tisztázni, hogy miért merült fel jogalap hiányában történő elutasítás."
+        }
+      ],
+      "teaches": [
+        "official-register"
       ]
     }
   ]

@@ -6,11 +6,11 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "introduce",
-      "question": "Why do we grant the opponent a point before refuting it?",
+      "question": "Which phrase grants the opponent's point for a moment before refuting it?",
       "options": [
-        "Admitting part of the point makes the later refutation more credible.",
-        "We want to reconcile both sides completely and without conditions.",
-        "The opponent's starting point is a proven law that nobody can refute."
+        "legyen bár így",
+        "épp ellenkezőleg",
+        "visszájára fordul"
       ],
       "correct": 0,
       "teaches": [
@@ -22,15 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "_____ is tetszetős az elmélet, a gyakorlatban teljesen megbukott.",
-      "hint": "However much",
-      "english": "However much the theory is appealing, in practice it completely failed.",
+      "sentence": "_____ is tetszetős az elmélet, a mindennapi gyakorlatban nem működik.",
+      "hint": "however much, no matter how",
+      "answer": "Bármennyire",
+      "english": "However appealing the theory is, it does not work in everyday practice.",
       "teaches": [
         "concessive-indefinites"
-      ],
-      "answers": [
-        "Bármennyire",
-        "Akármennyire"
       ]
     },
     {
@@ -41,19 +38,23 @@
       "pairs": [
         [
           "bármennyire is",
-          "no matter how much"
+          "however much, no matter how"
         ],
         [
           "legyen bár így",
-          "be that as it may"
+          "even if that were so"
         ],
         [
           "tetszetős",
-          "specious / superficially appealing"
+          "appealing, plausible-sounding"
         ],
         [
-          "cáfolat",
-          "rebuttal"
+          "visszautasít",
+          "to reject, to rebuff"
+        ],
+        [
+          "gyakorlati csőd",
+          "practical failure"
         ]
       ],
       "teaches": [
@@ -63,14 +64,14 @@
     {
       "id": "c1-04-01-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "_____ bár így a dolog, a felelősséget senki sem kerülheti el.",
-      "hint": "lenni, subjunctive 3sg",
-      "answer": "Legyen",
-      "english": "Be that as it may, nobody can avoid the responsibility.",
+      "sentence": "A terv papíron szép volt, ám a végrehajtás során teljes _____ lett belőle.",
+      "hint": "practical failure, two words",
+      "answer": "gyakorlati csőd",
+      "english": "The plan looked good on paper, yet during implementation it turned into a complete practical failure.",
       "teaches": [
-        "rhetorical-argument"
+        "c1-polemics-refutation-vocab"
       ]
     },
     {
@@ -79,66 +80,80 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Bármennyire",
-        "is",
-        "hangosak",
+        "Legyen",
+        "bár",
+        "így,",
         "a",
-        "kritikusok,",
-        "a",
-        "tények",
-        "mást",
-        "mutatnak."
+        "bizottság",
+        "mégsem",
+        "hagyhatja",
+        "jóvá."
       ],
       "solution": [
-        "Bármennyire",
-        "is",
-        "hangosak",
+        "Legyen",
+        "bár",
+        "így,",
         "a",
-        "kritikusok,",
-        "a",
-        "tények",
-        "mást",
-        "mutatnak."
+        "bizottság",
+        "mégsem",
+        "hagyhatja",
+        "jóvá."
       ],
-      "english": "No matter how loud the critics are, the facts show something else.",
+      "english": "Even if that were so, the committee still cannot approve it.",
       "teaches": [
-        "concessive-indefinites"
+        "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-04-01-dialogue-6",
+      "id": "c1-04-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Bármennyire is tetszetős az érvelés, a tanács tisztelettel visszautasítja a javaslatot.",
+      "options": [
+        "Because the argument sounds convincing, the council passed it unanimously.",
+        "However appealing the argument sounds, the council respectfully rejects the proposal.",
+        "After revising the wording, the council invited a second public proposal."
+      ],
+      "correct": 1,
+      "teaches": [
+        "rhetorical-argument"
+      ]
+    },
+    {
+      "id": "c1-04-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Vitapartner",
-          "text": "De el kell ismernie, hogy a javaslatunk rendkívül népszerű!"
+          "speaker": "Vitázó",
+          "text": "De hiszen elismerted, hogy a javaslat első része jól hangzik!"
         },
         {
-          "speaker": "Felszólaló",
-          "text": "_____, a megvalósítása nagy kockázatokkal jár."
+          "speaker": "Képviselő",
+          "text": "_____, attól még a második fele komoly kockázatot hordoz."
         }
       ],
       "options": [
-        "Bármennyire is népszerű",
-        "Amennyiben népszerű",
-        "Mivel nagyon népszerű"
+        "Túláltalánosítás",
+        "Mindebből következően",
+        "Legyen bár így"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-04-01-production-7",
+      "id": "c1-04-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a tactical concession sentence using 'Bármennyire is... mégis...'.",
-          "answer": "Bármennyire is meggyőzőnek látszik az érvelés, a bizonyítékok mégis cáfolják."
+          "prompt": "Write one formal counter-argument starting with 'Bármennyire is' and pivoting to rejection.",
+          "answer": "Bármennyire is tetszetős a terv, a hiányzó adatok miatt visszautasítjuk."
         }
       ],
       "teaches": [
@@ -146,15 +161,15 @@
       ]
     },
     {
-      "id": "c1-04-01-check-8",
+      "id": "c1-04-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which sentence grants a point and then refutes it?",
+      "question": "Which sentence shows the cleanest grant-and-refute sequence?",
       "options": [
-        "Bármennyire is magabiztos az állítás, a történelem tanúsága szerint téves.",
-        "Bár az érvelésben sok a jó elem, a részleteken még dolgozni kell.",
-        "Az ellenfél álláspontja elfogadható, így nincs mit vitatni."
+        "Bármennyire is ígéretes az ötlet, gyakorlati csődöt okozna a bevezetése.",
+        "Bármennyire is jó, ezért hibátlan és rögtön elfogadjuk.",
+        "Legyen bár így tehát a többség egyetért a végleges szöveggel."
       ],
       "correct": 0,
       "teaches": [

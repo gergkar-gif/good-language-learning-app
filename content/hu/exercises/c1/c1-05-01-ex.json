@@ -4,33 +4,36 @@
     {
       "id": "c1-05-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az 'ugyebár' ebben a mondatban: 'A miniszter úr, ugyebár, tévedhetetlen.'?",
+      "question": "Which sentence uses a conversational particle to sound innocently curious while teasing the listener?",
       "options": [
-        "A beszélő nem hiszi el, hogy a miniszter tévedhetetlen.",
-        "A beszélő biztosan tudja, hogy a miniszter tévedhetetlen.",
-        "A beszélő nem tudja, hogy a miniszter tévedhetetlen-e."
+        "Netalán megint elfelejtetted elküldeni a táblázatot?",
+        "Rendszeresen elfelejted elküldeni a heti táblázatot.",
+        "Valószínűleg elfelejtetted elküldeni a táblázatot."
       ],
       "correct": 0,
       "teaches": [
-        "c1-irony-understatement-vocab"
-      ]
+        "discourse-particles"
+      ],
+      "distractor_skills": {
+        "2": "epistemic-hedging"
+      }
     },
     {
       "id": "c1-05-01-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A hivatalnokok, _____ mindent a legnagyobb rendben találtak a vizsgálat során.",
-      "hint": "mind you",
-      "english": "The bureaucrats, mind you, found everything in the greatest order during the audit.",
+      "sentence": "Ne csodálkozz a hideg teán, _____ két órája az asztalon hagytad.",
+      "hint": "particle: after all",
+      "english": "Do not be surprised at the cold tea; after all, you left it on the table two hours ago.",
       "teaches": [
         "discourse-particles"
       ],
       "answers": [
-        "ugyebár",
-        "ugye"
+        "elvégre",
+        "hiszen"
       ]
     },
     {
@@ -40,20 +43,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "ugyebár",
-          "mind you / is it not so?"
-        ],
-        [
-          "elvégre",
-          "after all"
-        ],
-        [
           "netalán",
-          "perchance"
+          "perhaps, perchance (often ironic)"
         ],
         [
-          "kétértelműség",
-          "double entendre"
+          "élcelődés",
+          "banter, playful teasing"
+        ],
+        [
+          "szurkálódás",
+          "snide jab, gentle ribbing"
+        ],
+        [
+          "szarkazmus",
+          "sarcasm, biting irony"
+        ],
+        [
+          "epés",
+          "tart, cutting, sharp-tongued"
         ]
       ],
       "teaches": [
@@ -63,17 +70,17 @@
     {
       "id": "c1-05-01-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "_____ azt akarja mondani, hogy a döntésről senki sem tudott?",
-      "hint": "perhaps, by any chance",
-      "english": "Perchance you want to say that no one knew about the decision?",
+      "sentence": "A baráti _____ ártalmatlan marad, amíg senki nem fordul át bántó gúnyba.",
+      "hint": "playful teasing, banter",
+      "english": "Friendly banter stays harmless as long as no one turns it into hurtful mockery.",
       "teaches": [
-        "discourse-particles"
+        "c1-irony-understatement-vocab"
       ],
       "answers": [
-        "Netalán",
-        "Netán"
+        "élcelődés",
+        "szurkálódás"
       ]
     },
     {
@@ -82,83 +89,111 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Elvégre",
-        "a",
-        "tévedhetetlenség",
-        "a",
-        "hatalom",
-        "legfőbb",
-        "kiváltsága."
+        "Netalán",
+        "azt",
+        "várod,",
+        "hogy",
+        "egyedül",
+        "írjam",
+        "meg",
+        "az",
+        "egész",
+        "beszámolót?"
       ],
       "solution": [
-        "Elvégre",
-        "a",
-        "tévedhetetlenség",
-        "a",
-        "hatalom",
-        "legfőbb",
-        "kiváltsága."
+        "Netalán",
+        "azt",
+        "várod,",
+        "hogy",
+        "egyedül",
+        "írjam",
+        "meg",
+        "az",
+        "egész",
+        "beszámolót?"
       ],
-      "english": "After all, infallibility is the chief privilege of power.",
+      "english": "Do you perchance expect me to write the whole report alone?",
       "teaches": [
-        "discourse-particles"
+        "rhetorical-questions"
       ]
     },
     {
-      "id": "c1-05-01-dialogue-6",
+      "id": "c1-05-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Elvégre ki ne szeretne péntek este fél hétkor még egy hosszú értekezleten ülni?",
+      "options": [
+        "After all, who would not love sitting in another long meeting at six-thirty on Friday?",
+        "Everyone asked to reschedule the Friday evening meeting until early Monday morning.",
+        "The Friday meeting was cancelled because only two colleagues stayed past six o'clock."
+      ],
+      "correct": 0,
+      "teaches": [
+        "rhetorical-questions"
+      ]
+    },
+    {
+      "id": "c1-05-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Főnök",
-          "text": "Remélem, mindenki elégedett a túlórák elszámolásával?"
+          "speaker": "Péter",
+          "text": "Nem is tudtam, hogy ennyire szigorú lesz a vizsga."
         },
         {
-          "speaker": "Alkalmazott",
-          "text": "Persze, nagyon elégedett vagyok, _____ ingyen dolgozni a legszebb dolog."
+          "speaker": "Dóra",
+          "text": "_____ három hónapja fent van a honlapon a teljes követelménylista."
         }
       ],
       "options": [
-        "elvégre",
-        "ezért",
-        "ellenben"
+        "Netalán",
+        "Elvégre",
+        "Aligha"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "discourse-particles"
-      ]
+      ],
+      "distractor_skills": {
+        "2": "epistemic-hedging"
+      }
     },
     {
-      "id": "c1-05-01-production-7",
+      "id": "c1-05-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write an ironic comment using 'ugyebár' to mock an obvious failure of an office.",
-          "answer": "A jelentés, ugyebár, mindenben rendben van, csak éppen a valósághoz nincs köze."
+          "prompt": "Write one dry rhetorical question beginning with 'Netalán...' to tease a colleague who arrived late again.",
+          "answer": "Netalán ma is éppen a meeting előtt állt meg a villamos?"
         }
       ],
       "teaches": [
-        "discourse-particles"
+        "rhetorical-questions"
       ]
     },
     {
-      "id": "c1-05-01-check-8",
+      "id": "c1-05-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat hordoz egyértelmű ironikus altextust?",
+      "question": "Which reply expresses dry, shrugged acceptance with a subtle ironic edge?",
       "options": [
-        "A szakértők, ugyebár, mindig mindent jobban tudnak nálunk.",
-        "A bizottság megnézte az új tervet, és elfogadta.",
-        "A mostani eredmények ugyanolyanok, mint a korábbiak."
+        "Hamarosan áttekintem a csatolt dokumentumokat.",
+        "Mindenképpen elmegyek, nagyon várom az estét.",
+        "Éppenséggel elmehetünk, ha nincs jobb ötleted."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "discourse-particles"
-      ]
+      ],
+      "distractor_skills": {
+        "0": "epistemic-hedging"
+      }
     }
   ]
 }

@@ -4,17 +4,17 @@
     {
       "id": "c1-08-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Melyik fordulattal kerüli el a hivatali nyelv a cselekvő megnevezését?",
+      "question": "Which sentence replaces the stiff impersonal formula *A kérelem benyújtásra került* with clear active Hungarian?",
       "options": [
-        "A '-ásra/-ésre került' fordulattal.",
-        "A 'volna' szóval és a feltételes móddal.",
-        "Csak jövő idejű mondatokkal."
+        "A kérelem benyújtásban részesült.",
+        "A kérelmet benyújtották.",
+        "A kérelem benyújtást nyert."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-passive-avoidance-vocab"
+        "agentless-constructions"
       ]
     },
     {
@@ -22,10 +22,10 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A jelentés a vizsgálat után elfogadásra _____.",
-      "hint": "get to, past 3sg",
-      "answer": "került",
-      "english": "Following thorough analysis the investigative report was accepted.",
+      "sentence": "Az új rendelet a jövő hónap elején kihirdetésre _____.",
+      "hint": "verb in official passive, 3sg present",
+      "answer": "kerül",
+      "english": "The new decree is promulgated at the start of next month.",
       "teaches": [
         "agentless-constructions"
       ]
@@ -38,19 +38,23 @@
       "pairs": [
         [
           "megállapításra került",
-          "was established"
-        ],
-        [
-          "elutasításban részesül",
-          "is rejected"
+          "it was established, it was determined"
         ],
         [
           "kihirdetésre kerül",
-          "is promulgated"
+          "is promulgated, is announced officially"
         ],
         [
-          "intézkedés",
-          "measure / action"
+          "elutasításban részesül",
+          "is rejected (official phrasing)"
+        ],
+        [
+          "támogatásban részesül",
+          "receives support or funding"
+        ],
+        [
+          "benyújtásra került",
+          "was submitted (official phrasing)"
         ]
       ],
       "teaches": [
@@ -60,14 +64,14 @@
     {
       "id": "c1-08-01-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "A benyújtott pályázat formai hiba miatt azonnali elutasításban _____.",
-      "hint": "received / részesül, past 3sg",
-      "answer": "részesült",
-      "english": "The submitted tender received immediate rejection due to a formal error.",
+      "sentence": "A közösségi projekt az önkormányzat döntése értelmében _____ részesül.",
+      "hint": "támogatás + -ban/-ben",
+      "answer": "támogatásban",
+      "english": "Under the municipality's decision, the community project receives support.",
       "teaches": [
-        "agentless-constructions"
+        "c1-passive-avoidance-vocab"
       ]
     },
     {
@@ -77,44 +81,66 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "jegyzőkönyv",
-        "hitelesítés",
-        "után",
-        "irattározásra",
-        "került."
+        "vizsgálat",
+        "során",
+        "megállapításra",
+        "került,",
+        "hogy",
+        "hiányzik",
+        "két",
+        "aláírás."
       ],
       "solution": [
         "A",
-        "jegyzőkönyv",
-        "hitelesítés",
-        "után",
-        "irattározásra",
-        "került."
+        "vizsgálat",
+        "során",
+        "megállapításra",
+        "került,",
+        "hogy",
+        "hiányzik",
+        "két",
+        "aláírás."
       ],
-      "english": "Following authentication the minutes were archived.",
+      "english": "During the review it was established that two signatures are missing.",
       "teaches": [
         "agentless-constructions"
       ]
     },
     {
-      "id": "c1-08-01-dialogue-6",
+      "id": "c1-08-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A hiányosan kitöltött pályázat sajnos elutasításban részesült a bizottság ülésén.",
+      "options": [
+        "The incomplete application received extra time after the committee's morning session.",
+        "Committee members asked every applicant to attend a brief interview on Friday.",
+        "The incompletely filled-out application was unfortunately rejected at the committee meeting."
+      ],
+      "correct": 2,
+      "teaches": [
+        "agentless-constructions"
+      ]
+    },
+    {
+      "id": "c1-08-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Ügyfél",
-          "text": "Megvan már a döntés a fellebbezésemről?"
+          "speaker": "Vezető",
+          "text": "Megkaptuk már a választ a minisztériumi pályázatunkra?"
         },
         {
-          "speaker": "Hivatalnok",
-          "text": "Igen, a határozat ma kihirdetésre _____."
+          "speaker": "Munkatárs",
+          "text": "Igen, a mai levél szerint a projektünk _____ részesült."
         }
       ],
       "options": [
-        "került",
-        "jutott",
-        "állt"
+        "támogatásban",
+        "támogatásra",
+        "támogatásról"
       ],
       "correct": 0,
       "teaches": [
@@ -122,32 +148,32 @@
       ]
     },
     {
-      "id": "c1-08-01-production-7",
+      "id": "c1-08-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Transform the active sentence 'A bizottság elutasította a kérelmet' into official periphrastic style.",
-          "answer": "A kérelem a bizottság részéről elutasításra került."
+          "prompt": "Rewrite 'A beadvány határidőben benyújtásra került, és végül elutasításban részesült.' in clear active Hungarian.",
+          "answer": "A beadványt határidőben benyújtották, de végül elutasították."
         }
       ],
       "teaches": [
-        "agentless-constructions"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-08-01-check-8",
+      "id": "c1-08-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat nem nevezi meg, ki tette közzé az eredményt?",
+      "question": "Which case ending pairs correctly with *részesül* in official phrases?",
       "options": [
-        "Az eredmény a hivatalos értesítőben közzétételre került.",
-        "A hatóság közzétette az eredményt a hivatalos értesítőben.",
-        "A hivatal vezetője közzétette az eredményt az értesítőben."
+        "elutasításra részesül",
+        "elutasításban részesül",
+        "elutasítással részesül"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "agentless-constructions"
       ]

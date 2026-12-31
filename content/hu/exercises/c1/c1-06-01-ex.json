@@ -4,17 +4,17 @@
     {
       "id": "c1-06-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit fejez ki a 'vízválasztó' metafora a történeti érvelésben?",
+      "question": "Which metaphorical expression describes a change that brings both benefits and serious risks?",
       "options": [
-        "Egy döntő korszakhatárt, nagy fordulatot.",
-        "Egy kis vitát, amely könnyen megoldódik.",
-        "Egy intézmény új rendjét és vezetőit."
+        "sziklaszilárd sarokkő",
+        "kétélű fegyver",
+        "kettős mérce"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-metaphor-idiom-vocab"
+        "metaphor"
       ]
     },
     {
@@ -22,14 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A mesterséges intelligencia fejlődése _____ fegyver: egyszerre hatalmas lehetőség és kockázat.",
-      "hint": "double-edged",
-      "english": "The development of artificial intelligence is a double-edged sword: both an immense opportunity and a risk.",
+      "sentence": "A bizalom a sikeres csapatmunka _____, nélküle hamar szétesik az együttműködés.",
+      "hint": "sarokkő with 3sg possessive -e",
+      "answer": "sarokköve",
+      "english": "Trust is the cornerstone of successful teamwork; without it, cooperation soon falls apart.",
       "teaches": [
         "metaphor"
-      ],
-      "answers": [
-        "kétélű"
       ]
     },
     {
@@ -47,12 +45,16 @@
           "cornerstone"
         ],
         [
-          "vízválasztó",
-          "watershed moment"
+          "sziklaszilárd",
+          "rock-solid"
         ],
         [
-          "zsákutca",
-          "dead end"
+          "töréspont",
+          "breaking point, fault line"
+        ],
+        [
+          "kettős mérce",
+          "double standard"
         ]
       ],
       "teaches": [
@@ -62,14 +64,14 @@
     {
       "id": "c1-06-01-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "A megállapodás létrejötte történelmi _____ jelent a két ország kapcsolatában.",
-      "hint": "milestone, object of the verb",
-      "answer": "mérföldkövet",
-      "english": "The realization of the agreement marks a historic milestone in relations between the two countries.",
+      "sentence": "Sokan nehezményezik, hogy a szabályoknál kettős _____ alkalmaz a vezetőség.",
+      "hint": "mérce in accusative",
+      "answer": "mércét",
+      "english": "Many resent that management applies a double standard to the rules.",
       "teaches": [
-        "how-the-accusative-t-works"
+        "c1-metaphor-idiom-vocab"
       ]
     },
     {
@@ -79,50 +81,66 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "tárgyalások",
-        "egy",
-        "veszélyes",
-        "zsákutcába",
-        "jutottak",
+        "gyors",
+        "terjeszkedés",
+        "sokszor",
+        "kétélű",
+        "fegyver",
         "a",
-        "nézeteltérések",
-        "miatt."
+        "kisebb",
+        "cégeknek."
       ],
       "solution": [
         "A",
-        "tárgyalások",
-        "egy",
-        "veszélyes",
-        "zsákutcába",
-        "jutottak",
+        "gyors",
+        "terjeszkedés",
+        "sokszor",
+        "kétélű",
+        "fegyver",
         "a",
-        "nézeteltérések",
-        "miatt."
+        "kisebb",
+        "cégeknek."
       ],
-      "english": "The negotiations reached a dangerous dead end due to disagreements.",
+      "english": "Rapid expansion is often a double-edged sword for smaller companies.",
       "teaches": [
         "metaphor"
       ]
     },
     {
-      "id": "c1-06-01-dialogue-6",
+      "id": "c1-06-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Ez a döntés igazi vízválasztó lesz, mert a régi út már régóta zsákutcának bizonyult.",
+      "options": [
+        "The decision delays every reform until the old route becomes profitable again.",
+        "Committee members disagreed sharply about the timetable of the new road project.",
+        "This decision will be a real watershed, because the old path long proved a dead end."
+      ],
+      "correct": 2,
+      "teaches": [
+        "metaphor"
+      ]
+    },
+    {
+      "id": "c1-06-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Elemző",
-          "text": "Hogyan értékeli a választási eredményt?"
+          "speaker": "Márk",
+          "text": "Szerinted megéri teljesen átállni a távmunkára?"
         },
         {
-          "speaker": "Politológus",
-          "text": "Szakmai szempontból ez _____, hiszen ettől a ponttól kezdve nincs visszatérés a korábbi politikai korszakhoz."
+          "speaker": "Réka",
+          "text": "Ez egy _____: több szabadságot ad, de nehezebb tartani a kapcsolatot."
         }
       ],
       "options": [
-        "nagy vízválasztó",
         "kétélű fegyver",
-        "nagy zsákutca"
+        "töréspont",
+        "sziklaszilárd terv"
       ],
       "correct": 0,
       "teaches": [
@@ -130,32 +148,32 @@
       ]
     },
     {
-      "id": "c1-06-01-production-7",
+      "id": "c1-06-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence using 'sarokkő' to describe an intellectual or moral foundation.",
-          "answer": "Az emberi jogok feltétlen tisztelete a modern társadalom legfontosabb sarokköve."
+          "prompt": "Write one sentence using 'kétélű fegyver' or 'vízválasztó' to evaluate a real-world trend.",
+          "answer": "A közösségi média kétélű fegyver: összeköti az embereket, de könnyen elmélyíti a félreértéseket."
         }
       ],
       "teaches": [
-        "c1-metaphor-idiom-vocab"
+        "metaphor"
       ]
     },
     {
-      "id": "c1-06-01-check-8",
+      "id": "c1-06-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat szerint fontos alapja a demokráciának a jogállamiság?",
+      "question": "Which sentence forms the possessive of *sarokkő* accurately?",
       "options": [
-        "A jogállamiság a demokrácia sarokköve.",
-        "A jogállamiság a demokrácia zsákutcája.",
-        "A jogállamiság a demokrácia kétélű fegyvere."
+        "Az átláthatóság a közösség sarokkője.",
+        "Az átláthatóság a közösség sarokköve.",
+        "Az átláthatóság a közösség sarokkövé."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "metaphor"
       ]

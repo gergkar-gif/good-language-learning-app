@@ -60,17 +60,18 @@
 | **U35** (`c1-35`) | `digital-ethics` | **`public-speaking-presentations`** — *Presentations, Speeches & Structured Monologues* | **DONE 2026-12-31** | Drills `essay-oratory-style`, `rhetorical-questions`, `rhetorical-argument`; 26 lemmas; 59 ex (89.5% C1gr, 8 C1 skills, 6 listening); `c1-35-eloadas.json`; frozen. |
 | **U36** (`c1-36`) | `democratic-tradition` | **`own-voice-c1-hu`** — *Synthesis: Your Own Voice in C1 Hungarian* | **DONE 2026-12-31** | Full **22 / 22** C1 grammar skill synthesis; 26 lemmas; 59 ex (89.5% C1gr, 6 listening); `c1-36-sajathang.json`; frozen. |
 
-### 3B. 27 Reframed HU C1 Core Units (`c1-02` DONE in Phase 2 Pilot; 26 Remaining)
+### 3B. 27 Reframed HU C1 Core Units (`c1-02` + Batch 1 `c1-01, 03..08` DONE; 19 Remaining)
 Permanent `id` and `c1-<id>-vocab` retained; trim vocab from ~49 → 25–30 practical lemmas, strip PhD/linguistics metalanguage, add 1 listening item/lesson, and drill C1 grammar skills >= 30%:
 - **DONE (2026-12-24):** `U02 syntactic-compression` (*Concise Formal Writing & Participial Style*, teaches `non-finite-stylistics-c1` @ `c1-02-02-a-gr`, 26 lemmas, 6 listening items, frozen).
-- **Open (26):**
-  - `U01 argument-cohesion` → *Building a Clear Argument & Logical Cohesion* (preserve `rhetorical-argument` @ `c1-01-03-a-gr`, `essay-oratory-style` @ `c1-01-05-a-gr`, + `*egyfelől … másfelől*`, `*nemhogy … de még … is*`, `*mindebből következően*`)
-  - `U03 hedging-evidentials` → *The Press, Sources & Unconfirmed Reports* (preserve `epistemic-hedging` @ `c1-03-02-a-gr`, + `*aligha*`, `*minden bizonnyal*`, `*feltehetőleg*`, `*nem zárható ki, hogy*`)
-  - `U04 polemics-refutation` → *Persuasion, Counter-Arguments & Refutation* (preserve `rhetorical-questions` @ `c1-04-04-a-gr`)
-  - `U05 irony-understatement` → *Irony, Understatement & Everyday Hungarian Wit* (preserve `litotes-understatement` @ `c1-05-02-a-gr`, `satire-parody` @ `c1-05-04-a-gr`)
-  - `U06 metaphor-idiom` → *Everyday Idioms, Proverbs & Figurative Speech* (preserve `metaphor` @ `c1-06-01-a-gr`)
-  - `U07 legal-language` → *Formal Letters, Complaints & Official Appeals* (preserve `felteve-hogy-kiveve-ha` @ `c1-07-03-a-gr`, + `*feltéve, hogy*`, `*kivéve, ha*`)
-  - `U08 passive-avoidance` → *Dealing with Institutions & Public Administration* (preserve `official-register` @ `c1-08-03-a-gr`; **teach `definite-indefinite-complex` @ `c1-08-04-a-gr`**)
+- **DONE (2026-12-31, Batch 1):**
+  - `U01 argument-cohesion` → *Building a Clear Argument & Logical Cohesion* (26 lemmas, 59 ex, 6 listening, `54.4%` C1gr; preserves `rhetorical-argument` @ `c1-01-03-a-gr`, `essay-oratory-style` @ `c1-01-05-a-gr`, `*jóllehet/noha/ámbár/holott*`, `*egyfelől … másfelől*`, `*nemhogy … de még … is*`, `*mindebből következően*`; frozen).
+  - `U03 hedging-evidentials` → *The Press, Sources & Unconfirmed Reports* (26 lemmas, 59 ex, 6 listening, `75.4%` C1gr; preserves `epistemic-hedging` @ `c1-03-02-a-gr`, `*aligha*`, `*minden bizonnyal*`, `*feltehetőleg*`, `*nem zárható ki, hogy*`; frozen).
+  - `U04 polemics-refutation` → *Persuasion, Counter-Arguments & Refutation* (26 lemmas, 59 ex, 6 listening, `78.9%` C1gr; preserves `rhetorical-questions` @ `c1-04-04-a-gr`, `*bárki*`/`*bármilyen*` B2 Unit 4 recap; frozen).
+  - `U05 irony-understatement` → *Irony, Understatement & Everyday Hungarian Wit* (26 lemmas, 59 ex, 6 listening, `73.7%` C1gr; preserves `litotes-understatement` @ `c1-05-02-a-gr`, `satire-parody` @ `c1-05-04-a-gr`; frozen).
+  - `U06 metaphor-idiom` → *Everyday Idioms, Proverbs & Figurative Speech* (26 lemmas, 59 ex, 6 listening, `82.5%` C1gr; preserves `metaphor` @ `c1-06-01-a-gr`; frozen).
+  - `U07 legal-language` → *Formal Letters, Complaints & Official Appeals* (26 lemmas, 59 ex, 6 listening, `59.6%` C1gr; preserves `felteve-hogy-kiveve-ha` @ `c1-07-03-a-gr`, `*feltéve, hogy*`, `*kivéve, ha*`; frozen).
+  - `U08 passive-avoidance` → *Dealing with Institutions & Public Administration* (26 lemmas, 59 ex, 6 listening, `66.7%` C1gr; preserves `official-register` @ `c1-08-03-a-gr`; **teaches `definite-indefinite-complex` @ `c1-08-04-a-gr`**, 19 exercises; frozen).
+- **Open (19):**
   - `U09 bioethics` → *Modern Healthcare, Patient Rights & Bioethics*
   - `U10 contracts-negotiation` → *Agreements, Conditions & Practical Contracts*
   - `U11 human-rights-law` → *Civic Rights, Institutions & Active Citizenship*

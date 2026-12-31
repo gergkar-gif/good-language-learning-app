@@ -4,17 +4,17 @@
     {
       "id": "c1-03-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "What is the purpose of *nem zárható ki, hogy*?",
+      "question": "Which opening leaves room for an unconfirmed scenario without claiming it is certain?",
       "options": [
-        "It allows a possible explanation without treating it as proven.",
-        "It states the writer's strong personal commitment to a theory.",
-        "It shows that the data directly support the starting hypothesis."
+        "Minden kétséget kizáróan",
+        "Nem zárható ki, hogy",
+        "Végérvényesen kiderült, hogy"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-hedging-evidentials-vocab"
+        "epistemic-hedging"
       ]
     },
     {
@@ -22,14 +22,15 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Nem _____ ki, hogy a jövőbeli felfedezések megváltoztatják az álláspontunkat.",
-      "hint": "zár, 'can be'-form",
-      "english": "It cannot be ruled out that future discoveries will change our standpoint.",
+      "sentence": "A szerkesztőség nagy _____ kezeli a névtelen forrásból érkező bejelentést.",
+      "hint": "with reservation, caution",
+      "english": "The editorial team treats the report coming from an anonymous source with great reservation.",
       "teaches": [
         "epistemic-hedging"
       ],
       "answers": [
-        "zárható"
+        "fenntartással",
+        "óvatossággal"
       ]
     },
     {
@@ -40,19 +41,23 @@
       "pairs": [
         [
           "nem zárható ki",
-          "cannot be excluded"
+          "it cannot be ruled out"
+        ],
+        [
+          "jelen állás szerint",
+          "as things currently stand"
         ],
         [
           "fenntartással",
-          "with reservations"
+          "with reservations, sceptically"
         ],
         [
           "mértéktartás",
-          "restraint"
+          "moderation, restraint"
         ],
         [
-          "megkockáztat",
-          "to venture"
+          "túláltalánosítás",
+          "overgeneralisation"
         ]
       ],
       "teaches": [
@@ -62,16 +67,14 @@
     {
       "id": "c1-03-03-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "Az eredményeket csak komoly _____ szabad kezelni.",
-      "hint": "fenntartás, plural, 'with'",
-      "english": "The results must only be treated with serious reservations.",
+      "sentence": "Egyetlen példából általános szabályt levonni veszélyes _____.",
+      "hint": "overgeneralisation",
+      "answer": "túláltalánosítás",
+      "english": "Drawing a general rule from a single example is a dangerous overgeneralisation.",
       "teaches": [
-        "epistemic-hedging"
-      ],
-      "answers": [
-        "fenntartásokkal"
+        "c1-hedging-evidentials-vocab"
       ]
     },
     {
@@ -80,51 +83,65 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Nem",
-        "zárható",
-        "ki,",
-        "hogy",
-        "más",
-        "okok",
-        "is",
-        "szerepet",
-        "játszottak."
+        "Jelen",
+        "állás",
+        "szerint",
+        "még",
+        "további",
+        "vizsgálatokat",
+        "kell",
+        "elvégezni."
       ],
       "solution": [
-        "Nem",
-        "zárható",
-        "ki,",
-        "hogy",
-        "más",
-        "okok",
-        "is",
-        "szerepet",
-        "játszottak."
+        "Jelen",
+        "állás",
+        "szerint",
+        "még",
+        "további",
+        "vizsgálatokat",
+        "kell",
+        "elvégezni."
       ],
-      "english": "It cannot be ruled out that other causes also played a part.",
+      "english": "As things currently stand, further examinations still need to be carried out.",
       "teaches": [
         "epistemic-hedging"
       ]
     },
     {
-      "id": "c1-03-03-dialogue-6",
+      "id": "c1-03-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Nem zárható ki, hogy a tárgyalások eredménye csak őszre válik véglegessé.",
+      "options": [
+        "The talks have already concluded with a binding autumn agreement.",
+        "Observers confirmed that the autumn deadline was cancelled last week.",
+        "It cannot be ruled out that the outcome will be finalised only by autumn."
+      ],
+      "correct": 2,
+      "teaches": [
+        "epistemic-hedging"
+      ]
+    },
+    {
+      "id": "c1-03-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Recenzens",
-          "text": "Teljesen elfogadjuk az elméletet?"
+          "speaker": "Szerkesztő",
+          "text": "Nem túl erős ez a főcím a mostani bizonyítékokhoz képest?"
         },
         {
-          "speaker": "Tudós",
-          "text": "Aligha; csak _____, ha az adatokat is ellenőrzik."
+          "speaker": "Riporter",
+          "text": "Igazad van, több _____ kellene, hogy ne ígérjünk többet a tényeknél."
         }
       ],
       "options": [
-        "azzal a kikötéssel",
-        "habozás nélkül",
-        "kétely nélkül"
+        "mértéktartás",
+        "túláltalánosítás",
+        "bizonyosság"
       ],
       "correct": 0,
       "teaches": [
@@ -132,14 +149,14 @@
       ]
     },
     {
-      "id": "c1-03-03-production-7",
+      "id": "c1-03-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a cautious statement using 'Nem zárható ki, hogy'.",
-          "answer": "Nem zárható ki, hogy a gazdasági mutatók lassabban javulnak, mint gondoltuk."
+          "prompt": "Write a cautious update starting with 'Jelen állás szerint' or 'Nem zárható ki, hogy'.",
+          "answer": "Jelen állás szerint a vizsgálat nem zárult le, ezért nem zárható ki a módosítás."
         }
       ],
       "teaches": [
@@ -147,17 +164,17 @@
       ]
     },
     {
-      "id": "c1-03-03-check-8",
+      "id": "c1-03-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Which habit protects a writer from overgeneralising?",
+      "question": "Which sentence shows disciplined reservation instead of sweeping certainty?",
       "options": [
-        "Moderation, and stating the limits of the method clearly.",
-        "Making categorical statements and final judgements.",
-        "Excluding other possible explanations in advance."
+        "Kétségtelenül sokan hibáztak a teljes év folyamán.",
+        "Úgy tűnik, hogy a mérés még kiegészítésre szorul.",
+        "Ez az egy hír végleg lezárta az egész vitát."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "epistemic-hedging"
       ]

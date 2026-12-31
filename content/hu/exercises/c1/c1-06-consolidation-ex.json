@@ -6,13 +6,13 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Mit fejez ki a 'kétélű fegyver' metafora?",
+      "question": "Which sentence uses a concrete metaphor to warn about hidden downside?",
       "options": [
-        "Olyan eszközt, amely előnyt és kockázatot is hordoz.",
-        "Olyan érvet, amely megdönthetetlen bizonyíték.",
-        "Olyan intézkedést, amely csak rövid távon hasznos."
+        "Az új eszközt csütörtök délután telepítették az irodai gépekre.",
+        "Az új eszköz használatáról a csapat kapott egy rövid útmutatót.",
+        "Az új eszköz kétélű fegyver: időt spórol, de könnyen elvonja a figyelmet."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "metaphor"
       ]
@@ -20,17 +20,17 @@
     {
       "id": "c1-06-consolidation-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik kifejezés jelent erkölcsi szilárdságot?",
+      "question": "Which idiom correctly means 'to tie someone hand and foot with rules'?",
       "options": [
-        "A felelősségtudat és a szilárd erkölcsi tartás.",
-        "A pillanatnyi haszon és a gyors, könnyű alku.",
-        "Az, hogy a véleményem a többséggel együtt változik."
+        "hidat ver",
+        "gúzsba köt",
+        "fátylat borít"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-metaphor-idiom-vocab"
+        "metaphor"
       ]
     },
     {
@@ -40,10 +40,6 @@
       "stage": "recognize",
       "pairs": [
         [
-          "vízválasztó",
-          "watershed moment"
-        ],
-        [
           "sarokkő",
           "cornerstone"
         ],
@@ -52,12 +48,16 @@
           "sense of reality"
         ],
         [
-          "hidat ver",
-          "to build a bridge"
+          "zátonyra fut",
+          "to run aground"
         ],
         [
           "szikár",
-          "austere / lean"
+          "spare, stark"
+        ],
+        [
+          "törékenység",
+          "fragility"
         ]
       ],
       "teaches": [
@@ -67,27 +67,27 @@
     {
       "id": "c1-06-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A tárgyalások eredménye valódi _____ bizonyult a diplomáciai kapcsolatokban.",
-      "hint": "watershed (turning point), dative",
-      "answer": "vízválasztónak",
-      "english": "The result of the negotiations proved to be a genuine watershed in diplomatic relations.",
+      "sentence": "A közös bizalom minden tartós partnerség _____.",
+      "hint": "sarokkő with 3sg possessive -e",
+      "answer": "sarokköve",
+      "english": "Mutual trust is the cornerstone of every lasting partnership.",
       "teaches": [
-        "c1-metaphor-idiom-vocab"
+        "metaphor"
       ]
     },
     {
       "id": "c1-06-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A tudósoknak nem szabad elveszíteniük a józan _____ a kutatás során.",
-      "hint": "sense of reality (their, object)",
-      "answer": "valóságérzéküket",
-      "english": "Scientists must not lose their sober sense of reality during research.",
+      "sentence": "Az első megbeszélés még ígéretesen indult, a második azonban _____ futott.",
+      "hint": "zátony in sublative case",
+      "answer": "zátonyra",
+      "english": "The first meeting started promisingly, yet the second ran aground.",
       "teaches": [
-        "c1-metaphor-idiom-vocab"
+        "metaphor"
       ]
     },
     {
@@ -95,119 +95,139 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A két kultúra közötti párbeszéd tartós _____ vert a népek között.",
-      "hint": "bridge, object of the verb",
+      "sentence": "A két városrész között új kulturális program ver _____.",
+      "hint": "híd in accusative",
       "answer": "hidat",
-      "english": "Dialogue between the two cultures built an enduring bridge between the peoples.",
+      "english": "A new cultural programme builds a bridge between the two districts.",
       "teaches": [
         "metaphor"
       ]
     },
     {
       "id": "c1-06-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "A túl szigorú rendszer végül _____ futott.",
-      "hint": "run aground (ship), direction (onto)",
-      "answer": "zátonyra",
-      "english": "The too strict system eventually ran aground.",
+      "sentence": "Az erkölcsi tartást nem a nagy szavak, hanem a hétköznapi tettek bizonyítják.",
+      "english": "Moral backbone is proven not by big words, but by everyday actions.",
       "teaches": [
-        "metaphor"
+        "essay-oratory-style"
       ]
     },
     {
       "id": "c1-06-consolidation-8",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "context",
-      "sentence": "A szikár stílus minden felesleges szót _____.",
-      "hint": "leave out, past 3sg",
-      "english": "The austere style left out every superfluous word.",
+      "sentence": "A rövid szöveg _____ hűen tükrözi a kor feszültségét.",
+      "hint": "idiomatic adverb: uncannily",
+      "answer": "megszólalásig",
+      "english": "The short text faithfully reflects the tension of the era with uncanny precision.",
       "teaches": [
-        "c1-metaphor-idiom-vocab"
-      ],
-      "answers": [
-        "elhagyott",
-        "kihagyott"
+        "metaphor"
       ]
     },
     {
       "id": "c1-06-consolidation-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "context",
-      "question": "Hogyan kapcsolódik a szikár próza a mély jelentéssűrítéshez?",
+      "question": "Which sentence combines understated praise with crisp *-érzék* vocabulary?",
       "options": [
-        "A díszek elhagyása után a szavak nagyobb súlyt kapnak.",
-        "A rövid szöveget könnyebb megjegyezni, ezért írnak így.",
-        "A rövid próza a szavakat hasonlatokkal váltja fel."
+        "A szerző valóságérzéke szuper és meglepően modern hangvételű.",
+        "A szerző stílusérzékét eddig egyszer sem érte komoly kifogás.",
+        "A szerző minden mondata három hosszú bekezdésből áll."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-metaphor-idiom-vocab"
+        "litotes-understatement"
       ]
     },
     {
       "id": "c1-06-consolidation-10",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "stage": "produce",
-      "tiles": [
-        "A",
-        "tiszta",
-        "erkölcsi",
-        "tartás",
-        "a",
-        "társadalom",
-        "legfőbb",
-        "szellemi",
-        "sarokköve."
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Anna",
+          "text": "Miért nem tudtak végre megegyezni a költségvetésről?"
+        },
+        {
+          "speaker": "Bence",
+          "text": "Mert a részleteken való vita teljesen _____ kötötte mindkét oldalt."
+        }
       ],
-      "solution": [
-        "A",
-        "tiszta",
-        "erkölcsi",
-        "tartás",
-        "a",
-        "társadalom",
-        "legfőbb",
-        "szellemi",
-        "sarokköve."
+      "options": [
+        "gúzsba",
+        "tükörbe",
+        "sarokra"
       ],
-      "english": "Pure moral backbone is the chief intellectual cornerstone of society.",
+      "correct": 0,
       "teaches": [
-        "c1-metaphor-idiom-vocab"
+        "metaphor"
       ]
     },
     {
       "id": "c1-06-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write a sentence using 'kétélű fegyver' and 'felelősségtudat'.",
-          "answer": "A tudományos hatalom kétélű fegyver, amely mélységes felelősségtudatot követel."
-        }
+      "type": "sentence-builder",
+      "category": "grammar",
+      "stage": "produce",
+      "tiles": [
+        "A",
+        "bátorság",
+        "és",
+        "a",
+        "valóságérzék",
+        "együtt",
+        "alkot",
+        "sziklaszilárd",
+        "alapot."
       ],
+      "solution": [
+        "A",
+        "bátorság",
+        "és",
+        "a",
+        "valóságérzék",
+        "együtt",
+        "alkot",
+        "sziklaszilárd",
+        "alapot."
+      ],
+      "english": "Courage and a sense of reality together form a rock-solid foundation.",
       "teaches": [
-        "c1-metaphor-idiom-vocab"
+        "non-finite-stylistics-c1"
       ]
     },
     {
       "id": "c1-06-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Formulate a thought on the power of silence in Pilinszky's spirit.",
-          "answer": "A legnagyobb igazságok előtt a szó elnémul, és a csend válik a tisztaság egyetlen mércéjévé."
+          "prompt": "Write one formal sentence combining a metaphorical noun ('sarokkő' or 'kettős mérce') with a verb idiom ('hidat ver' or 'tükröt tart').",
+          "answer": "A jó művészet tükröt tart a kettős mérce elé, miközben hidat ver a különböző nézőpontok közé."
         }
       ],
       "teaches": [
-        "c1-metaphor-idiom-vocab"
+        "metaphor"
+      ]
+    },
+    {
+      "id": "c1-06-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Write one terse sentence explaining why economy of words ('szűkszavúság') strengthens a closing turn ('csattanó').",
+          "answer": "A fegyelmezett szűkszavúság megtisztítja a mondatot, hogy a csattanó teljes erővel üssön."
+        }
+      ],
+      "teaches": [
+        "essay-oratory-style"
       ]
     }
   ]
