@@ -4,61 +4,69 @@
     {
       "id": "c1-27-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'halálozási arány'?",
+      "question": "Which line sounds like natural, candid C1 speech rather than a stiff essay when checking on a friend?",
       "options": [
-        "Az, hogy a betegek hány százaléka hal meg.",
-        "Az, hogy a betegek hány napot töltenek a kórházban.",
-        "Az, hogy az orvosok hány beteget kezelnek."
+        "Végül is az ember nem gép, ugyebár, ideje kicsit kímélni magadat.",
+        "Következésképpen az ember nem gép, összességében pihenned kellene.",
+        "Szerződésileg az ember nem gép, ellenben érdemes pihenned kicsit."
       ],
       "correct": 0,
       "teaches": [
-        "c1-epidemiology-vocab"
-      ]
+        "spoken-discourse-particles"
+      ],
+      "distractor_skills": {
+        "1": "conclusive-markers",
+        "2": "official-register"
+      }
     },
     {
       "id": "c1-27-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A kézmosás bevezetése után a halálozás _____ csökkent.",
-      "hint": "considerably",
-      "english": "After handwashing was introduced, mortality fell considerably.",
-      "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "számottevően",
-        "drasztikusan",
-        "jelentősen"
-      ]
-    },
-    {
-      "id": "c1-27-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "anyák megmentője",
-          "Semmelweis tiszteletbeli megnevezése"
+          "felépülés",
+          "recovery"
         ],
         [
-          "korszakalkotó áttörés",
-          "történelmi horderejű tudományos felfedezés"
+          "érzelmi támogatás",
+          "emotional support"
         ],
         [
-          "antiseptikus elv",
-          "kórokozók elpusztításának tana"
+          "kiegyensúlyozottság",
+          "emotional balance, steadiness"
         ],
         [
-          "kórbonctani fertőzés",
-          "holttestekből származó fertőző anyag átvitele"
+          "kíméli magát",
+          "to pace oneself, to go easy on oneself"
+        ],
+        [
+          "újratervez",
+          "to replan, to restructure one's approach"
         ]
       ],
       "teaches": [
-        "c1-epidemiology-vocab"
+        "c1-mental-health-lifestyle-vocab"
+      ]
+    },
+    {
+      "id": "c1-27-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "_____, amikor jobban belegondolok, már tavasszal újratervezhettem volna a hetet.",
+      "hint": "actually, spoken reframing particle",
+      "english": "Actually, when I think about it more closely, I could have replanned my week back in spring.",
+      "teaches": [
+        "spoken-discourse-particles"
+      ],
+      "answers": [
+        "Tulajdonképpen",
+        "Igazából",
+        "Valójában"
       ]
     },
     {
@@ -66,14 +74,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A kórházban a lázas betegek száma _____ a felére csökkent.",
-      "hint": "almost",
-      "english": "In the hospital the number of feverish patients fell by almost half.",
+      "sentence": "A felépülés során sokat jelentett, hogy számíthattam a barátaim érzelmi _____.",
+      "hint": "támogatás, -ra/-re sublative",
+      "answer": "támogatására",
+      "english": "During recovery it meant a lot that I could count on my friends' emotional support.",
       "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "csaknem"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -82,74 +88,108 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "halálozás",
+        "Mégiscsak",
+        "fontosabb",
         "a",
-        "kézmosás",
-        "után",
-        "drasztikusan",
-        "csökkent."
+        "tartós",
+        "kiegyensúlyozottság,",
+        "mint",
+        "egy",
+        "gyors",
+        "siker."
       ],
       "solution": [
-        "A",
-        "halálozás",
+        "Mégiscsak",
+        "fontosabb",
         "a",
-        "kézmosás",
-        "után",
-        "drasztikusan",
-        "csökkent."
+        "tartós",
+        "kiegyensúlyozottság,",
+        "mint",
+        "egy",
+        "gyors",
+        "siker."
       ],
-      "english": "After handwashing, mortality fell drastically.",
+      "english": "Still, lasting emotional balance is more important than a quick success.",
       "teaches": [
-        "scalar-adverbs"
+        "spoken-discourse-particles"
       ]
     },
     {
       "id": "c1-27-05-reading-6",
       "type": "multiple-choice",
       "category": "reading",
-      "stage": "context",
-      "question": "Mit rendelt el Semmelweis a bécsi klinikán?",
+      "stage": "reading",
+      "question": "Miért határolódott el Károly a barátaitól a beszélgetés előtt?",
       "options": [
-        "Hogy az orvosok klórmeszes oldattal mossanak kezet.",
-        "Hogy a szülő nők több időt töltsenek a kórházban.",
-        "Hogy a boncolásokat másik épületben tartsák."
+        "Mert egy külföldi kiküldetés miatt hónapokig távol volt Budapestről.",
+        "Mert félt, hogy kiderül, mennyire csökkent a terhelhetősége.",
+        "Mert összeveszett Andrással egy korábbi munkahelyi határidő miatt."
       ],
-      "correct": 0,
+      "correct": 1
+    },
+    {
+      "id": "c1-27-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Mi volt András legfontosabb tapasztalata a saját kiégése után?",
+      "options": [
+        "A csapat akkor is jól működik, ha este hatkor leteszi a telefont.",
+        "A vezetők azonnal elutasítják, ha valaki visszavesz a tempóból.",
+        "A pihenőnapok csökkentése gyorsabb felépüléshez vezet hosszú távon."
+      ],
+      "correct": 0
+    },
+    {
+      "id": "c1-27-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Érthető módon kíméled magad, végül is a felépüléshez idő és nyugalom kell.",
+      "options": [
+        "Oddly enough, you refused to slow down despite wanting faster recovery.",
+        "Understandably, you are pacing yourself; after all, recovery takes time and calm.",
+        "Thankfully, recovery requires only one busy week without extra rest."
+      ],
+      "correct": 1,
       "teaches": [
-        "c1-epidemiology-vocab"
+        "evaluative-stance"
       ]
     },
     {
-      "id": "c1-27-05-production-7",
+      "id": "c1-27-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a change, with a degree adverb (*számottevően*, *drasztikusan*, *csaknem*).",
-          "answer": "A halálozás a kézmosás után számottevően csökkent."
+          "prompt": "Write a warm, natural reply to a recovering friend using one discourse particle ('végül is' or 'ugyebár') and 'kíméli magát' or 'újratervez'.",
+          "answer": "Végül is teljesen érthető, hogy most kíméled magad, és nyugodtan újratervezed a hetedet."
         }
       ],
       "teaches": [
-        "scalar-adverbs"
+        "spoken-discourse-particles"
       ]
     },
     {
-      "id": "c1-27-05-check-8",
+      "id": "c1-27-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja azt, hogy a változás nagy volt?",
+      "question": "Which option shifts a formal written statement smoothly into natural spoken C1 register?",
       "options": [
-        "A halálozás drasztikusan csökkent.",
-        "A halálozás alig csökkent.",
-        "A halálozás részben csökkent."
+        "Ebből következően elengedhetetlen a napi pihenőidő betartása.",
+        "Mindazonáltal célszerű lenne a terhelés mérséklése a jövőben.",
+        "Végül is jobb, ha tényleg tartasz néha egy kis pihenőidőt."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "scalar-adverbs"
-      ]
+        "register-shifting-c1"
+      ],
+      "distractor_skills": {
+        "0": "official-register",
+        "1": "diplomatic-softening"
+      }
     }
   ]
 }

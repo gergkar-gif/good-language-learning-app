@@ -4,32 +4,34 @@
     {
       "id": "c1-32-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az 'utólagos normakontroll'?",
+      "question": "Which sentence maintains consistent formal *Ön* agreement without mixing registers?",
       "options": [
-        "A már hatályos jogszabály alkotmányosságának vizsgálata.",
-        "A törvényjavaslat vizsgálata még a kihirdetés előtt.",
-        "A bírósági ítélet felülvizsgálata egy új perben."
+        "Ön már átnézte a mellékelt tervezetet?",
+        "Ön már átnézted a mellékelt tervezetet?",
+        "Te már átnézte a mellékelt tervezetet?"
       ],
       "correct": 0,
       "teaches": [
-        "c1-fundamental-rights-vocab"
-      ]
+        "register-shifting-c1"
+      ],
+      "distractor_skills": {
+        "1": "definite-past",
+        "2": "formal-address-on"
+      }
     },
     {
       "id": "c1-32-01-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A testület jogbiztonsági _____ megsemmisítette a rendelkezést.",
-      "hint": "ok, reason",
-      "english": "For reasons of legal certainty the body annulled the provision.",
+      "sentence": "Elnézést, ha nem bánja, _____ a végleges szerződésről?",
+      "hint": "tegeződik, 1pl conditional",
+      "answer": "tegeződnénk",
+      "english": "Excuse me, if you don't mind, could we use informal te while discussing the final contract?",
       "teaches": [
-        "evaluative-stance"
-      ],
-      "answers": [
-        "okból"
+        "register-shifting-c1"
       ]
     },
     {
@@ -39,24 +41,32 @@
       "stage": "controlled",
       "pairs": [
         [
-          "előzetes normakontroll",
-          "a jogszabály vizsgálata a kihirdetés előtt"
+          "tegeződik",
+          "to be on informal te terms"
         ],
         [
-          "utólagos normakontroll",
-          "a már hatályos jogszabály vizsgálata"
+          "magázódik",
+          "to be on formal Ön/Maga terms"
         ],
         [
-          "megsemmisítés",
-          "a jogszabály érvénytelenné tétele"
+          "pertut iszik",
+          "to drink to switching to informal te"
         ],
         [
-          "jogbiztonság elve",
-          "az emberek számíthatnak a jog következetességére"
+          "rangidős",
+          "senior (in age or rank)"
+        ],
+        [
+          "megszólítás",
+          "form of address, salutation"
+        ],
+        [
+          "bizalmaskodó",
+          "overly familiar, presumptuous"
         ]
       ],
       "teaches": [
-        "c1-fundamental-rights-vocab"
+        "c1-register-shifting-vocab"
       ]
     },
     {
@@ -64,14 +74,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Alkotmányossági _____ vizsgálták meg a törvényt.",
-      "hint": "szempont, viewpoint",
-      "english": "They examined the law from the constitutional point of view.",
+      "sentence": "Ha gondolja, nyugodtan _____ át a módosított fájlokat délutánig!",
+      "hint": "küld, 3sg formal definite imperative",
+      "answer": "küldje",
+      "english": "If you like, feel free to send over the revised files by the afternoon!",
       "teaches": [
-        "evaluative-stance"
-      ],
-      "answers": [
-        "szempontból"
+        "register-shifting-c1"
       ]
     },
     {
@@ -81,93 +89,105 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "testület",
-        "jogbiztonsági",
-        "okból",
-        "megsemmisítette",
-        "a",
-        "rendelkezést."
+        "rangidős",
+        "kolléga",
+        "javasolta,",
+        "hogy",
+        "ne",
+        "magázódjunk,",
+        "hanem",
+        "tegeződjünk."
       ],
       "solution": [
         "A",
-        "testület",
-        "jogbiztonsági",
-        "okból",
-        "megsemmisítette",
-        "a",
-        "rendelkezést."
+        "rangidős",
+        "kolléga",
+        "javasolta,",
+        "hogy",
+        "ne",
+        "magázódjunk,",
+        "hanem",
+        "tegeződjünk."
       ],
-      "english": "For reasons of legal certainty the body annulled the provision.",
+      "english": "The senior colleague suggested that we not stay formal, but switch to informal te.",
       "teaches": [
-        "evaluative-stance"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-32-01-dialogue-6",
+      "id": "c1-32-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az ügyféllel az első találkozón még magázódunk, mert a korai tegeződés könnyen bizalmaskodónak tűnhet.",
+      "options": [
+        "We switch to informal te right away with clients so the meeting feels less formal.",
+        "We stay on formal terms at the first client meeting, since early te can seem presumptuous.",
+        "We let the client choose the meeting room before deciding on the final contract price."
+      ],
+      "correct": 1,
+      "teaches": [
+        "register-shifting-c1"
+      ]
+    },
+    {
+      "id": "c1-32-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Jogtudós",
-          "text": "Miért semmisítette meg a testület a rendelkezést?"
+          "speaker": "Károly",
+          "text": "Hogyan illik elindítani a tegeződést egy új projektben?"
         },
         {
-          "speaker": "Alkotmánybíró",
-          "text": "Jogbiztonsági _____, mert az emberek nem tudhatták előre, mit várhatnak."
-        },
-        {
-          "speaker": "Jogtudós",
-          "text": "Értem: a jognak kiszámíthatónak kell lennie."
+          "speaker": "Anna",
+          "text": "_____"
         }
       ],
       "options": [
-        "okból",
-        "okra",
-        "oknál"
+        "Meg kell várni, amíg a rangidős fél ajánlja fel, majd akár pertut is ihattok.",
+        "Azonnal tegezni kell a legidősebb vezetőt is, mert úgy gyorsabb a megszólítás.",
+        "Elég a levél végére odatenni a szia megszólítást, és a kérdés el is van intézve."
       ],
       "correct": 0,
       "teaches": [
-        "evaluative-stance"
-      ],
-      "distractor_skills": {
-        "1": "ra-re",
-        "2": "nal-nel"
-      }
+        "register-shifting-c1"
+      ]
     },
     {
-      "id": "c1-32-01-production-7",
+      "id": "c1-32-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence that gives the reason for annulling a rule, with *jogbiztonsági okból*.",
-          "answer": "A testület jogbiztonsági okból megsemmisítette a rendelkezést, mert az emberek nem tudhatták előre, mit várhatnak."
+          "prompt": "Write a polite formal sentence offering to switch from Ön to te as the senior speaker (using 'rangidős' or 'tegeződjünk').",
+          "answer": "Mivel itt én vagyok a rangidős, ha nem bánja, tegeződjünk nyugodtan!"
         }
       ],
       "teaches": [
-        "evaluative-stance"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-32-01-check-8",
+      "id": "c1-32-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'They examined the law from the constitutional point of view'?",
+      "question": "Which sentence shows the most appropriate *megszólítás* and verb form when addressing two new clients formally?",
       "options": [
-        "Alkotmányossági szempontból vizsgálták meg a törvényt.",
-        "Alkotmányossági szempontra vizsgálták meg a törvényt.",
-        "Alkotmányossági szempontnál vizsgálták meg a törvényt."
+        "Tisztelt Ügyfelek, Önök már megkaptátok a mai meghívót?",
+        "Tisztelt Hölgyeim és Uram, Ön már megkapta a mai meghívót?",
+        "Tisztelt Hölgyeim és Uraim, Önök már megkapták a mai meghívót?"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "evaluative-stance"
+        "register-shifting-c1"
       ],
       "distractor_skills": {
-        "1": "ra-re",
-        "2": "nal-nel"
+        "0": "definite-past",
+        "1": "formal-address-on"
       }
     }
   ]

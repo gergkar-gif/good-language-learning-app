@@ -4,17 +4,17 @@
     {
       "id": "c1-25-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mi történik, ha egy rendelet a törvénybe ütközik?",
+      "question": "Which phrase politely brings a drifting group discussion back to the point in a meeting?",
       "options": [
-        "A törvény magasabb rendű, ezért a rendelet érvénytelen lehet.",
-        "A rendelet erősebb a törvénynél, ezért a törvény érvénytelen.",
-        "A két szabály egyenrangú, ezért mindkettő érvényes."
+        "Ne kotyogj bele már, térjünk vissza a lényegre!",
+        "Elnézést, de térjünk vissza az eredeti témára!",
+        "Na ne csapongjunk már, maradjunk az ügyön még!"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-separation-of-powers-vocab"
+        "register-shifting-c1"
       ]
     },
     {
@@ -22,16 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A kormány csak az Alaptörvényből _____ hatáskörben járhat el.",
-      "hint": "levezet, past participle",
-      "english": "The government may act only within a competence derived from the Fundamental Law.",
+      "sentence": "Elég messzire _____, de most már tényleg beszéljünk a költségvetésről.",
+      "hint": "wandered off topic, 1pl past",
+      "answer": "elkanyarodtunk",
+      "english": "We wandered pretty far off topic, so let's really talk about the budget now.",
       "teaches": [
-        "participial-clauses"
-      ],
-      "answers": [
-        "levezetett",
-        "származó",
-        "eredő"
+        "spoken-discourse-particles"
       ]
     },
     {
@@ -41,24 +37,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "normakontroll",
-          "jogszabály alkotmányosságának vizsgálata"
+          "elkanyarodik",
+          "to wander off topic"
         ],
         [
-          "megsemmisítés",
-          "alkotmányellenes norma törlése"
+          "visszakanyarodik",
+          "to circle back"
         ],
         [
-          "jogforrási hierarchia",
-          "jogszabályok kötelező rangsora"
+          "csapong",
+          "to jump between topics"
         ],
         [
-          "alacsonyabb szintű jogszabály",
-          "törvénynek alárendelt norma"
+          "kizökken",
+          "to lose one's train of thought"
+        ],
+        [
+          "belekotyog",
+          "to butt in uninvited"
         ]
       ],
       "teaches": [
-        "c1-separation-of-powers-vocab"
+        "c1-conversation-particles-vocab"
       ]
     },
     {
@@ -66,12 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A törvénynek _____ rendelet nem módosíthatja a törvényt.",
-      "hint": "alárendel, past participle",
-      "answer": "alárendelt",
-      "english": "A decree subordinated to the statute cannot amend the statute.",
+      "sentence": "Ne _____ már bele a mondandómba, mert elveszítem a fonalat!",
+      "hint": "butt in, 2sg imperative, preverb bele follows blank",
+      "answer": "kotyogj",
+      "english": "Stop butting into what I'm saying, because I'll lose the thread!",
       "teaches": [
-        "participial-clauses"
+        "register-shifting-c1"
       ]
     },
     {
@@ -80,87 +80,102 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "törvénnyel",
-        "ütköző",
-        "rendeletet",
+        "Na",
+        "mármost,",
+        "mielőtt",
+        "tovább",
+        "csapongunk,",
+        "kanyarodjunk",
+        "vissza",
         "a",
-        "bíróság",
-        "megsemmisíti."
+        "tervre!"
       ],
       "solution": [
-        "A",
-        "törvénnyel",
-        "ütköző",
-        "rendeletet",
+        "Na",
+        "mármost,",
+        "mielőtt",
+        "tovább",
+        "csapongunk,",
+        "kanyarodjunk",
+        "vissza",
         "a",
-        "bíróság",
-        "megsemmisíti."
+        "tervre!"
       ],
-      "english": "The court annuls a decree that conflicts with the statute.",
+      "english": "Now then, before we jump around any more, let's circle back to the plan!",
       "teaches": [
-        "participial-clauses"
+        "spoken-discourse-particles"
       ]
     },
     {
-      "id": "c1-25-02-dialogue-6",
+      "id": "c1-25-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Bocsánat, egy pillanatra kizökkentem, szóval hol is tartottunk?",
+      "english": "Sorry, I lost my train of thought for a second, so where were we?",
+      "teaches": [
+        "spoken-discourse-particles"
+      ]
+    },
+    {
+      "id": "c1-25-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Kutató",
-          "text": "Alkalmazhatja a hatóság ezt az új utasítást?"
+          "speaker": "András",
+          "text": "Szóval erről jut eszembe a tavalyi kerékpártúra is..."
         },
         {
-          "speaker": "Ügyvéd",
-          "text": "Nem, mert a törvénnyel _____ utasítás érvénytelen."
-        },
-        {
-          "speaker": "Kutató",
-          "text": "Akkor bírósághoz fordulunk."
+          "speaker": "Anna",
+          "text": "_____"
         }
       ],
       "options": [
-        "ütköző",
-        "ütközve",
-        "ütközik"
+        "Várj, most nagyon csapongunk; amúgy inkább maradjunk az esti vonatnál!",
+        "Várj, már rég elindultunk; amúgy inkább menjünk el a bicikliboltba!",
+        "Várj, tényleg kizökkentünk; amúgy inkább váltsunk témát a nyaralásra!"
       ],
       "correct": 0,
       "teaches": [
-        "participial-clauses"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-25-02-production-7",
+      "id": "c1-25-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a decree, using a participle before the noun (*a törvénynek alárendelt*, *a törvénybe ütköző*).",
-          "answer": "A törvénybe ütköző rendelet érvénytelen."
+          "prompt": "Gently admit you drifted off topic (elkanyarodik) and circle back (visszakanyarodik) to Friday's schedule.",
+          "answer": "Egy kicsit elkanyarodtunk, de visszakanyarodva a témára: végül is mikor indulunk pénteken?"
         }
       ],
       "teaches": [
-        "participial-clauses"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-25-02-check-8",
+      "id": "c1-25-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence matches a casual café tone rather than a formal committee meeting?",
       "options": [
-        "A törvénynek alárendelt rendelet nem változtathatja meg a törvényt.",
-        "A törvénynek alárendelve rendelet nem változtathatja meg a törvényt.",
-        "A törvénynek alárendelt rendelet nem változtathatja meg a törvények."
+        "Ne kotyogj közbe, hadd fejezzem be végre a sztorit!",
+        "Kérem, ne szakítsa félbe az előadót a felszólalás során!",
+        "Engedje meg, hogy visszatérjek a napirend második pontjára!"
       ],
       "correct": 0,
       "teaches": [
-        "participial-clauses"
-      ]
+        "register-shifting-c1"
+      ],
+      "distractor_skills": {
+        "1": "official-register",
+        "2": "formal-address-on"
+      }
     }
   ]
 }

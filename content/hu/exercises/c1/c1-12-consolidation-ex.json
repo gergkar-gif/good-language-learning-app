@@ -6,31 +6,35 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik mondat jelenti ezt: 'Whatever threat the regime may use, the citizens stay firm'?",
+      "question": "Which utterance softens a blunt critique while remaining inside formal *Ön* register?",
       "options": [
-        "Bármilyen fenyegetéssel éljen is a hatalom, az állampolgárok szilárdak maradnak.",
-        "Bármilyen fenyegetéssel él a hatalom, az állampolgárok szilárdak voltak.",
-        "Ha fenyegetéssel élne a hatalom, szilárdak maradnának."
+        "Ha megenged egy észrevételt, a becslés kissé optimistának tűnik.",
+        "Nézd, ez a becslés szerintem elég elrugaszkodott lett a valóságtól.",
+        "Készítse el újra ezt a becslést, mert a számok nem stimmelnek!"
       ],
       "correct": 0,
       "teaches": [
-        "concessive-indefinites"
-      ]
+        "register-shifting-c1"
+      ],
+      "distractor_skills": {
+        "1": "twin-words-colloquial",
+        "2": "formal-address-on"
+      }
     },
     {
       "id": "c1-12-consolidation-2",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recognize",
-      "question": "Mi a Radbruch-formula lényege?",
+      "question": "Which phrase introduces a principled refusal based on conscience in formal Hungarian?",
       "options": [
-        "Ha egy törvény nagyon súlyosan igazságtalan, elveszíti jogi érvényét.",
-        "Az írott törvényt a bíróságnak akkor is követnie kell, ha igazságtalan.",
-        "A törvény érvényességéről a parlament többsége dönt egyedül."
+        "Véletlen késésből nem tudom támogatni a jelenlegi határozatot.",
+        "Személyes szeszélyből nem tudom támogatni a jelenlegi határozatot.",
+        "Lelkiismereti okból nem tudom támogatni a jelenlegi határozatot."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "evaluative-stance"
       ]
     },
     {
@@ -40,54 +44,57 @@
       "stage": "recognize",
       "pairs": [
         [
-          "passzív rezisztencia",
-          "passive resistance"
+          "tapintatosság",
+          "tactfulness, diplomacy"
         ],
         [
-          "lelkiismereti ok",
-          "conscientious reason"
+          "aggályos",
+          "questionable, raising concern"
         ],
         [
-          "törvényes jogtalanság",
-          "statutory injustice"
+          "köztes megoldás",
+          "middle-ground solution"
         ],
         [
-          "különvélemény",
-          "dissenting opinion"
+          "alkupozíció",
+          "bargaining position"
         ],
         [
-          "antipolitika",
-          "antipolitics"
+          "higgadtság",
+          "composure"
         ]
       ],
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "c1-negotiation-conflict-vocab"
       ]
     },
     {
       "id": "c1-12-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A bíró ellenvéleményét írásban rögzített _____ fejtette ki a nyilvánosság előtt.",
-      "hint": "dissenting opinion, in it",
-      "answer": "különvéleményben",
-      "english": "The judge expounded his dissent before the public in a written dissenting opinion.",
+      "sentence": "A jelenlegi ütemterv nem _____ ideális, és komoly kockázatot jelent.",
+      "hint": "exactly, adverb in litotes frame nem ... ideális",
+      "english": "The current schedule is not exactly ideal and represents a serious risk.",
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "litotes-understatement"
+      ],
+      "answers": [
+        "éppen",
+        "igazán"
       ]
     },
     {
       "id": "c1-12-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A természetjog szempontjából az olyan törvény, amely elviselhetetlen igazságtalanságot hoz, törvényes _____ minősül.",
-      "hint": "injustice",
-      "answer": "jogtalanságnak",
-      "english": "From the point of view of natural law an intolerably unjust law counts as statutory injustice.",
+      "sentence": "A megállapodás érvényes marad, _____, ha mindkét fél írásban módosítja.",
+      "hint": "unless, exception participle before comma and ha",
+      "answer": "kivéve",
+      "english": "The agreement remains valid unless both parties amend it in writing.",
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -95,115 +102,136 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "Történjék _____, az emberi jogok nem szűnnek meg.",
-      "hint": "whatever",
-      "english": "Happen what may, human rights do not cease to exist.",
-      "teaches": [
-        "concessive-indefinites"
-      ],
-      "answers": [
-        "bármi",
-        "akármi"
-      ]
-    },
-    {
-      "id": "c1-12-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "context",
-      "sentence": "A tisztviselők mélységes morális _____ vezérelve tagadták meg az együttműködést.",
-      "hint": "conviction",
+      "sentence": "A csapat _____ vezérelve jelezte, hogy további vizsgálatra van szükség.",
+      "hint": "conviction, ablative -től",
       "answer": "meggyőződéstől",
-      "english": "Guided by profound moral conviction, the officials refused collaboration.",
+      "english": "Guided by conviction, the team signaled that further examination is needed.",
       "teaches": [
         "evaluative-stance"
       ]
     },
     {
+      "id": "c1-12-consolidation-7",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "context",
+      "sentence": "Jelen állás szerint könnyebb lesz dűlőre jutni, ha pár nap haladékot kérünk.",
+      "english": "As things currently stand, it will be easier to reach terms if we ask for a few days' extension.",
+      "teaches": [
+        "epistemic-hedging"
+      ]
+    },
+    {
       "id": "c1-12-consolidation-8",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "context",
-      "sentence": "A jogszabály legális volt, de a lakosság nem fogadta el: hiányzott belőle a _____.",
-      "hint": "legitimacy",
-      "answer": "legitimitás",
-      "english": "The law was legal, but the population did not accept it: it lacked legitimacy.",
+      "sentence": "A belső szabályokra _____ rögzítésre került a kétlépcsős ellenőrzés.",
+      "hint": "hivatkozik, adverbial participle -va",
+      "answer": "hivatkozva",
+      "english": "Citing internal rules, the two-step verification was placed on record.",
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "official-register"
       ]
     },
     {
       "id": "c1-12-consolidation-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "context",
-      "question": "Mi a legitimitás?",
+      "question": "Which sentence pairs diplomatic acknowledgment with a measured objection?",
       "options": [
-        "Az, hogy az emberek elfogadják a hatalmat és a döntéseit.",
-        "Az, hogy a hatalom betartja a törvényeket és ellenőrzi őket.",
-        "Az, hogy a döntéseket gyorsan és hatékonyan hozzák meg."
+        "Nem értem a javaslatot, ezért most inkább lezárom a tárgyalást.",
+        "Minden feltételt elfogadok előzetes egyeztetés és ellenőrzés nélkül.",
+        "Méltányolom a gyorsaságot, ugyanakkor komoly fenntartásokkal élek."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "rhetorical-argument"
       ]
     },
     {
       "id": "c1-12-consolidation-10",
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Osztályvezető",
+          "text": "Nem túl merev ez a hangnem egy belső megbeszéléshez?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Igazad van, váltsunk közvetlenebb hangra, és beszéljük át nyugodtan.",
+        "Igaza van, ezért mostantól még szigorúbb leveleket fogok küldeni.",
+        "Igazad van, inkább jobb volna, ha most elhalasztanánk a mai ebédet."
+      ],
+      "correct": 0,
+      "teaches": [
+        "register-shifting-c1"
+      ],
+      "distractor_skills": {
+        "1": "formal-address-on"
+      }
+    },
+    {
+      "id": "c1-12-consolidation-11",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "produce",
       "tiles": [
-        "Konrád",
-        "szerint",
-        "a",
-        "szabadság",
-        "a",
-        "polgárok",
-        "mindennapi",
-        "cselekvésének",
-        "eredménye."
+        "Feltéve,",
+        "hogy",
+        "elindul",
+        "az",
+        "egyeztetés,",
+        "jövő",
+        "héten",
+        "aláírhatunk."
       ],
       "solution": [
-        "Konrád",
-        "szerint",
-        "a",
-        "szabadság",
-        "a",
-        "polgárok",
-        "mindennapi",
-        "cselekvésének",
-        "eredménye."
+        "Feltéve,",
+        "hogy",
+        "elindul",
+        "az",
+        "egyeztetés,",
+        "jövő",
+        "héten",
+        "aláírhatunk."
       ],
-      "english": "According to Konrád, freedom is the result of the everyday action of citizens.",
+      "english": "Provided that the consultation starts, we can sign next week.",
       "teaches": [
-        "evidentials"
-      ]
-    },
-    {
-      "id": "c1-12-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Say in one sentence what the text says antipolitics is.",
-          "answer": "A szöveg szerint az antipolitika a civil társadalom saját védelme az államhatalommal szemben."
-        }
-      ],
-      "teaches": [
-        "evidentials"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
       "id": "c1-12-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write one sentence that gives the ground of a refusal. Use *lelkiismereti okból* or *meggyőződésétől vezérelve*.",
-          "answer": "A tisztviselő lelkiismereti okból megtagadta az együttműködést, és vállalta a következményeket."
+          "prompt": "Ask a colleague to clear the air ('tiszta vizet önt a pohárba') and give constructive feedback ('építő jellegű visszajelzés').",
+          "answer": "Öntsünk tiszta vizet a pohárba, és adjunk egymásnak építő jellegű visszajelzést!"
+        }
+      ],
+      "teaches": [
+        "c1-negotiation-conflict-vocab"
+      ]
+    },
+    {
+      "id": "c1-12-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "State a principled workplace disagreement using 'meggyőződéstől vezérelve' or 'lelkiismereti okból' and 'aggályos'.",
+          "answer": "Szakmai meggyőződéstől vezérelve aggályosnak tartom az ellenőrzés nélküli indítást."
         }
       ],
       "teaches": [

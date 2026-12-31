@@ -4,17 +4,17 @@
     {
       "id": "c1-12-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az, hogy valaki 'lelkiismereti okból' tagad meg valamit?",
+      "question": "Which sentence states principled grounds for refusing a sign-off without sounding personal?",
       "options": [
-        "Azért, mert az erkölcsi meggyőződése nem engedi.",
-        "Azért, mert ebből neki anyagi haszna lehet.",
-        "Azért, mert nem ismeri pontosan a szabályokat."
+        "Lelkiismereti okból nem írom alá a hiányos biztonsági jegyzőkönyvet.",
+        "Egyszerűen nem tetszik nekem ez a hiányos biztonsági jegyzőkönyv sem.",
+        "Majd holnapra biztosan kitalálunk valami jobb szöveget a jegyzőkönyvhöz."
       ],
       "correct": 0,
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "evaluative-stance"
       ]
     },
     {
@@ -22,10 +22,10 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A katonai szolgálatot lelkiismereti _____ tagadta meg.",
-      "hint": "reason",
-      "answer": "okból",
-      "english": "He refused military service on grounds of conscience.",
+      "sentence": "Szakmai _____ vezérelve jelezte, hogy a tesztelés nélkül nem indítható el a rendszer.",
+      "hint": "conviction, ablative -től",
+      "answer": "meggyőződéstől",
+      "english": "Guided by professional conviction, she signaled that the system cannot be launched without testing.",
       "teaches": [
         "evaluative-stance"
       ]
@@ -37,24 +37,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "morális imperatívusz",
-          "moral imperative"
+          "lelkiismereti okból",
+          "on grounds of conscience"
         ],
         [
-          "elvvitathatatlan",
-          "indisputable"
+          "meggyőződéstől vezérelve",
+          "guided by conviction"
         ],
         [
-          "méltányosság",
-          "equity, fairness"
+          "aggályos",
+          "questionable, raising concern"
         ],
         [
-          "belső szabadság",
-          "inner freedom"
+          "nehezményez",
+          "to resent, to take exception to"
+        ],
+        [
+          "helyénvaló",
+          "appropriate, warranted"
         ]
       ],
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "c1-negotiation-conflict-vocab"
       ]
     },
     {
@@ -62,10 +66,10 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A tiltakozók az emberi méltóság elvére _____ tagadták meg az aláírást.",
-      "hint": "to cite (adverbial participle)",
+      "sentence": "A belső szabályzatra _____ a jogász aggályosnak minősítette a javasolt kiskaput.",
+      "hint": "hivatkozik, adverbial participle -va",
       "answer": "hivatkozva",
-      "english": "The protesters refused the signature citing the principle of human dignity.",
+      "english": "Citing internal policy, the lawyer deemed the proposed loophole questionable.",
       "teaches": [
         "evaluative-stance"
       ]
@@ -76,69 +80,77 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Az",
-        "emberi",
-        "méltóság",
-        "védelmére",
-        "hivatkozva",
-        "választották",
-        "az",
-        "együttműködés",
-        "megtagadását."
+        "A",
+        "bizalom",
+        "megőrzése",
+        "végett",
+        "helyénvaló",
+        "egyértelműen",
+        "tisztázni",
+        "a",
+        "szabályokat."
       ],
       "solution": [
-        "Az",
-        "emberi",
-        "méltóság",
-        "védelmére",
-        "hivatkozva",
-        "választották",
-        "az",
-        "együttműködés",
-        "megtagadását."
+        "A",
+        "bizalom",
+        "megőrzése",
+        "végett",
+        "helyénvaló",
+        "egyértelműen",
+        "tisztázni",
+        "a",
+        "szabályokat."
       ],
-      "english": "Citing the defense of human dignity they chose the refusal of cooperation.",
+      "english": "For the sake of preserving trust, it is appropriate to clarify the rules clearly.",
       "teaches": [
         "evaluative-stance"
       ]
     },
     {
-      "id": "c1-12-02-dialogue-6",
+      "id": "c1-12-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A vezetőség nehezményezi, hogy a jelentés következtetései aggasztóan hiányosak.",
+      "english": "Management takes exception to the fact that the report's conclusions are alarmingly incomplete.",
+      "teaches": [
+        "evaluative-stance"
+      ]
+    },
+    {
+      "id": "c1-12-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Vizsgáló",
-          "text": "Miért nem hajtja végre az utasítást?"
+          "speaker": "Anna",
+          "text": "Miért nem fogadtad el az ütemterv gyorsítását?"
         },
         {
-          "speaker": "Tisztviselő",
-          "text": "Mert az nyíltan jogsértő, és erkölcsi _____ vezérelve nem segíthetek ebben."
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "meggyőződésemtől",
-        "meggyőződésemből",
-        "meggyőződésemnek"
+        "A múlt heti csúszás miatt inkább elhalasztottam a mai telefonhívást.",
+        "Szakmai meggyőződéstől vezérelve aggályosnak tartom a rövidített próbát.",
+        "A csapattagok már múlt pénteken elküldték az előzetes kérdőíveket."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "evaluative-stance"
-      ],
-      "distractor_skills": {
-        "1": "elative-bol-bel"
-      }
+      ]
     },
     {
-      "id": "c1-12-02-production-7",
+      "id": "c1-12-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence: citizens refuse to cooperate, guided by their conviction.",
-          "answer": "A polgárok meggyőződésüktől vezérelve megtagadták az együttműködést, és vállalták a következményeket."
+          "prompt": "State in one formal sentence that on grounds of conscience ('lelkiismereti okból') you cannot support the rushed amendment.",
+          "answer": "Lelkiismereti okból nem tudom támogatni a hiányosan előkészített módosítást."
         }
       ],
       "teaches": [
@@ -146,17 +158,17 @@
       ]
     },
     {
-      "id": "c1-12-02-check-8",
+      "id": "c1-12-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik kifejezés mondja meg, miért tagad meg valaki valamit?",
+      "question": "Which sentence pairs a formal purpose postposition (*végett*) with an evaluative adverb accurately?",
       "options": [
-        "mélységes lelkiismereti meggyőződéstől vezérelve",
-        "a határidők pontos és szigorú betartása mellett",
-        "a szabályok rutinszerű és gondos betartásával"
+        "A pontosság végett aggasztóan félretettük az eredeti szerződést is.",
+        "Az átláthatóság miatt egyértelmű végett lezártuk a belső vizsgálatot.",
+        "A biztonság megőrzése végett egyértelműen meg kell ismételni a mérést."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "evaluative-stance"
       ]

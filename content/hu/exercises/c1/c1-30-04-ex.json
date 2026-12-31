@@ -4,31 +4,33 @@
     {
       "id": "c1-30-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'kollektív védelem'?",
+      "question": "Which sentence politely warns a relative not to impose their own schedule on the parents?",
       "options": [
-        "Egy szövetség tagjai közösen védik egymást a támadástól.",
-        "Egy állam minden támadás ellen egyedül védekezik.",
-        "Egy ország a szomszédjaitól katonai segítséget vásárol."
+        "Csak nehogy erőltesd rá a saját időbeosztásodat!",
+        "Csak nehogy ráerőltesd a saját időbeosztásodat!",
+        "Hadd ráerőltesd a saját időbeosztásodat!"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-east-west-geopolitics-vocab"
-      ]
+        "optative-subjunctive"
+      ],
+      "distractor_skills": {
+        "0": "preverb-nuance-c1"
+      }
     },
     {
       "id": "c1-30-04-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A szövetség tagjai azzal a céllal vállalnak közös védelmet, _____ egyik tag se maradjon egyedül.",
-      "english": "The members of the alliance undertake common defense with the aim that no member stays alone.",
+      "sentence": "Ne aggodalmaskodj ennyit, hadd _____ le egy kis terhet a válladról!",
+      "hint": "levesz, 1sg indefinite subjunctive, preverb follows verb",
+      "answer": "vegyek",
+      "english": "Don't fret so much, let me lift a little burden off your shoulders!",
       "teaches": [
-        "formal-purpose"
-      ],
-      "answers": [
-        "hogy"
+        "optative-subjunctive"
       ]
     },
     {
@@ -38,24 +40,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "kollektív védelem",
-          "a szövetségesek közös védekezése"
+          "túlfélt",
+          "to be overprotective of"
         ],
         [
-          "elrettentés",
-          "annak elérése, hogy a támadó ne merjen támadni"
+          "aggodalmaskodik",
+          "to fret, to worry excessively"
         ],
         [
-          "szövetségi hűség",
-          "a szövetségi kötelezettségek betartása"
+          "ráerőltet",
+          "to force upon, to impose on"
         ],
         [
-          "biztonsági garancia",
-          "ígéret arra, hogy a szövetséges megvédi az országot"
+          "leterhel",
+          "to overburden, to overload"
+        ],
+        [
+          "elszigetelődik",
+          "to become isolated"
         ]
       ],
       "teaches": [
-        "c1-east-west-geopolitics-vocab"
+        "c1-family-generations-vocab"
       ]
     },
     {
@@ -63,13 +69,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Közösen gyakorolnak, _____ a támadó azt higgye, hogy gyenge a szövetség.",
-      "english": "They train together so that an attacker does not think the alliance is weak.",
+      "sentence": "Kérlek, ne _____ túl a felnőtt gyerekeidet, hagyd őket dönteni!",
+      "hint": "túlfélt, 2sg definite imperative, túl follows verb",
+      "answer": "féltsd",
+      "english": "Please don't overprotect your adult children, let them decide!",
       "teaches": [
-        "formal-purpose"
-      ],
-      "answers": [
-        "nehogy"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -78,105 +83,99 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "szövetség",
-        "tagjai",
-        "azzal",
+        "Csak",
+        "nehogy",
+        "túlságosan",
+        "leterheld",
+        "magad",
         "a",
-        "céllal",
-        "védik",
-        "egymást,",
-        "hogy",
-        "senki",
-        "se",
-        "maradjon",
-        "egyedül."
+        "sok",
+        "ügyintézéssel!"
       ],
       "solution": [
-        "A",
-        "szövetség",
-        "tagjai",
-        "azzal",
+        "Csak",
+        "nehogy",
+        "túlságosan",
+        "leterheld",
+        "magad",
         "a",
-        "céllal",
-        "védik",
-        "egymást,",
-        "hogy",
-        "senki",
-        "se",
-        "maradjon",
-        "egyedül."
+        "sok",
+        "ügyintézéssel!"
       ],
-      "english": "The members of the alliance defend each other with the aim that nobody stays alone.",
+      "english": "Just don't overload yourself too much with all the errands!",
       "teaches": [
-        "formal-purpose"
+        "optative-subjunctive"
       ]
     },
     {
-      "id": "c1-30-04-dialogue-6",
+      "id": "c1-30-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Bárcsak ne aggodalmaskodnál annyit, amikor a szüleid egyedül utaznak!",
+      "english": "If only you wouldn't fret so much when your parents travel alone!",
+      "teaches": [
+        "optative-subjunctive"
+      ]
+    },
+    {
+      "id": "c1-30-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Katonai attasé",
-          "text": "Miért tartja be egy ország a szövetségi kötelezettségeit?"
+          "speaker": "Károly",
+          "text": "Attól tartok, ha nyugdíjba megy, anya lassan elszigetelődik."
         },
         {
-          "speaker": "Biztonsági szakértő",
-          "text": "Azért, hogy a szövetségesek bizalma _____."
-        },
-        {
-          "speaker": "Katonai attasé",
-          "text": "Értem: a bizalom a szövetség alapja."
+          "speaker": "Meg",
+          "text": "_____"
         }
       ],
       "options": [
-        "megmaradjon",
-        "megmarad",
-        "megmaradna"
+        "Bárcsak ne féltsük túl őt, inkább keressünk közös programokat!",
+        "Hadd ne féltsd túl őt, inkább keressünk közös programokat!",
+        "Ne féltsük túl őt, inkább keressünk együtt közös programokat!"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "formal-purpose"
-      ],
-      "distractor_skills": {
-        "1": "present-tense-routine-language",
-        "2": "nek-conditional"
-      }
+        "preverb-nuance-c1"
+      ]
     },
     {
-      "id": "c1-30-04-production-7",
+      "id": "c1-30-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about why allies exercise together, with *azzal a céllal, hogy*.",
-          "answer": "A szövetségesek azzal a céllal gyakorolnak együtt, hogy megbízhatóan működjön a közös védelem."
+          "prompt": "Write a warm warning with 'Csak nehogy' about becoming isolated ('elszigetelődik') or overloading oneself ('leterhel').",
+          "answer": "Csak nehogy leterheld magad a hétvégén, és vigyázzunk, nehogy apa elszigetelődjön!"
         }
       ],
       "teaches": [
-        "formal-purpose"
+        "optative-subjunctive"
       ]
     },
     {
-      "id": "c1-30-04-check-8",
+      "id": "c1-30-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'The allies defend each other so that nobody stays alone'?",
+      "question": "Which sentence correctly expresses hindsight regret about forcing a decision earlier?",
       "options": [
-        "A szövetségesek azzal a céllal védik egymást, hogy senki se maradjon egyedül.",
-        "A szövetségesek azzal a céllal védik egymást, hogy senki se maradni egyedül.",
-        "A szövetségesek azzal a céllal védik egymást, hogy senki se maradt egyedül."
+        "Bárcsak ne erőltetném rá a saját tervemet a családra!",
+        "Bárcsak ne erőltettem volna rá a saját tervemet a családra!",
+        "Bár ráerőltettem a saját tervemet, örülök a döntésnek!"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "formal-purpose"
+        "optative-subjunctive"
       ],
       "distractor_skills": {
-        "1": "building-the-infinitive-the-suffix-ni"
+        "0": "barcsak-wish",
+        "2": "concessive-annak-ellenere"
       }
     }
   ]

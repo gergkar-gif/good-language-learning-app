@@ -4,33 +4,34 @@
     {
       "id": "c1-12-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'passzív rezisztencia'?",
+      "question": "Which sentence maintains a polite, formal *Ön* negotiation register when flagging a rushed conclusion?",
       "options": [
-        "Erőszak nélküli ellenállás: a polgár egyszerűen nem működik együtt.",
-        "Fegyveres harc a kormány ellen az erdőkben és a hegyekben.",
-        "A hatósági döntések azonnali és fenntartás nélküli elfogadása."
+        "Ha megenged egy észrevételt, a következtetés kissé elsietettnek tűnik.",
+        "Nézd, szerintem a következtetésed eléggé elkapkodott lett most.",
+        "Javítsa ki még ma ezt a következtetést, mert ez így elfogadhatatlan!"
       ],
       "correct": 0,
       "teaches": [
-        "c1-civic-resistance-vocab"
-      ]
+        "register-shifting-c1"
+      ],
+      "distractor_skills": {
+        "1": "twin-words-colloquial",
+        "2": "formal-address-on"
+      }
     },
     {
       "id": "c1-12-01-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Történjék _____, az ellenállás erkölcsi kötelesség marad.",
-      "hint": "whatever",
-      "english": "Whatever may happen, conscientious resistance remains a moral imperative.",
+      "sentence": "A megbeszélés elején a vezető váratlanul hidegebb hangnemet _____, és visszatért a magázódáshoz.",
+      "hint": "vált, 3sg past indefinite",
+      "answer": "váltott",
+      "english": "At the start of the meeting the manager unexpectedly shifted to a colder tone and returned to formal address.",
       "teaches": [
-        "concessive-indefinites"
-      ],
-      "answers": [
-        "bármi",
-        "akármi"
+        "register-shifting-c1"
       ]
     },
     {
@@ -40,24 +41,32 @@
       "stage": "controlled",
       "pairs": [
         [
-          "engedetlenség",
-          "non-compliance"
+          "tárgyalási hangnem",
+          "negotiation tone, register"
         ],
         [
-          "önkény",
-          "autocracy, arbitrariness"
+          "hangnemet vált",
+          "to shift tone, to change register"
         ],
         [
-          "szembeszegül",
-          "to defy, resist"
+          "lekezelő",
+          "condescending, patronizing"
         ],
         [
-          "megingathatatlan",
-          "steadfast, unshakeable"
+          "távolságtartó",
+          "distant, aloof"
+        ],
+        [
+          "élét veszi",
+          "to take the edge off"
+        ],
+        [
+          "tapintatosság",
+          "tactfulness, diplomacy"
         ]
       ],
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "c1-negotiation-conflict-vocab"
       ]
     },
     {
@@ -65,15 +74,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Bármilyen büntetéssel _____ is a hatalom, a polgárok nem adják fel elveiket.",
-      "hint": "to threaten (3sg, subjunctive)",
-      "english": "However severely the power may threaten with punishment, citizens do not surrender their principles.",
+      "sentence": "A nyugodt bevezető mondat ügyesen _____ a kritika élét, így senki nem sértődött meg.",
+      "hint": "vesz, 3sg definite past",
+      "answer": "vette",
+      "english": "The calm opening sentence skillfully took the edge off the criticism, so nobody took offense.",
       "teaches": [
-        "concessive-indefinites"
-      ],
-      "answers": [
-        "fenyegessen",
-        "sújtson"
+        "register-shifting-c1"
       ]
     },
     {
@@ -82,93 +88,105 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Bármilyen",
-        "új",
-        "törvényt",
-        "hozzon",
-        "is",
-        "az",
-        "önkény,",
+        "A",
+        "tapintatosság",
+        "jegyében",
+        "inkább",
+        "négyszemközt",
+        "jeleztem",
         "a",
-        "polgárok",
-        "nem",
-        "hátrálnak",
-        "meg."
+        "hibát."
       ],
       "solution": [
-        "Bármilyen",
-        "új",
-        "törvényt",
-        "hozzon",
-        "is",
-        "az",
-        "önkény,",
+        "A",
+        "tapintatosság",
+        "jegyében",
+        "inkább",
+        "négyszemközt",
+        "jeleztem",
         "a",
-        "polgárok",
-        "nem",
-        "hátrálnak",
-        "meg."
+        "hibát."
       ],
-      "english": "Whatever new law despotism may make, the citizens will not back down.",
+      "english": "Out of tact, I flagged the error in private instead.",
       "teaches": [
-        "concessive-indefinites"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-12-01-dialogue-6",
+      "id": "c1-12-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Bár a tárgyalási hangnem eleinte távolságtartó volt, a szünet után mindkét csapat oldottabban egyeztetett.",
+      "options": [
+        "The negotiation tone stayed hostile throughout, so both teams left the room early.",
+        "Although the negotiation tone was distant at first, both teams spoke more openly after the break.",
+        "Although the contract was signed quickly, the legal team asked for a formal apology later."
+      ],
+      "correct": 1,
+      "teaches": [
+        "register-shifting-c1"
+      ]
+    },
+    {
+      "id": "c1-12-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Polgár",
-          "text": "Nem félsz a bírósági eljárástól?"
+          "speaker": "Meg",
+          "text": "Mit gondolsz, miért fagyott le a terem az előző válasz után?"
         },
         {
-          "speaker": "Aktivista",
-          "text": "Bármilyen szankcióval sújtsanak _____, a szolidaritás hálózata nem szűnik meg."
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "is",
-        "sem",
-        "ugyan"
+        "Mert az új vezető megjegyzése elég barátságos volt a kollégák számára.",
+        "Mert az új vezető válasza kissé rövidre sikerült az ebédszünet előtt.",
+        "Mert az új vezető hangsúlya kissé lekezelő volt a projektcsapat felé."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "concessive-indefinites"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-12-01-production-7",
+      "id": "c1-12-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence saying that peaceful protest goes on whatever happens. Start with *Történjék bármi, …*",
-          "answer": "Történjék bármi, a békés tiltakozás nem áll le, bármilyen rendeletet hozzon is a hatalom."
+          "prompt": "Rephrase 'Javítsa ki ezt a táblázatot!' in polite formal Ön register to soften the feedback.",
+          "answer": "Ha megenged egy észrevételt, érdemes lenne még egyszer átnézni ezt a táblázatot."
         }
       ],
       "teaches": [
-        "concessive-indefinites"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-12-01-check-8",
+      "id": "c1-12-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'Whatever pressure the government may exert, judicial independence is beyond question'?",
+      "question": "Which option keeps *Ön* and *te* consistent inside a collegial Hungarian feedback turn?",
       "options": [
-        "Bármilyen nyomást gyakoroljon is a kormányzat, a bírói függetlenség megkérdőjelezhetetlen.",
-        "Bármilyen nyomást gyakorol a kormányzat, a bírói függetlenség megkérdőjeleződik.",
-        "Ha nyomást gyakorolna, a bírói függetlenség elesne."
+        "Nézd, szerintem érdemes még egyszer átfutnod ezt az oldalt holnapig.",
+        "Nézd, szerintem érdemes még egyszer átfutnia ezt az oldalt holnapig.",
+        "Nézze, szerintem érdemes még egyszer átfutnod ezt az oldalt holnapig."
       ],
       "correct": 0,
       "teaches": [
-        "concessive-indefinites"
-      ]
+        "register-shifting-c1"
+      ],
+      "distractor_skills": {
+        "1": "formal-address-on",
+        "2": "formal-address-on"
+      }
     }
   ]
 }

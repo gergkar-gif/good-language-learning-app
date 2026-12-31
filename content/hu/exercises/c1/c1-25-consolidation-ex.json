@@ -4,17 +4,17 @@
     {
       "id": "c1-25-consolidation-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik kifejezés jelöl olyan szabályt, amelytől nem lehet eltérni?",
+      "question": "Which particle fits best to introduce a practical conclusion after weighing options ('After all, it was worth it')?",
       "options": [
-        "kógens norma",
-        "diszpozitív rendelkezés",
-        "alanyi jog"
+        "na mármost",
+        "végül is",
+        "mellesleg"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-separation-of-powers-vocab"
+        "spoken-discourse-particles"
       ]
     },
     {
@@ -22,16 +22,20 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik rendeletet semmisíti meg a bíróság?",
+      "question": "Which sentence pairs a formal concluding marker with natural conversational understatement?",
       "options": [
-        "a törvénybe ütköző rendeletet",
-        "a törvénynek megfelelő rendeletet",
-        "a törvényből levezetett rendeletet"
+        "Összességében ne kotyogj bele, mert kizökkenek a szóból.",
+        "Összességében szedd össze a táskádat, mert jön a vonat.",
+        "Összességében nem volt éppen olcsó, de végül is megérte."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "participial-clauses"
-      ]
+        "conclusive-markers"
+      ],
+      "distractor_skills": {
+        "0": "imperative-indefinite",
+        "1": "imperative-definite"
+      }
     },
     {
       "id": "c1-25-consolidation-3",
@@ -40,54 +44,58 @@
       "stage": "recognize",
       "pairs": [
         [
-          "kógens norma",
-          "kivételt nem tűrő kötelező jogszabály"
+          "elkanyarodik",
+          "to wander off topic"
         ],
         [
-          "normakontroll",
-          "törvények alkotmánybírósági felülvizsgálata"
+          "köntörfalaz",
+          "to beat around the bush"
         ],
         [
-          "hatalommegosztás",
-          "államhatalmi ágak elválasztása és egyensúlya"
+          "leesik a tantusz",
+          "for the penny to drop"
         ],
         [
-          "többségi despotizmus",
-          "a törvényes korlátok nélküli többségi túlhatalom"
+          "rákontráz",
+          "to top someone's remark"
         ],
         [
-          "alanyi jog",
-          "személyt megillető érvényesíthető jogosultság"
+          "dióhéjban",
+          "in a nutshell"
         ]
       ],
       "teaches": [
-        "c1-separation-of-powers-vocab"
+        "c1-conversation-particles-vocab"
       ]
     },
     {
       "id": "c1-25-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A jogszabályok egymás közötti sorrendje a jogszabályi _____.",
-      "hint": "ranking of norms",
-      "answer": "hierarchia",
-      "english": "The order of legal norms among themselves is the hierarchy of legal norms.",
+      "sentence": "_____ nem is a város volt messze, hanem a csatlakozás késett.",
+      "hint": "strictly speaking / actually, clause opener",
+      "english": "Actually, the city wasn't even far — it was the connection that was late.",
       "teaches": [
-        "c1-separation-of-powers-vocab"
+        "spoken-discourse-particles"
+      ],
+      "answers": [
+        "Tulajdonképpen",
+        "Igazából",
+        "Valójában"
       ]
     },
     {
       "id": "c1-25-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Ha a többség hatalma korlátlan, többségi _____ jön létre.",
-      "hint": "despotism",
-      "answer": "despotizmus",
-      "english": "If the majority's power is unlimited, a majority despotism arises.",
+      "sentence": "Az első javaslat után nem _____ rá azonnal, inkább kérdezett még kettőt.",
+      "hint": "snapped back / blurted out, 3sg definite past, preverb rá follows blank",
+      "answer": "vágta",
+      "english": "After the first suggestion he didn't blurt it out right away; he asked two more questions instead.",
       "teaches": [
-        "c1-separation-of-powers-vocab"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -95,29 +103,23 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A rendeletalkotáshoz törvényi _____ kell.",
-      "hint": "authorization",
-      "english": "A statutory authorization is needed for issuing decrees.",
+      "sentence": "Egy kicsit _____, de térjünk vissza a holnapi beosztásra.",
+      "hint": "jumped from topic to topic, 1pl past",
+      "answer": "csapongtunk",
+      "english": "We jumped around a bit, so let's return to tomorrow's schedule.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answer": "felhatalmazás"
+        "register-shifting-c1"
+      ]
     },
     {
       "id": "c1-25-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "A parlament a fékek és ellensúlyok megőrzése _____ alkotott új törvényt.",
-      "hint": "for the purpose of",
-      "english": "Parliament enacted a new statute for the purpose of preserving checks and balances.",
+      "sentence": "Na mármost, végül is ne köntörfalazzunk, mondjuk ki kerek perec.",
+      "english": "Now then, after all, let's not beat around the bush — let's say it point-blank.",
       "teaches": [
-        "formal-purpose"
-      ],
-      "answers": [
-        "céljából",
-        "végett",
-        "érdekében"
+        "spoken-discourse-particles"
       ]
     },
     {
@@ -125,88 +127,117 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "A javaslat az Alaptörvénynek _____ megfelel, ezért elfogadták.",
-      "hint": "fully",
-      "english": "The proposal fully meets the Fundamental Law, so it was adopted.",
+      "sentence": "Nem _____, hogy valójában csak óvatosan puhatolózott a tervről.",
+      "hint": "ruled out, negative epistemic idiom after nem",
+      "answer": "kizárt",
+      "english": "It's not out of the question that she was really just carefully sounding us out about the plan.",
       "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "maradéktalanul",
-        "teljes mértékben",
-        "teljesen"
+        "epistemic-modality"
       ]
     },
     {
       "id": "c1-25-consolidation-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "context",
-      "question": "Mit jelent az, hogy a kormány 'kizárólag törvényi felhatalmazás alapján' alkothat rendeletet?",
+      "question": "Which reply reads the understated complaint 'Nem mondom, hogy olcsó volt' accurately?",
       "options": [
-        "Törvényi felhatalmazás nélkül nem alkothat rendeletet.",
-        "Törvényi felhatalmazás nélkül is alkothat rendeletet.",
-        "Csak az Alkotmánybíróság engedélyével alkothat rendeletet."
+        "He probably thinks the bill was pleasantly affordable.",
+        "He likely thinks the bill was actually quite steep.",
+        "He probably left before reading the final bill."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-separation-of-powers-vocab"
+        "litotes-understatement"
       ]
     },
     {
       "id": "c1-25-consolidation-10",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "stage": "produce",
-      "tiles": [
-        "A",
-        "hatalommegosztás",
-        "a",
-        "szabadság",
-        "védelmét",
-        "szolgálja."
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Károly",
+          "text": "Akkor tényleg szombat reggel találkozunk a kávézóban?"
+        },
+        {
+          "speaker": "Anna",
+          "text": "_____"
+        }
       ],
-      "solution": [
-        "A",
-        "hatalommegosztás",
-        "a",
-        "szabadság",
-        "védelmét",
-        "szolgálja."
+      "options": [
+        "Várj, hadd igazítsam helyre: végül is tízkor lesz jó, hiszen korábban nem nyitnak.",
+        "Várj, hadd zökkenjek ki: végül is tízkor lesz jó, mondjuk már hétkor bezárnak.",
+        "Várj, hadd kotyogjak bele: végül is tízkor lesz jó, amúgy zárva marad a hely."
       ],
-      "english": "The separation of powers serves the protection of freedom.",
+      "correct": 0,
       "teaches": [
-        "c1-separation-of-powers-vocab"
+        "optative-subjunctive"
       ]
     },
     {
       "id": "c1-25-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write one sentence that says what parliament does and what the government does, with *viszont* or *míg … addig*.",
-          "answer": "Míg a parlament törvényt alkot, addig a kormány végrehajtja azt."
-        }
+      "type": "sentence-builder",
+      "category": "grammar",
+      "stage": "produce",
+      "tiles": [
+        "Amúgy",
+        "ha",
+        "már",
+        "szóba",
+        "került,",
+        "egy",
+        "picit",
+        "visszakoztam",
+        "az",
+        "ötlettől."
       ],
+      "solution": [
+        "Amúgy",
+        "ha",
+        "már",
+        "szóba",
+        "került,",
+        "egy",
+        "picit",
+        "visszakoztam",
+        "az",
+        "ötlettől."
+      ],
+      "english": "By the way, now that it came up, I backed off the idea a little.",
       "teaches": [
-        "contrastive-discourse-markers"
+        "spoken-discourse-particles"
       ]
     },
     {
       "id": "c1-25-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write one sentence about how far a decree meets the Fundamental Law, with a degree adverb.",
-          "answer": "A rendelet részben felel meg az Alaptörvénynek."
+          "prompt": "Ask a friend to pause (összeszedi a gondolatait), stop beating around the bush (köntörfalaz), and sum up the story in a nutshell (dióhéjban).",
+          "answer": "Szedd össze a gondolataidat, ne köntörfalazz, és dióhéjban mondd el, mi történt!"
         }
       ],
       "teaches": [
-        "scalar-adverbs"
+        "spoken-discourse-particles"
+      ]
+    },
+    {
+      "id": "c1-25-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Use ugyebár and hiszen in one natural sentence to remind a friend of something you both agreed on earlier.",
+          "answer": "Ugyebár ezt már pénteken eldöntöttük, hiszen akkor még te is rábólintottál."
+        }
+      ],
+      "teaches": [
+        "spoken-discourse-particles"
       ]
     }
   ]

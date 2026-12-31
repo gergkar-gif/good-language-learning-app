@@ -4,59 +4,73 @@
     {
       "id": "c1-36-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a *cselekvő állampolgárság*?",
+      "question": "Which reply shifts naturally from stiff institutional wording into warm, *mesterkéletlen* spoken Hungarian?",
       "options": [
-        "A polgár részt vesz a közügyekben, és védi a közösség jogait.",
-        "A polgár csak adót fizet, a közügyekbe nem szól bele.",
-        "A polgár a döntéseket a kormányra bízza, és nem figyeli őket."
+        "Tájékoztatni kívánom önöket, miszerint öt perc múlva megérkezem.",
+        "Szólok előre, lehet, hogy megcsúszom öt perccel a hídon.",
+        "Alulírott közli, hogy a híd forgalma miatt késedelmet szenved."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-democratic-tradition-vocab"
-      ]
+        "register-shifting-c1"
+      ],
+      "distractor_skills": {
+        "0": "official-register",
+        "2": "official-register"
+      }
     },
     {
       "id": "c1-36-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "Nemcsak a törvényeket kell megalkotni, _____ be is kell tartani őket.",
-      "hint": "nemcsak … (second part)",
-      "english": "Laws must not only be made but also kept.",
-      "teaches": [
-        "nem-csak-hanem"
-      ],
-      "answers": [
-        "hanem"
-      ]
-    },
-    {
-      "id": "c1-36-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "polgári humanizmus",
-          "civic humanism"
+          "nyelvi otthon",
+          "linguistic home"
         ],
         [
-          "cselekvő állampolgárság",
-          "active citizenship"
+          "kettős kötődés",
+          "dual belonging, double tie"
         ],
         [
-          "köztársasági eszme",
-          "republican ideal"
+          "mesterkéletlen",
+          "unaffected, natural, uncontrived"
         ],
         [
-          "szellemi örökség",
-          "intellectual heritage"
+          "ízes",
+          "flavourful, idiomatic, colourful"
+        ],
+        [
+          "ráérez",
+          "to develop a feel for, to catch the sense of"
+        ],
+        [
+          "összeérik",
+          "to come together, to ripen into a whole"
         ]
       ],
       "teaches": [
-        "c1-democratic-tradition-vocab"
+        "c1-own-voice-c1-hu-vocab"
+      ]
+    },
+    {
+      "id": "c1-36-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "A kettős kötődés _____ sokáig fura érzés volt, de aztán összeért bennem.",
+      "hint": "spoken discourse particle: actually / come to think of it",
+      "english": "Dual belonging was actually a strange feeling for a long time, but then it came together inside me.",
+      "teaches": [
+        "spoken-discourse-particles"
+      ],
+      "answers": [
+        "tulajdonképpen",
+        "igazából",
+        "valójában"
       ]
     },
     {
@@ -64,14 +78,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "_____ a törvény védi a polgárokat, másrészt a polgároknak is tenniük kell a közösségért.",
-      "hint": "on the one hand",
-      "english": "On the one hand the law protects the citizens, on the other hand the citizens must also do something for the community.",
+      "sentence": "_____ mondjam ki egyszerűen: itt végre valódi nyelvi otthonra találtam.",
+      "hint": "optative particle meaning let me",
+      "answer": "Hadd",
+      "english": "Let me put it simply: here I have finally found a true linguistic home.",
       "teaches": [
-        "egyreszt-masreszt"
-      ],
-      "answers": [
-        "Egyrészt"
+        "optative-subjunctive"
       ]
     },
     {
@@ -80,93 +92,107 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Nemcsak",
-        "a",
-        "szabadságot",
-        "kell",
-        "kivívni,",
-        "hanem",
-        "meg",
-        "is",
-        "kell",
-        "védeni."
+        "Kérem,",
+        "ne",
+        "haragudjon,",
+        "de",
+        "hadd",
+        "fűzzek",
+        "hozzá",
+        "még",
+        "valamit!"
       ],
       "solution": [
-        "Nemcsak",
-        "a",
-        "szabadságot",
-        "kell",
-        "kivívni,",
-        "hanem",
-        "meg",
-        "is",
-        "kell",
-        "védeni."
+        "Kérem,",
+        "ne",
+        "haragudjon,",
+        "de",
+        "hadd",
+        "fűzzek",
+        "hozzá",
+        "még",
+        "valamit!"
       ],
-      "english": "Freedom must not only be won but also defended.",
+      "english": "Please don't be upset, but let me add one more thing!",
       "teaches": [
-        "nem-csak-hanem"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-36-05-dialogue-6",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Esszéíró",
-          "text": "Mit jelent a közös felelősség?"
-        },
-        {
-          "speaker": "Jogfilozófus",
-          "text": "Egyrészt a törvény védi a polgárokat, _____ a polgároknak is tenniük kell a közösségért."
-        },
-        {
-          "speaker": "Esszéíró",
-          "text": "Ez kétoldalú kötelezettség."
-        }
-      ],
+      "id": "c1-36-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Miért nevetett fel halkan Meg András és Anna szóváltásán?",
       "options": [
-        "másrészt",
-        "hanem",
-        "mert"
+        "Mert évekkel korábban még csak a felét értette volna, most viszont az iróniát is elkapta.",
+        "Mert András véletlenül összekeverte a fröccsöt a meleg teával a pesti kávéház teraszán.",
+        "Mert Anna komolyan jegyzőkönyvet kezdett írni a Lánchíd előtti asztal mellett ülve."
       ],
-      "correct": 0,
+      "correct": 0
+    },
+    {
+      "id": "c1-36-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Hogyan foglalja össze Károly a saját kettős kötődését?",
+      "options": [
+        "Úgy érzi, az angolja miatt végleg eltávolodott a budapesti hétköznapok ritmusától.",
+        "Attól tart, hogy két nyelv között élve egyikben sem találhat igazi társaságra.",
+        "Kezdetben kijózanítónak találta, de ma már inkább hídként tekint rá, ami összeköt."
+      ],
+      "correct": 2
+    },
+    {
+      "id": "c1-36-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az ízes, mesterkéletlen beszédre végül is nem szabályokból, hanem élő beszélgetésekből érez rá az ember.",
+      "options": [
+        "One avoids colourful speech by sticking closely to official memos and written templates.",
+        "After all, one develops a feel for colourful, unaffected speech through live conversation, not rules.",
+        "Rules alone guarantee natural humour as soon as one stops listening to local speakers."
+      ],
+      "correct": 1,
       "teaches": [
-        "egyreszt-masreszt"
+        "spoken-discourse-particles"
       ]
     },
     {
-      "id": "c1-36-05-production-7",
+      "id": "c1-36-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about civic responsibility, with *nemcsak … hanem*.",
-          "answer": "Nemcsak jogaink vannak, hanem kötelességeink is."
+          "prompt": "Write a warm toast or closing remark using 'hadd' or 'csak nehogy' and reflecting on how your voice came together ('összeérik', 'ráérez').",
+          "answer": "Hadd emeljem a poharam arra, hogy itt minden összeért, és végre ráéreztem a saját hangomra!"
         }
       ],
       "teaches": [
-        "nem-csak-hanem"
+        "optative-subjunctive"
       ]
     },
     {
-      "id": "c1-36-05-check-8",
+      "id": "c1-36-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which pair best shows controlled shifting from formal poise to warm everyday speech without losing accuracy?",
       "options": [
-        "Nemcsak a törvényt kell tisztelni, hanem a polgárok jogait is.",
-        "Nemcsak a törvényt kell tisztelni, hanem a polgárok jogait sem.",
-        "Nemcsak a törvényt kell tisztelni, mert a polgárok jogait is."
+        "Engedje meg, hogy pontosítsak. / Hadd szúrjak közbe egy gyors dolgot!",
+        "Engedje meg, hogy pontosítom. / Hadd szúrok közbe egy gyors dolgot!",
+        "Engedje meg, hogy pontosítsak. / Kérem, hogy tűzze jegyzőkönyvbe!"
       ],
       "correct": 0,
       "teaches": [
-        "nem-csak-hanem"
-      ]
+        "register-shifting-c1"
+      ],
+      "distractor_skills": {
+        "2": "official-register"
+      }
     }
   ]
 }

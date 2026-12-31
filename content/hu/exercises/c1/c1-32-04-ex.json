@@ -4,32 +4,33 @@
     {
       "id": "c1-32-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'különvélemény'?",
+      "question": "Which sentence replaces the literary *-ván/-vén* participle with natural spoken Hungarian?",
       "options": [
-        "Egy bíró írásban kifejti, hogy nem ért egyet a döntéssel.",
-        "A testület elnöke egyedül hozza meg a döntést.",
-        "A döntés végrehajtásának új határideje."
+        "Látván a csúszást, rögtön módosítottuk a tervet.",
+        "Amikor láttuk a csúszást, rögtön átírtuk a tervet.",
+        "Hallván a csúszást, módosítás tárgyában léptünk."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-fundamental-rights-vocab"
-      ]
+        "non-finite-stylistics-c1"
+      ],
+      "distractor_skills": {
+        "2": "official-register"
+      }
     },
     {
       "id": "c1-32-04-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A rendelkezés visszaható hatálya _____ semmis.",
-      "english": "The provision is void because of its retroactive effect.",
+      "sentence": "_____ a két fél eltérő véleményét, a vezetőség új egyeztetést hirdetett.",
+      "hint": "hall, formal -ván participle",
+      "answer": "Hallván",
+      "english": "Hearing both parties' differing views, management called a new consultation.",
       "teaches": [
-        "causal-postpositions"
-      ],
-      "answers": [
-        "miatt",
-        "következtében"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -39,24 +40,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "precedens",
-          "korábbi döntés, amelyre a későbbi döntések hivatkoznak"
+          "látván",
+          "seeing that, upon seeing (formal)"
         ],
         [
-          "indokolás",
-          "a döntés okainak leírása"
+          "hallván",
+          "hearing that, upon hearing (formal)"
         ],
         [
-          "rendelkező rész",
-          "a határozat lényege: mit mond ki a testület"
+          "papírízű",
+          "stiff, bureaucratic-sounding"
         ],
         [
-          "különvélemény",
-          "az a bíró véleménye, aki nem ért egyet"
+          "stílusváltás",
+          "register shift, change of style"
+        ],
+        [
+          "szövegkörnyezet",
+          "context, surrounding text"
         ]
       ],
       "teaches": [
-        "c1-fundamental-rights-vocab"
+        "c1-register-shifting-vocab"
       ]
     },
     {
@@ -64,14 +69,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A döntés indokolása nem megfelelő, _____ a bíróság felülvizsgálta.",
-      "english": "The reasoning of the decision is not adequate, therefore the court reviewed it.",
+      "sentence": "A szabályzat szerint Önnek is _____ kell a határidő módosításáról.",
+      "hint": "tud, 3sg inflected infinitive",
+      "answer": "tudnia",
+      "english": "According to the policy, you too must know about the deadline change.",
       "teaches": [
-        "causal-postpositions"
-      ],
-      "answers": [
-        "emiatt",
-        "ezért"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -81,91 +84,106 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "rendelkezés",
-        "visszaható",
-        "hatálya",
-        "miatt",
-        "semmis."
+        "szövegkörnyezet",
+        "dönti",
+        "el,",
+        "hogy",
+        "mikor",
+        "tűnik",
+        "papírízűnek",
+        "a",
+        "stílusváltás."
       ],
       "solution": [
         "A",
-        "rendelkezés",
-        "visszaható",
-        "hatálya",
-        "miatt",
-        "semmis."
+        "szövegkörnyezet",
+        "dönti",
+        "el,",
+        "hogy",
+        "mikor",
+        "tűnik",
+        "papírízűnek",
+        "a",
+        "stílusváltás."
       ],
-      "english": "Because of its retroactive effect the provision is void.",
+      "english": "The context determines when a shift in style sounds bureaucratic.",
       "teaches": [
-        "causal-postpositions"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-32-04-dialogue-6",
+      "id": "c1-32-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Látván a hibát, pontosan tudtam, hogy újra kell írnom a levelet.",
+      "english": "Seeing the error, I knew right away that I had to rewrite the letter.",
+      "teaches": [
+        "non-finite-stylistics-c1"
+      ]
+    },
+    {
+      "id": "c1-32-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Kutató",
-          "text": "Miért vizsgálta meg újra az ügyet a testület?"
+          "speaker": "Károly",
+          "text": "Helyes az a mondat, hogy 'Hallottam egy hírt, amit nem értettem'?"
         },
         {
-          "speaker": "Professzor",
-          "text": "A korábbi döntés hibás indokolása _____ újra megvizsgálták."
-        },
-        {
-          "speaker": "Kutató",
-          "text": "Értem: az indokolásnak is helyesnek kell lennie."
+          "speaker": "Meg",
+          "text": "_____"
         }
       ],
       "options": [
-        "miatt",
-        "mellett",
-        "szerint"
+        "Igen, mert a 'hírt' határozatlan, ezért az ige alanyi ragozású.",
+        "Igen, mert a 'hírt' határozott, ezért az ige tárgyas ragozású.",
+        "Nem, mert a 'hogy' mellékmondatban az ige feltételes módba kerül."
       ],
       "correct": 0,
       "teaches": [
-        "causal-postpositions"
+        "definite-indefinite-complex"
       ],
       "distractor_skills": {
-        "1": "postpositions-basic",
-        "2": "evidentials"
+        "1": "definite-vs-indefinite-conjugation",
+        "2": "nek-conditional"
       }
     },
     {
-      "id": "c1-32-04-production-7",
+      "id": "c1-32-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence that gives the cause of a decision, with *miatt* or *következtében*.",
-          "answer": "A rendelkezés visszaható hatálya miatt a testület megsemmisítette azt."
+          "prompt": "Rewrite 'Önnek mielőbb válaszolnia szükséges.' in warm, direct informal te Hungarian.",
+          "answer": "Neked hamarosan válaszolnod kell."
         }
       ],
       "teaches": [
-        "causal-postpositions"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-32-04-check-8",
+      "id": "c1-32-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'Because of its retroactive effect the provision is void'?",
+      "question": "Which sentence uses the correct definite/indefinite verb conjugation before a *hogy*-clause?",
       "options": [
-        "A rendelkezés visszaható hatálya miatt semmis.",
-        "A rendelkezés visszaható hatálya mellett semmis.",
-        "A rendelkezés visszaható hatálya szerint semmis."
+        "Úgy látok, hogy ezt a részt át kell írni.",
+        "Úgy vélek, hogy ezt a részt át kell írni.",
+        "Úgy vélem, hogy ezt a részt át kell írni."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "causal-postpositions"
+        "definite-indefinite-complex"
       ],
       "distractor_skills": {
-        "1": "postpositions-basic",
-        "2": "evidentials"
+        "0": "definite-vs-indefinite-conjugation",
+        "1": "definite-vs-indefinite-conjugation"
       }
     }
   ]

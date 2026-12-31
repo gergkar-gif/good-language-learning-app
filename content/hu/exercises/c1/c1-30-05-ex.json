@@ -4,61 +4,68 @@
     {
       "id": "c1-30-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'Komp-ország'?",
+      "question": "Which spoken discourse particle gently appeals to shared family knowledge ('you know / after all')?",
       "options": [
-        "Ady képe Magyarországról: egy komp két part között.",
-        "Egy dunai kikötő neve a dualizmus idején.",
-        "Egy XIX. századi regény címe."
+        "Ugyebár együtt döntöttünk erről.",
+        "Ellenben együtt döntöttünk erről.",
+        "Végül is együtt döntöttünk erről."
       ],
       "correct": 0,
       "teaches": [
-        "c1-east-west-geopolitics-vocab"
-      ]
+        "spoken-discourse-particles"
+      ],
+      "distractor_skills": {
+        "1": "contrastive-discourse-markers"
+      }
     },
     {
       "id": "c1-30-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A híd megépítése _____ megváltoztatta a két part közötti forgalmat.",
-      "english": "Building the bridge fundamentally changed the traffic between the two banks.",
-      "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "alapjaiban",
-        "számottevően",
-        "drasztikusan",
-        "szembeötlően"
-      ]
-    },
-    {
-      "id": "c1-30-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "Komp-ország",
-          "Ady képe: Magyarország mint komp két part között"
+          "vasárnapi ebéd",
+          "Sunday lunch"
         ],
         [
-          "látnok",
-          "aki előre látja a jövőt"
+          "családi kupaktanács",
+          "family council, family powwow"
         ],
         [
-          "ostoroz",
-          "keményen bírál"
+          "unokázás",
+          "spending time with grandchildren"
         ],
         [
-          "megbékélés",
-          "a viszály vége, a felek kibékülése"
+          "nosztalgiázik",
+          "to reminisce, to get nostalgic"
+        ],
+        [
+          "közös nevező",
+          "common ground"
         ]
       ],
       "teaches": [
-        "c1-east-west-geopolitics-vocab"
+        "c1-family-generations-vocab"
+      ]
+    },
+    {
+      "id": "c1-30-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "_____ nem is a pénz a fő kérdés a családi kupaktanácsban, hanem az időbeosztás.",
+      "hint": "actually / really, spoken discourse particle",
+      "english": "Actually, money is not even the main issue in the family council, but scheduling.",
+      "teaches": [
+        "spoken-discourse-particles"
+      ],
+      "answers": [
+        "Tulajdonképpen",
+        "Igazából",
+        "Valójában"
       ]
     },
     {
@@ -66,14 +73,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A híd megépítése jelentős _____ megnövelte a forgalmat.",
-      "hint": "mérték, degree",
-      "english": "Building the bridge increased the traffic to a considerable degree.",
+      "sentence": "A vasárnapi ebéd után _____ is megtaláltuk a közös nevezőt.",
+      "hint": "after all / in the end, particle before is",
+      "answer": "végül",
+      "english": "After Sunday lunch we found common ground after all.",
       "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "mértékben"
+        "spoken-discourse-particles"
       ]
     },
     {
@@ -82,80 +87,108 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "híd",
-        "számottevően",
-        "gyorsította",
+        "Egyébként",
         "a",
-        "forgalmat",
+        "közös",
+        "unokázás",
+        "közben",
+        "szívesen",
+        "nosztalgiáznak",
         "a",
-        "két",
-        "part",
-        "között."
+        "nagyszülők."
       ],
       "solution": [
-        "A",
-        "híd",
-        "számottevően",
-        "gyorsította",
+        "Egyébként",
         "a",
-        "forgalmat",
+        "közös",
+        "unokázás",
+        "közben",
+        "szívesen",
+        "nosztalgiáznak",
         "a",
-        "két",
-        "part",
-        "között."
+        "nagyszülők."
       ],
-      "english": "The bridge markedly speeded up the traffic between the two banks.",
+      "english": "By the way, the grandparents gladly reminisce while spending time with the grandchildren.",
       "teaches": [
-        "scalar-adverbs"
+        "spoken-discourse-particles"
       ]
     },
     {
       "id": "c1-30-05-reading-6",
       "type": "multiple-choice",
       "category": "reading",
-      "stage": "context",
-      "question": "A szöveg szerint honnan származik a Komp-ország kép?",
+      "stage": "reading",
+      "question": "Miért szervezett a család kupaktanácsot a vasárnapi ebéd után?",
       "options": [
-        "Ady Endre egy 1905-ös írásából.",
-        "Kossuth Lajos egy 1848-as beszédéből.",
-        "Babits Mihály egy 1930-as regényéből."
+        "Mert a nagyszülők egyre nehezebben mozogtak, és segítséget terveztek.",
+        "Mert el akarták adni a budai szülői házat a költözés miatt.",
+        "Mert András új városba készült költözni egy új állás miatt."
       ],
-      "correct": 0,
+      "correct": 0
+    },
+    {
+      "id": "c1-30-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Károly szerint mi aggasztotta leginkább az édesanyjukat?",
+      "options": [
+        "Attól tartott, hogy a hétköznapi házi ápolás túl drágának bizonyul.",
+        "Attól félt, hogy a heti látogatások megzavarják a szombat délutánját.",
+        "Attól félt, hogy elszigetelődik, és ráerőltetnek egy elfogadhatatlan megoldást."
+      ],
+      "correct": 2
+    },
+    {
+      "id": "c1-30-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Ugyebár mindannyian azt látjuk, hogy végül is jól sikerült a vasárnapi ebéd.",
+      "options": [
+        "We all regret that the Sunday lunch ended in disagreement.",
+        "We all wonder whether to cancel next week's Sunday lunch.",
+        "We all see, you know, that the Sunday lunch went well after all."
+      ],
+      "correct": 2,
       "teaches": [
-        "c1-east-west-geopolitics-vocab"
+        "spoken-discourse-particles"
       ]
     },
     {
-      "id": "c1-30-05-production-7",
+      "id": "c1-30-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a bridge replacing a ferry, with a scalar adverb.",
-          "answer": "A híd megépítése alapjaiban megváltoztatta a két part közötti forgalmat."
+          "prompt": "Summarize the family council outcome using 'végül is' and 'közös nevező'.",
+          "answer": "Végül is megtaláltuk a közös nevezőt: hétköznapokon segít a házi ápolás, hétvégén pedig marad a vasárnapi ebéd."
         }
       ],
       "teaches": [
-        "scalar-adverbs"
+        "spoken-discourse-particles"
       ]
     },
     {
-      "id": "c1-30-05-check-8",
+      "id": "c1-30-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'The bridge markedly increased the traffic'?",
+      "question": "Which turn blends a spoken particle, an evaluative stance, and accurate complex-clause definiteness?",
       "options": [
-        "A híd számottevően megnövelte a forgalmat.",
-        "A híd számottevő megnövelte a forgalmat.",
-        "A híd számottevőt megnövelte a forgalmat."
+        "Tulajdonképpen, sajnos azt látunk, hogy a döntés, amelyet hozták, nehéz.",
+        "Tulajdonképpen, szerencsére azt látjuk, hogy a döntés, amelyet hoztak, jó.",
+        "Tulajdonképpen, szerencsére azt látjuk, hogy a döntés, amelyet hozták, jó."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "scalar-adverbs"
-      ]
+        "definite-indefinite-complex"
+      ],
+      "distractor_skills": {
+        "0": "definite-vs-indefinite-conjugation",
+        "2": "definite-vs-indefinite-conjugation"
+      }
     }
   ]
 }

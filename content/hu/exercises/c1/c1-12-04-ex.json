@@ -4,30 +4,33 @@
     {
       "id": "c1-12-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mi a különbség a legalitás és a legitimitás között?",
+      "question": "Which sentence states a legally binding offer with a clear exception clause?",
       "options": [
-        "A legalitás a törvények betartása, a legitimitás az, hogy az emberek elfogadják.",
-        "A legalitás a belső jogra, a legitimitás a nemzetközi jogra vonatkozik.",
-        "A két szó ugyanazt jelenti, a jogászok csak két szót használnak rá."
+        "A határidő kötelező érvényű, kivéve, ha előzetes egyeztetés történik.",
+        "A határidő kötelező érvényű, feltéve, hogy nem lesznek nehézségek.",
+        "A határidő kötelező érvényű, bár a kollégák még nem látták a dátumot."
       ],
       "correct": 0,
       "teaches": [
-        "c1-civic-resistance-vocab"
-      ]
+        "felteve-hogy-kiveve-ha"
+      ],
+      "distractor_skills": {
+        "2": "concessive-annak-ellenere"
+      }
     },
     {
       "id": "c1-12-04-controlled-2",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "sentence": "Egy rezsim lehet legális, miközben _____ van a legitimitásnak.",
-      "hint": "lacking",
-      "answer": "híján",
-      "english": "A regime can be legal while lacking legitimacy.",
+      "sentence": "Aláírjuk a megállapodást pénteken, _____, hogy az előzetes egyeztetés lezárul.",
+      "hint": "provided that, participle before comma and hogy",
+      "answer": "feltéve",
+      "english": "We will sign the agreement on Friday, provided that the preliminary consultation concludes.",
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -37,24 +40,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "legalitás",
-          "formal statutory lawfulness"
+          "alkupozíció",
+          "bargaining position, leverage"
         ],
         [
-          "legitimitás",
-          "moral & democratic justification"
+          "dűlőre jut",
+          "to reach a settlement"
         ],
         [
-          "társadalmi szerződés",
-          "social contract"
+          "kötelező érvényű",
+          "legally binding"
         ],
         [
-          "joghézag",
-          "legal lacuna"
+          "előzetes egyeztetés",
+          "preliminary consultation"
+        ],
+        [
+          "haladékot kér",
+          "to request an extension"
         ]
       ],
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "c1-negotiation-conflict-vocab"
       ]
     },
     {
@@ -62,100 +69,111 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A rendelet legális volt, de a lakosság nem fogadta el, ezért hiányzott a rendelet _____.",
-      "hint": "legitimacy, possessed (its)",
-      "answer": "legitimitása",
-      "english": "The decree was legal, but the population did not accept it, so the decree lacked legitimacy.",
+      "sentence": "Jelen állás _____ könnyebben dűlőre jutunk, ha öt nap haladékot kérünk.",
+      "hint": "according to, postposition after állás",
+      "answer": "szerint",
+      "english": "As things currently stand, we will reach a settlement more easily if we request a five-day extension.",
       "teaches": [
-        "3rd-person-possessive"
+        "epistemic-hedging"
       ]
     },
     {
       "id": "c1-12-04-practice-5",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
       "tiles": [
         "A",
-        "társadalmi",
-        "szerződés",
-        "felbomlása",
-        "megkérdőjelezi",
-        "a",
-        "kormányzati",
-        "hatalom",
-        "legitimitását."
+        "záradék",
+        "megerősíti",
+        "az",
+        "alkupozíciónkat,",
+        "feltéve,",
+        "hogy",
+        "írásban",
+        "rögzítik."
       ],
       "solution": [
         "A",
-        "társadalmi",
-        "szerződés",
-        "felbomlása",
-        "megkérdőjelezi",
-        "a",
-        "kormányzati",
-        "hatalom",
-        "legitimitását."
+        "záradék",
+        "megerősíti",
+        "az",
+        "alkupozíciónkat,",
+        "feltéve,",
+        "hogy",
+        "írásban",
+        "rögzítik."
       ],
-      "english": "The unraveling of the social contract calls into question the legitimacy of governmental power.",
+      "english": "The clause strengthens our bargaining position, provided that it is recorded in writing.",
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-12-04-dialogue-6",
+      "id": "c1-12-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Úgy tűnik, hogy előzetes egyeztetés nélkül aligha jutunk dűlőre a feltételekről.",
+      "english": "It appears that without preliminary consultation we will hardly reach terms on the conditions.",
+      "teaches": [
+        "epistemic-hedging"
+      ]
+    },
+    {
+      "id": "c1-12-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Elemző",
-          "text": "Hogyan lehet, hogy az emberek elutasítanak egy szabályosan elfogadott törvényt?"
+          "speaker": "Károly",
+          "text": "Vállaljuk a módosított határidőt a második körre?"
         },
         {
-          "speaker": "Szociológus",
-          "text": "Úgy, hogy a törvény betartása még nem pótolja a _____ hiányát."
+          "speaker": "Meg",
+          "text": "_____"
         }
       ],
       "options": [
-        "legitimitás",
-        "legalitás",
-        "törvényesség"
+        "Igen, mégpedig anélkül, hogy a jogi osztály bármit átnézne.",
+        "Igen, feltéve, hogy a partner is elfogadja az új garanciát.",
+        "Igen, mert a múlt heti ülésen a csapat időben hazaindult."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-12-04-production-7",
+      "id": "c1-12-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Say in one sentence what legality and legitimacy mean.",
-          "answer": "A legalitás azt jelenti, hogy betartják a törvényeket, a legitimitás pedig azt, hogy az emberek elfogadják a hatalmat."
+          "prompt": "Write a hedged sentence using 'Jelen állás szerint...' and 'kivéve, ha...' about requesting an extension ('haladékot kér').",
+          "answer": "Jelen állás szerint nem kérünk haladékot, kivéve, ha az audit újabb hibát tár fel."
         }
       ],
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "epistemic-hedging"
       ]
     },
     {
-      "id": "c1-12-04-check-8",
+      "id": "c1-12-04-check-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat igaz?",
+      "question": "Which punctuation and conjunction pairing is standard in Hungarian conditional clauses?",
       "options": [
-        "A törvények betartása még nem jelenti azt, hogy az emberek elfogadják a hatalmat.",
-        "Ha betartják a törvényeket, az emberek biztosan elfogadják a hatalmat.",
-        "Az emberek hozzáállása nem függ attól, hogy szabadok-e vagy sem."
+        "A szerződés érvényben marad kivéve ha a felek írásban felmondják.",
+        "A szerződés érvényben marad, feltéve ha a felek írásban felmondják.",
+        "A szerződés érvényben marad, kivéve, ha a felek írásban felmondják."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     }
   ]

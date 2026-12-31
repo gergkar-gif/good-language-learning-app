@@ -4,32 +4,36 @@
     {
       "id": "c1-35-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a *felhasználói profilozás*?",
+      "question": "Which rhetorical question assumes universal agreement from the audience ('Who wouldn't know what stage fright is?')?",
       "options": [
-        "Egy cég a felhasználó szokásaiból képet készít róla.",
-        "Egy cég a felhasználó nevét törli az adatbázisból.",
-        "Egy cég a felhasználó jelszavát megváltoztatja a rendszerben."
+        "Vajon ki ismeri pontosan a lámpaláz minden okát?",
+        "Ki ne tudná, milyen érzés a hirtelen lámpaláz?",
+        "Meg tudja mondani valaki, miért félünk a színpadon?"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-digital-ethics-vocab"
-      ]
+        "rhetorical-questions"
+      ],
+      "distractor_skills": {
+        "2": "yes-no-questions"
+      }
     },
     {
       "id": "c1-35-02-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A felhasználók szokásait _____ program profilt készít róluk.",
-      "hint": "követ, present participle",
-      "english": "A program that tracks users' habits makes a profile of them.",
+      "sentence": "_____ ki figyelne egy olyan előadóra, aki egyáltalán nem tart szemkontaktust?",
+      "hint": "particle adding incredulity, on earth",
+      "english": "Who on earth would listen to a speaker who makes no eye contact at all?",
       "teaches": [
-        "participial-clauses"
+        "rhetorical-questions"
       ],
       "answers": [
-        "követő"
+        "Ugyan",
+        "Hát"
       ]
     },
     {
@@ -39,24 +43,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "algoritmikus determinizmus",
-          "algorithmic determinism"
+          "közönségbevonás",
+          "audience engagement"
         ],
         [
-          "felhasználói profilozás",
-          "user profiling"
+          "szemkontaktus",
+          "eye contact"
         ],
         [
-          "digitális lábnyom",
-          "digital footprint"
+          "lámpaláz",
+          "stage fright"
         ],
         [
-          "prediktív analitika",
-          "predictive analytics"
+          "szónoki kérdés",
+          "rhetorical question"
+        ],
+        [
+          "megszólít",
+          "to address (an audience)"
         ]
       ],
       "teaches": [
-        "c1-digital-ethics-vocab"
+        "c1-public-speaking-presentations-vocab"
       ]
     },
     {
@@ -64,14 +72,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A platform által _____ adatok alapján a cég előre jelzi a vásárlásainkat.",
-      "hint": "gyűjt, past participle",
-      "english": "On the basis of the data collected by the platform, the company predicts our purchases.",
+      "sentence": "_____ valóban elegendő-e pusztán az ábrákra hagyatkozni közönségbevonás nélkül?",
+      "hint": "reflective question particle",
+      "answer": "Vajon",
+      "english": "Is it really enough to rely solely on charts without engaging the audience?",
       "teaches": [
-        "past-participle-adjective"
-      ],
-      "answers": [
-        "gyűjtött"
+        "rhetorical-questions"
       ]
     },
     {
@@ -80,94 +86,103 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Az",
-        "adatainkat",
-        "gyűjtő",
-        "cég",
-        "profilt",
-        "készít",
-        "rólunk."
+        "Miért",
+        "is",
+        "ne",
+        "szólítanánk",
+        "meg",
+        "a",
+        "termet",
+        "egy",
+        "szónoki",
+        "kérdéssel?"
       ],
       "solution": [
-        "Az",
-        "adatainkat",
-        "gyűjtő",
-        "cég",
-        "profilt",
-        "készít",
-        "rólunk."
+        "Miért",
+        "is",
+        "ne",
+        "szólítanánk",
+        "meg",
+        "a",
+        "termet",
+        "egy",
+        "szónoki",
+        "kérdéssel?"
       ],
-      "english": "The company that collects our data makes a profile of us.",
+      "english": "Why indeed wouldn't we address the room with a rhetorical question?",
       "teaches": [
-        "participial-clauses"
+        "rhetorical-questions"
       ]
     },
     {
-      "id": "c1-35-02-dialogue-6",
+      "id": "c1-35-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Hát nem éppen a szemkontaktus segít legyőzni a lámpalázat?",
+      "english": "Isn't it precisely eye contact that helps overcome stage fright?",
+      "teaches": [
+        "rhetorical-questions"
+      ]
+    },
+    {
+      "id": "c1-35-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Szociológus",
-          "text": "Miért veszélyes az adatgyűjtés?"
+          "speaker": "Meg",
+          "text": "Hogyan tudnám aktívabban bevonni a hátsó sorokat is?"
         },
         {
-          "speaker": "Médiaetikus",
-          "text": "Az adatokat _____ cég profilt készít rólunk."
-        },
-        {
-          "speaker": "Szociológus",
-          "text": "Értem, ezért fontos tudni, ki gyűjti az adatainkat."
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "gyűjtő",
-        "gyűjt",
-        "gyűjteni"
+        "Szólítsd meg őket közvetlenül egy rövid szónoki kérdéssel!",
+        "Fordulj a fal felé, és ne vedd fel velük a szemkontaktust!",
+        "Beszélj halkabban, hátha így jobban figyelnek a szövegre!"
       ],
       "correct": 0,
       "teaches": [
-        "participial-clauses"
-      ],
-      "distractor_skills": {
-        "1": "present-tense-routine-language",
-        "2": "building-the-infinitive-the-suffix-ni"
-      }
+        "rhetorical-questions"
+      ]
     },
     {
-      "id": "c1-35-02-production-7",
+      "id": "c1-35-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a company and our data, with a participle before the noun.",
-          "answer": "Az adatainkat gyűjtő cég sokat tud rólunk."
+          "prompt": "Write a reflective rhetorical question using 'Vajon...' or 'Ki ne tudná...' to open a talk about audience engagement ('közönségbevonás').",
+          "answer": "Vajon mennyit ér egy hibátlan előadás, ha közben elmarad a valódi közönségbevonás?"
         }
       ],
       "teaches": [
-        "participial-clauses"
+        "rhetorical-questions"
       ]
     },
     {
-      "id": "c1-35-02-check-8",
+      "id": "c1-35-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence uses a rhetorical question particle to dismiss an implausible idea skeptically?",
       "options": [
-        "A szokásainkat követő program profilt készít.",
-        "A szokásainkat követni program profilt készít.",
-        "A szokásainkat követés program profilt készít."
+        "Vajon mikor kezdődik pontosan a délutáni előadás?",
+        "Melyik teremben rendezik meg a következő előadást?",
+        "Ugyan ki hinné el, hogy felkészülés nélkül sikerül?"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "participial-clauses"
+        "rhetorical-questions"
       ],
       "distractor_skills": {
-        "1": "building-the-infinitive-the-suffix-ni",
-        "2": "nominalization"
+        "0": "yes-no-questions",
+        "1": "quantity-choice-questions-mennyi-melyik"
       }
     }
   ]

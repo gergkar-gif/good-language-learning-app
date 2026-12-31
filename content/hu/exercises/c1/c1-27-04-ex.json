@@ -4,17 +4,17 @@
     {
       "id": "c1-27-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'betegbiztonság'?",
+      "question": "Which derived adjective accurately means 'unsustainable' when describing an extreme work schedule?",
       "options": [
-        "A betegek védelme a felesleges veszélytől.",
-        "A beteg joga a kórház választásához.",
-        "A kórház épületének őrzése."
+        "Ez a feszített munkatempó hosszú távon fenntarthatatlan.",
+        "Ez a feszített munkatempó hosszú távon fenntartatlan.",
+        "Ez a feszített munkatempó hosszú távon fenntartásszerű."
       ],
       "correct": 0,
       "teaches": [
-        "c1-epidemiology-vocab"
+        "productive-word-formation"
       ]
     },
     {
@@ -22,13 +22,13 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Az orvosi etika szerint az orvos _____ beismerni a hibáját.",
-      "hint": "adjective: is obliged",
-      "english": "According to the medical ethics the doctor is obliged to admit his mistake.",
+      "sentence": "A terápia segített abban, hogy _____ magában a rendszeres öngondoskodás igényét.",
+      "hint": "tudatos, -sít causative verb, 3sg subjunctive",
+      "answer": "tudatosítsa",
+      "english": "Therapy helped her bring the need for regular self-care into conscious awareness.",
       "teaches": [
-        "formal-obligation"
-      ],
-      "answer": "köteles"
+        "productive-word-formation"
+      ]
     },
     {
       "id": "c1-27-04-controlled-3",
@@ -37,24 +37,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "primum non nocere",
-          "a 'mindenekelőtt ne árts' orvosi alapelve"
+          "öngondoskodás",
+          "self-care"
         ],
         [
-          "betegbiztonság",
-          "a kezelések kockázatmentességét célzó protokoll"
+          "önelfogadás",
+          "self-acceptance"
         ],
         [
-          "orvosi mulasztás",
-          "a kellő gondosság hiányából fakadó orvosi hiba"
+          "sebezhetőség",
+          "vulnerability"
         ],
         [
-          "etikai imperatívusz",
-          "feltétlen erkölcsi parancs a hivatás gyakorlásában"
+          "terhelhetőség",
+          "stress tolerance, load capacity"
+        ],
+        [
+          "megküzdési stratégia",
+          "coping strategy"
         ]
       ],
       "teaches": [
-        "c1-epidemiology-vocab"
+        "c1-mental-health-lifestyle-vocab"
       ]
     },
     {
@@ -62,12 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A sebész nem _____ ki a pácienst fertőzésveszélynek.",
-      "hint": "tesz, may, he/she, definite object",
-      "answer": "teheti",
-      "english": "The surgeon may not expose the patient to the risk of infection.",
+      "sentence": "Sokáig nem _____ el a korábbi kudarcot, ami csökkentette a terhelhetőségét.",
+      "hint": "elenged, 3sg past definite, preverb follows verb after nem",
+      "answer": "engedte",
+      "english": "For a long time he did not let go of the earlier failure, which lowered his stress tolerance.",
       "teaches": [
-        "potential-hat-het"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -76,84 +80,95 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "kórház",
-        "köteles",
-        "garantálni",
+        "Fel",
+        "kell",
+        "dolgozni",
         "a",
-        "betegbiztonságot."
+        "sebezhetőséget",
+        "az",
+        "igazi",
+        "önelfogadáshoz."
       ],
       "solution": [
-        "A",
-        "kórház",
-        "köteles",
-        "garantálni",
+        "Fel",
+        "kell",
+        "dolgozni",
         "a",
-        "betegbiztonságot."
+        "sebezhetőséget",
+        "az",
+        "igazi",
+        "önelfogadáshoz."
       ],
-      "english": "The hospital is obliged to guarantee patient safety.",
+      "english": "One must process vulnerability in order to reach genuine self-acceptance.",
       "teaches": [
-        "formal-obligation"
+        "preverb-nuance-c1"
       ]
     },
     {
-      "id": "c1-27-04-dialogue-6",
+      "id": "c1-27-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Életszerű megküzdési stratégia nélkül a stressz elviselhetetlenné válik.",
+      "english": "Without a realistic coping strategy, stress becomes unbearable.",
+      "teaches": [
+        "productive-word-formation"
+      ]
+    },
+    {
+      "id": "c1-27-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Kutatóorvos",
-          "text": "Mondjuk el a betegeknek a fertőzési adatokat?"
+          "speaker": "András",
+          "text": "Mit adott neked a leginkább ez az utóbbi fél év a terápián?"
         },
         {
-          "speaker": "Klinikaigazgató",
-          "text": "Igen, a vezetés nem _____ el a valós adatokat az érintettek elől."
-        },
-        {
-          "speaker": "Kutatóorvos",
-          "text": "A nyílt tájékoztatás a betegbiztonság alapja."
+          "speaker": "Meg",
+          "text": "_____"
         }
       ],
       "options": [
-        "hallgathatja",
-        "hallgatná",
-        "hallgatnia"
+        "Megtanultam, hogyan kell elhanyagolni a feldolgozatlan feszültséget.",
+        "Megtanultam, hogy a sebezhetőség nem gyengeség, és nőtt az önelfogadásom.",
+        "Megtanultam, hogy a terhelhetőségem végtelen és fokozatosan erősíthetetlen."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "potential-hat-het"
+        "productive-word-formation"
       ]
     },
     {
-      "id": "c1-27-04-production-7",
+      "id": "c1-27-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a duty of a doctor, with *köteles* or *nem teheti ki*.",
-          "answer": "Az orvos köteles beismerni a hibáját."
+          "prompt": "Write a sentence using one derived word in -hatatlan/-hetetlen or -szerű together with 'megküzdési stratégia' or 'öngondoskodás'.",
+          "answer": "Egy életszerű megküzdési stratégia és a rendszeres öngondoskodás elkerülhetetlen a kiégés megelőzéséhez."
         }
       ],
       "teaches": [
-        "formal-obligation"
+        "productive-word-formation"
       ]
     },
     {
-      "id": "c1-27-04-check-8",
+      "id": "c1-27-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence shows correct preverb splitting with *sem* when describing a delayed lifestyle change?",
       "options": [
-        "Az orvos köteles beismerni a hibáját.",
-        "Az orvos köteles beismerni a hibájának.",
-        "Az orvosok köteles beismerni a hibájukat."
+        "A múlt hónapban sem átalakította a napi rutinját.",
+        "A múlt hónapban sem át alakította a napi rutinját.",
+        "A múlt hónapban sem alakította át a napi rutinját."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "formal-obligation"
+        "preverb-nuance-c1"
       ]
     }
   ]

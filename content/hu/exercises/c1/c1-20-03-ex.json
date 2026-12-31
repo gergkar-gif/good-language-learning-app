@@ -4,33 +4,33 @@
     {
       "id": "c1-20-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az *ökoszisztéma-szolgáltatás*?",
+      "question": "Which case ending naturally pairs with *rábukkan* ('to stumble upon')?",
       "options": [
-        "Amit a természet ingyen ad az embereknek, például tiszta vizet.",
-        "A hatóság által kiszabott bírság a szennyezésért.",
-        "Az erdészet bevétele a fa eladásából."
+        "A padláson egy régi családi naplóra bukkant rá.",
+        "A padláson egy régi családi naplóba bukkant rá.",
+        "A padláson egy régi családi naplóról bukkant rá."
       ],
       "correct": 0,
       "teaches": [
-        "c1-drying-alfold-vocab"
-      ]
+        "verb-case-governance-c1"
+      ],
+      "distractor_skills": {
+        "2": "verb-government-rol-rel"
+      }
     },
     {
       "id": "c1-20-03-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Jóllehet a monokultúrás gazdálkodás rekordtermést hozott, ennek _____ a talajélet teljesen elpusztult.",
-      "hint": "despite this",
-      "english": "Even though monoculture farming yielded record harvests, despite this soil life completely perished.",
+      "sentence": "András már két éve sikeresen leszokott a késő esti _____.",
+      "hint": "kávé, case ending required by leszokik",
+      "answer": "kávéról",
+      "english": "András successfully quit late-evening coffee two years ago.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "dacára",
-        "ellenére"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -40,24 +40,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "természeti tőkevesztés",
-          "az élő környezet megújulóképességének elpazarlása"
+          "rábukkan",
+          "to stumble upon, come across"
         ],
         [
-          "rövid távú profithajhászás",
-          "a pillanatnyi haszon hajszolása a jövő feláldozásával"
+          "beletörődik",
+          "to resign oneself to"
         ],
         [
-          "ökoszisztéma-szolgáltatás",
-          "a természet ingyenes életfenntartó működése"
+          "hozzálát",
+          "to get down to, start on"
         ],
         [
-          "ökológiai lábnyom",
-          "az emberi fogyasztás természetre gyakorolt terhelése"
+          "leszokik",
+          "to break the habit of, quit"
+        ],
+        [
+          "beleköt",
+          "to nitpick, find fault with"
         ]
       ],
       "teaches": [
-        "c1-drying-alfold-vocab"
+        "c1-spoken-preverbs-aspect-vocab"
       ]
     },
     {
@@ -65,15 +69,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Ámbár a gát megvédte a várost, _____ védte meg a tájat az aszálytól.",
-      "hint": "yet not",
-      "english": "Although the dike protected the town, it still did not protect the landscape from drought.",
+      "sentence": "Károly először tiltakozott, de aztán nehezen _____ bele a késésbe.",
+      "hint": "beletörődik, 3sg past, prefix bele follows blank",
+      "answer": "törődött",
+      "english": "Károly protested at first, but then reluctantly resigned himself to the delay.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "mégsem",
-        "mégse"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -82,86 +83,100 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Az",
-        "ivóvizet",
-        "semmiképp",
-        "sem",
-        "szabad",
-        "feláldozni",
-        "a",
-        "gyors",
-        "haszonért."
+        "A",
+        "fiók",
+        "alján",
+        "egy",
+        "régi",
+        "kulcsra",
+        "bukkant",
+        "rá."
       ],
       "solution": [
-        "Az",
-        "ivóvizet",
-        "semmiképp",
-        "sem",
-        "szabad",
-        "feláldozni",
-        "a",
-        "gyors",
-        "haszonért."
+        "A",
+        "fiók",
+        "alján",
+        "egy",
+        "régi",
+        "kulcsra",
+        "bukkant",
+        "rá."
       ],
-      "english": "The drinking water must on no account be sacrificed for quick profit.",
+      "english": "At the bottom of the drawer she stumbled upon an old key.",
       "teaches": [
-        "contrastive-discourse-markers"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-20-03-dialogue-6",
+      "id": "c1-20-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Reggel azonnal hozzáláttam a pakoláshoz, mert már nem akartam tovább belekezdeni semmi másba.",
+      "options": [
+        "In the morning I gave up packing because I felt like starting something new instead.",
+        "In the morning I got straight down to packing because I didn't want to start anything else.",
+        "In the morning I complained about packing because nobody helped me finish the boxes."
+      ],
+      "correct": 1,
+      "teaches": [
+        "verb-case-governance-c1"
+      ]
+    },
+    {
+      "id": "c1-20-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Agrármérnök",
-          "text": "A modern gazdálkodás nélkül kevesebb élelmünk lenne!"
+          "speaker": "Meg",
+          "text": "Tényleg nem akarod megkérdezni, mit szól a tervhez?"
         },
         {
-          "speaker": "Környezetvédő",
-          "text": "Ámbár a termés nőtt, _____ szabad szemet hunyni a talaj romlása felett."
+          "speaker": "Anna",
+          "text": "_____"
         }
       ],
       "options": [
-        "mégsem",
-        "ezért sem",
-        "ugyanis nem"
+        "Jobb nem, mert mindig minden apróságról köt bele.",
+        "Jobb nem, mert mindig minden aprósághoz köt bele.",
+        "Jobb nem, mert mindig minden apróságba köt bele."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "contrastive-discourse-markers"
+        "preverb-nuance-c1"
       ]
     },
     {
-      "id": "c1-20-03-production-7",
+      "id": "c1-20-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence with *Jóllehet … ennek dacára …* about farming.",
-          "answer": "Jóllehet a nagy gazdaságok sok élelmet termelnek, ennek dacára a talaj egyre romlik."
+          "prompt": "Write a sentence saying you got down to cleaning ('hozzálát' + '-hoz/-hez/-höz') straight after lunch, then switched to a pronoun ('hozzá').",
+          "answer": "Ebéd után rögtön láttam hozzá a takarításhoz, pedig nehezen álltam neki."
         }
       ],
       "teaches": [
-        "contrastive-discourse-markers"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-20-03-check-8",
+      "id": "c1-20-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which imperative keeps both prefix splitting and case ending accurate for *beleköt*?",
       "options": [
-        "Jóllehet a termés nőtt, ennek dacára romlott a talaj.",
-        "Jóllehet a termés nőtt, ezért romlott a talaj.",
-        "Jóllehet a termés nőtt, mert romlott a talaj."
+        "Kérlek, ne bele köss minden kis hibáról!",
+        "Kérlek, ne beleköss minden kis hibához!",
+        "Kérlek, ne köss bele minden kis hibába!"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "contrastive-discourse-markers"
+        "preverb-nuance-c1"
       ]
     }
   ]

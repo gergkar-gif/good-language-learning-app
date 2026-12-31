@@ -4,30 +4,33 @@
     {
       "id": "c1-20-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az *elszikesedés*?",
+      "question": "Which sentence marks a decisive turning point ('she plunged into the renovation') rather than an ongoing state?",
       "options": [
-        "A talajban sok só gyűlik össze, és a növények nehezen nőnek.",
-        "A talajban sok víz gyűlik össze, és a növények gyorsan nőnek.",
-        "A talajból kevés vizet szívnak fel a gyökerek."
+        "Egész tavasszal vágta a fát a nagy kertben.",
+        "Egész tavasszal tartotta a kapcsolatot velük.",
+        "Tavasszal bátran belevágott a lakásfelújításba."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-drying-alfold-vocab"
-      ]
+        "preverb-nuance-c1"
+      ],
+      "distractor_skills": {
+        "0": "past-tense-indefinite"
+      }
     },
     {
       "id": "c1-20-02-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A mocsarak _____, a rétek felszántva fekszenek az egykori ártéren.",
-      "hint": "drained",
-      "answer": "lecsapolva",
-      "english": "The marshes drained, the meadows ploughed, lie on the former floodplain.",
+      "sentence": "Károly váratlan kérdést kapott, de nagyon jól _____ magát a kínos helyzetből.",
+      "hint": "kivág, 3sg definite past, split after jól",
+      "answer": "vágta ki",
+      "english": "Károly got an unexpected question, but he talked himself cleanly out of the awkward situation.",
       "teaches": [
-        "participle-actions"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -37,24 +40,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "elszikesedés",
-          "a talaj megsósodik"
+          "kivágja magát",
+          "to talk oneself out of a tight spot"
         ],
         [
-          "tájseb",
-          "a tájon hagyott mély, látható sérülés"
+          "belevág",
+          "to plunge into, launch into"
         ],
         [
-          "mocsárlecsapolás",
-          "a mocsár vizének elvezetése, hogy szántó legyen"
+          "ráfázik",
+          "to get burnt, suffer the consequences"
         ],
         [
-          "monokultúrás művelés",
-          "egyetlen növény termesztése nagy területen"
+          "visszalép",
+          "to step back, withdraw"
+        ],
+        [
+          "eltart egy darabig",
+          "to take a while"
         ]
       ],
       "teaches": [
-        "c1-drying-alfold-vocab"
+        "c1-spoken-preverbs-aspect-vocab"
       ]
     },
     {
@@ -62,12 +69,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A folyó betonfalak közé _____ folyik a városon át.",
-      "hint": "szorít (to squeeze), 'having been …'",
-      "answer": "szorítva",
-      "english": "The river flows squeezed between concrete walls through the town.",
+      "sentence": "A festés biztosan _____ egy darabig, úgyhogy ne ígérj vacsorát szombatra!",
+      "hint": "to last a while, el + tart, 3sg present, neutral order",
+      "answer": "eltart",
+      "english": "The painting is sure to take a while, so don't promise dinner for Saturday!",
       "teaches": [
-        "participle-actions"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -76,92 +83,98 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "föld",
-        "kizsigerelve",
-        "és",
-        "kiszáradva",
-        "fekszik",
-        "az",
-        "Alföldön."
+        "Pont",
+        "a",
+        "végén",
+        "lépett",
+        "vissza",
+        "a",
+        "közös",
+        "tervtől."
       ],
       "solution": [
-        "A",
-        "föld",
-        "kizsigerelve",
-        "és",
-        "kiszáradva",
-        "fekszik",
-        "az",
-        "Alföldön."
+        "Pont",
+        "a",
+        "végén",
+        "lépett",
+        "vissza",
+        "a",
+        "közös",
+        "tervtől."
       ],
-      "english": "The land lies exhausted and dried out on the Great Plain.",
+      "english": "He stepped back from the joint plan right at the end.",
       "teaches": [
-        "participle-actions"
+        "preverb-nuance-c1"
       ]
     },
     {
-      "id": "c1-20-02-dialogue-6",
+      "id": "c1-20-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Aki ennyire kapkod, könnyen ráfázik a végén.",
+      "english": "Anyone who rushes this much easily gets burnt in the end.",
+      "teaches": [
+        "preverb-nuance-c1"
+      ]
+    },
+    {
+      "id": "c1-20-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Ökológus",
-          "text": "Hogyan néz ki ma a régi mocsarak területe?"
+          "speaker": "Anna",
+          "text": "Érdemes szerinted belevágni ebbe a nyári projektbe?"
         },
         {
-          "speaker": "Földrajztudós",
-          "text": "A hajdani vizek lecsapolva, a medrek _____ hevernek a forró nyárban."
+          "speaker": "Meg",
+          "text": "_____"
         }
       ],
       "options": [
-        "eltemetve",
-        "eltemetni",
-        "eltemetett"
+        "Kérdés nélkül elutasítottuk, bár az előkészítés csak rövid ideig tart.",
+        "Simán belevághatsz, csak azért számolj azzal, hogy eltart egy darabig.",
+        "Amennyiben óhajtod, tartózkodj tőle, mert azonnal ráfáztunk múlt héten."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participle-actions"
-      ],
-      "distractor_skills": {
-        "1": "building-the-infinitive-the-suffix-ni",
-        "2": "past-participle-adjective"
-      }
+        "register-shifting-c1"
+      ]
     },
     {
-      "id": "c1-20-02-production-7",
+      "id": "c1-20-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Describe a dry or damaged landscape with a *-va/-ve* participle.",
-          "answer": "A talaj kiszáradva fekszik a nyári napon, a fák pedig elszáradva állnak."
+          "prompt": "Warn a friend casually that they will get burnt ('ráfázik') if they step back ('visszalép') at the last minute.",
+          "answer": "Nehogy visszalépj az utolsó pillanatban, mert könnyen ráfázol vele!"
         }
       ],
       "teaches": [
-        "participle-actions"
+        "preverb-nuance-c1"
       ]
     },
     {
-      "id": "c1-20-02-check-8",
+      "id": "c1-20-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja, hogy a talaj száraz állapotban fekszik?",
+      "question": "Which sentence describes an unexpected turning point using natural prefix splitting?",
       "options": [
-        "A talaj kiszáradva fekszik.",
-        "A talaj kiszáradni fekszik.",
-        "A talaj kiszáradás fekszik."
+        "Csak a kapkodás miatt visszaléptek az egész alkutól.",
+        "Csak a kapkodás miatt léptek vissza az egész alkutól.",
+        "Csak a kapkodás miatt léptek el az egész alkutól."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participle-actions"
+        "preverb-nuance-c1"
       ],
       "distractor_skills": {
-        "1": "building-the-infinitive-the-suffix-ni",
-        "2": "nominalization"
+        "0": "b2-figurative-preverbs"
       }
     }
   ]

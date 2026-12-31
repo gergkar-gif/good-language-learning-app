@@ -4,58 +4,64 @@
     {
       "id": "c1-32-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'láthatatlan alkotmány' Sólyom László használatában?",
+      "question": "Which reply recovers most gracefully from an accidental *te* slip in a formal meeting?",
       "options": [
-        "Az írott szövegen túli alapelvek és értékek rendszere.",
-        "Egy titkos alkotmány, amelyet nem hirdettek ki.",
-        "Az alkotmány szövegének rövidített változata."
+        "Elnézést a nyelvbotlásért, természetesen Önre gondoltam.",
+        "Hagyjuk a formalitásokat, amúgy is tegeződhetnénk már.",
+        "Tájékoztatásul közlöm, hogy a szóhasználat hibás volt."
       ],
       "correct": 0,
       "teaches": [
-        "c1-fundamental-rights-vocab"
-      ]
+        "register-shifting-c1"
+      ],
+      "distractor_skills": {
+        "2": "official-register"
+      }
     },
     {
       "id": "c1-32-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A törvényhozónak előbb meg kellett _____ kérdeznie a szakértőket.",
-      "english": "The legislator should first have asked the experts.",
-      "teaches": [
-        "past-conditional-volna"
-      ],
-      "answers": [
-        "volna"
-      ]
-    },
-    {
-      "id": "c1-32-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "láthatatlan alkotmány",
-          "az írott szövegen túli alapelvek rendszere"
+          "áttér a tegezésre",
+          "to switch to informal te address"
         ],
         [
-          "alkotmányos koherencia",
-          "a szabályok és elvek összhangja"
+          "nyelvbotlás",
+          "slip of the tongue, wording blunder"
         ],
         [
-          "értékrendszer",
-          "az értékek rendezett rendszere"
+          "meghökken",
+          "to be taken aback, startled"
         ],
         [
-          "jogállamisági klauzula",
-          "az alkotmány szabálya, amely a jogállamot rögzíti"
+          "eloldódik",
+          "to loosen up, become relaxed"
+        ],
+        [
+          "szívből jövő",
+          "heartfelt, genuine"
         ]
       ],
       "teaches": [
-        "c1-fundamental-rights-vocab"
+        "c1-register-shifting-vocab"
+      ]
+    },
+    {
+      "id": "c1-32-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "A kávé mellett végre _____ a feszült hangulat, és mindenki könnyebben beszélt.",
+      "hint": "loosen up, 3sg past",
+      "answer": "eloldódott",
+      "english": "Over coffee, the tense atmosphere finally loosened up and everyone spoke more easily.",
+      "teaches": [
+        "register-shifting-c1"
       ]
     },
     {
@@ -63,14 +69,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A bírónak az alapelveket is figyelembe kellett volna _____.",
-      "hint": "vesz, inflected infinitive (he)",
-      "english": "The judge should have taken the principles into account too.",
+      "sentence": "A szakmai találkozó végén a házigazda megkérdezte, nem _____-e át a tegezésre.",
+      "hint": "áttér, 1pl conditional",
+      "answer": "térnénk",
+      "english": "At the end of the professional meeting, the host asked whether we would switch to informal te.",
       "teaches": [
-        "past-conditional-volna"
-      ],
-      "answers": [
-        "vennie"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -79,103 +83,108 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Ha",
-        "a",
-        "szabály",
-        "nem",
-        "lett",
-        "volna",
-        "világos,",
-        "a",
-        "bíró",
+        "Bár",
         "az",
-        "alapelvekből",
-        "indult",
-        "volna",
-        "ki."
+        "igazgató",
+        "kissé",
+        "meghökkent,",
+        "végül",
+        "szívből",
+        "jövő",
+        "mosollyal",
+        "reagált."
       ],
       "solution": [
-        "Ha",
-        "a",
-        "szabály",
-        "nem",
-        "lett",
-        "volna",
-        "világos,",
-        "a",
-        "bíró",
+        "Bár",
         "az",
-        "alapelvekből",
-        "indult",
-        "volna",
-        "ki."
+        "igazgató",
+        "kissé",
+        "meghökkent,",
+        "végül",
+        "szívből",
+        "jövő",
+        "mosollyal",
+        "reagált."
       ],
-      "english": "If the rule had not been clear, the judge would have started from the principles.",
+      "english": "Although the director was slightly taken aback, in the end he reacted with a heartfelt smile.",
       "teaches": [
-        "past-conditional-volna"
+        "evaluative-stance"
       ]
     },
     {
-      "id": "c1-32-05-dialogue-6",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Jogtudós",
-          "text": "Mit tett volna a bíró, ha nem lett volna írott szabály?"
-        },
-        {
-          "speaker": "Alkotmánybíró",
-          "text": "Ha nem _____ írott szabály, az alapelvekből indult volna ki."
-        },
-        {
-          "speaker": "Jogtudós",
-          "text": "Tehát az alapelvek pótolták volna a hiányzó szöveget."
-        }
-      ],
+      "id": "c1-32-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Mi okozott rövid csendet a kulturális intézet tárgyalójában?",
       "options": [
-        "lett volna",
-        "volt volna",
-        "lenne volna"
+        "Károly véletlenül elfelejtette elhozni a kinyomtatott szövegkönyvet.",
+        "Meg az igazgatóval szemben óvatlanul átcsúszott a tegeződő neked formába.",
+        "Anna nyilvánosan kifogásolta a hivatalos levélben használt kifejezéseket."
       ],
-      "correct": 0,
+      "correct": 1
+    },
+    {
+      "id": "c1-32-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Hogyan oldódott meg a helyzet a megbeszélés utáni kávézónál?",
+      "options": [
+        "A csapat úgy döntött, hogy ezentúl írásban is csak tegeződni fognak.",
+        "Meg külön bocsánatkérő levelet küldött, hogy tisztázza a félreértést.",
+        "Az igazgató rangidősként maga javasolta, hogy térjenek át a tegezésre."
+      ],
+      "correct": 2
+    },
+    {
+      "id": "c1-32-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A tárgyalóban még megmarad a hivatalos hangnem, de a kávézóban már fesztelenül áttérhetünk a tegezésre.",
+      "options": [
+        "In the café we must stay formal, whereas in the boardroom we may use te.",
+        "Once we leave the office, we stop writing official minutes for the project.",
+        "In the boardroom the formal tone remains, while in the café we can relax into te."
+      ],
+      "correct": 2,
       "teaches": [
-        "past-conditional-volna"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-32-05-production-7",
+      "id": "c1-32-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about what a judge would have done if there had been no written rule, with *ha … volna, … volna*.",
-          "answer": "Ha nem lett volna írott szabály, a bíró az alapelvekből indult volna ki."
+          "prompt": "Write two lines reacting warmly when a senior director proposes switching to te ('áttér a tegezésre') with heartfelt thanks ('szívből jövő').",
+          "answer": "Nagyon köszönöm, igazán örülök, hogy áttérhetünk a tegezésre! Szívből jövő köszönet a kedves fogadtatásért!"
         }
       ],
       "teaches": [
-        "past-conditional-volna"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-32-05-check-8",
+      "id": "c1-32-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'If the rule had not been clear, the judge would have started from the principles'?",
+      "question": "Which sentence shows natural focus-splitting with the preverb *meg* in relaxed spoken Hungarian?",
       "options": [
-        "Ha a szabály nem lett volna világos, a bíró az alapelvekből indult volna ki.",
-        "Ha a szabály nem lett volna világos, a bíró az alapelvekből indul ki.",
-        "Ha a szabály nem lett volna világos, a bíró az alapelvekből indult ki."
+        "A hivatalos jegyzőkönyvet megtekinteni szíveskedjenek.",
+        "Közben én meg is néztem a csatolt fájlt, és jó lett.",
+        "Közben én is megnéztem a fájlt tárgyában lévő részt."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "past-conditional-volna"
+        "preverb-nuance-c1"
       ],
       "distractor_skills": {
-        "2": "past-tense-indefinite"
+        "0": "official-register"
       }
     }
   ]

@@ -6,72 +6,73 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Mit tett Kaán Károly?",
+      "question": "What does *Most ugrott be!* mean in everyday spoken Hungarian?",
       "options": [
-        "Erdőmérnök volt, aki az Alföld fásítását javasolta.",
-        "Mérnök volt, aki a Tisza átvágását tervezte.",
-        "Kertész volt, aki egzotikus növényeket gyűjtött."
+        "He stepped outside for a quick breath of air.",
+        "It just popped into my head, I remembered it.",
+        "She tripped over a suitcase right in the hallway."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-drying-alfold-vocab"
+        "c1-spoken-preverbs-aspect-vocab"
       ]
     },
     {
       "id": "c1-20-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A talajvíz szintje _____ csökken a forró nyári hónapokban.",
-      "hint": "alarmingly",
-      "english": "The groundwater level falls alarmingly in the hot summer months.",
-      "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "vészesen",
-        "drasztikusan"
-      ]
-    },
-    {
-      "id": "c1-20-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "alföldfásítás",
-          "erdősávok telepítése a síkság klímavédelméért"
+          "beugrik",
+          "to pop in; to spring to mind"
         ],
         [
-          "szélvédelem",
-          "fák ültetése a talaj porlódásának megakadályozására"
+          "feltűnik",
+          "to catch the eye; to turn up"
         ],
         [
-          "vízmérleg",
-          "a tájba érkező és onnan távozó víz egyensúlya"
+          "lebukik",
+          "to get caught red-handed"
         ],
         [
-          "tájökológia",
-          "a természeti elemek és az ember kölcsönhatásának tudománya"
+          "megúszik",
+          "to get away with, escape unscathed"
+        ],
+        [
+          "kibogoz",
+          "to untangle, sort out"
         ]
       ],
       "teaches": [
-        "c1-drying-alfold-vocab"
+        "c1-spoken-preverbs-aspect-vocab"
       ]
     },
     {
-      "id": "c1-20-05-reading-4",
-      "type": "multiple-choice",
-      "category": "reading",
+      "id": "c1-20-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "Pont a villamoson _____ be, hogy itthon hagytam a kulcsot.",
+      "hint": "beugrik, 3sg past, prefix be follows blank",
+      "answer": "ugrott",
+      "english": "Right on the tram it suddenly sprang to mind that I had left the key at home.",
+      "teaches": [
+        "preverb-nuance-c1"
+      ]
+    },
+    {
+      "id": "c1-20-05-practice-4",
+      "type": "fill-blank",
+      "category": "grammar",
       "stage": "practice",
-      "question": "A szöveg szerint mi történt a 19. századi folyószabályozások után?",
-      "options": [
-        "Megváltozott az Alföld vízháztartása.",
-        "Több eső esett a nyári hónapokban.",
-        "A folyók mentén nagy erdők nőttek."
-      ],
-      "correct": 0
+      "sentence": "Az előszobai rendetlenség miatt majdnem lebuktunk, de végül olcsón _____.",
+      "hint": "megúszik, 1pl definite past",
+      "answer": "megúsztuk",
+      "english": "Because of the mess in the hallway we nearly got exposed, but in the end we got off lightly.",
+      "teaches": [
+        "preverb-nuance-c1"
+      ]
     },
     {
       "id": "c1-20-05-practice-5",
@@ -79,57 +80,97 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "talajvízkészlet",
-        "vészesen",
-        "megcsappant",
-        "az",
-        "egész",
-        "Alföldön."
+        "Szerencsére",
+        "gyorsan",
+        "kibogoztuk",
+        "a",
+        "kínos",
+        "félreértést."
       ],
       "solution": [
-        "A",
-        "talajvízkészlet",
-        "vészesen",
-        "megcsappant",
-        "az",
-        "egész",
-        "Alföldön."
+        "Szerencsére",
+        "gyorsan",
+        "kibogoztuk",
+        "a",
+        "kínos",
+        "félreértést."
       ],
-      "english": "The groundwater reserve depleted alarmingly across the whole Great Plain.",
+      "english": "Luckily we quickly untangled the awkward misunderstanding.",
       "teaches": [
-        "scalar-adverbs"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-20-05-production-6",
+      "id": "c1-20-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Miért ijedt meg Meg, amikor megszólalt a kaputelefon?",
+      "options": [
+        "Mert a lift újra megállt a negyedik emeleten a nehéz asztallal.",
+        "Mert András véletlenül kiejtette a tortásdobozt a lépcsőházban.",
+        "Mert nem a futár érkezett, hanem Anna ugrott be váratlanul egy kávéra."
+      ],
+      "correct": 2
+    },
+    {
+      "id": "c1-20-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Mi tűnt fel Annának először, amikor belépett a lakásba?",
+      "options": [
+        "A konyhában rejtőzködő András hangos nevetése.",
+        "A félretolt fotel és a gyanúsan tiszta előszoba.",
+        "Az ajtó mellett hagyott hatalmas szerszámosláda."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-20-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Senkinek sem tűnt fel a nyitott doboz, pedig Károly biztos volt benne, hogy rögtön lebuknak.",
+      "options": [
+        "Nobody noticed the open box, even though Károly was sure they would be exposed right away.",
+        "Everyone stared at the open box because Károly forgot to hide it inside the cupboard.",
+        "Nobody wanted to open the box until Károly finished setting up the folding table."
+      ],
+      "correct": 0,
+      "teaches": [
+        "preverb-nuance-c1"
+      ]
+    },
+    {
+      "id": "c1-20-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a loss of trees or water with an adverb of speed or permanence.",
-          "answer": "Az Alföld talajának vízkészlete fokozatosan csökkent."
+          "prompt": "Write one crisp sentence summarizing the story using a derived adjective ('váratlan' or 'kibogozható') and 'lebukik' or 'megúszik'.",
+          "answer": "Anna váratlan látogatása miatt majdnem lebuktak, de végül nevetve megúszták a bakit."
         }
       ],
       "teaches": [
-        "scalar-adverbs"
+        "productive-word-formation"
       ]
     },
     {
-      "id": "c1-20-05-check-7",
+      "id": "c1-20-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja, hogy a csökkenés nagyon gyors és veszélyes?",
+      "question": "Which formal wording matches the brisk spoken sentence *A végén sajnos lebukott*?",
       "options": [
-        "A talajvíz vészesen csökken.",
-        "A talajvíz alig csökken.",
-        "A talajvíz mérsékelten csökken."
+        "A végén sajnos észrevétlenül maradt.",
+        "A végén sajnos gyorsan továbbhaladt.",
+        "A végén sajnos váratlanul lelepleződött."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "scalar-adverbs"
+        "register-shifting-c1"
       ]
     }
   ]

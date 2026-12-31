@@ -4,33 +4,37 @@
     {
       "id": "c1-27-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'miazma-elmélet'?",
+      "question": "Which sentence hedges the advice carefully rather than making an absolute claim?",
       "options": [
-        "Az elmélet szerint a rossz levegő okozza a betegséget.",
-        "Az elmélet szerint a betegséget a kezek viszik át.",
-        "Az elmélet szerint a betegség a hideg víztől ered."
+        "A késő esti képernyőzés bizonyára tönkreteszi az alvásminőséget.",
+        "A késő esti képernyőzés feltehetően rontja az alvásminőséget.",
+        "A késő esti képernyőzés kétségkívül elrontja az alvásminőséget."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-epidemiology-vocab"
-      ]
+        "epistemic-hedging"
+      ],
+      "distractor_skills": {
+        "0": "epistemic-modality",
+        "2": "epistemic-modality"
+      }
     },
     {
       "id": "c1-27-03-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A dogmákkal _____ a számok mást mutattak.",
-      "hint": "contrary to",
-      "english": "Contrary to the dogmas, the numbers showed something else.",
+      "sentence": "Egyetlen rövid séta _____ szünteti meg önmagában a tartós álmatlanságot.",
+      "hint": "hardly, unlikely to",
+      "english": "A single short walk is unlikely to eliminate persistent insomnia on its own.",
       "teaches": [
-        "contrastive-discourse-markers"
+        "epistemic-hedging"
       ],
       "answers": [
-        "szemben",
-        "ellentétben"
+        "aligha",
+        "nehezen"
       ]
     },
     {
@@ -40,24 +44,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "miazma-elmélet",
-          "a betegségeket a rossz levegőnek tulajdonító elmélet"
+          "álmatlanság",
+          "insomnia"
         ],
         [
-          "tekintélyelvű hierarchia",
-          "a rangidős professzorok megkérdőjelezhetetlen hatalma"
+          "alvásminőség",
+          "sleep quality"
         ],
         [
-          "statisztikai evidencia",
-          "számszerű adatokkal alátámasztott megdönthetetlen bizonyíték"
+          "kialvatlanság",
+          "sleep deprivation"
         ],
         [
-          "orvosi paradigmaváltás",
-          "az orvosi gondolkodás alapvető forradalmi átalakulása"
+          "tudatos jelenlét",
+          "mindfulness"
+        ],
+        [
+          "feltöltődés",
+          "recharging, restoration"
         ]
       ],
       "teaches": [
-        "c1-epidemiology-vocab"
+        "c1-mental-health-lifestyle-vocab"
       ]
     },
     {
@@ -65,16 +73,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Az orvosok elutasították az ötletet, a számok _____ mellette szóltak.",
-      "hint": "nevertheless",
-      "english": "The doctors rejected the idea; the numbers, nevertheless, spoke in its favour.",
+      "sentence": "A krónikus kialvatlanság hosszabb távon koncentrációzavart _____.",
+      "hint": "okoz, potential -hat/-het, 3sg",
+      "answer": "okozhat",
+      "english": "Chronic sleep deprivation may cause concentration difficulties in the long run.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "mindazonáltal",
-        "viszont",
-        "azonban"
+        "epistemic-modality"
       ]
     },
     {
@@ -83,86 +87,105 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "dogmákkal",
-        "szemben",
+        "Vélhetően",
         "a",
-        "számok",
-        "mást",
-        "mutattak."
+        "tudatos",
+        "jelenlét",
+        "is",
+        "segíthet",
+        "a",
+        "valódi",
+        "feltöltődésben."
       ],
       "solution": [
-        "A",
-        "dogmákkal",
-        "szemben",
+        "Vélhetően",
         "a",
-        "számok",
-        "mást",
-        "mutattak."
+        "tudatos",
+        "jelenlét",
+        "is",
+        "segíthet",
+        "a",
+        "valódi",
+        "feltöltődésben."
       ],
-      "english": "Contrary to the dogmas, the numbers showed something else.",
+      "english": "Presumably, mindfulness can also help with genuine restoration.",
       "teaches": [
-        "contrastive-discourse-markers"
+        "epistemic-hedging"
       ]
     },
     {
-      "id": "c1-27-03-dialogue-6",
+      "id": "c1-27-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Könnyen meglehet, hogy a kialvatlanság hátterében a késői kávézás és a stressz áll.",
+      "options": [
+        "Late coffee definitely causes no harm when stress levels stay low.",
+        "It may well be that late coffee and stress lie behind the sleep deprivation.",
+        "We already proved that morning coffee cured the insomnia last month."
+      ],
+      "correct": 1,
+      "teaches": [
+        "epistemic-modality"
+      ]
+    },
+    {
+      "id": "c1-27-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Professzor",
-          "text": "Az elmélet szerint a rossz levegő okozza a betegséget."
+          "speaker": "Károly",
+          "text": "Szerinted elég lesz, ha ezen a héten kétszer tíz percet sétálok este?"
         },
         {
-          "speaker": "Semmelweis",
-          "text": "A számok _____ azt mutatják, hogy a kezek viszik át a kórt."
-        },
-        {
-          "speaker": "Professzor",
-          "text": "Ezt még bizonyítani kell."
+          "speaker": "Anna",
+          "text": "_____"
         }
       ],
       "options": [
-        "viszont",
-        "ezért",
-        "mivel"
+        "Az elképzelhető, hogy kezdetnek segít, de aligha oldja meg az álmatlanságot.",
+        "Az természetes, hogy kezdetnek segít, de aligha nem oldja meg a gondot.",
+        "Az elképzelhető, hogy kezdetnek segít, és hamar megoldja az álmatlanságot."
       ],
       "correct": 0,
       "teaches": [
-        "contrastive-discourse-markers"
-      ]
+        "epistemic-hedging"
+      ],
+      "distractor_skills": {
+        "1": "litotes-understatement"
+      }
     },
     {
-      "id": "c1-27-03-production-7",
+      "id": "c1-27-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence that sets an old belief against the evidence, with *szerint … ezzel szemben*.",
-          "answer": "A miazma-elmélet szerint a rossz levegő okozza a kórt; ezzel szemben a számok a kezekre mutattak."
+          "prompt": "Offer cautious advice about improving sleep quality ('alvásminőség') using 'elképzelhető, hogy' or 'feltehetően' and '-hat/-het'.",
+          "answer": "Elképzelhető, hogy az esti képernyőmentes óra javíthatja az alvásminőséget."
         }
       ],
       "teaches": [
-        "contrastive-discourse-markers"
+        "epistemic-hedging"
       ]
     },
     {
-      "id": "c1-27-03-check-8",
+      "id": "c1-27-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat fejez ki ellentétet?",
+      "question": "Which sentence uses *aligha* grammatically without an unintended double negation?",
       "options": [
-        "Az orvosok elutasították az ötletet, a számok mindazonáltal mellette szóltak.",
-        "Az orvosok elutasították az ötletet, a számok tehát mellette szóltak.",
-        "Az orvosok elutasították az ötletet, a számok ezért mellette szóltak."
+        "A késői kávé aligha nem javítja az alvásminőséget.",
+        "A késői kávé nem aligha javítja az alvásminőséget.",
+        "A késői kávé aligha javítja az alvásminőséget."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "contrastive-discourse-markers"
+        "epistemic-hedging"
       ]
     }
   ]

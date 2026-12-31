@@ -4,32 +4,34 @@
     {
       "id": "c1-32-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az 'alapjogi kollízió'?",
+      "question": "Which sentence is the most natural everyday paraphrase of *Kérjük, szíveskedjen aláírni a dokumentumot!*?",
       "options": [
-        "Két alapjog ütközik egymással egy ügyben.",
-        "Egy alapjogot a parlament egyhangúan elfogad.",
-        "Két bíróság ugyanabban az ügyben dönt."
+        "Légy szíves, írd alá ezt a papírt!",
+        "Tisztelettel kérjük az aláírását!",
+        "Köteles vagy aláírni ezt a papírt!"
       ],
       "correct": 0,
       "teaches": [
-        "c1-fundamental-rights-vocab"
-      ]
+        "official-register"
+      ],
+      "distractor_skills": {
+        "1": "formal-address-on",
+        "2": "formal-obligation"
+      }
     },
     {
       "id": "c1-32-02-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Az arányosságot _____ teszt azt kérdezi, hogy elég enyhe-e a korlátozás.",
-      "hint": "vizsgál, present participle",
-      "english": "The test that examines proportionality asks whether the limitation is mild enough.",
+      "sentence": "A bérleti szerződés meghosszabbítása _____ kérjük szíves visszajelzését.",
+      "hint": "official postposition meaning concerning",
+      "answer": "tárgyában",
+      "english": "Concerning the extension of the lease, we kindly request your reply.",
       "teaches": [
-        "participial-clauses"
-      ],
-      "answers": [
-        "vizsgáló"
+        "official-register"
       ]
     },
     {
@@ -39,24 +41,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "arányossági teszt",
-          "annak vizsgálata, hogy a korlátozás arányos-e"
+          "tárgyában",
+          "concerning, regarding (official)"
         ],
         [
-          "lényeges tartalom",
-          "az alapjog magva, amely nem korlátozható"
+          "megtekinthető",
+          "available for viewing (official)"
         ],
         [
-          "legenyhébb eszköz elve",
-          "a cél elérése a legkisebb korlátozással"
+          "megkeresés",
+          "formal inquiry, written request"
         ],
         [
-          "legitim cél",
-          "olyan cél, amelyet az alkotmány elfogad"
+          "tájékoztatásul",
+          "for your information (official)"
+        ],
+        [
+          "maradok tisztelettel",
+          "I remain respectfully yours"
         ]
       ],
       "teaches": [
-        "c1-fundamental-rights-vocab"
+        "c1-register-shifting-vocab"
       ]
     },
     {
@@ -64,14 +70,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Az alkotmány által _____ jog nem korlátozható önkényesen.",
-      "hint": "véd, past participle",
-      "english": "A right protected by the constitution cannot be limited arbitrarily.",
+      "sentence": "A végleges jegyzőkönyv a belső hálózaton péntektől _____.",
+      "hint": "official adjective meaning available to view",
+      "answer": "megtekinthető",
+      "english": "The final minutes will be available for viewing on the internal network from Friday.",
       "teaches": [
-        "participial-clauses"
-      ],
-      "answers": [
-        "védett"
+        "official-register"
       ]
     },
     {
@@ -80,94 +84,99 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "jogot",
-        "korlátozó",
-        "törvénynek",
-        "arányosnak",
-        "kell",
-        "lennie."
+        "Tájékoztatásul",
+        "csatolom",
+        "a",
+        "megkeresésre",
+        "adott",
+        "hivatalos",
+        "válasz",
+        "tervezetét."
       ],
       "solution": [
-        "A",
-        "jogot",
-        "korlátozó",
-        "törvénynek",
-        "arányosnak",
-        "kell",
-        "lennie."
+        "Tájékoztatásul",
+        "csatolom",
+        "a",
+        "megkeresésre",
+        "adott",
+        "hivatalos",
+        "válasz",
+        "tervezetét."
       ],
-      "english": "A law that limits a right must be proportionate.",
+      "english": "For your information, I am attaching the draft of the official reply to the inquiry.",
       "teaches": [
-        "participial-clauses"
+        "official-register"
       ]
     },
     {
-      "id": "c1-32-02-dialogue-6",
+      "id": "c1-32-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Köszönjük szíves megkeresését, válaszunkat hamarosan elküldjük. Maradok tisztelettel.",
+      "english": "Thank you for your kind inquiry; we will send our reply shortly. Yours respectfully.",
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-32-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Ügyvéd",
-          "text": "Mikor alaptörvény-ellenes egy korlátozás?"
+          "speaker": "Meg",
+          "text": "Hogyan mondanád ezt a mondatot természetesen egy kollégának: 'A táblázat a linkre kattintva megtekinthető'?"
         },
         {
-          "speaker": "Alkotmányjogász",
-          "text": "Egy lényeges tartalmat _____ korlátozás mindig alaptörvény-ellenes."
-        },
-        {
-          "speaker": "Ügyvéd",
-          "text": "Értem: a jog magvához nem lehet nyúlni."
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "sértő",
-        "sértett",
-        "sértve"
+        "A táblázat megtekintése tárgyában kattintani szíveskedjék.",
+        "Itt a link, ezen simán meg tudod nézni a táblázatot.",
+        "A táblázatra hivatkozva kérjük szíves hozzájárulását."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participial-clauses"
-      ],
-      "distractor_skills": {
-        "1": "past-participle-adjective",
-        "2": "participle-actions"
-      }
+        "register-shifting-c1"
+      ]
     },
     {
-      "id": "c1-32-02-production-7",
+      "id": "c1-32-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a limitation that harms the essential content of a right, with a participle before the noun.",
-          "answer": "A jog lényeges tartalmát sértő korlátozás alaptörvény-ellenes."
+          "prompt": "Rewrite 'Köszi, hogy írtál a számla miatt!' in formal official Hungarian using 'megkeresés' and 'tárgyában'.",
+          "answer": "Köszönjük szíves megkeresését a számla rendezése tárgyában."
         }
       ],
       "teaches": [
-        "participial-clauses"
+        "official-register"
       ]
     },
     {
-      "id": "c1-32-02-check-8",
+      "id": "c1-32-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik kifejezés jelenti ezt: 'a law that limits a right'?",
+      "question": "Which closing line matches an email opening with *Tisztelt Igazgató Úr!*?",
       "options": [
-        "a jogot korlátozó törvény",
-        "a jogot korlátozva törvény",
-        "a jogot korlátozni törvény"
+        "Szia, várom a válaszod.",
+        "Üdvözlettel, szép napot.",
+        "Maradok tisztelettel."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "participial-clauses"
+        "official-register"
       ],
       "distractor_skills": {
-        "1": "participle-actions",
-        "2": "building-the-infinitive-the-suffix-ni"
+        "0": "register-shifting-c1",
+        "1": "register-shifting-c1"
       }
     }
   ]

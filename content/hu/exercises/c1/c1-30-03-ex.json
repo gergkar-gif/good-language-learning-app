@@ -4,17 +4,17 @@
     {
       "id": "c1-30-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'megosztott szuverenitás'?",
+      "question": "Which evaluative stance adverbial expresses surprise at how smoothly a blended family adjusted?",
       "options": [
-        "Az államok bizonyos döntéseket közös intézményekben hoznak meg.",
-        "Egy állam területe két országra oszlik.",
-        "Egy állam minden döntését egy másik állam hozza meg."
+        "Sajnálatos módon hamar összecsiszolódott az új mozaikcsalád.",
+        "Látszólag hamar összecsiszolódott az új mozaikcsalád.",
+        "Meglepő módon hamar összecsiszolódott az új mozaikcsalád."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-east-west-geopolitics-vocab"
+        "evaluative-stance"
       ]
     },
     {
@@ -22,16 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Egyfelől korlátozza a döntési szabadságot, _____ növeli a közös cselekvőképességet.",
-      "english": "On the one hand it limits freedom of decision, on the other it increases the common capacity to act.",
+      "sentence": "_____ módon a két testvér idővel eltávolodott egymástól, így kialakult köztük az elidegenedés.",
+      "hint": "regrettably, first word before módon",
+      "answer": "Sajnálatos",
+      "english": "Regrettably, the two siblings grew apart over time, and estrangement developed between them.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "másfelől",
-        "ugyanakkor",
-        "másrészt",
-        "viszont"
+        "evaluative-stance"
       ]
     },
     {
@@ -41,24 +37,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "megosztott szuverenitás",
-          "néhány kérdésben közös döntés"
+          "nemzedékváltás",
+          "generational shift"
         ],
         [
-          "szubszidiaritás",
-          "a döntést ott hozzák, ahol a legközelebb van a polgárokhoz"
+          "mozaikcsalád",
+          "blended family"
         ],
         [
-          "nemzeti önrendelkezés",
-          "a nemzet joga a saját sorsáról dönteni"
+          "munkamegosztás",
+          "division of labor"
         ],
         [
-          "kölcsönös függés",
-          "az államok egymásra utaltsága"
+          "háztartásvezetés",
+          "housekeeping, running a household"
+        ],
+        [
+          "elidegenedés",
+          "estrangement, alienation"
         ]
       ],
       "teaches": [
-        "c1-east-west-geopolitics-vocab"
+        "c1-family-generations-vocab"
       ]
     },
     {
@@ -66,14 +66,15 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Egyesek gyengítőnek tartják a közös döntéshozatalt. Ezzel _____ mások erősítőnek tartják.",
-      "english": "Some consider common decision-making weakening. In contrast, others consider it strengthening.",
+      "sentence": "_____ egyenlő a munkamegosztás, valójában azonban a háztartásvezetés főleg egy emberre hárul.",
+      "hint": "seemingly, adverb contrasting with valójában",
+      "english": "Seemingly the division of labor is equal, yet in reality running the household falls mostly on one person.",
       "teaches": [
-        "contrastive-discourse-markers"
+        "evaluative-stance"
       ],
       "answers": [
-        "szemben",
-        "ellentétben"
+        "Látszólag",
+        "Látszólagosan"
       ]
     },
     {
@@ -82,94 +83,105 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Egyfelől",
-        "korlátozza",
+        "Tagadhatatlanul",
+        "gyors",
+        "nemzedékváltás",
+        "zajlik",
         "a",
-        "döntési",
-        "szabadságot,",
-        "másfelől",
-        "növeli",
-        "a",
-        "cselekvőképességet."
+        "modern",
+        "városi",
+        "családokban."
       ],
       "solution": [
-        "Egyfelől",
-        "korlátozza",
+        "Tagadhatatlanul",
+        "gyors",
+        "nemzedékváltás",
+        "zajlik",
         "a",
-        "döntési",
-        "szabadságot,",
-        "másfelől",
-        "növeli",
-        "a",
-        "cselekvőképességet."
+        "modern",
+        "városi",
+        "családokban."
       ],
-      "english": "On the one hand it limits freedom of decision, on the other it increases the capacity to act.",
+      "english": "Undeniably, a rapid generational shift is taking place in modern urban families.",
       "teaches": [
-        "contrastive-discourse-markers"
+        "evaluative-stance"
       ]
     },
     {
-      "id": "c1-30-03-dialogue-6",
+      "id": "c1-30-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Érthető módon a szülők óvatosan fogadják a háztartásvezetés új szabályait.",
+      "options": [
+        "Understandably, the parents cautiously accept the new rules of housekeeping.",
+        "Oddly enough, the parents angrily reject every single housekeeping task.",
+        "Thankfully, the parents loudly announced the rules before dinner began."
+      ],
+      "correct": 0,
+      "teaches": [
+        "evaluative-stance"
+      ]
+    },
+    {
+      "id": "c1-30-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Politológus",
-          "text": "A közös döntéshozatal erősíti vagy gyengíti egy állam szuverenitását?"
+          "speaker": "Anna",
+          "text": "Hogy megy a közös élet az új mozaikcsaládban?"
         },
         {
-          "speaker": "Jogász",
-          "text": "Erről megoszlanak a vélemények: egyesek szerint gyengíti, _____ mások szerint erősíti."
-        },
-        {
-          "speaker": "Politológus",
-          "text": "Akkor a kérdés valóban vitatott."
+          "speaker": "András",
+          "text": "_____"
         }
       ],
       "options": [
-        "ezzel szemben",
-        "ennek ellenére",
-        "ezért"
+        "Sajnos az elején nehéz volt, és később csak még nehezebbé vált.",
+        "Szerencsére az elején nehéz volt, és mostanra remek a munkamegosztás.",
+        "Érthetően az elején nehéz volt, de szerencsére kialakult a munkamegosztás."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "distractor_skills": {
-        "1": "concessive-postpositions"
-      }
+        "evaluative-stance"
+      ]
     },
     {
-      "id": "c1-30-03-production-7",
+      "id": "c1-30-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one balanced sentence about a disputed question with *egyfelől … másfelől* and *mindazonáltal*.",
-          "answer": "A közös döntéshozatal egyfelől korlátozza a döntési szabadságot, másfelől növeli a cselekvőképességet; erről a szakemberek mindazonáltal máig vitatkoznak."
+          "prompt": "Contrast appearance and reality in household division of labor ('munkamegosztás') using 'látszólag' and 'valójában'.",
+          "answer": "Látszólag igazságos a munkamegosztás, valójában azonban a háztartásvezetés nagyrészt egy ember vállán marad."
         }
       ],
       "teaches": [
-        "contrastive-discourse-markers"
+        "evaluative-stance"
       ]
     },
     {
-      "id": "c1-30-03-check-8",
+      "id": "c1-30-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'According to some it weakens the state; according to others it strengthens it'?",
+      "question": "In which sentence does the expression function as a sentence-level evaluative stance adverbial rather than a manner adverb?",
       "options": [
-        "Egyesek szerint gyengíti az államot, mások szerint viszont erősíti.",
-        "Egyesek szerint gyengíti az államot, mások szerint ezért erősíti.",
-        "Egyesek szerint gyengíti az államot, mások szerint ennek ellenére erősíti."
+        "A nagymama érthetően magyarázta el a családi szabályt.",
+        "Érthető módon a nagymama a megszokott lakásában marad.",
+        "A két testvér érthetően és röviden írta le a gondot."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "contrastive-discourse-markers"
-      ]
+        "evaluative-stance"
+      ],
+      "distractor_skills": {
+        "0": "an-en-adverb",
+        "2": "an-en-adverb"
+      }
     }
   ]
 }

@@ -4,35 +4,33 @@
     {
       "id": "c1-20-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az *antropogén hatás*?",
+      "question": "Which sentence naturally says 'He didn't reveal the code' with correct prefix order?",
       "options": [
-        "Az ember okozta változás a természetben.",
-        "A természet saját, ember nélküli változása.",
-        "Az állatok vándorlása okozta változás."
+        "Nem kiadta a kért belépési kódot.",
+        "Nem adta ki a kért belépési kódot.",
+        "Ki nem adta a kért belépési kódot."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-drying-alfold-vocab"
-      ]
+        "preverb-nuance-c1"
+      ],
+      "distractor_skills": {
+        "0": "negation-with-nem"
+      }
     },
     {
       "id": "c1-20-01-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A hosszú aszály _____ a termés nagy része tönkrement.",
-      "hint": "as a result of",
-      "english": "As a result of the long drought, most of the harvest was ruined.",
+      "sentence": "A recepciós végül nem _____ a pótkulcsot, mert nem volt írásos engedélyünk.",
+      "hint": "átad, 3sg definite past, split after nem",
+      "answer": "adta át",
+      "english": "The receptionist eventually did not hand over the spare key because we had no written permission.",
       "teaches": [
-        "causal-postpositions"
-      ],
-      "answers": [
-        "következtében",
-        "folytán",
-        "nyomán",
-        "eredményeként"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -42,24 +40,32 @@
       "stage": "controlled",
       "pairs": [
         [
-          "ökológiai sérülékenység",
-          "a természet könnyen megsérül"
+          "átad",
+          "to hand over, pass on"
         ],
         [
-          "talajvízszint-süllyedés",
-          "a talajvíz egyre mélyebben van"
+          "kivesz",
+          "to take out; to rent; to take leave"
         ],
         [
-          "elsivatagosodás",
-          "a termékeny föld száraz pusztává válik"
+          "megadja magát",
+          "to give in, surrender"
         ],
         [
-          "aszálykár",
-          "a szárazság okozta veszteség"
+          "feladja a leckét",
+          "to pose a tough challenge"
+        ],
+        [
+          "felveszi a fonalat",
+          "to pick up the thread"
+        ],
+        [
+          "összeveszik",
+          "to fall out, have a row"
         ]
       ],
       "teaches": [
-        "c1-drying-alfold-vocab"
+        "c1-spoken-preverbs-aspect-vocab"
       ]
     },
     {
@@ -67,17 +73,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A sok erdőirtás _____ a dombok talaját elvitte a víz.",
-      "hint": "in the wake of",
-      "english": "In the wake of much deforestation, the water carried the soil of the hills away.",
+      "sentence": "Pont ma _____ a leckét a kazán, amikor vendégeket vártunk estére.",
+      "hint": "felad, 3sg definite past, split after pont ma",
+      "answer": "adta fel",
+      "english": "The boiler chose today of all days to give us a hard time when we were expecting guests tonight.",
       "teaches": [
-        "causal-postpositions"
-      ],
-      "answers": [
-        "nyomán",
-        "következtében",
-        "folytán",
-        "eredményeként"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -86,82 +87,98 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "csapadékhiány",
-        "következtében",
+        "Végül",
+        "meg",
+        "kellett",
+        "adnia",
+        "magát",
         "a",
-        "tavak",
-        "vize",
-        "eltűnt."
+        "fáradtságnak."
       ],
       "solution": [
-        "A",
-        "csapadékhiány",
-        "következtében",
+        "Végül",
+        "meg",
+        "kellett",
+        "adnia",
+        "magát",
         "a",
-        "tavak",
-        "vize",
-        "eltűnt."
+        "fáradtságnak."
       ],
-      "english": "As a result of the lack of rain, the water of the lakes disappeared.",
+      "english": "In the end he had to give in to exhaustion.",
       "teaches": [
-        "causal-postpositions"
+        "preverb-nuance-c1"
       ]
     },
     {
-      "id": "c1-20-01-dialogue-6",
+      "id": "c1-20-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Pénteken kiveszek egy nap szabadságot, mert Andrásék egy kisebb lakást vesznek ki a körúton.",
+      "options": [
+        "I am handing in my notice on Friday because András rented a larger house outside the city.",
+        "I am buying train tickets on Friday because András is selling his flat near the riverbank.",
+        "I am taking a day off on Friday because András and family are renting a flat on the boulevard."
+      ],
+      "correct": 2,
+      "teaches": [
+        "preverb-nuance-c1"
+      ]
+    },
+    {
+      "id": "c1-20-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Hidrológus",
-          "text": "Miért maradt szárazon az Alföld?"
+          "speaker": "Meg",
+          "text": "Tegnap óta alig beszélnek egymással, mert összevesztek a költözésen."
         },
         {
-          "speaker": "Klímaszakértő",
-          "text": "A túl sok csatorna kiépítése _____ a talajvíz nem tudott visszatérni."
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "folytán",
-        "ellenére",
-        "helyett"
+        "Adj nekik egy estét, aztán majd nyugodtan felveszik a fonalat.",
+        "Adj nekik egy estét, aztán majd azonnal feladják a fonalat.",
+        "Adj nekik egy estét, aztán majd könnyedén elveszik a fonalat."
       ],
       "correct": 0,
       "teaches": [
-        "causal-postpositions"
+        "preverb-nuance-c1"
       ]
     },
     {
-      "id": "c1-20-01-production-7",
+      "id": "c1-20-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a drought with *következtében*, *folytán* or *nyomán*.",
-          "answer": "A hosszú aszály következtében a talajvíz egyre mélyebben van."
+          "prompt": "Write a sentence saying it is essential that someone hands over ('átad') the keys tonight, using 'szükség van rá, hogy...'.",
+          "answer": "Szükség van rá, hogy Károly még ma este átadja a kulcsokat."
         }
       ],
       "teaches": [
-        "causal-postpositions"
+        "preverb-nuance-c1"
       ]
     },
     {
-      "id": "c1-20-01-check-8",
+      "id": "c1-20-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja meg az okot?",
+      "question": "Which sentence keeps prefix order accurate inside both neutral and negated *hogy*-clauses?",
       "options": [
-        "A szárazság következtében kiszáradtak a kutak.",
-        "A szárazság ellenére kiszáradtak a kutak.",
-        "A szárazság helyett kiszáradtak a kutak."
+        "Szükség van rá, hogy átadja a szerződést, de ne adja ki az adatokat.",
+        "Szükség van rá, hogy adja át a szerződést, de ne kiadja az adatokat.",
+        "Szükség van rá, hogy átadja a szerződést, de ne kiadja az adatokat."
       ],
       "correct": 0,
       "teaches": [
-        "causal-postpositions"
+        "preverb-nuance-c1"
       ]
     }
   ]

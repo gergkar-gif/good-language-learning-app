@@ -4,33 +4,33 @@
     {
       "id": "c1-36-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a *hatalommegosztás*?",
+      "question": "Which sentence uses a formal adverbial participle in *-ván/-vén* to deliver a crisp, *sallangmentes* point?",
       "options": [
-        "A törvényhozás, a végrehajtás és a bíráskodás külön intézményeké.",
-        "A parlament minden ügyben egyedül dönt, mások nem szólhatnak bele.",
-        "Az államfő a hatalmat átadja a legidősebb tisztviselőnek."
+        "Megértve majd a szöveget, elcsépelt és közhelyes kifejezést keresek benne.",
+        "Megértvén a helyzet lényegét, velős és frappáns választ fogalmazott meg.",
+        "Megérteni a helyzet lényegét, velős és frappáns választ fogalmazott meg."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-democratic-tradition-vocab"
-      ]
+        "non-finite-stylistics-c1"
+      ],
+      "distractor_skills": {
+        "0": "participle-actions"
+      }
     },
     {
       "id": "c1-36-02-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Aki szabad, annak van _____.",
-      "hint": "szabad, abstract noun",
-      "english": "He who is free has freedom.",
+      "sentence": "A szerkesztő azonnal kihúzta az _____ fordulatot a bekezdésből.",
+      "hint": "alap + -atlan: unfounded / baseless",
+      "answer": "alaptalan",
+      "english": "The editor immediately cut the unfounded phrase from the paragraph.",
       "teaches": [
-        "sag-seg-nouns"
-      ],
-      "answers": [
-        "szabadsága",
-        "szabadság"
+        "productive-word-formation"
       ]
     },
     {
@@ -40,24 +40,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "hatalommegosztás",
-          "separation of powers"
+          "frappáns",
+          "pithy, snappy, sharp"
         ],
         [
-          "népoktatás",
-          "public education"
+          "sallangmentes",
+          "unadorned, frill-free, crisp"
         ],
         [
-          "lelkiismereti szabadság",
-          "freedom of conscience"
+          "velős",
+          "concise and substantive, meaty"
         ],
         [
-          "jogegyenlőség",
-          "equality before the law"
+          "elcsépelt",
+          "hackneyed, overused, clichéd"
+        ],
+        [
+          "közhelyes",
+          "commonplace, cliché-ridden"
         ]
       ],
       "teaches": [
-        "c1-democratic-tradition-vocab"
+        "c1-own-voice-c1-hu-vocab"
       ]
     },
     {
@@ -65,14 +69,16 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A lelkiismereti _____ azt jelenti, hogy mindenki a saját hite szerint élhet.",
-      "hint": "szabad, abstract noun",
-      "english": "Freedom of conscience means that everybody may live according to his or her own faith.",
+      "sentence": "Őszintén szólva úgy _____, hogy ezt a közhelyes mondatot könnyen ki tudjuk váltani.",
+      "hint": "vél, 1sg definite present before hogy-clause",
+      "english": "To be honest, I believe that we can easily replace this cliché-ridden sentence.",
       "teaches": [
-        "sag-seg-nouns"
+        "definite-indefinite-complex"
       ],
       "answers": [
-        "szabadság"
+        "vélem",
+        "gondolom",
+        "látom"
       ]
     },
     {
@@ -81,99 +87,92 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "jogegyenlőség",
-        "azt",
-        "jelenti,",
-        "hogy",
+        "Károly",
+        "ragaszkodott",
         "a",
-        "törvény",
-        "mindenkire",
-        "egyformán",
-        "vonatkozik."
+        "sallangmentes,",
+        "velős",
+        "megfogalmazáshoz."
       ],
       "solution": [
-        "A",
-        "jogegyenlőség",
-        "azt",
-        "jelenti,",
-        "hogy",
+        "Károly",
+        "ragaszkodott",
         "a",
-        "törvény",
-        "mindenkire",
-        "egyformán",
-        "vonatkozik."
+        "sallangmentes,",
+        "velős",
+        "megfogalmazáshoz."
       ],
-      "english": "Equality before the law means that the law applies to everybody in the same way.",
+      "english": "Károly insisted on unadorned, concise phrasing.",
       "teaches": [
-        "sag-seg-nouns"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-36-02-dialogue-6",
+      "id": "c1-36-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A szerződés módosításának tárgyában holnap küldjük el a végleges álláspontunkat.",
+      "english": "Regarding the amendment to the contract, we will send our final position tomorrow.",
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-36-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Történész",
-          "text": "Mit jelent a lelkiismereti szabadság?"
+          "speaker": "Anna",
+          "text": "Mit gondolsz erről a nyitó bekezdésről?"
         },
         {
-          "speaker": "Tanár",
-          "text": "Azt, hogy senki sem _____ másokat a saját hitére."
-        },
-        {
-          "speaker": "Történész",
-          "text": "Ez a vallásszabadság alapja."
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "kényszeríthet",
-        "kényszeríthetik",
-        "kényszeríteni"
+        "Szeretem, mert eléggé elcsépelt, így az olvasó jól pihenhet olvasás közben.",
+        "Úgy látom, még rövidíthetünk rajta, mert így kissé közhelyesnek hangzik.",
+        "Úgy látok, még rövidíthetünk rajta, mert így kissé közhelyesnek hangzik."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "potential-hat-het"
-      ],
-      "distractor_skills": {
-        "2": "building-the-infinitive-the-suffix-ni"
-      }
+        "definite-indefinite-complex"
+      ]
     },
     {
-      "id": "c1-36-02-production-7",
+      "id": "c1-36-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a right, with a noun in *-ság/-ség*.",
-          "answer": "A jogegyenlőség azt jelenti, hogy a törvény mindenkire egyformán vonatkozik."
+          "prompt": "Rewrite the idea 'When we noticed the cliché, we chose a pithy reply' using an inflected infinitive or '-ván/-vén' participle ('frappáns').",
+          "answer": "Észrevévén az elcsépelt fordulatot, egy sokkal frappánsabb mondatot választottunk helyette."
         }
       ],
       "teaches": [
-        "sag-seg-nouns"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-36-02-check-8",
+      "id": "c1-36-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik szó illik a mondatba? A törvény előtt mindenki egyenlő: ez a _____ elve.",
+      "question": "Which sentence applies the exact governed case for *bővelkedik* ('abounds in')?",
       "options": [
-        "jogegyenlőség",
-        "jogegyenlő",
-        "jogegyenlően"
+        "Az írás frappáns példákhoz bővelkedik.",
+        "Az írás frappáns példákról bővelkedik.",
+        "Az írás frappáns példákban bővelkedik."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "sag-seg-nouns"
-      ],
-      "distractor_skills": {
-        "2": "an-en-adverb"
-      }
+        "verb-case-governance-c1"
+      ]
     }
   ]
 }

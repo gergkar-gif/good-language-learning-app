@@ -4,32 +4,34 @@
     {
       "id": "c1-35-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit mér az *információs entrópia*?",
+      "question": "Which sentence opens a formal keynote speech (*nyitóbeszéd*) with polished oratory framing?",
       "options": [
-        "Azt, hogy mennyire bizonytalan egy üzenet tartalma előre.",
-        "Azt, hogy mennyibe kerül egy üzenet elküldése.",
-        "Azt, hogy milyen gyorsan halad egy üzenet a kábelben."
+        "Engedjék meg, hogy először a vezérgondolatra mutassak rá.",
+        "Engedjék meg, hogy először a vezérgondolatra mutatok rá.",
+        "Engedjék meg, hogy először a vezérgondolatra mutatnék rá."
       ],
       "correct": 0,
       "teaches": [
-        "c1-digital-ethics-vocab"
-      ]
+        "essay-oratory-style"
+      ],
+      "distractor_skills": {
+        "1": "definite-indefinite-complex",
+        "2": "nek-conditional"
+      }
     },
     {
       "id": "c1-35-01-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Könnyen _____, hogy a zaj miatt hiba került az üzenetbe.",
-      "hint": "may (be possible)",
-      "english": "It may well be that an error got into the message because of noise.",
+      "sentence": "A rövid felvezetés végén hadd _____ előre a beszélgetés három fő pontját.",
+      "hint": "vetít, 1sg definite subjunctive, preverb előre follows blank",
+      "answer": "vetítsem",
+      "english": "At the end of the brief lead-in, let me preview the three main points of the talk.",
       "teaches": [
-        "epistemic-modality"
-      ],
-      "answers": [
-        "meglehet"
+        "essay-oratory-style"
       ]
     },
     {
@@ -39,24 +41,32 @@
       "stage": "controlled",
       "pairs": [
         [
-          "információs entrópia",
-          "information entropy"
+          "nyitóbeszéd",
+          "opening speech, keynote address"
         ],
         [
-          "kibernetikai visszacsatolás",
-          "cybernetic feedback loop"
+          "vezérgondolat",
+          "central thesis, guiding idea"
         ],
         [
-          "zaj és redundancia",
-          "noise and redundancy"
+          "felvezetés",
+          "lead-in, opening framing"
         ],
         [
-          "információelmélet",
-          "information theory"
+          "hangsúlyozás",
+          "emphasis, vocal stress"
+        ],
+        [
+          "szünetet tart",
+          "to pause deliberately"
+        ],
+        [
+          "előrevetít",
+          "to foreshadow, to preview"
         ]
       ],
       "teaches": [
-        "c1-digital-ethics-vocab"
+        "c1-public-speaking-presentations-vocab"
       ]
     },
     {
@@ -64,14 +74,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Nem _____, hogy az adatok egy része elveszett az átvitel közben.",
-      "hint": "impossible (adjective)",
-      "english": "It is not impossible that part of the data was lost in transmission.",
+      "sentence": "A nyitóbeszédben nemcsak az adatokra, _____ a személyes tapasztalatra is támaszkodunk.",
+      "hint": "correlative pair meaning but also",
+      "answer": "hanem",
+      "english": "In the opening speech we draw not only on the data, but also on personal experience.",
       "teaches": [
-        "epistemic-modality"
-      ],
-      "answers": [
-        "kizárt"
+        "essay-oratory-style"
       ]
     },
     {
@@ -80,89 +88,109 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "jelben",
-        "zaj",
-        "kellett,",
-        "hogy",
-        "legyen."
+        "Érdemes",
+        "itt",
+        "egy",
+        "rövid",
+        "szünetet",
+        "tartani",
+        "a",
+        "tiszta",
+        "hangsúlyozás",
+        "kedvéért."
       ],
       "solution": [
-        "A",
-        "jelben",
-        "zaj",
-        "kellett,",
-        "hogy",
-        "legyen."
+        "Érdemes",
+        "itt",
+        "egy",
+        "rövid",
+        "szünetet",
+        "tartani",
+        "a",
+        "tiszta",
+        "hangsúlyozás",
+        "kedvéért."
       ],
-      "english": "There must have been noise in the signal.",
+      "english": "It is worth pausing briefly here for the sake of clear emphasis.",
       "teaches": [
-        "epistemic-modality"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-35-01-dialogue-6",
+      "id": "c1-35-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A felvezetés után előrevetítem, mely három kérdés alkotja a vezérgondolatot.",
+      "options": [
+        "After the lead-in, I will preview which three questions form the central thesis.",
+        "After the conclusion, I will summarise which three speakers joined the main panel.",
+        "Before the lead-in, I will remove the three questions that weakened the opening talk."
+      ],
+      "correct": 0,
+      "teaches": [
+        "essay-oratory-style"
+      ]
+    },
+    {
+      "id": "c1-35-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Adattudós",
-          "text": "Miért nem érte el az üzenet a címzettet?"
+          "speaker": "Károly",
+          "text": "Hogyan indítsam a konferencia nyitóbeszédét, hogy ne legyen száraz?"
         },
         {
-          "speaker": "Kibernetikus",
-          "text": "Könnyen meglehet, hogy a zaj _____ a jelet."
-        },
-        {
-          "speaker": "Adattudós",
-          "text": "Akkor érdemes újra elküldeni."
+          "speaker": "Anna",
+          "text": "_____"
         }
       ],
       "options": [
-        "megzavarta",
-        "megzavarni",
-        "megzavarva"
+        "Először csak olvasd fel lassan a tartalomjegyzék minden egyes sorát.",
+        "Indíts egy erős vezérgondolattal, és utána tarts egy rövid szünetet.",
+        "Kezdd a legutolsó diával, hogy a közönség rögtön a végét láthassa."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "epistemic-modality"
-      ],
-      "distractor_skills": {
-        "1": "building-the-infinitive-the-suffix-ni",
-        "2": "participle-actions"
-      }
+        "essay-oratory-style"
+      ]
     },
     {
-      "id": "c1-35-01-production-7",
+      "id": "c1-35-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about what may have gone wrong in a message, with *nem kizárt, hogy*.",
-          "answer": "Nem kizárt, hogy a zaj miatt hiba került az üzenetbe."
+          "prompt": "Open a formal talk using 'Engedjék meg, hogy...' and state your central thesis ('vezérgondolat') with 'nemcsak..., hanem... is'.",
+          "answer": "Engedjék meg, hogy előrevetítsem a vezérgondolatot: nemcsak a számokra, hanem a valódi történetekre is figyelnünk kell."
         }
       ],
       "teaches": [
-        "epistemic-modality"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-35-01-check-8",
+      "id": "c1-35-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat fejez ki lehetőséget?",
+      "question": "Which transition best maintains a high-register oratory cadence between sections of a speech?",
       "options": [
-        "Nem kizárt, hogy a zaj megzavarta a jelet.",
-        "A zaj megzavarta a jelet, ezt a mérés mutatta.",
-        "A zaj nem zavarta meg a jelet, ez biztos."
+        "Oké, ugorjunk rá a következő dologra, ami még itt van.",
+        "Na jó, hagyjuk ezt a részt, nézzük meg gyorsan a többit.",
+        "Térjünk át most a következő, legalább ilyen fontos kérdésre."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "epistemic-modality"
-      ]
+        "essay-oratory-style"
+      ],
+      "distractor_skills": {
+        "0": "spoken-discourse-particles",
+        "1": "spoken-discourse-particles"
+      }
     }
   ]
 }

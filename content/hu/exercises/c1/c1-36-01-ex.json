@@ -4,17 +4,17 @@
     {
       "id": "c1-36-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a *passzív ellenállás*?",
+      "question": "Which sentence uses balanced antithesis (*nem arról van szó, hogy..., hanem arról, hogy...*) to present a mature, persuasive point?",
       "options": [
-        "Erőszak nélkül nem hajtják végre a törvénytelen rendeleteket.",
-        "Fegyveres felkelést szerveznek a hatalom ellen idegen segítséggel.",
-        "A hatalom minden rendeletét szó nélkül végrehajtják az irodákban."
+        "Nem arról van szó, hogy hibátlanul beszéljünk, hanem arról, hogy őszintén szóljunk.",
+        "Arról van szó, hogy hibátlanul beszéljünk, sőt, arról is, hogy szótárakat magoljunk.",
+        "Nemcsak hibátlanul beszéljünk, hanem ugyanakkor ne is merjünk saját véleményt mondani."
       ],
       "correct": 0,
       "teaches": [
-        "c1-democratic-tradition-vocab"
+        "rhetorical-argument"
       ]
     },
     {
@@ -22,14 +22,15 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A törvénytelen rendeletet nem _____ végre.",
-      "hint": "hajt (to carry), 3pl past definite",
-      "english": "The unlawful decree was not carried out.",
+      "sentence": "A kérdés _____ valójában az, hogyan maradhat önazonos a hangvételünk.",
+      "hint": "noun, possessive 3sg: the core/essence",
+      "english": "The essence of the question is actually how our tone can remain true to ourselves.",
       "teaches": [
-        "agentless-constructions"
+        "framing-markers"
       ],
       "answers": [
-        "hajtották"
+        "lényege",
+        "veleje"
       ]
     },
     {
@@ -39,24 +40,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "passzív ellenállás",
-          "passive resistance"
+          "kiérlelt",
+          "thoroughly matured, well-crafted"
         ],
         [
-          "alkotmányos jogfolytonosság",
-          "constitutional continuity"
+          "meggyőző erejű",
+          "compelling, persuasive"
         ],
         [
-          "oktrojált rendelet",
-          "imposed decree"
+          "egyéni hangvétel",
+          "individual tone, personal voice"
         ],
         [
-          "önkényuralom",
-          "arbitrary rule"
+          "önazonos",
+          "true to oneself, authentic"
+        ],
+        [
+          "finomít",
+          "to refine, to nuance"
         ]
       ],
       "teaches": [
-        "c1-democratic-tradition-vocab"
+        "c1-own-voice-c1-hu-vocab"
       ]
     },
     {
@@ -64,14 +69,15 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Az adót nem _____ be, de fegyvert sem fogtak.",
-      "hint": "fizet, 3pl past definite",
-      "english": "The tax was not paid, but no weapons were taken up either.",
+      "sentence": "Ez a kiérlelt érv _____ felszínes; sőt, kifejezetten meggyőző erejű.",
+      "hint": "scalar adverb: far from",
+      "english": "This well-crafted argument is far from superficial; in fact, it is distinctly compelling.",
       "teaches": [
-        "agentless-constructions"
+        "scalar-adverbs"
       ],
       "answers": [
-        "fizették"
+        "korántsem",
+        "közel sem"
       ]
     },
     {
@@ -80,88 +86,100 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "törvénytelen",
-        "rendeleteket",
-        "nem",
-        "hajtották",
-        "végre."
+        "Végső",
+        "soron",
+        "az",
+        "egyéni",
+        "hangvétel",
+        "számít",
+        "a",
+        "leginkább."
       ],
       "solution": [
-        "A",
-        "törvénytelen",
-        "rendeleteket",
-        "nem",
-        "hajtották",
-        "végre."
+        "Végső",
+        "soron",
+        "az",
+        "egyéni",
+        "hangvétel",
+        "számít",
+        "a",
+        "leginkább."
       ],
-      "english": "The unlawful decrees were not carried out.",
+      "english": "Ultimately, an individual tone matters most of all.",
       "teaches": [
-        "agentless-constructions"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-36-01-dialogue-6",
+      "id": "c1-36-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Minél inkább finomítjuk a saját álláspontunkat, annál hitelesebben hatnak a szavaink.",
+      "options": [
+        "The louder we repeat our main objection, the sooner the room agrees with us.",
+        "The more we nuance our own position, the more credibly our words come across.",
+        "The fewer details we include in a speech, the easier the ending becomes to recall."
+      ],
+      "correct": 1,
+      "teaches": [
+        "essay-oratory-style"
+      ]
+    },
+    {
+      "id": "c1-36-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Jogtörténész",
-          "text": "Mit jelentett a passzív ellenállás a gyakorlatban?"
+          "speaker": "András",
+          "text": "Attól tartok, ha finomítom a kritikát, elveszíti az erejét."
         },
         {
-          "speaker": "Kutató",
-          "text": "Azt, hogy a rendeletet nem _____ végre, de fegyvert sem fogtak."
-        },
-        {
-          "speaker": "Jogtörténész",
-          "text": "Tehát erőszak nélkül tiltakoztak."
+          "speaker": "Meg",
+          "text": "_____"
         }
       ],
       "options": [
-        "hajtották",
-        "hajtják",
-        "hajtani"
+        "A finomítás inkább eltereli a figyelmet, ezért érdemes elhagyni az összes példát.",
+        "A túlzott udvariasság csak gyengíti a vitát, úgyhogy mondd ki nyersen a véleményed.",
+        "Éppen ellenkezőleg: nem a hangosság győz meg, hanem a kiérlelt, arányos érvelés."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "agentless-constructions"
-      ],
-      "distractor_skills": {
-        "1": "present-tense-routine-language",
-        "2": "building-the-infinitive-the-suffix-ni"
-      }
+        "rhetorical-argument"
+      ]
     },
     {
-      "id": "c1-36-01-production-7",
+      "id": "c1-36-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about passive resistance, saying what was not done.",
-          "answer": "A törvénytelen rendeletet nem hajtották végre."
+          "prompt": "Write a poised, balanced sentence using 'Minél inkább..., annál...' about how nuancing your ideas strengthens your personal voice ('egyéni hangvétel').",
+          "answer": "Minél inkább vállalom a saját egyéni hangvételemet, annál önazonosabban és meggyőzőbben szólalok meg."
         }
       ],
       "teaches": [
-        "agentless-constructions"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-36-01-check-8",
+      "id": "c1-36-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which closing line integrates a concluding marker cleanly without stacking two markers together?",
       "options": [
-        "A rendeletet nem hajtották végre.",
-        "A rendeletet nem hajtottak végre.",
-        "A rendelet nem hajtották végre."
+        "Összességében tehát a hiteles hang többet ér a merev tökéletességnél.",
+        "Összességében végső soron a hiteles hang többet ér a merev szabályoknál.",
+        "Összességében pedig ráadásul a hiteles hang miatt kár gondolkodni rajta."
       ],
       "correct": 0,
       "teaches": [
-        "agentless-constructions"
+        "conclusive-markers"
       ]
     }
   ]

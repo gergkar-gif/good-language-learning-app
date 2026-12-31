@@ -6,15 +6,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik kifejezés mondja meg a fertőzés okát?",
+      "question": "Which sentence governs the verb *meggyőz* correctly?",
       "options": [
-        "a kezek érintkezése következtében",
-        "a kezek érintkezése ellenére",
-        "a kezek érintkezése helyett"
+        "Meggyőzte a barátját azzal, hogy a határhúzás szükséges.",
+        "Meggyőzte a barátját arról, hogy a határhúzás szükséges.",
+        "Meggyőzte a barátját ahhoz, hogy a határhúzás szükséges."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "causal-postpositions"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -22,15 +22,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik szerkezet helyes?",
+      "question": "Which evaluative phrase fits naturally before reporting good news about a calmer team schedule?",
       "options": [
-        "a fertőzést megelőző szabály",
-        "a fertőzést megelőzve szabály",
-        "a fertőzést megelőzés szabály"
+        "Riasztó módon a csapat végre visszavett a tempóból.",
+        "Sajnálatos módon a csapat végre visszavett a tempóból.",
+        "Megnyugtató módon a csapat végre visszavett a tempóból."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "participial-clauses"
+        "evaluative-stance"
       ]
     },
     {
@@ -40,83 +40,83 @@
       "stage": "recognize",
       "pairs": [
         [
-          "kóroktan",
-          "a betegségek kiváltó okainak tudománya"
+          "kiégés",
+          "burnout"
         ],
         [
-          "antiszepszis",
-          "kórokozók elpusztítása fertőtlenítéssel"
+          "határhúzás",
+          "setting boundaries"
         ],
         [
-          "primum non nocere",
-          "a 'mindenekelőtt ne árts' orvosetikai alapelve"
+          "kialvatlanság",
+          "sleep deprivation"
         ],
         [
-          "korszakalkotó áttörés",
-          "történelmi jelentőségű tudományos felfedezés"
+          "sebezhetőség",
+          "vulnerability"
         ],
         [
-          "anyák megmentője",
-          "Semmelweis Ignác közismert jelzője"
+          "kiegyensúlyozottság",
+          "emotional balance"
         ]
       ],
       "teaches": [
-        "c1-epidemiology-vocab"
+        "c1-mental-health-lifestyle-vocab"
       ]
     },
     {
       "id": "c1-27-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Kórokozók elpusztítása fertőtlenítéssel: ez az _____.",
-      "hint": "antisepsis",
-      "english": "Destroying pathogens by disinfection: this is antisepsis.",
+      "sentence": "A pszichológus szerint tartsuk magunkat a tervhez, és ragaszkodjunk a _____.",
+      "hint": "pihenőidő, -hoz/-hez/-höz allative",
+      "answer": "pihenőidőhöz",
+      "english": "According to the psychologist, let's stick to the plan and hold firmly to rest time.",
       "teaches": [
-        "c1-epidemiology-vocab"
-      ],
-      "answer": "antiszepszis"
+        "verb-case-governance-c1"
+      ]
     },
     {
       "id": "c1-27-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A 'primum non _____' elv az orvosi etika alapja.",
-      "hint": "Latin: to harm",
-      "english": "The 'primum non nocere' principle is the basis of medical ethics.",
+      "sentence": "Az esti hírolvasás _____ rontja a nyugodt elalvást.",
+      "hint": "presumably, epistemic adverb",
+      "english": "Reading the news at night presumably worsens calm falling asleep.",
       "teaches": [
-        "c1-epidemiology-vocab"
+        "epistemic-hedging"
       ],
-      "answer": "nocere"
+      "answers": [
+        "feltehetően",
+        "vélhetően",
+        "valószínűleg",
+        "feltehetőleg"
+      ]
     },
     {
       "id": "c1-27-consolidation-6",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A kórokozókat _____ oldat fertőtlenítette a kezet.",
-      "hint": "elpusztít, present participle",
-      "answer": "elpusztító",
-      "english": "The solution that kills pathogens disinfected the hands.",
+      "sentence": "A túlhajszolt napirend hosszabb távon egyszerűen _____.",
+      "hint": "fenntart, un-able adjective -hatatlan/-hetetlen",
+      "answer": "fenntarthatatlan",
+      "english": "An overworked schedule is simply unsustainable in the long run.",
       "teaches": [
-        "participial-clauses"
+        "productive-word-formation"
       ]
     },
     {
       "id": "c1-27-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "A miazma-elmélettel _____ a számok a kezekre mutattak.",
-      "hint": "contrary to",
-      "english": "Contrary to the miasma theory, the numbers pointed to the hands.",
+      "sentence": "Végül is az álmatlanság ellen aligha elég egyetlen szabad délután.",
+      "english": "After all, a single free afternoon is hardly enough against insomnia.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "szemben",
-        "ellentétben"
+        "epistemic-hedging"
       ]
     },
     {
@@ -124,16 +124,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "A betegek biztonsága a kórházban _____ javult.",
-      "hint": "considerably",
-      "english": "The safety of the patients in the hospital improved considerably.",
+      "sentence": "A múlt heti vitát még nem _____ fel igazán, ezért feszült.",
+      "hint": "feldolgoz, 3sg past definite, preverb follows verb",
+      "answer": "dolgozta",
+      "english": "He has not really processed last week's argument yet, which is why he is tense.",
       "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "számottevően",
-        "drasztikusan",
-        "jelentősen"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -141,71 +137,104 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "context",
-      "question": "Melyik mondat állítja szembe a hiedelmet a számokkal?",
+      "question": "Which reply best combines cautious hedging with a practical coping suggestion?",
       "options": [
-        "A miazma-elmélet szerint a rossz levegő okozza a kórt; ezzel szemben a számok a kezekre mutattak.",
-        "A miazma-elmélet szerint a rossz levegő okozza a kórt; ezért a számok a kezekre mutattak.",
-        "A miazma-elmélet szerint a rossz levegő okozza a kórt; ráadásul a számok a kezekre mutattak."
+        "Az elképzelhető, hogy a tudatos jelenlét enyhíthet a feszültségen.",
+        "Az biztos, hogy a tudatos jelenlét eltörölheti a munkahelyi nyomást.",
+        "Az kizárt, hogy a tudatos jelenlét enyhíthet a napi feszültségen."
       ],
       "correct": 0,
       "teaches": [
-        "contrastive-discourse-markers"
+        "epistemic-modality"
       ]
     },
     {
       "id": "c1-27-consolidation-10",
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Károly",
+          "text": "Hülyeségnek tűnik, hogy szakemberhez forduljak csak a fáradtság miatt?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Következésképpen nem, elvégre szakember nélkül nem létezhet pihenés.",
+        "Egyáltalán nem, tulajdonképpen az öngondoskodás része a segítségkérés.",
+        "Sajnálatos módon igen, hiszen aki fáradt, annak magának kell bírnia."
+      ],
+      "correct": 1,
+      "teaches": [
+        "spoken-discourse-particles"
+      ],
+      "distractor_skills": {
+        "0": "conclusive-markers",
+        "2": "evaluative-stance"
+      }
+    },
+    {
+      "id": "c1-27-consolidation-11",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "produce",
       "tiles": [
-        "A",
-        "betegbiztonság",
-        "az",
-        "orvos",
-        "legfontosabb",
-        "kötelessége."
+        "El",
+        "kell",
+        "határolódni",
+        "a",
+        "tartós",
+        "teljesítménykényszertől",
+        "a",
+        "felépüléshez."
       ],
       "solution": [
-        "A",
-        "betegbiztonság",
-        "az",
-        "orvos",
-        "legfontosabb",
-        "kötelessége."
+        "El",
+        "kell",
+        "határolódni",
+        "a",
+        "tartós",
+        "teljesítménykényszertől",
+        "a",
+        "felépüléshez."
       ],
-      "english": "Patient safety is the doctor's most important duty.",
+      "english": "One must distance oneself from lasting performance pressure in order to recover.",
       "teaches": [
-        "formal-obligation"
-      ]
-    },
-    {
-      "id": "c1-27-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write one sentence about the cause of an illness, with *következtében* or *miatt*.",
-          "answer": "A fertőzés következtében sok anya megbetegedett."
-        }
-      ],
-      "teaches": [
-        "causal-postpositions"
+        "preverb-nuance-c1"
       ]
     },
     {
       "id": "c1-27-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write one sentence about a duty of a doctor, with *köteles*.",
-          "answer": "Az orvos köteles beismerni a hibáját."
+          "prompt": "Write a supportive sentence combining an evaluative stance adverbial ('érthető módon' or 'megnyugtatóan') with 'határhúzás' or 'személyes tér'.",
+          "answer": "Érthető módon most ragaszkodsz a személyes teredhez és a következetes határhúzáshoz."
         }
       ],
       "teaches": [
-        "formal-obligation"
+        "evaluative-stance"
+      ]
+    },
+    {
+      "id": "c1-27-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Describe a realistic recovery plan using 'újratervez', one governed verb ('tartózkodik vmitől' or 'ragaszkodik vmihez') and one discourse particle ('végül is' or 'tulajdonképpen').",
+          "answer": "Tulajdonképpen újraterveztem a hetemet, és most tudatosan tartózkodom az esti túlórázástól."
+        }
+      ],
+      "teaches": [
+        "verb-case-governance-c1"
       ]
     }
   ]

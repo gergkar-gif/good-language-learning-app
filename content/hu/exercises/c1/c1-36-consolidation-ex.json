@@ -6,32 +6,38 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik mondat helyes?",
+      "question": "Which opening frames a subtle issue clearly before weighing both sides?",
       "options": [
-        "A tilalmat nem tartották be.",
-        "A tilalmat nem tartottak be.",
-        "A tilalom nem tartották be."
+        "Ha közelebbről megnézzük, a valódi kérdés nem a tempó, hanem a hangnem.",
+        "Véletlenszerűen nézve, a valódi kérdés főként a szavak gyorsaságáról szól.",
+        "Röviden szólva, a vita felesleges, ezért le is zárhatjuk az első mondattal."
       ],
       "correct": 0,
       "teaches": [
-        "agentless-constructions"
-      ]
+        "framing-markers"
+      ],
+      "distractor_skills": {
+        "2": "conclusive-markers"
+      }
     },
     {
       "id": "c1-36-consolidation-2",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik mondat tilt valamit?",
+      "question": "Which sentence uses playful parody (mock-official phrasing in a casual café scene)?",
       "options": [
-        "A hivatalban nem szabad telefonálni.",
-        "A hivatalban lehet telefonálni.",
-        "A hivatalban kell telefonálni."
+        "Megkérem, hogy hozzon még egy meleg pogácsát a fröccs mellé.",
+        "Szívesen ennék még egy meleg pogácsát a két pohár fröccs mellé.",
+        "Az uzsonna tárgyában ünnepélyesen jóváhagyom a pogácsát."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "szabad-infinitive"
-      ]
+        "satire-parody"
+      ],
+      "distractor_skills": {
+        "0": "formal-address-on"
+      }
     },
     {
       "id": "c1-36-consolidation-3",
@@ -40,39 +46,44 @@
       "stage": "recognize",
       "pairs": [
         [
-          "alkotmányos jogfolytonosság",
-          "a törvényes jogrend megszakítatlan történelmi érvényessége"
+          "kiérlelt",
+          "well-crafted, matured"
         ],
         [
-          "szabadságszerető ember",
-          "aki nem fél a szabadságtól és tiszteletben tartja mások jogait"
+          "frappáns",
+          "pithy, sharp"
         ],
         [
-          "hatalommegosztás",
-          "az intézményi fékek és ellensúlyok rendszere az önkény ellen"
+          "tapintat",
+          "tact, delicacy"
         ],
         [
-          "cselekvő állampolgárság",
-          "a társadalmi szolidaritásban és a közjó védelmében megvalósuló polgári felelősség"
+          "fricska",
+          "playful jab"
+        ],
+        [
+          "nyelvi otthon",
+          "linguistic home"
         ]
       ],
       "teaches": [
-        "c1-democratic-tradition-vocab"
+        "c1-own-voice-c1-hu-vocab"
       ]
     },
     {
       "id": "c1-36-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Aki nem a félelem miatt dönt, abban megvan a _____.",
-      "hint": "freedom from fear",
-      "english": "He who does not decide out of fear has freedom from fear.",
+      "sentence": "A mondataid _____ erőltetettek; éppen ellenkezőleg, kifejezetten mesterkéletlenek.",
+      "hint": "scalar adverb: far from",
+      "english": "Your sentences are far from forced; on the contrary, they are distinctly unaffected.",
       "teaches": [
-        "c1-democratic-tradition-vocab"
+        "scalar-adverbs"
       ],
       "answers": [
-        "félelemmentesség"
+        "korántsem",
+        "közel sem"
       ]
     },
     {
@@ -80,14 +91,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "Aki bátor, abban van _____.",
-      "hint": "bátor, abstract noun",
-      "english": "He who is brave has courage.",
+      "sentence": "Egy _____ megjegyzés sokszor többet ér, mint három hosszú magyarázat.",
+      "hint": "élet + -szerű: lifelike / realistic",
+      "answer": "életszerű",
+      "english": "A lifelike remark is often worth more than three long explanations.",
       "teaches": [
-        "sag-seg-nouns"
-      ],
-      "answers": [
-        "bátorság"
+        "productive-word-formation"
       ]
     },
     {
@@ -95,29 +104,23 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A tilalmat nem _____ be.",
-      "hint": "tart (to keep), 3pl past definite",
-      "english": "The ban was not kept.",
+      "sentence": "Ő értette _____ először, hogy a tréfás mondat mögött komoly üzenet volt.",
+      "hint": "detached prefix of megért: through/completely",
+      "answer": "meg",
+      "english": "She was the first to understand that there was a serious message behind the playful remark.",
       "teaches": [
-        "agentless-constructions"
-      ],
-      "answers": [
-        "tartották"
+        "preverb-nuance-c1"
       ]
     },
     {
       "id": "c1-36-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "A másik véleményétől nem _____ félni.",
-      "hint": "allowed (adjective)",
-      "english": "One must not fear another person's opinion.",
+      "sentence": "A határidő figyelembevételével írásban jelezzük az észrevételeinket.",
+      "english": "Taking the deadline into account, we will submit our observations in writing.",
       "teaches": [
-        "szabad-infinitive"
-      ],
-      "answers": [
-        "szabad"
+        "official-register"
       ]
     },
     {
@@ -125,102 +128,113 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "_____ a kiegyezés után gyorsan fejlődött a gazdaság, sokan vitatták.",
-      "hint": "although",
-      "english": "Although the economy developed quickly after the Compromise, many disputed it.",
+      "sentence": "Nyugodtan használj fanyar humort, _____, ha a téma különös tapintatot igényel.",
+      "hint": "one word meaning 'except / unless', before comma + ha",
+      "answer": "kivéve",
+      "english": "Feel free to use dry humour, unless the topic calls for particular tact.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "Noha",
-        "Jóllehet",
-        "Bár",
-        "Habár",
-        "Ámbár"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
       "id": "c1-36-consolidation-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "context",
-      "question": "Mit jelent az *alkotmányos jogfolytonosság*?",
+      "question": "Which sentence anticipates an objection and refutes it with calm precision?",
       "options": [
-        "A törvényes rend történelmi folytonossága: a régi törvények érvényben maradnak.",
-        "A törvények minden évben automatikusan új szöveggel jelennek meg.",
-        "A törvényeket a hatalom bármikor megváltoztathatja és eltörölheti."
+        "Jóllehet érthető a kétely, mégsem magyarázza meg a késést.",
+        "Valószínűleg igaz a kétely, ezért mondjunk le minden további tervről.",
+        "A kétely érdektelen, így felesleges akár egyetlen mondatot is írni róla."
       ],
       "correct": 0,
       "teaches": [
-        "c1-democratic-tradition-vocab"
+        "rhetorical-argument"
       ]
     },
     {
       "id": "c1-36-consolidation-10",
-      "type": "sentence-builder",
-      "category": "grammar",
-      "stage": "produce",
-      "tiles": [
-        "Nemcsak",
-        "a",
-        "szabadságot",
-        "kell",
-        "kivívni,",
-        "hanem",
-        "az",
-        "intézményeket",
-        "is",
-        "meg",
-        "kell",
-        "védeni."
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Károly",
+          "text": "Hogy érezted magad az este elején a sok gyors szóváltás közben?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
       ],
-      "solution": [
-        "Nemcsak",
-        "a",
-        "szabadságot",
-        "kell",
-        "kivívni,",
-        "hanem",
-        "az",
-        "intézményeket",
-        "is",
-        "meg",
-        "kell",
-        "védeni."
+      "options": [
+        "Mindenesetre hivatalosan kijelentem, hogy az este lezártnak minősült.",
+        "Következésképpen nem szóltam, mivel a beszélgetés zártnak tűnt nekem.",
+        "Végül is meglepően felszabadultan, mert végre ráéreztem a ritmusra."
       ],
-      "english": "Freedom must not only be won, but the institutions must also be defended.",
+      "correct": 2,
       "teaches": [
-        "nem-csak-hanem"
+        "spoken-discourse-particles"
       ]
     },
     {
       "id": "c1-36-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write one sentence about passive resistance, saying what was not done.",
-          "answer": "Az adót nem fizették be, de fegyvert sem fogtak."
-        }
+      "type": "sentence-builder",
+      "category": "grammar",
+      "stage": "produce",
+      "tiles": [
+        "Csak",
+        "nehogy",
+        "túlgondold",
+        "a",
+        "hangsúlyt,",
+        "maradj",
+        "végig",
+        "önazonos!"
       ],
+      "solution": [
+        "Csak",
+        "nehogy",
+        "túlgondold",
+        "a",
+        "hangsúlyt,",
+        "maradj",
+        "végig",
+        "önazonos!"
+      ],
+      "english": "Just don't overthink the emphasis — stay true to yourself all along!",
       "teaches": [
-        "agentless-constructions"
+        "optative-subjunctive"
       ]
     },
     {
       "id": "c1-36-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write one sentence about civic responsibility, with *nemcsak … hanem*.",
-          "answer": "Nemcsak a törvényeket kell megalkotni, hanem be is kell tartani őket."
+          "prompt": "Write a hedged, tactful assessment using 'amennyire megítélhető' or 'jó eséllyel' about how a second language becomes a home.",
+          "answer": "Amennyire megítélhető, az ember jó eséllyel akkor talál nyelvi otthonra, amikor már nem akar másnak látszani."
         }
       ],
       "teaches": [
-        "nem-csak-hanem"
+        "epistemic-hedging"
+      ]
+    },
+    {
+      "id": "c1-36-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Write a closing synthesis statement using 'összességében' or 'végső soron' about your own voice in Hungarian.",
+          "answer": "Végső soron a saját hangom nem a hibátlan szabályokban, hanem a bátor, mesterkéletlen mondatokban születik meg."
+        }
+      ],
+      "teaches": [
+        "conclusive-markers"
       ]
     }
   ]

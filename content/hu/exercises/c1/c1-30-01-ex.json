@@ -4,17 +4,17 @@
     {
       "id": "c1-30-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az 'ütközőzóna'?",
+      "question": "Which conclusive marker best introduces a deeper bottom-line principle about family life rather than a practical outcome?",
       "options": [
-        "Két nagyobb hatalom közötti terület, amely elválasztja őket.",
-        "Két ország közös piaca, ahol olcsóbbak az árak.",
-        "Egy ország keleti és nyugati határának katonai sávja."
+        "Mindennek fényében a családi kötelék tartja össze a nemzedékeket.",
+        "Végeredményben a családi kötelék tartja össze a nemzedékeket.",
+        "Végső soron a családi kötelék tartja össze a nemzedékeket."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-east-west-geopolitics-vocab"
+        "conclusive-markers"
       ]
     },
     {
@@ -22,16 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A nagyhatalmak versenye _____ szűkítette a kis országok mozgásterét.",
-      "english": "The rivalry of the great powers markedly narrowed the room for manoeuvre of small countries.",
+      "sentence": "Sok volt a vita a költözésről, de mindent _____ jól döntött a nagycsalád.",
+      "hint": "all things considered, second word after mindent",
+      "answer": "egybevetve",
+      "english": "There was a lot of debate about the move, but all things considered the extended family decided well.",
       "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "számottevően",
-        "drasztikusan",
-        "jelentősen",
-        "nagymértékben"
+        "conclusive-markers"
       ]
     },
     {
@@ -41,24 +37,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "ütközőzóna",
-          "két hatalom közötti, őket elválasztó terület"
+          "nagycsalád",
+          "extended family"
         ],
         [
-          "érdekszféra",
-          "terület, amelyre egy nagyhatalom befolyása kiterjed"
+          "szülői ház",
+          "parental home"
         ],
         [
-          "külpolitikai mozgástér",
-          "amit egy állam a külpolitikájában megtehet"
+          "családi kötelék",
+          "family bond, family tie"
         ],
         [
-          "törésvonal",
-          "határ, amely két világot vagy kultúrát választ el"
+          "többgenerációs",
+          "multigenerational"
+        ],
+        [
+          "végső soron",
+          "ultimately, in the final analysis"
         ]
       ],
       "teaches": [
-        "c1-east-west-geopolitics-vocab"
+        "c1-family-generations-vocab"
       ]
     },
     {
@@ -66,16 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A két rendszer közötti különbség _____ nagy volt a határ két oldalán.",
-      "hint": "szembeötlő, adverb",
-      "english": "The difference between the two systems was strikingly large on the two sides of the border.",
+      "sentence": "Mindennek _____ úgy látjuk, hogy érdemes megtartani a szülői házat.",
+      "hint": "in light of all this, second word after mindennek",
+      "answer": "fényében",
+      "english": "In light of all this, we feel it is worth keeping the parental home.",
       "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "szembeötlően",
-        "feltűnően",
-        "drasztikusan"
+        "conclusive-markers"
       ]
     },
     {
@@ -84,86 +80,100 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "nagyhatalmi",
-        "verseny",
-        "számottevően",
-        "szűkítette",
+        "Összességében",
+        "nagyon",
+        "értékes",
+        "tapasztalatot",
+        "ad",
         "a",
-        "mozgásteret."
+        "többgenerációs",
+        "együttélés."
       ],
       "solution": [
-        "A",
-        "nagyhatalmi",
-        "verseny",
-        "számottevően",
-        "szűkítette",
+        "Összességében",
+        "nagyon",
+        "értékes",
+        "tapasztalatot",
+        "ad",
         "a",
-        "mozgásteret."
+        "többgenerációs",
+        "együttélés."
       ],
-      "english": "The great-power rivalry markedly narrowed the room for manoeuvre.",
+      "english": "Overall, multigenerational living gives very valuable experience.",
       "teaches": [
-        "scalar-adverbs"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-30-01-dialogue-6",
+      "id": "c1-30-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Végeredményben egyetértettek abban, hogy a családi kötelék fontosabb a kényelemnél.",
+      "options": [
+        "In the end, they agreed that family ties matter more than convenience.",
+        "On the surface, they argued that convenience matters more than family ties.",
+        "From the start, they doubted whether family ties could survive the move."
+      ],
+      "correct": 0,
+      "teaches": [
+        "conclusive-markers"
+      ]
+    },
+    {
+      "id": "c1-30-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Diplomata",
-          "text": "Mekkora a mozgástere egy kis országnak két nagyhatalom között?"
+          "speaker": "Anna",
+          "text": "Sok időt vett el idén a közös nyaralás megszervezése, mégis milyen jó volt!"
         },
         {
-          "speaker": "Szakértő",
-          "text": "Ez _____ szűkebb, mint egy nagy országé."
-        },
-        {
-          "speaker": "Diplomata",
-          "text": "Akkor számára különösen fontosak a szövetségek."
+          "speaker": "András",
+          "text": "_____"
         }
       ],
       "options": [
-        "számottevően",
-        "számottevő",
-        "számottevőbben"
+        "Valóban fárasztó volt, ám összességében végeredményben megérte a fáradságot.",
+        "Valóban fárasztó volt, ám mindennek ellenére kárba veszett a fáradság.",
+        "Valóban fárasztó volt, ám mindent egybevetve valóban megérte a fáradságot."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "scalar-adverbs"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-30-01-production-7",
+      "id": "c1-30-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about how great-power rivalry limits a small state, with a scalar adverb.",
-          "answer": "A nagyhatalmak versenye számottevően szűkíti a kis országok külpolitikai mozgásterét."
+          "prompt": "Wrap up a reflection on keeping the parental home ('szülői ház') using 'mindent egybevetve' or 'végső soron'.",
+          "answer": "Mindent egybevetve megéri megtartani a szülői házat, mert végső soron ez tartja egyben a családot."
         }
       ],
       "teaches": [
-        "scalar-adverbs"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-30-01-check-8",
+      "id": "c1-30-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'The proximity of the great power markedly limited the country's decisions'?",
+      "question": "Which sentence summarizes the practical outcome of a family discussion without redundant marker stacking?",
       "options": [
-        "A nagyhatalom közelsége számottevően korlátozta az ország döntéseit.",
-        "A nagyhatalom közelsége számottevő korlátozta az ország döntéseit.",
-        "A nagyhatalom közelsége számottevőbben korlátozta az ország döntéseit."
+        "Végeredményben sikerült megegyezni a hétvégi beosztásról.",
+        "Összességében végső soron megegyeztek a hétvégi beosztásról.",
+        "Végeredményben fényében megegyeztek a hétvégi beosztásról."
       ],
       "correct": 0,
       "teaches": [
-        "scalar-adverbs"
+        "conclusive-markers"
       ]
     }
   ]

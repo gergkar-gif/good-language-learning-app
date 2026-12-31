@@ -6,35 +6,37 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik mondat fejez ki lehetőséget?",
+      "question": "Which sentence combines formal oratory opening style with balanced parallelism?",
       "options": [
-        "Könnyen meglehet, hogy a zaj megzavarta a jelet.",
-        "A zaj megzavarta a jelet, ezt a mérés mutatta.",
-        "A zaj nem zavarta meg a jelet, ez biztos."
+        "Engedjék meg: nemcsak a számok, hanem a történetek is számítanak.",
+        "Engedjék meg: először a számok jönnek, aztán egy kicsit a többi.",
+        "Engedjék meg: hát szóval végül is a történetek sem olyan rosszak."
       ],
       "correct": 0,
       "teaches": [
-        "epistemic-modality"
-      ]
+        "essay-oratory-style"
+      ],
+      "distractor_skills": {
+        "2": "spoken-discourse-particles"
+      }
     },
     {
       "id": "c1-35-consolidation-2",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik mondat helyes?",
+      "question": "Which rhetorical question nudges an audience to nod in agreement?",
       "options": [
-        "Az adatainkat gyűjtő cég profilt készít rólunk.",
-        "Az adatainkat gyűjteni cég profilt készít rólunk.",
-        "Az adatainkat gyűjtés cég profilt készít rólunk."
+        "Mikortól érvényes az új konferenciaprogram a teremben?",
+        "Vajon nem éppen a tiszta felvezetés nyeri meg a figyelmet?",
+        "Elolvasta már valaki a kinyomtatott vázlatpontokat?"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participial-clauses"
+        "rhetorical-questions"
       ],
       "distractor_skills": {
-        "1": "building-the-infinitive-the-suffix-ni",
-        "2": "nominalization"
+        "2": "yes-no-questions"
       }
     },
     {
@@ -44,54 +46,54 @@
       "stage": "recognize",
       "pairs": [
         [
-          "információs entrópia",
-          "information entropy"
+          "vezérgondolat",
+          "central thesis"
         ],
         [
-          "felhasználói profilozás",
-          "user profiling"
+          "lámpaláz",
+          "stage fright"
         ],
         [
-          "információs önrendelkezés",
-          "informational self-determination"
+          "ellenvetés",
+          "objection"
         ],
         [
-          "Neumann János",
-          "John von Neumann"
+          "időkeret",
+          "time limit"
+        ],
+        [
+          "pulpitus",
+          "podium, lectern"
         ]
       ],
       "teaches": [
-        "c1-digital-ethics-vocab"
+        "c1-public-speaking-presentations-vocab"
       ]
     },
     {
       "id": "c1-35-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Az információs _____ azt jelenti, hogy mindenki maga dönt a személyes adatairól.",
-      "hint": "self-determination",
-      "english": "Informational self-determination means that everybody decides about his or her own personal data.",
+      "sentence": "Nem az a gond, hogy sok az adat, _____ az, hogy hiányzik a vezérgondolat.",
+      "hint": "contrastive conjunction meaning but rather",
+      "answer": "hanem",
+      "english": "The problem is not that there is too much data, but rather that the central thesis is missing.",
       "teaches": [
-        "c1-digital-ethics-vocab"
-      ],
-      "answers": [
-        "önrendelkezés"
+        "rhetorical-argument"
       ]
     },
     {
       "id": "c1-35-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A törvény etikai _____ szab a technológiának.",
-      "hint": "korlát, plural accusative",
-      "english": "The law sets ethical limits to technology.",
+      "sentence": "Az eredmény _____ végleges, hiszen csak a minta felét elemeztük.",
+      "hint": "negative-polarity adverb meaning far from",
+      "answer": "korántsem",
+      "english": "The result is far from final, since we analysed only half of the sample.",
       "teaches": [
-        "c1-digital-ethics-vocab"
-      ],
-      "answers": [
-        "korlátokat"
+        "scalar-adverbs"
       ]
     },
     {
@@ -99,29 +101,27 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A zaj miatt könnyen _____, hogy hiba került az üzenetbe.",
-      "hint": "may (be possible)",
-      "english": "Because of the noise, it may well be that an error got into the message.",
+      "sentence": "_____, egyetlen világos zárógondolat többet ér tíz zsúfolt diánál.",
+      "hint": "conclusive marker meaning all in all",
+      "english": "All in all, a single clear closing thought is worth more than ten crowded slides.",
       "teaches": [
-        "epistemic-modality"
+        "conclusive-markers"
       ],
       "answers": [
-        "meglehet"
+        "Összességében",
+        "Mindent egybevetve",
+        "Végső soron"
       ]
     },
     {
       "id": "c1-35-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "A törvény előírja, hogy a cég _____ az adatokat.",
-      "hint": "töröl, subjunctive 3sg definite",
-      "english": "The law requires the company to delete the data.",
+      "sentence": "Engedjék meg, hogy a felvezetés végén röviden szünetet tartsak.",
+      "english": "Allow me to pause briefly at the end of the lead-in.",
       "teaches": [
-        "hogy-jon-jen"
-      ],
-      "answers": [
-        "törölje"
+        "essay-oratory-style"
       ]
     },
     {
@@ -129,88 +129,124 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "Minél nagyobb a gép ereje, _____ fontosabb az etikai ellenőrzés.",
-      "hint": "minél … (correlative word)",
-      "english": "The greater the power of the machine, the more important ethical oversight is.",
+      "sentence": "A kérdezz-felelek során _____ kiderült, hogy a két szempont szorosan összefügg.",
+      "hint": "discourse particle meaning in the end / after all",
+      "english": "During the Q&A it became clear that after all the two aspects are closely connected.",
       "teaches": [
-        "correlative-minel-annal"
+        "spoken-discourse-particles"
       ],
       "answers": [
-        "annál"
+        "végül is",
+        "lényegében"
       ]
     },
     {
       "id": "c1-35-consolidation-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "context",
-      "question": "Mit jelent a *kibernetikai visszacsatolás*?",
+      "question": "Which opening frames a talk analytically before presenting bullet points?",
       "options": [
-        "A rendszer a saját eredményéből tanul, és ehhez igazítja a működését.",
-        "A rendszer az eredményeit törli, és újrakezdi a számítást.",
-        "A rendszer az adatait elküldi egy másik rendszernek."
+        "Kérdésként merül fel, hogy miként tartható meg a figyelem.",
+        "Hát igazából nagyon sok mindent fogunk most megnézni gyorsan.",
+        "A diák szépek lettek, bár a lézermutató eleme majdnem lemerült."
       ],
       "correct": 0,
       "teaches": [
-        "c1-digital-ethics-vocab"
-      ]
+        "framing-markers"
+      ],
+      "distractor_skills": {
+        "1": "spoken-discourse-particles"
+      }
     },
     {
       "id": "c1-35-consolidation-10",
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Moderátor",
+          "text": "Hogyan foglalná össze az észrevételt a hallgatóságnak?"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Na jó, igazából nagyjából ugyanaz, mint amit már mondtam.",
+        "Valójában két alapvető tanulságot érdemes itt hangsúlyoznunk.",
+        "Bocs, de nekem most már tényleg el kell mennem a pulpitustól."
+      ],
+      "correct": 1,
+      "teaches": [
+        "register-shifting-c1"
+      ],
+      "distractor_skills": {
+        "0": "spoken-discourse-particles"
+      }
+    },
+    {
+      "id": "c1-35-consolidation-11",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "produce",
       "tiles": [
-        "A",
-        "felhasználó",
-        "szokásait",
-        "követő",
-        "program",
-        "profilt",
-        "készít."
+        "Ki",
+        "ne",
+        "értékelne",
+        "egy",
+        "világos",
+        "felépítésű",
+        "és",
+        "őszinte",
+        "nyitóbeszédet?"
       ],
       "solution": [
-        "A",
-        "felhasználó",
-        "szokásait",
-        "követő",
-        "program",
-        "profilt",
-        "készít."
+        "Ki",
+        "ne",
+        "értékelne",
+        "egy",
+        "világos",
+        "felépítésű",
+        "és",
+        "őszinte",
+        "nyitóbeszédet?"
       ],
-      "english": "The program that tracks the user's habits makes a profile.",
+      "english": "Who wouldn't appreciate a clearly structured and sincere opening speech?",
       "teaches": [
-        "participial-clauses"
-      ]
-    },
-    {
-      "id": "c1-35-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write one sentence about a program, with a participle before the noun.",
-          "answer": "Az adatainkat gyűjtő program profilt készít rólunk."
-        }
-      ],
-      "teaches": [
-        "participial-clauses"
+        "rhetorical-questions"
       ]
     },
     {
       "id": "c1-35-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write one sentence about a machine, with *mintha*.",
-          "answer": "A gép úgy válaszol, mintha értené a kérdést."
+          "prompt": "Write a symmetrical antithesis sentence contrasting slide design with audience connection ('szemkontaktus').",
+          "answer": "Nem a látványos diavetítés győzi meg a közönséget, hanem a hiteles szemkontaktus és a világos érvelés."
         }
       ],
       "teaches": [
-        "mintha"
+        "rhetorical-argument"
+      ]
+    },
+    {
+      "id": "c1-35-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Close a 15-minute talk using 'Végső soron...' and leave one clear closing thought ('zárógondolat').",
+          "answer": "Végső soron a tizenöt perces időkeretben az a legfontosabb, hogy egyetlen maradandó zárógondolatot vigyenek magukkal."
+        }
+      ],
+      "teaches": [
+        "conclusive-markers"
       ]
     }
   ]

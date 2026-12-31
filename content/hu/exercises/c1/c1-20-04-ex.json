@@ -4,17 +4,17 @@
     {
       "id": "c1-20-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mi volt a *fokgazdálkodás*?",
+      "question": "Which warning keeps prefix order accurate after *nehogy*?",
       "options": [
-        "Az áradás vizét a fokokon át az ártérre vezették.",
-        "A folyókat betonfalak közé szorították a gyors hajózásért.",
-        "A halakat külföldre szállították, hogy több pénzt kapjanak."
+        "Csak nehogy vállald túl magad ezen a héten!",
+        "Csak nehogy túlvállald magad ezen a héten!",
+        "Csak nehogy túl vállald magad ezen a héten!"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-drying-alfold-vocab"
+        "optative-subjunctive"
       ]
     },
     {
@@ -22,12 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Ha a 19. században kevesebb mocsarat csapoltak _____, ma több ivóvizünk lenne.",
-      "hint": "would have",
-      "answer": "volna",
-      "english": "If in the 19th century they had drained fewer marshes, we would have more drinking water today.",
+      "sentence": "Nagyon fontos, hogy ne add fel, és _____ a közös tervet.",
+      "hint": "végigvisz, 2sg definite subjunctive, attached in neutral clause",
+      "answer": "végigvidd",
+      "english": "It is really important that you don't give up and that you see the joint plan through.",
       "teaches": [
-        "past-conditional-volna"
+        "definite-indefinite-complex"
       ]
     },
     {
@@ -37,24 +37,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "folyószabályozás",
-          "a meder mesterséges átalakítása a hajózásért és árvízvédelemért"
+          "végigvisz",
+          "to carry through to the end"
         ],
         [
-          "fokgazdálkodás",
-          "természetes ártéri vízszétosztó rendszer"
+          "félbeszakad",
+          "to break off, be interrupted"
         ],
         [
-          "kanyarulatátvágás",
-          "a folyókanyarok levágása a vízlefolyás gyorsítására"
+          "összeszed",
+          "to pull together, gather"
         ],
         [
-          "vízvisszatartás",
-          "a felesleges víz tájban tartása a száraz időszakokra"
+          "túlvállal",
+          "to overcommit, take on too much"
+        ],
+        [
+          "elodáz",
+          "to put off repeatedly"
         ]
       ],
       "teaches": [
-        "c1-drying-alfold-vocab"
+        "c1-spoken-preverbs-aspect-vocab"
       ]
     },
     {
@@ -62,12 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Ha vizet tartottak volna vissza a tájban, kevesebb aszálykár _____ volna.",
-      "hint": "lesz, past 3rd person",
-      "answer": "lett",
-      "english": "If they had retained water in the landscape, there would have been less drought damage.",
+      "sentence": "Nem akartam tovább _____ a beszélgetést, ezért inkább még ma átmentem.",
+      "hint": "elodáz, infinitive after negated modal",
+      "answer": "elodázni",
+      "english": "I didn't want to put the conversation off any longer, so I went over today instead.",
       "teaches": [
-        "past-conditional-volna"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -76,93 +80,91 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Ha",
-        "vizet",
-        "tartottak",
-        "volna",
-        "vissza,",
-        "ma",
-        "nem",
-        "száradna",
-        "ki",
-        "az",
-        "Alföld."
+        "Hadd",
+        "szedjem",
+        "össze",
+        "gyorsan",
+        "a",
+        "gondolataimat!"
       ],
       "solution": [
-        "Ha",
-        "vizet",
-        "tartottak",
-        "volna",
-        "vissza,",
-        "ma",
-        "nem",
-        "száradna",
-        "ki",
-        "az",
-        "Alföld."
+        "Hadd",
+        "szedjem",
+        "össze",
+        "gyorsan",
+        "a",
+        "gondolataimat!"
       ],
-      "english": "If they had retained water, the Great Plain would not be drying out today.",
+      "english": "Let me gather my thoughts quickly!",
       "teaches": [
-        "past-conditional-volna"
+        "optative-subjunctive"
       ]
     },
     {
-      "id": "c1-20-04-dialogue-6",
+      "id": "c1-20-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Attól tartottak, hogy a beszélgetés hirtelen félbeszakad, ezért gyorsan lezárták.",
+      "english": "They worried that the conversation would suddenly break off, so they wrapped it up quickly.",
+      "teaches": [
+        "definite-indefinite-complex"
+      ]
+    },
+    {
+      "id": "c1-20-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Történész",
-          "text": "Miért száradt ki ennyire az Alföld?"
+          "speaker": "Károly",
+          "text": "Kicsit szét vagyok esve a reggeli telefonhívás után."
         },
         {
-          "speaker": "Mérnök",
-          "text": "Ha a mérnökök vizet tartottak volna vissza a tájban, ma nem _____ ki ennyire."
+          "speaker": "Meg",
+          "text": "_____"
         }
       ],
       "options": [
-        "száradna",
-        "szárad",
-        "száradt"
+        "Igyál egy teát, szedd össze magad, és ne odázd el a választ!",
+        "Igyál egy teát, összeszedd magad, és ne elodázd a választ!",
+        "Igyál egy teát, szedj össze magad, és ne odázz el a választ!"
       ],
       "correct": 0,
       "teaches": [
-        "past-conditional-volna"
-      ],
-      "distractor_skills": {
-        "1": "present-tense-routine-language"
-      }
+        "preverb-nuance-c1"
+      ]
     },
     {
-      "id": "c1-20-04-production-7",
+      "id": "c1-20-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence: what would be different today if they had not squeezed the rivers between dikes?",
-          "answer": "Ha a folyókat nem szorították volna gátak közé, ma kevesebb lenne az aszály."
+          "prompt": "Write a calm reminder using 'Fontos, hogy ne...' and 'elodáz' plus a modal ('kell') with 'végigvisz'.",
+          "answer": "Fontos, hogy ne odázd el a döntést, mert végig kell vinned a tervet."
         }
       ],
       "teaches": [
-        "past-conditional-volna"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-20-04-check-8",
+      "id": "c1-20-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja, hogy a múltban nem tartottak vissza vizet?",
+      "question": "Why does *túlvállald* take the definite ending in *Nehogy túlvállald magad!*?",
       "options": [
-        "Ha vizet tartottak volna vissza, kevesebb lett volna az aszály.",
-        "Ha vizet tartanak vissza, kevesebb lesz az aszály.",
-        "Ha vizet tartottak vissza, kevesebb lett az aszály."
+        "Because reflexive magad counts as a definite object.",
+        "Because nehogy always requires definite verb endings.",
+        "Because prefixed verbs never take indefinite endings."
       ],
       "correct": 0,
       "teaches": [
-        "past-conditional-volna"
+        "definite-indefinite-complex"
       ]
     }
   ]

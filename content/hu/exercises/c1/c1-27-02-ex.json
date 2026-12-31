@@ -4,33 +4,36 @@
     {
       "id": "c1-27-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az 'antiszepszis'?",
+      "question": "Which evaluative stance adverbial naturally opens a sentence meaning 'Alarmingly, workplace pressure has already reached weekends'?",
       "options": [
-        "Eljárás a kórokozók elpusztítására.",
-        "Eljárás a fájdalom csökkentésére.",
-        "Eljárás a betegek szállítására."
+        "Riasztó módon a munkahelyi nyomás már a hétvégékre is átterjedt.",
+        "Megnyugtatóan a munkahelyi nyomás már a hétvégékre is átterjedt.",
+        "Végső soron a munkahelyi nyomás már a hétvégékre is átterjedt."
       ],
       "correct": 0,
       "teaches": [
-        "c1-epidemiology-vocab"
-      ]
+        "evaluative-stance"
+      ],
+      "distractor_skills": {
+        "2": "conclusive-markers"
+      }
     },
     {
       "id": "c1-27-02-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A halálozást _____ eljárás áttörést hozott.",
-      "hint": "reduce, present participle",
-      "english": "The procedure that reduced mortality brought a breakthrough.",
+      "sentence": "_____ sokan csak későn tanulják meg a határhúzás fontosságát.",
+      "hint": "regrettably, stance phrase",
+      "english": "Regrettably, many people only learn the importance of setting boundaries late.",
       "teaches": [
-        "participial-clauses"
+        "evaluative-stance"
       ],
       "answers": [
-        "csökkentő",
-        "visszaszorító"
+        "Sajnálatos módon",
+        "Sajnos"
       ]
     },
     {
@@ -40,24 +43,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "antiszepszis",
-          "kórokozók vegyszeres elpusztítása élő szöveten"
+          "határhúzás",
+          "setting boundaries"
         ],
         [
-          "aszepszis",
-          "kórokozó-mentes környezet megteremtése"
+          "munkahelyi nyomás",
+          "workplace pressure"
         ],
         [
-          "profilaxis",
-          "betegségek kialakulását megelőző eljárások összessége"
+          "személyes tér",
+          "personal space"
         ],
         [
-          "kórházi fertőzés",
-          "egészségügyi ellátás során szerzett infekció"
+          "visszavesz a tempóból",
+          "to slow down, to ease up on the pace"
+        ],
+        [
+          "megálljt parancsol",
+          "to call a halt, to put a stop to"
         ]
       ],
       "teaches": [
-        "c1-epidemiology-vocab"
+        "c1-mental-health-lifestyle-vocab"
       ]
     },
     {
@@ -65,12 +72,15 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A kézmosást _____ szabályt az orvosok betartották.",
-      "hint": "előír, present participle",
-      "answer": "előíró",
-      "english": "The doctors followed the rule that prescribes handwashing.",
+      "sentence": "_____ a csapat elfogadta, hogy Károly végre visszavesz a tempóból.",
+      "hint": "reassuringly, stance adverbial",
+      "english": "Reassuringly, the team accepted that Károly is finally easing up on the pace.",
       "teaches": [
-        "participial-clauses"
+        "evaluative-stance"
+      ],
+      "answers": [
+        "Megnyugtatóan",
+        "Megnyugtató módon"
       ]
     },
     {
@@ -79,89 +89,101 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "kézmosást",
-        "előíró",
-        "szabály",
-        "megmentette",
+        "Érthető",
+        "módon",
+        "megálljt",
+        "parancsolt",
         "az",
-        "anyák",
-        "életét."
+        "esti",
+        "levelezésnek."
       ],
       "solution": [
-        "A",
-        "kézmosást",
-        "előíró",
-        "szabály",
-        "megmentette",
+        "Érthető",
+        "módon",
+        "megálljt",
+        "parancsolt",
         "az",
-        "anyák",
-        "életét."
+        "esti",
+        "levelezésnek."
       ],
-      "english": "The rule that prescribes handwashing saved the mothers' lives.",
+      "english": "Understandably, she put a stop to evening emailing.",
       "teaches": [
-        "participial-clauses"
+        "evaluative-stance"
       ]
     },
     {
-      "id": "c1-27-02-dialogue-6",
+      "id": "c1-27-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Aggasztóan nő a munkahelyi nyomás, ezért védem a személyes teremet.",
+      "english": "Workplace pressure is growing worryingly, so I protect my personal space.",
+      "teaches": [
+        "evaluative-stance"
+      ]
+    },
+    {
+      "id": "c1-27-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Főorvos",
-          "text": "Miért kell kezet mosni?"
+          "speaker": "Meg",
+          "text": "Hogyan reagáltak az irodában arra, hogy este hat után nem veszed fel a telefont?"
         },
         {
-          "speaker": "Orvos",
-          "text": "Mert a fertőzést _____ szabály életeket ment."
-        },
-        {
-          "speaker": "Főorvos",
-          "text": "Akkor minden orvosnak be kell tartania."
+          "speaker": "András",
+          "text": "_____"
         }
       ],
       "options": [
-        "megelőző",
-        "megelőzve",
-        "megelőzés"
+        "Összességében jól fogadták, hogy nem akartam személyes teret.",
+        "Riasztó módon tiszteletben tartották a világos határhúzásomat.",
+        "Megnyugtató módon tiszteletben tartották a világos határhúzásomat."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "participial-clauses"
-      ]
+        "evaluative-stance"
+      ],
+      "distractor_skills": {
+        "0": "conclusive-markers"
+      }
     },
     {
-      "id": "c1-27-02-production-7",
+      "id": "c1-27-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a rule or measure, using a participle before the noun (*előíró*, *megelőző*, *elpusztító*).",
-          "answer": "A fertőzést megelőző szabály életeket ment."
+          "prompt": "Comment with an evaluative stance adverbial ('sajnálatos módon' or 'aggasztóan') on how workplace pressure shrinks personal space.",
+          "answer": "Sajnálatos módon a növekvő munkahelyi nyomás fokozatosan szűkíti a személyes teret."
         }
       ],
       "teaches": [
-        "participial-clauses"
+        "evaluative-stance"
       ]
     },
     {
-      "id": "c1-27-02-check-8",
+      "id": "c1-27-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence cleanly evaluates the whole event as 'worrying' without sounding like a manner adverb inside the verb phrase?",
       "options": [
-        "A kórokozókat elpusztító oldat fertőtlenítette a kezet.",
-        "A kórokozókat elpusztítva oldat fertőtlenítette a kezet.",
-        "A kórokozókat elpusztított oldat fertőtlenítette a kezet."
+        "Aggasztó módon egyre nehezebben tartja meg a személyes terét.",
+        "Aggasztóan gyorsan lezárta a napi teendőit és a levelezést.",
+        "Aggasztva egyre nehezebben tartja meg a személyes terét."
       ],
       "correct": 0,
       "teaches": [
-        "participial-clauses"
-      ]
+        "evaluative-stance"
+      ],
+      "distractor_skills": {
+        "1": "an-en-adverb",
+        "2": "participle-actions"
+      }
     }
   ]
 }

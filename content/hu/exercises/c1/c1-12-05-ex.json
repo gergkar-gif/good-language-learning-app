@@ -6,69 +6,73 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Mit jelent a 'különvélemény'?",
+      "question": "What does the Hungarian idiom *tiszta vizet önt a pohárba* mean in a tense workplace meeting?",
       "options": [
-        "A bíró leírja, miért nem ért egyet a többségi döntéssel.",
-        "A bíró fellebbezést nyújt be a határozat ellen.",
-        "A bíróság elnöke fegyelmi határozatot hoz."
+        "To pause the meeting and serve refreshments before voting.",
+        "To clear the air and speak candidly about the real issue.",
+        "To postpone the disagreement until the next quarterly review."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "c1-negotiation-conflict-vocab"
       ]
     },
     {
       "id": "c1-12-05-controlled-2",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "controlled",
-      "sentence": "A bíró _____ fűzött a döntéshez, mert nem értett egyet a többséggel.",
-      "hint": "dissenting opinion (object)",
-      "answer": "különvéleményt",
-      "english": "The judge attached a dissenting opinion to the decision because he did not agree with the majority.",
-      "teaches": [
-        "c1-civic-resistance-vocab"
-      ]
-    },
-    {
-      "id": "c1-12-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "különvélemény",
-          "dissenting opinion"
+          "építő jellegű",
+          "constructive (of feedback)"
         ],
         [
-          "párhuzamos indokolás",
-          "concurring opinion"
+          "szemrehányást tesz",
+          "to reproach, to rebuke"
         ],
         [
-          "bírói függetlenség",
-          "judicial independence"
+          "felelősséget hárít",
+          "to deflect blame"
         ],
         [
-          "érvelési láncolat",
-          "chain of argumentation"
+          "higgadtság",
+          "composure, level-headedness"
+        ],
+        [
+          "tiszta vizet önt a pohárba",
+          "to clear the air, be candid"
         ]
       ],
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "c1-negotiation-conflict-vocab"
       ]
     },
     {
-      "id": "c1-12-05-reading-4",
-      "type": "multiple-choice",
-      "category": "reading",
+      "id": "c1-12-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "Célunk nem az, hogy bárkire felelősséget _____, hanem az, hogy javítsuk a folyamatot.",
+      "hint": "hárít, 1pl present subjunctive",
+      "answer": "hárítsunk",
+      "english": "Our goal is not to deflect blame onto anyone, but to improve the process.",
+      "teaches": [
+        "evaluative-stance"
+      ]
+    },
+    {
+      "id": "c1-12-05-practice-4",
+      "type": "fill-blank",
+      "category": "grammar",
       "stage": "practice",
-      "question": "A szöveg szerint mit akar az antipolitika?",
-      "options": [
-        "A civil társadalom önvédelme és a személyes autonómia megőrzése az államhatalom túlterjeszkedésével szemben.",
-        "A politikai pártok parlamenti mandátumainak azonnali átvétele erőszakos eszközökkel.",
-        "Az állami intézményrendszerrel való feltétel nélküli együttműködés a társadalmi rend érdekében."
-      ],
-      "correct": 0
+      "sentence": "A jegyzőkönyv szerint az ötnapos haladék hivatalosan rögzítésre _____.",
+      "hint": "kerül, 3sg past indefinite",
+      "answer": "került",
+      "english": "According to the minutes, the five-day extension was officially placed on record.",
+      "teaches": [
+        "official-register"
+      ]
     },
     {
       "id": "c1-12-05-practice-5",
@@ -76,61 +80,103 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Konrád",
-        "szerint",
-        "az",
-        "antipolitika",
-        "a",
-        "civil",
-        "társadalom",
-        "saját",
-        "védelme."
+        "Nem",
+        "szemrehányást",
+        "tenni",
+        "jöttünk,",
+        "hanem",
+        "építő",
+        "jellegű",
+        "visszajelzést",
+        "adni."
       ],
       "solution": [
-        "Konrád",
-        "szerint",
-        "az",
-        "antipolitika",
-        "a",
-        "civil",
-        "társadalom",
-        "saját",
-        "védelme."
+        "Nem",
+        "szemrehányást",
+        "tenni",
+        "jöttünk,",
+        "hanem",
+        "építő",
+        "jellegű",
+        "visszajelzést",
+        "adni."
       ],
-      "english": "According to Konrád, antipolitics is the civil society's own defence.",
+      "english": "We did not come to reproach anyone, but to give constructive feedback.",
       "teaches": [
-        "evidentials"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-12-05-production-6",
+      "id": "c1-12-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Miért nem akarta Károly aláírni a dokumentumot a történetben?",
+      "options": [
+        "Mert a jogi osztály írásban már korábban elutasította az egész projektet.",
+        "Mert a biztonsági vizsgálat eredményei még aggasztóan hiányosak voltak.",
+        "Mert Meg arra kérte, hogy halassza el a döntést a következő hónap elejére."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-12-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Milyen köztes megoldással zárták le végül a zárt ajtós egyeztetést?",
+      "options": [
+        "Pénteken elindították a teljes ügyfél-hozzáférést minden korlátozás nélkül.",
+        "Ötnapos haladékban és kétlépcsős, belső próbaüzemmel induló tervben egyeztek meg.",
+        "Azonnal felfüggesztették a csapat munkáját a biztonsági ellenőrzés lezárásáig."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-12-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Kérem, őrizzük meg a higgadtságot, és a jegyzőkönyv szerint rögzítsük az elfogadott módosításokat.",
+      "options": [
+        "Let us close the meeting abruptly without recording any of the proposed amendments.",
+        "Please send the confidential draft directly to all external clients before Friday.",
+        "Please keep our composure and record the accepted amendments according to the minutes."
+      ],
+      "correct": 2,
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-12-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a sentence articulating a principled judicial dissent.",
-          "answer": "Nem oszthatom a bírósági többség álláspontját, mivel az ítélet indokolása összeférhetetlen a jogállamiság és az emberi méltóság alkotmányos követelményeivel."
+          "prompt": "Shift deliberately to a candid register to suggest clearing the air ('tiszta vizet önt a pohárba') while preserving composure ('higgadtság').",
+          "answer": "Ha megengedik, most öntsünk tiszta vizet a pohárba, és őrizzük meg a higgadtságot."
         }
       ],
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-12-05-check-7",
+      "id": "c1-12-05-check-10",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "Mit tehet a bíró, ha nem ért egyet a többséggel?",
+      "question": "Which reply combines evaluative stance and constructive intent without deflecting blame?",
       "options": [
-        "Különvéleményt ír a határozathoz, és leírja az érveit.",
-        "Megállítja a jogerős ítélet végrehajtását, egy időre.",
-        "Fegyelmi eljárást kér a többségi bírák ellen."
+        "Szakmai meggyőződéstől vezérelve jeleztem a hibát, hogy közösen kijavítsuk.",
+        "A másik csapat hibája miatt nem értem rá időben átnézni ezt a dokumentumot.",
+        "Úgyis mindegy, ki írta alá a tervet, hiszen újra ugyanaz a gond előfordul."
       ],
       "correct": 0,
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "evaluative-stance"
       ]
     }
   ]

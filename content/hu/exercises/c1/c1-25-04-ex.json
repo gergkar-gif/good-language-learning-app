@@ -4,17 +4,17 @@
     {
       "id": "c1-25-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mi a 'fékek és ellensúlyok' lényege?",
+      "question": "Which negated sentence splits the preverb accurately ('She didn't blurt the answer out right away')?",
       "options": [
-        "A hatalmi ágak egymást korlátozzák és ellenőrzik.",
-        "Az egyik hatalmi ág mindent eldönt, a többi végrehajt.",
-        "A képviselők nem felelnek semmiért a bíróság előtt."
+        "Nem rávágta rögtön a választ, inkább hezitált.",
+        "Nem vágta rá rögtön a választ, inkább hezitált.",
+        "Rá nem vágta rögtön a választ, inkább hezitált."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-separation-of-powers-vocab"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -22,16 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A hatalomkoncentráció megakadályozása _____ osztották meg a hatalmat.",
-      "hint": "in order to",
-      "english": "Power was divided in order to prevent the concentration of power.",
+      "sentence": "Szóval most _____ a tervre, vagy kérjek még két nap gondolkodási időt?",
+      "hint": "nod in agreement / green-light, 1sg indefinite subjunctive",
+      "answer": "rábólintsak",
+      "english": "So should I give the green light to the plan now, or ask for two more days to think?",
       "teaches": [
-        "formal-purpose"
-      ],
-      "answers": [
-        "végett",
-        "céljából",
-        "érdekében"
+        "optative-subjunctive"
       ]
     },
     {
@@ -41,24 +37,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "hatalommegosztás",
-          "törvényhozó, végrehajtó és bírói hatalom elválasztása"
+          "megüti a fülét",
+          "to catch someone's ear"
         ],
         [
-          "intézményi ellensúly",
-          "a túlhatalmat korlátozó szerv"
+          "leesik a tantusz",
+          "for the penny to drop"
         ],
         [
-          "bírói függetlenség",
-          "bírák politikai befolyástól való mentessége"
+          "hezitál",
+          "to hesitate, to waver"
         ],
         [
-          "önkényuralom",
-          "törvényes korlátok nélküli uralkodás"
+          "rábólint",
+          "to nod in agreement"
+        ],
+        [
+          "rávág",
+          "to snap back, to blurt out"
         ]
       ],
       "teaches": [
-        "c1-separation-of-powers-vocab"
+        "c1-conversation-particles-vocab"
       ]
     },
     {
@@ -66,14 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A hatalmat az állampolgárok szabadsága _____ kell megosztani.",
-      "hint": "in the interest of",
-      "english": "Power must be divided in the interest of the citizens' freedom.",
+      "sentence": "Várj, hadd _____ le neki a tantusz, mielőtt elárulod a csattanót!",
+      "hint": "fall/drop, 3sg indefinite subjunctive, preverb le follows blank",
+      "answer": "essen",
+      "english": "Wait, let the penny drop for him before you give away the punchline!",
       "teaches": [
-        "formal-purpose"
-      ],
-      "answers": [
-        "érdekében"
+        "optative-subjunctive"
       ]
     },
     {
@@ -82,86 +80,97 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "hatalommegosztás",
+        "Azonnal",
+        "megütötte",
         "a",
-        "hatalomkoncentráció",
-        "megakadályozása",
-        "végett",
-        "szükséges."
+        "fülemet,",
+        "amikor",
+        "András",
+        "elkezdte",
+        "a",
+        "történetet."
       ],
       "solution": [
-        "A",
-        "hatalommegosztás",
+        "Azonnal",
+        "megütötte",
         "a",
-        "hatalomkoncentráció",
-        "megakadályozása",
-        "végett",
-        "szükséges."
+        "fülemet,",
+        "amikor",
+        "András",
+        "elkezdte",
+        "a",
+        "történetet."
       ],
-      "english": "The separation of powers is necessary to prevent the concentration of power.",
+      "english": "It caught my ear immediately when András started the story.",
       "teaches": [
-        "formal-purpose"
+        "preverb-nuance-c1"
       ]
     },
     {
-      "id": "c1-25-04-dialogue-6",
+      "id": "c1-25-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Egy kicsit hezitált, végül is nem bólintott rá azonnal az ajánlatra.",
+      "english": "She hesitated a bit, and in the end didn't agree to the offer right away.",
+      "teaches": [
+        "preverb-nuance-c1"
+      ]
+    },
+    {
+      "id": "c1-25-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Egyetemi hallgató",
-          "text": "Miért van szükség független bíróságokra?"
+          "speaker": "Anna",
+          "text": "Hogy lehet, hogy Károly nem értette a poént?"
         },
         {
-          "speaker": "Professzor",
-          "text": "A hatalom korlátozása _____ kell a bíróságoknak függetlennek lenniük."
-        },
-        {
-          "speaker": "Egyetemi hallgató",
-          "text": "Így marad meg az egyensúly."
+          "speaker": "Meg",
+          "text": "_____"
         }
       ],
       "options": [
-        "végett",
-        "végére",
-        "végén"
+        "Még nem vágta rá a választ, hiszen alig figyelt a beszélgetésre.",
+        "Még nem esett le neki a tantusz, majd mindjárt rájön, miről szólt.",
+        "Még nem ütötte meg a fülét, ezért rögtön elfogadta a javaslatot."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "formal-purpose"
+        "preverb-nuance-c1"
       ]
     },
     {
-      "id": "c1-25-04-production-7",
+      "id": "c1-25-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence that says why powers are separated, with *végett*, *céljából* or *érdekében*.",
-          "answer": "A hatalomkoncentráció megakadályozása céljából osztják meg a hatalmat."
+          "prompt": "Deliberate aloud using szóval and the subjunctive about whether to green-light (rábólint) the plan now or hesitate (hezitál) a bit.",
+          "answer": "Szóval rábólintsak rögtön, vagy hezitáljak még holnapig?"
         }
       ],
       "teaches": [
-        "formal-purpose"
+        "optative-subjunctive"
       ]
     },
     {
-      "id": "c1-25-04-check-8",
+      "id": "c1-25-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja meg, miért osztják meg a hatalmat?",
+      "question": "Which sentence keeps the preverb split and conjugation accurate after *ne*?",
       "options": [
-        "A hatalom megosztása a szabadság védelme érdekében történik.",
-        "A hatalom megosztása a szabadság védelmének ellenére történik.",
-        "A hatalom megosztása a szabadság védelméhez képest történik."
+        "Csak ne rávágd rögtön az első választ, gondold végig!",
+        "Csak ne vágjad rá az első választ, mondjad inkább!",
+        "Csak ne vágd rá rögtön az első választ, gondold át!"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "formal-purpose"
+        "preverb-nuance-c1"
       ]
     }
   ]

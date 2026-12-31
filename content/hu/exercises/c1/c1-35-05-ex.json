@@ -4,59 +4,68 @@
     {
       "id": "c1-35-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a *felelősségvállalás*?",
+      "question": "Which reply shifts register smoothly from casual speech to stage-ready Q&A courtesy?",
       "options": [
-        "Az ember elismeri, hogy a tetteiért ő felel.",
-        "Az ember átadja a döntést egy másik embernek.",
-        "Az ember megtagadja a választ egy kérdésre."
+        "Bocs, nem igazán értem, mire akarsz kilyukadni.",
+        "Hát igazából nem erre gondoltam, szóval kérdezz mást.",
+        "Hadd kérdezzek vissza röviden, mire gondolt pontosan."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-digital-ethics-vocab"
-      ]
+        "register-shifting-c1"
+      ],
+      "distractor_skills": {
+        "1": "spoken-discourse-particles"
+      }
     },
     {
       "id": "c1-35-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A gép úgy válaszol, _____ értené a kérdést.",
-      "hint": "as if",
-      "english": "The machine answers as if it understood the question.",
-      "teaches": [
-        "mintha"
-      ],
-      "answers": [
-        "mintha"
-      ]
-    },
-    {
-      "id": "c1-35-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "játékelmélet",
-          "game theory"
+          "kérdezz-felelek",
+          "Q&A session"
         ],
         [
-          "exponenciális fejlődés",
-          "exponential growth"
+          "moderátor",
+          "moderator"
         ],
         [
-          "emberi túlélés",
-          "human survival"
+          "pulpitus",
+          "podium, lectern"
         ],
         [
-          "felelősségvállalás",
-          "taking responsibility"
+          "rögtönöz",
+          "to improvise, to speak off the cuff"
+        ],
+        [
+          "visszakérdez",
+          "to ask a clarifying question in return"
         ]
       ],
       "teaches": [
-        "c1-digital-ethics-vocab"
+        "c1-public-speaking-presentations-vocab"
+      ]
+    },
+    {
+      "id": "c1-35-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "A kérdezz-felelek alatt kiderült, hogy ez _____ két külön kérdést érint.",
+      "hint": "spoken discourse particle meaning actually/strictly speaking",
+      "english": "During the Q&A session it turned out that this actually touches on two separate questions.",
+      "teaches": [
+        "spoken-discourse-particles"
+      ],
+      "answers": [
+        "tulajdonképpen",
+        "igazából",
+        "valójában"
       ]
     },
     {
@@ -64,14 +73,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Minél erősebb a technika, _____ nagyobb a felelősség.",
-      "hint": "minél … (correlative word)",
-      "english": "The stronger the technology, the greater the responsibility.",
+      "sentence": "A pulpitus mögött _____, amikor elromlott a mikrofon: a közönség mégis figyelte.",
+      "hint": "rögtönöz, 3sg past indefinite",
+      "answer": "rögtönzött",
+      "english": "She improvised behind the podium when the microphone failed: the audience still listened.",
       "teaches": [
-        "correlative-minel-annal"
-      ],
-      "answers": [
-        "annál"
+        "register-shifting-c1"
       ]
     },
     {
@@ -81,84 +88,108 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "program",
-        "úgy",
-        "dolgozik,",
-        "mintha",
-        "gondolkodna."
+        "moderátor",
+        "végül",
+        "is",
+        "hagyta,",
+        "hogy",
+        "az",
+        "előadó",
+        "röviden",
+        "visszakérdezzen."
       ],
       "solution": [
         "A",
-        "program",
-        "úgy",
-        "dolgozik,",
-        "mintha",
-        "gondolkodna."
+        "moderátor",
+        "végül",
+        "is",
+        "hagyta,",
+        "hogy",
+        "az",
+        "előadó",
+        "röviden",
+        "visszakérdezzen."
       ],
-      "english": "The program works as if it were thinking.",
+      "english": "In the end the moderator allowed the speaker to ask a brief clarifying question back.",
       "teaches": [
-        "mintha"
+        "spoken-discourse-particles"
       ]
     },
     {
-      "id": "c1-35-05-dialogue-6",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Kiberfilozófus",
-          "text": "Gondolkodik a gép?"
-        },
-        {
-          "speaker": "Professzor",
-          "text": "Nem, csak úgy tűnik, _____ gondolkodna."
-        },
-        {
-          "speaker": "Kiberfilozófus",
-          "text": "Akkor érdemes óvatosan fogalmazni."
-        }
-      ],
+      "id": "c1-35-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Mit tett Meg, amikor az előadás közben kialudt a lézermutató fénye?",
       "options": [
-        "mintha",
-        "mert",
-        "ha"
+        "Azonnal megkérte a moderátort, hogy szakítsa félbe az előadást.",
+        "Nyugodtan rögtönzött egy átkötést, és szóban értelmezte a növekedést.",
+        "Visszatért a függöny mögé, amíg új diavetítést készítettek."
       ],
-      "correct": 0,
+      "correct": 1
+    },
+    {
+      "id": "c1-35-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Hogyan reagált Meg a hátsó sorból érkező ellenvetésre a kérdezz-felelek szakaszában?",
+      "options": [
+        "Azt kérte Károlytól, hogy a színpadon feleljen helyette az üzletekre.",
+        "Határozottan elutasította a kérdést, és rögtön lezárta a beszélgetést.",
+        "Először röviden visszakérdezett, majd helyi adatokkal árnyalta a választ."
+      ],
+      "correct": 2
+    },
+    {
+      "id": "c1-35-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Mindenesetre mielőtt válaszolnék, hadd kérdezzek vissza: a költségekre vagy a határidőre gondol?",
+      "options": [
+        "As you know, I would rather skip that question until the moderator closes.",
+        "After all, I already answered that the costs matter far less than the deadline.",
+        "In any case, before I answer, let me ask back whether you mean costs or timing."
+      ],
+      "correct": 2,
       "teaches": [
-        "mintha"
+        "spoken-discourse-particles"
       ]
     },
     {
-      "id": "c1-35-05-production-7",
+      "id": "c1-35-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a machine, with *mintha*.",
-          "answer": "A program úgy beszél, mintha értené a kérdéseket."
+          "prompt": "Write a calm Q&A response thanking the moderator ('moderátor') and clarifying a question with 'hadd kérdezzek vissza' and 'tulajdonképpen'.",
+          "answer": "Köszönöm a moderátornak a kérdést; mielőtt válaszolnék, hadd kérdezzek vissza: tulajdonképpen a költségvetésre vagy az ütemezésre gondol?"
         }
       ],
       "teaches": [
-        "mintha"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-35-05-check-8",
+      "id": "c1-35-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which phrasing upgrades colloquial *Na jó, térjünk vissza a lényegre* to polished podium style?",
       "options": [
-        "A program úgy beszél, mintha gondolkodna.",
-        "A program úgy beszél, mintha gondolkodik.",
-        "A program úgy beszél, mint gondolkodna."
+        "Na várjunk, térjünk már gyorsan vissza a lényegre.",
+        "Kanyarodjunk vissza röviden a fő vezérgondolathoz.",
+        "Oké, szóval végül is nézzük meg újra a fő részt."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "mintha"
-      ]
+        "register-shifting-c1"
+      ],
+      "distractor_skills": {
+        "2": "spoken-discourse-particles"
+      }
     }
   ]
 }

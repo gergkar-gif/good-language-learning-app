@@ -4,17 +4,17 @@
     {
       "id": "c1-12-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mi a Radbruch-formula lényege?",
+      "question": "Which sentence uses litotes (understatement) to signal serious concern diplomatically?",
       "options": [
-        "Ha egy törvény elviselhetetlenül igazságtalan, nem számít jognak.",
-        "Egy törvény jog marad, akármilyen igazságtalan is.",
-        "A parlament dönti el, hogy egy törvény igazságos-e."
+        "Ez a költségvetési javaslat súlyosan hibás, ezért azonnal el kell vetni.",
+        "Ez a költségvetési javaslat nem éppen ideális, és komoly kockázatot rejt.",
+        "Ez a költségvetési javaslat minden részletében megfelel a terveinknek."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "litotes-understatement"
       ]
     },
     {
@@ -22,12 +22,16 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Radbruch szerint a faji törvények formailag léteztek ugyan, de törvényes _____ minősültek.",
-      "hint": "injustice",
-      "answer": "jogtalanságnak",
-      "english": "According to Radbruch the racial laws existed formally but counted as statutory injustice.",
+      "sentence": "Méltányolom a gyorsaságot, _____ komoly fenntartásokkal élek az új határidővel kapcsolatban.",
+      "hint": "nevertheless, formal contrastive connector",
+      "english": "I appreciate the speed; nevertheless, I have serious reservations regarding the new deadline.",
       "teaches": [
-        "verb-government-nak-nek"
+        "rhetorical-argument"
+      ],
+      "answers": [
+        "mindazonáltal",
+        "ugyanakkor",
+        "azonban"
       ]
     },
     {
@@ -37,38 +41,42 @@
       "stage": "controlled",
       "pairs": [
         [
-          "törvényes jogtalanság",
-          "statutory injustice"
+          "ellenvetést tesz",
+          "to raise an objection"
         ],
         [
-          "törvény feletti jog",
-          "supra-statutory law"
+          "fenntartásokkal él",
+          "to express reservations"
         ],
         [
-          "pozitív jog",
-          "positive enacted law"
+          "finoman utal",
+          "to hint tactfully, to allude"
         ],
         [
-          "elévülhetetlen",
-          "imprescriptible"
+          "köztes megoldás",
+          "middle-ground solution"
+        ],
+        [
+          "méltányol",
+          "to appreciate, to take into account"
         ]
       ],
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "c1-negotiation-conflict-vocab"
       ]
     },
     {
       "id": "c1-12-03-practice-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "Azt a jogot, amelyet a törvényhozó hozott, nevezzük _____ jognak.",
-      "hint": "enacted, as opposed to natural law",
-      "english": "The laws the legislator has made are positive law.",
+      "sentence": "Szeretnék egyetlen _____ tenni a jelenlegi megfogalmazással szemben.",
+      "hint": "objection, accusative singular",
+      "answer": "ellenvetést",
+      "english": "I would like to raise a single objection to the current wording.",
       "teaches": [
-        "c1-civic-resistance-vocab"
-      ],
-      "answer": "pozitív"
+        "rhetorical-argument"
+      ]
     },
     {
       "id": "c1-12-03-practice-5",
@@ -76,83 +84,109 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Az",
-        "elviselhetetlenül",
-        "igazságtalan",
-        "törvény",
+        "Finoman",
+        "utalt",
+        "rá,",
+        "hogy",
         "nem",
-        "számít",
-        "jognak."
+        "elhanyagolható",
+        "kockázat",
+        "maradt",
+        "benne."
       ],
       "solution": [
-        "Az",
-        "elviselhetetlenül",
-        "igazságtalan",
-        "törvény",
+        "Finoman",
+        "utalt",
+        "rá,",
+        "hogy",
         "nem",
-        "számít",
-        "jognak."
+        "elhanyagolható",
+        "kockázat",
+        "maradt",
+        "benne."
       ],
-      "english": "An intolerably unjust law does not count as law.",
+      "english": "She hinted tactfully that a non-negligible risk remained in it.",
       "teaches": [
-        "verb-government-nak-nek"
+        "litotes-understatement"
       ]
     },
     {
-      "id": "c1-12-03-dialogue-6",
+      "id": "c1-12-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A tervezet jelenlegi formájában nehezen védhető, ezért érdemes lenne egy köztes megoldást keresni.",
+      "options": [
+        "The draft is easy to defend as it stands, so we should approve it today.",
+        "The draft is hard to defend in its current form, so we should look for a compromise.",
+        "The draft was already rewritten last month, so nobody needs to review it."
+      ],
+      "correct": 1,
+      "teaches": [
+        "litotes-understatement"
+      ]
+    },
+    {
+      "id": "c1-12-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Joghallgató",
-          "text": "Számít, hogy a törvény akkor hatályos volt?"
+          "speaker": "Osztályvezető",
+          "text": "Akkor fogadjuk el változtatás nélkül a rövidített szerződést?"
         },
         {
-          "speaker": "Professzor",
-          "text": "Nem, mert az elviselhetetlen igazságtalanság esetén a jogszabály elveszíti _____ jellegét."
+          "speaker": "Anna",
+          "text": "_____"
         }
       ],
       "options": [
-        "jogi",
-        "jogos",
-        "jogtalan"
+        "Méltányolom a javaslatot, azonban két pontban még fenntartásokkal élnék.",
+        "Sajnálom, de már reggel lefoglaltam a nagyobbik tárgyalót délután háromra.",
+        "Szerintem minden szót ki kell törölni, mielőtt bárki elolvassa a szöveget."
       ],
       "correct": 0,
       "teaches": [
-        "c1-civic-resistance-vocab"
-      ]
+        "rhetorical-argument"
+      ],
+      "distractor_skills": {
+        "2": "diplomatic-softening"
+      }
     },
     {
-      "id": "c1-12-03-production-7",
+      "id": "c1-12-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Summarize the Radbruch formula in one compound legal sentence.",
-          "answer": "A Radbruch-formula értelmében amennyiben a pozitív jog és az igazságosság konfliktusa elviselhetetlenné válik, a jogszabály nem tekinthető érvényes jognak, hanem törvényes jogtalansággá minősül."
+          "prompt": "Soften 'Ez a terv veszélyes' using Hungarian litotes (for example 'nem éppen…' or 'nem elhanyagolható…').",
+          "answer": "Ez a terv nem éppen kockázatmentes, ezért érdemes lenne egy köztes megoldást találni."
         }
       ],
       "teaches": [
-        "c1-civic-resistance-vocab"
+        "litotes-understatement"
       ]
     },
     {
-      "id": "c1-12-03-check-8",
+      "id": "c1-12-03-check-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "check",
-      "question": "Mikor enged a törvény az igazságosságnak a Radbruch-formula szerint?",
+      "question": "Which case frame pairs naturally with *finoman utal* in Hungarian?",
       "options": [
-        "Amikor az igazságtalanság elviselhetetlenné és nyilvánvalóvá válik.",
-        "Ha a parlamenti ellenzék kétségbe vonja a döntés hasznosságát.",
-        "Ha a törvény pénzügyi hiányt okoz az államnak."
+        "Finoman utalta a módosítás esetleges hiányosságait az értekezleten.",
+        "Finoman utalt a módosításból eredő hiányosságokkal az értekezleten.",
+        "Finoman utalt a módosítás esetleges hiányosságaira az értekezleten."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-civic-resistance-vocab"
-      ]
+        "rhetorical-argument"
+      ],
+      "distractor_skills": {
+        "1": "verb-government-val-vel"
+      }
     }
   ]
 }

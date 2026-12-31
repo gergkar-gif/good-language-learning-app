@@ -4,17 +4,17 @@
     {
       "id": "c1-36-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mi a *Cassandra-levél*?",
+      "question": "Which remark uses dry litotes (understatement through negation) to praise a witty reply?",
       "options": [
-        "Kossuth Lajos 1867-es levele, amely a kiegyezés veszélyeire figyelmeztetett.",
-        "Deák Ferenc 1865-ös húsvéti cikke, amely a közjogi vitáról szólt.",
-        "Eötvös József törvénye a népoktatásról, amelyet 1868-ban fogadtak el."
+        "Nem éppen hétköznapi fricska volt ez az elhangzott beszélgetésben.",
+        "Harsány és hangos paródia volt ez az elhangzott beszélgetés végén.",
+        "Tökéletesen átlátható vicc volt ez az elhangzott beszélgetés elején."
       ],
       "correct": 0,
       "teaches": [
-        "c1-democratic-tradition-vocab"
+        "litotes-understatement"
       ]
     },
     {
@@ -22,15 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Deák hívei szerint a kiegyezés megoldást hozott; Kossuth _____ a veszélyeire figyelmeztetett.",
-      "hint": "but (contrast)",
-      "english": "According to Deák's supporters the Compromise brought a solution; Kossuth, however, warned of its dangers.",
+      "sentence": "A csipkelődő célzást csak Meg látta _____, a többiek csak mosolyogtak.",
+      "hint": "detached verbal prefix of átlát: through",
+      "answer": "át",
+      "english": "Only Meg saw through the teasing hint; the others merely smiled.",
       "teaches": [
-        "adversative-contrast"
-      ],
-      "answers": [
-        "viszont",
-        "azonban"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -40,24 +37,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "Cassandra-levél",
-          "Cassandra Letter"
+          "fanyar humor",
+          "dry humour, wry wit"
         ],
         [
-          "pragmatikus reálpolitika",
-          "pragmatic realpolitik"
+          "csipkelődő",
+          "teasing, gently sharp"
         ],
         [
-          "nemzeti szuverenitás",
-          "national sovereignty"
+          "fricska",
+          "playful jab, cheeky dig"
         ],
         [
-          "közjogi vita",
-          "constitutional dispute"
+          "talpraesett",
+          "quick-witted, resourceful"
+        ],
+        [
+          "összekacsintás",
+          "knowing wink, shared nod"
         ]
       ],
       "teaches": [
-        "c1-democratic-tradition-vocab"
+        "c1-own-voice-c1-hu-vocab"
       ]
     },
     {
@@ -65,18 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "_____ a kiegyezés után gyorsan fejlődött a gazdaság, sokan vitatták a kiegyezést.",
-      "hint": "although",
-      "english": "Although the economy developed quickly after the Compromise, many disputed the Compromise.",
+      "sentence": "Egy talpraesett hasonlat azonnal tükröt _____ a hétköznapi szokásainknak.",
+      "hint": "tart, 3sg past: held up a mirror",
+      "answer": "tartott",
+      "english": "A quick-witted analogy immediately held up a mirror to our everyday habits.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "Noha",
-        "Jóllehet",
-        "Bár",
-        "Habár",
-        "Ámbár"
+        "metaphor"
       ]
     },
     {
@@ -85,89 +80,99 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Deák",
-        "hívei",
-        "elfogadták",
-        "a",
-        "kiegyezést,",
-        "Kossuth",
-        "viszont",
-        "figyelmeztetett."
+        "Ugyan",
+        "ki",
+        "ne",
+        "értene",
+        "egy",
+        "kis",
+        "fanyar",
+        "humort?"
       ],
       "solution": [
-        "Deák",
-        "hívei",
-        "elfogadták",
-        "a",
-        "kiegyezést,",
-        "Kossuth",
-        "viszont",
-        "figyelmeztetett."
+        "Ugyan",
+        "ki",
+        "ne",
+        "értene",
+        "egy",
+        "kis",
+        "fanyar",
+        "humort?"
       ],
-      "english": "Deák's supporters accepted the Compromise, Kossuth, however, warned.",
+      "english": "Who wouldn't appreciate a touch of dry humour?",
       "teaches": [
-        "adversative-contrast"
+        "rhetorical-questions"
       ]
     },
     {
-      "id": "c1-36-04-dialogue-6",
+      "id": "c1-36-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A bürokrácia vonatkozásában ünnepélyesen kijelentjük, hogy a pogácsa kifogástalan.",
+      "english": "With regard to bureaucracy, we solemnly declare that the scone is impeccable.",
+      "teaches": [
+        "satire-parody"
+      ]
+    },
+    {
+      "id": "c1-36-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Oktató",
-          "text": "Hogyan ítélték meg a kiegyezést a kortársak?"
+          "speaker": "András",
+          "text": "Hogy tetszett a kicsit csipkelődő összekacsintásom a végén?"
         },
         {
-          "speaker": "Doktorandusz",
-          "text": "Megoszlottak a vélemények: Deák hívei elfogadták, Kossuth _____ elutasította."
-        },
-        {
-          "speaker": "Oktató",
-          "text": "Ezért máig vitatott kérdés."
+          "speaker": "Anna",
+          "text": "_____"
         }
       ],
       "options": [
-        "viszont",
-        "mert",
-        "hogy"
+        "Kár volt ennyi felesleges tréfát mondanod, mert elveszett a beszélgetés súlya.",
+        "Nem is vettem észre, hiszen már rég elaludtam az asztal túlsó végén ülve.",
+        "Egyáltalán nem volt unalmas, már csak a finom, fanyar irónia miatt sem."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "adversative-contrast"
+        "litotes-understatement"
       ]
     },
     {
-      "id": "c1-36-04-production-7",
+      "id": "c1-36-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence that contrasts two views of the Compromise, with *viszont* or *noha*.",
-          "answer": "Deák hívei elfogadták a kiegyezést, Kossuth viszont elutasította."
+          "prompt": "Write one sentence using a figurative image (such as 'hidat ver' or 'tükröt tart') to describe humour or friendship across two languages.",
+          "answer": "A közös nevetés és a fanyar humor észrevétlenül hidat ver a két nyelv között."
         }
       ],
       "teaches": [
-        "adversative-contrast"
+        "metaphor"
       ]
     },
     {
-      "id": "c1-36-04-check-8",
+      "id": "c1-36-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik szó fejezi ki az ellentétet? Deák hívei elfogadták a kiegyezést, Kossuth _____ elutasította.",
+      "question": "Which sentence is a genuine rhetorical question inviting agreement rather than requesting information?",
       "options": [
-        "viszont",
-        "ezért",
-        "mert"
+        "Mikor kezdődik a következő találkozó a Lánchíd közelében?",
+        "Ki ne vágyna néha egy őszinte összekacsintásra a szürke napon?",
+        "Hol hagytad az újságot, amit a reggeli villamoson olvastál?"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "adversative-contrast"
-      ]
+        "rhetorical-questions"
+      ],
+      "distractor_skills": {
+        "2": "spatial-questions-hol-hova"
+      }
     }
   ]
 }

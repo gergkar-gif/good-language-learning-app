@@ -6,15 +6,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik mondat mondja meg az okot?",
+      "question": "Which sentence puts the prefix in the right place before a neutral modal verb?",
       "options": [
-        "Az erdőirtás nyomán elhordta a víz a talajt.",
-        "Az erdőirtás ellenére elhordta a víz a talajt.",
-        "Az erdőirtás helyett elhordta a víz a talajt."
+        "Végig akarom nem vinni ezt a projektet.",
+        "Végig kell vinnem ezt a közös projektet.",
+        "Kell végig vinnem ezt a közös projektet."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "causal-postpositions"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -22,20 +22,16 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik mondat mondja, hogy a mocsarak száraz állapotban fekszenek?",
+      "question": "Which sentence pairs each prefixed verb with its required case ending?",
       "options": [
-        "A mocsarak lecsapolva fekszenek.",
-        "A mocsarak lecsapolni fekszenek.",
-        "A mocsarak lecsapolás fekszenek."
+        "Rábukkant a levélből, majd hozzálátott a főzésre.",
+        "Rábukkant a levélbe, majd hozzálátott a főzésről.",
+        "Rábukkant a levélre, majd hozzálátott a főzéshez."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "participle-actions"
-      ],
-      "distractor_skills": {
-        "1": "building-the-infinitive-the-suffix-ni",
-        "2": "nominalization"
-      }
+        "verb-case-governance-c1"
+      ]
     },
     {
       "id": "c1-20-consolidation-3",
@@ -44,54 +40,54 @@
       "stage": "recognize",
       "pairs": [
         [
-          "elsivatagosodás",
-          "a termékeny talaj átalakulása száraz pusztasággá"
+          "feladja a leckét",
+          "to pose a tough challenge"
         ],
         [
-          "ökoszisztéma-szolgáltatás",
-          "a természet életfenntartó folyamatai a társadalom számára"
+          "kivágja magát",
+          "to talk oneself out of trouble"
         ],
         [
-          "fokgazdálkodás",
-          "hagyományos, áradásra épülő ártéri vízgazdálkodás"
+          "beletörődik",
+          "to resign oneself to"
         ],
         [
-          "alföldfásítás",
-          "mezővédő erdősávok Kaán Károly által indított programja"
+          "elodáz",
+          "to put off repeatedly"
         ],
         [
-          "vízmérleg",
-          "a táj vízkészletének bevétele és kiadása közötti arány"
+          "megúszik",
+          "to get away with"
         ]
       ],
       "teaches": [
-        "c1-drying-alfold-vocab"
+        "c1-spoken-preverbs-aspect-vocab"
       ]
     },
     {
       "id": "c1-20-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Az Alföld egyes részein a termékeny föld száraz pusztává válik: ez az _____ .",
-      "hint": "desertification",
-      "english": "On some parts of the Great Plain fertile land turns into dry steppe: this is desertification.",
+      "sentence": "A titkár nem _____ ki a belső címet, pedig többen kérték.",
+      "hint": "kiad, 3sg definite past, prefix ki follows blank",
+      "answer": "adta",
+      "english": "The secretary did not give out the internal address, even though several people asked for it.",
       "teaches": [
-        "c1-drying-alfold-vocab"
-      ],
-      "answer": "elsivatagosodás"
+        "preverb-nuance-c1"
+      ]
     },
     {
       "id": "c1-20-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A folyók gátak közé szorítása helyett a vizet a tájban kellene tartani: ez a _____ .",
-      "hint": "water retention",
-      "answer": "vízvisszatartás",
-      "english": "Instead of squeezing rivers between dikes, water should be kept in the landscape: this is water retention.",
+      "sentence": "András reggel azonnal _____ a kerti munkához.",
+      "hint": "to get down to, 3sg past, split after azonnal",
+      "answer": "látott hozzá",
+      "english": "András got straight down to the garden work in the morning.",
       "teaches": [
-        "c1-drying-alfold-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -99,33 +95,23 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A folyók szabályozása _____ az Alföld vízháztartása megváltozott.",
-      "hint": "as a result of",
-      "english": "As a result of river regulation, the water balance of the Great Plain changed.",
+      "sentence": "_____ magad, mindjárt kezdődik a vendégség!",
+      "hint": "to pull together, 2sg definite imperative",
+      "answer": "Szedd össze",
+      "english": "Pull yourself together, the party is about to start!",
       "teaches": [
-        "causal-postpositions"
-      ],
-      "answers": [
-        "következtében",
-        "folytán",
-        "nyomán",
-        "eredményeként"
+        "definite-indefinite-complex"
       ]
     },
     {
       "id": "c1-20-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "Jóllehet gátakkal védték a várost, ennek _____ a háttérben fekvő mezők kiszáradtak.",
-      "hint": "despite this",
-      "english": "Even though they protected the city with dikes, despite this the fields lying in the background dried out.",
+      "sentence": "Pont akkor ugrott be az ötlet, amikor már majdnem feladtuk.",
+      "english": "The idea popped into my head right when we had almost given up.",
       "teaches": [
-        "concessive-annak-ellenere"
-      ],
-      "answers": [
-        "dacára",
-        "ellenére"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -133,15 +119,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "Ha vizet tartottak volna vissza a tájban, ma nem csökkenne ilyen _____ a kutak vize.",
-      "hint": "alarmingly",
-      "english": "If they had retained water in the landscape, the water in the wells would not be falling so alarmingly today.",
+      "sentence": "Vigyázz a gyors döntéssel, nehogy _____ a nagy igyekezetben!",
+      "hint": "ráfázik, 2sg subjunctive after nehogy",
+      "answer": "ráfázz",
+      "english": "Be careful with a quick decision, lest you get burnt in the rush!",
       "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "vészesen",
-        "drasztikusan"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -149,73 +132,100 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "context",
-      "question": "Melyik mondat mondja, hogy a múltban nem tettek meg valamit?",
+      "question": "Which neutral phrasing best replaces the casual *gyorsan kibogozták a zűrzavart*?",
       "options": [
-        "Ha kevesebb mocsarat csapoltak volna le, ma több ivóvizünk lenne.",
-        "Ha kevesebb mocsarat csapolnak le, több ivóvizünk lesz.",
-        "Ha kevesebb mocsarat csapoltak le, több ivóvizünk lett."
+        "gyorsan tisztázták az összetett helyzetet",
+        "gyorsan tovább halasztották a döntést",
+        "gyorsan visszaléptek az egész tervtől"
       ],
       "correct": 0,
       "teaches": [
-        "past-conditional-volna"
+        "register-shifting-c1"
       ]
     },
     {
       "id": "c1-20-consolidation-10",
-      "type": "sentence-builder",
-      "category": "grammar",
-      "stage": "produce",
-      "tiles": [
-        "A",
-        "talajvíz",
-        "szintje",
-        "vészesen",
-        "csökken",
-        "az",
-        "Alföldön."
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Anna",
+          "text": "Hogy bírjátok ezt a sok költözős ügyet?"
+        },
+        {
+          "speaker": "Károly",
+          "text": "_____"
+        }
       ],
-      "solution": [
-        "A",
-        "talajvíz",
-        "szintje",
-        "vészesen",
-        "csökken",
-        "az",
-        "Alföldön."
+      "options": [
+        "Elég húzós, de ha nem vállaljuk be magunkat, simán végigvisszük.",
+        "Elég húzós, de ha nem túlvállaljuk magunkat, simán végigvisszük.",
+        "Elég húzós, de ha nem vállaljuk túl magunkat, simán végigvisszük."
       ],
-      "english": "The groundwater level is falling alarmingly on the Great Plain.",
+      "correct": 2,
       "teaches": [
-        "scalar-adverbs"
+        "preverb-nuance-c1"
       ]
     },
     {
       "id": "c1-20-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write one sentence about the Great Plain with *következtében*, *folytán* or *nyomán*.",
-          "answer": "A folyók szabályozása nyomán az Alföld vízháztartása megváltozott."
-        }
+      "type": "sentence-builder",
+      "category": "grammar",
+      "stage": "produce",
+      "tiles": [
+        "Hadd",
+        "bogozzam",
+        "ki",
+        "előbb",
+        "ezt",
+        "a",
+        "zűrös",
+        "történetet!"
       ],
+      "solution": [
+        "Hadd",
+        "bogozzam",
+        "ki",
+        "előbb",
+        "ezt",
+        "a",
+        "zűrös",
+        "történetet!"
+      ],
+      "english": "Let me untangle this messy story first!",
       "teaches": [
-        "causal-postpositions"
+        "optative-subjunctive"
       ]
     },
     {
       "id": "c1-20-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write one sentence about water on the Great Plain with an adverb of speed or permanence.",
-          "answer": "Az Alföld talajának vízkészlete fokozatosan csökkent."
+          "prompt": "Write one sentence turning 'váratlan' or 'kibogozható' into part of a comment on how the group handled a mix-up.",
+          "answer": "A helyzet először megoldhatatlannak tűnt, de végül gyorsan kibogozható lett."
         }
       ],
       "teaches": [
-        "scalar-adverbs"
+        "productive-word-formation"
+      ]
+    },
+    {
+      "id": "c1-20-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Write two linked clauses: one with a neutral attached prefix ('belevág' or 'átad') and one with a negated or focused split prefix ('nem ...', 'pont ma ...').",
+          "answer": "Szombaton belevágtunk a festésbe, de pont ma adta fel a leckét a létra."
+        }
+      ],
+      "teaches": [
+        "preverb-nuance-c1"
       ]
     }
   ]

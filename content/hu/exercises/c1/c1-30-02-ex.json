@@ -4,32 +4,33 @@
     {
       "id": "c1-30-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'második jobbágyság'?",
+      "question": "Which sentence uses the correct definite or indefinite conjugation inside the relative clause?",
       "options": [
-        "A jobbágyok szabadságának korlátozása a kora újkorban.",
-        "A jobbágyok felszabadítása a XIX. században.",
-        "A jobbágyok második lázadása a középkorban."
+        "A javaslat, amelyet a testvérek végül elfogadták, jól működik.",
+        "A javaslat, amelyet a testvérek végül elfogadtak, jól működik.",
+        "A javaslat, amelyet a testvérek végül elfogadnak volna, működik."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-east-west-geopolitics-vocab"
-      ]
+        "definite-indefinite-complex"
+      ],
+      "distractor_skills": {
+        "0": "definite-vs-indefinite-conjugation"
+      }
     },
     {
       "id": "c1-30-02-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A hatalmat _____ jogrend védi a polgárok szabadságát.",
-      "hint": "korlátoz, present participle",
-      "english": "A legal order that limits power protects the citizens' liberty.",
+      "sentence": "A szülők végre _____, hogy a lányuk önállósodni szeretne.",
+      "hint": "belát, 3pl definite present taking hogy-clause",
+      "answer": "belátják",
+      "english": "The parents finally realize that their daughter wants to become independent.",
       "teaches": [
-        "participial-clauses"
-      ],
-      "answers": [
-        "korlátozó"
+        "definite-indefinite-complex"
       ]
     },
     {
@@ -39,24 +40,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "joguralom",
-          "a hatalmat is kötő jogrend"
+          "házi ápolás",
+          "home care, home nursing"
         ],
         [
-          "második jobbágyság",
-          "a jobbágyság erősödése a kora újkorban"
+          "szülői elvárás",
+          "parental expectation"
         ],
         [
-          "társadalmi autonómia",
-          "a közösségek joga a saját ügyeik intézésére"
+          "gondját viseli",
+          "to look after, to take care of"
         ],
         [
-          "állami túlsúly",
-          "az állam hatalma a társadalom felett"
+          "önellátó",
+          "self-sufficient"
+        ],
+        [
+          "önállósodik",
+          "to become independent"
         ]
       ],
       "teaches": [
-        "c1-east-west-geopolitics-vocab"
+        "c1-family-generations-vocab"
       ]
     },
     {
@@ -64,14 +69,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A királytól _____ városi szabadságok a polgárosodás alapját jelentették.",
-      "hint": "kap, past participle",
-      "english": "The urban liberties received from the king were the basis of civic development.",
+      "sentence": "Szerdánként meg _____ szervezni a házi ápolást a nagyinak.",
+      "hint": "akar, 1pl definite agreeing with a házi ápolást",
+      "answer": "akarjuk",
+      "english": "On Wednesdays we want to organize home care for Grandma.",
       "teaches": [
-        "participial-clauses"
-      ],
-      "answers": [
-        "kapott"
+        "definite-indefinite-complex"
       ]
     },
     {
@@ -81,95 +84,104 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "hatalmat",
-        "korlátozó",
-        "jogrend",
-        "védi",
-        "a",
-        "polgárok",
-        "szabadságát."
+        "nagypapa,",
+        "akinek",
+        "gondját",
+        "viseljük,",
+        "még",
+        "önellátó",
+        "szeretne",
+        "maradni."
       ],
       "solution": [
         "A",
-        "hatalmat",
-        "korlátozó",
-        "jogrend",
-        "védi",
-        "a",
-        "polgárok",
-        "szabadságát."
+        "nagypapa,",
+        "akinek",
+        "gondját",
+        "viseljük,",
+        "még",
+        "önellátó",
+        "szeretne",
+        "maradni."
       ],
-      "english": "A legal order that limits power protects the citizens' liberty.",
+      "english": "Grandpa, whom we look after, still wants to remain self-sufficient.",
       "teaches": [
-        "participial-clauses"
+        "definite-indefinite-complex"
       ]
     },
     {
-      "id": "c1-30-02-dialogue-6",
+      "id": "c1-30-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Nem akarjuk, hogy a szülői elvárások nyomasztóvá váljanak.",
+      "english": "We do not want parental expectations to become oppressive.",
+      "teaches": [
+        "definite-indefinite-complex"
+      ]
+    },
+    {
+      "id": "c1-30-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Történész",
-          "text": "Miért fejlődött máshogy a nyugati és a keleti térség?"
+          "speaker": "Meg",
+          "text": "Mit szólsz, hogyan segíthetünk a legjobban a szüleidnek?"
         },
         {
-          "speaker": "Szociológus",
-          "text": "A városi szabadságokat _____ jogrend Nyugaton erősebb volt."
-        },
-        {
-          "speaker": "Történész",
-          "text": "Ezt a különbséget a történészek ma is vizsgálják."
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "védő",
-        "védett",
-        "védve"
+        "Támogatunk egymást, és mindent nyíltan megbeszélünk a vacsoránál.",
+        "Támogatjuk egymást, és mindent nyíltan megbeszélünk a vacsoránál.",
+        "Támogatunk egymást, és mindent nyíltan megbeszéljük a vacsoránál."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participial-clauses"
+        "definite-indefinite-complex"
       ],
       "distractor_skills": {
-        "1": "past-participle-adjective",
-        "2": "participle-actions"
+        "0": "definite-vs-indefinite-conjugation",
+        "2": "definite-vs-indefinite-conjugation"
       }
     },
     {
-      "id": "c1-30-02-production-7",
+      "id": "c1-30-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence with a participle before the noun about state power and social autonomy.",
-          "answer": "Az állami túlsúlyt korlátozó intézmények erősítik a társadalmi autonómiát."
+          "prompt": "Write a sentence with a relative clause ('akit' or 'amelyet') about organizing home care ('házi ápolás') using indefinite conjugation inside the relative clause.",
+          "answer": "A szolgálat, amelyet végül választottunk, heti kétszer biztosítja a házi ápolást."
         }
       ],
       "teaches": [
-        "participial-clauses"
+        "definite-indefinite-complex"
       ]
     },
     {
-      "id": "c1-30-02-check-8",
+      "id": "c1-30-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik kifejezés jelenti ezt: 'a legal order that limits power'?",
+      "question": "Which sentence matches the finite verb correctly to the object of the infinitive?",
       "options": [
-        "a hatalmat korlátozó jogrend",
-        "a hatalmat korlátozva jogrend",
-        "a hatalmat korlátozni jogrend"
+        "Olyan megoldást akarjuk találni, amelyik megőrzi a szülők szabadságát.",
+        "Olyan megoldást akarunk találni, amelyik megőrzi a szülők szabadságát.",
+        "Ezt a megoldást akarunk találni, amelyik megőrzi a szülők szabadságát."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participial-clauses"
+        "definite-indefinite-complex"
       ],
       "distractor_skills": {
-        "1": "participle-actions",
-        "2": "building-the-infinitive-the-suffix-ni"
+        "0": "definite-vs-indefinite-conjugation",
+        "2": "definite-vs-indefinite-conjugation"
       }
     }
   ]

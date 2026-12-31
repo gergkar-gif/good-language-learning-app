@@ -46,19 +46,19 @@
 
 *(7 new C1 grammar skills already added to `skills/hu.json` + `skills/frozen-hu.json` on 2026-12-24: `definite-indefinite-complex` @ `c1-08-04-a-gr`, `non-finite-stylistics-c1` @ `c1-02-02-a-gr`, `preverb-nuance-c1` @ `c1-20-01-a-gr`, `productive-word-formation` @ `c1-14-05-a-gr`, `register-shifting-c1` @ `c1-12-01-a-gr`, `spoken-discourse-particles` @ `c1-25-01-a-gr`, `verb-case-governance-c1` @ `c1-13-01-a-gr`.)*
 
-### 3A. 9 Replaced HU C1 Core Units (`c1-22` DONE in Phase 2 Pilot; 8 Remaining)
+### 3A. 9 Replaced HU C1 Core Units (**ALL 9 DONE 2026-12-31**)
 
 | Slot | Old `id` | New Permanent `id` & Title | Status | C1 Grammar & Anchors / Constraints |
 | :-: | :--- | :--- | :---: | :--- |
-| **U12** (`c1-12`) | `civic-resistance` | **`negotiation-conflict`** — *Workplace Negotiation, Feedback & Diplomatic Disagreement* | Open | **PRESERVE `evaluative-stance` @ `c1-12-02-a-gr`** (keep `*lelkiismereti okból*`, `*meggyőződéstől vezérelve*`); **TEACH `register-shifting-c1` @ `c1-12-01-a-gr`**. |
-| **U20** (`c1-20`) | `drying-alfold` | **`spoken-preverbs-aspect`** — *Everyday Spoken Aspect & Abstract Preverbs* | Open | **TEACH `preverb-nuance-c1` @ `c1-20-01-a-gr`**. |
+| **U12** (`c1-12`) | `civic-resistance` | **`negotiation-conflict`** — *Workplace Negotiation, Feedback & Diplomatic Disagreement* | **DONE 2026-12-31** | Preserved **`evaluative-stance` @ `c1-12-02-a-gr`** (`*lelkiismereti okból*`, `*meggyőződéstől vezérelve*`); teaches **`register-shifting-c1` @ `c1-12-01-a-gr`**; 26 lemmas; 59 ex (86.0% C1gr, 7 C1 skills, 6 listening); `c1-12-targyalas.json`; frozen. |
+| **U20** (`c1-20`) | `drying-alfold` | **`spoken-preverbs-aspect`** — *Everyday Spoken Aspect & Abstract Preverbs* | **DONE 2026-12-31** | Teaches **`preverb-nuance-c1` @ `c1-20-01-a-gr`**; 26 lemmas; 59 ex (87.7% C1gr, 6 C1 skills, 6 listening); `c1-20-igekotok.json`; frozen. |
 | **U22** (`c1-22`) | `computational-linguistics` | **`wishes-hypotheticals`** — *Wishes, Warnings & Deliberation in Everyday Speech* | **DONE 2026-12-24** | Preserved `epistemic-modality` @ `c1-22-01-a-gr` + `*vitathatatlanul*`; drills `optative-subjunctive`; 6 listening items; frozen. |
-| **U25** (`c1-25`) | `separation-of-powers` | **`conversation-particles`** — *Spoken Discourse Markers & Conversational Flow* | Open | **TEACH `spoken-discourse-particles` @ `c1-25-01-a-gr`**. |
-| **U27** (`c1-27`) | `epidemiology` | **`mental-health-lifestyle`** — *Mental Health, Burnout & Modern Lifestyle* | Open | Drill `verb-case-governance-c1`, `evaluative-stance`, `epistemic-hedging`. |
-| **U30** (`c1-30`) | `east-west-geopolitics` | **`family-generations`** — *Modern Families, Aging & Generational Shifts* | Open | Drill `conclusive-markers`, `definite-indefinite-complex`, `evaluative-stance`. |
-| **U32** (`c1-32`) | `fundamental-rights` | **`register-shifting`** — *Switching Registers: Formal Ön vs. Natural Spoken Te* | Open | Drill `register-shifting-c1`, `spoken-discourse-particles`, `official-register`. |
-| **U35** (`c1-35`) | `digital-ethics` | **`public-speaking-presentations`** — *Presentations, Speeches & Structured Monologues* | Open | Drill `essay-oratory-style`, `rhetorical-questions`, `rhetorical-argument`. |
-| **U36** (`c1-36`) | `democratic-tradition` | **`own-voice-c1-hu`** — *Synthesis: Your Own Voice in C1 Hungarian* | Open | Full 22-skill C1 grammar & spoken/formal register synthesis. |
+| **U25** (`c1-25`) | `separation-of-powers` | **`conversation-particles`** — *Spoken Discourse Markers & Conversational Flow* | **DONE 2026-12-31** | Teaches **`spoken-discourse-particles` @ `c1-25-01-a-gr`**; 26 lemmas; 59 ex (89.5% C1gr, 7 C1 skills, 6 listening); `c1-25-kavezo.json`; frozen. |
+| **U27** (`c1-27`) | `epidemiology` | **`mental-health-lifestyle`** — *Mental Health, Burnout & Modern Lifestyle* | **DONE 2026-12-31** | Drills `verb-case-governance-c1`, `evaluative-stance`, `epistemic-hedging`; 26 lemmas; 59 ex (89.5% C1gr, 8 C1 skills, 6 listening); `c1-27-kieges.json`; frozen. |
+| **U30** (`c1-30`) | `east-west-geopolitics` | **`family-generations`** — *Modern Families, Aging & Generational Shifts* | **DONE 2026-12-31** | Drills `conclusive-markers`, `definite-indefinite-complex`, `evaluative-stance`; 26 lemmas; 59 ex (89.5% C1gr, 6 C1 skills, 6 listening); `c1-30-generaciok.json`; frozen. |
+| **U32** (`c1-32`) | `fundamental-rights` | **`register-shifting`** — *Switching Registers: Formal Ön vs. Natural Spoken Te* | **DONE 2026-12-31** | Drills `register-shifting-c1`, `spoken-discourse-particles`, `official-register`; 26 lemmas; 59 ex (89.5% C1gr, 8 C1 skills, 6 listening); `c1-32-tegezes.json`; frozen. |
+| **U35** (`c1-35`) | `digital-ethics` | **`public-speaking-presentations`** — *Presentations, Speeches & Structured Monologues* | **DONE 2026-12-31** | Drills `essay-oratory-style`, `rhetorical-questions`, `rhetorical-argument`; 26 lemmas; 59 ex (89.5% C1gr, 8 C1 skills, 6 listening); `c1-35-eloadas.json`; frozen. |
+| **U36** (`c1-36`) | `democratic-tradition` | **`own-voice-c1-hu`** — *Synthesis: Your Own Voice in C1 Hungarian* | **DONE 2026-12-31** | Full **22 / 22** C1 grammar skill synthesis; 26 lemmas; 59 ex (89.5% C1gr, 6 listening); `c1-36-sajathang.json`; frozen. |
 
 ### 3B. 27 Reframed HU C1 Core Units (`c1-02` DONE in Phase 2 Pilot; 26 Remaining)
 Permanent `id` and `c1-<id>-vocab` retained; trim vocab from ~49 → 25–30 practical lemmas, strip PhD/linguistics metalanguage, add 1 listening item/lesson, and drill C1 grammar skills >= 30%:

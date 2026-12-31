@@ -4,17 +4,17 @@
     {
       "id": "c1-27-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'kóroktan'?",
+      "question": "Which sentence uses the correct governed case with *küzd* ('to struggle with burnout')?",
       "options": [
-        "A betegségek okait kutató tudomány.",
-        "A gyógyszerek árának ellenőrzése.",
-        "A kórházi ágyak számának nyilvántartása."
+        "Károly hónapok óta küzd a kiégésről a munkahelyén.",
+        "Károly hónapok óta küzd a kiégéssel a munkahelyén.",
+        "Károly hónapok óta küzd a kiégéstől a munkahelyén."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-epidemiology-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -22,15 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A kezek érintkezése _____ a kórokozó eljutott a beteghez.",
-      "hint": "as a result of",
-      "english": "As a result of the contact of hands, the pathogen reached the patient.",
+      "sentence": "Az orvos szerint tartózkodnod kell a tartós _____ is.",
+      "hint": "túlhajszoltság, -tól/-től ablative",
+      "answer": "túlhajszoltságtól",
+      "english": "According to the doctor, you must also refrain from lasting overwork.",
       "teaches": [
-        "causal-postpositions"
-      ],
-      "answers": [
-        "következtében",
-        "révén"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -40,24 +37,32 @@
       "stage": "controlled",
       "pairs": [
         [
-          "kóroktan",
-          "a betegségek okait kutató tudomány"
+          "kiégés",
+          "burnout"
         ],
         [
-          "kórbonctan",
-          "a betegségek okozta szöveti elváltozások vizsgálata"
+          "túlhajszoltság",
+          "overwork, exhaustion from overworking"
         ],
         [
-          "morbiditási ráta",
-          "a megbetegedések gyakorisági mutatója"
+          "teljesítménykényszer",
+          "pressure to perform"
         ],
         [
-          "transzmisszió",
-          "kórokozó átvitele egyik egyedről a másikra"
+          "fásultság",
+          "apathy, emotional numbness"
+        ],
+        [
+          "túlvállalja magát",
+          "to overcommit oneself"
+        ],
+        [
+          "elhatárolódik",
+          "to distance oneself"
         ]
       ],
       "teaches": [
-        "c1-epidemiology-vocab"
+        "c1-mental-health-lifestyle-vocab"
       ]
     },
     {
@@ -65,15 +70,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A fertőzés _____ magas volt a halálozás.",
-      "hint": "because of",
-      "english": "Because of the infection, mortality was high.",
+      "sentence": "András sokszor túlvállalja magát, mert hajlamos a _____.",
+      "hint": "teljesítménykényszer, -ra/-re sublative",
+      "answer": "teljesítménykényszerre",
+      "english": "András often overcommits himself because he is prone to performance pressure.",
       "teaches": [
-        "causal-postpositions"
-      ],
-      "answers": [
-        "miatt",
-        "következtében"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -82,86 +84,102 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "kórokozók",
-        "átvitele",
-        "következtében",
-        "sok",
-        "anya",
-        "megbetegedett."
+        "Meg",
+        "tudatosan",
+        "elhatárolódott",
+        "a",
+        "munkahelyi",
+        "pletykától",
+        "és",
+        "a",
+        "fásultságtól."
       ],
       "solution": [
-        "A",
-        "kórokozók",
-        "átvitele",
-        "következtében",
-        "sok",
-        "anya",
-        "megbetegedett."
+        "Meg",
+        "tudatosan",
+        "elhatárolódott",
+        "a",
+        "munkahelyi",
+        "pletykától",
+        "és",
+        "a",
+        "fásultságtól."
       ],
-      "english": "As a result of the transfer of pathogens, many mothers fell ill.",
+      "english": "Meg consciously distanced herself from workplace gossip and apathy.",
       "teaches": [
-        "causal-postpositions"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-27-01-dialogue-6",
+      "id": "c1-27-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Anna meggyőzte Károlyt arról, hogy ragaszkodjon a rendszeres pihenőnapokhoz.",
+      "options": [
+        "Anna warned Károly against taking regular rest days off.",
+        "Anna reminded Károly that rest days were cancelled.",
+        "Anna convinced Károly to stick to regular rest days."
+      ],
+      "correct": 2,
+      "teaches": [
+        "verb-case-governance-c1"
+      ]
+    },
+    {
+      "id": "c1-27-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Orvos",
-          "text": "A kezek nem voltak tiszták a boncolás után."
+          "speaker": "Anna",
+          "text": "Miért nem vállaltad el ezt a plusz projektet a hónap végére?"
         },
         {
-          "speaker": "Kolléga",
-          "text": "_____ sok anya megbetegedett."
-        },
-        {
-          "speaker": "Orvos",
-          "text": "Akkor kezet kell mosni."
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "Emiatt",
-        "Ennek ellenére",
-        "Ezzel szemben"
+        "Tartózkodnom kell attól, hogy megint túlvállaljam magam.",
+        "Ragaszkodnom kell ahhoz, hogy megint túlvállaljam magam.",
+        "Tekintenem kell arról, hogy megint túlvállaljam magam."
       ],
       "correct": 0,
       "teaches": [
-        "causal-postpositions"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-27-01-production-7",
+      "id": "c1-27-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about the cause of an illness, with *miatt*, *emiatt* or *következtében*.",
-          "answer": "A kezek érintkezése következtében a kórokozó eljutott a beteghez."
+          "prompt": "Write one sentence saying a colleague struggles with burnout ('kiégés') and insists on regular breaks ('ragaszkodik vmihez').",
+          "answer": "A kollégám küzd a kiégéssel, ezért most ragaszkodik a rendszeres szünetekhez."
         }
       ],
       "teaches": [
-        "causal-postpositions"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-27-01-check-8",
+      "id": "c1-27-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja meg a megbetegedés okát?",
+      "question": "Which sentence selects the exact required dummy pronoun before the *hogy*-clause?",
       "options": [
-        "A fertőzés következtében sok anya megbetegedett.",
-        "A fertőzés ellenére sok anya megbetegedett.",
-        "A fertőzés után sok anya megbetegedett."
+        "Eltekintettünk azzal, hogy pénteken későig maradjunk.",
+        "Eltekintettünk arra, hogy pénteken későig maradjunk.",
+        "Eltekintettünk attól, hogy pénteken későig maradjunk."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "causal-postpositions"
+        "verb-case-governance-c1"
       ]
     }
   ]

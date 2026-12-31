@@ -4,17 +4,17 @@
     {
       "id": "c1-35-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az *információs önrendelkezés*?",
+      "question": "Which sentence uses symmetrical antithesis (*ellenpontoz*) to sharpen a thesis statement?",
       "options": [
-        "Mindenki maga dönthet arról, mi történik a személyes adataival.",
-        "Mindenki köteles megadni a személyes adatait az államnak.",
-        "Mindenki szabadon eladhatja más emberek személyes adatait."
+        "Nem a mennyiségben rejlik az erő, hanem a minőségben.",
+        "Nem a mennyiségben rejlik az erő, hanem hogy jól sikerül.",
+        "Nem a mennyiségre figyelünk, hanem a minőségben bízunk."
       ],
       "correct": 0,
       "teaches": [
-        "c1-digital-ethics-vocab"
+        "rhetorical-argument"
       ]
     },
     {
@@ -22,14 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A törvény azt írja elő, hogy a cég _____ az adatokat.",
-      "hint": "töröl, subjunctive 3sg definite",
-      "english": "The law requires the company to delete the data.",
+      "sentence": "A valódi _____ az, hogy melyik vázlatpont kerüljön a bemutató élére.",
+      "hint": "two-sided choice, tough quandary",
+      "answer": "dilemma",
+      "english": "The real dilemma is which outline point should come at the top of the presentation.",
       "teaches": [
-        "hogy-jon-jen"
-      ],
-      "answers": [
-        "törölje"
+        "framing-markers"
       ]
     },
     {
@@ -39,24 +37,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "információs önrendelkezés",
-          "informational self-determination"
+          "vázlatpont",
+          "outline point, bullet point"
         ],
         [
-          "adatszuverenitás",
-          "data sovereignty"
+          "tézismondat",
+          "thesis statement"
         ],
         [
-          "kriptográfiai védelem",
-          "encryption"
+          "ellenvetés",
+          "objection"
         ],
         [
-          "algoritmikus elszámoltathatóság",
-          "algorithmic accountability"
+          "ellenpontoz",
+          "to counterpoint, to contrast sharply"
+        ],
+        [
+          "árnyal",
+          "to nuance"
         ]
       ],
       "teaches": [
-        "c1-digital-ethics-vocab"
+        "c1-public-speaking-presentations-vocab"
       ]
     },
     {
@@ -64,14 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Az ügyfél kéri, hogy a cég ne _____ több adatot róla.",
-      "hint": "gyűjt, subjunctive 3sg indefinite",
-      "english": "The customer asks that the company collect no more data about him or her.",
+      "sentence": "Tény _____, hogy merülhet fel ellenvetés, de ez csak tovább árnyalja a képet.",
+      "hint": "concessive particle after tény, indeed/admittedly",
+      "answer": "ugyan",
+      "english": "It is true indeed that an objection may arise, yet this only nuances the picture further.",
       "teaches": [
-        "hogy-jon-jen"
-      ],
-      "answers": [
-        "gyűjtsön"
+        "rhetorical-argument"
       ]
     },
     {
@@ -80,97 +80,106 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Az",
-        "ügyfél",
-        "kéri,",
-        "hogy",
+        "Két",
+        "szempontból",
+        "érdemes",
+        "megvizsgálni",
         "a",
-        "cég",
-        "törölje",
-        "az",
-        "adatait."
+        "tegnapi",
+        "tézismondat",
+        "gyakorlati",
+        "hatását."
       ],
       "solution": [
-        "Az",
-        "ügyfél",
-        "kéri,",
-        "hogy",
+        "Két",
+        "szempontból",
+        "érdemes",
+        "megvizsgálni",
         "a",
-        "cég",
-        "törölje",
-        "az",
-        "adatait."
+        "tegnapi",
+        "tézismondat",
+        "gyakorlati",
+        "hatását."
       ],
-      "english": "The customer asks that the company delete his or her data.",
+      "english": "It is worth examining the practical impact of yesterday's thesis statement from two angles.",
       "teaches": [
-        "reported-commands"
+        "framing-markers"
       ]
     },
     {
-      "id": "c1-35-03-dialogue-6",
+      "id": "c1-35-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Elismerem, hogy ez jogos ellenvetés, ugyanakkor a tézismondat lényegét nem cáfolja.",
+      "options": [
+        "I reject the objection outright, because the thesis statement needs no revision.",
+        "I concede this is a fair objection, yet it does not refute the core of the thesis.",
+        "I ignore this objection briefly, while the bullet points confirm a new conclusion."
+      ],
+      "correct": 1,
+      "teaches": [
+        "rhetorical-argument"
+      ]
+    },
+    {
+      "id": "c1-35-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Jogvédő",
-          "text": "Mit kér a felhasználó a cégtől?"
+          "speaker": "Anna",
+          "text": "Hogyan kezeljem a harmadik vázlatpontnál várható ellenvetést?"
         },
         {
-          "speaker": "Etikus",
-          "text": "Azt kéri, hogy a cég _____ az adatait."
-        },
-        {
-          "speaker": "Jogvédő",
-          "text": "Ez érthető kérés."
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "törölje",
-        "törli",
-        "törölni"
+        "Hallgasd el az érvet, és ugorj azonnal a záró diára.",
+        "Vitasd el röviden a kérdést, mielőtt bárki szólhatna.",
+        "Ismerd el a jogosságát, majd ellenpontozd a fő adattal."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "reported-commands"
-      ],
-      "distractor_skills": {
-        "1": "present-tense-routine-language",
-        "2": "building-the-infinitive-the-suffix-ni"
-      }
+        "rhetorical-argument"
+      ]
     },
     {
-      "id": "c1-35-03-production-7",
+      "id": "c1-35-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a request to a company, with *kéri, hogy* or *előírja, hogy*.",
-          "answer": "A felhasználó kéri, hogy a cég ne adja tovább az adatait."
+          "prompt": "Frame an issue using 'A valódi dilemma az, hogy...' and nuance ('árnyal') an expected objection ('ellenvetés').",
+          "answer": "A valódi dilemma az, hogy mennyire részletes legyen az előadás; elismerem az ellenvetést, de ez tovább árnyalja a képet."
         }
       ],
       "teaches": [
-        "reported-commands"
+        "framing-markers"
       ]
     },
     {
-      "id": "c1-35-03-check-8",
+      "id": "c1-35-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence applies a *reductio* counter-argument cleanly?",
       "options": [
-        "A törvény előírja, hogy az állam védje a polgárok adatait.",
-        "A törvény előírja, hogy az állam védi a polgárok adatait.",
-        "A törvény előírja, hogy az állam védeni a polgárok adatait."
+        "Ha minden vázlatpontot törölnénk, aligha maradna érthető az előadás.",
+        "Ha több vázlatpontot írnánk, könnyebb lenne követni a bemutatót.",
+        "Ha minden előadó sietne, rövidebb lenne a délelőtti kávészünet."
       ],
       "correct": 0,
       "teaches": [
-        "reported-commands"
+        "rhetorical-argument"
       ],
       "distractor_skills": {
-        "1": "present-tense-routine-language"
+        "1": "nek-conditional",
+        "2": "nek-conditional"
       }
     }
   ]

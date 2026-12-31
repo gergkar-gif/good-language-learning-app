@@ -4,34 +4,30 @@
     {
       "id": "c1-25-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'kizárólagos tárgykör'?",
+      "question": "What does a Hungarian friend usually mean by saying 'Nem éppen olcsó ez a hely'?",
       "options": [
-        "Olyan kérdés, amelyet csak törvény szabályozhat.",
-        "Olyan kérdés, amelyet a kormány rendelettel is szabályozhat.",
-        "Olyan kérdés, amelyről a bíróság nem dönthet."
+        "The place looks fairly reasonable for a quick lunch.",
+        "The place is actually quite expensive in a polite tone.",
+        "The place is closed right now for minor repairs."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-separation-of-powers-vocab"
+        "litotes-understatement"
       ]
     },
     {
       "id": "c1-25-03-controlled-2",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "sentence": "A kormány _____ törvényi felhatalmazás alapján alkothat rendeletet.",
-      "hint": "only",
-      "english": "The government may issue a decree only on the basis of statutory authorization.",
+      "sentence": "Ne _____ már annyit, mondd ki őszintén, mit gondolsz a javaslatról!",
+      "hint": "beat around the bush, 2sg imperative",
+      "answer": "köntörfalazz",
+      "english": "Stop beating around the bush so much, say honestly what you think of the proposal!",
       "teaches": [
-        "c1-separation-of-powers-vocab"
-      ],
-      "answers": [
-        "kizárólag",
-        "csakis",
-        "csak"
+        "spoken-discourse-particles"
       ]
     },
     {
@@ -41,24 +37,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "végrehajtó hatalom",
-          "a törvényeket végrehajtó kormányzat"
+          "köntörfalaz",
+          "to beat around the bush"
         ],
         [
-          "hatáskörelvonás",
-          "jogosítványok jogellenes elvétele"
+          "puhatolózik",
+          "to feel someone out"
         ],
         [
-          "törvényességi felügyelet",
-          "működés jogi ellenőrzése"
+          "elken",
+          "to gloss over, to fudge"
         ],
         [
-          "törvényhozói monopólium",
-          "kizárólag parlament által szabályozható tárgykör"
+          "kerek perec",
+          "bluntly, point-blank"
+        ],
+        [
+          "burkoltan",
+          "indirectly, veiled"
         ]
       ],
       "teaches": [
-        "c1-separation-of-powers-vocab"
+        "c1-conversation-particles-vocab"
       ]
     },
     {
@@ -66,16 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A parlament törvényt alkot, a kormány _____ végrehajtja azt.",
-      "hint": "however",
-      "english": "Parliament makes the law; the government, however, carries it out.",
+      "sentence": "Nem kizárt, hogy csak óvatosan _____ a fizetésemelés esélyei felől.",
+      "hint": "was feeling out, 3sg past",
+      "answer": "puhatolózott",
+      "english": "It is not out of the question that she was just carefully feeling out the chances of a raise.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "viszont",
-        "azonban",
-        "ellenben"
+        "epistemic-modality"
       ]
     },
     {
@@ -84,93 +80,106 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Míg",
+        "Kerek",
+        "perec",
+        "megmondta,",
+        "hogy",
+        "nem",
+        "akarja",
+        "elkenni",
         "a",
-        "parlament",
-        "törvényt",
-        "alkot,",
-        "addig",
-        "a",
-        "bíróság",
-        "alkalmazza",
-        "azt."
+        "gondot."
       ],
       "solution": [
-        "Míg",
+        "Kerek",
+        "perec",
+        "megmondta,",
+        "hogy",
+        "nem",
+        "akarja",
+        "elkenni",
         "a",
-        "parlament",
-        "törvényt",
-        "alkot,",
-        "addig",
-        "a",
-        "bíróság",
-        "alkalmazza",
-        "azt."
+        "gondot."
       ],
-      "english": "While parliament makes the law, the court applies it.",
+      "english": "She said point-blank that she doesn't want to gloss over the problem.",
       "teaches": [
-        "contrastive-discourse-markers"
+        "spoken-discourse-particles"
       ]
     },
     {
-      "id": "c1-25-03-dialogue-6",
+      "id": "c1-25-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Tulajdonképpen burkoltan jelezte, hogy nem éppen elégedett az időzítéssel.",
+      "options": [
+        "She loudly announced that she liked the new timing very much.",
+        "She casually explained that we should arrive a bit earlier next time.",
+        "She actually hinted indirectly that she is not quite happy with the timing."
+      ],
+      "correct": 2,
+      "teaches": [
+        "litotes-understatement"
+      ]
+    },
+    {
+      "id": "c1-25-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Képviselő",
-          "text": "Dönthet a kormány egyedül az új adóról?"
+          "speaker": "Meg",
+          "text": "Hogy fogadta a főnököd az új határidőt?"
         },
         {
-          "speaker": "Jogtudós",
-          "text": "Nem; adóról _____ törvény alapján lehet dönteni."
-        },
-        {
-          "speaker": "Képviselő",
-          "text": "Akkor a parlament dönt."
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "kizárólag",
-        "kizárólagos",
-        "kizárólagra"
+        "Kerek perec lelkesedett, hiszen nem is látta még az ütemtervet.",
+        "Végül is nem volt elragadtatva, inkább csak burkoltan bólogatott.",
+        "Könnyen meglehet, hogy csak azért jött, mert elfelejtette a címet."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-separation-of-powers-vocab"
+        "litotes-understatement"
       ]
     },
     {
-      "id": "c1-25-03-production-7",
+      "id": "c1-25-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence that contrasts what parliament does with what the government does, with *viszont* or *míg … addig*.",
-          "answer": "Míg a parlament törvényt alkot, addig a kormány végrehajtja azt."
+          "prompt": "Soften a critique using understatement (nem éppen) and contrast it with saying it bluntly (kerek perec).",
+          "answer": "Nem akartam kerek perec kritizálni, de tulajdonképpen nem éppen erre számítottunk."
         }
       ],
       "teaches": [
-        "contrastive-discourse-markers"
+        "litotes-understatement"
       ]
     },
     {
-      "id": "c1-25-03-check-8",
+      "id": "c1-25-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat fejez ki ellentétet?",
+      "question": "Which sentence expresses epistemic caution about someone glossing over a mistake?",
       "options": [
-        "A parlament törvényt alkot, a kormány viszont a végrehajtásért felel.",
-        "A parlament törvényt alkot, a kormány ezért a végrehajtásért felel.",
-        "A parlament törvényt alkot, a kormány tehát a végrehajtásért felel."
+        "Nem kizárt, hogy szándékosan próbálta elkenni a tévedést.",
+        "Biztos vagyok benne, hogy szándékosan megírta a tévedést.",
+        "Kár volt, hogy utólag szándékosan kijavította a tévedést."
       ],
       "correct": 0,
       "teaches": [
-        "contrastive-discourse-markers"
-      ]
+        "epistemic-modality"
+      ],
+      "distractor_skills": {
+        "2": "evaluative-stance"
+      }
     }
   ]
 }

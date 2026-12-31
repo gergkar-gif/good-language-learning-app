@@ -4,61 +4,65 @@
     {
       "id": "c1-25-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'többségi despotizmus'?",
+      "question": "Which sentence summarizes a long discussion smoothly by shifting from a formal marker to spoken tone?",
       "options": [
-        "A többség korlátlan uralma a kisebbség felett.",
-        "A kisebbség korlátlan uralma a többség felett.",
-        "A király korlátlan uralma a parlament felett."
+        "Összességében jól döntöttünk, végül is megérte várni.",
+        "Hadd helyezzük át az asztalt, mert kicsit szűk a hely.",
+        "Na mármost, korán lefeküdtem a váratlan fáradtságtól."
       ],
       "correct": 0,
       "teaches": [
-        "c1-separation-of-powers-vocab"
-      ]
+        "conclusive-markers"
+      ],
+      "distractor_skills": {
+        "1": "optative-subjunctive",
+        "2": "spoken-discourse-particles"
+      }
     },
     {
       "id": "c1-25-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A törvény a jogbiztonság követelményeinek _____ megfelel.",
-      "hint": "fully",
-      "english": "The law fully meets the requirements of legal certainty.",
-      "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "maradéktalanul",
-        "teljes mértékben",
-        "teljesen"
-      ]
-    },
-    {
-      "id": "c1-25-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "többségi despotizmus",
-          "a többség zsarnoki, korlátlan uralma"
+          "rákontráz",
+          "to top someone's remark"
         ],
         [
-          "állami omnipotencia",
-          "a mindent uraló állam elmélete"
+          "helyreigazít",
+          "to set straight, to correct"
         ],
         [
-          "önkormányzatiság",
-          "helyi közösségek autonóm igazgatása"
+          "visszakozik",
+          "to back down, to backtrack"
         ],
         [
-          "joguralom",
-          "a törvények feltétlen uralma az egyéni szeszélyek felett"
+          "összeszedi a gondolatait",
+          "to gather one's thoughts"
+        ],
+        [
+          "dióhéjban",
+          "in a nutshell"
         ]
       ],
       "teaches": [
-        "c1-separation-of-powers-vocab"
+        "c1-conversation-particles-vocab"
+      ]
+    },
+    {
+      "id": "c1-25-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "Bocsánat, gyorsan _____ magam: keddre szólt a foglalás, nem szerdára.",
+      "hint": "set straight / correct, 1sg definite present, helyre + stem",
+      "answer": "helyreigazítom",
+      "english": "Sorry, let me quickly correct myself: the reservation was for Tuesday, not Wednesday.",
+      "teaches": [
+        "spoken-discourse-particles"
       ]
     },
     {
@@ -66,14 +70,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A rendelet csak _____ felel meg az Alaptörvénynek.",
-      "hint": "in part",
-      "english": "The decree meets the Fundamental Law only in part.",
+      "sentence": "Amikor mindenki rákérdezett a részletekre, András végül _____ a korábbi ötletétől.",
+      "hint": "backed down, 3sg past",
+      "answer": "visszakozott",
+      "english": "When everyone pressed on the details, András eventually backed down from his earlier idea.",
       "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "részben"
+        "spoken-discourse-particles"
       ]
     },
     {
@@ -82,78 +84,107 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "kormány",
-        "hatásköre",
+        "Várj,",
+        "összeszedem",
+        "a",
+        "gondolataimat,",
+        "és",
+        "dióhéjban",
+        "elmondom",
         "az",
-        "új",
-        "szabály",
-        "miatt",
-        "számottevően",
-        "nőtt."
+        "egészet."
       ],
       "solution": [
-        "A",
-        "kormány",
-        "hatásköre",
+        "Várj,",
+        "összeszedem",
+        "a",
+        "gondolataimat,",
+        "és",
+        "dióhéjban",
+        "elmondom",
         "az",
-        "új",
-        "szabály",
-        "miatt",
-        "számottevően",
-        "nőtt."
+        "egészet."
       ],
-      "english": "The government's competence grew significantly because of the new rule.",
+      "english": "Wait, I'll gather my thoughts and tell you the whole thing in a nutshell.",
       "teaches": [
-        "scalar-adverbs"
+        "conclusive-markers"
       ]
     },
     {
       "id": "c1-25-05-reading-6",
       "type": "multiple-choice",
       "category": "reading",
-      "stage": "context",
-      "question": "Mit mond a szöveg a korlátlan többségi hatalomról?",
+      "stage": "reading",
+      "question": "Miért nem maradtak végül a balatoni szállás mellett a kávézóban?",
       "options": [
-        "Az is zsarnoksággá válhat, ha nincs korlátja.",
-        "Az megvédi a kisebbség szabadságát is.",
-        "Az csak a király hatalmát tudja korlátozni."
+        "Mert péntekre alig maradt szabad hely, és túl magas árat kértek érte.",
+        "Mert András elfelejtette, melyik városban akarták megtartani a vacsorát.",
+        "Mert Károly már korábban lefoglalta a szentendrei házat múlt szombatra."
       ],
-      "correct": 0,
+      "correct": 0
+    },
+    {
+      "id": "c1-25-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Hogyan fogadta Meg Károly szentendrei javaslatát?",
+      "options": [
+        "Először ellenezte, mert nem akart korán felkelni szombat reggel.",
+        "Rákontrázott egy reggeli Duna-parti kávé ötletével, és józan megoldásnak tartotta.",
+        "Kerek perec elutasította, és inkább visszakanyarodott a balatoni tervhez."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-25-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Erre még én is rákontrázok: ha nem indulunk hajnalban, simán belefér egy kávé is.",
+      "options": [
+        "I have to disagree with that idea: if we leave at dawn, we skip coffee.",
+        "I'll go back on that plan too: leaving early ruins the quiet morning.",
+        "I'll top that one too: if we don't leave at dawn, a coffee fits right in."
+      ],
+      "correct": 2,
       "teaches": [
-        "c1-separation-of-powers-vocab"
+        "spoken-discourse-particles"
       ]
     },
     {
-      "id": "c1-25-05-production-7",
+      "id": "c1-25-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about how far a decree meets the Fundamental Law, with a degree adverb (*maradéktalanul*, *részben*).",
-          "answer": "A rendelet részben felel meg az Alaptörvénynek."
+          "prompt": "Backtrack smoothly on an earlier plan (visszakozik) and sum up the new plan in a nutshell (dióhéjban) using végül is.",
+          "answer": "Végül is visszakoztam a régi ötlettől; dióhéjban: szombaton reggel indulunk Szentendrére."
         }
       ],
       "teaches": [
-        "scalar-adverbs"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-25-05-check-8",
+      "id": "c1-25-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja azt, hogy a törvény teljesen megfelel a követelményeknek?",
+      "question": "Which sentence cleanly uses a quick repair rather than backtracking from a stance?",
       "options": [
-        "A törvény maradéktalanul megfelel a követelményeknek.",
-        "A törvény részben megfelel a követelményeknek.",
-        "A törvény alig felel meg a követelményeknek."
+        "Végül is visszakoztam a véleményemtől, mert jobb érvet hoztatok.",
+        "Amúgy nem ragaszkodom már az eredeti elképzelésemhez sem.",
+        "Hadd igazítsam helyre a számot: nem tízen jövünk, hanem nyolcan."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "scalar-adverbs"
-      ]
+        "register-shifting-c1"
+      ],
+      "distractor_skills": {
+        "0": "spoken-discourse-particles"
+      }
     }
   ]
 }

@@ -4,33 +4,37 @@
     {
       "id": "c1-32-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az 'elidegeníthetetlen' jog?",
+      "question": "Which reply softens a critique warmly using spoken discourse particles and understatement?",
       "options": [
-        "Olyan jog, amelyről nem lehet lemondani, és nem lehet elvenni.",
-        "Olyan jog, amelyet bárki eladhat a másiknak, ha jó árat kap.",
-        "Olyan jog, amelyet a törvény hoz létre, és az vissza is vonhat."
+        "A javaslat elégtelen, ezért azonnal át kell dolgozni.",
+        "Szóval, ezt azért nem árt még egy kicsit csiszolni.",
+        "Az anyag módosítása tárgyában döntés nem született."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-fundamental-rights-vocab"
-      ]
+        "spoken-discourse-particles"
+      ],
+      "distractor_skills": {
+        "2": "official-register"
+      }
     },
     {
       "id": "c1-32-03-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Erkölcsi _____ is fontos az emberi méltóság védelme.",
-      "hint": "ok, reason",
-      "english": "For moral reasons too the protection of human dignity is important.",
+      "sentence": "_____, mielőtt elindulunk, megnézed a vonat indulását?",
+      "hint": "particle meaning by the way",
+      "english": "By the way, before we leave, could you check when the train departs?",
       "teaches": [
-        "evaluative-stance"
+        "spoken-discourse-particles"
       ],
       "answers": [
-        "okból",
-        "szempontból"
+        "Egyébként",
+        "Amúgy",
+        "Mellesleg"
       ]
     },
     {
@@ -40,24 +44,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "emberi méltóság",
-          "minden ember értéke, amelyet nem lehet elvenni"
+          "szóval",
+          "so, in short, that is"
         ],
         [
-          "anyajog",
-          "az a jog, amelyből más jogok erednek"
+          "egyébként",
+          "by the way, otherwise"
         ],
         [
-          "oszthatatlan",
-          "nem darabolható részekre"
+          "szűkszavú",
+          "terse, clipped, sparing of words"
         ],
         [
-          "személyiségi jog",
-          "az ember személyét védő jog"
+          "kényszeredett",
+          "forced, awkward, stiff"
+        ],
+        [
+          "fesztelen",
+          "unconstrained, relaxed, at ease"
         ]
       ],
       "teaches": [
-        "c1-fundamental-rights-vocab"
+        "c1-register-shifting-vocab"
       ]
     },
     {
@@ -65,14 +73,16 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A méltóság tiszteletétől _____ döntött így a bíró.",
-      "hint": "vezérel, 'guided by'",
-      "english": "Guided by respect for dignity, the judge decided so.",
+      "sentence": "_____, ha jól értem, a megbeszélést áttesszük péntek délutánra?",
+      "hint": "spoken particle summing up, so / in short",
+      "english": "So, if I understand right, we are moving the meeting to Friday afternoon?",
       "teaches": [
-        "evaluative-stance"
+        "spoken-discourse-particles"
       ],
       "answers": [
-        "vezérelve"
+        "Szóval",
+        "Tehát",
+        "Vagyis"
       ]
     },
     {
@@ -81,97 +91,106 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Erkölcsi",
-        "okból",
+        "Végül",
         "is",
-        "fontos",
-        "az",
-        "emberi",
-        "méltóság",
-        "védelme."
+        "elég",
+        "fesztelen",
+        "lett",
+        "a",
+        "szűkszavú",
+        "kezdés",
+        "után."
       ],
       "solution": [
-        "Erkölcsi",
-        "okból",
+        "Végül",
         "is",
-        "fontos",
-        "az",
-        "emberi",
-        "méltóság",
-        "védelme."
+        "elég",
+        "fesztelen",
+        "lett",
+        "a",
+        "szűkszavú",
+        "kezdés",
+        "után."
       ],
-      "english": "For moral reasons too the protection of human dignity is important.",
+      "english": "In the end it turned out fairly relaxed after the terse opening.",
       "teaches": [
-        "evaluative-stance"
+        "spoken-discourse-particles"
       ]
     },
     {
-      "id": "c1-32-03-dialogue-6",
+      "id": "c1-32-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Őszintén szólva ez nem kis feladat, de végül is egész jó hangulatban haladunk.",
+      "options": [
+        "Honestly, the task is easy, yet the team still complains about the deadline.",
+        "Honestly, this is no small task, though in the end we are progressing in good spirits.",
+        "Formally speaking, the assignment requires approval from the senior department head."
+      ],
+      "correct": 1,
+      "teaches": [
+        "litotes-understatement"
+      ]
+    },
+    {
+      "id": "c1-32-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Jogtudós",
-          "text": "Miért tartja fontosnak a bíró az emberi méltóságot?"
+          "speaker": "Anna",
+          "text": "Nem volt túl szűkszavú és kényszeredett az ügyvezető válasza?"
         },
         {
-          "speaker": "Alkotmánybíró",
-          "text": "A méltóság tiszteletétől _____ dönt így."
-        },
-        {
-          "speaker": "Jogtudós",
-          "text": "Akkor a méltóság a döntés kiindulópontja."
+          "speaker": "Károly",
+          "text": "_____"
         }
       ],
       "options": [
-        "vezérelve",
-        "vezérelt",
-        "vezérlő"
+        "De, szóval aligha nevezhető túlságosan közvetlennek.",
+        "De, a válasz tárgyában köszönetnyilvánítás érkezett.",
+        "De, végül is ugyebár a hivatalos záradék a lényeg."
       ],
       "correct": 0,
       "teaches": [
-        "evaluative-stance"
+        "litotes-understatement"
       ],
       "distractor_skills": {
-        "1": "past-participle-adjective",
-        "2": "present-participle"
+        "1": "official-register"
       }
     },
     {
-      "id": "c1-32-03-production-7",
+      "id": "c1-32-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about why human dignity matters, with *erkölcsi okból* or *…tól/-től vezérelve*.",
-          "answer": "Erkölcsi okból is fontos az emberi méltóság védelme, és a bíró is ezt tartja szem előtt."
+          "prompt": "Soften 'A határidő tarthatatlan.' into tactful spoken Hungarian using 'egyébként' and litotes ('nem éppen').",
+          "answer": "Egyébként ugyebár ez a határidő nem éppen reális."
         }
       ],
       "teaches": [
-        "evaluative-stance"
+        "litotes-understatement"
       ]
     },
     {
-      "id": "c1-32-03-check-8",
+      "id": "c1-32-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'For moral reasons too the protection of dignity is important'?",
+      "question": "In which text type do *szóval*, *egyébként* and *végül is* feel inappropriate?",
       "options": [
-        "Erkölcsi okból is fontos a méltóság védelme.",
-        "Erkölcsi okra is fontos a méltóság védelme.",
-        "Erkölcsi oknál is fontos a méltóság védelme."
+        "A relaxed coffee conversation after a meeting.",
+        "A short voice message sent to a close peer.",
+        "A formal resolution issued by a public office."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "evaluative-stance"
-      ],
-      "distractor_skills": {
-        "1": "ra-re",
-        "2": "nal-nel"
-      }
+        "spoken-discourse-particles"
+      ]
     }
   ]
 }

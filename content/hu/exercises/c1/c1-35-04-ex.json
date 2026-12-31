@@ -4,17 +4,17 @@
     {
       "id": "c1-35-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a *számítási kapacitás*?",
+      "question": "Which sentence avoids double-negative error while calibrating a claim about a slide chart?",
       "options": [
-        "Azt, hogy mennyi számítást végezhet el egy gép.",
-        "Azt, hogy mennyi áramot használ egy gép.",
-        "Azt, hogy hány ember használ egy gépet."
+        "Az oszlopdiagramon látható trend korántsem nem végleges.",
+        "Az oszlopdiagramon látható trend korántsem végleges még.",
+        "Az oszlopdiagramon látható trend alig sem végleges még."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-digital-ethics-vocab"
+        "scalar-adverbs"
       ]
     },
     {
@@ -22,15 +22,16 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Az agy _____ rugalmasabban reagál a váratlan helyzetekre, mint a számítógép.",
-      "hint": "much",
-      "english": "The brain reacts much more flexibly to unexpected situations than the computer.",
+      "sentence": "A diavetítés során a részvétel _____ nőtt az előző félévhez képest.",
+      "hint": "formal degree adverb meaning significantly",
+      "english": "Over the course of the slide series, participation rose significantly compared with the previous semester.",
       "teaches": [
-        "comparative-bb"
+        "scalar-adverbs"
       ],
       "answers": [
-        "sokkal",
-        "jóval"
+        "számottevően",
+        "jelentősen",
+        "érdemben"
       ]
     },
     {
@@ -40,24 +41,28 @@
       "stage": "controlled",
       "pairs": [
         [
-          "számítási kapacitás",
-          "computing capacity"
+          "diavetítés",
+          "slide presentation, slideshow"
         ],
         [
-          "gépi tanulás",
-          "machine learning"
+          "oszlopdiagram",
+          "bar chart"
         ],
         [
-          "neurális plaszticitás",
-          "neural plasticity"
+          "lézermutató",
+          "laser pointer"
         ],
         [
-          "emberi egyediség",
-          "human uniqueness"
+          "időkeret",
+          "time limit, time slot"
+        ],
+        [
+          "zárógondolat",
+          "closing thought"
         ]
       ],
       "teaches": [
-        "c1-digital-ethics-vocab"
+        "c1-public-speaking-presentations-vocab"
       ]
     },
     {
@@ -65,14 +70,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A számítógép a számolásban gyorsabb, _____ az agy.",
-      "hint": "than",
-      "english": "The computer is faster at calculating than the brain.",
+      "sentence": "Mindent _____, érdemes a tizenöt perces időkereten belül maradnunk.",
+      "hint": "participle completing the conclusive phrase taking everything into account",
+      "answer": "egybevetve",
+      "english": "Taking everything into account, it is worth staying within the fifteen-minute time limit.",
       "teaches": [
-        "comparative-bb"
-      ],
-      "answers": [
-        "mint"
+        "conclusive-markers"
       ]
     },
     {
@@ -81,89 +84,102 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Az",
-        "agy",
+        "Végső",
+        "soron",
+        "egyetlen",
+        "tömör",
+        "zárógondolatot",
+        "vigyenek",
+        "magukkal",
         "a",
-        "számítógéphez",
-        "képest",
-        "kevesebb",
-        "energiát",
-        "használ."
+        "hallgatók!"
       ],
       "solution": [
-        "Az",
-        "agy",
+        "Végső",
+        "soron",
+        "egyetlen",
+        "tömör",
+        "zárógondolatot",
+        "vigyenek",
+        "magukkal",
         "a",
-        "számítógéphez",
-        "képest",
-        "kevesebb",
-        "energiát",
-        "használ."
+        "hallgatók!"
       ],
-      "english": "Compared with the computer, the brain uses less energy.",
+      "english": "Ultimately, let the listeners take a single concise closing thought with them!",
       "teaches": [
-        "kepest"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-35-04-dialogue-6",
+      "id": "c1-35-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A válaszadók túlnyomórészt a világos oszlopdiagramot dicsérték.",
+      "english": "Respondents predominantly praised the clear bar chart.",
+      "teaches": [
+        "scalar-adverbs"
+      ]
+    },
+    {
+      "id": "c1-35-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Kutató",
-          "text": "Miben különbözik az agy a számítógéptől?"
+          "speaker": "Károly",
+          "text": "Mindjárt lejár az időkereted, Meg! Hogyan fogod lezárni a diavetítést?"
         },
         {
-          "speaker": "Neumann-kutató",
-          "text": "A számítógéphez _____ az agy lassabb, de egyszerre sok műveletet végez."
-        },
-        {
-          "speaker": "Kutató",
-          "text": "Tehát a két rendszer másképp dolgozik."
+          "speaker": "Meg",
+          "text": "_____"
         }
       ],
       "options": [
-        "képest",
-        "mint",
-        "szerint"
+        "A lézermutatóval újabb öt mellékes ábrát vetítek majd ki.",
+        "Hosszasan elismétlem az összes korábbi számot egyesével.",
+        "Összességében egyetlen rövid zárógondolatra fűzöm fel."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "kepest"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-35-04-production-7",
+      "id": "c1-35-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence that compares the brain and the computer, with *-hoz képest*.",
-          "answer": "A számítógéphez képest az agy lassabban számol, de rugalmasabban gondolkodik."
+          "prompt": "Close a data-heavy presentation using 'Összességében...' or 'Ebből következően...' and mention your closing thought ('zárógondolat').",
+          "answer": "Összességében a lézermutatóval kiemelt adatok világosak; ebből következően egyetlen zárógondolatot érdemes megjegyezni."
         }
       ],
       "teaches": [
-        "kepest"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-35-04-check-8",
+      "id": "c1-35-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence replaces vague *nagyon* with a precise C1 degree adverb when interpreting a chart?",
       "options": [
-        "A számítógéphez képest az agy lassabb.",
-        "A számítógép képest az agy lassabb.",
-        "A számítógéptől képest az agy lassabb."
+        "A második oszlop lényegesen magasabb az elsőnél.",
+        "A második oszlop nagyon sokkal nagyobb az elsőnél.",
+        "A második oszlop egész jóval magasabb az elsőnél."
       ],
       "correct": 0,
       "teaches": [
-        "kepest"
-      ]
+        "scalar-adverbs"
+      ],
+      "distractor_skills": {
+        "1": "comparative-bb",
+        "2": "register-shifting-c1"
+      }
     }
   ]
 }

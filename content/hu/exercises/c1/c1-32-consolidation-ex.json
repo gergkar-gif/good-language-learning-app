@@ -6,19 +6,19 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik mondat jelenti ezt: 'For reasons of legal certainty the body annulled the provision'?",
+      "question": "Which sentence keeps formal *Ön* address grammatically accurate?",
       "options": [
-        "A testület jogbiztonsági okból megsemmisítette a rendelkezést.",
-        "A testület jogbiztonsági okra megsemmisítette a rendelkezést.",
-        "A testület jogbiztonsági oknál megsemmisítette a rendelkezést."
+        "Kérem, Ön küldje el a végleges listát!",
+        "Kérem, Ön küldd el a végleges listát!",
+        "Kérlek, Ön küldje el a végleges listát!"
       ],
       "correct": 0,
       "teaches": [
-        "evaluative-stance"
+        "register-shifting-c1"
       ],
       "distractor_skills": {
-        "1": "ra-re",
-        "2": "nal-nel"
+        "1": "imperative-definite",
+        "2": "formal-address-on"
       }
     },
     {
@@ -26,19 +26,18 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik kifejezés jelenti ezt: 'a right protected by the constitution'?",
+      "question": "Which phrasing belongs to an official notice rather than spoken conversation?",
       "options": [
-        "az alkotmány által védett jog",
-        "az alkotmány által védő jog",
-        "az alkotmány által védve jog"
+        "Itt simán meg tudod nézni a teljes menetrendet.",
+        "A frissített menetrend a portálon megtekinthető.",
+        "Egyébként a portálon is fenn van a menetrend."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participial-clauses"
+        "official-register"
       ],
       "distractor_skills": {
-        "1": "present-participle",
-        "2": "participle-actions"
+        "2": "spoken-discourse-particles"
       }
     },
     {
@@ -48,59 +47,54 @@
       "stage": "recognize",
       "pairs": [
         [
-          "utólagos normakontroll",
-          "a már hatályos jogszabály vizsgálata"
+          "rangidős",
+          "senior (in age or rank)"
         ],
         [
-          "arányossági teszt",
-          "annak vizsgálata, hogy a korlátozás arányos-e"
+          "megkeresés",
+          "formal inquiry, written request"
         ],
         [
-          "emberi méltóság",
-          "minden ember értéke, amelyet nem lehet elvenni"
+          "szűkszavú",
+          "terse, clipped, sparing of words"
         ],
         [
-          "precedens",
-          "korábbi döntés, amelyre a későbbi döntések hivatkoznak"
+          "papírízű",
+          "stiff, bureaucratic-sounding"
         ],
         [
-          "láthatatlan alkotmány",
-          "az írott szövegen túli alapelvek rendszere"
+          "nyelvbotlás",
+          "slip of the tongue, wording blunder"
         ]
       ],
       "teaches": [
-        "c1-fundamental-rights-vocab"
+        "c1-register-shifting-vocab"
       ]
     },
     {
       "id": "c1-32-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Azt a jogot, amelyből Sólyom László szerint más jogok erednek, _____ nevezte az emberi méltóságot.",
-      "hint": "anyajog, with -nak",
-      "english": "Sólyom László called human dignity a mother right, a right from which other rights come.",
+      "sentence": "A projekt indítása _____ mellékeljük az elfogadott ütemtervet.",
+      "hint": "official postposition meaning regarding",
+      "answer": "tárgyában",
+      "english": "Regarding the launch of the project, we attach the approved schedule.",
       "teaches": [
-        "c1-fundamental-rights-vocab"
-      ],
-      "answers": [
-        "anyajognak"
+        "official-register"
       ]
     },
     {
       "id": "c1-32-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A bíró, aki nem ért egyet a döntéssel, írásban kifejti a _____.",
-      "hint": "különvélemény, with -t",
-      "english": "The judge who does not agree with the decision sets out his dissenting opinion in writing.",
+      "sentence": "_____ a két javaslat eltérését, a bizottság elnapolta a szavazást.",
+      "hint": "lát, formal -ván participle",
+      "answer": "Látván",
+      "english": "Seeing the divergence between the two proposals, the committee adjourned the vote.",
       "teaches": [
-        "c1-fundamental-rights-vocab"
-      ],
-      "answers": [
-        "különvéleményét",
-        "különvéleményt"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -108,29 +102,23 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A jogbiztonság elvétől _____ hozta meg a testület a döntést.",
-      "hint": "vezérel, 'guided by'",
-      "english": "Guided by the principle of legal certainty, the body made the decision.",
+      "sentence": "Bocsánat a kérdésért, de _____ már jól értitek a változtatásokat?",
+      "hint": "informal 2pl pronoun matching értitek",
+      "answer": "ti",
+      "english": "Sorry to ask, but do you all already understand the changes well?",
       "teaches": [
-        "evaluative-stance"
-      ],
-      "answers": [
-        "vezérelve"
+        "register-shifting-c1"
       ]
     },
     {
       "id": "c1-32-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "A hibás indokolás _____ a testület újra megvizsgálta az ügyet.",
-      "english": "Because of the faulty reasoning the body examined the case again.",
+      "sentence": "Szóval, ha nem bánja, térjünk át a tegezésre, hogy fesztelenebb legyen a beszélgetés!",
+      "english": "So, if you don't mind, let's switch to informal te so the conversation feels more relaxed!",
       "teaches": [
-        "causal-postpositions"
-      ],
-      "answers": [
-        "miatt",
-        "következtében"
+        "register-shifting-c1"
       ]
     },
     {
@@ -138,85 +126,125 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "A testületnek részletesebben kellett _____ indokolnia a döntést.",
-      "english": "The body should have given its reasons for the decision in more detail.",
+      "sentence": "Megkerestem a főnököt, aki azt mondta, hogy neked is ott _____ kell.",
+      "hint": "lenni, 2sg inflected infinitive",
+      "answer": "lenned",
+      "english": "I contacted the boss, who said that you need to be there too.",
       "teaches": [
-        "past-conditional-volna"
-      ],
-      "answers": [
-        "volna"
+        "definite-indefinite-complex"
       ]
     },
     {
       "id": "c1-32-consolidation-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "context",
-      "question": "Mit mond az 'előzetes normakontroll' a mondatban: 'Az előzetes normakontroll a kihirdetés előtt vizsgálja a jogszabályt'?",
+      "question": "Which sentence uses understated litotes to soften disagreement politely?",
       "options": [
-        "A vizsgálat a kihirdetés előtt történik.",
-        "A vizsgálat a kihirdetés után történik.",
-        "A vizsgálat csak a bírósági ítélet után történik."
+        "Ez a megoldás rossz, ezért azonnal elutasítjuk.",
+        "Ez a megoldás hibás, kérem, azonnal írja át.",
+        "Ez a megoldás nem éppen a legszerencsésebb irány."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-fundamental-rights-vocab"
-      ]
+        "litotes-understatement"
+      ],
+      "distractor_skills": {
+        "1": "formal-address-on"
+      }
     },
     {
       "id": "c1-32-consolidation-10",
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Igazgató",
+          "text": "Egyébként már elég régóta dolgozunk együtt. Ha nem bánja, tegeződjünk!"
+        },
+        {
+          "speaker": "Meg",
+          "text": "_____"
+        }
+      ],
+      "options": [
+        "Nagyon szívesen, köszönöm! Igazán örülök, hogy felajánlottad.",
+        "Tájékoztatásul közlöm, hogy a javaslat elfogadható. Tisztelettel.",
+        "Köszönöm, és kérem, továbbra is szíveskedjen engem magázni."
+      ],
+      "correct": 0,
+      "teaches": [
+        "register-shifting-c1"
+      ],
+      "distractor_skills": {
+        "1": "official-register"
+      }
+    },
+    {
+      "id": "c1-32-consolidation-11",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "produce",
       "tiles": [
-        "A",
-        "lényeges",
-        "tartalmat",
-        "sértő",
-        "korlátozás",
-        "alaptörvény-ellenes."
+        "Egyébként",
+        "azért",
+        "nem",
+        "kis",
+        "dolog,",
+        "hogy",
+        "ilyen",
+        "gyorsan",
+        "eloldódott",
+        "a",
+        "csapat."
       ],
       "solution": [
-        "A",
-        "lényeges",
-        "tartalmat",
-        "sértő",
-        "korlátozás",
-        "alaptörvény-ellenes."
+        "Egyébként",
+        "azért",
+        "nem",
+        "kis",
+        "dolog,",
+        "hogy",
+        "ilyen",
+        "gyorsan",
+        "eloldódott",
+        "a",
+        "csapat."
       ],
-      "english": "A limitation that harms the essential content is unconstitutional.",
+      "english": "By the way, it is really no small thing that the team loosened up so quickly.",
       "teaches": [
-        "participial-clauses"
-      ]
-    },
-    {
-      "id": "c1-32-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write two short sentences: the reason for annulling a rule with *okból*, and its cause with *miatt*.",
-          "answer": "A testület jogbiztonsági okból megsemmisítette a rendelkezést. A rendelkezés visszaható hatálya miatt semmis."
-        }
-      ],
-      "teaches": [
-        "participial-clauses"
+        "spoken-discourse-particles"
       ]
     },
     {
       "id": "c1-32-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write one sentence with *ha … volna, … volna* about what a judge would have done.",
-          "answer": "Ha nem lett volna írott szabály, a bíró az alapelvekből indult volna ki."
+          "prompt": "Write a formal one-sentence email closing referencing an inquiry ('megkeresés') and ending with 'Maradok tisztelettel'.",
+          "answer": "Köszönjük szíves megkeresését, válaszunkat hamarosan megküldjük. Maradok tisztelettel."
         }
       ],
       "teaches": [
-        "past-conditional-volna"
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-32-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Convert 'Látván a problémát, tájékoztatásul csatoltam a tervezetet.' into natural spoken Hungarian using 'szóval'.",
+          "answer": "Szóval láttam a gondot, ezért csatoltam a tervezetet, hogy te is ránézhess."
+        }
+      ],
+      "teaches": [
+        "spoken-discourse-particles"
       ]
     }
   ]
