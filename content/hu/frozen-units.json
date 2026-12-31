@@ -894,8 +894,8 @@
    "accepted": []
   },
   "a1/reading-hungarian": {
-   "frozen": "2026-12-04",
-   "reason": "model unit: all checks fixed, every screen and every exercise's metadata read (Claude); unmet-word fixes 2026-10-09 | refrozen: HU C1 classics: expand 35 short about:true essays to 321-370w; shuffle unshuffled comprehensionQuestions across es-latam, es-es, hu (user, 2026-11-26); refrozen 2026-12-04: model unit: all checks fixed, every screen and every exercise's metadata read (Claude); unmet-word fixes 2026-10-09 | refrozen: HU C1 classics: expand 35 short about:true essays to 321-370w; shuffle unshuffled comprehensionQuestions across es-latam, es-es, hu (user, 2026-11-26); refrozen 2026-12-04: the unused `review` multiple-choice items deleted (no lesson showed them; the Quick Review block does that job; user, ROADMAP 158(e))",
+   "frozen": "2026-12-28",
+   "reason": "model unit: all checks fixed, every screen and every exercise's metadata read (Claude); unmet-word fixes 2026-10-09 | refrozen: HU C1 classics: expand 35 short about:true essays to 321-370w; shuffle unshuffled comprehensionQuestions across es-latam, es-es, hu (user, 2026-11-26); refrozen 2026-12-04: model unit: all checks fixed, every screen and every exercise's metadata read (Claude); unmet-word fixes 2026-10-09 | refrozen: HU C1 classics: expand 35 short about:true essays to 321-370w; shuffle unshuffled comprehensionQuestions across es-latam, es-es, hu (user, 2026-11-26); refrozen 2026-12-04: the unused `review` multiple-choice items deleted (no lesson showed them; the Quick Review block does that job; user, ROADMAP 158(e)) | refrozen: bug-reports #250, #251: add inline hints to a1-01-practice-3 and a2-01-controlled-2 fill-blank exercises",
    "accepted": [
     {
      "check": "vocab-unused",
@@ -905,11 +905,6 @@
     {
      "check": "answer-in-prompt",
      "id": "a1-01-practice-4",
-     "why": "the natural reply to Szia is Szia; repeating it is the point"
-    },
-    {
-     "check": "answer-in-prompt",
-     "id": "a1-02-review-2",
      "why": "the natural reply to Szia is Szia; repeating it is the point"
     },
     {
@@ -1134,8 +1129,8 @@
    "accepted": []
   },
   "a2/daily-life-routines": {
-   "frozen": "2026-10-14",
-   "reason": "A2 pass: paired Sonnet read (units 1-4), fix list filtered by Claude and applied, length give-aways fixed (2026-10-14)",
+   "frozen": "2026-12-28",
+   "reason": "A2 pass: paired Sonnet read (units 1-4), fix list filtered by Claude and applied, length give-aways fixed (2026-10-14) | refrozen: bug-reports #250, #251: add inline hints to a1-01-practice-3 and a2-01-controlled-2 fill-blank exercises",
    "accepted": [
     {
      "check": "unmet-word",
@@ -7576,6 +7571,16 @@
    "unit": "b2/information-overload-rumor-verification",
    "date": "2026-12-27",
    "reason": "Fix distractor_skills slug conditional-present -> nek-conditional on b2-17-01-controlled-3"
+  },
+  {
+   "unit": "a1/reading-hungarian",
+   "date": "2026-12-28",
+   "reason": "bug-reports #250, #251: add inline hints to a1-01-practice-3 and a2-01-controlled-2 fill-blank exercises"
+  },
+  {
+   "unit": "a2/daily-life-routines",
+   "date": "2026-12-28",
+   "reason": "bug-reports #250, #251: add inline hints to a1-01-practice-3 and a2-01-controlled-2 fill-blank exercises"
   },
   {
    "unit": "c1/civic-resistance",

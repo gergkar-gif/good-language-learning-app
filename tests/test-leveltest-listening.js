@@ -77,7 +77,16 @@ global.ParlourTTS = {
 const LevelTest = require('../engine/leveltest.js');
 assert(LevelTest, 'LevelTest exported');
 assert.strictEqual(typeof LevelTest.hasTest, 'function', 'hasTest function exported');
-assert(LevelTest.hasTest('A1'), 'LevelTest hasTest A1');
+assert.strictEqual(LevelTest.hasTest('A1'), true, 'LevelTest hasTest A1');
 
-console.log('✓ LevelTest runtime exports verified.');
+// 4. Verify HU A1 level test fixes (#248) and leveltest audio failure handling (#252)
+const huA1 = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'content', 'hu', 'tests', 'a1-test.json'), 'utf8'));
+const q6 = huA1.questions.find(q => q.id === 'tobbesszam-konyvek');
+const q7 = huA1.questions.find(q => q.id === 'ban-ben-helyhatarozo');
+assert(q6 && q6.sentence.includes('(könyv)'), 'HU A1 Q6 must cue the target noun (könyv) (#248)');
+assert(q7 && q7.options[q7.correct] === 'ban', 'HU A1 Q7 kávézó___ must mark "ban" as correct (#248)');
+const ltSource = fs.readFileSync(path.join(__dirname, '..', 'engine', 'leveltest.js'), 'utf8');
+assert(ltSource.includes("type: 'listening'") && ltSource.includes('listeningError'), 'leveltest.js must pass listening type and surface playback failures (#252)');
+
+console.log('✓ LevelTest runtime exports, HU A1 fixes (#248), and #252 audio guards verified.');
 console.log('\nAll LevelTest listening simulation checks passed successfully!');

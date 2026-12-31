@@ -316,7 +316,9 @@ async function runPreloadTests() {
     assert.ok(workerCode.includes('RESYNTH_BUST_SALT'), 'Cache busting should salt R2 cacheKey');
     const ttsSource = fs.readFileSync(path.join(__dirname, '../../engine/tts.js'), 'utf8');
     assert.ok(ttsSource.includes('idbDelete(key)'), 'Inaudible cached clips must be purged from IndexedDB');
-    console.log('[PASS] Silent-clip guard and pitch-free cache busting verified.');
+    assert.ok(ttsSource.includes('stop(true)'), 'speak() must keep AudioContext running across consecutive turns (#252)');
+    assert.ok(ttsSource.includes('Speech.available()'), 'Device fallback must check Speech.available() before speaking (#252)');
+    console.log('[PASS] Silent-clip guard, pitch-free cache busting, and #252 multi-turn audio guards verified.');
 
     console.log('\n==========================================================');
     console.log('ALL TTS PRELOAD, CACHE & VOICE TIER TESTS PASSED');

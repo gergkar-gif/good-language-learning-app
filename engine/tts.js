@@ -367,7 +367,7 @@ const ParlourTTS = (function () {
     // of (or after) whatever replaced it.
     let generation = 0;
 
-    function stop() {
+    function stop(keepContext) {
         generation++;
         if (activeSource) {
             try {
@@ -386,7 +386,7 @@ const ParlourTTS = (function () {
             } catch {}
             activeAudio = null;
         }
-        if (audioCtx && audioCtx.state === 'running' && typeof audioCtx.suspend === 'function') {
+        if (!keepContext && audioCtx && audioCtx.state === 'running' && typeof audioCtx.suspend === 'function') {
             try { audioCtx.suspend().catch(() => {}); } catch {}
         }
         if (typeof window !== 'undefined' && typeof window.speechSynthesis !== 'undefined') {
@@ -409,7 +409,9 @@ const ParlourTTS = (function () {
     }
 
     async function speak({ text, language, type, voiceName, character, gender, speed, onEnded, triggerBtn } = {}) {
-        stop();
+        // Keep AudioContext running across consecutive utterances so preloaded
+        // multi-turn audio does not race stop()'s async suspend() with resume().
+        stop(true);
         const myGeneration = generation;
         const superseded = () => myGeneration !== generation;
 
@@ -505,7 +507,11 @@ const ParlourTTS = (function () {
             }
             try {
                 if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
-                    ctx.resume();
+                    await ctx.resume();
+                    if (superseded()) {
+                        cleanupBtn();
+                        return false;
+                    }
                 }
                 const source = ctx.createBufferSource();
                 source.buffer = pcmBuffer;
@@ -573,7 +579,7 @@ const ParlourTTS = (function () {
 
         cleanupBtn();
 
-        if (typeof Speech !== 'undefined') {
+        if (typeof Speech !== 'undefined' && (typeof Speech.available !== 'function' || Speech.available())) {
             return Speech.speak(said, { rate: speed || 0.9, onEnd: onEnded });
         }
         return false;

@@ -37,8 +37,10 @@ const LevelTest = (function () {
     let listeningCountdown = 0; // seconds left in countdown
     let listeningTimer = null; // countdown interval handle
     let listeningTurnTimer = null; // inter-turn 450ms pause handle
+    let listeningSafetyTimer = null; // per-turn stall safety net
     let listeningPlayGen = 0;  // increments on stop/restart to ignore stale callbacks
     let listeningTurnIdx = 0;  // active turn being spoken
+    let listeningError = '';   // visible playback error when TTS cannot play
     let listeningTranscriptShown = false; // review mode transcript reveal toggle
     let writingText = '';   // Part writing text
     let speakingTranscript = ''; // Part speaking transcript or typed text
@@ -63,7 +65,7 @@ const LevelTest = (function () {
     function resetSittingState() {
         answers = {}; order = {}; readingAnswers = {}; readingOrder = {}; marked = false;
         listeningAnswers = {}; listeningOrder = {}; listeningPass = 0; listeningPlaying = false;
-        listeningIntermission = false; listeningTranscriptShown = false;
+        listeningIntermission = false; listeningError = ''; listeningTranscriptShown = false;
         writingText = ''; speakingTranscript = '';
         revokeSpeakingAudio();
         stopListeningAudio();
@@ -664,6 +666,10 @@ const LevelTest = (function () {
             clearTimeout(listeningTurnTimer);
             listeningTurnTimer = null;
         }
+        if (listeningSafetyTimer) {
+            clearTimeout(listeningSafetyTimer);
+            listeningSafetyTimer = null;
+        }
         listeningIntermission = false;
         if (typeof ParlourTTS !== 'undefined' && ParlourTTS.stop) {
             ParlourTTS.stop();
@@ -679,6 +685,7 @@ const LevelTest = (function () {
         stopListeningAudio();
         const myGen = listeningPlayGen;
         listeningPlaying = true;
+        listeningError = '';
         listeningTurnIdx = 0;
         updateListeningConsole();
 
@@ -690,6 +697,7 @@ const LevelTest = (function () {
             turns.forEach(t => {
                 ParlourTTS.preload({
                     text: t.text,
+                    type: 'listening',
                     gender: t.gender || 'male',
                     language: lang
                 });
@@ -707,21 +715,48 @@ const LevelTest = (function () {
             updateListeningConsole();
 
             if (typeof ParlourTTS !== 'undefined' && ParlourTTS.speak) {
-                ParlourTTS.speak({
+                let advanced = false;
+                const advance = () => {
+                    if (advanced || !listeningPlaying || myGen !== listeningPlayGen) return;
+                    advanced = true;
+                    if (listeningSafetyTimer) {
+                        clearTimeout(listeningSafetyTimer);
+                        listeningSafetyTimer = null;
+                    }
+                    listeningTurnIdx++;
+                    listeningTurnTimer = setTimeout(() => {
+                        listeningTurnTimer = null;
+                        playTurn();
+                    }, 450);
+                };
+
+                const started = ParlourTTS.speak({
                     text: current.text,
+                    type: 'listening',
                     gender: current.gender || 'male',
                     language: lang,
-                    onEnded: () => {
-                        if (!listeningPlaying || myGen !== listeningPlayGen) return;
-                        listeningTurnIdx++;
-                        listeningTurnTimer = setTimeout(() => {
-                            listeningTurnTimer = null;
-                            playTurn();
-                        }, 450);
+                    onEnded: advance
+                });
+
+                Promise.resolve(started).then(ok => {
+                    if (advanced || !listeningPlaying || myGen !== listeningPlayGen) return;
+                    if (ok === false) {
+                        listeningPlaying = false;
+                        listeningError = 'Audio could not be played. Check your connection or browser audio settings and try again.';
+                        updateListeningConsole();
+                        return;
                     }
+                    const estMs = Math.max(2500, String(current.text || '').length * 110);
+                    listeningSafetyTimer = setTimeout(advance, estMs + 4000);
+                }, () => {
+                    if (advanced || !listeningPlaying || myGen !== listeningPlayGen) return;
+                    listeningPlaying = false;
+                    listeningError = 'Audio could not be played. Check your connection or browser audio settings and try again.';
+                    updateListeningConsole();
                 });
             } else {
                 listeningPlaying = false;
+                listeningError = 'Audio playback is unavailable in this browser.';
                 updateListeningConsole();
             }
         }
@@ -777,6 +812,15 @@ const LevelTest = (function () {
             controls = `
                 <button type="button" class="lt-audio-btn lt-audio-btn-stop" data-lis-stop="1">
                     ⏹ Stop Audio
+                </button>
+            `;
+        } else if (listeningError) {
+            const retryPass = listeningPass >= 1 ? 2 : 1;
+            statusLabel = 'Audio unavailable';
+            statusDetail = esc(listeningError);
+            controls = `
+                <button type="button" class="btn-primary lt-audio-btn" data-lis-start="${retryPass}">
+                    ↻ Try Audio Again
                 </button>
             `;
         } else if (listeningIntermission) {
