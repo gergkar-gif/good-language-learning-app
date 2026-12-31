@@ -4,17 +4,17 @@
     {
       "id": "c1-26-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'helyreigazítás'?",
+      "question": "Which sentence expresses strong skepticism without claiming absolute certainty?",
       "options": [
-        "A lap nyilvánosan kijavítja azt, ami nem volt igaz.",
-        "A lap még egyszer megírja ugyanazt a hírt.",
-        "A lap megvédi a cikkét a bíróság előtt."
+        "A hír teljes mértékben igazolt, és már senki sem vitathatja.",
+        "Aligha hihető, hogy ez a forrás teljesen szavahihető volna.",
+        "A lap már kiadta a végleges helyreigazítást a tegnapi számban."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-press-freedom-vocab"
+        "epistemic-hedging"
       ]
     },
     {
@@ -22,15 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A híreszteléssel _____ a hivatal nem hozott ilyen döntést.",
-      "hint": "contrary to",
-      "english": "Contrary to the rumour, the office made no such decision.",
+      "sentence": "Minden _____ tévedésről van szó, ezért a lap ma helyesbíti az adatot.",
+      "hint": "fixed expression: almost certainly",
+      "answer": "bizonnyal",
+      "english": "It is almost certainly a mistake, so the paper is correcting the figure today.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "szemben",
-        "ellentétben"
+        "epistemic-modality"
       ]
     },
     {
@@ -40,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "cáfolat",
-          "egy állítás valótlanságának bizonyítása"
-        ],
-        [
           "helyreigazítás",
-          "téves sajtóhír kötelező bírósági javítása"
+          "published correction"
         ],
         [
-          "sajtóper",
-          "valótlan tényállítás miatti bírósági eljárás"
+          "helyesbít",
+          "to correct, rectify"
         ],
         [
-          "összeesküvés-elmélet",
-          "rejtett háttérhatalmakat feltételező magyarázat"
+          "szavahihető",
+          "credible, trustworthy"
+        ],
+        [
+          "keresztellenőrzés",
+          "cross-checking"
+        ],
+        [
+          "ellentmond",
+          "to contradict"
         ]
       ],
       "teaches": [
@@ -65,15 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A vád nem igaz, hanem éppen _____: rágalomnak bizonyult.",
-      "hint": "the opposite",
-      "english": "The accusation is not true; quite the opposite, it proved to be slander.",
+      "sentence": "Könnyen _____, hogy a két névtelen forrás egyszerűen ellentmond egymásnak.",
+      "hint": "may well be, impersonal verb",
+      "answer": "meglehet",
+      "english": "It may well be that the two anonymous sources simply contradict each other.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "ellenkezőleg",
-        "fordítva"
+        "epistemic-modality"
       ]
     },
     {
@@ -82,88 +80,100 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Ezzel",
-        "szemben",
+        "A",
+        "keresztellenőrzés",
+        "után",
         "a",
-        "valóságban",
-        "csak",
-        "néhány",
-        "irat",
-        "elérhető."
+        "lap",
+        "helyreigazítást",
+        "tett",
+        "közzé."
       ],
       "solution": [
-        "Ezzel",
-        "szemben",
+        "A",
+        "keresztellenőrzés",
+        "után",
         "a",
-        "valóságban",
-        "csak",
-        "néhány",
-        "irat",
-        "elérhető."
+        "lap",
+        "helyreigazítást",
+        "tett",
+        "közzé."
       ],
-      "english": "In contrast, in reality only a few documents are available.",
+      "english": "After cross-checking, the paper published a correction.",
       "teaches": [
-        "contrastive-discourse-markers"
+        "epistemic-hedging"
       ]
     },
     {
-      "id": "c1-26-03-dialogue-6",
+      "id": "c1-26-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Feltehetőleg egyetlen keresztellenőrzés sem támasztja alá ezt a hírt, így helyesbíteni kell.",
+      "options": [
+        "Several independent checks confirmed this story, so no retraction will be printed.",
+        "The reporter refused to verify the source and threatened the editor with a lawsuit.",
+        "Presumably no cross-check backs this report up, so it needs to be corrected."
+      ],
+      "correct": 2,
+      "teaches": [
+        "epistemic-hedging"
+      ]
+    },
+    {
+      "id": "c1-26-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Riporter",
-          "text": "Mit mond az ügyvéd a vádról?"
-        },
-        {
-          "speaker": "Jogtanácsos",
-          "text": "A vád nem igaz, hanem éppen _____: a számlák mást mutatnak."
+          "speaker": "Szerkesztő",
+          "text": "Ellenőriztük már azt a számot a hivatalos nyilvántartásban?"
         },
         {
           "speaker": "Riporter",
-          "text": "Akkor ezt meg kell írnunk."
+          "text": "Igen, és _____ ellentmond a reggeli cikkünk állításának."
         }
       ],
       "options": [
-        "ellenkezőleg",
-        "ellenkező",
-        "ellentétben"
+        "minden bizonnyal tévedtünk, mert",
+        "kifejezetten stimmelt, hiszen nem",
+        "könnyen lehet, hogy megegyezik és"
       ],
       "correct": 0,
       "teaches": [
-        "contrastive-discourse-markers"
+        "epistemic-modality"
       ]
     },
     {
-      "id": "c1-26-03-production-7",
+      "id": "c1-26-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence that contrasts a claim with the facts, with *ezzel szemben a valóságban* or *éppen ellenkezőleg*.",
-          "answer": "A hír szerint minden irat nyilvános, ezzel szemben a valóságban csak néhány elérhető."
+          "prompt": "Write one cautious fact-checking sentence using 'aligha hihető' or 'könnyen meglehet, hogy' and 'szavahihető'.",
+          "answer": "Aligha hihető, hogy a forrás szavahihető lenne, ha a saját korábbi adataival is ellentmondásba kerül."
         }
       ],
       "teaches": [
-        "contrastive-discourse-markers"
+        "epistemic-hedging"
       ]
     },
     {
-      "id": "c1-26-03-check-8",
+      "id": "c1-26-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik szó illik a mondatba? Az újság azt írta, hogy minden irat nyilvános. _____ a valóságban csak néhány irat elérhető.",
+      "question": "Which modal expression fits a source that still awaits cross-checking?",
       "options": [
-        "Ezzel szemben",
-        "Ebből következően",
-        "Továbbá"
+        "Kétségtelenül hamis a hír, bár még nem vizsgáltuk meg.",
+        "Elképzelhető, hogy igaz a hír, de keresztellenőrzés kell.",
+        "Bizonyított tény a hír, ezért felesleges tovább ellenőrizni."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "contrastive-discourse-markers"
+        "epistemic-modality"
       ]
     }
   ]

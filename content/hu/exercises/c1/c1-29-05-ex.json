@@ -4,55 +4,48 @@
     {
       "id": "c1-29-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'közkincs'?",
+      "question": "Which sentence correctly pairs *hadd* with the subjunctive/imperative form of the verb?",
       "options": [
-        "Olyan érték, amely minden polgáré.",
-        "Olyan tárgy, amelyet az állam eladott.",
-        "Olyan érték, amelyet a gyűjtő titokban tart."
+        "Hadd maradni nyitott a múzeum minden érdeklődő előtt!",
+        "Hadd maradjon nyitott a múzeum minden érdeklődő előtt!",
+        "Hadd maradna nyitott a múzeum minden érdeklődő előtt!"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-museums-monuments-vocab"
+        "optative-subjunctive"
       ]
     },
     {
       "id": "c1-29-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A nyilvános múzeum felbecsülhetetlen _____ gazdagította a polgárok életét.",
-      "hint": "mérték, degree",
-      "english": "The public museum enriched the citizens' lives to an immeasurable degree.",
-      "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "mértékben"
-      ]
-    },
-    {
-      "id": "c1-29-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "közkincs",
-          "az egész nemzet közös értéke"
+          "múzeumpedagógia",
+          "museum education"
         ],
         [
-          "kútfej",
-          "forrás, amelyből valami ered"
+          "tárlatvezetés",
+          "guided exhibition tour"
         ],
         [
-          "intézményteremtés",
-          "új, tartós intézmény megalapítása"
+          "vándorkiállítás",
+          "travelling exhibition"
         ],
         [
-          "közművelődés",
-          "a polgárok tanulása és kulturális élete"
+          "színházi kritika",
+          "theatre criticism"
+        ],
+        [
+          "művészi szabadság",
+          "artistic freedom"
+        ],
+        [
+          "adaptáció",
+          "adaptation (film/stage)"
         ]
       ],
       "teaches": [
@@ -60,20 +53,29 @@
       ]
     },
     {
+      "id": "c1-29-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "A kulturális intézmény ne _____ be, hanem nyisson a mai közönség felé.",
+      "hint": "zárkózik, subjunctive 3sg before preverb be",
+      "answer": "zárkózzon",
+      "english": "May the cultural institution not close itself off, but open toward today's audience.",
+      "teaches": [
+        "optative-subjunctive"
+      ]
+    },
+    {
       "id": "c1-29-05-practice-4",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A nyitva tartás meghosszabbítása _____ megnövelte a látogatók számát.",
-      "english": "Longer opening hours markedly increased the number of visitors.",
+      "sentence": "Végső _____ a művészi szabadság és a kíváncsi közönség tartja életben a színházi kritikát.",
+      "hint": "fixed conclusive expression: ultimately",
+      "answer": "soron",
+      "english": "Ultimately, artistic freedom and a curious audience keep theatre criticism alive.",
       "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "számottevően",
-        "drasztikusan",
-        "szembeötlően",
-        "jelentősen"
+        "conclusive-markers"
       ]
     },
     {
@@ -82,75 +84,103 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "múzeum",
-        "felbecsülhetetlen",
-        "mértékben",
-        "gazdagította",
+        "Hadd",
+        "szólaljon",
+        "meg",
+        "az",
+        "új",
+        "adaptáció",
+        "bátran",
         "a",
-        "polgárok",
-        "életét."
+        "színpadon!"
       ],
       "solution": [
-        "A",
-        "múzeum",
-        "felbecsülhetetlen",
-        "mértékben",
-        "gazdagította",
+        "Hadd",
+        "szólaljon",
+        "meg",
+        "az",
+        "új",
+        "adaptáció",
+        "bátran",
         "a",
-        "polgárok",
-        "életét."
+        "színpadon!"
       ],
-      "english": "The museum enriched the citizens' lives to an immeasurable degree.",
+      "english": "Let the new adaptation speak boldly on stage!",
       "teaches": [
-        "scalar-adverbs"
+        "optative-subjunctive"
       ]
     },
     {
       "id": "c1-29-05-reading-6",
       "type": "multiple-choice",
       "category": "reading",
-      "stage": "context",
-      "question": "A szöveg szerint mikor volt Pulszky Ferenc a Magyar Nemzeti Múzeum igazgatója?",
+      "stage": "reading",
+      "question": "Miért tartotta fontosnak Pulszky Ferenc a tárgyak eredetének pontos dokumentálását?",
       "options": [
-        "1869 és 1894 között.",
-        "1848 és 1869 között.",
-        "1894 és 1914 között."
+        "Mert így elkerülhetővé vált minden európai összehasonlítás és vita.",
+        "Mert így csak a főurak magángyűjteményei maradhattak látogathatók.",
+        "Mert így vált a gyűjtemény hiteles, mindenki számára érthető műhellyé."
       ],
-      "correct": 0,
+      "correct": 2
+    },
+    {
+      "id": "c1-29-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Hogyan kapcsolódik Pulszky öröksége a kortárs magyar filmhez, színházhoz és képzőművészethez?",
+      "options": [
+        "A múlt és a jelen nyitott párbeszédét tartja továbbra is célnak.",
+        "A régi katalógusok másolását kéri minden modern rendezőtől.",
+        "A vándorkiállítások helyett bezárkózó nemzeti gyűjteményt sürget."
+      ],
+      "correct": 0
+    },
+    {
+      "id": "c1-29-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Összességében a jó tárlatvezetés és a múzeumpedagógia segít élő kapcsolatba hozni a műveket a közönséggel.",
+      "options": [
+        "Overall, museums avoid guided tours because modern visitors prefer silent rooms.",
+        "Overall, good guided tours and museum education bring artworks into living contact.",
+        "Overall, theatre criticism replaces the role of exhibitions across the country."
+      ],
+      "correct": 1,
       "teaches": [
-        "c1-museums-monuments-vocab"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-29-05-production-7",
+      "id": "c1-29-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence that says what a public museum gave to the citizens, with a scalar adverb.",
-          "answer": "A nyilvános múzeum számottevően gazdagította a polgárok életét."
+          "prompt": "Write one closing sentence expressing a wish for contemporary culture using 'hadd' and 'művészi szabadság'.",
+          "answer": "Összességében hadd maradjon meg a művészi szabadság, hogy a vándorkiállítások és az új adaptációk továbbra is párbeszédet indítsanak."
         }
       ],
       "teaches": [
-        "scalar-adverbs"
+        "optative-subjunctive"
       ]
     },
     {
-      "id": "c1-29-05-check-8",
+      "id": "c1-29-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'The museum enriched the citizens' lives to an immeasurable degree'?",
+      "question": "Which sentence concludes an essay on heritage and contemporary art using a conclusive marker?",
       "options": [
-        "A múzeum felbecsülhetetlen mértékben gazdagította a polgárok életét.",
-        "A múzeum felbecsülhetetlen mértékű gazdagította a polgárok életét.",
-        "A múzeum felbecsülhetetlenül mértékben gazdagította a polgárok életét."
+        "Sajnáljuk, de a mai vándorkiállítás csak kedden nyitja meg a kapuit.",
+        "Előbb megnéztük a tárlatot, majd átsétáltunk a közeli kamaraszínházba.",
+        "Összességében a hagyomány akkor él, ha találkozik a kortárs alkotásokkal."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "scalar-adverbs"
+        "conclusive-markers"
       ]
     }
   ]

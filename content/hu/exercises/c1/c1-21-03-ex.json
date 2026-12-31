@@ -4,34 +4,33 @@
     {
       "id": "c1-21-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'bérletörés'?",
+      "question": "Which sentence uses a trailing *-va/-ve* participle cleanly to state the effect of a workplace policy?",
       "options": [
-        "A bérek tudatos leszorítása.",
-        "A bérek automatikus emelése.",
-        "A fizetések havi átutalása."
+        "A túl sok szabály csökkentette a kedvet, aláásva a csapatkohéziót.",
+        "A túl sok szabály csökkentette a kedvet, aláásni a csapatkohéziót.",
+        "A túl sok szabály csökkentette a kedvet, aláásott a csapatkohéziót."
       ],
       "correct": 0,
       "teaches": [
-        "c1-labour-economics-vocab"
-      ]
+        "non-finite-stylistics-c1"
+      ],
+      "distractor_skills": {
+        "2": "past-participle-adjective"
+      }
     },
     {
       "id": "c1-21-03-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A cég alvállalkozókra bízta a munkát, kiszolgáltatottságot _____ a dolgozók között.",
-      "hint": "szül, to breed",
-      "english": "The company handed the work to subcontractors, breeding vulnerability among the workers.",
+      "sentence": "A növekvő munkaterhelés hamar kimerítette a csapatot, tartós feszültséget _____.",
+      "hint": "okoz, -va/-ve result participle",
+      "answer": "okozva",
+      "english": "The growing workload quickly exhausted the team, causing lasting tension.",
       "teaches": [
-        "participle-actions"
-      ],
-      "answers": [
-        "szülve",
-        "teremtve",
-        "okozva"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -41,20 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "bérletörés",
-          "a fizetések szintjének tudatos leszorítása"
+          "munkaterhelés",
+          "workload"
         ],
         [
-          "alvállalkozói lánc",
-          "több lépcsős megbízási rendszer a felelősség elhárítására"
+          "rugalmatlanság",
+          "inflexibility, rigidity"
         ],
         [
-          "kollektív szerződés",
-          "a munkáltató és a szakszervezet közötti átfogó megállapodás"
+          "munkamorál",
+          "work morale"
         ],
         [
-          "létbizonytalanság",
-          "a biztos megélhetés és kiszámíthatóság hiánya"
+          "csapatkohézió",
+          "team cohesion"
+        ],
+        [
+          "konfliktuskezelés",
+          "conflict resolution"
         ]
       ],
       "teaches": [
@@ -66,12 +69,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A cég megszüntette a túlórákat, bérletörést _____ a gyári munkásoknak.",
-      "hint": "okoz, to cause",
-      "answer": "okozva",
-      "english": "The company abolished overtime, causing wage suppression for the factory workers.",
+      "sentence": "A vezetőség rugalmatlansága hosszú távon _____ a dolgozók bizalmát és kedvét.",
+      "hint": "aláás, 3sg past abstract preverb",
+      "answer": "aláásta",
+      "english": "Management's inflexibility undermined workers' trust and morale in the long run.",
       "teaches": [
-        "participle-actions"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -81,87 +84,104 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "cég",
-        "leépítette",
+        "nyílt",
+        "konfliktuskezelés",
+        "erősítette",
         "a",
-        "műszakokat,",
-        "létbizonytalanságot",
-        "teremtve",
-        "a",
-        "dolgozók",
-        "között."
+        "bizalmat,",
+        "valódi",
+        "csapatkohéziót",
+        "teremtve."
       ],
       "solution": [
         "A",
-        "cég",
-        "leépítette",
+        "nyílt",
+        "konfliktuskezelés",
+        "erősítette",
         "a",
-        "műszakokat,",
-        "létbizonytalanságot",
-        "teremtve",
-        "a",
-        "dolgozók",
-        "között."
+        "bizalmat,",
+        "valódi",
+        "csapatkohéziót",
+        "teremtve."
       ],
-      "english": "The company cut the shifts, creating insecurity among the workers.",
+      "english": "Open conflict resolution strengthened trust, creating genuine team cohesion.",
       "teaches": [
-        "participle-actions"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-21-03-dialogue-6",
+      "id": "c1-21-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A hirtelen átszervezés fokozta a munkaterhelést, jelentősen gyengítve a munkamorált.",
+      "options": [
+        "The gradual merger eased the workload while keeping team morale unchanged.",
+        "The sudden reorganisation raised the workload, markedly weakening work morale.",
+        "The planned training cut the workload and improved conflict skills right away."
+      ],
+      "correct": 1,
+      "teaches": [
+        "non-finite-stylistics-c1"
+      ]
+    },
+    {
+      "id": "c1-21-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Szakszervezeti vezető",
-          "text": "Miért nem emelkednek a gyári bérek?"
+          "speaker": "Zsófia",
+          "text": "Miért romlott ennyit a hangulat az osztályon az elmúlt hónapban?"
         },
         {
-          "speaker": "Elemző",
-          "text": "A cég leépítette a műszakokat, tartós bérletörést _____."
+          "speaker": "Tamás",
+          "text": "Az állandó rugalmatlanság sok feszültséget keltett, teljesen _____ a munkamorált."
         }
       ],
       "options": [
-        "okozva",
-        "okozni",
-        "okozó"
+        "aláásni",
+        "aláásott",
+        "aláásva"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "participle-actions"
-      ]
+        "preverb-nuance-c1"
+      ],
+      "distractor_skills": {
+        "1": "past-participle-adjective"
+      }
     },
     {
-      "id": "c1-21-03-production-7",
+      "id": "c1-21-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence with a -va/-ve participle that names a result (okozva, teremtve or szülve).",
-          "answer": "A cég leépítette a műszakokat, létbizonytalanságot teremtve a dolgozók között."
+          "prompt": "Write one sentence linking fair conflict resolution to stronger team cohesion using 'teremtve' or 'erősítve'.",
+          "answer": "A higgadt konfliktuskezelés rendezte a vitát, tartós csapatkohéziót teremtve a részlegben."
         }
       ],
       "teaches": [
-        "participle-actions"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-21-03-check-8",
+      "id": "c1-21-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence shows an abstract verbal prefix used idiomatically in workplace commentary?",
       "options": [
-        "A vezetés befagyasztotta a béreket, kiszolgáltatottságot szülve a munkásoknak.",
-        "A vezetés befagyasztotta a béreket, kiszolgáltatottságot szülni a munkásoknak.",
-        "A vezetés befagyasztotta a béreket, kiszolgáltatottságot szülő a munkásoknak."
+        "A rosszul ütemezett határidők lassan kiégették az egész projektcsapatot.",
+        "A rosszul ütemezett határidők lassan felülírták az egész projektcsapatot.",
+        "A rosszul ütemezett határidők lassan beillesztették az egész projektcsapatot."
       ],
       "correct": 0,
       "teaches": [
-        "participle-actions"
+        "preverb-nuance-c1"
       ]
     }
   ]

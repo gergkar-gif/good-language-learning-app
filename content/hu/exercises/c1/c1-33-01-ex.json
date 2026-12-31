@@ -4,17 +4,17 @@
     {
       "id": "c1-33-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a *jelentésréteg*?",
+      "question": "Which sentence uses the figurative phrase for implied meaning with correct conjugation?",
       "options": [
-        "A vers jelentésének egy szintje, amely nem látszik azonnal.",
-        "A vers hangzásának egy szintje, amely hangos olvasáskor változik.",
-        "A vers sorainak egy csoportja, amelyet a költő külön adott ki."
+        "Aki a sorok között olvas, hamar meglátja, hogy a szerző mit hallgat el.",
+        "Aki a sorok között olvas, hamar meglát, hogy a szerző mit hallgat el.",
+        "Aki a sorok között olvas, hamar látja meg, mit hallgatott el egy könyv."
       ],
       "correct": 0,
       "teaches": [
-        "c1-literary-modernism-vocab"
+        "definite-indefinite-complex"
       ]
     },
     {
@@ -22,15 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A verset többször _____ új jelentésrétegeket találunk.",
-      "hint": "elolvas, adverbial participle",
-      "english": "Reading the poem several times, we find new layers of meaning.",
+      "sentence": "Már a nyitó bekezdésből kiolvasható, hogy a novella egy rejtett kettős jelentéssel _____.",
+      "hint": "plays, 3sg indefinite verb",
+      "answer": "játszik",
+      "english": "Even from the opening paragraph it is discernible that the short story plays with a hidden double meaning.",
       "teaches": [
-        "participle-actions"
-      ],
-      "answers": [
-        "elolvasva",
-        "olvasva"
+        "metaphor"
       ]
     },
     {
@@ -44,16 +41,20 @@
           "layer of meaning"
         ],
         [
-          "értelmezési keret",
-          "interpretive framework"
+          "olvasat",
+          "reading, interpretation"
         ],
         [
-          "esztétikai kód",
-          "aesthetic code"
+          "sorok között",
+          "between the lines"
         ],
         [
-          "hermeneutikai horizont",
-          "hermeneutic horizon"
+          "kiolvasható",
+          "discernible in a text"
+        ],
+        [
+          "kettős jelentés",
+          "double meaning"
         ]
       ],
       "teaches": [
@@ -65,15 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A költeményt hermeneutikai _____ vizsgálva más képet kapunk.",
-      "hint": "szempont (point of view), 'from'",
-      "english": "Examining the poem from a hermeneutic point of view, we get a different picture.",
+      "sentence": "Jól _____, hogy ez az olvasat miért kelt életre egy új jelentésréteget.",
+      "hint": "we see, 1pl definite verb lát",
+      "answer": "látjuk",
+      "english": "We clearly see why this reading brings a new layer of meaning to life.",
       "teaches": [
-        "evaluative-stance"
-      ],
-      "answers": [
-        "szempontból",
-        "szemszögből"
+        "definite-indefinite-complex"
       ]
     },
     {
@@ -82,96 +80,109 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "verset",
-        "hermeneutikai",
-        "szempontból",
-        "vizsgálva",
-        "új",
-        "jelentésrétegeket",
-        "találunk."
+        "Ez",
+        "az",
+        "olvasat",
+        "megmutatja,",
+        "mit",
+        "rejt",
+        "el",
+        "a",
+        "szöveg",
+        "a",
+        "sorok",
+        "között."
       ],
       "solution": [
-        "A",
-        "verset",
-        "hermeneutikai",
-        "szempontból",
-        "vizsgálva",
-        "új",
-        "jelentésrétegeket",
-        "találunk."
+        "Ez",
+        "az",
+        "olvasat",
+        "megmutatja,",
+        "mit",
+        "rejt",
+        "el",
+        "a",
+        "szöveg",
+        "a",
+        "sorok",
+        "között."
       ],
-      "english": "Examining the poem from a hermeneutic point of view, we find new layers of meaning.",
+      "english": "This reading shows what the text hides between the lines.",
       "teaches": [
-        "participle-actions"
+        "definite-indefinite-complex"
       ]
     },
     {
-      "id": "c1-33-01-dialogue-6",
+      "id": "c1-33-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Olyan regényt keresek, amely finom képekkel egyszerre több jelentésréteget is megnyit.",
+      "options": [
+        "I want a brief summary that explains every symbol right away in plain prose.",
+        "I seek a novel that opens several layers of meaning at once with subtle images.",
+        "I prefer classic novels that keep one strict literal plot without ambiguity."
+      ],
+      "correct": 1,
+      "teaches": [
+        "metaphor"
+      ]
+    },
+    {
+      "id": "c1-33-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Tanár",
-          "text": "Hogyan érdemes olvasni egy modern verset?"
-        },
-        {
           "speaker": "Diák",
-          "text": "A képeket szemiotikailag _____, és közben a jelentésrétegeket is keressük."
+          "text": "Nem biztos, hogy értem a vers zárósorának a képét."
         },
         {
           "speaker": "Tanár",
-          "text": "Így tényleg többet látunk a versben."
+          "text": "Olvasd újra, és hamar _____, hogy a kép kettős jelentést hordoz."
         }
       ],
       "options": [
-        "dekódolva",
-        "dekódolni",
-        "dekódolt"
+        "megérthetsz",
+        "érthető lesz",
+        "megérted jól"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "participle-actions"
-      ],
-      "distractor_skills": {
-        "1": "building-the-infinitive-the-suffix-ni",
-        "2": "past-participle-adjective"
-      }
+        "definite-indefinite-complex"
+      ]
     },
     {
-      "id": "c1-33-01-production-7",
+      "id": "c1-33-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about how you read a poem, with a *-va/-ve* participle.",
-          "answer": "A költeményt többször elolvasva és történelmi szempontból vizsgálva új jelentést találunk."
+          "prompt": "Write one sentence contrasting a literal reading with reading 'a sorok között', using 'jelentésréteg'.",
+          "answer": "A felszínes olvasás mellett egy másik jelentésréteg is kiolvasható, ha a sorok között olvasunk."
         }
       ],
       "teaches": [
-        "participle-actions"
+        "metaphor"
       ]
     },
     {
-      "id": "c1-33-01-check-8",
+      "id": "c1-33-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence chooses the indefinite conjugation properly for an unspecified object?",
       "options": [
-        "A verset hermeneutikai szempontból vizsgálva új jelentést találunk.",
-        "A verset hermeneutikai szempontból vizsgálni új jelentést találunk.",
-        "A vers hermeneutikai szempontból vizsgálva új jelentést találunk."
+        "A könyvben találtam egy meglepő olvasatot, amely új fénybe helyezi a főszereplőt.",
+        "A könyvben megtaláltam egy meglepő olvasatot, amely új fénybe helyezi a főszereplőt.",
+        "A könyvben találtam azt a meglepő olvasatot, amelyet már minden kritikus ismert."
       ],
       "correct": 0,
       "teaches": [
-        "participle-actions"
-      ],
-      "distractor_skills": {
-        "1": "building-the-infinitive-the-suffix-ni"
-      }
+        "definite-indefinite-complex"
+      ]
     }
   ]
 }

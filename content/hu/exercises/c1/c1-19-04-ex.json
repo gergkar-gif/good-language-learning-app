@@ -4,17 +4,17 @@
     {
       "id": "c1-19-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a *kulturális tőke*?",
+      "question": "Which derived adjective with *-szerű* means 'systemic' in mobility analysis?",
       "options": [
-        "A családtól kapott műveltség, tudás és nyelvhasználat.",
-        "Az a pénz, amelyet a család kultúrára költ.",
-        "Egy város színházainak és múzeumainak együttes értéke."
+        "rendszerszerű",
+        "rendszertelen",
+        "rendszeresség"
       ],
       "correct": 0,
       "teaches": [
-        "c1-social-stratification-vocab"
+        "productive-word-formation"
       ]
     },
     {
@@ -22,12 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A szelektív iskola elmélyíti a szakadékot, komoly veszteséget _____ az országnak.",
-      "hint": "okoz (to cause), 'causing'",
-      "answer": "okozva",
-      "english": "The selective school deepens the divide, causing a serious loss for the country.",
+      "sentence": "Az iskolai szelekció sajnos gyakran _____ akadályt jelent a hátrányos hátterű diákoknak.",
+      "hint": "unacceptable, from elfogad + -hat + -atlan",
+      "answer": "elfogadhatatlan",
+      "english": "School selection unfortunately often poses an unacceptable obstacle for disadvantaged students.",
       "teaches": [
-        "participle-actions"
+        "productive-word-formation"
       ]
     },
     {
@@ -37,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "társadalmi tőke",
-          "hasznos kapcsolatok és bizalom"
-        ],
-        [
           "üvegplafon",
-          "láthatatlan akadály az előrejutásban"
-        ],
-        [
-          "meritokrácia",
-          "az érdem szerinti előrejutás"
+          "glass ceiling"
         ],
         [
           "iskolai szelekció",
-          "a diákok korai szétválasztása"
+          "school selection"
+        ],
+        [
+          "társadalmi tőke",
+          "social capital"
+        ],
+        [
+          "kulturális tőke",
+          "cultural capital"
+        ],
+        [
+          "meritokrácia",
+          "meritocracy"
         ]
       ],
       "teaches": [
@@ -62,12 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A korai szelekció lemorzsolódást okoz, maga után _____ a különbségek növekedését.",
-      "hint": "von (to draw), 'entailing'",
-      "answer": "vonva",
-      "english": "Early selection causes dropout, entailing a growth in differences.",
+      "sentence": "_____ a meritokrácia többet számítana, mint a családi társadalmi tőke!",
+      "hint": "if only, expresses a wish",
+      "answer": "Bárcsak",
+      "english": "If only meritocracy counted for more than family social capital!",
       "teaches": [
-        "participle-actions"
+        "optative-subjunctive"
       ]
     },
     {
@@ -76,92 +80,96 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "szelekció",
-        "lemorzsolódást",
-        "okoz,",
-        "növelve",
-        "a",
-        "társadalmi",
-        "különbségeket."
+        "Ne",
+        "hagyjuk,",
+        "hogy",
+        "az",
+        "üvegplafon",
+        "természetes",
+        "normává",
+        "váljon."
       ],
       "solution": [
-        "A",
-        "szelekció",
-        "lemorzsolódást",
-        "okoz,",
-        "növelve",
-        "a",
-        "társadalmi",
-        "különbségeket."
+        "Ne",
+        "hagyjuk,",
+        "hogy",
+        "az",
+        "üvegplafon",
+        "természetes",
+        "normává",
+        "váljon."
       ],
-      "english": "Selection causes dropout, increasing social differences.",
+      "english": "Let us not allow the glass ceiling to become a natural norm.",
       "teaches": [
-        "participle-actions"
+        "optative-subjunctive"
       ]
     },
     {
-      "id": "c1-19-04-dialogue-6",
+      "id": "c1-19-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A kulturális tőke hiánya nem pusztán egyéni gond, hanem közös oktatási feladat.",
+      "english": "The lack of cultural capital is not merely an individual issue, but a shared educational task.",
+      "teaches": [
+        "rhetorical-argument"
+      ]
+    },
+    {
+      "id": "c1-19-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Oktatáskutató",
-          "text": "Miért nem segít az iskola a hátrányos helyzetűeken?"
+          "speaker": "Hallgató",
+          "text": "Melyik fogalom írja le a láthatatlan előrelépési korlátot?"
         },
         {
-          "speaker": "Szociológus",
-          "text": "A korai szelekció lemorzsolódást okoz, a különbségeket _____ ."
+          "speaker": "Tanár",
+          "text": "Az _____ pontosan erre utal, hiszen nem törvény, hanem rögzült gyakorlat."
         }
       ],
       "options": [
-        "növelve",
-        "növelni",
-        "növelés"
+        "osztálytudat",
+        "elöregedés",
+        "üvegplafon"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "participle-actions"
-      ],
-      "distractor_skills": {
-        "1": "building-the-infinitive-the-suffix-ni",
-        "2": "nominalization"
-      }
+        "c1-social-stratification-vocab"
+      ]
     },
     {
-      "id": "c1-19-04-production-7",
+      "id": "c1-19-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about the lack of cultural capital with a *-va/-ve* participle of result.",
-          "answer": "A kulturális tőke hiánya gátolja az előrejutást, növelve a társadalmi különbségeket."
+          "prompt": "Write one wishful or deliberative sentence using 'bárcsak' or 'ne hagyjuk, hogy' and 'meritokrácia'.",
+          "answer": "Bárcsak a valódi teljesítmény és a meritokrácia döntene a szakmai előrelépésről!"
         }
       ],
       "teaches": [
-        "participle-actions"
+        "optative-subjunctive"
       ]
     },
     {
-      "id": "c1-19-04-check-8",
+      "id": "c1-19-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence expresses a formal wish using the optative conditional correctly?",
       "options": [
-        "A szelekció lemorzsolódást okoz, növelve a különbségeket.",
-        "A szelekció lemorzsolódást okoz, növelni a különbségeket.",
-        "A szelekció lemorzsolódást okoz, növelés a különbségeket."
+        "Bárcsak átláthatóbbá válna a pályázati rendszer!",
+        "Bárcsak átláthatóbbá vált az elmúlt évben a rendszer!",
+        "Bárcsak átláthatóbbá váljon hamarosan a rendszer!"
       ],
       "correct": 0,
       "teaches": [
-        "participle-actions"
-      ],
-      "distractor_skills": {
-        "1": "building-the-infinitive-the-suffix-ni"
-      }
+        "optative-subjunctive"
+      ]
     }
   ]
 }

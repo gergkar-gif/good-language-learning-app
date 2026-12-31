@@ -4,56 +4,48 @@
     {
       "id": "c1-17-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az *autokrácia*?",
+      "question": "Which sentence uses the elevated comparative pair *miként … akként* naturally?",
       "options": [
-        "Egyetlen ember korlátlan uralma.",
-        "Több párt közös kormányzása.",
-        "A nép többségének uralma."
+        "Miként a nyugati városokban, akként e történeti régióban is megerősödtek a céhek.",
+        "Miként a nyugati városokban, azért e történeti régióban sem voltak céhek.",
+        "Miként a nyugati városokban, mert e történeti régióban erősödtek a céhek."
       ],
       "correct": 0,
       "teaches": [
-        "c1-regional-geopolitics-vocab"
+        "essay-oratory-style"
       ]
     },
     {
       "id": "c1-17-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "_____ a folyó összeköti a két országot, akként el is választja őket.",
-      "hint": "just as",
-      "english": "Just as the river links the two countries, so it also separates them.",
-      "teaches": [
-        "olyan-mint"
-      ],
-      "answers": [
-        "Miként",
-        "Amiképpen"
-      ]
-    },
-    {
-      "id": "c1-17-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
           "történeti régió",
-          "terület, amelynek közös a hosszú története"
+          "historical region"
         ],
         [
-          "rendi alkotmányosság",
-          "a király hatalmát törvények és a nemesek korlátozzák"
-        ],
-        [
-          "autokrácia",
-          "egyetlen ember korlátlan uralma"
+          "nyugati kereszténység",
+          "Western Christianity"
         ],
         [
           "társadalmi autonómia",
-          "az emberek maguk szervezik az életüket"
+          "social autonomy"
+        ],
+        [
+          "rendi alkotmányosság",
+          "estate constitutionalism"
+        ],
+        [
+          "köztes helyzet",
+          "in-between position"
+        ],
+        [
+          "privilégium",
+          "privilege"
         ]
       ],
       "teaches": [
@@ -61,17 +53,30 @@
       ]
     },
     {
-      "id": "c1-17-05-reading-4",
-      "type": "multiple-choice",
-      "category": "reading",
+      "id": "c1-17-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "Miként Nyugat-Európában, _____ Közép-Európában is kialakultak a városi jogok.",
+      "hint": "so, in the same way, paired with miként",
+      "answer": "akként",
+      "english": "Just as in Western Europe, so in Central Europe too urban rights developed.",
+      "teaches": [
+        "essay-oratory-style"
+      ]
+    },
+    {
+      "id": "c1-17-05-practice-4",
+      "type": "fill-blank",
+      "category": "grammar",
       "stage": "practice",
-      "question": "A szöveg szerint miért nem a Kelet része Közép-Európa?",
-      "options": [
-        "Mert átvette a nyugati kereszténységet, a rendi alkotmányosságot és a városi privilégiumokat.",
-        "Mert a hatalmat itt is egyetlen uralkodó tartotta kézben, társadalmi autonómiák nélkül.",
-        "Mert a török hódoltság idején a legerősebb nyugati hatalommá vált."
-      ],
-      "correct": 0
+      "sentence": "A köztes helyzet Szűcs szerint nem puszta _____, hanem tartós szerkezeti minta.",
+      "hint": "chance event, coincidence",
+      "answer": "véletlen",
+      "english": "According to Szűcs, the in-between position is not a mere accident, but a lasting structural pattern.",
+      "teaches": [
+        "rhetorical-argument"
+      ]
     },
     {
       "id": "c1-17-05-practice-5",
@@ -79,59 +84,101 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Miként",
-        "Nyugaton,",
-        "akként",
-        "Közép-Európában",
-        "is",
-        "megerősödtek",
+        "A",
+        "rendi",
+        "alkotmányosság",
         "a",
-        "városok."
+        "privilégium",
+        "védelmére",
+        "is",
+        "támaszkodott."
       ],
       "solution": [
-        "Miként",
-        "Nyugaton,",
-        "akként",
-        "Közép-Európában",
-        "is",
-        "megerősödtek",
+        "A",
+        "rendi",
+        "alkotmányosság",
         "a",
-        "városok."
+        "privilégium",
+        "védelmére",
+        "is",
+        "támaszkodott."
       ],
-      "english": "Just as in the West, so in Central Europe too the towns grew stronger.",
+      "english": "Estate constitutionalism also relied on the defence of privilege.",
       "teaches": [
-        "olyan-mint"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-17-05-production-6",
+      "id": "c1-17-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "A szöveg szerint miért nem a Kelet része Közép-Európa?",
+      "options": [
+        "Mert a török hódoltság idején Európa legerősebb önálló nyugati hatalmává vált.",
+        "Mert átvette a nyugati kereszténységet, a rendi alkotmányosságot és a városi jogokat.",
+        "Mert a hatalmat itt is egyetlen uralkodó tartotta kézben, társadalmi autonómiák nélkül."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-17-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Mi sodorta újra meg újra a perifériára Közép-Európát Szűcs elemzése szerint?",
+      "options": [
+        "A nyugati egyetemek hálózata és a testületi jogok megerősödése.",
+        "A kereskedővárosok önigazgatása és a hatalom korai megosztása.",
+        "A török hódoltság, a Habsburg centralizáció és a második jobbágyság."
+      ],
+      "correct": 2
+    },
+    {
+      "id": "c1-17-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A társadalmi autonómia eszméje híd volt a nyugati városok és a közép-európai hagyomány között.",
+      "options": [
+        "The idea of social autonomy was a barrier keeping Western cities out of history.",
+        "The idea of social autonomy was a bridge between Western towns and Central European tradition.",
+        "The idea of social autonomy erased every difference between Western and Eastern Europe."
+      ],
+      "correct": 1,
+      "teaches": [
+        "metaphor"
+      ]
+    },
+    {
+      "id": "c1-17-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence with *Miként … akként …* comparing two groups or two places.",
-          "answer": "Miként a kereskedők, akként a diákok is hosszú utakat tettek meg."
+          "prompt": "Write one essay sentence using 'miként … akként' to compare two historical processes.",
+          "answer": "Miként a nyugati kereszténység intézményei, akként a városi privilégiumok is korán gyökeret vertek a régióban."
         }
       ],
       "teaches": [
-        "olyan-mint"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-17-05-check-7",
+      "id": "c1-17-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik szó illik a mondatba? '_____ Nyugaton, akként Közép-Európában is megerősödtek a városok.'",
+      "question": "Which phrase uses figurative essay language (*metaphor*) to describe Central Europe's position?",
       "options": [
-        "Miként",
-        "Holott",
-        "Noha"
+        "Közép-Európa három különböző földrajzi koordináta közé esik.",
+        "Közép-Európa a Kelet és a Nyugat között feszülő köztes híd.",
+        "Közép-Európa országai pontosan azonos népességszámmal rendelkeznek."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "olyan-mint"
+        "metaphor"
       ]
     }
   ]

@@ -4,17 +4,17 @@
     {
       "id": "c1-28-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'multimodalitás'?",
+      "question": "Which adjective uses the productive suffix *-mentes* accurately for public transport?",
       "options": [
-        "Az utazás során többféle közlekedési eszközt használunk.",
-        "Az utazás során csak a saját autónkat használjuk.",
-        "Az utazás során ugyanazt a vonatot használjuk."
+        "A két város között átszállásosított vonat közlekedik naponta.",
+        "A két város között átszállásszerű vonat közlekedik naponta.",
+        "A két város között átszállásmentes vonat közlekedik naponta."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-railway-modernization-vocab"
+        "productive-word-formation"
       ]
     },
     {
@@ -22,14 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A közutat _____ vasút kevesebb autót jelent az úton.",
-      "hint": "tehermentesít, present participle",
-      "english": "A railway that relieves the road means fewer cars on the road.",
+      "sentence": "A felújított átszállópont végre teljesen _____ lett a kerekesszékes utasoknak is.",
+      "hint": "barrier-free, compound ending in -mentes",
+      "answer": "akadálymentes",
+      "english": "The renovated interchange has finally become completely step-free for wheelchair users too.",
       "teaches": [
-        "participial-clauses"
-      ],
-      "answers": [
-        "tehermentesítő"
+        "productive-word-formation"
       ]
     },
     {
@@ -39,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "multimodalitás",
-          "több közlekedési eszköz zökkenőmentes kombinációja"
+          "átszállópont",
+          "interchange, transfer hub"
         ],
         [
-          "elővárosi vasút",
-          "nagyvárosok vonzáskörzetét kiszolgáló gyorsvasút"
+          "átszállásmentes",
+          "direct, transfer-free"
         ],
         [
-          "térségi elérhetőség",
-          "egy régió megközelíthetőségének gyorsasága"
+          "csatlakozó járat",
+          "connecting service"
         ],
         [
-          "P+R rendszer",
-          "parkolóhelyek létesítése a vasútállomások mellett"
+          "helyközi",
+          "interurban, regional"
+        ],
+        [
+          "akadálymentes",
+          "step-free, accessible"
         ]
       ],
       "teaches": [
@@ -64,15 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A buszokat a vonatokkal _____ menetrend megkönnyíti az ingázást.",
-      "hint": "link, present participle",
-      "english": "A timetable that links buses with trains makes commuting easier.",
+      "sentence": "A reggeli forgalmat _____, érdemes pontosabb csatlakozó járatokat indítanunk.",
+      "hint": "tud, elevated -ván/-vén participle",
+      "answer": "tudván",
+      "english": "Knowing the morning traffic, it is worth our launching more punctual connecting services.",
       "teaches": [
-        "participial-clauses"
-      ],
-      "answers": [
-        "összekapcsoló",
-        "összehangoló"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -81,90 +80,97 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "vasutat",
-        "és",
-        "buszt",
-        "összekapcsoló",
-        "terminál",
-        "megkönnyíti",
-        "az",
-        "átszállást."
+        "Az",
+        "új",
+        "helyközi",
+        "busz",
+        "átszállásmentes",
+        "utat",
+        "kínál",
+        "a",
+        "belvárosba."
       ],
       "solution": [
-        "A",
-        "vasutat",
-        "és",
-        "buszt",
-        "összekapcsoló",
-        "terminál",
-        "megkönnyíti",
-        "az",
-        "átszállást."
+        "Az",
+        "új",
+        "helyközi",
+        "busz",
+        "átszállásmentes",
+        "utat",
+        "kínál",
+        "a",
+        "belvárosba."
       ],
-      "english": "The terminal connecting train and bus facilitates transferring.",
+      "english": "The new interurban bus offers a direct trip into the city centre.",
       "teaches": [
-        "participial-clauses"
+        "productive-word-formation"
       ]
     },
     {
-      "id": "c1-28-02-dialogue-6",
+      "id": "c1-28-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A jó átszállópont lényege, hogy a csatlakozó járat akadálymentesen és gyorsan elérhető legyen.",
+      "english": "The essence of a good interchange is that the connecting service is accessible and quickly reachable.",
+      "teaches": [
+        "productive-word-formation"
+      ]
+    },
+    {
+      "id": "c1-28-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Várostervező",
-          "text": "Mit javasol a reggeli dugók ellen?"
+          "speaker": "Tervező",
+          "text": "Bővítsük a peronokat és az aluljárókat ezen a helyközi állomáson?"
         },
         {
-          "speaker": "Vasúti szakértő",
-          "text": "Egy a közutat _____ és a kisebb településeket bekötő vasútvonalat."
-        },
-        {
-          "speaker": "Várostervező",
-          "text": "Akkor sűrítsük a járatokat."
+          "speaker": "Mérnök",
+          "text": "Igen, az igényeket _____ ideje teljesen akadálymentessé tennünk."
         }
       ],
       "options": [
-        "tehermentesítő",
-        "tehermentesít",
-        "tehermentesítés"
+        "látván, most már",
+        "látva az ajtóban",
+        "látniuk nekünk is"
       ],
       "correct": 0,
       "teaches": [
-        "participial-clauses"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-28-02-production-7",
+      "id": "c1-28-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a line or a terminal, using a participle before the noun (*összekapcsoló*, *tehermentesítő*).",
-          "answer": "A vasutat a busszal összekapcsoló terminál megkönnyíti az átszállást."
+          "prompt": "Write one formal sentence combining 'átszállópont' or 'csatlakozó járat' with a '-ván/-vén' participle and an inflected infinitive.",
+          "answer": "Ismervén a késések okozta gondokat, érdemes jobban összehangolnunk a csatlakozó járatokat az átszállóponton."
         }
       ],
       "teaches": [
-        "participial-clauses"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-28-02-check-8",
+      "id": "c1-28-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence combines an elevated *-ván/-vén* form and a 1pl inflected infinitive correctly?",
       "options": [
-        "A közutat tehermentesítő vasút kevesebb autót jelent.",
-        "A közutat tehermentesítve vasút kevesebb autót jelent.",
-        "A közutat tehermentesítés vasút kevesebb autót jelent."
+        "Látva-e a torlódást, érdemes áttérniük a helyközi vasútra.",
+        "Látván a torlódást, érdemes áttérnünk a helyközi vasútra.",
+        "Láttán a torlódást, érdemes áttérünk a helyközi vasútra."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participial-clauses"
+        "non-finite-stylistics-c1"
       ]
     }
   ]

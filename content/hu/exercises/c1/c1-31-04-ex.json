@@ -4,17 +4,17 @@
     {
       "id": "c1-31-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'levéltári nyilvánosság'?",
+      "question": "Which sentence sums up archival findings with an appropriate conclusive marker?",
       "options": [
-        "A kutatók és a polgárok megnézhetik a levéltár iratait.",
-        "A levéltár iratait csak a kormány olvashatja el.",
-        "A levéltár iratait minden évben megsemmisítik."
+        "Mindent összevetve az iratanyag hitelesen igazolja a korábbi tanúvallomásokat.",
+        "Röviden szólva az iratanyag talán sok mindent tartalmaz, vagy éppen semmit sem.",
+        "Más szóval az iratanyag egyelőre nem elérhető, de korábban sem volt érdekes."
       ],
       "correct": 0,
       "teaches": [
-        "c1-historical-trauma-vocab"
+        "conclusive-markers"
       ]
     },
     {
@@ -22,13 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Megnyitják a levéltárat annak érdekében, _____ a kutatók megismerjék a múltat.",
-      "english": "The archive is opened so that researchers can come to know the past.",
+      "sentence": "A hatályos rendelkezések _____ az iratanyagot harminc év után napfényre hozzák.",
+      "hint": "pursuant to, in the sense of",
+      "answer": "értelmében",
+      "english": "Pursuant to the regulations in force, the dossier is released publicly after thirty years.",
       "teaches": [
-        "formal-purpose"
-      ],
-      "answers": [
-        "hogy"
+        "official-register"
       ]
     },
     {
@@ -38,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "igazságtétel",
-          "a múlt bűneinek feltárása és megítélése"
-        ],
-        [
-          "múltfeldolgozás",
-          "a közösség munkája azon, hogy megértse a múltját"
-        ],
-        [
-          "megbékélés",
-          "a viszály vége a felek között"
+          "tanúvallomás",
+          "witness testimony"
         ],
         [
           "kárpótlás",
-          "pénz vagy más jóvátétel a sérelemért"
+          "compensation, restitution"
+        ],
+        [
+          "napfényre hoz",
+          "to make public, to release"
+        ],
+        [
+          "iratanyag",
+          "archival record material"
+        ],
+        [
+          "elszámoltatás",
+          "holding to account"
         ]
       ],
       "teaches": [
@@ -63,13 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Kimondjuk az igazságot, _____ a hazugság váljon közös emlékké.",
-      "english": "We state the truth so that the lie does not become a shared memory.",
+      "sentence": "Végső _____ az elszámoltatás és a kárpótlás egyaránt a bizalmat erősíti.",
+      "hint": "ultimately, concluding expression",
+      "answer": "soron",
+      "english": "Ultimately, accountability and restitution alike strengthen trust.",
       "teaches": [
-        "formal-purpose"
-      ],
-      "answers": [
-        "nehogy"
+        "conclusive-markers"
       ]
     },
     {
@@ -78,104 +80,96 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Annak",
-        "érdekében",
-        "nyitják",
-        "meg",
+        "Összességében",
         "a",
-        "levéltárat,",
-        "hogy",
+        "tanúvallomás",
+        "világosan",
+        "megmutatta",
         "a",
-        "kutatók",
-        "megismerjék",
-        "a",
-        "múltat."
+        "döntés",
+        "következményeit."
       ],
       "solution": [
-        "Annak",
-        "érdekében",
-        "nyitják",
-        "meg",
+        "Összességében",
         "a",
-        "levéltárat,",
-        "hogy",
+        "tanúvallomás",
+        "világosan",
+        "megmutatta",
         "a",
-        "kutatók",
-        "megismerjék",
-        "a",
-        "múltat."
+        "döntés",
+        "következményeit."
       ],
-      "english": "The archive is opened so that researchers can come to know the past.",
+      "english": "Overall, the witness testimony clearly showed the consequences of the decision.",
       "teaches": [
-        "formal-purpose"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-31-04-dialogue-6",
+      "id": "c1-31-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A levéltár a személyes adatok védelme mellett hozza napfényre az iratanyagot.",
+      "english": "The archive releases the dossier to the public while protecting personal data.",
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-31-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Történész",
-          "text": "Miért fontos a levéltári nyilvánosság?"
+          "speaker": "Újságíró",
+          "text": "Milyen jogcímen tagadhatja meg a hivatal a betekintést?"
         },
         {
-          "speaker": "Jogvédő",
-          "text": "Azért, hogy a polgárok is _____ a múltat."
-        },
-        {
-          "speaker": "Történész",
-          "text": "Ebben egyetértünk, bár a részletekről még vitatkozunk."
+          "speaker": "Jogász",
+          "text": "Kizárólag a törvényben rögzített _____ írásos indoklással."
         }
       ],
       "options": [
-        "megismerjék",
-        "megismerik",
-        "megismernék"
+        "feltételek mellett,",
+        "előírások alapján,",
+        "érdekek ellenére,"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "formal-purpose"
-      ],
-      "distractor_skills": {
-        "1": "present-tense-routine-language",
-        "2": "nek-conditional"
-      }
+        "official-register"
+      ]
     },
     {
-      "id": "c1-31-04-production-7",
+      "id": "c1-31-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about why working through the past matters, with *annak érdekében, hogy* or *azért, hogy*.",
-          "answer": "A múltfeldolgozás azért fontos, hogy a közösség megértse a saját történetét."
+          "prompt": "Write one concluding sentence using 'mindent összevetve' and 'kárpótlás' or 'elszámoltatás'.",
+          "answer": "Mindent összevetve a nyílt elszámoltatás és a méltányos kárpótlás elengedhetetlen a megbékéléshez."
         }
       ],
       "teaches": [
-        "formal-purpose"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-31-04-check-8",
+      "id": "c1-31-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'The archive is opened so that researchers can come to know the past'?",
+      "question": "Which phrasing belongs to formal administrative register without becoming clumsy?",
       "options": [
-        "Annak érdekében nyitják meg a levéltárat, hogy a kutatók megismerjék a múltat.",
-        "Annak érdekében nyitják meg a levéltárat, a kutatók megismerjék a múltat.",
-        "Annak érdekében nyitják meg a levéltárat, hogy a kutatók megismerni a múltat."
+        "A kárpótlás papírjait talán átadják egyszer azoknak, akik sokat vártak.",
+        "A kárpótlási iratokat a hivatal gyorsan odaadja annak, aki majd benéz.",
+        "A kárpótlási iratokat a hatóság az érintettek részére írásban megküldi."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "formal-purpose"
-      ],
-      "distractor_skills": {
-        "2": "building-the-infinitive-the-suffix-ni"
-      }
+        "official-register"
+      ]
     }
   ]
 }

@@ -4,32 +4,34 @@
     {
       "id": "c1-23-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'történeti hűség'?",
+      "question": "Which concluding marker fits best before a final balanced judgement on urban renewal?",
       "options": [
-        "A régi forma pontos megőrzése.",
-        "Az új forma szabad választása.",
-        "A régi épület lebontása."
+        "Ennek ellenére",
+        "Összességében",
+        "Ezzel szemben"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-urban-preservation-vocab"
-      ]
+        "conclusive-markers"
+      ],
+      "distractor_skills": {
+        "0": "rhetorical-argument",
+        "2": "rhetorical-argument"
+      }
     },
     {
       "id": "c1-23-03-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Míg egyesek a régi házat megőriznék, ezzel éles _____ mások lebontanák.",
-      "hint": "contrast",
-      "english": "While some would keep the old house, in sharp contrast to this others would pull it down.",
+      "sentence": "Míg a történelmi városrész őrzi arányait, _____ az új negyedekben túl sűrű a beépítettség.",
+      "hint": "correlative partner of míg",
+      "answer": "addig",
+      "english": "While the historic district keeps its proportions, built-up density is too high in the new quarters.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "ellentétben"
+        "rhetorical-argument"
       ]
     },
     {
@@ -39,20 +41,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "műemlékvédelem",
-          "az épített örökség megóvása a rombolástól"
+          "városmegújítás",
+          "urban renewal"
         ],
         [
-          "stílustörés",
-          "egymáshoz nem illő építészeti formák zavaró találkozása"
+          "beépítettség",
+          "built-up density"
         ],
         [
-          "funkcionalizmus",
-          "az épület célját és használhatóságát előtérbe helyező stílus"
+          "történelmi városrész",
+          "historic district"
+        ],
+        [
+          "lakásár-emelkedés",
+          "rise in housing prices"
         ],
         [
           "kortárs beépítés",
-          "modern épület elhelyezése történelmi környezetben"
+          "contemporary infill"
         ]
       ],
       "teaches": [
@@ -64,12 +70,15 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Míg a régi homlokzatok gazdagon díszítettek, _____ a modern irodaházak egyszerűek.",
-      "hint": "míg … ___",
-      "answer": "addig",
-      "english": "While old facades are richly decorated, the modern office buildings are plain.",
+      "sentence": "_____ a városmegújítás csak akkor marad élhető, ha fékezi a lakásár-emelkedést.",
+      "hint": "ultimately, in the final analysis",
+      "answers": [
+        "Végső soron",
+        "Végeredményben"
+      ],
+      "english": "Ultimately, urban renewal stays livable only if it slows the rise in housing prices.",
       "teaches": [
-        "contrastive-discourse-markers"
+        "conclusive-markers"
       ]
     },
     {
@@ -78,86 +87,106 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Ezzel",
-        "éles",
-        "ellentétben",
+        "Végső",
+        "soron",
         "a",
-        "modern",
-        "építészet",
+        "kortárs",
+        "beépítés",
+        "illeszkedhet",
         "a",
-        "funkcióra",
-        "épít."
+        "régi",
+        "városrészhez."
       ],
       "solution": [
-        "Ezzel",
-        "éles",
-        "ellentétben",
+        "Végső",
+        "soron",
         "a",
-        "modern",
-        "építészet",
+        "kortárs",
+        "beépítés",
+        "illeszkedhet",
         "a",
-        "funkcióra",
-        "épít."
+        "régi",
+        "városrészhez."
       ],
-      "english": "In sharp contrast to this modern architecture builds on function.",
+      "english": "Ultimately, contemporary infill development can fit in with the old district.",
       "teaches": [
-        "contrastive-discourse-markers"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-23-03-dialogue-6",
+      "id": "c1-23-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Összességében a városmegújítás javította a köztereket, de a lakásár-emelkedés sok bérlőt kiszorított.",
+      "options": [
+        "Ultimately urban renewal cut local taxes and kept every older tenant downtown.",
+        "Overall urban renewal upgraded public spaces, though rising prices displaced tenants.",
+        "Overall urban renewal halted building work while lowering city rent prices sharply."
+      ],
+      "correct": 1,
+      "teaches": [
+        "conclusive-markers"
+      ]
+    },
+    {
+      "id": "c1-23-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Építészkritikus",
-          "text": "Hogyan értékelhető az új üvegtorony a Duna-parton?"
+          "speaker": "Kata",
+          "text": "Akkor jó ötlet volt ez a sok új épület a történelmi városrész szélén?"
         },
         {
-          "speaker": "Főépítész",
-          "text": "Míg egyesek a fejlődés szimbólumát látják benne, addig mások szerint éles építészeti _____ teremt a klasszikus panorámával."
+          "speaker": "Bence",
+          "text": "_____ hasznos a felújítás, de a beépítettség már túl nagy ezen a környéken."
         }
       ],
       "options": [
-        "disszonanciát",
-        "disszonanciához",
-        "disszonanciával"
+        "Mindamellett",
+        "Valószínűleg",
+        "Összességében"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "contrastive-discourse-markers"
-      ]
+        "conclusive-markers"
+      ],
+      "distractor_skills": {
+        "0": "rhetorical-argument",
+        "1": "epistemic-modality"
+      }
     },
     {
-      "id": "c1-23-03-production-7",
+      "id": "c1-23-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence with 'Míg … addig …' about preservationists and investors.",
-          "answer": "Míg a műemlékvédők a régi házak megőrzését kérik, addig a beruházók új épületet szeretnének."
+          "prompt": "Write one concluding sentence weighing historic preservation against contemporary infill using 'összességében' or 'végső soron'.",
+          "answer": "Összességében a kortárs beépítés akkor sikeres, ha tiszteletben tartja a történelmi városrész arányait."
         }
       ],
       "teaches": [
-        "contrastive-discourse-markers"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-23-03-check-8",
+      "id": "c1-23-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence contrasts old and new districts cleanly with *míg ... addig*?",
       "options": [
-        "Míg a régi házak díszesek, addig a modernek egyszerűek.",
-        "Míg a régi házak díszesek, ezért a modernek egyszerűek.",
-        "Mivel a régi házak díszesek, addig a modernek egyszerűek."
+        "Míg a régi utcák tágasnak hatnak, hiszen az új tömbök sűrűn beépítettek.",
+        "Míg a régi utcák tágasnak hatnak, szóval az új tömbök sűrűn beépítettek.",
+        "Míg a régi utcák tágasnak hatnak, addig az új tömbök sűrűn beépítettek."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "contrastive-discourse-markers"
+        "rhetorical-argument"
       ]
     }
   ]

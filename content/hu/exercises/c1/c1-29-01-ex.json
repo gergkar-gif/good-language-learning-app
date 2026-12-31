@@ -4,17 +4,17 @@
     {
       "id": "c1-29-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'proveniencia'?",
+      "question": "Which sentence uses a framing marker to isolate one technical dimension of a film?",
       "options": [
-        "A tárgy eredete és a korábbi tulajdonosai.",
-        "A tárgy mai ára és az eladó neve.",
-        "A tárgy mérete és a készítés ideje."
+        "Az artmozi pénztárában már alig maradt szabad jegy a hétvégi estére.",
+        "A játékfilm nagy sikert aratott egy vidéki városban, és tovább vetítik.",
+        "Operatőri szempontból a játékfilm kifejezetten erős képekkel dolgozik."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-museums-monuments-vocab"
+        "framing-markers"
       ]
     },
     {
@@ -22,14 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Restaurátori _____ ez a beavatkozás reverzibilis.",
-      "hint": "szempont, viewpoint",
-      "english": "From a conservator's point of view this intervention is reversible.",
+      "sentence": "_____ erős a játékfilm látványa, bár a történet közepe kissé lelassul.",
+      "hint": "evaluative adverb: undeniably",
+      "answer": "Tagadhatatlanul",
+      "english": "The feature film's visuals are undeniably strong, though the middle of the story slows down a bit.",
       "teaches": [
         "evaluative-stance"
-      ],
-      "answers": [
-        "szempontból"
       ]
     },
     {
@@ -39,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "proveniencia",
-          "a tárgy eredete és tulajdonosainak sora"
+          "játékfilm",
+          "feature film"
         ],
         [
-          "restitúció",
-          "az elvett tárgy visszaadása a tulajdonosnak"
+          "forgatókönyvíró",
+          "screenwriter"
         ],
         [
-          "állagmegóvás",
-          "a tárgy állapotának védelme"
+          "operatőr",
+          "cinematographer"
         ],
         [
-          "közgyűjtemény",
-          "az állam vagy a város gyűjteménye"
+          "artmozi",
+          "arthouse cinema"
+        ],
+        [
+          "feliratozás",
+          "subtitling"
         ]
       ],
       "teaches": [
@@ -64,14 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A kép provenienciáját _____ minden dokumentum hiteles.",
-      "hint": "tekint, 'as for'",
-      "english": "As for the picture's provenance, every document is authentic.",
+      "sentence": "A forgatókönyvíró _____ nézve a zárójelenet merész, de jól felépített.",
+      "hint": "case-marked noun: from the perspective of",
+      "answer": "szemszögéből",
+      "english": "From the screenwriter's perspective, the closing scene is bold yet well built.",
       "teaches": [
-        "evaluative-stance"
-      ],
-      "answers": [
-        "tekintve"
+        "framing-markers"
       ]
     },
     {
@@ -80,101 +80,101 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Jogi",
-        "szempontból",
-        "rendben",
-        "van",
+        "Sajnálatos",
+        "módon",
         "a",
-        "vásárlás,",
-        "etikai",
-        "szempontból",
-        "viszont",
-        "kérdéses."
+        "feliratozás",
+        "több",
+        "jelenetben",
+        "hiányos",
+        "maradt."
       ],
       "solution": [
-        "Jogi",
-        "szempontból",
-        "rendben",
-        "van",
+        "Sajnálatos",
+        "módon",
         "a",
-        "vásárlás,",
-        "etikai",
-        "szempontból",
-        "viszont",
-        "kérdéses."
+        "feliratozás",
+        "több",
+        "jelenetben",
+        "hiányos",
+        "maradt."
       ],
-      "english": "From a legal point of view the purchase is in order, but from an ethical one it is questionable.",
+      "english": "Regrettably, the subtitling remained incomplete in several scenes.",
       "teaches": [
         "evaluative-stance"
       ]
     },
     {
-      "id": "c1-29-01-dialogue-6",
+      "id": "c1-29-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Meglepő módon az új magyar játékfilm egy kis artmoziban is hónapokig telt házzal futott.",
+      "options": [
+        "Surprisingly the new Hungarian feature ran to full houses in a small arthouse.",
+        "Unfortunately the arthouse cinema closed after the drama failed to sell tickets.",
+        "Predictably the screenwriter refused to subtitle the film for foreign festivals."
+      ],
+      "correct": 0,
+      "teaches": [
+        "evaluative-stance"
+      ]
+    },
+    {
+      "id": "c1-29-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Kurátor",
-          "text": "Elfogadhatjuk ezt az ajándékot a gyűjteménynek?"
+          "speaker": "Kritikus",
+          "text": "Hogyan értékelnéd az új magyar drámát egyetlen mondatban?"
         },
         {
-          "speaker": "Jogász",
-          "text": "Jogi _____ igen, de az eredetét még meg kell vizsgálnunk."
-        },
-        {
-          "speaker": "Kurátor",
-          "text": "Rendben, akkor várjuk a vizsgálat eredményét."
+          "speaker": "Szerkesztő",
+          "text": "_____ hibátlan, a párbeszédek viszont helyenként túl merevek."
         }
       ],
       "options": [
-        "szempontból",
-        "szempontra",
-        "szempontnál"
+        "A város szélén álló mozi",
+        "Operatőri szempontból szinte",
+        "A tegnapi hosszú esőzés"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "evaluative-stance"
-      ],
-      "distractor_skills": {
-        "1": "ra-re",
-        "2": "nal-nel"
-      }
+        "framing-markers"
+      ]
     },
     {
-      "id": "c1-29-01-production-7",
+      "id": "c1-29-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence that judges a restoration from a conservator's viewpoint and asks about the object's origin.",
-          "answer": "Restaurátori szempontból a javítás reverzibilis, a tárgy provenienciáját tekintve viszont még sok a kérdés."
+          "prompt": "Write one balanced film-review sentence using 'operatőri szempontból' or 'tagadhatatlanul' and 'játékfilm'.",
+          "answer": "Operatőri szempontból tagadhatatlanul kiemelkedő a játékfilm, de a forgatókönyv néhol túl lassú."
         }
       ],
       "teaches": [
-        "evaluative-stance"
+        "framing-markers"
       ]
     },
     {
-      "id": "c1-29-01-check-8",
+      "id": "c1-29-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'As for its origin, the document is authentic'?",
+      "question": "Which evaluative adverbial signals pleasant surprise in a review of an arthouse screening?",
       "options": [
-        "Az eredetét tekintve a dokumentum hiteles.",
-        "Az eredetét tekinteni a dokumentum hiteles.",
-        "Az eredetét tekintő a dokumentum hiteles."
+        "Sajnálatos módon végig csendben maradt a közönség a stáblistáig.",
+        "Érthető okokból elmaradt a késő esti vetítés a műszaki gond miatt.",
+        "Meglepő módon szokatlanul sok fiatal ült be a késő esti vetítésre."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "evaluative-stance"
-      ],
-      "distractor_skills": {
-        "1": "building-the-infinitive-the-suffix-ni",
-        "2": "present-participle"
-      }
+      ]
     }
   ]
 }

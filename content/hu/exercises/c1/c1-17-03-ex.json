@@ -4,17 +4,17 @@
     {
       "id": "c1-17-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az, hogy *kollektív védelem*?",
+      "question": "Which phrase uses formal treaty register idiomatically?",
       "options": [
-        "Ha egy tagállamot megtámadnak, a többiek is védik.",
-        "Minden tagállam csak a saját határát védi.",
-        "A tagállamok a védelmi kiadásaikat titokban tartják."
+        "A mostani együttműködési megállapodás dolgában dumálnak a felek.",
+        "A fenti együttműködési megállapodás miatt összeülnek valamikor.",
+        "A jelen együttműködési megállapodás értelmében a felek egyeztetnek."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-regional-geopolitics-vocab"
+        "official-register"
       ]
     },
     {
@@ -22,12 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A szövetséges államok védelmi képességének _____ kiemelt feladat.",
-      "hint": "strengthening, as a noun",
-      "answer": "megerősítése",
-      "english": "Strengthening the defence capability of the allied states is a priority task.",
+      "sentence": "A társulási szerződés _____ a felek évente közös beszámolót készítenek.",
+      "hint": "pursuant to, under, from értelem",
+      "answer": "értelmében",
+      "english": "Under the association agreement, the parties prepare a joint report every year.",
       "teaches": [
-        "nominalization"
+        "official-register"
       ]
     },
     {
@@ -37,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "kollektív védelem",
-          "a tagállamok közös védelme támadás esetén"
+          "együttműködési megállapodás",
+          "cooperation agreement"
         ],
         [
-          "elrettentési képesség",
-          "amitől az ellenfél nem mer támadni"
+          "társulási szerződés",
+          "association agreement"
         ],
         [
-          "haditechnikai kompatibilitás",
-          "a fegyverek együtt tudnak működni"
+          "kölcsönös előny",
+          "mutual benefit"
         ],
         [
-          "haderőfejlesztés",
-          "a hadsereg felszerelésének megújítása"
+          "szövetségi kötelezettség",
+          "alliance obligation"
+        ],
+        [
+          "közös álláspont",
+          "common stance"
         ]
       ],
       "teaches": [
@@ -62,12 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A szövetségi kötelezettségek _____ minden tagállam felelőssége.",
-      "hint": "fulfilment, as a noun",
-      "answer": "teljesítése",
-      "english": "Fulfilling the alliance obligations is the responsibility of every member state.",
+      "sentence": "A tagállamok a közös álláspont érdekében _____ a régi eljárásrendet.",
+      "hint": "modernise, from korszerű + -sít",
+      "answer": "korszerűsítik",
+      "english": "For the sake of a common stance, the member states are modernising the old procedure.",
       "teaches": [
-        "nominalization"
+        "productive-word-formation"
       ]
     },
     {
@@ -77,85 +81,99 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "kölcsönös",
-        "segítségnyújtási",
-        "záradék",
-        "alkalmazásának",
-        "feltétele",
+        "társulási",
+        "szerződés",
         "a",
-        "fegyveres",
-        "támadás."
+        "kölcsönös",
+        "előny",
+        "elvére",
+        "épül."
       ],
       "solution": [
         "A",
-        "kölcsönös",
-        "segítségnyújtási",
-        "záradék",
-        "alkalmazásának",
-        "feltétele",
+        "társulási",
+        "szerződés",
         "a",
-        "fegyveres",
-        "támadás."
+        "kölcsönös",
+        "előny",
+        "elvére",
+        "épül."
       ],
-      "english": "The condition for applying the mutual assistance clause is an armed attack.",
+      "english": "The association agreement is built on the principle of mutual benefit.",
       "teaches": [
-        "nominalization"
+        "official-register"
       ]
     },
     {
-      "id": "c1-17-03-dialogue-6",
+      "id": "c1-17-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A felek vállalják, hogy szövetségi kötelezettségeiket határidőre és átláthatóan teljesítik.",
+      "options": [
+        "The parties undertake to fulfil their alliance obligations on time and transparently.",
+        "The parties postpone their alliance obligations indefinitely pending new elections.",
+        "The parties dispute whether any alliance obligation remains binding this year."
+      ],
+      "correct": 0,
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-17-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Védelmi miniszter",
-          "text": "Mit kér a vezérkar a következő évre?"
+          "speaker": "Jogász",
+          "text": "Hogyan fogalmazzuk meg a zárócikkelyt, hogy jogilag tiszta legyen?"
         },
         {
-          "speaker": "Vezérkari főnök",
-          "text": "A védelmi költségvetés _____ kérjük."
+          "speaker": "Diplomata",
+          "text": "Írjuk bele, hogy egyetlen fél sem térhet el a szövegtől _____."
         }
       ],
       "options": [
-        "növelését",
-        "növelése",
-        "növelés"
+        "egyoldalúan és indokolatlanul",
+        "gyorsított és egyszerű eljárásban",
+        "rövidített és informális módon"
       ],
       "correct": 0,
       "teaches": [
-        "nominalization"
+        "productive-word-formation"
       ]
     },
     {
-      "id": "c1-17-03-production-7",
+      "id": "c1-17-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence with a chain of two or three nouns about the obligations of the member states.",
-          "answer": "A tagállamok szövetségi kötelezettségeinek teljesítése közös felelősség."
+          "prompt": "Write one formal clause using 'értelmében' and 'közös álláspont'.",
+          "answer": "A jelen megállapodás értelmében a miniszterek közös álláspontot alakítanak ki a regionális fejlesztésről."
         }
       ],
       "teaches": [
-        "nominalization"
+        "official-register"
       ]
     },
     {
-      "id": "c1-17-03-check-8",
+      "id": "c1-17-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik kifejezés jelenti ezt: 'the fulfilment of the member states' obligations'?",
+      "question": "Which word formed with *-atlan/-etlen* means 'unacceptable' in treaty prose?",
       "options": [
-        "a tagállamok kötelezettségeinek teljesítése",
-        "a tagállamok kötelezettségei teljesítése",
-        "a tagállamok kötelezettségeik teljesítése"
+        "elfogadható",
+        "elfogadhatatlan",
+        "elfogadottság"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "nominalization"
+        "productive-word-formation"
       ]
     }
   ]

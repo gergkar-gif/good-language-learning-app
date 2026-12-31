@@ -4,17 +4,17 @@
     {
       "id": "c1-19-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az *agrárproletariátus*?",
+      "question": "Which sentence uses a formal *-ván/-vén* participle accurately for demographic analysis?",
       "options": [
-        "Föld nélküli falusi bérmunkások rétege.",
-        "Nagy földbirtokkal rendelkező családok rétege.",
-        "A faluban élő tanárok és orvosok rétege."
+        "A népességfogyási trendet látván a városok új szolgáltatásokat terveznek.",
+        "A népességfogyási trendet látnunk a városok új szolgáltatásokat terveznek.",
+        "A népességfogyási trendet látott a városok új szolgáltatásokat terveznek."
       ],
       "correct": 0,
       "teaches": [
-        "c1-social-stratification-vocab"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -22,12 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A földet felosztva az állam _____ a falusi társadalmat.",
-      "hint": "átalakít, past, definite",
-      "answer": "átalakította",
-      "english": "Having divided the land, the state transformed village society.",
+      "sentence": "A társadalmi zártság több egymásra épülő történeti _____ fakad.",
+      "hint": "ok + -ból/-ből",
+      "answer": "okból",
+      "english": "Social rigidity stems from several layered historical causes.",
       "teaches": [
-        "participle-actions"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -37,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "dzsentri réteg",
-          "nemesi származású, de vagyont vesztett réteg"
+          "elöregedés",
+          "ageing of population"
         ],
         [
-          "agrárproletariátus",
-          "föld nélküli falusi bérmunkások"
+          "népességfogyási trend",
+          "population decline trend"
         ],
         [
-          "birtokstruktúra",
-          "a föld megoszlása a gazdaságok között"
+          "fővárosközpontúság",
+          "capital-centric concentration"
         ],
         [
-          "feudális csökevény",
-          "a régi rendi korból megmaradt szokás"
+          "társadalmi zártság",
+          "social rigidity"
+        ],
+        [
+          "polgári réteg",
+          "civic / middle-class stratum"
         ]
       ],
       "teaches": [
@@ -62,13 +66,13 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A feudális kötelékeket _____ a társadalom elindult a polgárosodás útján.",
-      "hint": "megszüntet (to abolish), 'having …'",
-      "english": "Having abolished the feudal ties, society set out on the path of embourgeoisement.",
+      "sentence": "Az elöregedés kihívásait _____, érdemes hosszú távú tervet készítenünk.",
+      "hint": "felismer, elevated -ván/-vén participle",
+      "answer": "felismervén",
+      "english": "Having recognised the challenges of ageing, it is worth our preparing a long-term plan.",
       "teaches": [
-        "participle-actions"
-      ],
-      "answer": "megszüntetve"
+        "non-finite-stylistics-c1"
+      ]
     },
     {
       "id": "c1-19-02-practice-5",
@@ -77,94 +81,98 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "földet",
-        "felosztva",
-        "az",
-        "állam",
-        "átalakította",
-        "a",
-        "falusi",
-        "társadalmat."
+        "fővárosközpontúság",
+        "számos",
+        "gazdasági",
+        "és",
+        "történeti",
+        "okból",
+        "fakad."
       ],
       "solution": [
         "A",
-        "földet",
-        "felosztva",
-        "az",
-        "állam",
-        "átalakította",
-        "a",
-        "falusi",
-        "társadalmat."
+        "fővárosközpontúság",
+        "számos",
+        "gazdasági",
+        "és",
+        "történeti",
+        "okból",
+        "fakad."
       ],
-      "english": "Having divided the land, the state transformed village society.",
+      "english": "Capital-centric concentration stems from numerous economic and historical causes.",
       "teaches": [
-        "participle-actions"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-19-02-dialogue-6",
+      "id": "c1-19-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A polgári réteg megerősödése hozzájárult a városok gyorsabb fejlődéséhez.",
+      "english": "The strengthening of the civic stratum contributed to the faster development of towns.",
+      "teaches": [
+        "verb-case-governance-c1"
+      ]
+    },
+    {
+      "id": "c1-19-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Történész",
-          "text": "Mit tettek az elszegényedett nemesek?"
+          "speaker": "Riportkészítő",
+          "text": "Miért sürgetik a demográfusok az önkormányzati tervezést?"
         },
         {
-          "speaker": "Kutató",
-          "text": "_____ a földjüket, állami hivatalba mentek."
+          "speaker": "Elemző",
+          "text": "Az elöregedést figyelembe véve ideje _____ a helyi közszolgáltatásokat."
         }
       ],
       "options": [
-        "Eladva",
-        "Eladni",
-        "Eladás"
+        "újragondolunk",
+        "újragondolt",
+        "újragondolnunk"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "participle-actions"
+        "non-finite-stylistics-c1"
       ],
       "distractor_skills": {
-        "1": "building-the-infinitive-the-suffix-ni",
-        "2": "nominalization"
+        "1": "past-participle-adjective"
       }
     },
     {
-      "id": "c1-19-02-production-7",
+      "id": "c1-19-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about history with a *-va/-ve* participle.",
-          "answer": "Eladva a földjüket, sok család a városba költözött."
+          "prompt": "Write one sentence combining 'felismervén' with 'népességfogyási trend' and an inflected infinitive.",
+          "answer": "A népességfogyási trendet felismervén érdemes támogatnunk a fiatal családok vidéki letelepedését."
         }
       ],
       "teaches": [
-        "participle-actions"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-19-02-check-8",
+      "id": "c1-19-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'Having sold the land, they moved to the town'?",
+      "question": "Which sentence matches the case required by *vezet* ('leads to')?",
       "options": [
-        "A földet eladva a városba költöztek.",
-        "A földet eladni a városba költöztek.",
-        "A földet eladás a városba költöztek."
+        "A tartós elvándorlás a kisebb települések elnéptelenedését vezet.",
+        "A tartós elvándorlás a kisebb települések elnéptelenedéséhez vezet.",
+        "A tartós elvándorlás a kisebb települések elnéptelenedésével vezet."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participle-actions"
-      ],
-      "distractor_skills": {
-        "1": "building-the-infinitive-the-suffix-ni",
-        "2": "nominalization"
-      }
+        "verb-case-governance-c1"
+      ]
     }
   ]
 }

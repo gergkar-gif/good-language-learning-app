@@ -4,17 +4,17 @@
     {
       "id": "c1-34-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az, hogy *paradigmaváltás*?",
+      "question": "Which phrasing signals a clear shift from technical language to an accessible explanation?",
       "options": [
-        "A tudomány alapfeltevései és fogalmai gyökeresen megváltoznak.",
-        "A kutatók új laboratóriumba költöznek át a városban.",
-        "Egy kísérletet többször megismételnek, és ugyanazt kapják."
+        "Egyszerűen megfogalmazva egy jó hasonlat érthetővé teszi az elvet.",
+        "A rendszer dinamikájának reduktív transzformációja elkerülendő.",
+        "A jelenség strukturális komplexitása változatlanul fennáll."
       ],
       "correct": 0,
       "teaches": [
-        "c1-philosophy-of-science-vocab"
+        "register-shifting-c1"
       ]
     },
     {
@@ -22,16 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Az anomáliák száma _____ nőtt, mielőtt az új elmélet megjelent.",
-      "hint": "drastically",
-      "english": "The number of anomalies grew drastically before the new theory appeared.",
+      "sentence": "Ami a _____ illeti, szabad kibontani a modellt, de nem jó túlegyszerűsíteni.",
+      "hint": "lényeg in accusative singular",
+      "answer": "lényeget",
+      "english": "As for the core point, it is worth unpacking the model, though not good to oversimplify it.",
       "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "drasztikusan",
-        "számottevően",
-        "jelentősen"
+        "framing-markers"
       ]
     },
     {
@@ -41,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "paradigmaváltás",
-          "paradigm shift"
+          "szemléletes",
+          "vivid, illustrative"
         ],
         [
-          "normál tudomány",
-          "normal science"
+          "hasonlat",
+          "analogy, simile"
         ],
         [
-          "anomália",
-          "anomaly"
+          "túlegyszerűsít",
+          "to oversimplify"
         ],
         [
-          "összemérhetetlenség",
-          "incommensurability"
+          "érthetővé tesz",
+          "to make understandable"
+        ],
+        [
+          "kibont",
+          "to unpack, unfold an idea"
         ]
       ],
       "teaches": [
@@ -66,14 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Az új elmélet _____ magyarázza az anomáliákat, mint a régi.",
-      "hint": "átfogó (comprehensive), comparative adverb",
-      "english": "The new theory explains the anomalies more comprehensively than the old one.",
+      "sentence": "Ha közelebbről _____, ez a szemléletes hasonlat rögtön eloszlatja a kételyt.",
+      "hint": "megnéz, 1pl present",
+      "answer": "megnézzük",
+      "english": "If we look closer, this vivid analogy immediately dispels the doubt.",
       "teaches": [
-        "comparative-bb"
-      ],
-      "answers": [
-        "átfogóbban"
+        "framing-markers"
       ]
     },
     {
@@ -82,93 +80,98 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "kísérlet",
-        "eredménye",
-        "szembeötlően",
-        "különbözik",
-        "az",
-        "előrejelzéstől."
+        "Nagy",
+        "vonalakban",
+        "ez",
+        "a",
+        "hasonlat",
+        "érthetővé",
+        "teszi",
+        "a",
+        "szabályt."
       ],
       "solution": [
-        "A",
-        "kísérlet",
-        "eredménye",
-        "szembeötlően",
-        "különbözik",
-        "az",
-        "előrejelzéstől."
+        "Nagy",
+        "vonalakban",
+        "ez",
+        "a",
+        "hasonlat",
+        "érthetővé",
+        "teszi",
+        "a",
+        "szabályt."
       ],
-      "english": "The experiment's result differs strikingly from the prediction.",
+      "english": "In broad strokes, this analogy makes the rule understandable.",
       "teaches": [
-        "scalar-adverbs"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-34-04-dialogue-6",
+      "id": "c1-34-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Egy szemléletes példa érthetővé teszi a témát anélkül, hogy túlegyszerűsítené.",
+      "english": "A vivid example makes the topic understandable without oversimplifying it.",
+      "teaches": [
+        "register-shifting-c1"
+      ]
+    },
+    {
+      "id": "c1-34-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Fizikatörténész",
-          "text": "Hogyan változott a fizika az új elmélettel?"
+          "speaker": "Hallgató",
+          "text": "Tudná ezt kevesebb szakkifejezéssel is elmondani?"
         },
         {
-          "speaker": "Filozófus",
-          "text": "Az új elmélet _____ megváltoztatta a fogalmakat."
-        },
-        {
-          "speaker": "Fizikatörténész",
-          "text": "Akkor ez tényleg paradigmaváltás volt."
+          "speaker": "Előadó",
+          "text": "Persze, _____ szólva úgy működik, mint egy jól hangolt hangszer."
         }
       ],
       "options": [
-        "számottevően",
-        "számottevő",
-        "számottevőbb"
+        "következésképp",
+        "egyszerűbben",
+        "mindazonáltal"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "scalar-adverbs"
-      ],
-      "distractor_skills": {
-        "2": "comparative-bb"
-      }
+        "register-shifting-c1"
+      ]
     },
     {
-      "id": "c1-34-04-production-7",
+      "id": "c1-34-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about how strongly a new paradigm changed science, with a degree adverb.",
-          "answer": "Az új paradigma számottevően megváltoztatta a tudomány fogalmait."
+          "prompt": "Write one clear framing sentence explaining a hard idea using 'egyszerűen megfogalmazva' or 'nagy vonalakban' and 'hasonlat'.",
+          "answer": "Egyszerűen megfogalmazva a hasonlat segít kibontani a folyamatot anélkül, hogy túlegyszerűsítenénk."
         }
       ],
       "teaches": [
-        "scalar-adverbs"
+        "framing-markers"
       ]
     },
     {
-      "id": "c1-34-04-check-8",
+      "id": "c1-34-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which framing expression signals that you are about to rephrase a point more plainly?",
       "options": [
-        "Az új elmélet átfogóbban magyarázza a jelenségeket, mint a régi.",
-        "Az új elmélet átfogó magyarázza a jelenségeket, mint a régi.",
-        "Az új elmélet átfogóan magyarázza a jelenségeket, mint a régi."
+        "azt követve",
+        "ellenben ez",
+        "más szóval"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "comparative-bb"
-      ],
-      "distractor_skills": {
-        "2": "an-en-adverb"
-      }
+        "framing-markers"
+      ]
     }
   ]
 }

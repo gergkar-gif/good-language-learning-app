@@ -4,17 +4,17 @@
     {
       "id": "c1-21-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mi a prekariátus?",
+      "question": "Which sentence uses a formal C1 concessive frame accurately?",
       "options": [
-        "Bizonytalan állásban élő dolgozók rétege.",
-        "A legjobban fizetett vezetők csoportja.",
-        "A nyugdíjas munkások szakszervezete."
+        "Jóllehet a fizetés kedvező, mindamellett sokan fontolgatják a váltást.",
+        "Jóllehet a fizetés kedvező, hanem ezért sokan fontolgatják a váltást.",
+        "Jóllehet a fizetés kedvező, vagyis mégsem sokan fontolgatják a váltást."
       ],
       "correct": 0,
       "teaches": [
-        "c1-labour-economics-vocab"
+        "rhetorical-argument"
       ]
     },
     {
@@ -22,17 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Jóllehet a gyárak termelése nőtt, _____ a munkások bére alig emelkedett.",
-      "hint": "nonetheless",
-      "english": "Even though factory output grew, nonetheless the workers' pay hardly rose.",
+      "sentence": "Noha a karrierváltás kockázatosnak tűnik, _____ valódi szakmai megújulást hozhat.",
+      "hint": "formal connector: at the same time",
+      "answer": "ugyanakkor",
+      "english": "Even though a career change seems risky, at the same time it can bring genuine professional renewal.",
       "teaches": [
-        "concessive-annak-ellenere"
-      ],
-      "answers": [
-        "mindamellett",
-        "mindazonáltal",
-        "ennek ellenére",
-        "ugyanakkor"
+        "rhetorical-argument"
       ]
     },
     {
@@ -42,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "prekariátus",
-          "bizonytalan állásban élő dolgozók"
+          "karrierváltás",
+          "career change"
         ],
         [
-          "reindusztrializáció",
-          "az ipar súlyának újbóli növelése"
+          "belső előléptetés",
+          "internal promotion"
         ],
         [
-          "technológiai munkanélküliség",
-          "a gépek miatti állásvesztés"
+          "munkahelyváltás",
+          "changing jobs"
         ],
         [
-          "szerkezeti munkanélküliség",
-          "a képzettség és az állások nem illenek össze"
+          "szakmai megújulás",
+          "professional renewal"
+        ],
+        [
+          "pályaelhagyás",
+          "leaving a profession"
         ]
       ],
       "teaches": [
@@ -65,18 +64,14 @@
     {
       "id": "c1-21-01-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "Noha a gazdaság növekszik, _____ a munkások bére csökkent.",
-      "hint": "at the same time",
-      "english": "Although the economy is growing, at the same time the workers' pay has fallen.",
+      "sentence": "Öt év után sokan nem csupán céget váltanak, hanem teljes _____ mellett döntenek.",
+      "hint": "leaving a profession",
+      "answer": "pályaelhagyás",
+      "english": "After five years, many not only switch companies, but decide to leave the profession altogether.",
       "teaches": [
-        "concessive-annak-ellenere"
-      ],
-      "answers": [
-        "ugyanakkor",
-        "mindamellett",
-        "ezzel párhuzamosan"
+        "c1-labour-economics-vocab"
       ]
     },
     {
@@ -86,91 +81,102 @@
       "stage": "practice",
       "tiles": [
         "Jóllehet",
-        "nő",
         "a",
-        "termelés,",
+        "belső",
+        "előléptetés",
+        "vonzó,",
         "mindamellett",
-        "a",
-        "munkások",
-        "bére",
-        "alig",
-        "emelkedik."
+        "sokan",
+        "váltanak."
       ],
       "solution": [
         "Jóllehet",
-        "nő",
         "a",
-        "termelés,",
+        "belső",
+        "előléptetés",
+        "vonzó,",
         "mindamellett",
-        "a",
-        "munkások",
-        "bére",
-        "alig",
-        "emelkedik."
+        "sokan",
+        "váltanak."
       ],
-      "english": "Even though production is growing, nonetheless the workers' pay is hardly rising.",
+      "english": "Although internal promotion is attractive, nevertheless many people switch jobs.",
       "teaches": [
-        "concessive-annak-ellenere"
+        "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-21-01-dialogue-6",
+      "id": "c1-21-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Noha a munkahelyváltás bizonytalansággal jár, ugyanakkor hosszú távon bővíti a tapasztalatokat.",
+      "options": [
+        "Although changing jobs guarantees high pay, it limits future training options.",
+        "Although changing jobs brings uncertainty, it still broadens experience long term.",
+        "Although changing jobs simplifies daily work, it ends all promotion chances soon."
+      ],
+      "correct": 1,
+      "teaches": [
+        "rhetorical-argument"
+      ]
+    },
+    {
+      "id": "c1-21-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Közgazdász",
-          "text": "Hozott-e jólétet a gyárak építése?"
+          "speaker": "Anna",
+          "text": "Elfogadod az új pozíciót, vagy inkább maradsz a régi csapatodban?"
         },
         {
-          "speaker": "Munkaügyi kutató",
-          "text": "Jóllehet nőttek a beruházások, _____."
-        },
-        {
-          "speaker": "Közgazdász",
-          "text": "Tehát az alacsony hozzáadott érték csapdájában maradtunk."
+          "speaker": "Gábor",
+          "text": "_____ a belső előléptetés biztonságos, mindamellett már vágyom a szakmai megújulásra."
         }
       ],
       "options": [
-        "mégsem emelkedtek a bérek",
-        "ezért emelkedtek a bérek",
-        "holott emelkedtek a bérek"
+        "Amennyiben",
+        "Jóllehet",
+        "Miközben"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "concessive-annak-ellenere"
-      ]
+        "rhetorical-argument"
+      ],
+      "distractor_skills": {
+        "0": "felteve-hogy-kiveve-ha"
+      }
     },
     {
-      "id": "c1-21-01-production-7",
+      "id": "c1-21-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence with 'Jóllehet … mindamellett': production is growing, but pay is hardly rising.",
-          "answer": "Jóllehet a gyárak termelése nő, mindamellett a munkások bére alig emelkedik."
+          "prompt": "Write one sentence contrasting job stability with the desire for professional renewal using 'jóllehet' and 'mindamellett'.",
+          "answer": "Jóllehet a jelenlegi állás stabil, mindamellett szakmai megújulásra és munkahelyváltásra van szükségem."
         }
       ],
       "teaches": [
-        "concessive-annak-ellenere"
+        "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-21-01-check-8",
+      "id": "c1-21-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'Although production is growing, wages are hardly rising'?",
+      "question": "Which opening frames a workplace trend formally before turning to its drawback?",
       "options": [
-        "Noha nő a termelés, a bérek alig emelkednek.",
-        "Mivel nő a termelés, a bérek alig emelkednek.",
-        "Noha nő a termelés, ezért a bérek alig emelkednek."
+        "Az a helyzet, hogy sokan váltanak, hát de a gond azért továbbra is marad.",
+        "Mivel a többség jól érzi magát, a pályaelhagyás mégsem tűnik rossz ötletnek.",
+        "Noha sokan keresnek új utat, a pályaelhagyás mégsem oldja meg a kiégést."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "concessive-annak-ellenere"
+        "framing-markers"
       ]
     }
   ]

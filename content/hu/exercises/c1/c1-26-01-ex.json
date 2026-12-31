@@ -4,33 +4,33 @@
     {
       "id": "c1-26-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'forráskritika'?",
+      "question": "Which sentence uses a framing marker to clearly separate editorial stance from plain news?",
       "options": [
-        "Annak ellenőrzése, hogy a forrás megbízható-e.",
-        "Annak ellenőrzése, hogy hányan olvassák a cikket.",
-        "Annak eldöntése, hogy melyik cikk kerüljön az első oldalra."
+        "A tényközlés szerint a törvény holnap lép hatályba, minden kommentár nélkül.",
+        "A törvény holnap lép hatályba, és sajnos biztosan rosszul döntöttek a vezetők.",
+        "Szerkesztőségi szempontból a törvény talán meglepő lesz holnap az olvasóknak."
       ],
       "correct": 0,
       "teaches": [
-        "c1-press-freedom-vocab"
-      ]
+        "framing-markers"
+      ],
+      "distractor_skills": {
+        "1": "evaluative-stance"
+      }
     },
     {
       "id": "c1-26-01-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A leleplezett botrányról közzétett adatok _____ alátámasztott tényeken alapulnak.",
-      "hint": "factually",
-      "english": "Data published about the exposed scandal are based on factually corroborated facts.",
+      "sentence": "_____ módon a mérvadó napilapok sem tették közzé azonnal a teljes jelentést.",
+      "hint": "adverb meaning regrettably",
+      "answer": "Sajnálatos",
+      "english": "Regrettably, even the reputable dailies did not publish the full report immediately.",
       "teaches": [
-        "epistemic-hedging"
-      ],
-      "answers": [
-        "tényszerűen",
-        "ténylegesen"
+        "evaluative-stance"
       ]
     },
     {
@@ -40,20 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "tényellenőrzés",
-          "állítások valóságtartalmának szisztematikus vizsgálata"
+          "kommentár",
+          "commentary, op-ed piece"
         ],
         [
-          "dezinformáció",
-          "szándékosan terjesztett félrevezető információ"
+          "szerkesztőségi",
+          "editorial (board-related)"
         ],
         [
-          "forráskritika",
-          "hírforrások megbízhatóságának ellenőrzése"
+          "mérvadó",
+          "authoritative, reputable"
         ],
         [
-          "álhírgyártás",
-          "kitalált hírek iparszerű előállítása"
+          "részrehajló",
+          "biased, partial"
+        ],
+        [
+          "tényközlés",
+          "factual reporting"
         ]
       ],
       "teaches": [
@@ -65,15 +69,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A hivatal cáfolta a hírt, ezért az _____ hamis.",
-      "hint": "provably",
-      "english": "The office denied the news, so it is false beyond doubt.",
+      "sentence": "Szerkesztőségi _____ nézve egy kommentárnak világosan el kell válnia a híranyagtól.",
+      "hint": "case-marked noun: from a viewpoint",
+      "answer": "szempontból",
+      "english": "From an editorial standpoint, a commentary must be clearly separated from news reporting.",
       "teaches": [
-        "epistemic-hedging"
-      ],
-      "answers": [
-        "igazolhatóan",
-        "kétséget kizáróan"
+        "framing-markers"
       ]
     },
     {
@@ -82,85 +83,102 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Nem",
-        "zárható",
-        "ki,",
-        "hogy",
+        "Meglepő",
+        "módon",
         "a",
-        "hír",
-        "hamis."
+        "kommentár",
+        "sokkal",
+        "részrehajlóbb",
+        "volt,",
+        "mint",
+        "vártuk."
       ],
       "solution": [
-        "Nem",
-        "zárható",
-        "ki,",
-        "hogy",
+        "Meglepő",
+        "módon",
         "a",
-        "hír",
-        "hamis."
+        "kommentár",
+        "sokkal",
+        "részrehajlóbb",
+        "volt,",
+        "mint",
+        "vártuk."
       ],
-      "english": "It cannot be ruled out that the news is false.",
+      "english": "Surprisingly, the commentary was much more biased than we expected.",
       "teaches": [
-        "epistemic-hedging"
+        "evaluative-stance"
       ]
     },
     {
-      "id": "c1-26-01-dialogue-6",
+      "id": "c1-26-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Elvileg a mérvadó sajtó pontos tényközlésre törekszik, mégis gyakran becsúszik egy részrehajló kommentár.",
+      "options": [
+        "In principle reputable outlets refuse factual reporting and publish only short editorials.",
+        "In principle reputable outlets aim for impartial reporting, yet biased views still slip in.",
+        "In principle reputable outlets ban all commentary and rely exclusively on reader letters."
+      ],
+      "correct": 1,
+      "teaches": [
+        "framing-markers"
+      ]
+    },
+    {
+      "id": "c1-26-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Főszerkesztő",
-          "text": "Megírhatjuk a hírt a címlapra?"
+          "speaker": "Szerkesztő",
+          "text": "Belefér ez a két erős vélemény a címlapon közölt rövid hírbe?"
         },
         {
-          "speaker": "Tényellenőr",
-          "text": "Még nem; a hír _____ hamis, de a forrás még nem erősítette meg."
-        },
-        {
-          "speaker": "Főszerkesztő",
-          "text": "Akkor várunk a megerősítésre."
+          "speaker": "Újságíró",
+          "text": "_____ ne keverjük össze a tényközlést a szerkesztőségi állásponttal."
         }
       ],
       "options": [
-        "feltehetőleg",
-        "kétséget kizáróan"
+        "Sajnálatos módon töröljük az egészet,",
+        "Érthető módon hagyjuk bent így, és",
+        "Hírként inkább ne; különítsük el, és"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "epistemic-hedging"
+        "evaluative-stance"
       ]
     },
     {
-      "id": "c1-26-01-production-7",
+      "id": "c1-26-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a news item whose source is not confirmed, with *feltehetőleg* or *nem zárható ki, hogy*.",
-          "answer": "A hír feltehetőleg hamis, de nem zárható ki, hogy van benne igazság."
+          "prompt": "Write one C1 sentence using 'szerkesztőségi szempontból' and 'részrehajló' to critique an opinion piece.",
+          "answer": "Szerkesztőségi szempontból a pénteki kommentár túlságosan részrehajló volt, mert hiányzott belőle az ellenérv."
         }
       ],
       "teaches": [
-        "epistemic-hedging"
+        "framing-markers"
       ]
     },
     {
-      "id": "c1-26-01-check-8",
+      "id": "c1-26-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mond biztosat?",
+      "question": "Which evaluative adverbial best fits a sentence criticizing a newspaper that blurred news and opinion?",
       "options": [
-        "A hír kétséget kizáróan hamis.",
-        "A hír feltehetőleg hamis.",
-        "Nem zárható ki, hogy a hír hamis."
+        "Sajnálatos módon összemosták a tényközlést és a kommentárt.",
+        "Tévedésből dicsértek minden forrást a hírrovatban.",
+        "Szerencsésen összemosták a hírt és a véleményt a címlapon."
       ],
       "correct": 0,
       "teaches": [
-        "epistemic-hedging"
+        "evaluative-stance"
       ]
     }
   ]

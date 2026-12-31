@@ -4,30 +4,33 @@
     {
       "id": "c1-24-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'paradigmaváltás'?",
+      "question": "Which sentence pairs a formal *-ván/-vén* participle with an inflected infinitive accurately?",
       "options": [
-        "A tudományos világkép nagy változása.",
-        "A laboratóriumok új helyre költözése.",
-        "A kutatók lassú, apró munkája."
+        "A hiányosságokat felismervén érdemes bővítenünk a tapasztalatcserét.",
+        "A hiányosságokat felismerni érdemes bővítenünk a tapasztalatcserét.",
+        "A hiányosságokat felismert érdemes bővítenünk a tapasztalatcserét."
       ],
       "correct": 0,
       "teaches": [
-        "c1-academic-autonomy-vocab"
-      ]
+        "non-finite-stylistics-c1"
+      ],
+      "distractor_skills": {
+        "2": "past-participle-adjective"
+      }
     },
     {
       "id": "c1-24-02-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Az anomáliákból kiindulva, merész hipotézist _____, új elméletet alkotott.",
-      "hint": "felállít, -va/-ve",
-      "answer": "felállítva",
-      "english": "Starting from the anomalies, formulating a bold hypothesis, he created a new theory.",
+      "sentence": "A diákok észrevételeiket _____, új nézőpontból vizsgálták meg a feladatot.",
+      "hint": "megoszt, -va/-ve participle",
+      "answer": "megosztva",
+      "english": "Sharing their observations, the students examined the task from a new angle.",
       "teaches": [
-        "participle-actions"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -37,20 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "paradigmaváltás",
-          "az uralkodó tudományos világkép alapvető forradalmi átalakulása"
+          "észrevétel",
+          "observation, remark"
         ],
         [
-          "anomália",
-          "a meglévő elmélettel nem magyarázható váratlan jelenség"
+          "kompetenciafejlesztés",
+          "competence development"
         ],
         [
-          "heurisztikus érték",
-          "egy elmélet új felfedezéseket ösztönző ereje"
+          "tapasztalatcsere",
+          "exchange of experience"
         ],
         [
-          "dedukció",
-          "általános törvényekből az egyedire való logikai következtetés"
+          "problémamegoldó készség",
+          "problem-solving skill"
+        ],
+        [
+          "kérdésfeltevés",
+          "posing questions"
         ]
       ],
       "teaches": [
@@ -62,12 +69,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Az eredményt mérési adatokkal _____ közölték a folyóiratban.",
-      "hint": "alátámaszt, -va/-ve",
-      "answer": "alátámasztva",
-      "english": "They published the result in the journal, supporting it with measurement data.",
+      "sentence": "A gyakorlat fontosságát _____, ideje frissítenünk a kompetenciafejlesztési tervet.",
+      "hint": "lát, elevated -ván/-vén participle",
+      "answer": "látván",
+      "english": "Seeing the importance of practice, it is time for us to update the competence development plan.",
       "teaches": [
-        "participle-actions"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -77,81 +84,94 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "tényeket",
-        "összegezve",
-        "igazolták",
+        "jó",
+        "kérdésfeltevésből",
+        "kiindulva",
+        "könnyebb",
+        "megoldanunk",
         "a",
-        "forradalmi",
-        "felfedezést."
+        "feladatot."
       ],
       "solution": [
         "A",
-        "tényeket",
-        "összegezve",
-        "igazolták",
+        "jó",
+        "kérdésfeltevésből",
+        "kiindulva",
+        "könnyebb",
+        "megoldanunk",
         "a",
-        "forradalmi",
-        "felfedezést."
+        "feladatot."
       ],
-      "english": "Summarizing the facts they verified the revolutionary discovery.",
+      "english": "Proceeding from good questioning, it is easier for us to solve the task.",
       "teaches": [
-        "participle-actions"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-24-02-dialogue-6",
+      "id": "c1-24-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A csapatok tapasztalatot cserélve hatékonyabban fejlesztik a problémamegoldó készséget.",
+      "english": "Exchanging experience, teams develop problem-solving skills more effectively.",
+      "teaches": [
+        "non-finite-stylistics-c1"
+      ]
+    },
+    {
+      "id": "c1-24-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Fizikus",
-          "text": "Hogyan jutott el a kutató az új elmélethez?"
+          "speaker": "Csilla",
+          "text": "Hogyan segíthetjük a fiatal kutatókat a szemináriumi munkában?"
         },
         {
-          "speaker": "Tudománytörténész",
-          "text": "Az anomáliákat _____, új kísérleteket tervezett."
+          "speaker": "Imre",
+          "text": "A bizonytalanságokat _____, érdemes nyíltabb teret adnunk a kérdésfeltevésnek."
         }
       ],
       "options": [
-        "feltárva",
-        "feltárni",
-        "feltáró"
+        "ismernek",
+        "ismervén",
+        "ismerni"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participle-actions"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-24-02-production-7",
+      "id": "c1-24-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a discovery with two -va/-ve participles.",
-          "answer": "A kutató az anomáliákat feltárva és hipotézist felállítva jutott el az áttöréshez."
+          "prompt": "Write one formal sentence combining a *-ván/-vén* participle with an inflected infinitive ('érdemes...' or 'ideje...').",
+          "answer": "A hallgatók észrevételeit felismervén ideje átalakítanunk a tapasztalatcsere rendjét."
         }
       ],
       "teaches": [
-        "participle-actions"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-24-02-check-8",
+      "id": "c1-24-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which clause uses an inflected infinitive accurately to involve speaker and listener?",
       "options": [
-        "A kutató hipotézist felállítva kezdte a kísérletet.",
-        "A kutató hipotézist felállítani kezdte a kísérletet.",
-        "A kutató hipotézist felállító kezdte a kísérletet."
+        "Érdemes közösen újragondolniuk a gyakorlat menetét.",
+        "Érdemes közösen újragondoltuk a gyakorlat menetét.",
+        "Érdemes közösen újragondolnunk a gyakorlat menetét."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "participle-actions"
+        "non-finite-stylistics-c1"
       ]
     }
   ]

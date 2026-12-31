@@ -4,17 +4,17 @@
     {
       "id": "c1-29-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az 'anasztilózis'?",
+      "question": "Which phrase uses litotes (understatement) to praise a bold stage production?",
       "options": [
-        "A régi kövek visszahelyezése az eredeti helyükre.",
-        "A hiányzó falak pótlása új betonnal.",
-        "Az egész épület lebontása és újjáépítése."
+        "A kamaraszínház új premierje nem kis bátorságra vall.",
+        "A kamaraszínház új premierje kissé hosszúnak tűnt ma.",
+        "A kamaraszínház új premierje hétfőn este kezdődött."
       ],
       "correct": 0,
       "teaches": [
-        "c1-museums-monuments-vocab"
+        "litotes-understatement"
       ]
     },
     {
@@ -22,14 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A történeti rétegeket tiszteletben _____ felújítás megőrzi az épület hitelességét.",
-      "hint": "tart, present participle",
-      "english": "A restoration that respects the historical layers keeps the building's authenticity.",
+      "sentence": "_____ véletlen volna, hogy a telt ház percekig csendben maradt a zárójelenet után?",
+      "hint": "interrogative particle for rhetorical doubt",
+      "answer": "Vajon",
+      "english": "Could it really be chance that the full house stayed silent for minutes after the final scene?",
       "teaches": [
-        "participial-clauses"
-      ],
-      "answers": [
-        "tartó"
+        "rhetorical-questions"
       ]
     },
     {
@@ -39,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "anasztilózis",
-          "az eredeti kövek visszahelyezése"
+          "premier",
+          "premiere, opening night"
         ],
         [
-          "Velencei Charta",
-          "a műemlékvédelem nemzetközi szabályai"
+          "kamaraszínház",
+          "chamber theatre"
         ],
         [
-          "történeti rétegzettség",
-          "az évszázadok alatt egymásra épült részek"
+          "dramaturg",
+          "dramaturg, literary adviser"
         ],
         [
-          "kordokumentum",
-          "olyan épületrész, amely megmutatja, milyen volt a kor"
+          "színpadkép",
+          "stage design"
+        ],
+        [
+          "telt ház",
+          "full house, sold out"
         ]
       ],
       "teaches": [
@@ -64,14 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A pusztulástól _____ falat a látogatók is megnézhetik.",
-      "hint": "megóv, past participle",
-      "english": "Visitors can also look at the wall that was protected from decay.",
+      "sentence": "A dramaturg munkája _____ maradt észrevétlen a feszes, sallangmentes párbeszédekben.",
+      "hint": "negative-leaning adverb: scarcely, hardly",
+      "answer": "aligha",
+      "english": "The dramaturg's work scarcely went unnoticed in the tight, uncluttered dialogue.",
       "teaches": [
-        "participial-clauses"
-      ],
-      "answers": [
-        "megóvott"
+        "litotes-understatement"
       ]
     },
     {
@@ -80,95 +80,96 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Az",
-        "eredeti",
-        "köveket",
-        "visszahelyező",
-        "eljárás",
-        "neve",
-        "anasztilózis."
+        "A",
+        "letisztult",
+        "színpadkép",
+        "nem",
+        "éppen",
+        "hétköznapi",
+        "hangulatot",
+        "teremtett."
       ],
       "solution": [
-        "Az",
-        "eredeti",
-        "köveket",
-        "visszahelyező",
-        "eljárás",
-        "neve",
-        "anasztilózis."
+        "A",
+        "letisztult",
+        "színpadkép",
+        "nem",
+        "éppen",
+        "hétköznapi",
+        "hangulatot",
+        "teremtett."
       ],
-      "english": "The procedure that puts the original stones back is called anastylosis.",
+      "english": "The stripped-back stage design created no ordinary atmosphere.",
       "teaches": [
-        "participial-clauses"
+        "litotes-understatement"
       ]
     },
     {
-      "id": "c1-29-02-dialogue-6",
+      "id": "c1-29-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Ki gondolta volna, hogy egy csendes kamaraszínházban ilyen emlékezetes premier születik?",
+      "english": "Who would have thought that such a memorable premiere would be born in a quiet chamber theatre?",
+      "teaches": [
+        "rhetorical-questions"
+      ]
+    },
+    {
+      "id": "c1-29-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Építészettörténész",
-          "text": "Mit tegyünk a gótikus templom barokk oltárával?"
+          "speaker": "Barát",
+          "text": "Milyen volt tegnap este a bemutató a kamaraszínházban?"
         },
         {
-          "speaker": "Műemlékes",
-          "text": "Maradjon a helyén: a későbbi korok munkáját is _____ szemlélet ezt kívánja."
-        },
-        {
-          "speaker": "Építészettörténész",
-          "text": "Akkor a templom a saját történetét mutatja meg."
+          "speaker": "Néző",
+          "text": "_____ egy ilyen súlyos darabot új színpadképpel bemutatni, de megérte."
         }
       ],
       "options": [
-        "megőrző",
-        "megőrzött",
-        "megőrizve"
+        "Minden este rövid volt",
+        "Nem kis vállalkozás ma",
+        "Véletlenül kint maradt"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participial-clauses"
-      ],
-      "distractor_skills": {
-        "1": "past-participle-adjective",
-        "2": "participle-actions"
-      }
+        "litotes-understatement"
+      ]
     },
     {
-      "id": "c1-29-02-production-7",
+      "id": "c1-29-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a restorer, with a participle before the noun.",
-          "answer": "A későbbi korok hozzáépítéseit is megőrző restaurátor a Velencei Chartát követi."
+          "prompt": "Write one rhetorical question for a theatre review mentioning 'színpadkép' or 'telt ház'.",
+          "answer": "Vajon hány ilyen letisztult színpadkép képes még hónapokig telt házat vonzani a fővárosban?"
         }
       ],
       "teaches": [
-        "participial-clauses"
+        "rhetorical-questions"
       ]
     },
     {
-      "id": "c1-29-02-check-8",
+      "id": "c1-29-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik kifejezés jelenti ezt: 'a restoration that respects the layers'?",
+      "question": "Which sentence illustrates understated praise (*litotes*) rather than a literal complaint?",
       "options": [
-        "a rétegeket tiszteletben tartó felújítás",
-        "a rétegeket tiszteletben tartva felújítás",
-        "a rétegeket tiszteletben tartani felújítás"
+        "A színészek szereplése pont két órán keresztül tartott.",
+        "A színészek szereplése sajnos meglehetősen gyenge maradt.",
+        "A színészek szereplése nem volt különösebben érdektelen."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "participial-clauses"
-      ],
-      "distractor_skills": {
-        "1": "participle-actions",
-        "2": "building-the-infinitive-the-suffix-ni"
-      }
+        "litotes-understatement"
+      ]
     }
   ]
 }

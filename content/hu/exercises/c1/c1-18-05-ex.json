@@ -4,53 +4,48 @@
     {
       "id": "c1-18-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mi a *kibernetikai automata*?",
+      "question": "Which sentence expresses contrast clearly with *nem annyira …, mint inkább*?",
       "options": [
-        "Olyan gép, amely szabályok szerint működik.",
-        "Olyan gép, amely maga találja ki a szabályait.",
-        "Olyan gép, amely csak emberi kézzel működik."
+        "A nyelvi humor nem annyira szabályokból, mint inkább élő nyelvérzékből fakad.",
+        "A nyelvi humor nem annyira szabályokból, hanem mégis nyelvérzékből fakad.",
+        "A nyelvi humor nem annyira szabályokból, mert nyelvérzékből fakad."
       ],
       "correct": 0,
       "teaches": [
-        "c1-digital-sovereignty-vocab"
+        "essay-oratory-style"
       ]
     },
     {
       "id": "c1-18-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "Nem a gép sebessége, _____ az ember célja határozza meg a technológia értékét.",
-      "hint": "but",
-      "answer": "hanem",
-      "english": "It is not the machine's speed but the human goal that determines the value of the technology.",
-      "teaches": [
-        "b2-cleft-identification"
-      ]
-    },
-    {
-      "id": "c1-18-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
+          "élőnyelv",
+          "living language"
+        ],
+        [
+          "szóhasználat",
+          "word choice"
+        ],
+        [
+          "nyelvérzék",
+          "feel for language"
+        ],
+        [
+          "gondolkodó gép",
+          "thinking machine"
+        ],
+        [
           "formális logika",
-          "szabályok szerinti következtetés"
+          "formal logic"
         ],
         [
-          "gondolkodó gépek",
-          "gépek, amelyek gondolkodni próbálnak"
-        ],
-        [
-          "humán intellektus",
-          "az emberi gondolkodás"
-        ],
-        [
-          "kibernetikai automata",
-          "szabályok szerint működő gép"
+          "nyelvi humor",
+          "verbal humour"
         ]
       ],
       "teaches": [
@@ -58,17 +53,30 @@
       ]
     },
     {
-      "id": "c1-18-05-reading-4",
-      "type": "multiple-choice",
-      "category": "reading",
+      "id": "c1-18-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "Kalmár nem a technikát kérdőjelezte meg, _____ a gondolkodó gép leegyszerűsítő képét.",
+      "hint": "but rather, paired with nem",
+      "answer": "hanem",
+      "english": "Kalmár questioned not technology itself, but rather the oversimplified image of the thinking machine.",
+      "teaches": [
+        "essay-oratory-style"
+      ]
+    },
+    {
+      "id": "c1-18-05-practice-4",
+      "type": "fill-blank",
+      "category": "grammar",
       "stage": "practice",
-      "question": "A szöveg szerint mivel foglalkozott Kalmár László Szegeden?",
-      "options": [
-        "Matematikai logikával és kibernetikai kutatással.",
-        "Elektronikus számítógépek gyártásával.",
-        "Fizikai kísérletekkel az atomról."
-      ],
-      "correct": 0
+      "sentence": "_____ valóban felfoghat-e egy program egy finom magyar szójátékot?",
+      "hint": "introduces a reflective / rhetorical yes-no question",
+      "answer": "Vajon",
+      "english": "Can a programme really grasp a subtle Hungarian wordplay?",
+      "teaches": [
+        "rhetorical-questions"
+      ]
     },
     {
       "id": "c1-18-05-practice-5",
@@ -76,61 +84,103 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Nem",
-        "a",
-        "gép,",
-        "hanem",
+        "A",
+        "formális",
+        "logika",
+        "nem",
+        "pótolja",
         "az",
-        "ember",
-        "felelős",
-        "a",
-        "döntésekért."
+        "élőnyelv",
+        "gazdag",
+        "szóhasználatát."
       ],
       "solution": [
-        "Nem",
-        "a",
-        "gép,",
-        "hanem",
+        "A",
+        "formális",
+        "logika",
+        "nem",
+        "pótolja",
         "az",
-        "ember",
-        "felelős",
-        "a",
-        "döntésekért."
+        "élőnyelv",
+        "gazdag",
+        "szóhasználatát."
       ],
-      "english": "Not the machine but the human is responsible for the decisions.",
+      "english": "Formal logic does not replace the rich word choice of living language.",
       "teaches": [
-        "b2-cleft-identification"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-18-05-production-6",
+      "id": "c1-18-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "A szöveg szerint mivel foglalkozott Kalmár László Szegeden?",
+      "options": [
+        "Elektronikus számítógépek sorozatgyártásával és mérésével.",
+        "Matematikai logikával és úttörő kibernetikai kutatással.",
+        "Külföldi szótárak gyors gépi fordításával és kiadásával."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-18-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Mit vitatott Kalmár az 1959-ben angolul is megjelent tanulmányában?",
+      "options": [
+        "Azt, hogy a mérnöki gyakorlat kapcsolatban állhat az elmélettel.",
+        "Azt, hogy az egyetemeken szükség lenne matematikai oktatásra.",
+        "Azt, hogy Church tézise magától értetődően hihető lenne."
+      ],
+      "correct": 2
+    },
+    {
+      "id": "c1-18-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Nem mindegy, hogy hivatalos tanulmányban vagy baráti beszélgetésben élünk a nyelvi humorral.",
+      "options": [
+        "It makes no difference whether verbal humour appears in a formal study or casual chat.",
+        "It matters whether we use verbal humour in a formal study or in a friendly conversation.",
+        "Verbal humour is forbidden in both formal writing and everyday Hungarian speech."
+      ],
+      "correct": 1,
+      "teaches": [
+        "register-shifting-c1"
+      ]
+    },
+    {
+      "id": "c1-18-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence with *nem annyira … mint inkább …* about people and machines.",
-          "answer": "Nem annyira a gép sebessége, mint inkább az ember szándéka határozza meg a technológia értékét."
+          "prompt": "Write one essay sentence using 'nem …, hanem …' to contrast 'formális logika' and 'nyelvérzék'.",
+          "answer": "A jó fordítás nem puszta formális logikára, hanem biztos nyelvérzékre és élő szóhasználatra épül."
         }
       ],
       "teaches": [
-        "b2-cleft-identification"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-18-05-check-7",
+      "id": "c1-18-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja, hogy az ember szándéka fontosabb a gép sebességénél?",
+      "question": "Which rhetorical question fits an essay on living language and machines?",
       "options": [
-        "Nem annyira a gép sebessége, mint inkább az ember szándéka számít.",
-        "A gép sebessége és az ember szándéka egyformán számít.",
-        "A gép sebessége fontosabb, mint az ember szándéka."
+        "Mikor kezdődött meg az őszi félév a szegedi egyetem matematikai tanszékén?",
+        "Kivel beszélt Kalmár a konferencia előtti délutánon az előadóterem előtt?",
+        "Ki merné állítani, hogy a puszta szabálykövetés egyenlő a belátással?"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-cleft-identification"
+        "rhetorical-questions"
       ]
     }
   ]

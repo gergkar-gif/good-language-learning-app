@@ -6,54 +6,46 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Mit jelent a *szellemi kontinuitás*?",
+      "question": "What does it mean to call Babits's book a 'nagy ívű alapmű'?",
       "options": [
-        "Az eszmék és értékek folytonossága egyik korszakból a másikba.",
-        "A szellemi munka egyszeri, megismételhetetlen pillanata.",
-        "Az iskolai tanulmányok és vizsgák rendszere egy országban."
+        "It is an unfinished draft containing scattered footnotes.",
+        "It is a short pocket guide meant only for beginners.",
+        "It is a sweeping foundational work with lasting influence."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "c1-literary-modernism-vocab"
       ]
     },
     {
       "id": "c1-33-05-controlled-2",
-      "type": "fill-blank",
-      "category": "vocabulary",
-      "stage": "controlled",
-      "sentence": "Ahogyan a régi költők tanultak a görögöktől, _____ tanultak a későbbiek a régiektől.",
-      "hint": "ahogyan … (correlative word)",
-      "english": "As the old poets learned from the Greeks, so the later ones learned from the old.",
-      "teaches": [
-        "c1-literary-modernism-vocab"
-      ],
-      "answers": [
-        "úgy",
-        "akként"
-      ]
-    },
-    {
-      "id": "c1-33-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "szerves egység",
-          "organic unity"
+          "szerteágazó",
+          "wide-ranging, sprawling"
         ],
         [
-          "kánonszintézis",
-          "canon synthesis"
+          "alapmű",
+          "foundational work"
         ],
         [
-          "szellemi kontinuitás",
-          "intellectual continuity"
+          "mértékadó",
+          "authoritative, benchmark-setting"
         ],
         [
-          "közös emlékezet",
-          "shared memory"
+          "nagy ívű",
+          "sweeping, ambitious in scope"
+        ],
+        [
+          "személyes hangvételű",
+          "written in a personal tone"
+        ],
+        [
+          "irodalomkritika",
+          "literary criticism"
         ]
       ],
       "teaches": [
@@ -61,18 +53,29 @@
       ]
     },
     {
+      "id": "c1-33-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "A szerteágazó korszakokat _____, Babits közös európai szálat rajzolt meg.",
+      "hint": "áttekint, adverbial participle",
+      "answer": "áttekintve",
+      "english": "Surveying the wide-ranging eras, Babits traced a shared European thread.",
+      "teaches": [
+        "non-finite-stylistics-c1"
+      ]
+    },
+    {
       "id": "c1-33-05-practice-4",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Minél jobban ismerjük a hagyományt, _____ mélyebben értjük a verset.",
-      "hint": "minél … (correlative word)",
-      "english": "The better we know the tradition, the more deeply we understand the poem.",
+      "sentence": "_____ mélyebbre ásunk a szövegben, annál világosabban látszik a szerkezet.",
+      "hint": "the more ..., paired with annál",
+      "answer": "Minél",
+      "english": "The deeper we dig into the text, the more clearly the structure appears.",
       "teaches": [
-        "correlative-minel-annal"
-      ],
-      "answers": [
-        "annál"
+        "essay-oratory-style"
       ]
     },
     {
@@ -81,90 +84,105 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Minél",
-        "több",
-        "fordítás",
-        "készül,",
-        "annál",
-        "ismertebb",
-        "lesz",
+        "A",
+        "mértékadó",
+        "irodalomkritika",
+        "nem",
+        "szigetként,",
+        "hanem",
+        "párbeszédként",
+        "látja",
         "a",
-        "mű."
+        "műveket."
       ],
       "solution": [
-        "Minél",
-        "több",
-        "fordítás",
-        "készül,",
-        "annál",
-        "ismertebb",
-        "lesz",
+        "A",
+        "mértékadó",
+        "irodalomkritika",
+        "nem",
+        "szigetként,",
+        "hanem",
+        "párbeszédként",
+        "látja",
         "a",
-        "mű."
+        "műveket."
       ],
-      "english": "The more translations are made, the better known the work becomes.",
+      "english": "Authoritative literary criticism sees works not as islands, but as a dialogue.",
       "teaches": [
-        "correlative-minel-annal"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-33-05-dialogue-6",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Professzor",
-          "text": "Hogyan kapcsolódik egymáshoz az európai irodalom?"
-        },
-        {
-          "speaker": "Doktorandusz",
-          "text": "Ahogyan a folyók a tengerbe ömlenek, _____ egyesül minden nemzeti irodalom a közös kánonban."
-        },
-        {
-          "speaker": "Professzor",
-          "text": "Ez szép hasonlat."
-        }
-      ],
+      "id": "c1-33-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Miben különbözik Babits könyve egy hagyományos, adattárszerű irodalomtörténettől?",
       "options": [
-        "úgy",
-        "mint",
-        "hogy"
+        "Személyes hangvételű, nagy ívű esszéisztikus szintézisként szól.",
+        "Többnyire élő költők rövid életrajzi adatait gyűjti össze.",
+        "Csak magyar népmeséket elemez a tizenkilencedik századból."
       ],
-      "correct": 0,
+      "correct": 0
+    },
+    {
+      "id": "c1-33-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Miért jelentett erkölcsi állásfoglalást a könyv a harmincas években?",
+      "options": [
+        "Mert elutasította a műfordítást minden európai nyelvről magyarra.",
+        "Mert a cenzúra és a bezárkózás idején a közös hagyományra emlékeztetett.",
+        "Mert a diktatúrák terjeszkedését támogatta a kontinens országaiban."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-33-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A könyv értékét felismervén az utókor a magyar esszé egyik alapkövének tartja.",
+      "options": [
+        "Rejecting its scope, later critics dropped the book from European reading lists.",
+        "Misreading its tone, students treated the volume strictly as a dry reference table.",
+        "Recognising the book's value, posterity regards it as a cornerstone of the Hungarian essay."
+      ],
+      "correct": 2,
       "teaches": [
-        "c1-literary-modernism-vocab"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-33-05-production-7",
+      "id": "c1-33-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about European literature with *ahogyan … úgy*.",
-          "answer": "Ahogyan a folyók a tengerbe ömlenek, úgy egyesül minden nemzeti irodalom a közös kánonban."
+          "prompt": "Write one essayistic sentence about Babits using 'minél ..., annál ...' or 'áttekintve'.",
+          "answer": "Az európai hagyományt áttekintve Babits személyes hangvételű alapművet adott a magyar irodalomkritikának."
         }
       ],
       "teaches": [
-        "c1-literary-modernism-vocab"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-33-05-check-8",
+      "id": "c1-33-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence maintains a consistent subject with the formal opening participle?",
       "options": [
-        "Minél többet olvasunk, annál jobban értjük a verset.",
-        "Minél többet olvasunk, annyira jobban értjük a verset.",
-        "Minél többet olvasunk, minél jobban értjük a verset."
+        "A művet elolvasván a kritikus azonnal felismerte a szerkezet erejét.",
+        "A művet elolvasván a költő szép ritmusa azonnal megfogta a hallgatókat.",
+        "A művet elolvasván számomra gyorsan feltárult a szerző finom humora."
       ],
       "correct": 0,
       "teaches": [
-        "correlative-minel-annal"
+        "non-finite-stylistics-c1"
       ]
     }
   ]

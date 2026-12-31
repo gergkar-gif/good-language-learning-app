@@ -6,11 +6,11 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Mit jelent a 'kórtünet'?",
+      "question": "Which phrase best describes trying to keep an uncomfortable historical mistake hidden from the public?",
       "options": [
-        "Olyan jel, amely betegségre vagy bajra utal.",
-        "Olyan gyógyszer, amely megszünteti a betegséget.",
-        "Olyan orvosi vizsgálat, amelyet évente elvégeznek."
+        "elkendőzni a régi hibát",
+        "elindítani az önkorrekciót",
+        "kisarkítani a feszült vitát"
       ],
       "correct": 0,
       "teaches": [
@@ -19,42 +19,33 @@
     },
     {
       "id": "c1-31-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A félelem _____ torzítja a közösség valóságérzékét.",
-      "english": "Fear markedly distorts the community's sense of reality.",
-      "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "számottevően",
-        "drasztikusan",
-        "alapjaiban",
-        "jelentősen"
-      ]
-    },
-    {
-      "id": "c1-31-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "kisállami nyomorúság",
-          "a kis államok bizonytalan, félelemmel teli helyzete"
+          "kisállami lét",
+          "small-state existence"
         ],
         [
-          "polgári bátorság",
-          "az állampolgár bátorsága kimondani az igazat"
+          "önkorrekció",
+          "self-correction"
         ],
         [
-          "kórtünet",
-          "jel, amely bajra utal"
+          "megosztó",
+          "divisive, polarising"
         ],
         [
-          "nemzethalál-vízió",
-          "a félelem, hogy a nemzet eltűnik"
+          "kisarkít",
+          "to polarise, overstate sharply"
+        ],
+        [
+          "elkendőz",
+          "to cover up, hush up"
+        ],
+        [
+          "érzékeny téma",
+          "sensitive topic"
         ]
       ],
       "teaches": [
@@ -62,20 +53,29 @@
       ]
     },
     {
+      "id": "c1-31-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "A kisállami lét feszültségeit _____ lehet egyetlen jelszóval megoldani.",
+      "hint": "hardly, scarcely",
+      "answer": "aligha",
+      "english": "The tensions of small-state existence can scarcely be solved with a single slogan.",
+      "teaches": [
+        "scalar-adverbs"
+      ]
+    },
+    {
       "id": "c1-31-05-practice-4",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A közösség reakciója _____ eltúlzott volt.",
-      "hint": "szembeötlő, adverb",
-      "english": "The community's reaction was strikingly exaggerated.",
+      "sentence": "_____, hogy egy érzékeny téma megosztó, a nyílt önkorrekció mégis lehetséges.",
+      "hint": "although, formal essay conjunction",
+      "answer": "Jóllehet",
+      "english": "Although a sensitive topic is divisive, open self-correction is nevertheless possible.",
       "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "szembeötlően",
-        "feltűnően",
-        "drasztikusan"
+        "essay-oratory-style"
       ]
     },
     {
@@ -84,69 +84,103 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "félelem",
-        "számottevően",
-        "torzítja",
-        "a",
-        "valóságérzéket."
+        "Bibó",
+        "nem",
+        "pusztán",
+        "történeti",
+        "tényeket,",
+        "hanem",
+        "lélektani",
+        "okokat",
+        "is",
+        "elemzett."
       ],
       "solution": [
-        "A",
-        "félelem",
-        "számottevően",
-        "torzítja",
-        "a",
-        "valóságérzéket."
+        "Bibó",
+        "nem",
+        "pusztán",
+        "történeti",
+        "tényeket,",
+        "hanem",
+        "lélektani",
+        "okokat",
+        "is",
+        "elemzett."
       ],
-      "english": "Fear markedly distorts the sense of reality.",
+      "english": "Bibó analysed not merely historical facts, but psychological causes as well.",
       "teaches": [
-        "scalar-adverbs"
+        "essay-oratory-style"
       ]
     },
     {
       "id": "c1-31-05-reading-6",
       "type": "multiple-choice",
       "category": "reading",
-      "stage": "context",
-      "question": "A szöveg szerint melyik évben írta Bibó István a tanulmányát?",
+      "stage": "reading",
+      "question": "Mi a politikai hisztéria egyik legfőbb tünete Bibó leírása szerint?",
       "options": [
-        "1946-ban.",
-        "1956-ban.",
-        "1938-ban."
+        "A közösség minden vitát bíróság előtt igyekszik rendezni.",
+        "A közösség a gondokat kizárólag külső ellenségekben keresi.",
+        "A közösség gyorsan feladja a saját nyelvét és szokásait."
       ],
-      "correct": 0,
-      "teaches": [
-        "c1-historical-trauma-vocab"
-      ]
+      "correct": 1
     },
     {
-      "id": "c1-31-05-production-7",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write one sentence about what fear does to a community, with a scalar adverb.",
-          "answer": "A félelem alapjaiban megváltoztatja, hogyan látja a közösség a saját helyzetét."
-        }
+      "id": "c1-31-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Miben látta Bibó a kiutat a félelemből fakadó válságokból?",
+      "options": [
+        "A nemzeti öntudat teljes feladásában és bezárkózásban.",
+        "A korábbi birodalmi határok azonnali visszaállításában.",
+        "A demokratikus intézmények erősítésében és az önkorrekcióban."
       ],
+      "correct": 2
+    },
+    {
+      "id": "c1-31-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A kikisarkított beszédmód nagyrészt eltakarja azokat a tényeket, amelyekből tanulhatnánk.",
+      "options": [
+        "Polarised speech largely obscures the facts from which we could learn.",
+        "Calm explanations always ignore the facts that matter to voters.",
+        "Short slogans mostly clarify complex history for young readers."
+      ],
+      "correct": 0,
       "teaches": [
         "scalar-adverbs"
       ]
     },
     {
-      "id": "c1-31-05-check-8",
+      "id": "c1-31-05-production-9",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "production",
+      "template": [
+        {
+          "prompt": "Write one balanced sentence about Bibó's realism using 'jóllehet ..., mégis ...' or 'aligha'.",
+          "answer": "Jóllehet a múlt feldolgozása megosztó feladat, Bibó szerint aligha lehet megkerülni az őszinte önkorrekciót."
+        }
+      ],
+      "teaches": [
+        "essay-oratory-style"
+      ]
+    },
+    {
+      "id": "c1-31-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'Fear markedly distorts the sense of reality'?",
+      "question": "Which sentence shows measured C1 essay prose avoiding overstatement?",
       "options": [
-        "A félelem számottevően torzítja a valóságérzéket.",
-        "A félelem számottevő torzítja a valóságérzéket.",
-        "A félelem számottevőn torzítja a valóságérzéket."
+        "Ez a kérdés teljes egészében megoldhatatlannak tűnik a mai nyilvánosságban.",
+        "A téma messzemenően összetett, mégis érdemes róla tárgyilagosan beszélni.",
+        "Sokan nem találnak egyszerű választ erről a túl nehéz ügyről."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "scalar-adverbs"
       ]

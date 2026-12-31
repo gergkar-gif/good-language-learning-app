@@ -4,17 +4,17 @@
     {
       "id": "c1-21-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'munkaerő-kölcsönzés'?",
+      "question": "Which sentence reports a staff cut naturally without naming the decision-maker or using stiff officialese?",
       "options": [
-        "A dolgozó egy cégen át dolgozik egy másik cégnél.",
-        "A cégek tollat és füzetet cserélnek egymással.",
-        "A diákok nyáron a könyvtárban dolgoznak."
+        "A részlegben végkielégítés kifizetésére került sor a hétfői napon.",
+        "A részlegben átszervezték a műszakokat, és végkielégítést fizettek ki.",
+        "A részlegben a műszakok átszervezése végrehajtásra került hétfőn."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-labour-economics-vocab"
+        "official-register"
       ]
     },
     {
@@ -22,12 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A gazdasági válság miatt tavaly háromszáz dolgozót _____ el a gyárból.",
-      "hint": "elbocsát, 3pl past",
-      "answer": "bocsátottak",
-      "english": "Because of the economic crisis, three hundred workers were laid off from the factory last year.",
+      "sentence": "A kollégákat előzetesen tájékoztatták a tervezett létszámleépítés _____.",
+      "hint": "about, noun ending matching tájékoztat",
+      "answer": "következményeiről",
+      "english": "Colleagues were informed in advance about the consequences of the planned downsizing.",
       "teaches": [
-        "agentless-constructions"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -37,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "munkáltatói önkény",
-          "a főnök szabálytalanul dönt a dolgozókról"
+          "létszámleépítés",
+          "downsizing, staff cuts"
         ],
         [
-          "munkaerő-kölcsönzés",
-          "a dolgozó közvetítő cégen át dolgozik"
+          "végkielégítés",
+          "severance pay"
         ],
         [
-          "túlóráztatás",
-          "a törvényes munkaidőnél többet dolgoztatnak"
+          "munkaszervezés",
+          "work organisation"
         ],
         [
-          "felmondási hullám",
-          "sok embert bocsátanak el egyszerre"
+          "munkaidő-beosztás",
+          "work schedule"
+        ],
+        [
+          "feladatkör-átadás",
+          "handover of duties"
         ]
       ],
       "teaches": [
@@ -62,12 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A sztrájk idején a gyár kapui le vannak _____.",
-      "hint": "lezár, -va/-ve form",
-      "answer": "zárva",
-      "english": "During the strike, the factory gates are locked.",
+      "sentence": "A cégvezetés ragaszkodik a pontos és időben lezárt feladatkör-átadás _____.",
+      "hint": "to, case governed by ragaszkodik",
+      "answer": "rendjéhez",
+      "english": "Management insists on an accurate and timely handover procedure.",
       "teaches": [
-        "agentless-constructions"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -77,79 +81,92 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "béreket",
-        "egy",
-        "évre",
-        "befagyasztották."
+        "módosított",
+        "munkaidő-beosztást",
+        "még",
+        "nem",
+        "szüntették",
+        "meg."
       ],
-      "solutions": [
-        [
-          "A",
-          "béreket",
-          "egy",
-          "évre",
-          "befagyasztották."
-        ]
+      "solution": [
+        "A",
+        "módosított",
+        "munkaidő-beosztást",
+        "még",
+        "nem",
+        "szüntették",
+        "meg."
       ],
-      "english": "Wages were frozen for a year.",
+      "english": "They have not yet abolished the modified work schedule.",
       "teaches": [
-        "agentless-constructions"
+        "preverb-nuance-c1"
       ]
     },
     {
-      "id": "c1-21-02-dialogue-6",
+      "id": "c1-21-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A létszámleépítés során mindenkit időben tájékoztattak a végkielégítés feltételeiről.",
+      "english": "During the downsizing, everyone was informed in time about the terms of severance pay.",
+      "teaches": [
+        "verb-case-governance-c1"
+      ]
+    },
+    {
+      "id": "c1-21-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Újságíró",
-          "text": "Mi lett a dolgozók túlórapénzével?"
+          "speaker": "Márta",
+          "text": "Miért változtatták meg újra a heti munkaszervezést?"
         },
         {
-          "speaker": "Szakszervezeti titkár",
-          "text": "A cég szerint a túlórákat már _____, de a dolgozók egy fillért sem kaptak."
+          "speaker": "Péter",
+          "text": "Az ügyfelek _____ az új ütemtervhez, ezért átalakították a műszakokat."
         }
       ],
       "options": [
-        "kifizették",
-        "kifizettek",
-        "kifizetve"
+        "hivatkoztak",
+        "tiltakoztak",
+        "ragaszkodtak"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "agentless-constructions"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-21-02-production-7",
+      "id": "c1-21-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write a news sentence about layoffs at a company without saying who did the laying off.",
-          "answer": "Az év végén ötszáz dolgozót bocsátottak el a cégtől."
+          "prompt": "Report impersonally (3pl without naming a subject) that employees were informed about the handover of duties.",
+          "answer": "A dolgozókat időben tájékoztatták a feladatkör-átadás pontos menetéről."
         }
       ],
       "teaches": [
-        "agentless-constructions"
+        "official-register"
       ]
     },
     {
-      "id": "c1-21-02-check-8",
+      "id": "c1-21-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik a természetes mai magyar megfelelője ennek: 'The strike was banned.'?",
+      "question": "Which sentence shows correct preverb placement after negation in a workplace notice?",
       "options": [
-        "Betiltották a sztrájkot.",
-        "A sztrájk betiltotta.",
-        "A sztrájk betiltva lett."
+        "A vezetőség nem megváltoztatta a korábbi munkaszervezés főbb elemeit.",
+        "A vezetőség meg nem változtatta a korábbi munkaszervezés főbb elemeit.",
+        "A vezetőség nem változtatta meg a korábbi munkaszervezés főbb elemeit."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "agentless-constructions"
+        "preverb-nuance-c1"
       ]
     }
   ]

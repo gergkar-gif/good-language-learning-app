@@ -4,30 +4,30 @@
     {
       "id": "c1-24-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mi a 'falszifikálhatóság'?",
+      "question": "Which derived verb uses the productive *-sít* suffix accurately in an education context?",
       "options": [
-        "Az elméletet elvileg meg lehet cáfolni.",
-        "Az elméletet a tudósok gyakran idézik.",
-        "Az elméletet egy hosszú könyvben írták."
+        "korszerűtlen",
+        "korszerűség",
+        "korszerűsít"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-academic-autonomy-vocab"
+        "productive-word-formation"
       ]
     },
     {
       "id": "c1-24-01-controlled-2",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "controlled",
-      "sentence": "A tézis _____ megalapozott kísérleti adatokon nyugszik.",
-      "hint": "methodologically",
-      "answer": "módszertanilag",
-      "english": "The thesis rests on methodologically well-founded experimental data.",
+      "sentence": "A kar a hallgatói visszajelzések alapján _____ a kötelező kurzusok tananyagát.",
+      "hint": "modernises, verb in -sít",
+      "answer": "korszerűsíti",
+      "english": "The faculty is modernising the syllabus of mandatory courses based on student feedback.",
       "teaches": [
-        "c1-academic-autonomy-vocab"
+        "productive-word-formation"
       ]
     },
     {
@@ -37,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "episztemológia",
-          "a megismerés természetét és határait vizsgáló filozófia"
+          "módszertan",
+          "methodology"
         ],
         [
-          "falszifikálhatóság",
-          "az elmélet kísérleti cáfolhatóságának követelménye"
+          "tananyagfejlesztés",
+          "curriculum development"
         ],
         [
-          "empirikus verifikáció",
-          "tapasztalati adatokkal történő igazolás"
+          "önálló tanulás",
+          "independent study"
         ],
         [
-          "ismételhetőség",
-          "a kísérlet reprodukálhatósága független kutatók által"
+          "kritikai olvasás",
+          "critical reading"
+        ],
+        [
+          "szemináriumi vita",
+          "seminar discussion"
         ]
       ],
       "teaches": [
@@ -60,98 +64,116 @@
     {
       "id": "c1-24-01-practice-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
-      "sentence": "A hipotézist _____ igazolt mérésekkel kell bizonyítani a bírálóbizottság előtt.",
-      "hint": "empirically",
-      "answer": "empirikusan",
-      "english": "The hypothesis must be proven with empirically confirmed measurements before the review committee.",
+      "sentence": "A túl bonyolult és _____ értékelési rendszer megnehezíti az önálló tanulást.",
+      "hint": "opaque, negative adjective in -atlan",
+      "answer": "átláthatatlan",
+      "english": "An overly complicated and opaque grading system makes independent study harder.",
       "teaches": [
-        "c1-academic-autonomy-vocab"
+        "productive-word-formation"
       ]
     },
     {
       "id": "c1-24-01-practice-5",
       "type": "sentence-builder",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "practice",
       "tiles": [
         "A",
-        "kutatók",
-        "szisztematikusan",
-        "elemezték",
+        "kritikai",
+        "olvasás",
+        "életszerűbbé",
+        "teszi",
         "a",
-        "kísérleti",
-        "eredményeket."
+        "szemináriumi",
+        "vitát."
       ],
       "solution": [
         "A",
-        "kutatók",
-        "szisztematikusan",
-        "elemezték",
+        "kritikai",
+        "olvasás",
+        "életszerűbbé",
+        "teszi",
         "a",
-        "kísérleti",
-        "eredményeket."
+        "szemináriumi",
+        "vitát."
       ],
-      "english": "Researchers systematically analyzed the experimental results.",
+      "english": "Critical reading makes seminar discussion more lifelike.",
       "teaches": [
-        "c1-academic-autonomy-vocab"
+        "productive-word-formation"
       ]
     },
     {
-      "id": "c1-24-01-dialogue-6",
+      "id": "c1-24-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az új módszertan egyszerűsíti a tananyagfejlesztést és ösztönzi az önálló tanulást.",
+      "options": [
+        "The new policy bans outside textbooks and cuts weekly seminar debates in half.",
+        "The new methodology simplifies curriculum work and fosters independent study.",
+        "The old department ignores student surveys and keeps opaque exam standards."
+      ],
+      "correct": 1,
+      "teaches": [
+        "productive-word-formation"
+      ]
+    },
+    {
+      "id": "c1-24-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Tudományfilozófus",
-          "text": "Mikor jó egy elmélet?"
+          "speaker": "Tünde",
+          "text": "Miért érdemes átdolgozni az elsőéves kurzus feladatait?"
         },
         {
-          "speaker": "Kutatóprofesszor",
-          "text": "Csak akkor, ha módszertanilag kifogástalan, és kísérletileg _____ adatokra épül."
+          "speaker": "András",
+          "text": "Így sokkal _____ lesz a gyakorlat, és élénkebb a szemináriumi vita."
         }
       ],
       "options": [
-        "igazolt",
-        "igazolandó",
-        "igazolva"
+        "érthetetlenebb",
+        "gyakorlatszerűbb",
+        "szabályszerűtlen"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "past-participle-adjective"
+        "productive-word-formation"
       ]
     },
     {
-      "id": "c1-24-01-production-7",
+      "id": "c1-24-01-production-8",
       "type": "structured-writing",
-      "category": "vocabulary",
+      "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence that judges a study with an adverb (módszertanilag, szisztematikusan or empirikusan).",
-          "answer": "A kutatócsoport módszertanilag kifogástalanul végezte el a kísérleteket."
+          "prompt": "Write one sentence about curriculum development using a *-sít* verb ('korszerűsít' or 'egyszerűsít') and 'módszertan'.",
+          "answer": "Az új módszertan segítségével a tanárok sikeresen korszerűsítik a tananyagfejlesztést."
         }
       ],
       "teaches": [
-        "c1-academic-autonomy-vocab"
+        "productive-word-formation"
       ]
     },
     {
-      "id": "c1-24-01-check-8",
+      "id": "c1-24-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik szó illik a mondatba? A kutatók az adatokat _____ elemezték.",
+      "question": "Which adjective formed with *-szerű* means 'lifelike, realistic' for seminar exercises?",
       "options": [
-        "szisztematikusan",
-        "szisztematikus",
-        "szisztematikussá"
+        "könyvszerű",
+        "tényszerű",
+        "életszerű"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "an-en-adverb"
+        "productive-word-formation"
       ]
     }
   ]

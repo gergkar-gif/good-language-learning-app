@@ -4,30 +4,33 @@
     {
       "id": "c1-23-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'sugaras-körutas rendszer'?",
+      "question": "Which sentence uses a spatial *-va/-ve* participle and an abstract preverb naturally?",
       "options": [
-        "Sugárutak és körutak hálózata.",
-        "Csak egyenes, párhuzamos utcák.",
-        "Kanyargós hegyi utak hálózata."
+        "Az új híd a folyót áthidalni könnyen összekötötte a két városrészt.",
+        "Az új híd a folyót áthidalt könnyen összekötötte a két városrészt.",
+        "Az új híd a folyót áthidalva könnyen összekötötte a két városrészt."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-urban-preservation-vocab"
-      ]
+        "non-finite-stylistics-c1"
+      ],
+      "distractor_skills": {
+        "1": "past-participle-adjective"
+      }
     },
     {
       "id": "c1-23-01-controlled-2",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A kis utcák a főútra _____ nyílnak.",
-      "hint": "perpendicular, adverb",
-      "answer": "merőlegesen",
-      "english": "The small streets open onto the main road at right angles.",
+      "sentence": "Az új kerékpárút-hálózat biztonságosabban _____ a külső negyedeket a központtal.",
+      "hint": "összeköt, 3sg present",
+      "answer": "összeköti",
+      "english": "The new bike-lane network connects the outer districts more safely with the centre.",
       "teaches": [
-        "an-en-adverb"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -37,20 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "városszövet",
-          "az épületek és utcák szerves történelmi együttese"
+          "városszerkezet",
+          "urban layout"
         ],
         [
-          "látványtengely",
-          "egy monumentális épületre néző tudatosan tervezett utcavonal"
+          "aluljáró",
+          "underpass"
         ],
         [
-          "szintkülönbség",
-          "a terep magassági eltérése (pl. Buda és Pest között)"
+          "közlekedési csomópont",
+          "transport hub"
         ],
         [
-          "térfal",
-          "a teret határoló homlokzatok összessége"
+          "gyalogosforgalom",
+          "pedestrian traffic"
+        ],
+        [
+          "kerékpárút-hálózat",
+          "bike-lane network"
         ]
       ],
       "teaches": [
@@ -62,12 +69,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A sikló a meredek lejtőt _____ viszi fel az utasokat.",
-      "hint": "áthidal, -va/-ve",
-      "answer": "áthidalva",
-      "english": "The funicular carries passengers up, bridging the steep slope.",
+      "sentence": "A városvezetés egyelőre még nem _____ át a legforgalmasabb közlekedési csomópontot.",
+      "hint": "átalakít, 3sg past split verb stem",
+      "answer": "alakította",
+      "english": "City leadership has not yet redesigned the busiest transport hub.",
       "teaches": [
-        "participle-actions"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -77,83 +84,99 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "sugárutak",
+        "felújított",
+        "aluljáró",
+        "nem",
+        "lassítja",
+        "le",
         "a",
-        "belvárosból",
-        "kiindulva",
-        "sugarasan",
-        "ágaznak",
-        "szét."
+        "gyalogosforgalmat."
       ],
       "solution": [
         "A",
-        "sugárutak",
+        "felújított",
+        "aluljáró",
+        "nem",
+        "lassítja",
+        "le",
         "a",
-        "belvárosból",
-        "kiindulva",
-        "sugarasan",
-        "ágaznak",
-        "szét."
+        "gyalogosforgalmat."
       ],
-      "english": "Starting from the city centre, the avenues branch out like rays.",
+      "english": "The renovated underpass does not slow down pedestrian traffic.",
       "teaches": [
-        "participle-actions"
+        "preverb-nuance-c1"
       ]
     },
     {
-      "id": "c1-23-01-dialogue-6",
+      "id": "c1-23-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A város új kerékpárút-hálózata a külső kerületeket átszelve könnyíti meg a napi ingázást.",
+      "options": [
+        "The city's new tram depot blocks the outer suburbs and delays daily traffic.",
+        "The city's new bike-lane network crosses outer districts and eases commuting.",
+        "The city's old underpass closes at night and redirects cycling into side lanes."
+      ],
+      "correct": 1,
+      "teaches": [
+        "preverb-nuance-c1"
+      ]
+    },
+    {
+      "id": "c1-23-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Városépítész",
-          "text": "Hogyan vezeti a tekintetet az Andrássy út?"
+          "speaker": "Nóra",
+          "text": "Tényleg javult a helyzet a tér körül az átépítés óta?"
         },
         {
-          "speaker": "Művészettörténész",
-          "text": "Hossztengelyében _____, a Hősök teréhez vezeti a tekintetet."
+          "speaker": "Dávid",
+          "text": "Igen, az új lámparendszer végre _____ a reggeli gyalogosforgalom torlódását."
         }
       ],
       "options": [
-        "elnyúlva",
-        "elnyúlik",
-        "elnyúlna"
+        "feloldotta",
+        "túlhaladta",
+        "elodázta"
       ],
       "correct": 0,
       "teaches": [
-        "participle-actions"
+        "preverb-nuance-c1"
       ]
     },
     {
-      "id": "c1-23-01-production-7",
+      "id": "c1-23-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a street or a bridge with a -va/-ve participle (elnyúlva, szétágazva or áthidalva).",
-          "answer": "Az Andrássy út hossztengelyében elnyúlva köti össze a belvárost a Városligettel."
+          "prompt": "Write one sentence describing how an underpass or bike-lane network improves the urban layout ('városszerkezet').",
+          "answer": "Az új kerékpárút-hálózat átalakítja a városszerkezetet, biztonságosabbá téve a közlekedést a csomópontok körül."
         }
       ],
       "teaches": [
-        "participle-actions"
+        "preverb-nuance-c1"
       ]
     },
     {
-      "id": "c1-23-01-check-8",
+      "id": "c1-23-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence keeps the preverb split accurately after focus or negation?",
       "options": [
-        "Az utcák a belvárosból kiindulva sugarasan ágaznak szét.",
-        "Az utcák a belvárosból kiindulni sugarasan ágaznak szét.",
-        "Az utcák a belvárosból kiinduló sugarasan ágaznak szét."
+        "A tervekben még nem kijelölték meg a városszerkezet új sétálóutcáit.",
+        "A tervekben még meg nem jelölték ki a városszerkezet új sétálóutcáit.",
+        "A tervekben még nem jelölték ki a városszerkezet új sétálóutcáit."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "participle-actions"
+        "preverb-nuance-c1"
       ]
     }
   ]

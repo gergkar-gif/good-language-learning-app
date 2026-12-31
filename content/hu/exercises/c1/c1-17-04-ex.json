@@ -4,17 +4,17 @@
     {
       "id": "c1-17-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az *eszkalációs spirál*?",
+      "question": "Which opening clause uses a formal *-ván/-vén* participle correctly?",
       "options": [
-        "Mindkét fél egyre keményebben válaszol a másik lépésére.",
-        "Mindkét fél lépésről lépésre enged a másiknak.",
-        "A felek közös közleményt adnak ki a tárgyalások végén."
+        "Az elvándorlási hullám okait látván több város új programot indított.",
+        "Az elvándorlási hullám okait látnunk több város új programot indított.",
+        "Az elvándorlási hullám okait látott több város új programot indított."
       ],
       "correct": 0,
       "teaches": [
-        "c1-regional-geopolitics-vocab"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -22,12 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "_____ még a felek leülhettek volna tárgyalni, elkezdődött a harc.",
-      "hint": "before",
-      "answer": "Mielőtt",
-      "english": "Before the parties could even sit down to talk, the fighting began.",
+      "sentence": "A visszavándorlás akadályait _____ a tanács egyszerűbb ügyintézést javasolt.",
+      "hint": "felismer, elevated -ván/-vén participle",
+      "answer": "felismervén",
+      "english": "Having recognised the obstacles to return migration, the council proposed simpler administration.",
       "teaches": [
-        "b2-temporal-framing"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -37,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "tűzszüneti megállapodás",
-          "a felek megegyeznek, hogy nem lőnek egymásra"
+          "elvándorlási hullám",
+          "wave of emigration"
         ],
         [
-          "patthelyzet",
-          "a tárgyalás nem tud továbbmenni"
+          "visszavándorlás",
+          "return migration"
         ],
         [
-          "demilitarizált övezet",
-          "terület, ahol nem lehet katonai erő"
+          "hazaköltözés",
+          "moving back home"
         ],
         [
-          "ultimátum",
-          "utolsó figyelmeztetés határidővel"
+          "bevándorló közösség",
+          "immigrant community"
+        ],
+        [
+          "határátkelés",
+          "border crossing"
         ]
       ],
       "teaches": [
@@ -62,16 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Alighogy aláírták a megállapodást, _____ vitatkozni kezdtek a felek.",
-      "hint": "already",
-      "english": "No sooner had they signed the agreement than the parties began to argue.",
+      "sentence": "A határátkelés nehézségeit ismerve nem érdemes _____ a nyári indulást.",
+      "hint": "halogat, 1pl inflected infinitive",
+      "answer": "halogatnunk",
+      "english": "Knowing the difficulties of border crossing, it is not worth our postponing the summer departure.",
       "teaches": [
-        "b2-temporal-framing"
-      ],
-      "answers": [
-        "máris",
-        "már",
-        "azonnal"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -80,88 +80,100 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Mihelyt",
-        "a",
-        "tűzszünet",
-        "életbe",
-        "lépett,",
-        "a",
-        "megfigyelők",
-        "megkezdték",
-        "a",
-        "munkát."
+        "A",
+        "hazaköltözés",
+        "nem",
+        "pusztán",
+        "pénzügyi,",
+        "hanem",
+        "családi",
+        "kérdés",
+        "is."
       ],
       "solution": [
-        "Mihelyt",
-        "a",
-        "tűzszünet",
-        "életbe",
-        "lépett,",
-        "a",
-        "megfigyelők",
-        "megkezdték",
-        "a",
-        "munkát."
+        "A",
+        "hazaköltözés",
+        "nem",
+        "pusztán",
+        "pénzügyi,",
+        "hanem",
+        "családi",
+        "kérdés",
+        "is."
       ],
-      "english": "As soon as the ceasefire took effect, the observers began their work.",
+      "english": "Moving back home is not merely a financial question, but also a family one.",
       "teaches": [
-        "b2-temporal-framing"
+        "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-17-04-dialogue-6",
+      "id": "c1-17-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A bevándorló közösség helyzete kétségkívül összetett, ám hosszú távon kezelhető.",
+      "english": "The situation of the immigrant community is undoubtedly complex, yet manageable in the long run.",
+      "teaches": [
+        "rhetorical-argument"
+      ]
+    },
+    {
+      "id": "c1-17-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Mediátor",
-          "text": "Mikor kezdődött a harc?"
+          "speaker": "Riportkészítő",
+          "text": "Miért térnek vissza sokan évek után a szülővárosukba?"
         },
         {
-          "speaker": "Külügyminiszter",
-          "text": "_____ még aláírták volna a megállapodást, a harc elkezdődött."
+          "speaker": "Szociológus",
+          "text": "A helyi adatokat _____ ez nem annyira egyetlen ok, mint inkább több tényező eredménye."
         }
       ],
       "options": [
-        "Mielőtt",
-        "Miután",
-        "Mihelyt"
+        "látott",
+        "látnánk",
+        "látva"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-temporal-framing"
-      ]
+        "non-finite-stylistics-c1"
+      ],
+      "distractor_skills": {
+        "0": "past-participle-adjective"
+      }
     },
     {
-      "id": "c1-17-04-production-7",
+      "id": "c1-17-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence with *Mielőtt még … volna* about talks that never started.",
-          "answer": "Mielőtt még a tárgyalások elkezdődtek volna, az egyik fél ultimátumot küldött."
+          "prompt": "Write one balanced sentence about return migration using 'nem pusztán …, hanem …'.",
+          "answer": "A visszavándorlás nem pusztán munkaerőpiaci kérdés, hanem a családi kötelékek erejéről is tanúskodik."
         }
       ],
       "teaches": [
-        "b2-temporal-framing"
+        "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-17-04-check-8",
+      "id": "c1-17-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja azt, hogy a tárgyalás még meg sem kezdődött, amikor a harc elkezdődött?",
+      "question": "Which sentence pairs a formal concession with a reasoned counter-point?",
       "options": [
-        "Mielőtt még a tárgyalás megkezdődött volna, elkezdődött a harc.",
-        "Miután a tárgyalás megkezdődött, elkezdődött a harc.",
-        "Amíg a tárgyalás tartott, elkezdődött a harc."
+        "A hazaköltözés kétségkívül nehéz, ám megbízható tervezéssel megvalósítható.",
+        "A hazaköltözés sokszor bonyolult, ezért érdemes elhalasztani a döntést.",
+        "A hazaköltözés összetett feladat, így többnyire csak átmenetileg működik."
       ],
       "correct": 0,
       "teaches": [
-        "b2-temporal-framing"
+        "rhetorical-argument"
       ]
     }
   ]

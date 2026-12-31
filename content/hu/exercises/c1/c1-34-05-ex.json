@@ -6,11 +6,11 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Mit jelent a *spontán rend*?",
+      "question": "Which phrase best describes research freedom free from bureaucratic control?",
       "options": [
-        "Rend, amely parancsok nélkül, az emberek egymáshoz igazodásából alakul ki.",
-        "Rend, amelyet a hatóság előre megtervez, és mindenkinek előír.",
-        "Rend, amely csak papíron létezik, a valóságban nem működik."
+        "beavatkozás nélküli szabad kutatás",
+        "felülről irányított kutatási terv",
+        "ellenőrizhetetlen belső elszigetelés"
       ],
       "correct": 0,
       "teaches": [
@@ -19,40 +19,33 @@
     },
     {
       "id": "c1-34-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "_____, hogy a kutatók szabadon választhatnak témát, a kutatás fejlődik.",
-      "hint": "conditional conjunction",
-      "english": "Provided that researchers can choose their topics freely, research advances.",
-      "teaches": [
-        "felteve-hogy-kiveve-ha"
-      ],
-      "answers": [
-        "Feltéve"
-      ]
-    },
-    {
-      "id": "c1-34-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "tudományos önigazgatás",
-          "academic self-governance"
+          "felülről irányított",
+          "top-down, directed from above"
         ],
         [
-          "spontán rend",
-          "spontaneous order"
+          "ellenőrizhető",
+          "verifiable, checkable"
         ],
         [
-          "alapkutatás",
-          "basic research"
+          "összeegyeztethetetlen",
+          "incompatible, irreconcilable"
         ],
         [
-          "kölcsönös alkalmazkodás",
-          "mutual adjustment"
+          "kölcsönös ellenőrzés",
+          "mutual scrutiny, peer check"
+        ],
+        [
+          "szellemi szabadság",
+          "intellectual freedom"
+        ],
+        [
+          "külső beavatkozás",
+          "external interference"
         ]
       ],
       "teaches": [
@@ -60,18 +53,29 @@
       ]
     },
     {
+      "id": "c1-34-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "_____ kutassanak szabadon a műhelyek, de az eredmény maradjon ellenőrizhető.",
+      "hint": "let them, hortatory particle before subjunctive",
+      "answer": "Hadd",
+      "english": "Let the workshops investigate freely, yet let the result remain verifiable.",
+      "teaches": [
+        "optative-subjunctive"
+      ]
+    },
+    {
       "id": "c1-34-05-practice-4",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A tudósok szabadon dolgoznak, kivéve, _____ a hatóság megtiltja.",
-      "hint": "conjunction (if)",
-      "english": "The scientists work freely, unless the authority forbids it.",
+      "sentence": "Ebből _____, hogy a kölcsönös ellenőrzés nem korlátozza, hanem védi a kutatást.",
+      "hint": "follows, 3sg present verb",
+      "answer": "következik",
+      "english": "It follows that mutual scrutiny does not restrict, but protects research.",
       "teaches": [
-        "felteve-hogy-kiveve-ha"
-      ],
-      "answers": [
-        "ha"
+        "conclusive-markers"
       ]
     },
     {
@@ -80,88 +84,103 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Feltéve,",
-        "hogy",
+        "Végső",
+        "soron",
         "a",
-        "kutatás",
-        "szabad,",
+        "külső",
+        "beavatkozás",
+        "összeegyeztethetetlen",
         "a",
-        "tudomány",
-        "fejlődik."
+        "szellemi",
+        "szabadsággal."
       ],
       "solution": [
-        "Feltéve,",
-        "hogy",
+        "Végső",
+        "soron",
         "a",
-        "kutatás",
-        "szabad,",
+        "külső",
+        "beavatkozás",
+        "összeegyeztethetetlen",
         "a",
-        "tudomány",
-        "fejlődik."
+        "szellemi",
+        "szabadsággal."
       ],
-      "english": "Provided that research is free, science advances.",
+      "english": "Ultimately, external interference is incompatible with intellectual freedom.",
       "teaches": [
-        "felteve-hogy-kiveve-ha"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-34-05-dialogue-6",
-      "type": "dialogue-complete",
-      "category": "dialogue",
-      "stage": "dialogue",
-      "prompt": [
-        {
-          "speaker": "Kutató",
-          "text": "Szabadon dolgozhatnak a kutatók?"
-        },
-        {
-          "speaker": "Jogász",
-          "text": "Igen, _____, ha a törvény mást mond."
-        },
-        {
-          "speaker": "Kutató",
-          "text": "Értem, akkor a törvényt is meg kell nézni."
-        }
-      ],
+      "id": "c1-34-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Miért nem lehet Polányi szerint előre megtervezni a nagy tudományos felfedezéseket?",
       "options": [
-        "kivéve",
-        "feltéve",
-        "mivel"
+        "Mert a kutatók sosem használnak közös szakmai mércéket munkájukban.",
+        "Mert az igazán új felismerések túlmutatnak a meglévő elméleteken.",
+        "Mert a gyakorlati haszon csak a központi hivatalok utasítására születik."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-34-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Mi tartja fenn a tudományos szabadság mellett a kutatás szigorát?",
+      "options": [
+        "A központi tervhivatal évente kiadott részletes kutatási kvótái.",
+        "A vitás kérdések elzárása a nemzetközi kutatói közösség elől.",
+        "A tudományos közösség belső fegyelme és kölcsönös ellenőrzése."
+      ],
+      "correct": 2
+    },
+    {
+      "id": "c1-34-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Maradjon nyitott és ellenőrizhető a szakmai vita minden külső beavatkozás nélkül.",
+      "options": [
+        "Let the professional debate remain open and verifiable without any external interference.",
+        "Research teams should conceal early failures from external reviewers.",
+        "Strict oversight should replace mutual scrutiny inside university laboratories."
       ],
       "correct": 0,
       "teaches": [
-        "felteve-hogy-kiveve-ha"
+        "optative-subjunctive"
       ]
     },
     {
-      "id": "c1-34-05-production-7",
+      "id": "c1-34-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about the freedom of research, with *feltéve, hogy* or *kivéve, ha*.",
-          "answer": "A kutatás fejlődik, feltéve, hogy a kutatók szabadon dolgozhatnak."
+          "prompt": "Write one concluding sentence summarising Polányi's view using 'összességében' or 'ebből következik, hogy'.",
+          "answer": "Összességében a felülről irányított kutatás összeegyeztethetetlen a szabad kölcsönös ellenőrzéssel."
         }
       ],
       "teaches": [
-        "felteve-hogy-kiveve-ha"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-34-05-check-8",
+      "id": "c1-34-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence uses the deliberative subjunctive naturally to recommend research openness?",
       "options": [
-        "A tudósok szabadon dolgoznak, kivéve, ha a hatóság megtiltja.",
-        "A tudósok szabadon dolgoznak, kivéve, hogy a hatóság megtiltja.",
-        "A tudósok szabadon dolgoznak, feltéve, ha a hatóság megtiltja."
+        "Engedjük, hogy a kutatók szabadon tették próbára a régi feltételezéseket.",
+        "Engedjük, hogy a kutatók szabadon tegyék próbára a régi feltételezéseket.",
+        "Engedjük, hogy a kutatók szabadon fogják próbára tenni a feltételezéseket."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "felteve-hogy-kiveve-ha"
+        "optative-subjunctive"
       ]
     }
   ]

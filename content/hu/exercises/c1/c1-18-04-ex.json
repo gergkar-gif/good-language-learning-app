@@ -4,17 +4,17 @@
     {
       "id": "c1-18-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a *végpontok közötti titkosítás*?",
+      "question": "Which sentence uses the correct postposition with *védekezik* ('defends against')?",
       "options": [
-        "Csak a küldő és a fogadó tudja elolvasni az üzenetet.",
-        "Az üzenetet a szolgáltató is el tudja olvasni.",
-        "Az üzenet a végén automatikusan törlődik."
+        "A csapat időben védekezik a kibertámadásról.",
+        "A csapat időben védekezik a kibertámadáshoz.",
+        "A csapat időben védekezik a kibertámadás ellen."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-digital-sovereignty-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -22,15 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A védelem erőssége _____ változik, hogy milyen hosszú a kulcs.",
-      "hint": "depending on",
-      "english": "The strength of the protection varies depending on how long the key is.",
+      "sentence": "A jelszókezelő hatékonyan óvja a fiókokat az _____.",
+      "hint": "adatlopás + -tól/-től",
+      "answer": "adatlopástól",
+      "english": "A password manager effectively guards accounts against data theft.",
       "teaches": [
-        "b2-cataphoric-clauses"
-      ],
-      "answers": [
-        "annak függvényében",
-        "attól függően"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -41,19 +38,23 @@
       "pairs": [
         [
           "végpontok közötti titkosítás",
-          "csak a küldő és a fogadó látja az üzenetet"
+          "end-to-end encryption"
         ],
         [
-          "entrópia",
-          "a véletlenszerűség mértéke egy kulcsban"
+          "jelszókezelő",
+          "password manager"
         ],
         [
-          "zéró tudású bizonyítás",
-          "igazolás, amely nem fedi fel a titkot"
+          "adatlopás",
+          "data theft"
         ],
         [
-          "brute force támadás",
-          "az összes lehetséges kulcs kipróbálása"
+          "kibertámadás",
+          "cyberattack"
+        ],
+        [
+          "biztonsági rés",
+          "security vulnerability"
         ]
       ],
       "teaches": [
@@ -65,15 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "_____, hogy mikor készül el a kvantumszámítógép, kell kicserélni a titkosítást.",
-      "hint": "depending on",
-      "english": "Depending on when the quantum computer is finished, the encryption has to be replaced.",
+      "sentence": "A végpontok közötti titkosítás működik, _____, hogy a két készülék nincs fertőzve.",
+      "hint": "provided that",
+      "answer": "feltéve",
+      "english": "End-to-end encryption works, provided that the two devices are not infected.",
       "teaches": [
-        "b2-cataphoric-clauses"
-      ],
-      "answers": [
-        "Attól függően",
-        "Annak függvényében"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -82,88 +80,93 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "biztonság",
-        "annak",
-        "függvényében",
-        "változik,",
-        "hogy",
-        "milyen",
-        "erős",
-        "a",
-        "titkosítás."
+        "Egy",
+        "biztonsági",
+        "rés",
+        "gyors",
+        "kibertámadáshoz",
+        "is",
+        "vezethet."
       ],
       "solution": [
-        "A",
-        "biztonság",
-        "annak",
-        "függvényében",
-        "változik,",
-        "hogy",
-        "milyen",
-        "erős",
-        "a",
-        "titkosítás."
+        "Egy",
+        "biztonsági",
+        "rés",
+        "gyors",
+        "kibertámadáshoz",
+        "is",
+        "vezethet."
       ],
-      "english": "Security varies depending on how strong the encryption is.",
+      "english": "A security vulnerability can also lead to a swift cyberattack.",
       "teaches": [
-        "b2-cataphoric-clauses"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-18-04-dialogue-6",
+      "id": "c1-18-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A frissítés lezárja a biztonsági rést, kivéve, ha a gép hónapokig kikapcsolva marad.",
+      "english": "The update closes the security vulnerability, unless the machine stays turned off for months.",
+      "teaches": [
+        "felteve-hogy-kiveve-ha"
+      ]
+    },
+    {
+      "id": "c1-18-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Kriptográfus",
-          "text": "Mikor cseréljük le a jelenlegi titkosítást?"
+          "speaker": "Ügyfél",
+          "text": "Biztonságban vannak az üzeneteim ezzel a titkosítással?"
         },
         {
-          "speaker": "Biztonsági igazgató",
-          "text": "Annak függvényében, hogy mikorra készül el az első működő _____ ."
+          "speaker": "Szakember",
+          "text": "Igen, _____, hogy erős jelszót és jelszókezelőt is használsz."
         }
       ],
       "options": [
-        "kvantumszámítógép",
-        "szuperszámítógép",
-        "adatközpont"
+        "feltéve",
+        "kivéve",
+        "helyette"
       ],
       "correct": 0,
       "teaches": [
-        "c1-digital-sovereignty-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-18-04-production-7",
+      "id": "c1-18-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence with *annak függvényében, hogy* about the security of a key.",
-          "answer": "A kulcs biztonsága annak függvényében változik, hogy milyen hosszú."
+          "prompt": "Write one sentence linking 'biztonsági rés' and 'kibertámadás' using 'kivéve, ha'.",
+          "answer": "A biztonsági rés komoly kibertámadáshoz vezethet, kivéve, ha időben telepítjük a frissítést."
         }
       ],
       "teaches": [
-        "b2-cataphoric-clauses"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-18-04-check-8",
+      "id": "c1-18-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja, hogy a biztonság a kulcs hosszától függ?",
+      "question": "Which sentence matches the case ending required by *hozzájárul* ('contributes to')?",
       "options": [
-        "A biztonság annak függvényében változik, hogy milyen hosszú a kulcs.",
-        "A biztonság annak ellenére változik, hogy milyen hosszú a kulcs.",
-        "A biztonság anélkül változik, hogy milyen hosszú a kulcs."
+        "A jelszókezelő hozzájárul az adatlopás megelőzését.",
+        "A jelszókezelő hozzájárul az adatlopás megelőzéséhez.",
+        "A jelszókezelő hozzájárul az adatlopás megelőzésével."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "b2-cataphoric-clauses"
+        "verb-case-governance-c1"
       ]
     }
   ]

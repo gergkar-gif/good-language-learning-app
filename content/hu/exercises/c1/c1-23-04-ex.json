@@ -4,17 +4,17 @@
     {
       "id": "c1-23-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit vizsgál az 'építészeti szemiotika'?",
+      "question": "Which sentence states a firm evaluative judgement about neighbourhood noise formally?",
       "options": [
-        "Mit mutatnak az épületek formái.",
-        "Mekkora terhet bír el a fal.",
-        "Mennyi energiát fogyaszt a ház."
+        "Talán kissé hangosabb a környék esténként az autóktól.",
+        "Joggal kifogásolható a tartós zajszennyezés a lakóutcákban.",
+        "Elvileg nem túl szerencsés a nagyobb forgalom a közelben."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-urban-preservation-vocab"
+        "evaluative-stance"
       ]
     },
     {
@@ -22,15 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Joggal _____ a műemlékek engedély nélküli lebontása.",
-      "hint": "objectionable",
-      "english": "The unauthorized demolition of historic inner-city monuments is rightfully objectionable.",
+      "sentence": "Vitán _____ áll, hogy a nagyobb zöldterület javítja a városrész életminőségét.",
+      "hint": "beyond, above",
+      "answer": "felül",
+      "english": "It is beyond debate that larger green space improves the district's quality of life.",
       "teaches": [
         "evaluative-stance"
-      ],
-      "answers": [
-        "kifogásolható",
-        "vitatható"
       ]
     },
     {
@@ -40,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "építészeti szemiotika",
-          "az épített formák jelentéshordozó jelrendszere"
+          "zajszennyezés",
+          "noise pollution"
         ],
         [
-          "szimbolikus térfoglalás",
-          "a hatalom reprezentációja monumentális épületekkel"
+          "zöldterület",
+          "green space"
         ],
         [
-          "vizuális szennyezés",
-          "óriásplakátok és reklámok okozta városképi zavar"
+          "parkosítás",
+          "landscaping"
         ],
         [
-          "városképi tájseb",
-          "a történelmi utcaképbe nem illő romos vagy agresszív beépítés"
+          "szomszédsági kapcsolat",
+          "neighbourly relationship"
+        ],
+        [
+          "közösségi kert",
+          "community garden"
         ]
       ],
       "teaches": [
@@ -65,14 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Vitán _____ áll, hogy a Hősök tere a főváros ismert tere.",
-      "hint": "beyond",
-      "english": "It is beyond dispute that Heroes' Square is a well-known square of the capital.",
+      "sentence": "Az új közösségi kert minden _____ erősíti a helyi szomszédsági kapcsolatokat.",
+      "hint": "certainly, in all likelihood",
+      "answer": "bizonnyal",
+      "english": "The new community garden will in all likelihood strengthen local neighbourly relationships.",
       "teaches": [
-        "evaluative-stance"
-      ],
-      "answers": [
-        "felül"
+        "epistemic-modality"
       ]
     },
     {
@@ -81,62 +80,75 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Méltán",
-        "tartható",
-        "számon",
+        "A",
+        "tervezett",
+        "parkosítás",
+        "kétségkívül",
+        "csökkenti",
         "a",
-        "Lánchíd",
-        "nemzeti",
-        "jelképként."
+        "főúti",
+        "zajszennyezést."
       ],
       "solution": [
-        "Méltán",
-        "tartható",
-        "számon",
+        "A",
+        "tervezett",
+        "parkosítás",
+        "kétségkívül",
+        "csökkenti",
         "a",
-        "Lánchíd",
-        "nemzeti",
-        "jelképként."
+        "főúti",
+        "zajszennyezést."
       ],
-      "english": "Chain Bridge is deservedly regarded as a national symbol.",
+      "english": "The planned landscaping will undoubtedly reduce noise pollution from the main road.",
       "teaches": [
-        "evaluative-stance"
+        "epistemic-modality"
       ]
     },
     {
-      "id": "c1-23-04-dialogue-6",
+      "id": "c1-23-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A parkosítás minden bizonnyal javítja a levegőt és erősíti a szomszédsági kapcsolatokat.",
+      "english": "Landscaping will certainly improve the air and strengthen neighbourly relationships.",
+      "teaches": [
+        "epistemic-modality"
+      ]
+    },
+    {
+      "id": "c1-23-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Városvédő",
-          "text": "Szabad-e a régi házakon engedély nélkül változtatni?"
+          "speaker": "Gergő",
+          "text": "Megéri létrehozni egy közösségi kertet a ház mögötti üres telken?"
         },
         {
-          "speaker": "Fővárosi szakértő",
-          "text": "Joggal kifogásolható az engedély nélküli változtatás, amely súlyos _____ okoz."
+          "speaker": "Réka",
+          "text": "_____ hasznos lenne, mert bővíti a zöldterületet és összehozza a lakókat."
         }
       ],
       "options": [
-        "kárt",
-        "kár",
-        "kárba"
+        "Alighanem",
+        "Kétségkívül",
+        "Átmenetileg"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "evaluative-stance"
+        "epistemic-modality"
       ]
     },
     {
-      "id": "c1-23-04-production-7",
+      "id": "c1-23-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence with 'Vitán felül áll, hogy …' about a well-known building or bridge.",
-          "answer": "Vitán felül áll, hogy a Lánchíd a főváros ismert jelképe."
+          "prompt": "Write one formal evaluation about noise pollution and green spaces using 'vitán felül áll, hogy' or 'joggal kifogásolható'.",
+          "answer": "Vitán felül áll, hogy a nagyobb zöldterület mérsékli a zajszennyezést és élhetőbbé teszi a negyedet."
         }
       ],
       "teaches": [
@@ -144,19 +156,19 @@
       ]
     },
     {
-      "id": "c1-23-04-check-8",
+      "id": "c1-23-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat állítja a leghatározottabban, hogy a híd régi?",
+      "question": "Which sentence calibrates a forecast appropriately without sounding absolute?",
       "options": [
-        "Vitán felül áll, hogy a Lánchíd régi híd.",
-        "Lehet, hogy a Lánchíd régi híd.",
-        "Úgy tűnik, hogy a Lánchíd régi híd."
+        "Az új parkosítás valószínűleg több családot vonz majd a déli környékre.",
+        "Az új parkosítás bizonytalan okból kevesebb családot vonz majd a környékre.",
+        "Az új parkosítás vitán felül valószínűleg már megépült múlt nyár előtt."
       ],
       "correct": 0,
       "teaches": [
-        "evaluative-stance"
+        "epistemic-modality"
       ]
     }
   ]

@@ -4,17 +4,17 @@
     {
       "id": "c1-33-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a *polifónia* egy műben?",
+      "question": "Which sentence uses a natural spoken discourse particle for a relaxed book-club chat?",
       "options": [
-        "Több önálló hang vagy nézőpont szól egyszerre a műben.",
-        "Egyetlen hang mondja végig a művet, változatlan hangnemben.",
-        "A mű minden sora ugyanazzal a szóval kezdődik el."
+        "Az elbeszélés szerkezete laza, mindazonáltal ezen tulajdonság okán élő.",
+        "Az elbeszélés eléggé laza szerkezetű, de végül is pont ettől válik élővé.",
+        "Az elbeszélés vonatkozásában a szerkezeti lazaság pozitív hozadékkal bír."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-literary-modernism-vocab"
+        "spoken-discourse-particles"
       ]
     },
     {
@@ -22,14 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A költő a motívumokat egymásra _____ verset írt.",
-      "hint": "rétegez, present participle",
-      "english": "The poet wrote a poem that layers the motifs on top of one another.",
+      "sentence": "A hirtelen hangnemváltás _____ pontosan arra szolgál, hogy kizökkentsen a megszokásból.",
+      "hint": "actually, really; spoken particle",
+      "answer": "tulajdonképpen",
+      "english": "The sudden shift in tone actually serves precisely to jolt you out of habit.",
       "teaches": [
-        "participial-clauses"
-      ],
-      "answers": [
-        "rétegező"
+        "spoken-discourse-particles"
       ]
     },
     {
@@ -39,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "polifónia",
-          "polyphony"
+          "többszólamúság",
+          "polyphony, multiple voices"
         ],
         [
-          "ambivalencia",
-          "ambivalence"
+          "hangnemváltás",
+          "shift in tone"
         ],
         [
-          "szemantikai feszültség",
-          "semantic tension"
+          "feszült ritmusú",
+          "fast-paced, tautly paced"
         ],
         [
-          "motívumháló",
-          "network of motifs"
+          "laza szerkezetű",
+          "loosely structured"
+        ],
+        [
+          "képzettársítás",
+          "association of ideas"
         ]
       ],
       "teaches": [
@@ -64,14 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Az egymásnak ellentmondó jelentéseket _____ vers ambivalens.",
-      "hint": "hordoz, present participle",
-      "english": "A poem that carries meanings contradicting one another is ambivalent.",
+      "sentence": "Ez a feszült ritmusú jelenet _____ váratlan képzettársításokra épül.",
+      "hint": "as you know, of course; spoken particle",
+      "answer": "ugyebár",
+      "english": "This tautly paced scene is, of course, built on unexpected associations of ideas.",
       "teaches": [
-        "present-participle"
-      ],
-      "answers": [
-        "hordozó"
+        "spoken-discourse-particles"
       ]
     },
     {
@@ -80,99 +80,100 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "feszültséget",
-        "fenntartó",
-        "kép",
-        "kettős",
-        "jelentést",
-        "ad",
+        "Végül",
+        "is",
         "a",
-        "versnek."
+        "többszólamúság",
+        "teszi",
+        "igazán",
+        "izgalmassá",
+        "ezt",
+        "a",
+        "regényt."
       ],
       "solution": [
-        "A",
-        "feszültséget",
-        "fenntartó",
-        "kép",
-        "kettős",
-        "jelentést",
-        "ad",
+        "Végül",
+        "is",
         "a",
-        "versnek."
+        "többszólamúság",
+        "teszi",
+        "igazán",
+        "izgalmassá",
+        "ezt",
+        "a",
+        "regényt."
       ],
-      "english": "The image that keeps up the tension gives the poem a double meaning.",
+      "english": "After all, polyphony is what makes this novel genuinely exciting.",
       "teaches": [
-        "participial-clauses"
+        "spoken-discourse-particles"
       ]
     },
     {
-      "id": "c1-33-02-dialogue-6",
+      "id": "c1-33-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A könyv eléggé laza szerkezetű, de végül is egész jól tartja a feszültséget.",
+      "english": "The book is fairly loosely structured, yet in the end it holds the tension pretty well.",
+      "teaches": [
+        "register-shifting-c1"
+      ]
+    },
+    {
+      "id": "c1-33-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Diák",
-          "text": "Milyen a vers hangja?"
+          "speaker": "Klubtag",
+          "text": "Nem volt túl szaggatott az a sok hangnemváltás a harmadik fejezetben?"
         },
         {
-          "speaker": "Tanár",
-          "text": "Nem egy hang van benne, hanem több: az egymással _____ hangok kettős jelentést adnak a versnek."
-        },
-        {
-          "speaker": "Diák",
-          "text": "Értem, ezért nehéz egyszerűen összefoglalni."
+          "speaker": "Olvasó",
+          "text": "Hát, _____ nekem épp ettől tűnt sokkal személyesebbnek a szöveg."
         }
       ],
       "options": [
-        "feleselő",
-        "felesel",
-        "feleselni"
+        "következésképpen",
+        "mindazonáltal",
+        "tulajdonképpen"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "present-participle"
-      ],
-      "distractor_skills": {
-        "1": "present-tense-routine-language",
-        "2": "building-the-infinitive-the-suffix-ni"
-      }
+        "spoken-discourse-particles"
+      ]
     },
     {
-      "id": "c1-33-02-production-7",
+      "id": "c1-33-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a poem, with a participle before the noun.",
-          "answer": "A hangokat egymásba fonó vers több jelentést hordoz."
+          "prompt": "Rewrite 'A szöveg többszólamúsága kétségkívül növeli a mű esztétikai hatását' as a natural book-club remark.",
+          "answer": "Végül is épp az a jó benne, hogy több hang szólal meg egymás mellett."
         }
       ],
       "teaches": [
-        "participial-clauses"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-33-02-check-8",
+      "id": "c1-33-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which version fits a formal literary review rather than casual conversation?",
       "options": [
-        "A feszültséget fenntartó kép kettős jelentést ad.",
-        "A feszültséget fenntartani kép kettős jelentést ad.",
-        "A feszültséget fenntartás kép kettős jelentést ad."
+        "A regény időkezelése szándékosan laza, mégis következetes ritmust tart.",
+        "A regény ugyebár eléggé össze-vissza ugrik az időben, mondjuk mégis jó.",
+        "Hát a regény időkezelése valahogy furán laza, de végül is elmegy."
       ],
       "correct": 0,
       "teaches": [
-        "participial-clauses"
-      ],
-      "distractor_skills": {
-        "1": "building-the-infinitive-the-suffix-ni",
-        "2": "nominalization"
-      }
+        "register-shifting-c1"
+      ]
     }
   ]
 }

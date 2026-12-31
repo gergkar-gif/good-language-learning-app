@@ -4,17 +4,17 @@
     {
       "id": "c1-34-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a *hallgatólagos tudás*?",
+      "question": "Which sentence expresses cautious scientific uncertainty without sounding vague?",
       "options": [
-        "Olyan tudás, amelyet használunk, de nem tudunk teljesen szavakba önteni.",
-        "Olyan tudás, amelyet a tudósok titokban tartanak egymás előtt.",
-        "Olyan tudás, amelyet a tanár az órán hangosan elmond a diákoknak."
+        "Egyértelmű és megkérdőjelezhetetlen, hogy minden mérés örökké pontos marad.",
+        "Nem zárható ki, hogy a gyakorlati tapasztalat javítja a mérés pontosságát.",
+        "Talán feltehetően esetleg előfordulhat, hogy a mérés valahogy jó lesz."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-philosophy-of-science-vocab"
+        "epistemic-hedging"
       ]
     },
     {
@@ -22,15 +22,15 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A kutató _____ hallgatólagos tudásra támaszkodott, amikor észrevette az eltérést.",
-      "hint": "presumably",
-      "english": "The researcher presumably relied on tacit knowledge when he noticed the deviation.",
+      "sentence": "Ezek az adatok _____ még nem adnak kézzelfogható bizonyítékot az összefüggésre.",
+      "hint": "presumably, moderate hedge",
+      "answers": [
+        "feltehetően",
+        "vélhetően"
+      ],
+      "english": "These data presumably do not yet provide tangible evidence for the link.",
       "teaches": [
         "epistemic-hedging"
-      ],
-      "answers": [
-        "feltehetőleg",
-        "valószínűleg"
       ]
     },
     {
@@ -40,20 +40,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "hallgatólagos tudás",
-          "tacit knowledge"
+          "rutintudás",
+          "tacit know-how, practical skill"
         ],
         [
-          "személyes tudás",
-          "personal knowledge"
+          "gyakorlati tapasztalat",
+          "practical experience"
         ],
         [
-          "episztemológia",
-          "epistemology"
+          "feltételez",
+          "to assume, suppose"
         ],
         [
-          "tudományos felfedezés",
-          "scientific discovery"
+          "kézzelfogható bizonyíték",
+          "tangible evidence"
+        ],
+        [
+          "előrejelezhető",
+          "predictable"
         ]
       ],
       "teaches": [
@@ -65,14 +69,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A felfedezés _____ bizonnyal hosszú gyakorlat eredménye.",
-      "hint": "in all probability",
-      "english": "The discovery is in all probability the result of long practice.",
+      "sentence": "Nem lehet _____, hogy az eredmény ilyen pontosan előrejelezhető minden próbán.",
+      "hint": "coincidence, noun in modal phrase",
+      "answer": "véletlen",
+      "english": "It cannot be a coincidence that the result is so accurately predictable on every trial.",
       "teaches": [
-        "epistemic-hedging"
-      ],
-      "answers": [
-        "minden"
+        "epistemic-modality"
       ]
     },
     {
@@ -81,69 +83,82 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Nem",
-        "zárható",
-        "ki,",
+        "Könnyen",
+        "előfordulhat,",
         "hogy",
         "a",
-        "kutató",
-        "hallgatólagos",
-        "tudásra",
-        "támaszkodott."
+        "rutintudás",
+        "gyorsítja",
+        "a",
+        "kísérlet",
+        "előkészítését."
       ],
       "solution": [
-        "Nem",
-        "zárható",
-        "ki,",
+        "Könnyen",
+        "előfordulhat,",
         "hogy",
         "a",
-        "kutató",
-        "hallgatólagos",
-        "tudásra",
-        "támaszkodott."
+        "rutintudás",
+        "gyorsítja",
+        "a",
+        "kísérlet",
+        "előkészítését."
       ],
-      "english": "It cannot be ruled out that the researcher relied on tacit knowledge.",
+      "english": "It could easily happen that tacit know-how speeds up preparing the experiment.",
+      "teaches": [
+        "epistemic-modality"
+      ]
+    },
+    {
+      "id": "c1-34-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Nem tűnik alaptalannak, hogy a kutatók először több gyakorlati tapasztalatot gyűjtenek.",
+      "options": [
+        "It seems reckless that the researchers skipped all practical experience first.",
+        "It seems unfounded that the team needs any additional background trials.",
+        "It does not seem groundless that the researchers gather more practical experience first."
+      ],
+      "correct": 2,
       "teaches": [
         "epistemic-hedging"
       ]
     },
     {
-      "id": "c1-34-01-dialogue-6",
+      "id": "c1-34-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Fizikus",
-          "text": "Biztos, hogy a felfedezés intuícióból született?"
+          "speaker": "Újságíró",
+          "text": "Biztosra vehető, hogy a modell mindig ugyanazt a választ adja?"
         },
         {
-          "speaker": "Filozófus",
-          "text": "Nem biztos, de _____ így történt."
-        },
-        {
-          "speaker": "Fizikus",
-          "text": "Akkor érdemes megnézni a jegyzeteit."
+          "speaker": "Kutató",
+          "text": "Még korai biztosra venni; _____, hogy külső tényezők módosítják."
         }
       ],
       "options": [
-        "feltehetőleg",
-        "kétségtelenül"
+        "elképzelhető",
+        "kétségtelen",
+        "szabálytalan"
       ],
       "correct": 0,
       "teaches": [
-        "epistemic-hedging"
+        "epistemic-modality"
       ]
     },
     {
-      "id": "c1-34-01-production-7",
+      "id": "c1-34-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a discovery, with *nem zárható ki, hogy*.",
-          "answer": "Nem zárható ki, hogy a tudós hallgatólagos tudásra támaszkodott."
+          "prompt": "Write one cautious research statement using 'nem zárható ki, hogy' and 'feltételez'.",
+          "answer": "Nem zárható ki, hogy a csapat tévesen feltételezte a változók teljes függetlenségét."
         }
       ],
       "teaches": [
@@ -151,19 +166,19 @@
       ]
     },
     {
-      "id": "c1-34-01-check-8",
+      "id": "c1-34-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat fejez ki bizonytalanságot?",
+      "question": "Which sentence expresses a strong logical inference ('must be') about consistent results?",
       "options": [
-        "A felfedezés feltehetőleg hallgatólagos tudásból született.",
-        "A felfedezés kétségtelenül hallgatólagos tudásból született.",
-        "A felfedezés bizonyosan hallgatólagos tudásból született."
+        "Valószínűtlen, hogy bármelyik csapat mérési eszköze pontosan működött.",
+        "Nem lehet véletlen, hogy három különböző csapat is ugyanazt mérte.",
+        "Csak találgatjuk, hogy a három mérés között korábban volt-e kapcsolat."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "epistemic-hedging"
+        "epistemic-modality"
       ]
     }
   ]

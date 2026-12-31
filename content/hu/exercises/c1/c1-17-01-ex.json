@@ -4,17 +4,17 @@
     {
       "id": "c1-17-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'reálpolitika' a nemzetközi kapcsolatokban?",
+      "question": "Which sentence states a condition for signing the agreement without sounding blunt?",
       "options": [
-        "Az érdekekre és az erőviszonyokra építő külpolitika.",
-        "Az emberi jogokat minden érdek elé helyező külpolitika.",
-        "A nemzetközi szervezetek döntéseit követő külpolitika."
+        "A megállapodás életbe lép, kivéve, ha mindkét fél aláírja.",
+        "A megállapodás életbe lép, feltéve, hogy mindkét fél aláírja.",
+        "A megállapodás életbe lép, bár mindkét fél aláírja."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-regional-geopolitics-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -22,15 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "_____, hogy a tárgyalás mindkét félnek előnyös volna.",
-      "hint": "one might think",
-      "english": "One might think that the talks would be advantageous to both parties.",
+      "sentence": "A zárónyilatkozat megjelenik ma este, _____, ha egy vitás mondat nyitva marad.",
+      "hint": "unless, except when",
+      "answer": "kivéve",
+      "english": "The closing statement will be released this evening, unless a disputed sentence remains open.",
       "teaches": [
-        "diplomatic-softening"
-      ],
-      "answers": [
-        "Úgy vélhetnénk",
-        "Hajlunk arra a megállapításra"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -40,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "reálpolitika",
-          "az érdekeket követő külpolitika"
+          "kétoldalú kapcsolatok",
+          "bilateral relations"
         ],
         [
           "zárónyilatkozat",
-          "a tárgyalások végén kiadott közös szöveg"
-        ],
-        [
-          "stratégiai hintapolitika",
-          "egyensúlyozás két nagyhatalom között"
+          "closing statement"
         ],
         [
           "államérdek",
-          "az országnak mint egésznek az érdeke"
+          "national interest"
+        ],
+        [
+          "erőviszony",
+          "balance of power"
+        ],
+        [
+          "előnyös",
+          "advantageous"
         ]
       ],
       "teaches": [
@@ -65,14 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Ez a megoldás aligha _____ mindkét fél számára elfogadható.",
-      "english": "This solution would hardly be acceptable to both parties.",
+      "sentence": "A tárgyalás sikeres lehet, _____, hogy a kétoldalú kapcsolatok alapja a bizalom.",
+      "hint": "provided that",
+      "answer": "feltéve",
+      "english": "The negotiation can succeed, provided that trust is the basis of bilateral relations.",
       "teaches": [
-        "diplomatic-softening"
-      ],
-      "answers": [
-        "volna",
-        "lenne"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -81,94 +80,102 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Hajlunk",
-        "arra",
-        "a",
-        "megállapításra,",
+        "Elképzelhető,",
         "hogy",
-        "a",
-        "kétoldalú",
-        "kapcsolatok",
-        "javítása",
-        "mindkét",
-        "félnek",
+        "az",
+        "új",
+        "erőviszony",
+        "mellett",
+        "ez",
         "előnyös",
-        "volna."
+        "lesz."
       ],
       "solution": [
-        "Hajlunk",
-        "arra",
-        "a",
-        "megállapításra,",
+        "Elképzelhető,",
         "hogy",
-        "a",
-        "kétoldalú",
-        "kapcsolatok",
-        "javítása",
-        "mindkét",
-        "félnek",
+        "az",
+        "új",
+        "erőviszony",
+        "mellett",
+        "ez",
         "előnyös",
-        "volna."
+        "lesz."
       ],
-      "english": "We are inclined to conclude that improving bilateral relations would be advantageous to both parties.",
+      "english": "It is conceivable that alongside the new balance of power this will be advantageous.",
       "teaches": [
-        "diplomatic-softening"
+        "epistemic-hedging"
       ]
     },
     {
-      "id": "c1-17-01-dialogue-6",
+      "id": "c1-17-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Úgy tűnik, hogy a közös államérdek mentén született meg a zárónyilatkozat.",
+      "options": [
+        "It is certain that domestic disputes blocked the closing statement.",
+        "It appears that the closing statement emerged along shared national interests.",
+        "It seems likely that both delegations rejected the final closing statement."
+      ],
+      "correct": 1,
+      "teaches": [
+        "epistemic-hedging"
+      ]
+    },
+    {
+      "id": "c1-17-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Diplomata",
-          "text": "Miért nem írunk konkrét határidőt a nyilatkozatba?"
+          "speaker": "Újságíró",
+          "text": "Aláírják a felek a megállapodást a találkozó végén?"
         },
         {
-          "speaker": "Nagykövet",
-          "text": "Mert egy konkrét határidő szűkítené a _____ ."
+          "speaker": "Szóvivő",
+          "text": "Igen, _____, hogy az államérdek szempontjából minden pont tiszta marad."
         }
       ],
       "options": [
-        "mozgásterünket",
-        "államérdekünket",
-        "zárónyilatkozatunkat"
+        "szemben",
+        "kivéve",
+        "feltéve"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-regional-geopolitics-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-17-01-production-7",
+      "id": "c1-17-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one careful sentence about the talks, starting with *Úgy vélhetnénk, hogy …*.",
-          "answer": "Úgy vélhetnénk, hogy a kompromisszumkészség mindkét fél érdeke volna."
+          "prompt": "Write one cautious diplomatic sentence using 'feltéve, hogy' and 'előnyös'.",
+          "answer": "A megállapodás hosszú távon előnyös lehet, feltéve, hogy mindkét fél betartja a vállalásait."
         }
       ],
       "teaches": [
-        "diplomatic-softening"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-17-01-check-8",
+      "id": "c1-17-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja ki a legóvatosabban, hogy a javaslat rossz?",
+      "question": "Which reply hedges a prediction appropriately in a diplomatic briefing?",
       "options": [
-        "Ez a javaslat aligha volna elfogadható.",
-        "Ez a javaslat elfogadhatatlan.",
-        "Ez a javaslat nem fogadható el."
+        "Minden nyitott kérdés maradéktalanul lezárul a mai ülésen.",
+        "Valószínűleg elnapolják a tervezet aláírását jövő tavaszra.",
+        "Feltehetően előnyös kompromisszum születik, ha az erőviszony nem változik."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "diplomatic-softening"
+        "epistemic-hedging"
       ]
     }
   ]

@@ -6,51 +6,46 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Kinek mutatja be Szerb Antal Budapestet?",
+      "question": "What does *szellemi térkép* mean when describing a city guide like Szerb Antal's?",
       "options": [
-        "Egy képzeletbeli marslakónak.",
-        "Egy angol turistának.",
-        "Egy budai polgármesternek."
+        "A technical street plan listing underground water pipes and power lines.",
+        "A cultural and emotional picture of a city's atmosphere and memory.",
+        "A tourist price chart comparing hotel rooms across neighbouring districts."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "c1-urban-preservation-vocab"
       ]
     },
     {
       "id": "c1-23-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A pesti belső kerületek bérházai rendkívül _____ és szorosan épültek egymás mellé.",
-      "hint": "densely",
-      "answer": "sűrűn",
-      "english": "The apartment buildings of Pest's inner districts were built extremely densely and tightly next to each other.",
-      "teaches": [
-        "scalar-adverbs"
-      ]
-    },
-    {
-      "id": "c1-23-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "genius loci",
-          "egy hely, város vagy tér megfoghatatlan szellemisége"
+          "szellemi térkép",
+          "cultural map"
         ],
         [
-          "városi flâneur",
-          "a nagyváros utcáin céltalanul, de figyelmesen sétáló szemlélődő"
+          "kispolgári",
+          "modest middle-class"
         ],
         [
-          "körfolyosós bérház",
-          "belső udvarra néző nyitott folyosókkal épült pesti ház"
+          "utcakép",
+          "streetscape"
         ],
         [
-          "szellemi topográfia",
-          "a terek és az irodalmi emlékek összekapcsolódása"
+          "nagyvárosi nyüzsgés",
+          "big-city bustle"
+        ],
+        [
+          "hegyvidéki",
+          "hilly, upland"
+        ],
+        [
+          "városi séta",
+          "city walk"
         ]
       ],
       "teaches": [
@@ -58,14 +53,27 @@
       ]
     },
     {
+      "id": "c1-23-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "Pest belvárosi utcái _____ beépítettek, mégis minden kapualj külön világot rejt.",
+      "hint": "densely",
+      "answer": "sűrűn",
+      "english": "Pest's inner-city streets are densely built up, yet every doorway hides a separate world.",
+      "teaches": [
+        "scalar-adverbs"
+      ]
+    },
+    {
       "id": "c1-23-05-practice-4",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Nyáron a szűk belvárosi udvarokban _____ meleg van.",
-      "hint": "stiflingly",
-      "answer": "fojtogatóan",
-      "english": "In summer it is stiflingly hot in the narrow inner-city courtyards.",
+      "sentence": "A hegyvidéki Buda utcái Pesttel szemben _____ terülnek el a fák között.",
+      "hint": "airily, spaciously",
+      "answer": "szellősen",
+      "english": "Unlike Pest, the streets of hilly Buda spread out airily among the trees.",
       "teaches": [
         "scalar-adverbs"
       ]
@@ -76,55 +84,101 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "budai",
-        "villanegyedben",
-        "szellősen",
-        "állnak",
-        "a",
-        "házak."
+        "Összességében",
+        "egy",
+        "városi",
+        "séta",
+        "feltárja",
+        "az",
+        "utcakép",
+        "apró",
+        "részleteit."
       ],
       "solution": [
-        "A",
-        "budai",
-        "villanegyedben",
-        "szellősen",
-        "állnak",
-        "a",
-        "házak."
+        "Összességében",
+        "egy",
+        "városi",
+        "séta",
+        "feltárja",
+        "az",
+        "utcakép",
+        "apró",
+        "részleteit."
       ],
-      "english": "In the Buda villa district the houses stand airily.",
+      "english": "Overall, a city walk reveals the small details of the streetscape.",
       "teaches": [
-        "scalar-adverbs"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-23-05-production-6",
+      "id": "c1-23-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Milyen ellentétet mutat fel Szerb Antal kalauza Buda és Pest között?",
+      "options": [
+        "A hegyvidéki, csendesebb múltat idéző Budát és a sűrű, nyüzsgő Pestet.",
+        "Az ipari kikötőket és a vidéki mezőgazdasági piacok hétköznapi rendjét.",
+        "A középkori várromokat és a külvárosi repülőterek modern épületeit."
+      ],
+      "correct": 0
+    },
+    {
+      "id": "c1-23-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Miért választott a szerző képzeletbeli marslakót sétapartnernek a könyvében?",
+      "options": [
+        "Mert csak tudományos-fantasztikus regényekben jelenhetett meg a város.",
+        "Mert a kívülálló tekintete friss fényben mutatja meg a megszokott helyeket.",
+        "Mert a marslakó pontosabban ismerte a középkori budapesti évszámokat."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-23-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A nagyvárosi nyüzsgés közepén is érezhető a kispolgári utcakép bensőséges hangulata.",
+      "options": [
+        "Heavy traffic completely erased the older facades across every side street.",
+        "Amid big-city bustle, the modest streetscape's intimate mood is still felt.",
+        "Suburban shopping parks replaced the historic cafés in the city centre."
+      ],
+      "correct": 1,
+      "teaches": [
+        "essay-oratory-style"
+      ]
+    },
+    {
+      "id": "c1-23-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence that compares Pest and Buda with a density adverb (sűrűn, zsúfoltan or szellősen).",
-          "answer": "A pesti belvárosban sűrűn állnak a házak, a budai villanegyedben szellősen."
+          "prompt": "Write one concluding sentence contrasting dense Pest and airy Buda using 'sűrűn' or 'szellősen' and 'összességében'.",
+          "answer": "Összességében a sűrűn beépített Pest és a szellősen elterülő hegyvidéki Buda egymást kiegészítve alkot egységes várost."
         }
       ],
       "teaches": [
-        "scalar-adverbs"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-23-05-check-7",
+      "id": "c1-23-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik szó fejezi ki, hogy a házak nagyon közel állnak egymáshoz?",
+      "question": "Which density adverb best describes a spacious, tree-lined hillside district?",
       "options": [
-        "sűrűn",
-        "szellősen",
-        "ritkán"
+        "zsúfoltan",
+        "fojtogatóan",
+        "szellősen"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "scalar-adverbs"
       ]

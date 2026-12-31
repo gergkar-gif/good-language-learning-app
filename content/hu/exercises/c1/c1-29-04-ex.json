@@ -4,17 +4,17 @@
     {
       "id": "c1-29-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'kánonképzés'?",
+      "question": "Which sentence matches the register of a lively spoken chat right after leaving the theatre?",
       "options": [
-        "Annak kiválasztása, hogy mely művek legyenek mértékadók.",
-        "A régi művek másolása új tankönyvekbe.",
-        "A könyvtárak nyitvatartási idejének megállapítása."
+        "A látványvilág és a történeti hagyomány egységes kompozíciót alkot.",
+        "Tulajdonképpen eléggé felkavaró volt, de utána sokat gondolkodtam rajta.",
+        "A művész koncepciója erős, kísérletező megközelítést tükröz."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-museums-monuments-vocab"
+        "spoken-discourse-particles"
       ]
     },
     {
@@ -22,13 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Emlékhelyet állítanak abból a célból, _____ ne felejtsük el a múltat.",
-      "english": "A memorial is put up so that we do not forget the past.",
+      "sentence": "_____ elsőre kicsit nehezen követhető volt ez a kísérletező darab, de működött.",
+      "hint": "spoken particle seeking agreement: right? / as you know",
+      "answer": "Ugyebár",
+      "english": "Right, this experimental play was a bit hard to follow at first, but it worked.",
       "teaches": [
-        "formal-purpose"
-      ],
-      "answers": [
-        "hogy"
+        "spoken-discourse-particles"
       ]
     },
     {
@@ -38,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "kánonképzés",
-          "a mértékadó művek kiválasztása"
+          "kísérletező",
+          "experimental"
         ],
         [
-          "szimbolikus tér",
-          "tér, amely egy közösség emlékeit jelképezi"
+          "elgondolkodtató",
+          "thought-provoking"
         ],
         [
-          "emlékezetpolitika",
-          "az állam szerepe abban, mire emlékezzünk"
+          "felkavaró",
+          "disturbing, unsettling"
         ],
         [
-          "nemzeti panteon",
-          "a nemzet nagy alakjainak emlékhelye"
+          "látványvilág",
+          "visual aesthetic"
+        ],
+        [
+          "történeti hagyomány",
+          "historical tradition"
         ]
       ],
       "teaches": [
@@ -63,13 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Zárva tartjuk a termet, _____ a látogatók kárt tegyenek a falban.",
-      "english": "We keep the room closed so that visitors do not damage the wall.",
+      "sentence": "Végül _____ érdemes volt megnézni, mert kifejezetten elgondolkodtató volt a befejezés.",
+      "hint": "second word of 'after all'",
+      "answer": "is",
+      "english": "After all it was worth seeing, because the ending was distinctly thought-provoking.",
       "teaches": [
-        "formal-purpose"
-      ],
-      "answers": [
-        "nehogy"
+        "spoken-discourse-particles"
       ]
     },
     {
@@ -79,91 +81,94 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "kánont",
-        "azért",
-        "tanítják,",
-        "hogy",
-        "közös",
-        "alapunk",
-        "legyen."
+        "látványvilág",
+        "tudatosan",
+        "merít",
+        "a",
+        "magyar",
+        "történeti",
+        "hagyományból."
       ],
       "solution": [
         "A",
-        "kánont",
-        "azért",
-        "tanítják,",
-        "hogy",
-        "közös",
-        "alapunk",
-        "legyen."
+        "látványvilág",
+        "tudatosan",
+        "merít",
+        "a",
+        "magyar",
+        "történeti",
+        "hagyományból."
       ],
-      "english": "The canon is taught so that we have a common ground.",
+      "english": "The visual aesthetic deliberately draws from Hungarian historical tradition.",
       "teaches": [
-        "formal-purpose"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-29-04-dialogue-6",
+      "id": "c1-29-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Tulajdonképpen a kísérletező látványvilág tette igazán felkavaróvá és emlékezetessé az estét.",
+      "english": "Actually it was the experimental visual aesthetic that made the evening truly unsettling and memorable.",
+      "teaches": [
+        "register-shifting-c1"
+      ]
+    },
+    {
+      "id": "c1-29-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Kultúraszociológus",
-          "text": "Miért vitatkoznak annyit a tankönyvek szerzői?"
+          "speaker": "Barát",
+          "text": "Nem bántad meg, hogy végül eljöttünk erre a késői vetítésre?"
         },
         {
-          "speaker": "Irodalomtörténész",
-          "text": "Abból a célból válogatják a szerzőket, _____ a következő nemzedék ugyanazt olvassa."
-        },
-        {
-          "speaker": "Kultúraszociológus",
-          "text": "A kánon tehát nem csak ízlés kérdése, hanem hatalmi kérdés."
+          "speaker": "Néző",
+          "text": "Egyáltalán nem; _____ elég felkavaró volt, mégis végig lekötött."
         }
       ],
       "options": [
-        "hogy",
-        "ha",
-        "mert"
+        "az említett értelemben",
+        "tekintettel a fentiekre",
+        "végül is néhol tényleg"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "formal-purpose"
-      ],
-      "distractor_skills": {
-        "1": "ha-clause",
-        "2": "mert-because"
-      }
+        "register-shifting-c1"
+      ]
     },
     {
-      "id": "c1-29-04-production-7",
+      "id": "c1-29-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence that says why a state supports public collections, with *abból a célból, hogy*.",
-          "answer": "Az állam abból a célból támogatja a közgyűjteményeket, hogy mindenki megismerhesse a közös múltat."
+          "prompt": "Rewrite 'Az előadás kísérletező és elgondolkodtató' as relaxed spoken Hungarian using 'tulajdonképpen' or 'végül is'.",
+          "answer": "Tulajdonképpen elég kísérletező volt az előadás, de végül is tényleg elgondolkodtatott."
         }
       ],
       "teaches": [
-        "formal-purpose"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-29-04-check-8",
+      "id": "c1-29-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'A monument is put up so that we do not forget the price of freedom'?",
+      "question": "Which sentence maintains consistent formal written review register?",
       "options": [
-        "Emlékművet állítanak abból a célból, hogy ne felejtsük el a szabadság árát.",
-        "Emlékművet állítanak abból a célból, hogy nem felejtjük el a szabadság árát.",
-        "Emlékművet állítanak abból a célból, hogy ne felejtjük el a szabadság árát."
+        "A rendezés kísérletező nyelvet beszél, mégis tiszteletben tartja a hagyományt.",
+        "A rendezés végül is elég kísérletező, ugyebár tiszteletben tartja a hagyományt.",
+        "Tulajdonképpen a rendezés egész ügyesen keveri a régit és az új ötleteket."
       ],
       "correct": 0,
       "teaches": [
-        "formal-purpose"
+        "register-shifting-c1"
       ]
     }
   ]

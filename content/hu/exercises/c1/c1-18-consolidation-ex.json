@@ -6,15 +6,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence shows an indispensable rule for a named plural actor?",
       "options": [
-        "Jóllehet a technológia gyorsan fejlődik, mindazonáltal a szabályozás lemaradt.",
-        "Jóllehet a technológia gyorsan fejlődik, ezért a szabályozás lemaradt.",
-        "Jóllehet a technológia gyorsan fejlődik, mert a szabályozás lemaradt."
+        "A fejlesztőknek elengedhetetlen javítanak a biztonsági réseket.",
+        "A fejlesztőknek elengedhetetlen javított a biztonsági réseket.",
+        "A fejlesztőknek elengedhetetlen javítaniuk a biztonsági réseket."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "contrastive-discourse-markers"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -22,15 +22,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik mondat mondja ki, hogy valami mindenképpen szükséges?",
+      "question": "Which phrasing signals a calm evaluative judgement without exaggeration?",
       "options": [
-        "Elengedhetetlen tartalék áramforrásokat biztosítani a kórházaknak.",
-        "Érdemes lehet tartalék áramforrásokat biztosítani a kórházaknak.",
-        "Talán lesznek tartalék áramforrások a kórházakban."
+        "A nyomon követés egy pillanat alatt romba döntött sok oldalt.",
+        "A nyomon követés sajnos nem éppen ártalmatlan gyakorlat.",
+        "A nyomon követés sokak számára megszokott új funkció lett."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "formal-obligation"
+        "litotes-understatement"
       ]
     },
     {
@@ -40,24 +40,24 @@
       "stage": "recognize",
       "pairs": [
         [
-          "digitális szuverenitás",
-          "az állam maga dönt az adatairól"
+          "adatkezelési tájékoztató",
+          "privacy notice"
         ],
         [
-          "SCADA-rendszer",
-          "az ipari gépeket irányító rendszer"
+          "üzemfolytonosság",
+          "operational continuity"
         ],
         [
-          "posztkvantum-titkosítás",
-          "a kvantumszámítógépnek is ellenálló titkosítás"
+          "adathalászat",
+          "phishing"
         ],
         [
-          "profilalkotás",
-          "adatokból készített leírás egy emberről"
+          "jelszókezelő",
+          "password manager"
         ],
         [
-          "kibernetikai automata",
-          "szabályok szerint működő gép"
+          "nyelvérzék",
+          "feel for language"
         ]
       ],
       "teaches": [
@@ -67,74 +67,64 @@
     {
       "id": "c1-18-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A villamosenergia-hálózat biztonságához tartalék elemekkel megerősített _____ kell.",
-      "hint": "structure",
-      "answer": "architektúra",
-      "english": "The power grid needs a structure strengthened with reserve parts for its safety.",
+      "sentence": "A személyes adat védelméhez _____ rendszeresen ellenőrizni a biztonsági beállításokat.",
+      "hint": "indispensable, essential",
+      "answer": "elengedhetetlen",
+      "english": "To protect personal data, it is indispensable to check security settings regularly.",
       "teaches": [
-        "c1-digital-sovereignty-vocab"
+        "non-finite-stylistics-c1"
       ]
     },
     {
       "id": "c1-18-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A bankok a kvantumszámítógép miatt új _____ bevezetését tervezik.",
-      "hint": "post-quantum encryption",
-      "english": "Because of the quantum computer, the banks plan to introduce new post-quantum encryption.",
+      "sentence": "_____ a felhasználási feltétel unalmas, mégis érdemes végigolvasni a kulcspontokat.",
+      "hint": "although, formal concessive",
+      "answer": "Jóllehet",
+      "english": "Although the terms of use are boring, it is still worth reading through the key points.",
       "teaches": [
-        "c1-digital-sovereignty-vocab"
-      ],
-      "answer": "posztkvantum-titkosítás"
+        "rhetorical-argument"
+      ]
     },
     {
       "id": "c1-18-consolidation-6",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "_____ a kényelem csábító, mindazonáltal a magánszféra feladása nagy kockázat.",
-      "hint": "although",
-      "english": "Although convenience is tempting, nevertheless giving up privacy is a great risk.",
+      "sentence": "A rendszeres biztonsági mentés megvéd a nagyobb _____, ha áramszünet történik.",
+      "hint": "adatvesztés + -tól/-től",
+      "answer": "adatvesztéstől",
+      "english": "Regular backups protect against major data loss if a power outage occurs.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "Jóllehet",
-        "Noha",
-        "Ámbár",
-        "Bár"
+        "verb-case-governance-c1"
       ]
     },
     {
       "id": "c1-18-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "A kiberbűnözés elleni védekezés, _____, mára állami feladat lett.",
-      "hint": "beyond dispute",
-      "english": "Defence against cybercrime, beyond dispute, has become a task of the state.",
+      "sentence": "A végpontok közötti titkosítás óvja a beszélgetést, feltéve, hogy a jelszókezelő biztonságos.",
+      "english": "End-to-end encryption guards the conversation, provided that the password manager is secure.",
       "teaches": [
-        "evaluative-stance"
-      ],
-      "answer": "vitán felül"
+        "felteve-hogy-kiveve-ha"
+      ]
     },
     {
       "id": "c1-18-consolidation-8",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "A kulcsváltás gyakorisága _____ alakul, hogy mekkora a kockázat.",
-      "hint": "depending on",
-      "english": "How often the key is changed depends on how great the risk is.",
+      "sentence": "A gépi szöveg nem annyira a nyelvtanban, _____ inkább a nyelvi humorban gyengébb.",
+      "hint": "as rather, paired with nem annyira",
+      "answer": "mint",
+      "english": "Machine text is weaker not so much in grammar as rather in verbal humour.",
       "teaches": [
-        "b2-cataphoric-clauses"
-      ],
-      "answers": [
-        "annak függvényében",
-        "attól függően"
+        "essay-oratory-style"
       ]
     },
     {
@@ -142,75 +132,100 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "context",
-      "question": "Melyik mondat mondja, hogy a felelősség az emberé, nem a gépé?",
+      "question": "Which sentence shifts cleanly from formal analysis to citing everyday speech?",
       "options": [
-        "Nem annyira a gép, mint inkább az ember felelős a döntésért.",
-        "A gép és az ember egyformán felelős a döntésért.",
-        "Nem az ember, hanem a gép felelős a döntésért."
+        "A kutatás szerint a felhasználók egyszerűen csak „leokézzák” a hosszú tájékoztatókat.",
+        "A kutatás szerint a legtöbb látogató hát tök mindegy alapon pipálja ki az ablakokat.",
+        "A kutatás szerint az emberek nagy része marha idegesítőnek tartja ezeket a lapokat."
       ],
       "correct": 0,
       "teaches": [
-        "b2-cleft-identification"
+        "register-shifting-c1"
       ]
     },
     {
       "id": "c1-18-consolidation-10",
-      "type": "sentence-builder",
-      "category": "grammar",
-      "stage": "produce",
-      "tiles": [
-        "Nem",
-        "a",
-        "technológia,",
-        "hanem",
-        "az",
-        "emberi",
-        "szándék",
-        "dönt."
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Szerkesztő",
+          "text": "Tényleg elegendő egyetlen erős jelszó minden fiókhoz?"
+        },
+        {
+          "speaker": "Szakember",
+          "text": "_____ nevezhető biztonságosnak, hiszen egyetlen adatlopás mindent veszélybe sodor."
+        }
       ],
-      "solution": [
-        "Nem",
-        "a",
-        "technológia,",
-        "hanem",
-        "az",
-        "emberi",
-        "szándék",
-        "dönt."
+      "options": [
+        "Aligha",
+        "Könnyen",
+        "Bőven"
       ],
-      "english": "Not the technology but human intent decides.",
+      "correct": 0,
       "teaches": [
-        "b2-cleft-identification"
+        "litotes-understatement"
       ]
     },
     {
       "id": "c1-18-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write one sentence with *Jóllehet … mindazonáltal …* about the state and privacy.",
-          "answer": "Jóllehet a kritikus infrastruktúra védelme állami feladat, mindazonáltal elengedhetetlen a magánszféra védelme is."
-        }
+      "type": "sentence-builder",
+      "category": "grammar",
+      "stage": "produce",
+      "tiles": [
+        "Vajon",
+        "átveszi-e",
+        "valaha",
+        "egy",
+        "gép",
+        "az",
+        "élőnyelv",
+        "finomságait?"
       ],
+      "solution": [
+        "Vajon",
+        "átveszi-e",
+        "valaha",
+        "egy",
+        "gép",
+        "az",
+        "élőnyelv",
+        "finomságait?"
+      ],
+      "english": "Will a machine ever take over the subtleties of living language?",
       "teaches": [
-        "contrastive-discourse-markers"
+        "rhetorical-questions"
       ]
     },
     {
       "id": "c1-18-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write one sentence with *nem annyira … mint inkább …* about thinking machines.",
-          "answer": "Nem annyira a gépek sebessége, mint inkább az ember szándéka a lényeges kérdés a gondolkodó gépeknél."
+          "prompt": "Write one formal recommendation using 'elengedhetetlen', an inflected infinitive and 'hozzáférési jogosultság'.",
+          "answer": "A vezetőknek elengedhetetlen félévente felülvizsgálniuk a munkatársak hozzáférési jogosultságát."
         }
       ],
       "teaches": [
-        "b2-cleft-identification"
+        "non-finite-stylistics-c1"
+      ]
+    },
+    {
+      "id": "c1-18-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Write one sentence contrasting 'formális logika' and 'élőnyelv' with 'nem …, hanem …'.",
+          "answer": "A természetes párbeszéd nem puszta formális logikára, hanem élőnyelvre és rugalmas szóhasználatra támaszkodik."
+        }
+      ],
+      "teaches": [
+        "essay-oratory-style"
       ]
     }
   ]

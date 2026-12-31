@@ -4,17 +4,17 @@
     {
       "id": "c1-33-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az *írástudók árulása* kifejezés?",
+      "question": "Which book-review sentence expresses mild criticism through understatement (litotes)?",
       "options": [
-        "Az értelmiségiek nem szólnak az igazságról, pedig kötelességük volna.",
-        "A kiadók felbontják a szerződést a szerzőkkel, és nem fizetnek.",
-        "Az írók másolják egymás műveit, és nem jelölik meg a forrást."
+        "A harmadik felvonás borzasztóan unalmas és teljességgel olvashatatlan lett.",
+        "A harmadik felvonás nem éppen lendületes, mégis gondolatébresztő a lezárás.",
+        "A harmadik felvonás egyszerűen zseniális, minden pillanata hibátlan maradt."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-literary-modernism-vocab"
+        "litotes-understatement"
       ]
     },
     {
@@ -22,14 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Az alkotónak erkölcsi _____ kiállni az igazság mellett.",
-      "hint": "kötelesség, 3sg possessive",
-      "english": "It is the creator's moral duty to stand up for the truth.",
+      "sentence": "A regény kezdete kissé vontatott, később azonban _____ átütő erővel szólal meg.",
+      "hint": "undoubtedly, stance adverb",
+      "answer": "kétségkívül",
+      "english": "The opening of the novel is slightly sluggish, yet later it undoubtedly speaks with compelling force.",
       "teaches": [
-        "formal-obligation"
-      ],
-      "answers": [
-        "kötelessége"
+        "evaluative-stance"
       ]
     },
     {
@@ -39,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "esztétikai humanizmus",
-          "aesthetic humanism"
+          "vontatott",
+          "drawn-out, slow-moving"
         ],
         [
-          "erkölcsi imperatívusz",
-          "moral imperative"
+          "átütő",
+          "compelling, powerful"
         ],
         [
-          "egyetemes humánum",
-          "universal humanity"
+          "magával ragadó",
+          "captivating, absorbing"
         ],
         [
-          "morális autonómia",
-          "moral autonomy"
+          "lebilincselő",
+          "gripping, enthralling"
+        ],
+        [
+          "gondolatébresztő",
+          "thought-provoking"
         ]
       ],
       "teaches": [
@@ -64,14 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A költő _____ hűnek maradni a saját meggyőződéséhez.",
-      "hint": "obliged (adjective)",
-      "english": "The poet is obliged to stay true to his or her own conviction.",
+      "sentence": "Az utolsó fejezet aligha hagyja _____ az embert, annyira lebilincselő.",
+      "hint": "cold, unmoved; litotes idiom",
+      "answer": "hidegen",
+      "english": "The final chapter scarcely leaves you cold, it is so gripping.",
       "teaches": [
-        "formal-obligation"
-      ],
-      "answers": [
-        "köteles"
+        "litotes-understatement"
       ]
     },
     {
@@ -80,90 +80,102 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Az",
-        "írástudónak",
-        "kötelessége",
-        "szólni,",
-        "ha",
-        "igazságtalanság",
-        "történik."
+        "A",
+        "kisregény",
+        "nem",
+        "mondható",
+        "hibátlannak,",
+        "mégis",
+        "igazán",
+        "magával",
+        "ragadó."
       ],
       "solution": [
-        "Az",
-        "írástudónak",
-        "kötelessége",
-        "szólni,",
-        "ha",
-        "igazságtalanság",
-        "történik."
+        "A",
+        "kisregény",
+        "nem",
+        "mondható",
+        "hibátlannak,",
+        "mégis",
+        "igazán",
+        "magával",
+        "ragadó."
       ],
-      "english": "It is the intellectual's duty to speak up when an injustice happens.",
+      "english": "The novella cannot be called flawless, yet it is genuinely captivating.",
       "teaches": [
-        "formal-obligation"
+        "litotes-understatement"
       ]
     },
     {
-      "id": "c1-33-03-dialogue-6",
+      "id": "c1-33-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A szerző második kötete korántsem könnyű olvasmány, viszont ritkán ilyen gondolatébresztő.",
+      "options": [
+        "Critics agreed the author's second book was far too brief to develop any ideas.",
+        "The author's second book reads effortlessly, though the ending feels forgettable.",
+        "The author's second book is far from easy reading, yet rarely is one so thought-provoking."
+      ],
+      "correct": 2,
+      "teaches": [
+        "litotes-understatement"
+      ]
+    },
+    {
+      "id": "c1-33-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Hallgató",
-          "text": "Mit vár a közösség a költőtől?"
+          "speaker": "Barát",
+          "text": "Ajánlanád az új életrajzot nyaralási olvasmánynak?"
         },
         {
-          "speaker": "Tanár",
-          "text": "Az írónak nem csak joga, hanem kötelessége is _____ az igazságról."
-        },
-        {
-          "speaker": "Hallgató",
-          "text": "Értem, ez nagy felelősség."
+          "speaker": "Kritikus",
+          "text": "_____ nevezném gyorsnak, de mindenképpen átütő portré."
         }
       ],
       "options": [
-        "beszélni",
-        "beszél",
-        "beszéljen"
+        "Különösebben nem",
+        "Mindenképpen nem",
+        "Őszintén szólva"
       ],
       "correct": 0,
       "teaches": [
-        "formal-obligation"
-      ],
-      "distractor_skills": {
-        "1": "present-tense-routine-language",
-        "2": "hogy-jon-jen"
-      }
+        "litotes-understatement"
+      ]
     },
     {
-      "id": "c1-33-03-production-7",
+      "id": "c1-33-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a writer's duty, with *kötelessége* or *köteles*.",
-          "answer": "Az írónak kötelessége kiállni az emberi méltóság mellett."
+          "prompt": "Write a balanced one-sentence book review pairing understated praise or critique with 'vontatott' or 'gondolatébresztő'.",
+          "answer": "A könyv közepe nem éppen feszes, mégis gondolatébresztő és sokáig velünk marad."
         }
       ],
       "teaches": [
-        "formal-obligation"
+        "litotes-understatement"
       ]
     },
     {
-      "id": "c1-33-03-check-8",
+      "id": "c1-33-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat fejez ki kötelességet?",
+      "question": "What does 'nem érdektelen a regény nézőpontja' convey in Hungarian criticism?",
       "options": [
-        "A költő köteles hűnek maradni az igazsághoz.",
-        "A költő képes hűnek maradni az igazsághoz.",
-        "A költő szeret hűnek maradni az igazsághoz."
+        "The novel's viewpoint is surprisingly dull and repetitive.",
+        "The novel's viewpoint is genuinely interesting and worth noticing.",
+        "The novel lacks any recognisable narrative viewpoint at all."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "formal-obligation"
+        "litotes-understatement"
       ]
     }
   ]

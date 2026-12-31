@@ -4,17 +4,17 @@
     {
       "id": "c1-31-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'bűnbakképzés'?",
+      "question": "Which sentence splits the verbal prefix correctly under negation or focus?",
       "options": [
-        "Valaki másra hárítjuk a felelősséget, aki nem hibás.",
-        "A bűnöző megbüntetése a bíróságon.",
-        "A hibák nyílt beismerése a közösség előtt."
+        "A bűnbakképzés miatt senki nem elhallgatja a valódi okokat a bizottság előtt.",
+        "A bűnbakképzés miatt senki hallgatja nem el a valódi okokat a bizottság előtt.",
+        "A bűnbakképzés miatt senki nem hallgatja el a valódi okokat a bizottság előtt."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-historical-trauma-vocab"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -22,14 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A bűnbakot _____ közösség nem néz szembe a saját hibáival.",
-      "hint": "keres, present participle",
-      "english": "A community that looks for a scapegoat does not face its own mistakes.",
+      "sentence": "A nyílt beismerés megakadályozza, hogy valaki másra _____ át a felelősséget.",
+      "hint": "hárít, subjunctive 3sg",
+      "answer": "hárítsa",
+      "english": "An open admission prevents someone from shifting responsibility onto another person.",
       "teaches": [
-        "participial-clauses"
-      ],
-      "answers": [
-        "kereső"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -40,19 +38,23 @@
       "pairs": [
         [
           "bűnbakképzés",
-          "a hibát olyasvalakire tolni, aki nem hibás"
+          "scapegoating"
         ],
         [
-          "felelősséghárítás",
-          "a felelősség átadása másnak"
+          "önfelmentés",
+          "self-exoneration"
         ],
         [
-          "öncsalás",
-          "amikor valaki saját magát csapja be"
+          "elhallgatás",
+          "keeping silent, silencing"
         ],
         [
-          "morális tisztánlátás",
-          "a tények bátor beismerése"
+          "önámítás",
+          "self-deception"
+        ],
+        [
+          "beismerés",
+          "admission of fault"
         ]
       ],
       "teaches": [
@@ -64,14 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Az igazságot _____ mítoszok akadályozzák a megbékélést.",
-      "hint": "elhallgat, present participle",
-      "english": "Myths that keep the truth silent obstruct reconciliation.",
+      "sentence": "A testület egyhangúlag elhatárolódott a múltbeli _____ és az önámítástól.",
+      "hint": "elhallgatás + -tól/-től",
+      "answer": "elhallgatástól",
+      "english": "The body unanimously distanced itself from past silencing and self-deception.",
       "teaches": [
-        "participial-clauses"
-      ],
-      "answers": [
-        "elhallgató"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -81,97 +81,101 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "felelősséget",
-        "másra",
-        "hárító",
-        "történet",
-        "kényelmes,",
-        "de",
-        "nem",
-        "teljes."
+        "társadalomnak",
+        "szembe",
+        "kell",
+        "néznie",
+        "a",
+        "saját",
+        "felelősségével."
       ],
       "solution": [
         "A",
-        "felelősséget",
-        "másra",
-        "hárító",
-        "történet",
-        "kényelmes,",
-        "de",
-        "nem",
-        "teljes."
+        "társadalomnak",
+        "szembe",
+        "kell",
+        "néznie",
+        "a",
+        "saját",
+        "felelősségével."
       ],
-      "english": "A story that puts the responsibility on someone else is comfortable but not complete.",
+      "english": "Society has to confront its own responsibility.",
       "teaches": [
-        "participial-clauses"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-31-02-dialogue-6",
+      "id": "c1-31-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Őszinte beismerés nélkül az önfelmentés könnyen tartós önámításhoz vezet.",
+      "english": "Without an honest admission, self-exoneration easily leads to lasting self-deception.",
+      "teaches": [
+        "verb-case-governance-c1"
+      ]
+    },
+    {
+      "id": "c1-31-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Kutató",
-          "text": "Miért vitatott, hogyan emlékezzünk a múltra?"
+          "speaker": "Riporter",
+          "text": "Elég-e egyszerűen bocsánatot kérni egy régi mulasztásért?"
         },
         {
-          "speaker": "Történész",
-          "text": "Mert a felelősséget másra _____ történetek kényelmesek, de nem mindig teljesek."
-        },
-        {
-          "speaker": "Kutató",
-          "text": "Akkor mindig több oldalról kell megnézni a dolgot."
+          "speaker": "Elemző",
+          "text": "Nem elég, ha közben valaki másra _____ át a következményeket."
         }
       ],
       "options": [
-        "hárító",
-        "hárított",
-        "hárítva"
+        "hárítja",
+        "hárítjuk",
+        "hárítani"
       ],
       "correct": 0,
       "teaches": [
-        "participial-clauses"
+        "preverb-nuance-c1"
       ],
       "distractor_skills": {
-        "1": "past-participle-adjective",
-        "2": "participle-actions"
+        "2": "inflected-infinitives"
       }
     },
     {
-      "id": "c1-31-02-production-7",
+      "id": "c1-31-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about stories that put the blame on someone else, with a participle before the noun.",
-          "answer": "A felelősséget másra hárító történetek kényelmesek, de megnehezítik a szembenézést."
+          "prompt": "Write one formal sentence using 'elhatárolódik valamitől' and 'bűnbakképzés'.",
+          "answer": "A józan közvélemény elhatárolódik a bűnbakképzéstől és az önfelmentéstől."
         }
       ],
       "teaches": [
-        "participial-clauses"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-31-02-check-8",
+      "id": "c1-31-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik kifejezés jelenti ezt: 'a community that looks for a scapegoat'?",
+      "question": "Which case suffix does 'számot ad' govern in 'account for the past decisions'?",
       "options": [
-        "a bűnbakot kereső közösség",
-        "a bűnbakot keresve közösség",
-        "a bűnbakot keresni közösség"
+        "a döntéseknél",
+        "a döntésekről",
+        "a döntésektől"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participial-clauses"
+        "verb-case-governance-c1"
       ],
       "distractor_skills": {
-        "1": "participle-actions",
-        "2": "building-the-infinitive-the-suffix-ni"
+        "0": "nal-nel",
+        "2": "tol-tol"
       }
     }
   ]

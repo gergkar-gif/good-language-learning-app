@@ -4,17 +4,17 @@
     {
       "id": "c1-24-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'replikációs válság'?",
+      "question": "Which sentence uses *aligha* correctly to express doubt in a university debate?",
       "options": [
-        "Mások nem kapják meg ugyanazt az eredményt.",
-        "A kutatók külföldre mennek dolgozni.",
-        "A folyóiratok drágák lesznek."
+        "Gyakorlati képzés nélkül aligha boldogulnak jól a pályakezdők.",
+        "Gyakorlati képzés nélkül aligha nem boldogulnak a pályakezdők.",
+        "Gyakorlati képzés nélkül aligha se boldogulnak a pályakezdők."
       ],
       "correct": 0,
       "teaches": [
-        "c1-academic-autonomy-vocab"
+        "epistemic-modality"
       ]
     },
     {
@@ -22,12 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Míg a modell csupán elméleti feltevés volt, _____ a mérések bizonyítékot adtak.",
-      "hint": "míg … ___",
+      "sentence": "Míg az elméleti alapozás gondolkodni tanít, _____ a gyakorlati képzés magabiztosságot ad.",
+      "hint": "correlative partner of míg",
       "answer": "addig",
-      "english": "While the model was merely a theoretical assumption, the measurements gave evidence.",
+      "english": "While theoretical grounding teaches thinking, practical training gives confidence.",
       "teaches": [
-        "contrastive-discourse-markers"
+        "rhetorical-argument"
       ]
     },
     {
@@ -37,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "empirikus bizonyíték",
-          "tapasztalati úton, mérésekkel igazolt tény"
+          "tanári szabadság",
+          "teaching freedom"
         ],
         [
-          "spekulatív feltevés",
-          "bizonyítatlan elméleti feltételezés"
+          "egyetemi önállóság",
+          "university autonomy"
         ],
         [
-          "szakértői bírálat",
-          "független tudósok által végzett minőségellenőrzés (peer review)"
+          "elméleti alapozás",
+          "theoretical grounding"
         ],
         [
-          "kontrollcsoport",
-          "a kísérleti beavatkozásnak alá nem vetett összehasonlító csoport"
+          "gyakorlati képzés",
+          "practical training"
+        ],
+        [
+          "szakdolgozat",
+          "thesis, dissertation"
         ]
       ],
       "teaches": [
@@ -62,14 +66,15 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Az elmélet tetszetős volt, ezzel _____ a kísérlet nem sikerült.",
-      "hint": "in contrast",
-      "english": "The theory was attractive; in contrast with this, the experiment did not succeed.",
-      "teaches": [
-        "contrastive-discourse-markers"
-      ],
+      "sentence": "_____ az egyetemi önállóság védelme elengedhetetlen a hiteles oktatáshoz.",
+      "hint": "ultimately, in the final analysis",
       "answers": [
-        "szemben"
+        "Végső soron",
+        "Végeredményben"
+      ],
+      "english": "Ultimately, defending university autonomy is indispensable for credible education.",
+      "teaches": [
+        "conclusive-markers"
       ]
     },
     {
@@ -78,89 +83,107 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Míg",
-        "a",
-        "hipotézis",
-        "bizonytalan,",
-        "addig",
-        "a",
-        "tény",
-        "szilárd."
+        "A",
+        "szakdolgozat",
+        "feltehetőleg",
+        "akkor",
+        "erős,",
+        "ha",
+        "gyakorlati",
+        "tapasztalatra",
+        "épül."
       ],
       "solution": [
-        "Míg",
-        "a",
-        "hipotézis",
-        "bizonytalan,",
-        "addig",
-        "a",
-        "tény",
-        "szilárd."
+        "A",
+        "szakdolgozat",
+        "feltehetőleg",
+        "akkor",
+        "erős,",
+        "ha",
+        "gyakorlati",
+        "tapasztalatra",
+        "épül."
       ],
-      "english": "While the hypothesis is uncertain, the fact is solid.",
+      "english": "A thesis is presumably strong when it builds on practical experience.",
       "teaches": [
-        "contrastive-discourse-markers"
+        "epistemic-modality"
       ]
     },
     {
-      "id": "c1-24-03-dialogue-6",
+      "id": "c1-24-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Összességében a tanári szabadság és az egyetemi önállóság nélkül aligha marad vonzó a felsőoktatás.",
+      "options": [
+        "Overall, strict central rules quickly raised graduation rates across campuses.",
+        "Overall, without teaching freedom and autonomy, universities stay unattractive.",
+        "Overall, practical labs replaced theoretical seminars inside every university."
+      ],
+      "correct": 1,
+      "teaches": [
+        "conclusive-markers"
+      ]
+    },
+    {
+      "id": "c1-24-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Biokémikus",
-          "text": "Elfogadjuk az eredményt kontrollcsoport nélkül?"
+          "speaker": "László",
+          "text": "Elég az erős elméleti alapozás egy korszerű műszaki diplomához?"
         },
         {
-          "speaker": "Kutatóintézeti vezető",
-          "text": "Semmiképp; míg a spekuláció olcsó, addig a tudományos igazság ellenőrzést _____."
-        },
-        {
-          "speaker": "Biokémikus",
-          "text": "Akkor mérjünk újra."
+          "speaker": "Judit",
+          "text": "Nem, valódi gyakorlati képzés nélkül _____ készülnek fel a hallgatók a munkára."
         }
       ],
       "options": [
-        "követel",
-        "követelne",
-        "követelve"
+        "gyakran",
+        "lassan",
+        "aligha"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "contrastive-discourse-markers"
+        "epistemic-modality"
       ]
     },
     {
-      "id": "c1-24-03-production-7",
+      "id": "c1-24-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence with 'Míg … addig …' that contrasts speculation with evidence.",
-          "answer": "Míg az elmélet csak feltevés volt, addig az új mérések bizonyítékot adtak."
+          "prompt": "Write one concluding sentence balancing theory and practice using 'összességében' or 'végső soron'.",
+          "answer": "Összességében az elméleti alapozás és a gyakorlati képzés csak egymást erősítve ad biztos tudást."
         }
       ],
       "teaches": [
-        "contrastive-discourse-markers"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-24-03-check-8",
+      "id": "c1-24-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which marker signals a synthesis at the close of an argument about university autonomy?",
       "options": [
-        "Míg az elmélet szép, addig a mérés más eredményt ad.",
-        "Míg az elmélet szép, ezért a mérés más eredményt ad.",
-        "Mivel az elmélet szép, addig a mérés más eredményt ad."
+        "Végső soron",
+        "Mindamellett",
+        "Ugyanakkor"
       ],
       "correct": 0,
       "teaches": [
-        "contrastive-discourse-markers"
-      ]
+        "conclusive-markers"
+      ],
+      "distractor_skills": {
+        "1": "rhetorical-argument",
+        "2": "rhetorical-argument"
+      }
     }
   ]
 }

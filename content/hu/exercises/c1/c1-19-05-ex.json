@@ -4,57 +4,48 @@
     {
       "id": "c1-19-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a *kettős társadalom* Erdei Ferenc szerint?",
+      "question": "Which scalar adverb describes a very small change that barely affects the overall trend?",
       "options": [
-        "Két eltérő társadalmi világ élt egymás mellett.",
-        "Két ország egyesült egy közös társadalommá.",
-        "A társadalom két egyenlő nagyságú pártra oszlott."
+        "drasztikus mértékben",
+        "számottevő mértékben",
+        "elhanyagolható mértékben"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-social-stratification-vocab"
+        "scalar-adverbs"
       ]
     },
     {
       "id": "c1-19-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A különbség a városok és a falvak között _____ nőtt.",
-      "hint": "considerably",
-      "english": "The difference between towns and villages has grown considerably.",
-      "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "számottevően",
-        "jelentősen",
-        "drasztikusan"
-      ]
-    },
-    {
-      "id": "c1-19-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
+          "számottevően",
+          "considerably"
+        ],
+        [
+          "elhanyagolható mértékben",
+          "to a negligible extent"
+        ],
+        [
+          "mérsékelten",
+          "moderately"
+        ],
+        [
+          "társadalomszerkezet",
+          "social structure"
+        ],
+        [
           "kettős társadalom",
-          "két külön világ egy országban"
-        ],
-        [
-          "paraszti létforma",
-          "a földből élő falusi élet"
-        ],
-        [
-          "hivatali bürokrácia",
-          "az állami hivatalok rendszere"
+          "dual society"
         ],
         [
           "történeti tehetetlenség",
-          "a múlt struktúrái nehezen változnak"
+          "historical inertia"
         ]
       ],
       "teaches": [
@@ -62,17 +53,30 @@
       ]
     },
     {
-      "id": "c1-19-05-reading-4",
-      "type": "multiple-choice",
-      "category": "reading",
+      "id": "c1-19-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "A városok és a falvak közötti különbség az évek során _____ nőtt.",
+      "hint": "considerably, appreciably",
+      "answer": "számottevően",
+      "english": "The difference between towns and villages grew considerably over the years.",
+      "teaches": [
+        "scalar-adverbs"
+      ]
+    },
+    {
+      "id": "c1-19-05-practice-4",
+      "type": "fill-blank",
+      "category": "grammar",
       "stage": "practice",
-      "question": "A szöveg szerint kik tartoztak a 'történelmi-nemzeti társadalomhoz'?",
-      "options": [
-        "A régi rendi világ örökösei, az úri középosztály.",
-        "A gyárosok, kereskedők, bankárok és orvosok.",
-        "A parasztság és az agrárproletariátus."
-      ],
-      "correct": 0
+      "sentence": "A történeti tehetetlenség miatt a régi határok csak _____ változtak.",
+      "hint": "moderately",
+      "answer": "mérsékelten",
+      "english": "Because of historical inertia, the old boundaries changed only moderately.",
+      "teaches": [
+        "scalar-adverbs"
+      ]
     },
     {
       "id": "c1-19-05-practice-5",
@@ -81,38 +85,82 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "különbség",
+        "társadalomszerkezet",
+        "egyes",
+        "mutatói",
+        "néhány",
+        "év",
+        "alatt",
         "drasztikusan",
-        "nőtt",
-        "a",
-        "két",
-        "világ",
-        "között."
+        "átalakultak."
       ],
       "solution": [
         "A",
-        "különbség",
+        "társadalomszerkezet",
+        "egyes",
+        "mutatói",
+        "néhány",
+        "év",
+        "alatt",
         "drasztikusan",
-        "nőtt",
-        "a",
-        "két",
-        "világ",
-        "között."
+        "átalakultak."
       ],
-      "english": "The difference between the two worlds grew drastically.",
+      "english": "Some indicators of social structure transformed drastically within a few years.",
       "teaches": [
         "scalar-adverbs"
       ]
     },
     {
-      "id": "c1-19-05-production-6",
+      "id": "c1-19-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "A szöveg szerint kik tartoztak a történelmi-nemzeti társadalomhoz?",
+      "options": [
+        "A gyárosok, kereskedők, bankárok és orvosok.",
+        "A régi rendi világ örökösei, az úri középosztály.",
+        "A vidéki parasztság és a mezőgazdasági munkások."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-19-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Hol helyezkedett el Erdei Ferenc modelljében a népes parasztság?",
+      "options": [
+        "Kívül maradt mind a történelmi-nemzeti, mind a polgári társadalmon.",
+        "A polgári vállalkozói réteg vezető csoportját alkotta.",
+        "Közvetlenül irányította a megyei igazgatást és a hivatalokat."
+      ],
+      "correct": 0
+    },
+    {
+      "id": "c1-19-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A kettős társadalom két világa között a kölcsönös átjárás elhanyagolható mértékben nőtt.",
+      "options": [
+        "Between the two worlds of the dual society, mutual crossing collapsed completely.",
+        "Between the two worlds of the dual society, mutual crossing grew drastically.",
+        "Between the two worlds of the dual society, mutual crossing grew to a negligible extent."
+      ],
+      "correct": 2,
+      "teaches": [
+        "scalar-adverbs"
+      ]
+    },
+    {
+      "id": "c1-19-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence with a scalar adverb about a difference between two groups.",
-          "answer": "A két társadalmi csoport között a különbség számottevően nőtt."
+          "prompt": "Write one data-trend sentence contrasting 'számottevően' and 'elhanyagolható mértékben'.",
+          "answer": "Míg a nagyvárosi bérek számottevően emelkedtek, addig a legkisebb településeken csak elhanyagolható mértékben javult a helyzet."
         }
       ],
       "teaches": [
@@ -120,17 +168,17 @@
       ]
     },
     {
-      "id": "c1-19-05-check-7",
+      "id": "c1-19-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja, hogy a változás nagyon nagy volt?",
+      "question": "Which sentence places the scalar adverbs from strongest to weakest change?",
       "options": [
-        "A különbség drasztikusan nőtt.",
-        "A különbség alig nőtt.",
-        "A különbség mérsékelten nőtt."
+        "mérsékelten, elhanyagolható mértékben, drasztikusan",
+        "drasztikusan, számottevően, mérsékelten, elhanyagolható mértékben",
+        "elhanyagolható mértékben, számottevően, drasztikusan"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "scalar-adverbs"
       ]

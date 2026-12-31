@@ -4,17 +4,17 @@
     {
       "id": "c1-18-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mi a *kritikus infrastruktúra*?",
+      "question": "Which sentence uses *elengedhetetlen* with a personal Actor + inflected infinitive accurately?",
       "options": [
-        "Az a rendszer, amely nélkül a társadalom nem működik, például az áramhálózat.",
-        "Az a rendszer, amelyet csak a hadsereg használ, például a rádióhálózat.",
-        "Az a rendszer, amelyet a lakosság szórakozásra használ, például a mozik."
+        "A csapatnak elengedhetetlen ellenőriznie a biztonsági beállításokat.",
+        "A csapatnak elengedhetetlen ellenőrizniük a biztonsági beállításokat.",
+        "A csapatnak elengedhetetlen ellenőriztek a biztonsági beállításokat."
       ],
       "correct": 0,
       "teaches": [
-        "c1-digital-sovereignty-vocab"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -22,17 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A kórházakban _____ biztosítani az áramellátást.",
-      "hint": "indispensable",
-      "english": "In hospitals it is indispensable to ensure the power supply.",
+      "sentence": "Áramszünet esetére a rendszergazdáknak elengedhetetlen _____ a tartalék rendszereket.",
+      "hint": "tesztel, 3pl inflected infinitive",
+      "answer": "tesztelniük",
+      "english": "In case of a power outage, it is indispensable for system administrators to test the backup systems.",
       "teaches": [
-        "formal-obligation"
-      ],
-      "answers": [
-        "elengedhetetlen",
-        "nélkülözhetetlen",
-        "célszerű",
-        "szükséges"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -42,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "SCADA-rendszer",
-          "az ipari gépeket irányító rendszer"
+          "biztonsági beállítás",
+          "security setting"
+        ],
+        [
+          "biztonsági mentés",
+          "backup"
         ],
         [
           "üzemfolytonosság",
-          "a működés megszakítás nélkül folytatódik"
+          "operational continuity"
         ],
         [
-          "redundáns architektúra",
-          "tartalék elemekkel megerősített felépítés"
+          "hozzáférési jogosultság",
+          "access rights"
         ],
         [
-          "villamosenergia-hálózat",
-          "az áramellátás hálózata"
+          "áramszünet",
+          "power outage"
         ]
       ],
       "teaches": [
@@ -67,16 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A hosszú áramszünet elkerülése érdekében _____ tartalék rendszereket kiépíteni.",
-      "hint": "advisable",
-      "english": "To avoid a long power cut it is advisable to build reserve systems.",
+      "sentence": "A hibák megelőzéséhez _____ naponta biztonsági mentést készíteni.",
+      "hint": "indispensable, essential",
+      "answer": "elengedhetetlen",
+      "english": "To prevent errors, it is indispensable to make a backup daily.",
       "teaches": [
-        "formal-obligation"
-      ],
-      "answers": [
-        "célszerű",
-        "tanácsos",
-        "indokolt"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -86,79 +81,95 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "mérnököknek",
+        "vállalatnak",
         "elengedhetetlen",
-        "felkészülniük",
+        "védenie",
         "a",
-        "támadásokra."
+        "működés",
+        "üzemfolytonosságát."
       ],
       "solution": [
         "A",
-        "mérnököknek",
+        "vállalatnak",
         "elengedhetetlen",
-        "felkészülniük",
+        "védenie",
         "a",
-        "támadásokra."
+        "működés",
+        "üzemfolytonosságát."
       ],
-      "english": "It is indispensable for the engineers to prepare for attacks.",
+      "english": "It is indispensable for the company to protect the continuity of its operations.",
       "teaches": [
-        "formal-obligation"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-18-02-dialogue-6",
+      "id": "c1-18-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Célszerű rendszeresen ellenőriznünk minden dolgozó hozzáférési jogosultságát.",
+      "english": "It is advisable for us to regularly check every employee's access rights.",
+      "teaches": [
+        "non-finite-stylistics-c1"
+      ]
+    },
+    {
+      "id": "c1-18-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Hálózatüzemeltető",
-          "text": "Mit tegyünk, hogy a támadók ne tudják leállítani a transzformátorokat?"
+          "speaker": "Irodavezető",
+          "text": "Mi a legelső lépés egy váratlan áramszünet után?"
         },
         {
-          "speaker": "Biztonsági mérnök",
-          "text": "Elengedhetetlen _____ a transzformátorok vezérlését az internettől."
+          "speaker": "Rendszergazda",
+          "text": "Az adatvesztés elkerülésére elengedhetetlen azonnal _____ a legfrissebb mentéseket."
         }
       ],
       "options": [
-        "elzárni",
-        "bekapcsolni",
-        "megnyitni"
+        "ellenőrizünk",
+        "ellenőrzött",
+        "ellenőriznünk"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "formal-obligation"
-      ]
+        "non-finite-stylistics-c1"
+      ],
+      "distractor_skills": {
+        "1": "past-participle-adjective"
+      }
     },
     {
-      "id": "c1-18-02-production-7",
+      "id": "c1-18-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about protecting the power grid with *elengedhetetlen* and an infinitive.",
-          "answer": "A villamosenergia-hálózat védelméhez elengedhetetlen tartalék rendszereket kiépíteni."
+          "prompt": "Write one formal guideline using 'elengedhetetlen' with an inflected infinitive and 'biztonsági mentés'.",
+          "answer": "A kollégáknak elengedhetetlen hetente ellenőrizniük, hogy elkészült-e a biztonsági mentés."
         }
       ],
       "teaches": [
-        "formal-obligation"
+        "non-finite-stylistics-c1"
       ]
     },
     {
-      "id": "c1-18-02-check-8",
+      "id": "c1-18-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja ki, hogy valami mindenképpen szükséges?",
+      "question": "Which sentence expresses an official requirement in crisp formal register?",
       "options": [
-        "Elengedhetetlen tartalék rendszereket kiépíteni.",
-        "Érdemes lehet tartalék rendszereket kiépíteni.",
-        "Talán kiépítettek tartalék rendszereket."
+        "Szabályzat szerint minden új fióknál indokolt korlátozni a jogosultságot.",
+        "Talán nem lenne rossz ötlet néha megnézni, melyik kolléga hova lép be.",
+        "Az új fiókoknál többnyire elég a régi belépési beállítást meghagyni."
       ],
       "correct": 0,
       "teaches": [
-        "formal-obligation"
+        "official-register"
       ]
     }
   ]

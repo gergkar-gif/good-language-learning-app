@@ -4,17 +4,17 @@
     {
       "id": "c1-18-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az, hogy *digitális szuverenitás*?",
+      "question": "Which sentence acknowledges convenience before raising a privacy concern?",
       "options": [
-        "Az állam maga dönt az adatairól és a rendszereiről.",
-        "Az állam minden adatot külföldi cégekre bíz.",
-        "Az állam a polgárok adatait nyilvánosan közzéteszi."
+        "A szolgáltatás kényelmes, azért az adatkezelési tájékoztató is rövid.",
+        "Jóllehet a szolgáltatás kényelmes, mégis érdemes elolvasni a feltételeket.",
+        "A szolgáltatás kényelmes, mivel ritkán gyűjt felesleges felhasználói adatot."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-digital-sovereignty-vocab"
+        "rhetorical-argument"
       ]
     },
     {
@@ -22,17 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "_____ a felhőszolgáltatás kényelmes, mindazonáltal az állami adatok védelme fontosabb.",
-      "hint": "although",
-      "english": "Although the cloud service is convenient, nevertheless protecting the state's data is more important.",
+      "sentence": "A felhasználási feltétel _____ érthetőbb lett, ám az adattárolás szabályai bonyolultak maradtak.",
+      "hint": "undoubtedly, concession marker",
+      "answer": "kétségkívül",
+      "english": "The terms of use have undoubtedly become clearer, yet the rules on data storage stayed complex.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "Jóllehet",
-        "Noha",
-        "Ámbár",
-        "Bár"
+        "rhetorical-argument"
       ]
     },
     {
@@ -42,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "adatgyarmatosítás",
-          "külső cégek gyűjtik egy ország adatait"
+          "adatkezelési tájékoztató",
+          "privacy notice"
+        ],
+        [
+          "felhasználási feltétel",
+          "terms of use"
+        ],
+        [
+          "személyes adat",
+          "personal data"
         ],
         [
           "adatlokalizáció",
-          "az adatokat az országon belül tárolják"
+          "data localisation"
         ],
         [
-          "szuperszámítógép",
-          "nagyon nagy teljesítményű számítógép"
-        ],
-        [
-          "technológiai kitettség",
-          "függés külső technológiától"
+          "digitális önrendelkezés",
+          "digital self-determination"
         ]
       ],
       "teaches": [
@@ -67,15 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Ámbár a saját adatközpont drága, _____ mondhatunk le róla.",
-      "hint": "still",
-      "english": "Although our own data centre is expensive, we still cannot give it up.",
+      "sentence": "Úgy _____, hogy az adatlokalizáció segít átláthatóbbá tenni a szolgáltatók működését.",
+      "hint": "it appears, 3sg present of látszik-synonym",
+      "answer": "tűnik",
+      "english": "It appears that data localisation helps make providers' operations more transparent.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "mégsem",
-        "mégse"
+        "epistemic-hedging"
       ]
     },
     {
@@ -84,86 +80,105 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Jóllehet",
-        "a",
-        "felhő",
-        "kényelmes,",
-        "mindazonáltal",
-        "a",
-        "saját",
-        "adatközpont",
-        "biztonságosabb."
+        "A",
+        "személyes",
+        "adat",
+        "védelme",
+        "nem",
+        "luxus,",
+        "hanem",
+        "alapvető",
+        "jog."
       ],
       "solution": [
-        "Jóllehet",
-        "a",
-        "felhő",
-        "kényelmes,",
-        "mindazonáltal",
-        "a",
-        "saját",
-        "adatközpont",
-        "biztonságosabb."
+        "A",
+        "személyes",
+        "adat",
+        "védelme",
+        "nem",
+        "luxus,",
+        "hanem",
+        "alapvető",
+        "jog."
       ],
-      "english": "Although the cloud is convenient, nevertheless our own data centre is safer.",
+      "english": "The protection of personal data is not a luxury, but a fundamental right.",
       "teaches": [
-        "contrastive-discourse-markers"
+        "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-18-01-dialogue-6",
+      "id": "c1-18-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Valószínűleg új szabályokat hoznak, hogy erősödjön a felhasználók digitális önrendelkezése.",
+      "options": [
+        "New rules have already abolished users' digital self-determination.",
+        "New rules will probably be introduced to strengthen users' digital self-determination.",
+        "Providers have unanimously abandoned all privacy notices this month."
+      ],
+      "correct": 1,
+      "teaches": [
+        "epistemic-hedging"
+      ]
+    },
+    {
+      "id": "c1-18-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Miniszteri biztos",
-          "text": "Megbízhatunk a külföldi felhőszolgáltatókban?"
+          "speaker": "Felhasználó",
+          "text": "Elég, ha rákattintok az elfogadás gombra az alkalmazás indulásakor?"
         },
         {
-          "speaker": "Szakértő",
-          "text": "Jóllehet a szolgáltatásuk jó, mindazonáltal az állami adatokat saját _____ kell tartanunk."
+          "speaker": "Tanácsadó",
+          "text": "_____ hosszú az adatkezelési tájékoztató, mégis érdemes megnézni az engedélyeket."
         }
       ],
       "options": [
-        "adatközpontokban",
-        "külföldi felhőszolgáltatóknál",
-        "magánszemélyek számítógépein"
+        "Ezért",
+        "Emiatt",
+        "Jóllehet"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-digital-sovereignty-vocab"
-      ]
+        "rhetorical-argument"
+      ],
+      "distractor_skills": {
+        "0": "contrastive-discourse-markers"
+      }
     },
     {
-      "id": "c1-18-01-production-7",
+      "id": "c1-18-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about cloud services with *Jóllehet … mindazonáltal …*.",
-          "answer": "Jóllehet a felhőszolgáltatás kényelmes, mindazonáltal az állami adatok védelme fontosabb."
+          "prompt": "Write one balanced sentence using 'kétségkívül …, ám …' and 'személyes adat'.",
+          "answer": "Az új alkalmazás kétségkívül gyors, ám túl sok személyes adatot kér a regisztrációhoz."
         }
       ],
       "teaches": [
-        "contrastive-discourse-markers"
+        "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-18-01-check-8",
+      "id": "c1-18-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence hedges a claim about future privacy regulation appropriately?",
       "options": [
-        "Jóllehet a felhő kényelmes, mindazonáltal kockázatos.",
-        "Jóllehet a felhő kényelmes, ezért kockázatos.",
-        "Jóllehet a felhő kényelmes, mert kockázatos."
+        "A cégek többsége hamarosan önként törli a régi felhasználói fiókokat.",
+        "A jelenlegi szabályozás aligha változik meg a következő években.",
+        "Elképzelhető, hogy a szigorúbb szabályok egyszerűsítik a tájékoztatókat."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "contrastive-discourse-markers"
+        "epistemic-hedging"
       ]
     }
   ]

@@ -4,17 +4,17 @@
     {
       "id": "c1-34-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a *cáfolhatóság* Popper szerint?",
+      "question": "Which sentence states a clear exception for accepting an experimental result?",
       "options": [
-        "Egy elméletről elvileg ki lehet mutatni, hogy téves.",
-        "Egy elmélet annál jobb, minél többen hisznek benne.",
-        "Egy elmélet akkor igaz, ha a tudósok egyhangúlag elfogadják."
+        "A kísérleti eredmény érvényes marad, jóllehet a hibahatár túl nagyra nő.",
+        "A kísérleti eredmény érvényes marad, feltéve, ha a hibahatár túl nagyra nő.",
+        "A kísérleti eredmény érvényes marad, kivéve, ha a hibahatár túl nagyra nő."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-philosophy-of-science-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -22,14 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A kutatók az elméletet kísérleti cáfolatnak _____ keresik a hibákat.",
-      "hint": "kitesz, adverbial participle",
-      "english": "Subjecting the theory to experimental refutation, the researchers look for mistakes.",
+      "sentence": "A számítás bizonyító erejű, _____, hogy független méréssel is megismételhető.",
+      "hint": "provided that, first word",
+      "answer": "feltéve",
+      "english": "The calculation is conclusive, provided that it is reproducible by an independent measurement.",
       "teaches": [
-        "participle-actions"
-      ],
-      "answers": [
-        "kitéve"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -39,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "cáfolhatóság",
-          "falsifiability"
+          "megismételhető",
+          "repeatable, reproducible"
         ],
         [
-          "fallibilizmus",
-          "fallibilism"
+          "ellenpróba",
+          "cross-check, control test"
         ],
         [
-          "demarkációs vonal",
-          "demarcation line"
+          "hibahatár",
+          "margin of error"
         ],
         [
-          "dogmatizmus",
-          "dogmatism"
+          "kísérleti eredmény",
+          "experimental result"
+        ],
+        [
+          "bizonyító erejű",
+          "conclusive, evidential"
         ]
       ],
       "teaches": [
@@ -64,15 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A tévedést _____ a tudós megőrzi a hitelét.",
-      "hint": "beismer, adverbial participle",
-      "english": "By admitting the mistake, the scientist keeps his credibility.",
+      "sentence": "Az első ellenpróba még nem _____ meg véglegesen a korábbi feltételezést.",
+      "hint": "erősít, 3sg definite present, split prefix",
+      "answer": "erősíti",
+      "english": "The first cross-check does not yet conclusively confirm the earlier assumption.",
       "teaches": [
-        "participle-actions"
-      ],
-      "answers": [
-        "beismerve",
-        "elismerve"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -81,98 +80,98 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "cáfolhatatlan",
-        "állításokat",
-        "elutasítva",
+        "Csupán",
+        "egy",
+        "új",
+        "ellenpróba",
+        "zárja",
+        "ki",
         "a",
-        "tudomány",
-        "elválik",
-        "a",
-        "dogmától."
+        "mérési",
+        "hibát."
       ],
       "solution": [
-        "A",
-        "cáfolhatatlan",
-        "állításokat",
-        "elutasítva",
+        "Csupán",
+        "egy",
+        "új",
+        "ellenpróba",
+        "zárja",
+        "ki",
         "a",
-        "tudomány",
-        "elválik",
-        "a",
-        "dogmától."
+        "mérési",
+        "hibát."
       ],
-      "english": "Rejecting claims that cannot be refuted, science separates itself from dogma.",
+      "english": "Only a new cross-check rules out the measurement error.",
       "teaches": [
-        "participle-actions"
+        "preverb-nuance-c1"
       ]
     },
     {
-      "id": "c1-34-02-dialogue-6",
+      "id": "c1-34-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A kísérleti eredmény meggyőző, kivéve, ha a hibahatár túllépi a határértéket.",
+      "english": "The experimental result is convincing, unless the margin of error exceeds the threshold.",
+      "teaches": [
+        "felteve-hogy-kiveve-ha"
+      ]
+    },
+    {
+      "id": "c1-34-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Biológus",
-          "text": "Miért kell egy elméletet újra és újra próbára tenni?"
+          "speaker": "Témavezető",
+          "text": "Közzétehetjük már a számításokat a konferencia előtt?"
         },
         {
-          "speaker": "Filozófus",
-          "text": "A jó tudós a hibát _____, és így tanul belőle."
-        },
-        {
-          "speaker": "Biológus",
-          "text": "Értem, a hibából is lehet tudást nyerni."
+          "speaker": "PhD-hallgató",
+          "text": "Igen, _____, hogy az utolsó ellenpróba is megismételhető marad."
         }
       ],
       "options": [
-        "beismerve",
-        "beismerni",
-        "beismerés"
+        "feltéve",
+        "miközben",
+        "ezáltal"
       ],
       "correct": 0,
       "teaches": [
-        "participle-actions"
-      ],
-      "distractor_skills": {
-        "1": "building-the-infinitive-the-suffix-ni",
-        "2": "nominalization"
-      }
+        "felteve-hogy-kiveve-ha"
+      ]
     },
     {
-      "id": "c1-34-02-production-7",
+      "id": "c1-34-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about how a scientist treats a theory, with a *-va/-ve* participle.",
-          "answer": "Az elméletet cáfolatnak kitéve a tudós ellenőrzi, hogy igaz-e."
+          "prompt": "Write one sentence stating when a result counts as conclusive, using 'feltéve, hogy' or 'kivéve, ha'.",
+          "answer": "A mérés bizonyító erejű, kivéve, ha a külső hőmérséklet megnöveli a hibahatárt."
         }
       ],
       "teaches": [
-        "participle-actions"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-34-02-check-8",
+      "id": "c1-34-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence splits the prefix correctly after 'nem'?",
       "options": [
-        "A hibát elismerve a kutató újra elvégzi a kísérletet.",
-        "A hibát elismerni a kutató újra elvégzi a kísérletet.",
-        "A hiba elismerve a kutató újra elvégzi a kísérletet."
+        "Ez az egyetlen példa még nem megdönti az egész elméletet.",
+        "Ez az egyetlen példa még nem dönti meg az egész elméletet.",
+        "Ez az egyetlen példa még dönti nem meg az egész elméletet."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "participle-actions"
-      ],
-      "distractor_skills": {
-        "1": "building-the-infinitive-the-suffix-ni"
-      }
+        "preverb-nuance-c1"
+      ]
     }
   ]
 }

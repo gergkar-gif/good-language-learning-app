@@ -4,17 +4,17 @@
     {
       "id": "c1-26-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'véleménypluralizmus'?",
+      "question": "Which sentence shows correct case governance with a press-ethics adjective or verb?",
       "options": [
-        "Sokféle vélemény jelenhet meg a nyilvánosságban.",
-        "Csak a kormány véleménye jelenhet meg.",
-        "A lapok nem közölhetnek véleményt."
+        "A szerkesztőség felelős a tájékoztatás hitelességéről.",
+        "A szerkesztőség felelős a tájékoztatás hitelességével.",
+        "A szerkesztőség felelős a tájékoztatás hitelességéért."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-press-freedom-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -22,13 +22,13 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A sajtónak tárgyilagosan _____ tájékoztatnia a közvéleményt.",
-      "hint": "must (impersonal obligation)",
-      "english": "The press must inform the public objectively.",
+      "sentence": "A szerkesztőség nyíltan elhatárolódik a részrehajló _____.",
+      "hint": "opinion shaping, ablative -tól/-től",
+      "answer": "véleményformálástól",
+      "english": "The editorial board openly distances itself from biased opinion shaping.",
       "teaches": [
-        "kell-infinitive"
-      ],
-      "answer": "kell"
+        "verb-case-governance-c1"
+      ]
     },
     {
       "id": "c1-26-04-controlled-3",
@@ -37,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "polgári nyilvánosság",
-          "a szabad polgárok érvelő vitáinak tere"
+          "sajtóetika",
+          "press ethics"
         ],
         [
-          "deliberatív demokrácia",
-          "érveken és közös vitán alapuló döntéshozatal"
+          "visszhangkamra",
+          "echo chamber"
         ],
         [
-          "sajtóetikai kódex",
-          "újságírói szakmai és erkölcsi szabályzat"
+          "véleményformálás",
+          "opinion shaping"
         ],
         [
-          "véleménypluralizmus",
-          "különböző álláspontok egyidejű jelenléte"
+          "elbagatellizál",
+          "to downplay, trivialise"
+        ],
+        [
+          "nyilvánosságra hoz",
+          "to make public, disclose"
         ]
       ],
       "teaches": [
@@ -62,12 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A szerkesztő nem _____ alá az igazságot politikai érdekeknek.",
-      "hint": "alárendel, may, he/she, definite object",
-      "answer": "rendelheti",
-      "english": "The editor may not subordinate the truth to political interests.",
+      "sentence": "A lap olyan dokumentumot _____ nyilvánosságra, amelyet sokan elbagatellizáltak.",
+      "hint": "brought, past indefinite 3sg of hoz",
+      "answer": "hozott",
+      "english": "The paper disclosed a document that many had downplayed.",
       "teaches": [
-        "potential-hat-het"
+        "definite-indefinite-complex"
       ]
     },
     {
@@ -77,85 +81,92 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "sajtó",
-        "köteles",
-        "tárgyilagosan",
-        "tájékoztatni",
+        "mérvadó",
+        "szerkesztőség",
+        "ragaszkodik",
         "a",
-        "közvéleményt."
+        "sajtóetika",
+        "alapelveihez."
       ],
       "solution": [
         "A",
-        "sajtó",
-        "köteles",
-        "tárgyilagosan",
-        "tájékoztatni",
+        "mérvadó",
+        "szerkesztőség",
+        "ragaszkodik",
         "a",
-        "közvéleményt."
+        "sajtóetika",
+        "alapelveihez."
       ],
-      "english": "The press is obliged to inform the public objectively.",
+      "english": "The reputable editorial board insists on the basic principles of press ethics.",
       "teaches": [
-        "formal-obligation"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-26-04-dialogue-6",
+      "id": "c1-26-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A közösségi média könnyen visszhangkamrát épít, de a jó újságíró tartózkodik a túlzó ítéletektől.",
+      "english": "Social media easily builds an echo chamber, but a good journalist refrains from extreme verdicts.",
+      "teaches": [
+        "definite-indefinite-complex"
+      ]
+    },
+    {
+      "id": "c1-26-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Médiaetikus",
-          "text": "Mit tegyen a főszerkesztő, ha a tulajdonos beleszól egy cikkbe?"
-        },
-        {
           "speaker": "Főszerkesztő",
-          "text": "A főszerkesztő nem _____ a tulajdonos nyomásának; védenie kell a függetlenséget."
+          "text": "Miért halogatjuk ennek a kényes szerződésnek a közlését?"
         },
         {
-          "speaker": "Médiaetikus",
-          "text": "Ez a szabad sajtó alapja."
+          "speaker": "Munkatárs",
+          "text": "Semmi okunk nincs rá; holnap _____ a teljes szöveget."
         }
       ],
       "options": [
-        "engedhet",
-        "engedhetnek",
-        "engedni"
+        "nyilvánosságra hozzuk",
+        "nyilvánosságra hozunk",
+        "elbagatellizálunk"
       ],
       "correct": 0,
       "teaches": [
-        "potential-hat-het"
+        "definite-indefinite-complex"
       ]
     },
     {
-      "id": "c1-26-04-production-7",
+      "id": "c1-26-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a duty of the press, with *köteles* or *kell*.",
-          "answer": "A sajtó köteles tárgyilagosan tájékoztatni a közvéleményt."
+          "prompt": "Write one sentence using 'tartózkodik valamitől' or 'ragaszkodik valamihez' about journalistic ethics.",
+          "answer": "A független újságíró ragaszkodik a sajtóetika szabályaihoz, és tartózkodik attól, hogy elbagatellizálja a tényeket."
         }
       ],
       "teaches": [
-        "formal-obligation"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-26-04-check-8",
+      "id": "c1-26-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Why does 'tudja, hogy a visszhangkamra torzítja a képet' take the definite verb 'tudja'?",
       "options": [
-        "A szerkesztőségnek tárgyilagosan kell tájékoztatnia az olvasókat.",
-        "A szerkesztőségnek tárgyilagosan kell tájékoztatnom az olvasókat.",
-        "A szerkesztőség tárgyilagosan kell tájékoztatnia az olvasókat."
+        "Because 'visszhangkamra' is a proper noun requiring definite endings.",
+        "Because 'hogy'-clauses count as definite objects for verbs like 'tud'.",
+        "Because every verb placed before a comma must take the definite form."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "inflected-infinitives"
+        "definite-indefinite-complex"
       ]
     }
   ]

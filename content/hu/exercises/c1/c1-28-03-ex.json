@@ -4,17 +4,17 @@
     {
       "id": "c1-28-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'modális váltás'?",
+      "question": "Which sentence naturally uses a spoken discourse particle during a platform delay?",
       "options": [
-        "A forgalom áttérése a közútról a vasútra.",
-        "Az elektromos autók töltőállomásainak építése.",
-        "A jegyárak emelése a hétvégén."
+        "Vágányzár miatt a társaság kénytelen módosítani a menetrendet.",
+        "A műszaki hiba elhárítása után megszűnik a sebességkorlátozás.",
+        "Ugyebár egész héten szóltak a vágányzárról, mégis mindenki meglepődik."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-railway-modernization-vocab"
+        "spoken-discourse-particles"
       ]
     },
     {
@@ -22,15 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A kamionforgalommal _____ a vasút kevesebb energiát fogyaszt.",
-      "hint": "contrary to",
-      "english": "In contrast with truck traffic, rail consumes less energy.",
+      "sentence": "_____ nem a felsővezeték hibája volt a legrosszabb, hanem a lassú tájékoztatás.",
+      "hint": "spoken particle: actually, strictly speaking",
+      "answer": "Tulajdonképpen",
+      "english": "Actually it wasn't the overhead-line fault that was worst, but the slow information.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "szemben",
-        "ellentétben"
+        "spoken-discourse-particles"
       ]
     },
     {
@@ -40,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "modális váltás",
-          "forgalom átterelése közútról kötöttpályára"
+          "vágányzár",
+          "track closure"
         ],
         [
-          "karbonlábnyom",
-          "közlekedés által kibocsátott üvegházhatású gáz"
+          "felsővezeték",
+          "overhead power line"
         ],
         [
-          "külső környezeti kár",
-          "zaj, légszennyezés és baleseti költségek"
+          "műszaki hiba",
+          "technical fault"
         ],
         [
-          "klímasemlegesség",
-          "zéró nettó károsanyag-kibocsátás elérése"
+          "sebességkorlátozás",
+          "speed restriction"
+        ],
+        [
+          "torlódás",
+          "congestion, traffic jam"
         ]
       ],
       "teaches": [
@@ -65,16 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A busz a városon belül gyors, a vonat _____ a távolsági utakon.",
-      "hint": "however",
-      "english": "The bus is fast inside the city; the train, however, on long-distance journeys.",
+      "sentence": "Végül _____ jobb, ha elindulunk korábban, mert a vágányzár miatt nagy a torlódás.",
+      "hint": "second word of 'after all'",
+      "answer": "is",
+      "english": "After all, it's better if we leave earlier, because the congestion from the track closure is heavy.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "viszont",
-        "azonban",
-        "ellenben"
+        "spoken-discourse-particles"
       ]
     },
     {
@@ -83,94 +80,100 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Míg",
-        "a",
-        "kamion",
-        "a",
-        "közúton",
-        "halad,",
-        "addig",
-        "a",
-        "tehervonat",
-        "a",
-        "síneken."
+        "A",
+        "műszaki",
+        "hiba",
+        "miatt",
+        "ideiglenes",
+        "sebességkorlátozás",
+        "lépett",
+        "életbe."
       ],
       "solution": [
-        "Míg",
-        "a",
-        "kamion",
-        "a",
-        "közúton",
-        "halad,",
-        "addig",
-        "a",
-        "tehervonat",
-        "a",
-        "síneken."
+        "A",
+        "műszaki",
+        "hiba",
+        "miatt",
+        "ideiglenes",
+        "sebességkorlátozás",
+        "lépett",
+        "életbe."
       ],
-      "english": "While the truck runs on the road, the freight train runs on rails.",
+      "english": "Because of the technical fault, a temporary speed restriction came into effect.",
       "teaches": [
-        "contrastive-discourse-markers"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-28-03-dialogue-6",
+      "id": "c1-28-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Ugyebár amikor egyetlen felsővezeték elszakad, az egész vonalon megáll a forgalom és kialakul a torlódás.",
+      "options": [
+        "A commuter notes that once a single overhead line breaks, the whole line backs up.",
+        "An official notice promises repairs will finish smoothly before peak traffic begins.",
+        "The station manager announces extra trains will bypass the speed restriction tonight."
+      ],
+      "correct": 0,
+      "teaches": [
+        "spoken-discourse-particles"
+      ]
+    },
+    {
+      "id": "c1-28-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Zöld aktivista",
-          "text": "Miért jobb a vasút a teherszállításra?"
+          "speaker": "Kolléga",
+          "text": "Hallottad, mit mondott a hangosbemondó a nyolcas vágányról?"
         },
         {
-          "speaker": "Közgazdász",
-          "text": "_____ a kamion sok üzemanyagot fogyaszt, addig a vonat kevesebbet."
-        },
-        {
-          "speaker": "Zöld aktivista",
-          "text": "Akkor érdemes a vasútba fektetni."
+          "speaker": "Ingázó",
+          "text": "Hát, _____ már megint műszaki hiba van, úgyhogy késünk."
         }
       ],
       "options": [
-        "Míg",
-        "Mivel",
-        "Ha"
+        "ebből következően",
+        "végül is úgy tűnik,",
+        "tekintettel erre"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "contrastive-discourse-markers"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-28-03-production-7",
+      "id": "c1-28-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence that contrasts two ways of travelling, with *viszont*, *szemben* or *míg … addig*.",
-          "answer": "A busz a városon belül gyors, a vonat viszont a távolsági utakon."
+          "prompt": "Rewrite the official line 'Műszaki hiba miatt sebességkorlátozás él' as casual commuter speech using 'ugyebár' or 'tulajdonképpen'.",
+          "answer": "Tulajdonképpen már megint műszaki hiba van, úgyhogy lassan vánszorgunk a sebességkorlátozás miatt."
         }
       ],
       "teaches": [
-        "contrastive-discourse-markers"
+        "register-shifting-c1"
       ]
     },
     {
-      "id": "c1-28-03-check-8",
+      "id": "c1-28-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat fejez ki ellentétet?",
+      "question": "Which sentence keeps consistent official announcement register without colloquial particles?",
       "options": [
-        "A busz a városon belül gyors, a vonat viszont a távolsági utakon.",
-        "A busz a városon belül gyors, a vonat ezért a távolsági utakon.",
-        "A busz a városon belül gyors, a vonat tehát a távolsági utakon."
+        "Ugyebár vágányzár miatt a társaság pótlóbuszokat indít.",
+        "Végül is vágányzár miatt a vonatok helyett pótlóbuszok mennek.",
+        "Vágányzár miatt a vonatok helyett pótlóbuszok közlekednek."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "contrastive-discourse-markers"
+        "register-shifting-c1"
       ]
     }
   ]

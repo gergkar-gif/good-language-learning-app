@@ -4,56 +4,48 @@
     {
       "id": "c1-26-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az 'öncenzúra'?",
+      "question": "Which sentence uses a conclusive marker to summarise the role of investigative reporting?",
       "options": [
-        "Az író maga korlátozza azt, amit leír.",
-        "A cenzúrahivatal betiltja a könyvet.",
-        "Az író minden szövegét megmutatja a kiadónak."
+        "Állítólag egy sajtóorgánum megpróbálta eltussolni a tegnapi jelentést.",
+        "Előbb az oknyomozás, majd a reggeli lapszemle jelenik meg az oldalon.",
+        "Összességében az oknyomozás és a lapszemle erősíti a médiaműveltséget."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-press-freedom-vocab"
+        "conclusive-markers"
       ]
     },
     {
       "id": "c1-26-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A tudósító szakmailag _____ dolgozott a fenyegetések ellenére.",
-      "hint": "irreproachably",
-      "english": "The correspondent worked in a professionally irreproachable way despite the threats.",
-      "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "feddhetetlenül",
-        "kifogástalanul"
-      ]
-    },
-    {
-      "id": "c1-26-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "szellemi konformizmus",
-          "a hatalomhoz való elvtelen igazodás"
+          "médiaműveltség",
+          "media literacy"
         ],
         [
-          "öncenzúra",
-          "a belső félelemből fakadó önkorlátozás"
+          "publicista",
+          "columnist, opinion writer"
         ],
         [
-          "nyelvrontás",
-          "a szavak értelmének szándékos eltorzítása propagandával"
+          "oknyomozás",
+          "investigative reporting"
         ],
         [
-          "polgári ethosz",
-          "a független, felelős polgár erkölcsi tartása"
+          "lapszemle",
+          "press review"
+        ],
+        [
+          "eltussol",
+          "to hush up, cover up"
+        ],
+        [
+          "sajtóorgánum",
+          "media outlet"
         ]
       ],
       "teaches": [
@@ -61,16 +53,29 @@
       ]
     },
     {
+      "id": "c1-26-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "Végső _____ a tudatos olvasó nem hisz el minden címsort ellenőrzés nélkül.",
+      "hint": "fixed conclusive expression: ultimately",
+      "answer": "soron",
+      "english": "Ultimately, an informed reader does not believe every headline without verification.",
+      "teaches": [
+        "conclusive-markers"
+      ]
+    },
+    {
       "id": "c1-26-05-practice-4",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A legszigorúbb mércével _____ ez a cikk nem tisztességes.",
-      "hint": "mér, adverbial participle",
-      "answer": "mérve",
-      "english": "Measured by the strictest standard, this article is not honest.",
+      "sentence": "A publicista feladata nem a hírek elhallgatása, _____ a tiszta mérlegelés.",
+      "hint": "adversative connector after negation: but rather",
+      "answer": "hanem",
+      "english": "A columnist's task is not silencing news, but clear weighing of facts.",
       "teaches": [
-        "participle-actions"
+        "rhetorical-argument"
       ]
     },
     {
@@ -80,74 +85,102 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "riporter",
-        "szakmailag",
-        "feddhetetlenül",
-        "dolgozott",
+        "reggeli",
+        "lapszemle",
+        "megmutatja,",
+        "mit",
+        "próbál",
+        "eltussolni",
         "a",
-        "fenyegetések",
-        "ellenére."
+        "sajtóorgánum."
       ],
       "solution": [
         "A",
-        "riporter",
-        "szakmailag",
-        "feddhetetlenül",
-        "dolgozott",
+        "reggeli",
+        "lapszemle",
+        "megmutatja,",
+        "mit",
+        "próbál",
+        "eltussolni",
         "a",
-        "fenyegetések",
-        "ellenére."
+        "sajtóorgánum."
       ],
-      "english": "The reporter worked in a professionally irreproachable way despite the threats.",
+      "english": "The morning press review shows what the media outlet tries to hush up.",
       "teaches": [
-        "scalar-adverbs"
+        "rhetorical-argument"
       ]
     },
     {
       "id": "c1-26-05-reading-6",
       "type": "multiple-choice",
       "category": "reading",
-      "stage": "context",
-      "question": "Mikor hagyta el Márai Sándor Magyarországot?",
+      "stage": "reading",
+      "question": "Mit tekintett Márai Sándor az író legfőbb kötelességének a Naplóban?",
       "options": [
-        "1948-ban.",
-        "1943-ban.",
-        "1956-ban."
+        "A pontos megnevezést és az őszinte tényközlést nehéz időkben is.",
+        "A gyors politikai állásfoglalást és a hangos jelszavak ismétlését.",
+        "A külföldi napilapok napi lapszemléinek szó szerinti fordítását."
       ],
-      "correct": 0,
+      "correct": 0
+    },
+    {
+      "id": "c1-26-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Miért tekinthető a Napló ma is hasznos olvasmánynak a médiaműveltség szempontjából?",
+      "options": [
+        "Mert hosszú statisztikai táblázatokkal mutatja be a háborús sajtót.",
+        "Mert különválasztja a tényeket a szenzációtól, és önkritikára tanít.",
+        "Mert részletes tanácsokat ad a digitális újságírás technikai oldaláról."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-26-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Összességében nem elég gyorsan olvasni a híreket; a valódi médiaműveltség kritikus mérlegelést kíván.",
+      "options": [
+        "Overall, reading news fast helps readers ignore biased opinion pieces effortlessly.",
+        "Overall, press reviews replace the need for any serious investigative journalism.",
+        "Overall, reading the news quickly is not enough; real media literacy requires critical judgment."
+      ],
+      "correct": 2,
       "teaches": [
-        "c1-press-freedom-vocab"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-26-05-production-7",
+      "id": "c1-26-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence that judges a text or a person's conduct with a degree adverb (*szakmailag feddhetetlenül*, *erkölcsileg mélységesen aggályos*).",
-          "answer": "A cikk erkölcsileg mélységesen aggályos."
+          "prompt": "Write one concluding sentence about Márai's lesson for modern readers using 'összességében' or 'végső soron'.",
+          "answer": "Összességében Márai naplója arra tanít, hogy a sajtóorgánumok felelőssége mellett az olvasók médiaműveltsége is döntő."
         }
       ],
       "teaches": [
-        "scalar-adverbs"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-26-05-check-8",
+      "id": "c1-26-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja azt, hogy a riporter kifogástalanul dolgozott?",
+      "question": "Which antithesis properly contrasts appearance with journalistic responsibility?",
       "options": [
-        "A riporter szakmailag feddhetetlenül dolgozott.",
-        "A riporter szakmailag aggályosan dolgozott.",
-        "A riporter szakmailag alig dolgozott."
+        "Az oknyomozás nem csupán látványos műfaj, hanem a közérdek védelme.",
+        "Az oknyomozás csupán nem látványos műfaj, hanem a közérdek védelme.",
+        "Az oknyomozás nem csupán látványos műfaj, és ezért védi a közérdeket."
       ],
       "correct": 0,
       "teaches": [
-        "scalar-adverbs"
+        "rhetorical-argument"
       ]
     }
   ]

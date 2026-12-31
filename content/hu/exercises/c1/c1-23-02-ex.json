@@ -4,17 +4,17 @@
     {
       "id": "c1-23-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az 'eklektika'?",
+      "question": "Which sentence expresses low likelihood accurately with *aligha*?",
       "options": [
-        "Több régi stílus egy épületen.",
-        "Díszítés nélküli, egyszerű forma.",
-        "Csak népi díszítésű épületek."
+        "Pályázat nélkül a homlokzatfelújítás aligha valósul meg idén.",
+        "Pályázat nélkül a homlokzatfelújítás aligha nem valósul meg idén.",
+        "Pályázat nélkül a homlokzatfelújítás aligha se valósul meg idén."
       ],
       "correct": 0,
       "teaches": [
-        "c1-urban-preservation-vocab"
+        "epistemic-modality"
       ]
     },
     {
@@ -22,12 +22,16 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A Zsolnay-kerámiával gazdagon _____ tetőzet a magyar szecesszió jelképévé vált.",
-      "hint": "díszít, past participle",
-      "answer": "díszített",
-      "english": "The roof richly adorned with Zsolnay ceramic became the symbol of Hungarian Secession.",
+      "sentence": "A társasházi közgyűlés _____ jövő hónapban dönt a belső udvar felújításáról.",
+      "hint": "presumably, likely",
+      "answers": [
+        "feltehetőleg",
+        "feltehetően",
+        "valószínűleg"
+      ],
+      "english": "The condominium residents' meeting will presumably decide next month on renovating the inner courtyard.",
       "teaches": [
-        "participial-clauses"
+        "epistemic-modality"
       ]
     },
     {
@@ -37,20 +41,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "historizmus",
-          "múltbeli történelmi korok stílusait felelevenítő építészet"
+          "kovácsoltvas erkély",
+          "wrought-iron balcony"
         ],
         [
-          "szecesszió",
-          "organikus, növényi formákat alkalmazó újító stílus"
+          "homlokzatfelújítás",
+          "facade renovation"
         ],
         [
-          "Zsolnay kerámia",
-          "időjárásálló, mázas pirogránit díszítőelem"
+          "társasházi közgyűlés",
+          "residents' meeting"
         ],
         [
-          "stukkó",
-          "gipszből formált domborműves homlokzati dísz"
+          "belső udvar",
+          "inner courtyard"
+        ],
+        [
+          "műemléki érték",
+          "heritage value"
         ]
       ],
       "teaches": [
@@ -60,14 +68,14 @@
     {
       "id": "c1-23-02-practice-4",
       "type": "fill-blank",
-      "category": "grammar",
+      "category": "vocabulary",
       "stage": "practice",
-      "sentence": "A boltívesen _____ kapualjak a pesti bérházak rejtett kincsei.",
-      "hint": "kiképez, past participle",
-      "answer": "kiképzett",
-      "english": "The vaultedly formed gateways are the hidden treasures of Pest apartment houses.",
+      "sentence": "A ház régi kapuja és díszes kovácsoltvas _____ kiemelkedő műemléki értéket képvisel.",
+      "hint": "balcony, possessive singular",
+      "answer": "erkélye",
+      "english": "The building's old gate and ornate wrought-iron balcony represent outstanding heritage value.",
       "teaches": [
-        "participial-clauses"
+        "c1-urban-preservation-vocab"
       ]
     },
     {
@@ -77,81 +85,96 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "díszesen",
-        "megformált",
-        "homlokzatok",
-        "lenyűgözik",
-        "az",
-        "embereket."
+        "teljes",
+        "homlokzatfelújítás",
+        "aligha",
+        "készül",
+        "el",
+        "a",
+        "tél",
+        "előtt."
       ],
       "solution": [
         "A",
-        "díszesen",
-        "megformált",
-        "homlokzatok",
-        "lenyűgözik",
-        "az",
-        "embereket."
+        "teljes",
+        "homlokzatfelújítás",
+        "aligha",
+        "készül",
+        "el",
+        "a",
+        "tél",
+        "előtt."
       ],
-      "english": "Ornately formed facades impress people.",
+      "english": "The complete facade renovation is unlikely to finish before winter.",
       "teaches": [
-        "participial-clauses"
+        "epistemic-modality"
       ]
     },
     {
-      "id": "c1-23-02-dialogue-6",
+      "id": "c1-23-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A belső udvar felújítása bizonyára megőrzi a régi bérház műemléki értékét.",
+      "english": "The renovation of the inner courtyard will surely preserve the old apartment building's heritage value.",
+      "teaches": [
+        "epistemic-modality"
+      ]
+    },
+    {
+      "id": "c1-23-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Művészettörténész",
-          "text": "Mi teszi egyedivé a Postatakarékpénztár épületét?"
+          "speaker": "Ilona",
+          "text": "Szerinted megszavazzák holnap a homlokzatfelújítás nagyobb költségkeretét?"
         },
         {
-          "speaker": "Idegenvezető",
-          "text": "A színes kerámiával _____ tető és a népi motívumokkal díszített homlokzat."
+          "speaker": "Zoltán",
+          "text": "Támogatás nélkül _____ kapja meg a többséget a társasházi közgyűlésen."
         }
       ],
       "options": [
-        "borított",
-        "borítva",
-        "borítandó"
+        "aligha",
+        "gyakran",
+        "lassan"
       ],
       "correct": 0,
       "teaches": [
-        "participial-clauses"
+        "epistemic-modality"
       ]
     },
     {
-      "id": "c1-23-02-production-7",
+      "id": "c1-23-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a building with a participle before the noun (for example 'gazdagon díszített').",
-          "answer": "A gazdagon díszített szecessziós palota a város egyik szép épülete."
+          "prompt": "Write one cautious forecast about a building renovation using 'feltehetőleg' or 'aligha'.",
+          "answer": "A társasházi közgyűlés feltehetőleg elfogadja a tervet, de a munka aligha fejeződik be nyárig."
         }
       ],
       "teaches": [
-        "participial-clauses"
+        "epistemic-modality"
       ]
     },
     {
-      "id": "c1-23-02-check-8",
+      "id": "c1-23-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik illik a főnév elé: '_____ homlokzat'?",
+      "question": "Which phrase describes a building detail with a pre-nominal participle in natural C1 order?",
       "options": [
-        "gazdagon díszített",
-        "gazdagon díszítve",
-        "gazdagon díszítendő"
+        "a kifestett lakók által tavaly belső udvar",
+        "az által lakók tavaly kifestett belső udvar",
+        "a lakók által tavaly kifestett belső udvar"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "participial-clauses"
+        "non-finite-stylistics-c1"
       ]
     }
   ]

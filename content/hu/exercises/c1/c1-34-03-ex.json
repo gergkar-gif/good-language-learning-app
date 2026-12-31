@@ -4,17 +4,17 @@
     {
       "id": "c1-34-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az *adatintegritás*?",
+      "question": "Which sentence governs the dative case properly with 'megfelel'?",
       "options": [
-        "Az adatok hitelesek, és senki nem változtatta meg őket.",
-        "Az adatok szépen rendezve vannak egy nagy táblázatban.",
-        "Az adatok minden kutató számára ingyen elérhetők a hálón."
+        "A közlemény mindenben megfelel a szakmai lektorálás szigorú elvárásaira.",
+        "A közlemény mindenben megfelel a szakmai lektorálás szigorú elvárásaitól.",
+        "A közlemény mindenben megfelel a szakmai lektorálás szigorú elvárásainak."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-philosophy-of-science-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -22,15 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A kutató _____ beismerni, ha az adatok nem igazolják az elméletét.",
-      "hint": "obliged (adjective)",
-      "english": "The researcher is obliged to admit it if the data do not confirm his theory.",
+      "sentence": "A szerkesztőség következetesen ragaszkodik a teljes _____ és az átláthatósághoz.",
+      "hint": "adatintegritás + -hoz/-hez/-höz",
+      "answer": "adatintegritáshoz",
+      "english": "The editorial board consistently insists on complete data integrity and transparency.",
       "teaches": [
-        "formal-obligation"
-      ],
-      "answers": [
-        "köteles",
-        "kénytelen"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -40,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "adatintegritás",
-          "data integrity"
-        ],
-        [
           "szakmai lektorálás",
           "peer review"
         ],
         [
-          "kutatási etika",
-          "research ethics"
+          "elfogulatlan",
+          "impartial, unbiased"
         ],
         [
-          "eredmények hamisítása",
-          "falsification of results"
+          "torzítatlan",
+          "undistorted"
+        ],
+        [
+          "adatintegritás",
+          "data integrity"
+        ],
+        [
+          "elfogult",
+          "biased, partial"
         ]
       ],
       "teaches": [
@@ -65,14 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Az adatokat nem _____ meghamisítani.",
-      "hint": "allowed (adjective)",
-      "english": "The data must not be falsified.",
+      "sentence": "A nemzetközi irányelvek _____ a bírálóknak minden összeférhetetlenséget jelezniük kell.",
+      "hint": "under, pursuant to; formal",
+      "answer": "értelmében",
+      "english": "Under the international guidelines, reviewers must declare every conflict of interest.",
       "teaches": [
-        "szabad-infinitive"
-      ],
-      "answers": [
-        "szabad"
+        "official-register"
       ]
     },
     {
@@ -81,96 +80,98 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "folyóirat",
-        "kénytelen",
-        "visszavonni",
-        "a",
-        "cikket,",
-        "ha",
-        "az",
-        "adatok",
-        "hamisak."
+        "Az",
+        "elfogulatlan",
+        "bíráló",
+        "torzítatlan",
+        "adatokra",
+        "támaszkodva",
+        "értékel."
       ],
       "solution": [
-        "A",
-        "folyóirat",
-        "kénytelen",
-        "visszavonni",
-        "a",
-        "cikket,",
-        "ha",
-        "az",
-        "adatok",
-        "hamisak."
+        "Az",
+        "elfogulatlan",
+        "bíráló",
+        "torzítatlan",
+        "adatokra",
+        "támaszkodva",
+        "értékel."
       ],
-      "english": "The journal is forced to withdraw the article if the data are false.",
+      "english": "The impartial reviewer evaluates by relying on undistorted data.",
       "teaches": [
-        "formal-obligation"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-34-03-dialogue-6",
+      "id": "c1-34-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A szakmai lektorálás szabályai értelmében elfogult bírálat nem kerülhet a folyóiratba.",
+      "options": [
+        "Under the rules of peer review, a biased evaluation may not enter the journal.",
+        "According to journal marketing goals, shorter reviews are preferred over detailed ones.",
+        "To save time, editors may publish positive drafts without any peer review."
+      ],
+      "correct": 0,
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-34-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Intézetvezető",
-          "text": "Mit tegyünk, ha a megrendelő másféle eredményt vár?"
+          "speaker": "Szerző",
+          "text": "Miért kérték vissza a kézirat nyers táblázatait is?"
         },
         {
-          "speaker": "Kutató",
-          "text": "Az eredményeket nem szabad a megrendelőhöz _____."
-        },
-        {
-          "speaker": "Intézetvezető",
-          "text": "Rendben, akkor megírom neki a valódi eredményeket."
+          "speaker": "Szerkesztő",
+          "text": "A lap etikai előírásainak _____ minden állítást ellenőriznünk kell."
         }
       ],
       "options": [
-        "igazítani",
-        "igazít",
-        "igazítva"
+        "ellenében",
+        "megfelelően",
+        "közepette"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "szabad-infinitive"
-      ],
-      "distractor_skills": {
-        "1": "present-tense-routine-language",
-        "2": "participle-actions"
-      }
+        "official-register"
+      ]
     },
     {
-      "id": "c1-34-03-production-7",
+      "id": "c1-34-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a researcher's duty, with *köteles* or *kötelessége*.",
-          "answer": "A kutató köteles a valódi adatokat közölni."
+          "prompt": "Write one formal sentence about peer review using 'ragaszkodik valamihez' and 'torzítatlan' or 'elfogulatlan'.",
+          "answer": "A folyóirat ragaszkodik a torzítatlan adatokhoz és az elfogulatlan szakmai lektoráláshoz."
         }
       ],
       "teaches": [
-        "formal-obligation"
+        "verb-case-governance-c1"
       ]
     },
     {
-      "id": "c1-34-03-check-8",
+      "id": "c1-34-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat tilt valamit?",
+      "question": "Which postposition properly completes 'elfogult volt a jelölttel ...'?",
       "options": [
-        "Az adatokat nem szabad meghamisítani.",
-        "Az adatokat lehet gyorsan ellenőrizni.",
-        "Az adatokat kell gyorsan ellenőrizni."
+        "szerint",
+        "mellett",
+        "szemben"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "szabad-infinitive"
+        "verb-case-governance-c1"
       ]
     }
   ]

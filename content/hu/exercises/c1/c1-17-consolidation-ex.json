@@ -6,15 +6,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Mire jó az *Úgy vélhetnénk, hogy …* kezdet?",
+      "question": "Which frame introduces an exception that prevents an agreement from taking effect?",
       "options": [
-        "Óvatosabbá teszi a mondatot.",
-        "Határidőt szab a másik félnek.",
-        "Megtiltja a másik félnek a választ."
+        "miként vitás pont marad nyitva",
+        "kivéve, ha vitás pont marad nyitva",
+        "feltéve, hogy vitás pont marad nyitva"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "diplomatic-softening"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -22,15 +22,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik mondat jelenti azt, hogy az első dolog meg sem történt, amikor a második elkezdődött?",
+      "question": "Which verb form matches a definite *hogy*-clause object?",
       "options": [
-        "Mielőtt még kiadták volna a közleményt, elkezdődött a vita.",
-        "Miután kiadták a közleményt, elkezdődött a vita.",
-        "Amíg kiadták a közleményt, elkezdődött a vita."
+        "Hangsúlyoznak, hogy a területi integritás alapelv.",
+        "Hangsúlyoznának, hogy a területi integritás alapelv.",
+        "Hangsúlyozzák, hogy a területi integritás alapelv."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "b2-temporal-framing"
+        "definite-indefinite-complex"
       ]
     },
     {
@@ -40,24 +40,24 @@
       "stage": "recognize",
       "pairs": [
         [
-          "reálpolitika",
-          "az érdekeket követő külpolitika"
+          "zárónyilatkozat",
+          "closing statement"
         ],
         [
-          "ütközőzóna",
-          "két nagyhatalmat elválasztó terület"
+          "átjárhatóság",
+          "permeability"
         ],
         [
-          "kollektív védelem",
-          "a tagállamok közös védelme támadás esetén"
+          "közös álláspont",
+          "common stance"
         ],
         [
-          "eszkalációs spirál",
-          "egyre keményebb válaszok"
+          "visszavándorlás",
+          "return migration"
         ],
         [
-          "történeti régió",
-          "terület, amelynek közös a hosszú története"
+          "köztes helyzet",
+          "in-between position"
         ]
       ],
       "teaches": [
@@ -67,27 +67,27 @@
     {
       "id": "c1-17-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Egy kisállam számára a diplomáciai _____ általában szűk.",
-      "hint": "room for manoeuvre",
-      "answer": "mozgástér",
-      "english": "For a small state the diplomatic room for manoeuvre is usually narrow.",
+      "sentence": "A társulási szerződés _____ a felek évente felülvizsgálják a határátkelés szabályait.",
+      "hint": "pursuant to, under",
+      "answer": "értelmében",
+      "english": "Under the association agreement, the parties review the border-crossing rules annually.",
       "teaches": [
-        "c1-regional-geopolitics-vocab"
+        "official-register"
       ]
     },
     {
       "id": "c1-17-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Szűcs szerint a Nyugatra a hatalom megosztása és a társadalmi _____ voltak jellemzők.",
-      "hint": "autonomy, plural",
-      "answer": "autonómiák",
-      "english": "According to Szűcs, the West was marked by the sharing of power and by societal autonomies.",
+      "sentence": "A helyi közösségek igényeit _____ új járatokat indítanak a határ menti városok között.",
+      "hint": "felismer, -ván/-vén participle",
+      "answer": "felismervén",
+      "english": "Having recognised the needs of local communities, they are launching new services between border towns.",
       "teaches": [
-        "c1-regional-geopolitics-vocab"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -95,37 +95,36 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "Úgy _____, hogy a válság békés rendezése mindkét szövetség érdeke.",
-      "hint": "vél (to think), with might, 1st person plural",
-      "answer": "vélhetnénk",
-      "english": "One might think that a peaceful settlement of the crisis is in the interest of both alliances.",
+      "sentence": "Miként a régi egyetemek, _____ a mai kutatóintézetek is élő európai hálózatot alkotnak.",
+      "hint": "so, paired with miként",
+      "answer": "akként",
+      "english": "Just as the old universities did, so today's research institutes too form a living European network.",
       "teaches": [
-        "diplomatic-softening"
+        "essay-oratory-style"
       ]
     },
     {
       "id": "c1-17-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "Ahonnan a hideg szél fúj, _____ érkezik a hó is.",
-      "english": "From where the cold wind blows, from there the snow comes too.",
+      "sentence": "A megállapodás előnyös lehet, feltéve, hogy a szomszédos térség érdekei is érvényesülnek.",
+      "english": "The agreement can be advantageous, provided that the interests of the neighbouring region are also upheld.",
       "teaches": [
-        "ahol-amikor"
-      ],
-      "answer": "onnan"
+        "felteve-hogy-kiveve-ha"
+      ]
     },
     {
       "id": "c1-17-consolidation-8",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "Mielőtt még a küldöttek megérkeztek _____, elkezdődött a vita.",
-      "hint": "would have",
-      "answer": "volna",
-      "english": "Before the delegates had even arrived, the argument began.",
+      "sentence": "A közös program hozzájárul a bevándorló közösség gyorsabb _____.",
+      "hint": "beilleszkedés + -hoz/-hez",
+      "answer": "beilleszkedéséhez",
+      "english": "The joint programme contributes to the faster integration of the immigrant community.",
       "teaches": [
-        "b2-temporal-framing"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -133,73 +132,102 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "context",
-      "question": "Melyik szó illik a mondatba? '_____ Nyugaton, akként Közép-Európában is fontos szerepet kaptak a városok.'",
+      "question": "Which sentence replaces an overloaded bureaucratic noun chain with natural formal Hungarian?",
       "options": [
-        "Miként",
-        "Hiába",
-        "Mintha"
+        "A megállapodás végrehajtásának biztosítása érdekében közös ülés kerül összehívásra.",
+        "A felek összeülnek, hogy biztosítsák a megállapodás zökkenőmentes végrehajtását.",
+        "A közös megállapodási végrehajtási biztosítási ülés megtartása válik szükségessé."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "olyan-mint"
+        "official-register"
       ]
     },
     {
       "id": "c1-17-consolidation-10",
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Tudósító",
+          "text": "Biztosra vehető a kétoldalú megállapodás aláírása jövő héten?"
+        },
+        {
+          "speaker": "Tanácsadó",
+          "text": "_____ egyelőre óvatosan fogalmaznék, de jók az esélyek."
+        }
+      ],
+      "options": [
+        "Valószínűleg",
+        "Egyértelműen",
+        "Kétségtelenül"
+      ],
+      "correct": 0,
+      "teaches": [
+        "epistemic-hedging"
+      ]
+    },
+    {
+      "id": "c1-17-consolidation-11",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "produce",
       "tiles": [
         "A",
-        "szövetség",
-        "védelmi",
-        "képességének",
-        "növelése",
-        "közös",
-        "feladat."
+        "visszavándorlás",
+        "nem",
+        "pusztán",
+        "egyéni",
+        "döntés,",
+        "hanem",
+        "térségi",
+        "kérdés."
       ],
       "solution": [
         "A",
-        "szövetség",
-        "védelmi",
-        "képességének",
-        "növelése",
-        "közös",
-        "feladat."
+        "visszavándorlás",
+        "nem",
+        "pusztán",
+        "egyéni",
+        "döntés,",
+        "hanem",
+        "térségi",
+        "kérdés."
       ],
-      "english": "Increasing the alliance's defence capability is a shared task.",
+      "english": "Return migration is not merely an individual decision, but a regional issue.",
       "teaches": [
-        "nominalization"
-      ]
-    },
-    {
-      "id": "c1-17-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write one careful sentence about talks, starting with *Úgy vélhetnénk, hogy …*.",
-          "answer": "Úgy vélhetnénk, hogy a tárgyalás folytatása a kisállamnak is érdeke volna."
-        }
-      ],
-      "teaches": [
-        "diplomatic-softening"
+        "rhetorical-argument"
       ]
     },
     {
       "id": "c1-17-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write one sentence with *Miként … akként …* about Central Europe.",
-          "answer": "Miként Nyugaton, akként Közép-Európában is fontos szerepet kaptak a városok."
+          "prompt": "Write one diplomatic sentence combining 'feltéve, hogy' with 'kölcsönös előny'.",
+          "answer": "A társulási szerződés hosszú távon működőképes, feltéve, hogy mindkét fél számára kölcsönös előnyt teremt."
         }
       ],
       "teaches": [
-        "olyan-mint"
+        "felteve-hogy-kiveve-ha"
+      ]
+    },
+    {
+      "id": "c1-17-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Write one essay sentence using 'miként … akként' to link historical tradition and modern cooperation.",
+          "answer": "Miként egykor a városi privilégiumok, akként ma a határ menti együttműködés is erősíti a térséget."
+        }
+      ],
+      "teaches": [
+        "essay-oratory-style"
       ]
     }
   ]

@@ -4,17 +4,17 @@
     {
       "id": "c1-28-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'pályafelújítás'?",
+      "question": "Which sentence states a mandatory pass condition accurately using *feltéve, hogy*?",
       "options": [
-        "A vasúti pálya megújítása.",
-        "A vasúti jegyek árának emelése.",
-        "Új mozdonyok vásárlása."
+        "A bérlet érvényes a helyközi buszon, feltéve, hogy nem lépi át a zónahatárt.",
+        "A bérlet érvényes a helyközi buszon, feltéve, hogy külön jegyet vesznek rá.",
+        "A bérlet érvényes a helyközi buszon, kivéve, hogy nem lépi át a zónahatárt."
       ],
       "correct": 0,
       "teaches": [
-        "c1-railway-modernization-vocab"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -22,16 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A menetidő csökkentése _____ felújították a pályát.",
-      "hint": "in order to",
-      "english": "To reduce the travel time, they renewed the track.",
+      "sentence": "Az országbérlet szinte minden járaton elfogadott, _____, ha külön helyjegy kell.",
+      "hint": "except, before comma + ha",
+      "answer": "kivéve",
+      "english": "The national pass is accepted on almost every service, unless a separate seat reservation is needed.",
       "teaches": [
-        "formal-purpose"
-      ],
-      "answers": [
-        "céljából",
-        "végett",
-        "érdekében"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -41,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "vasútvillamosítás",
-          "felsővezeték kiépítése a dízelmozdonyok kiváltására"
+          "országbérlet",
+          "national travel pass"
         ],
         [
-          "TEN-T folyosó",
-          "kiemelt páneurópai közlekedési fővonal"
+          "vármegyebérlet",
+          "county travel pass"
         ],
         [
-          "interoperabilitás",
-          "vasúti rendszerek határokon átnyúló műszaki kompatibilitása"
+          "zónahatár",
+          "fare-zone boundary"
         ],
         [
-          "ETCS rendszer",
-          "európai digitális vonatbefolyásoló rendszer"
+          "jegyérvényesítés",
+          "ticket validation"
+        ],
+        [
+          "teljes árú",
+          "full-fare, adult-rate"
         ]
       ],
       "teaches": [
@@ -66,14 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A vasúti biztonság _____ új rendszert építettek ki.",
-      "hint": "in the interest of",
-      "english": "In the interest of railway safety they built a new system.",
+      "sentence": "A vármegyebérlet a helyközi buszon is érvényes, _____, hogy nem lépi át a megyehatárt.",
+      "hint": "provided, before comma + hogy",
+      "answer": "feltéve",
+      "english": "The county pass is valid on the interurban bus too, provided you do not cross the county border.",
       "teaches": [
-        "formal-purpose"
-      ],
-      "answers": [
-        "érdekében"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -83,87 +81,96 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "menetidő",
-        "csökkentése",
-        "érdekében",
-        "felújították",
-        "a",
-        "vasúti",
-        "pályát."
+        "jegyérvényesítés",
+        "elmulasztása",
+        "esetén",
+        "teljes",
+        "árú",
+        "jegyet",
+        "kell",
+        "fizetni."
       ],
       "solution": [
         "A",
-        "menetidő",
-        "csökkentése",
-        "érdekében",
-        "felújították",
-        "a",
-        "vasúti",
-        "pályát."
+        "jegyérvényesítés",
+        "elmulasztása",
+        "esetén",
+        "teljes",
+        "árú",
+        "jegyet",
+        "kell",
+        "fizetni."
       ],
-      "english": "In the interest of reducing travel time, they renewed the railway track.",
+      "english": "If ticket validation is omitted, a full-fare ticket must be paid.",
       "teaches": [
-        "formal-purpose"
+        "official-register"
       ]
     },
     {
-      "id": "c1-28-04-dialogue-6",
+      "id": "c1-28-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A vármegyebérlet kedvező választás, kivéve, ha az utas rendszeresen átlépi a zónahatárt.",
+      "english": "The county pass is a good choice, unless the passenger regularly crosses the zone boundary.",
+      "teaches": [
+        "felteve-hogy-kiveve-ha"
+      ]
+    },
+    {
+      "id": "c1-28-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Közlekedéspolitikus",
-          "text": "Miért kell a fővonalakat villamosítani?"
+          "speaker": "Utas",
+          "text": "Elfogadják a vármegyebérletet ezen az elővárosi buszon?"
         },
         {
-          "speaker": "Főmérnök",
-          "text": "A menetidő csökkentése _____ szükséges a felsővezeték."
-        },
-        {
-          "speaker": "Közlekedéspolitikus",
-          "text": "Akkor pályázunk uniós forrásra."
+          "speaker": "Pénztáros",
+          "text": "Igen, _____ nem utazik túl a kijelölt zónahatáron."
         }
       ],
       "options": [
-        "végett",
-        "végére",
-        "végén"
+        "kivéve, ha ma",
+        "feltéve, hogy",
+        "hacsak már ma"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "formal-purpose"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
-      "id": "c1-28-04-production-7",
+      "id": "c1-28-04-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence that says why a railway line is renewed, with *céljából*, *végett* or *érdekében*.",
-          "answer": "A menetidő csökkentése céljából felújították a vasúti pályát."
+          "prompt": "Write one official fare rule using 'országbérlet' and 'kivéve, ha'.",
+          "answer": "Az országbérlet az összes regionális járaton érvényes, kivéve, ha az adott vonaton külön helyjegy váltása kötelező."
         }
       ],
       "teaches": [
-        "formal-purpose"
+        "official-register"
       ]
     },
     {
-      "id": "c1-28-04-check-8",
+      "id": "c1-28-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja meg, miért újították fel a pályát?",
+      "question": "Which phrasing belongs to official tariff terms rather than casual conversation?",
       "options": [
-        "A pályát a menetidő csökkentése érdekében újították fel.",
-        "A pályát a menetidő csökkentésének ellenére újították fel.",
-        "A pályát a menetidő csökkentéséhez képest újították fel."
+        "Na, ha nincs jegyed, úgyis megbüntetnek.",
+        "Lehet, hogy nem jó ide ez a kis bérlet.",
+        "Jegyérvényesítés hiányában pótdíj fizetendő."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "formal-purpose"
+        "official-register"
       ]
     }
   ]

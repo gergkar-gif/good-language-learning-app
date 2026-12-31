@@ -6,40 +6,32 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik mondat jelenti ezt: 'Guided by fear, a community makes wrong decisions'?",
+      "question": "Which sentence uses a formal framing expression correctly?",
       "options": [
-        "Félelemtől vezérelve a közösség téves döntéseket hoz.",
-        "Félelemtől vezérelt a közösség téves döntéseket hoz.",
-        "Félelemtől vezérlő a közösség téves döntéseket hoz."
+        "A múltfeldolgozásban szempontként az iratanyagot könnyű figyelmen kívül hagyni.",
+        "A múltfeldolgozás miatt szempontjából az iratanyag gyakran vitatott marad.",
+        "A múltfeldolgozás szempontjából az átlátható iratanyag alapvető feltétel."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "evaluative-stance"
-      ],
-      "distractor_skills": {
-        "1": "past-participle-adjective",
-        "2": "present-participle"
-      }
+        "framing-markers"
+      ]
     },
     {
       "id": "c1-31-consolidation-2",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik kifejezés jelenti ezt: 'a story that puts the responsibility on someone else'?",
+      "question": "Which sentence preserves proper Hungarian prefix splitting under focus?",
       "options": [
-        "a felelősséget másra hárító történet",
-        "a felelősséget másra hárítva történet",
-        "a felelősséget másra hárítani történet"
+        "A bizottság nem tussolja el, hanem kivizsgálja a korábbi visszaéléseket.",
+        "A bizottság nem eltussolja, hanem kivizsgálja a korábbi visszaéléseket.",
+        "A bizottság nem tussolja el, hanem vizsgálja ki a korábbi visszaéléseket."
       ],
       "correct": 0,
       "teaches": [
-        "participial-clauses"
-      ],
-      "distractor_skills": {
-        "1": "participle-actions",
-        "2": "building-the-infinitive-the-suffix-ni"
-      }
+        "preverb-nuance-c1"
+      ]
     },
     {
       "id": "c1-31-consolidation-3",
@@ -48,24 +40,24 @@
       "stage": "recognize",
       "pairs": [
         [
-          "politikai hisztéria",
-          "a valóságérzék elvesztése félelem hatására"
+          "emlékezéspolitika",
+          "memory politics"
         ],
         [
-          "bűnbakképzés",
-          "a hibát olyasvalakire tolni, aki nem hibás"
+          "önfelmentés",
+          "self-exoneration"
         ],
         [
-          "igazságtétel",
-          "a múlt bűneinek feltárása és megítélése"
+          "józanság",
+          "level-headedness"
         ],
         [
-          "megbékélés",
-          "a viszály vége a felek között"
+          "iratanyag",
+          "archival record material"
         ],
         [
-          "kisállami nyomorúság",
-          "a kis államok bizonytalan, félelemmel teli helyzete"
+          "eltussol",
+          "to cover up"
         ]
       ],
       "teaches": [
@@ -75,30 +67,27 @@
     {
       "id": "c1-31-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A múlt iratait őrző intézmény: a _____.",
-      "english": "The institution that keeps the records of the past: the archive.",
+      "sentence": "A felek végre elhatárolódtak a múltbeli _____ és a sarkított vádaktól.",
+      "hint": "uszítás + -tól/-től",
+      "answer": "uszítástól",
+      "english": "The parties finally distanced themselves from past incitement and polarised accusations.",
       "teaches": [
-        "c1-historical-trauma-vocab"
-      ],
-      "answers": [
-        "levéltár"
+        "verb-case-governance-c1"
       ]
     },
     {
       "id": "c1-31-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A felelősség átadását másnak _____ nevezzük.",
-      "hint": "felelősséghárítás, name of the act",
-      "english": "Passing responsibility on to someone else is called deflection of responsibility.",
+      "sentence": "A dokumentumok _____ az ügy minden fontos részlete világosan látszik.",
+      "hint": "in light of, based on",
+      "answer": "fényében",
+      "english": "In light of the documents, every important detail of the case is clearly visible.",
       "teaches": [
-        "c1-historical-trauma-vocab"
-      ],
-      "answers": [
-        "felelősséghárításnak"
+        "conclusive-markers"
       ]
     },
     {
@@ -106,29 +95,23 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A vezetők gazdasági _____ döntöttek így, nem félelemből.",
-      "hint": "ok, reason",
-      "english": "The leaders decided so for economic reasons, not out of fear.",
+      "sentence": "A nyilvános vita _____ hozza felszínre az elhallgatott felelősségi kérdéseket.",
+      "hint": "undeniably, evaluative adverb",
+      "answer": "tagadhatatlanul",
+      "english": "Public debate undeniably brings silenced questions of responsibility to the surface.",
       "teaches": [
         "evaluative-stance"
-      ],
-      "answers": [
-        "okból"
       ]
     },
     {
       "id": "c1-31-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "_____ egyesek bűnbakot keresnek, mások a tényeket vizsgálják.",
-      "english": "While some look for a scapegoat, others examine the facts.",
+      "sentence": "Összességében aligha lehet tartós megbékélést építeni őszinte önkorrekció nélkül.",
+      "english": "Overall, lasting reconciliation can scarcely be built without honest self-correction.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "míg",
-        "Míg"
+        "scalar-adverbs"
       ]
     },
     {
@@ -136,13 +119,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "Annak érdekében nyitják meg a levéltárat, _____ a kutatók megismerjék a múltat.",
-      "english": "The archive is opened so that researchers can come to know the past.",
+      "sentence": "A tényeket _____, a történész visszautasította a bűnbakképzést.",
+      "hint": "ismer, formal -ván/-vén participle",
+      "answer": "ismervén",
+      "english": "Knowing the facts, the historian rejected scapegoating.",
       "teaches": [
-        "formal-purpose"
-      ],
-      "answers": [
-        "hogy"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -150,73 +132,104 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "context",
-      "question": "Mit mond az 'ahelyett, hogy' a mondatban: 'Ahelyett, hogy bűnbakot keresnének, megvizsgálják a tényeket'?",
+      "question": "Which sentence shifts naturally from stiff officialese into clear everyday debate?",
       "options": [
-        "Azt, hogy a tények vizsgálata a bűnbakkeresés helyett történik.",
-        "Azt, hogy a bűnbakkeresés a tények vizsgálata miatt történik.",
-        "Azt, hogy a tények vizsgálata a bűnbakkeresés után történik."
+        "Az iratanyag nyilvánosságra hozatala tárgyában döntés születése várható holnap.",
+        "Holnap kiderül, hogy nyilvánosságra hozzák-e végre a régi levéltári iratokat.",
+        "Az ügy vonatkozásában a tájékoztatás kiadása folyamatban van a hivatalban."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "contrastive-discourse-markers"
+        "register-shifting-c1"
       ]
     },
     {
       "id": "c1-31-consolidation-10",
-      "type": "sentence-builder",
-      "category": "grammar",
-      "stage": "produce",
-      "tiles": [
-        "A",
-        "félelem",
-        "alapjaiban",
-        "megváltoztatja",
-        "a",
-        "közösség",
-        "látásmódját."
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Péter",
+          "text": "Szerinted lezárható ez a régi vita egyetlen bizottsági jelentéssel?"
+        },
+        {
+          "speaker": "Anna",
+          "text": "Hát, _____ az idő és a nyílt beszélgetés hoz igazi nyugalmat."
+        }
       ],
-      "solution": [
-        "A",
-        "félelem",
-        "alapjaiban",
-        "megváltoztatja",
-        "a",
-        "közösség",
-        "látásmódját."
+      "options": [
+        "bárhogy",
+        "miközben",
+        "végül is"
       ],
-      "english": "Fear fundamentally changes the community's way of seeing.",
+      "correct": 2,
       "teaches": [
-        "scalar-adverbs"
+        "spoken-discourse-particles"
       ]
     },
     {
       "id": "c1-31-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write two sentences: a participle before the noun about a story, and a contrast with *míg* or *ahelyett, hogy*.",
-          "answer": "A felelősséget másra hárító történetek kényelmesek. Ahelyett, hogy bűnbakot keresnének, megvizsgálják a tényeket."
-        }
+      "type": "sentence-builder",
+      "category": "grammar",
+      "stage": "produce",
+      "tiles": [
+        "Nem",
+        "a",
+        "félelemkeltés,",
+        "hanem",
+        "a",
+        "józanság",
+        "segít",
+        "egy",
+        "érzékeny",
+        "témában."
       ],
+      "solution": [
+        "Nem",
+        "a",
+        "félelemkeltés,",
+        "hanem",
+        "a",
+        "józanság",
+        "segít",
+        "egy",
+        "érzékeny",
+        "témában."
+      ],
+      "english": "Not fearmongering, but level-headedness helps on a sensitive topic.",
       "teaches": [
-        "participial-clauses"
+        "rhetorical-argument"
       ]
     },
     {
       "id": "c1-31-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write one sentence about what fear does to a community, with a scalar adverb.",
-          "answer": "A félelem számottevően torzítja a valóságérzéket."
+          "prompt": "Write a calm public-debate sentence combining a framing phrase with a conclusive marker or scalar adverb.",
+          "answer": "Ami a múltfeldolgozást illeti, végső soron aligha van jobb út a nyílt tanúvallomásnál és a józanságnál."
         }
       ],
       "teaches": [
-        "scalar-adverbs"
+        "conclusive-markers"
+      ]
+    },
+    {
+      "id": "c1-31-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Write one balanced sentence rejecting scapegoating using 'nem ..., hanem ...' and a verb from Lesson 2.",
+          "answer": "Az előrelépéshez nem bűnbakképzésre van szükség, hanem arra, hogy szembenézzünk a felelősségünkkel."
+        }
+      ],
+      "teaches": [
+        "essay-oratory-style"
       ]
     }
   ]

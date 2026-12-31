@@ -4,57 +4,48 @@
     {
       "id": "c1-28-05-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'zónatarifa'?",
+      "question": "Which sentence uses a conclusive marker to evaluate the impact of a fare reform?",
       "options": [
-        "A jegy ára attól függ, hogy hány zónán át utazunk.",
-        "A jegy ára attól függ, hogy hányan utaznak együtt.",
-        "A jegy ára attól függ, hogy mikor vesszük meg."
+        "Összességében a zónatarifa tartósan növelte a vasúti kihasználtságot.",
+        "Előbb a zónatarifa jelent meg, majd új mozdonyok érkeztek a fővonalra.",
+        "Végül is a jegyiroda ma hamarabb bezárt, mint a múlt héten."
       ],
       "correct": 0,
       "teaches": [
-        "c1-railway-modernization-vocab"
+        "conclusive-markers"
       ]
     },
     {
       "id": "c1-28-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A zónatarifa a távolsági utazást _____ megváltoztatta.",
-      "hint": "at its foundations",
-      "english": "The zone tariff changed long-distance travel at its foundations.",
-      "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "alapjaiban",
-        "teljesen",
-        "gyökeresen"
-      ]
-    },
-    {
-      "id": "c1-28-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "vasminiszter",
-          "Baross Gábor beceneve"
+          "szárnyvonal",
+          "branch line"
         ],
         [
-          "zónatarifa-rendszer",
-          "a távolsági utazás díjszabása zónák szerint"
+          "kihasználtság",
+          "ridership, utilisation"
         ],
         [
-          "vasútállamosítás",
-          "a magánvonalak állami tulajdonba vétele"
+          "megközelíthető",
+          "reachable, accessible"
         ],
         [
-          "infrastrukturális aranykor",
-          "a magyar vasútépítés dualizmuskori gyors fejlődése"
+          "tarifarendszer",
+          "fare structure"
+        ],
+        [
+          "közösségi közlekedés",
+          "public transport"
+        ],
+        [
+          "menetidő",
+          "journey time"
         ]
       ],
       "teaches": [
@@ -62,20 +53,29 @@
       ]
     },
     {
+      "id": "c1-28-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "Végső _____ a rövid menetidő és az átlátható tarifa teszi vonzóvá a vasutat.",
+      "hint": "fixed conclusive expression: ultimately",
+      "answer": "soron",
+      "english": "Ultimately, short journey times and a transparent fare structure make rail attractive.",
+      "teaches": [
+        "conclusive-markers"
+      ]
+    },
+    {
       "id": "c1-28-05-practice-4",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Az utasok száma a reform után _____ nőtt.",
-      "hint": "considerably",
-      "english": "The number of passengers grew considerably after the reform.",
+      "sentence": "A reform hatása messze _____ a puszta vasútüzem keretein.",
+      "hint": "prefixed verb, 3sg: reaches beyond",
+      "answer": "túlmutat",
+      "english": "The effect of the reform reaches far beyond the scope of rail operations alone.",
       "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "jelentősen",
-        "számottevően",
-        "drasztikusan"
+        "essay-oratory-style"
       ]
     },
     {
@@ -85,72 +85,102 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "jegyárak",
+        "jól",
+        "megközelíthető",
+        "szárnyvonalak",
+        "tartósan",
+        "erősítik",
         "a",
-        "zónatarifa",
-        "után",
-        "számottevően",
-        "csökkentek."
+        "közösségi",
+        "közlekedést."
       ],
       "solution": [
         "A",
-        "jegyárak",
+        "jól",
+        "megközelíthető",
+        "szárnyvonalak",
+        "tartósan",
+        "erősítik",
         "a",
-        "zónatarifa",
-        "után",
-        "számottevően",
-        "csökkentek."
+        "közösségi",
+        "közlekedést."
       ],
-      "english": "Ticket prices fell considerably after the zone tariff.",
+      "english": "Easily reachable branch lines durably strengthen public transport.",
       "teaches": [
-        "scalar-adverbs"
+        "essay-oratory-style"
       ]
     },
     {
       "id": "c1-28-05-reading-6",
       "type": "multiple-choice",
       "category": "reading",
-      "stage": "context",
-      "question": "Mikor vezették be a zónatarifát?",
+      "stage": "reading",
+      "question": "Mi volt a legfontosabb változás az 1889-es zónatarifa bevezetése után?",
       "options": [
-        "1889. augusztus 1-jén.",
-        "1868. augusztus 1-jén.",
-        "1889. január 1-jén."
+        "A magántársaságok újabb széttagolt menetrendeket vezettek be vidéken.",
+        "A távolsági jegyek ára csökkent, a kihasználtság pedig ugrásszerűen nőtt.",
+        "A vasúti bevételek erősen visszaestek a magasabb felső korlát miatt."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-28-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Miért marad aktuális Baross Gábor öröksége a mai ingázók számára is?",
+      "options": [
+        "Mert ma is a távírda és a kikötők összevonása a fő közlekedési cél.",
+        "Mert a szárnyvonalakat mindenhol felváltották a drágább magánvasutak.",
+        "Mert az érthető tarifa és a megbízható menetidő dönti el a hálózat sikerét."
+      ],
+      "correct": 2
+    },
+    {
+      "id": "c1-28-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Összességében egy egységes tarifarendszer nemcsak a fővonalak, hanem a szárnyvonalak kihasználtságát is növeli.",
+      "options": [
+        "Overall, a unified fare structure raises ridership on branch lines as well as main lines.",
+        "Overall, unified fares are only relevant for freight shipments across the border.",
+        "Overall, lower fares caused branch lines to lose passengers to private operators."
       ],
       "correct": 0,
       "teaches": [
-        "c1-railway-modernization-vocab"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-28-05-production-7",
+      "id": "c1-28-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about the effect of a reform, with a degree adverb (*számottevően*, *jelentősen*, *alapjaiban*).",
-          "answer": "A reform után az utasok száma jelentősen nőtt."
+          "prompt": "Write one concluding essay sentence linking 'tarifarendszer', 'menetidő' and 'végső soron'.",
+          "answer": "Végső soron egy korszerű tarifarendszer csak kiszámítható menetidő mellett teszi igazán népszerűvé a közösségi közlekedést."
         }
       ],
       "teaches": [
-        "scalar-adverbs"
+        "essay-oratory-style"
       ]
     },
     {
-      "id": "c1-28-05-check-8",
+      "id": "c1-28-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja azt, hogy a változás nagy volt?",
+      "question": "Which sentence has elevated essay style suitable for closing a transport policy piece?",
       "options": [
-        "Az utasok száma jelentősen nőtt.",
-        "Az utasok száma alig nőtt.",
-        "Az utasok száma részben nőtt."
+        "Na hát, szóval a vasút megint egész jó lett a régi zónák miatt.",
+        "A zónatarifa tartósan átformálta a távolsági mobilitás működését.",
+        "Hát végül is olcsóbbak lettek a jegyek, ami nem volt rossz ötlet."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "scalar-adverbs"
+        "essay-oratory-style"
       ]
     }
   ]

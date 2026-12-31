@@ -6,15 +6,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik kifejezés mondja meg, milyen szempontból olvassuk a verset?",
+      "question": "Which sentence uses a natural conversational particle while discussing pacing?",
       "options": [
-        "hermeneutikai szempontból vizsgálva",
-        "a lapokat egyenként megszámolva",
-        "a könyvet a polcra visszatéve"
+        "Kissé vontatott volt az eleje, mindazonáltal az előrehaladás sikeres volt.",
+        "Kissé vontatott volt az eleje, de végül is egész jól beindult a cselekmény.",
+        "Kissé vontatott volt az eleje, következésképpen a végén érdekes lett."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "evaluative-stance"
+        "spoken-discourse-particles"
       ]
     },
     {
@@ -22,20 +22,16 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence uses ironic understatement to critique an overpraised bestseller?",
       "options": [
-        "A jelentést megnyitó kép több értelmezést enged.",
-        "A jelentést megnyitani kép több értelmezést enged.",
-        "A jelentést megnyitás kép több értelmezést enged."
+        "A regényt két különböző kiadó is megjelentette rövid időn belül.",
+        "A regény gyorsan fogyott a könyvesboltokban az ünnepi hétvégén.",
+        "A regény annyira eredeti, hogy szinte minden fordulatát láttuk már máshol."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "participial-clauses"
-      ],
-      "distractor_skills": {
-        "1": "building-the-infinitive-the-suffix-ni",
-        "2": "nominalization"
-      }
+        "satire-parody"
+      ]
     },
     {
       "id": "c1-33-consolidation-3",
@@ -44,20 +40,24 @@
       "stage": "recognize",
       "pairs": [
         [
-          "poétikai szemiotika",
-          "a költői jelek és szimbólumok rendszerének elmélete"
+          "olvasat",
+          "reading, interpretation"
         ],
         [
-          "polifónia",
-          "több önálló gondolati szólam egyidejű költői jelenléte"
+          "hangnemváltás",
+          "shift in tone"
         ],
         [
-          "esztétikai humanizmus",
-          "az alkotó morális hűsége az egyetemes emberi értékekhez"
+          "lebilincselő",
+          "gripping, enthralling"
         ],
         [
-          "kánonszintézis",
-          "a világirodalmi remekművek szerves egységbe foglalása"
+          "fordítási hűség",
+          "fidelity in translation"
+        ],
+        [
+          "mértékadó",
+          "authoritative"
         ]
       ],
       "teaches": [
@@ -67,33 +67,27 @@
     {
       "id": "c1-33-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Az írástudóknak kötelességük szót emelni a szellemi _____ ellen minden korban.",
-      "hint": "barbarism",
-      "english": "Intellectuals have a duty to speak up against spiritual barbarism in every era.",
+      "sentence": "A könyv stílusa _____ mondható unalmasnak, sőt tele van meglepő képzettársításokkal.",
+      "hint": "not by any means; scalar negative",
+      "answer": "korántsem",
+      "english": "The book's style cannot by any means be called dull; indeed it is full of surprising associations.",
       "teaches": [
-        "c1-literary-modernism-vocab"
-      ],
-      "answers": [
-        "barbarizmus",
-        "barbárság"
+        "scalar-adverbs"
       ]
     },
     {
       "id": "c1-33-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Az európai irodalom nem több különálló irodalom, hanem egyetlen élő és _____ egység.",
-      "hint": "organic",
-      "english": "European literature is not several separate literatures but a single living and organic unity.",
+      "sentence": "_____ csak minden irodalomkritika ilyen nyitottan és világosan beszélne a könyvekről!",
+      "hint": "if only, optative wish particle",
+      "answer": "Bárcsak",
+      "english": "If only all literary criticism spoke about books this openly and clearly!",
       "teaches": [
-        "c1-literary-modernism-vocab"
-      ],
-      "answers": [
-        "szerves",
-        "organikus"
+        "optative-subjunctive"
       ]
     },
     {
@@ -101,121 +95,137 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A vers képeit szemiotikailag _____ a jelentésrétegeket is megtaláljuk.",
-      "hint": "dekódol, adverbial participle",
-      "english": "Decoding the poem's images semiotically, we also find the layers of meaning.",
+      "sentence": "Jól _____, hogy a két vers között miért él tovább ugyanaz a motívum.",
+      "hint": "we understand, 1pl definite verb ért",
+      "answer": "értjük",
+      "english": "We clearly understand why the same motif lives on between the two poems.",
       "teaches": [
-        "participle-actions"
-      ],
-      "answers": [
-        "dekódolva"
+        "definite-indefinite-complex"
       ]
     },
     {
       "id": "c1-33-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "Az alkotónak erkölcsi _____ a szellem szabadságát őrizni a hatalmi nyomással szemben.",
-      "hint": "kötelesség + -e",
-      "english": "It is the creator's moral duty to preserve the freedom of the spirit against power pressure.",
+      "sentence": "Végső soron egy időtálló alapmű minden korszakban új olvasatot kínál.",
+      "english": "Ultimately, a timeless foundational work offers a new reading in every era.",
       "teaches": [
-        "formal-obligation"
-      ],
-      "answers": [
-        "kötelessége"
+        "conclusive-markers"
       ]
     },
     {
       "id": "c1-33-consolidation-8",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "context",
-      "sentence": "Ahogyan az olvasó változik, _____ változik a vers jelentése is.",
-      "hint": "ahogyan … (correlative word)",
-      "english": "As the reader changes, so does the poem's meaning too.",
+      "sentence": "A szerkesztő végül hagyta, hogy a szerző maga _____ meg a záró fejezet hangnemét.",
+      "hint": "választ, definite subjunctive 3sg",
+      "answer": "válassza",
+      "english": "In the end the editor let the author choose the tone of the closing chapter herself.",
       "teaches": [
-        "c1-literary-modernism-vocab"
-      ],
-      "answers": [
-        "úgy",
-        "akként"
+        "optative-subjunctive"
       ]
     },
     {
       "id": "c1-33-consolidation-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "context",
-      "question": "Mit jelent az, hogy az európai irodalom *szerves egység*?",
+      "question": "Which option shifts a stiff academic judgment into natural everyday speech?",
       "options": [
-        "A részei egymással összefüggenek, mint egy élő test részei.",
-        "A részei ugyanabban az évben jelentek meg ugyanannál a kiadónál.",
-        "A részei ugyanazon a nyelven íródtak, ugyanazon a vidéken."
+        "Tulajdonképpen az a gond, hogy elég laza szerkezetű, így könnyű elveszni benne.",
+        "A szöveg strukturális felépítése az olvasói befogadás tekintetében kihívást jelent.",
+        "A szerkezeti kohézió hiánya számottevően csökkenti az élvezeti értéket."
       ],
       "correct": 0,
       "teaches": [
-        "c1-literary-modernism-vocab"
+        "register-shifting-c1"
       ]
     },
     {
       "id": "c1-33-consolidation-10",
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Olvasó",
+          "text": "Megéri belekezdeni Babits kétkötetes irodalomtörténetébe?"
+        },
+        {
+          "speaker": "Irodalmár",
+          "text": "Mindenképp: _____ egy olyan személyes alapmű, amelyet öröm kézbe venni."
+        }
+      ],
+      "options": [
+        "hadd mondjam el ezt,",
+        "nem éppen rövid, de",
+        "igen rövid és gyors,"
+      ],
+      "correct": 1,
+      "teaches": [
+        "litotes-understatement"
+      ]
+    },
+    {
+      "id": "c1-33-consolidation-11",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "produce",
       "tiles": [
         "A",
-        "szellem",
-        "autonómiájának",
-        "megőrzése",
-        "az",
-        "írástudók",
-        "szent",
-        "kötelessége."
+        "sorok",
+        "között",
+        "egészen",
+        "új",
+        "jelentésréteg",
+        "is",
+        "kiolvasható."
       ],
       "solution": [
         "A",
-        "szellem",
-        "autonómiájának",
-        "megőrzése",
-        "az",
-        "írástudók",
-        "szent",
-        "kötelessége."
+        "sorok",
+        "között",
+        "egészen",
+        "új",
+        "jelentésréteg",
+        "is",
+        "kiolvasható."
       ],
-      "english": "Preserving the autonomy of the spirit is the sacred duty of intellectuals.",
+      "english": "Between the lines, a completely new layer of meaning is discernible too.",
       "teaches": [
-        "formal-obligation"
-      ]
-    },
-    {
-      "id": "c1-33-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write one sentence about a poem, with a participle before the noun.",
-          "answer": "A feszültséget fenntartó kép több értelmezést enged."
-        }
-      ],
-      "teaches": [
-        "participial-clauses"
+        "metaphor"
       ]
     },
     {
       "id": "c1-33-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write one sentence about European literature with *ahogyan … úgy*.",
-          "answer": "Ahogyan a folyók a tengerbe ömlenek, úgy egyesül minden nemzeti irodalom az európai kánonban."
+          "prompt": "Write a short informal book recommendation using a discourse particle ('végül is' or 'tulajdonképpen') and 'átütő' or 'vontatott'.",
+          "answer": "Az első ötven oldal kicsit vontatott, de végül is tulajdonképpen átütő olvasmány lett belőle."
         }
       ],
       "teaches": [
-        "c1-literary-modernism-vocab"
+        "spoken-discourse-particles"
+      ]
+    },
+    {
+      "id": "c1-33-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Write one formal critical sentence using 'számottevően' or 'nem mondható ...' to evaluate a translation.",
+          "answer": "Ez a fordítás korántsem hibátlan, mégis számottevően hívebben adja vissza az eredeti hangnemváltásokat."
+        }
+      ],
+      "teaches": [
+        "essay-oratory-style"
       ]
     }
   ]

@@ -6,13 +6,13 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik mondat fejez ki bizonytalanságot?",
+      "question": "Which sentence hedges an early research finding accurately?",
       "options": [
-        "Nem zárható ki, hogy a kutató tévedett.",
-        "A kutató tévedett, ahogy az adatok mutatják.",
-        "A kutató tévedett, és ez bizonyos."
+        "Ezek az adatok talán valószínűleg biztosan tévesnek bizonyulnak.",
+        "Ezek az adatok biztosan és mindörökre lezárták az egész vitát.",
+        "Ezek az adatok vélhetően még nem bizonyítanak semmit véglegesen."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
         "epistemic-hedging"
       ]
@@ -22,19 +22,16 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence states the single condition required for accepting a claim?",
       "options": [
-        "Az elméletet cáfolatnak kitéve a tudós megvizsgálja, igaz-e.",
-        "Az elméletet cáfolatnak kitenni a tudós megvizsgálja, igaz-e.",
-        "Az elmélet cáfolatnak kitéve a tudós megvizsgálja, igaz-e."
+        "A modell elfogadható, feltéve, hogy más laborban is megismételhető.",
+        "A modell elfogadható, kivéve, ha más laborban is megismételhető.",
+        "A modell elfogadható, jóllehet más laborban is megismételhető."
       ],
       "correct": 0,
       "teaches": [
-        "participle-actions"
-      ],
-      "distractor_skills": {
-        "1": "building-the-infinitive-the-suffix-ni"
-      }
+        "felteve-hogy-kiveve-ha"
+      ]
     },
     {
       "id": "c1-34-consolidation-3",
@@ -43,20 +40,24 @@
       "stage": "recognize",
       "pairs": [
         [
-          "hallgatólagos tudás",
-          "a kimondhatatlan, de a cselekvésben megnyilvánuló mély előtudás"
+          "rutintudás",
+          "tacit know-how"
         ],
         [
-          "falszifikáció",
-          "az elmélet tapasztalati cáfolatának szigorú módszertana"
+          "ellenpróba",
+          "cross-check, control test"
         ],
         [
-          "paradigmaváltás",
-          "az uralkodó tudományos világkép forradalmi összeomlása és megújulása"
+          "elfogulatlan",
+          "impartial, unbiased"
         ],
         [
-          "A tudomány köztársasága",
-          "Polányi tétele a kutatók autonóm, spontán önszerveződéséről"
+          "szemléletes",
+          "vivid, illustrative"
+        ],
+        [
+          "ellenőrizhető",
+          "verifiable"
         ]
       ],
       "teaches": [
@@ -66,31 +67,27 @@
     {
       "id": "c1-34-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A _____ szerint minden tudásunk tévedhet, ezért mindig felül kell vizsgálni.",
-      "hint": "fallibilism",
-      "english": "According to fallibilism, all our knowledge can be wrong, so it must always be re-examined.",
+      "sentence": "Egyetlen sikeres kísérlet még nem zárja _____ a mérési hibát.",
+      "hint": "verbal prefix out, from kizár",
+      "answer": "ki",
+      "english": "A single successful experiment does not yet rule out measurement error.",
       "teaches": [
-        "c1-philosophy-of-science-vocab"
-      ],
-      "answers": [
-        "fallibilizmus"
+        "preverb-nuance-c1"
       ]
     },
     {
       "id": "c1-34-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A tudósok közössége parancsok nélkül, _____ rendben dolgozik együtt.",
-      "hint": "spontaneous",
-      "english": "The community of scientists works together in a spontaneous order, without commands.",
+      "sentence": "A szerkesztők ragaszkodnak a pontos _____ és az átlátható módszertanhoz.",
+      "hint": "adatintegritás + -hoz/-hez/-höz",
+      "answer": "adatintegritáshoz",
+      "english": "The editors insist on accurate data integrity and transparent methodology.",
       "teaches": [
-        "c1-philosophy-of-science-vocab"
-      ],
-      "answers": [
-        "spontán"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -98,29 +95,23 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "Az elméletet cáfolatnak _____ a tudós megvizsgálja, igaz-e.",
-      "hint": "kitesz, adverbial participle",
-      "english": "Subjecting the theory to refutation, the scientist examines whether it is true.",
+      "sentence": "A felülről irányított kutatás _____ a szabad gondolkodással.",
+      "hint": "incompatible; -etlen adjective",
+      "answer": "összeegyeztethetetlen",
+      "english": "Top-down directed research is incompatible with free thinking.",
       "teaches": [
-        "participle-actions"
-      ],
-      "answers": [
-        "kitéve"
+        "productive-word-formation"
       ]
     },
     {
       "id": "c1-34-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "A kutatónak etikai _____ az igazsághoz ragaszkodnia a politikai nyomással szemben.",
-      "hint": "kötelesség, 3sg possessive",
-      "english": "It is the researcher's ethical duty to stay with the truth against political pressure.",
+      "sentence": "Mindazt összevetve egy szemléletes hasonlat érthetővé teszi a bonyolult eredményt.",
+      "english": "All that considered, a vivid analogy makes the complex result understandable.",
       "teaches": [
-        "formal-obligation"
-      ],
-      "answers": [
-        "kötelessége"
+        "conclusive-markers"
       ]
     },
     {
@@ -128,94 +119,119 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "A tudomány fejlődik, _____, hogy a kutatók szabadon dolgozhatnak.",
-      "hint": "conditional conjunction",
-      "english": "Science advances, provided that researchers can work freely.",
+      "sentence": "Jól _____, hogy miért marad fontos a kölcsönös ellenőrzés.",
+      "hint": "we see, 1pl definite verb lát",
+      "answer": "látjuk",
+      "english": "We clearly see why mutual scrutiny remains important.",
       "teaches": [
-        "felteve-hogy-kiveve-ha"
-      ],
-      "answers": [
-        "feltéve"
+        "definite-indefinite-complex"
       ]
     },
     {
       "id": "c1-34-consolidation-9",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "context",
-      "question": "Mit jelent az, hogy *normál tudomány*?",
+      "question": "Which sentence sounds most natural when explaining a finding to a non-specialist audience?",
       "options": [
-        "A kutatás a meglévő paradigma keretei között folyik.",
-        "A kutatás olyan témákkal foglalkozik, amelyeket a diákok ismernek.",
-        "A kutatás hivatalos engedély nélkül, titokban folyik."
+        "Az empirikus validáció tekintetében a replikációs ráta nem elégséges.",
+        "Egyszerűen mondva egyelőre nem sikerült más laborban is ugyanazt kihozni.",
+        "A verifikációs folyamat lezárása további protokolláris ellenőrzést igényel."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-philosophy-of-science-vocab"
+        "register-shifting-c1"
       ]
     },
     {
       "id": "c1-34-consolidation-10",
-      "type": "sentence-builder",
-      "category": "grammar",
-      "stage": "produce",
-      "tiles": [
-        "A",
-        "kutatók",
-        "szabadon",
-        "választanak",
-        "témát,",
-        "kivéve,",
-        "ha",
-        "a",
-        "törvény",
-        "tiltja."
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Diák",
+          "text": "Szóval teljesen biztosak vagyunk abban, hogy nincs hiba a mérésben?"
+        },
+        {
+          "speaker": "Kutató",
+          "text": "Hát, _____ az ellenpróba után már nyugodtabban állíthatjuk."
+        }
       ],
-      "solution": [
-        "A",
-        "kutatók",
-        "szabadon",
-        "választanak",
-        "témát,",
-        "kivéve,",
-        "ha",
-        "a",
-        "törvény",
-        "tiltja."
+      "options": [
+        "ezáltal",
+        "jóllehet",
+        "végül is"
       ],
-      "english": "The researchers choose their topics freely, unless the law forbids it.",
+      "correct": 2,
       "teaches": [
-        "felteve-hogy-kiveve-ha"
+        "spoken-discourse-particles"
       ]
     },
     {
       "id": "c1-34-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write one sentence about a scientist who checks a theory, with a *-va/-ve* participle.",
-          "answer": "A hibát beismerve a kutató újra ellenőrzi az elméletet."
-        }
+      "type": "sentence-builder",
+      "category": "grammar",
+      "stage": "produce",
+      "tiles": [
+        "Nem",
+        "lehet",
+        "véletlen,",
+        "hogy",
+        "a",
+        "kísérleti",
+        "eredmény",
+        "újra",
+        "és",
+        "újra",
+        "ismételhető."
       ],
+      "solution": [
+        "Nem",
+        "lehet",
+        "véletlen,",
+        "hogy",
+        "a",
+        "kísérleti",
+        "eredmény",
+        "újra",
+        "és",
+        "újra",
+        "ismételhető."
+      ],
+      "english": "It cannot be a coincidence that the experimental result is repeatable again and again.",
       "teaches": [
-        "participle-actions"
+        "epistemic-modality"
       ]
     },
     {
       "id": "c1-34-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write one sentence about the freedom of research, with *feltéve, hogy* or *kivéve, ha*.",
-          "answer": "A tudomány szabadon fejlődik, feltéve, hogy a kutatók maguk választhatnak témát."
+          "prompt": "Write one clear sentence explaining a complex finding with 'egyszerűen megfogalmazva' or 'hasonlat', while hedging appropriately.",
+          "answer": "Egyszerűen megfogalmazva egy jó hasonlat sokat segít, de feltehetően még kell egy ellenpróba."
         }
       ],
       "teaches": [
-        "felteve-hogy-kiveve-ha"
+        "epistemic-hedging"
+      ]
+    },
+    {
+      "id": "c1-34-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Write one concluding sentence defending research freedom using 'hadd' or 'végső soron' and 'ellenőrizhető'.",
+          "answer": "Hadd kutassanak szabadon a szakemberek, végső soron az ellenőrizhető kölcsönös bírálat tartja fenn a minőséget."
+        }
+      ],
+      "teaches": [
+        "optative-subjunctive"
       ]
     }
   ]

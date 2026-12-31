@@ -4,17 +4,17 @@
     {
       "id": "c1-31-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'politikai hisztéria' Bibó István kifejezésében?",
+      "question": "Which sentence cleanly frames the topic before stating an opinion?",
       "options": [
-        "Egy közösség eltorzult reakciója a félelemre: elveszíti a valóságérzékét.",
-        "Gyors gazdasági válság, amelyben az árak és a bérek hirtelen esnek.",
-        "Két ország vitája arról, hogy melyikük kapja meg a vitatott területet."
+        "Az emlékezéspolitika mindenképpen fontos, és erről majd később biztosan még beszélünk.",
+        "Ami az emlékezéspolitikát illeti, a nyílt párbeszéd hosszú távon erősebb bizalmat teremt.",
+        "Sokféle vélemény van az emlékezéspolitikáról, de nehéz pontosan megmondani, ki mit gondol."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-historical-trauma-vocab"
+        "framing-markers"
       ]
     },
     {
@@ -22,14 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Félelemtől _____ a közösség könnyen téves döntéseket hoz.",
-      "hint": "vezérel, 'guided by'",
-      "english": "Guided by fear, a community easily makes wrong decisions.",
+      "sentence": "Ami a kollektív emlékezetet _____, a különböző generációk gyakran mást emelnek ki.",
+      "hint": "concerns, 3sg verb in framing phrase",
+      "answer": "illeti",
+      "english": "As far as collective memory is concerned, different generations often highlight different things.",
       "teaches": [
-        "evaluative-stance"
-      ],
-      "answers": [
-        "vezérelve"
+        "framing-markers"
       ]
     },
     {
@@ -39,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "politikai hisztéria",
-          "a valóságérzék elvesztése félelem hatására"
+          "múltfeldolgozás",
+          "coming to terms with the past"
         ],
         [
-          "megsemmisülési félelem",
-          "rettegés attól, hogy a nemzet eltűnik"
+          "kollektív emlékezet",
+          "collective memory"
         ],
         [
-          "tévút",
-          "téves irány a történelemben"
+          "emlékezéspolitika",
+          "memory politics"
         ],
         [
-          "történelmi trauma",
-          "régi sérülés, amely a közösségben tovább él"
+          "tabusítás",
+          "turning a topic into a taboo"
+        ],
+        [
+          "szembesít",
+          "to confront someone with something"
         ]
       ],
       "teaches": [
@@ -64,14 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Nem meggyőződésből, hanem politikai _____ döntöttek így.",
-      "hint": "ok, reason",
-      "english": "They decided so not out of conviction but for political reasons.",
+      "sentence": "A tabusítás _____ módon csak elmélyíti a bizalmatlanságot a nyilvános vitákban.",
+      "hint": "regrettable, adverbial adjective",
+      "answer": "sajnálatos",
+      "english": "Turning the topic into a taboo regrettably only deepens distrust in public debates.",
       "teaches": [
         "evaluative-stance"
-      ],
-      "answers": [
-        "okból"
       ]
     },
     {
@@ -80,95 +80,101 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Félelemtől",
-        "vezérelve",
+        "A",
+        "kiállítás",
+        "tagadhatatlanul",
+        "nehéz",
+        "kérdésekkel",
+        "szembesíti",
         "a",
-        "közösség",
-        "téves",
-        "döntéseket",
-        "hoz."
+        "közönséget."
       ],
       "solution": [
-        "Félelemtől",
-        "vezérelve",
+        "A",
+        "kiállítás",
+        "tagadhatatlanul",
+        "nehéz",
+        "kérdésekkel",
+        "szembesíti",
         "a",
-        "közösség",
-        "téves",
-        "döntéseket",
-        "hoz."
+        "közönséget."
       ],
-      "english": "Guided by fear, the community makes wrong decisions.",
+      "english": "The exhibition undeniably confronts the audience with difficult questions.",
       "teaches": [
         "evaluative-stance"
       ]
     },
     {
-      "id": "c1-31-01-dialogue-6",
+      "id": "c1-31-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A múltfeldolgozás szempontjából figyelemre méltó, hogy a fiatalabbak ma nyitottabban kérdeznek.",
+      "options": [
+        "From a legal standpoint it is doubtful that older readers avoid the archives.",
+        "In terms of school exams it is regrettable that students ignore recent history.",
+        "From the perspective of facing the past, it is notable that younger people ask more openly."
+      ],
+      "correct": 2,
+      "teaches": [
+        "framing-markers"
+      ]
+    },
+    {
+      "id": "c1-31-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Filozófus",
-          "text": "Miért nehéz higgadtan beszélni a nemzeti traumákról?"
+          "speaker": "Moderátor",
+          "text": "Miért marad még mindig feszült ez a történelmi beszélgetés?"
         },
         {
           "speaker": "Történész",
-          "text": "Mert a közösség félelemtől _____ gyakran elveszíti a valóságérzékét."
-        },
-        {
-          "speaker": "Filozófus",
-          "text": "Akkor a félelem tényleg eltorzítja a látásmódot."
+          "text": "_____ illeti, túl sok kérdés maradt kimondatlanul."
         }
       ],
       "options": [
-        "vezérelve",
-        "vezérelt",
-        "vezérlő"
+        "Ami a múltat",
+        "Ha a múltban",
+        "Mert a múlt"
       ],
       "correct": 0,
       "teaches": [
-        "evaluative-stance"
-      ],
-      "distractor_skills": {
-        "1": "past-participle-adjective",
-        "2": "present-participle"
-      }
+        "framing-markers"
+      ]
     },
     {
-      "id": "c1-31-01-production-7",
+      "id": "c1-31-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a community that acts out of fear, with *félelemtől vezérelve*.",
-          "answer": "Félelemtől vezérelve a közösség téves döntéseket hozhat, és elveszítheti a valóságérzékét."
+          "prompt": "Write one formal sentence framing a historical debate with 'ami ... illeti' and an evaluative adverb.",
+          "answer": "Ami az emlékezéspolitikát illeti, a nyílt kutatás tagadhatatlanul segíti a közös megértést."
         }
       ],
       "teaches": [
-        "evaluative-stance"
+        "framing-markers"
       ]
     },
     {
-      "id": "c1-31-01-check-8",
+      "id": "c1-31-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'They decided so for political reasons'?",
+      "question": "Which evaluative adverb best fits a neutral, measured public commentary?",
       "options": [
-        "Politikai okból döntöttek így.",
-        "Politikai okra döntöttek így.",
-        "Politikai oknál döntöttek így."
+        "A kollektív emlékezet átalakulása egészen őrületesen látványos volt a városban.",
+        "A kollektív emlékezet átalakulása figyelemre méltó módon felgyorsult az elmúlt években.",
+        "A kollektív emlékezet átalakulása borzasztóan furcsa fordulatot vett az utóbbi időben."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "evaluative-stance"
-      ],
-      "distractor_skills": {
-        "1": "ra-re",
-        "2": "nal-nel"
-      }
+      ]
     }
   ]
 }

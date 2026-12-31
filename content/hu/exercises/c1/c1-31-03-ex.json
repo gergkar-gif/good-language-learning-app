@@ -4,17 +4,17 @@
     {
       "id": "c1-31-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'politikai realizmus'?",
+      "question": "Which sentence uses calm antithesis to counter heated rhetoric?",
       "options": [
-        "A tények és a korlátok nyugodt, illúziók nélküli elfogadása.",
-        "Olyan politika, amely a legerősebb szomszédot követi.",
-        "Olyan politika, amely a legvalószínűbb jövőt jósolja meg."
+        "A helyzet javításához sokan több hangerőt és kevesebb türelmet ajánlanak.",
+        "A helyzet javítása bonyolult, mert sokféle indulat és vélemény él együtt.",
+        "A helyzet javításához nem uszításra, hanem higgadt józanságra van szükség."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-historical-trauma-vocab"
+        "rhetorical-argument"
       ]
     },
     {
@@ -22,13 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Ahelyett, _____ bűnbakot keresnének, megvizsgálják a tényeket.",
-      "english": "Instead of looking for a scapegoat, they examine the facts.",
+      "sentence": "_____ ki gondolná komolyan, hogy a félelemkeltés hosszú távon békét teremt?",
+      "hint": "rhetorical particle: who indeed",
+      "answer": "Ugyan",
+      "english": "Who indeed would seriously think that fearmongering creates peace in the long run?",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "hogy"
+        "rhetorical-questions"
       ]
     },
     {
@@ -38,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "politikai realizmus",
-          "a tények nyugodt elfogadása"
+          "józanság",
+          "level-headedness, sobriety"
         ],
         [
-          "intézményi józanság",
-          "a szabályok higgadt betartása"
+          "túlkapás",
+          "excess, overreach"
         ],
         [
-          "összeesküvés-elmélet",
-          "egyszerű magyarázat nagy bajokra: valaki titokban irányítja őket"
+          "uszítás",
+          "incitement"
         ],
         [
-          "félelemmentesség",
-          "az állapot, amikor az emberek nem félnek"
+          "felfokozott",
+          "heightened, emotionally charged"
+        ],
+        [
+          "félelemkeltés",
+          "fearmongering"
         ]
       ],
       "teaches": [
@@ -63,13 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Nem félelem, _____ tények alapján kell dönteni.",
-      "english": "One must decide on facts, not on fear.",
+      "sentence": "Ahelyett, _____ a felfokozott indulatokat szítanánk, elemezzük a túlkapás okait.",
+      "hint": "conjunction after ahelyett",
+      "answer": "hogy",
+      "english": "Instead of stoking heightened passions, let us analyse the causes of the overreach.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "hanem"
+        "rhetorical-argument"
       ]
     },
     {
@@ -78,94 +80,101 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Ahelyett,",
-        "hogy",
-        "bűnbakot",
-        "keresnének,",
-        "megvizsgálják",
+        "Vajon",
+        "segít-e",
         "a",
-        "tényeket."
+        "félelemkeltés,",
+        "amikor",
+        "valódi",
+        "megoldást",
+        "keresünk?"
       ],
       "solution": [
-        "Ahelyett,",
-        "hogy",
-        "bűnbakot",
-        "keresnének,",
-        "megvizsgálják",
+        "Vajon",
+        "segít-e",
         "a",
-        "tényeket."
+        "félelemkeltés,",
+        "amikor",
+        "valódi",
+        "megoldást",
+        "keresünk?"
       ],
-      "english": "Instead of looking for a scapegoat, they examine the facts.",
+      "english": "Does fearmongering really help when we are looking for a real solution?",
       "teaches": [
-        "contrastive-discourse-markers"
+        "rhetorical-questions"
       ]
     },
     {
-      "id": "c1-31-03-dialogue-6",
+      "id": "c1-31-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Nem az elhamarkodott vádaskodás, hanem a józan elemzés visz közelebb a megoldáshoz.",
+      "options": [
+        "Not hasty accusation, but sober analysis brings us closer to a solution.",
+        "Hasty accusations work faster than sober analysis in a crisis.",
+        "Public debates always improve when speakers raise their voices."
+      ],
+      "correct": 0,
+      "teaches": [
+        "rhetorical-argument"
+      ]
+    },
+    {
+      "id": "c1-31-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Szociológus",
-          "text": "Mit tesz egy közösség, ha megijed?"
+          "speaker": "Hallgató",
+          "text": "Miért nem válaszolsz ugyanilyen éles hangon a vádakra?"
         },
         {
-          "speaker": "Politológus",
-          "text": "A félelem hatására egyesek bűnbakot keresnek, _____ mások a tényeket vizsgálják."
-        },
-        {
-          "speaker": "Szociológus",
-          "text": "Értem: ugyanarra a helyzetre kétféleképpen reagálnak."
+          "speaker": "Vitapartner",
+          "text": "_____ bármit is egy újabb túlkapás?"
         }
       ],
       "options": [
-        "míg",
-        "mert",
-        "hogy"
+        "Mert segíthet",
+        "Vajon segít-e",
+        "Bár segített"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "distractor_skills": {
-        "1": "mert-because",
-        "2": "hogy-clauses"
-      }
+        "rhetorical-questions"
+      ]
     },
     {
-      "id": "c1-31-03-production-7",
+      "id": "c1-31-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence that contrasts two reactions to fear, with *míg* or *ahelyett, hogy*.",
-          "answer": "Míg egyesek félelmükben bűnbakot keresnek, mások a tényeket vizsgálják meg."
+          "prompt": "Write one calm rebuttal using 'nem ..., hanem ...' to contrast 'uszítás' with 'józanság'.",
+          "answer": "A közbeszédben nem uszításra, hanem nyugodt józanságra és világos érvekre van szükség."
         }
       ],
       "teaches": [
-        "contrastive-discourse-markers"
+        "rhetorical-argument"
       ]
     },
     {
-      "id": "c1-31-03-check-8",
+      "id": "c1-31-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'Instead of looking for a scapegoat, they examine the facts'?",
+      "question": "Which sentence sounds like a measured rhetorical question rather than an insult?",
       "options": [
-        "Ahelyett, hogy bűnbakot keresnének, megvizsgálják a tényeket.",
-        "Azért, hogy bűnbakot keresnének, megvizsgálják a tényeket.",
-        "Ahelyett, hogy bűnbakot keresnének, megvizsgálni a tényeket."
+        "Miért nem látja a közönség, hogy a másik oldal régen elvesztette a józan eszét?",
+        "Ki merne egyetlen józan érvet is mondani ez ellen a rosszul megírt terv ellen?",
+        "Hogyan is szolgálhatná a közjót az, ha a felfokozott félelemre építünk?"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "distractor_skills": {
-        "2": "building-the-infinitive-the-suffix-ni"
-      }
+        "rhetorical-questions"
+      ]
     }
   ]
 }

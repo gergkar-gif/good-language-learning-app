@@ -6,54 +6,46 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Mit jelent az 'elidegeníthetetlen jog'?",
+      "question": "What does a *kógens szabály* denote in Hungarian labour law and workplace agreements?",
       "options": [
-        "Olyan jog, amelyet nem lehet elvenni.",
-        "Olyan jog, amelyet csak a főnök kap.",
-        "Olyan jog, amely csak egy évig érvényes."
+        "An optional suggestion left to each manager's personal judgement.",
+        "A binding, mandatory rule that neither party may set aside.",
+        "An informal custom remembered only from historical village life."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "c1-labour-economics-vocab"
       ]
     },
     {
       "id": "c1-21-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A demokratikus állam köteles _____ a munkavállalók sztrájkhoz és kollektív tárgyaláshoz való jogát.",
-      "hint": "ensure",
-      "english": "The democratic state is obligated to ensure workers' right to strike and collective bargaining.",
-      "teaches": [
-        "formal-obligation"
-      ],
-      "answers": [
-        "biztosítani",
-        "garantálni"
-      ]
-    },
-    {
-      "id": "c1-21-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
+          "méltányos bánásmód",
+          "fair treatment"
+        ],
+        [
+          "emberi tartás",
+          "human dignity"
+        ],
+        [
           "napszámos sors",
-          "napról napra élő, bizonytalan és kiszolgáltatott fizikai munka"
+          "day labourer's lot"
         ],
         [
           "kógens szabály",
-          "eltérést nem engedő, kötelező érvényű törvény"
-        ],
-        [
-          "elidegeníthetetlen jog",
-          "az embertől elvehetetlen alapvető szabadságjog"
+          "binding rule"
         ],
         [
           "méltányos bér",
-          "az emberhez méltó életet garantáló jövedelem"
+          "fair wage"
+        ],
+        [
+          "függőségi viszony",
+          "relation of dependence"
         ]
       ],
       "teaches": [
@@ -61,17 +53,30 @@
       ]
     },
     {
-      "id": "c1-21-05-reading-4",
-      "type": "multiple-choice",
-      "category": "reading",
+      "id": "c1-21-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "A munkáltató _____ biztosítani a biztonságos munkakörülményeket és a méltányos bért.",
+      "hint": "obliged, adjective after subject",
+      "answer": "köteles",
+      "english": "The employer is obliged to ensure safe working conditions and a fair wage.",
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-21-05-practice-4",
+      "type": "fill-blank",
+      "category": "grammar",
       "stage": "practice",
-      "question": "Milyen volt a gazda és a napszámos viszonya?",
-      "options": [
-        "A gazda és a munkás nem volt egyenrangú.",
-        "A gazdák és a munkások egyenrangú partnerek voltak.",
-        "A napszámosok többet kerestek a gazdáknál."
-      ],
-      "correct": 0
+      "sentence": "Nagy Lajos könyve rámutat, hogy a dolgozók gyakran méltányos _____ törekedtek.",
+      "hint": "bánásmód + governed suffix",
+      "answer": "bánásmódra",
+      "english": "Nagy Lajos's book points out that workers often strove for fair treatment.",
+      "teaches": [
+        "verb-case-governance-c1"
+      ]
     },
     {
       "id": "c1-21-05-practice-5",
@@ -79,57 +84,103 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "méltányos",
-        "megélhetés",
-        "minden",
-        "dolgozó",
-        "elidegeníthetetlen",
-        "joga."
+        "Semmilyen",
+        "kógens",
+        "szabály",
+        "nem",
+        "védte",
+        "a",
+        "napszámosok",
+        "emberi",
+        "tartását."
       ],
       "solution": [
-        "A",
-        "méltányos",
-        "megélhetés",
-        "minden",
-        "dolgozó",
-        "elidegeníthetetlen",
-        "joga."
+        "Semmilyen",
+        "kógens",
+        "szabály",
+        "nem",
+        "védte",
+        "a",
+        "napszámosok",
+        "emberi",
+        "tartását."
       ],
-      "english": "A fair living is every worker's inalienable right.",
+      "english": "No binding rule protected the human dignity of day labourers.",
       "teaches": [
-        "formal-obligation"
+        "official-register"
       ]
     },
     {
-      "id": "c1-21-05-production-6",
+      "id": "c1-21-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Milyen társadalmi ellentétet mutat be Nagy Lajos a Kiskunhalomban egyetlen nap keretében?",
+      "options": [
+        "A főtéri polgári jólét és a néhány utcával arrébb élők szegénysége közti szakadékot.",
+        "A fővárosi gyárigazgatók és a külföldi banktulajdonosok közti politikai vitát.",
+        "A vidéki iskolák tanárai és a budapesti egyetemi tanárok közti szakmai ellentétet."
+      ],
+      "correct": 0
+    },
+    {
+      "id": "c1-21-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Mivel teszi megrázóvá Nagy Lajos prózája a korabeli napszámos sors ábrázolását?",
+      "options": [
+        "Érzelgős szónoki pátosszal és gyakori erkölcsi kioktatással.",
+        "Tárgyilagos, visszafogott és helyenként fanyar iróniájú stílussal.",
+        "Hosszú költői természetleírásokkal és képzeletbeli párbeszédekkel."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-21-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A függőségi viszony miatt a napszámosok alig tudták érvényesíteni jogaikat a méltányos bérért.",
+      "options": [
+        "Because of the binding contract, labourers easily claimed higher winter wages.",
+        "Because of the seasonal bonus, labourers rarely disputed local working rules.",
+        "Because of the dependence, labourers could barely press claims for fair pay."
+      ],
+      "correct": 2,
+      "teaches": [
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-21-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence with 'köteles' about what an employer must do for workers.",
-          "answer": "A munkáltató köteles biztonságos munkafeltételeket biztosítani a dolgozóknak."
+          "prompt": "Write one formal sentence stating what a binding rule ('kógens szabály') obliges employers to protect.",
+          "answer": "Egy kógens szabály kötelezi a munkáltatót a méltányos bér és az emberi tartás tiszteletben tartására."
         }
       ],
       "teaches": [
-        "formal-obligation"
+        "official-register"
       ]
     },
     {
-      "id": "c1-21-05-check-7",
+      "id": "c1-21-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja ki, hogy valami kötelező?",
+      "question": "Which sentence combines restrained essay style with correct C1 verb governance?",
       "options": [
-        "A munkáltató köteles biztosítani a pihenőnapot.",
-        "A munkáltató biztosíthatja a pihenőnapot.",
-        "A munkáltató szeretné biztosítani a pihenőnapot."
+        "A szerző szenvtelenül ír a nyomorról, nem élve olcsó szónoki fogásokra.",
+        "A szerző szenvtelenül ír a nyomorról, nem élve olcsó szónoki fogásoktól.",
+        "A szerző szenvtelenül ír a nyomorról, nem élve olcsó szónoki fogásokkal."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "formal-obligation"
+        "essay-oratory-style"
       ]
     }
   ]

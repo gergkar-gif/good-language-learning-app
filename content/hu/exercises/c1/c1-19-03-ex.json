@@ -4,17 +4,17 @@
     {
       "id": "c1-19-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a *halmozott hátrány*?",
+      "question": "Which sentence uses understatement (*litotes*) appropriately in social reporting?",
       "options": [
-        "A szegénység és a rossz lakás együtt sújtja ugyanazt az embert.",
-        "Átmeneti jövedelemkiesés, amelyet a munkahelyváltás okoz.",
-        "A nagyvárosi értelmiség nehézsége az álláskeresésben."
+        "A mélyszegénység ritkán számít fontos kérdésnek a városokban.",
+        "A mélyszegénység aligha oldható meg egyetlen gyors intézkedéssel.",
+        "A mélyszegénység rövid időn belül magától is látványosan eltűnik."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-social-stratification-vocab"
+        "litotes-understatement"
       ]
     },
     {
@@ -22,15 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A szegény falvakban _____ néhány diák jut be az egyetemre.",
-      "hint": "merely",
-      "english": "In the poor villages merely a few students get into university.",
+      "sentence": "A halmozott hátrány _____ nevezhető átmeneti, könnyen múló akadálynak.",
+      "hint": "by no means, far from",
+      "answer": "korántsem",
+      "english": "Multiple disadvantage can by no means be called a temporary, easily passing obstacle.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "mindössze",
-        "csupán"
+        "litotes-understatement"
       ]
     },
     {
@@ -40,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "anyagi depriváció",
-          "az alapvető dolgok hiánya"
+          "mélyszegénység",
+          "deep poverty"
         ],
         [
-          "szegénységi küszöb",
-          "a megélhetési minimum statisztikai határa"
-        ],
-        [
-          "szegregátum",
-          "elkülönült, leszakadt településrész"
+          "halmozott hátrány",
+          "multiple disadvantage"
         ],
         [
           "társadalmi kirekesztődés",
-          "az emberek kiszorulnak a társadalomból"
+          "social exclusion"
+        ],
+        [
+          "rászoruló család",
+          "family in need"
+        ],
+        [
+          "anyagi bizonytalanság",
+          "financial insecurity"
         ]
       ],
       "teaches": [
@@ -65,15 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A segély _____ az első nehézséget enyhíti, a kitörést nem segíti.",
-      "hint": "only",
-      "english": "The aid eases only the first difficulty; it does not help people to break out.",
+      "sentence": "_____ elegendő-e egyetlen segély a társadalmi kirekesztődés megtöréséhez?",
+      "hint": "introduces a rhetorical yes-no question",
+      "answer": "Vajon",
+      "english": "Is a single benefit really enough to break social exclusion?",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "csupán",
-        "mindössze"
+        "rhetorical-questions"
       ]
     },
     {
@@ -82,84 +80,100 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Ezekben",
-        "a",
-        "falvakban",
-        "mindössze",
-        "néhány",
-        "ember",
-        "jut",
-        "diplomához."
+        "Egy",
+        "rászoruló",
+        "család",
+        "helyzete",
+        "nem",
+        "éppen",
+        "könnyen",
+        "tervezhető."
       ],
       "solution": [
-        "Ezekben",
-        "a",
-        "falvakban",
-        "mindössze",
-        "néhány",
-        "ember",
-        "jut",
-        "diplomához."
+        "Egy",
+        "rászoruló",
+        "család",
+        "helyzete",
+        "nem",
+        "éppen",
+        "könnyen",
+        "tervezhető."
       ],
-      "english": "In these villages merely a few people get a degree.",
+      "english": "The situation of a family in need is hardly easy to plan.",
       "teaches": [
-        "contrastive-discourse-markers"
+        "litotes-understatement"
       ]
     },
     {
-      "id": "c1-19-03-dialogue-6",
+      "id": "c1-19-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Az anyagi bizonytalanság sajnos aligha marad rejtve a gyerekek mindennapi iskolai életében.",
+      "options": [
+        "Financial insecurity unfortunately can scarcely stay hidden from children's daily school life.",
+        "Financial insecurity never affects children's daily experience at school.",
+        "Parents effortlessly keep financial insecurity invisible throughout school years."
+      ],
+      "correct": 0,
+      "teaches": [
+        "litotes-understatement"
+      ]
+    },
+    {
+      "id": "c1-19-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Szociális munkás",
-          "text": "Miért nehéz kitörni a szegénységből?"
+          "speaker": "Képviselő",
+          "text": "Elég, ha idén egyetlen támogatást kapnak a kis települések?"
         },
         {
-          "speaker": "Településvezető",
-          "text": "Mert a családokat egyszerre sújtja több baj: ez a halmozott _____ ."
+          "speaker": "Szakértő",
+          "text": "_____ mondhatjuk azt, hogy a halmozott hátrány ettől megszűnik."
         }
       ],
       "options": [
-        "hátrány",
-        "olló",
-        "küszöb"
+        "Aligha",
+        "Könnyen",
+        "Gyorsan"
       ],
       "correct": 0,
       "teaches": [
-        "c1-social-stratification-vocab"
+        "litotes-understatement"
       ]
     },
     {
-      "id": "c1-19-03-production-7",
+      "id": "c1-19-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence with *mindössze* or *csupán* about a village.",
-          "answer": "A faluban csupán egy orvos rendel, és az is csak hetente kétszer."
+          "prompt": "Write one restrained critical sentence using 'korántsem' and 'mélyszegénység'.",
+          "answer": "A mélyszegénység korántsem pusztán egyéni kudarc, hanem összetett társadalmi kihívás."
         }
       ],
       "teaches": [
-        "contrastive-discourse-markers"
+        "litotes-understatement"
       ]
     },
     {
-      "id": "c1-19-03-check-8",
+      "id": "c1-19-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja, hogy nagyon kevés diák jut be az egyetemre?",
+      "question": "Which rhetorical question fits an essay on social exclusion?",
       "options": [
-        "Mindössze néhány diák jut be az egyetemre.",
-        "Szinte minden diák bejut az egyetemre.",
-        "Sok diák jut be az egyetemre."
+        "Melyik busz indul el a városközpontba kora reggelente a tér mellől?",
+        "Hány oldalas a legfrissebb éves statisztikai kiadvány második kötete?",
+        "Meddig fogadhatjuk el, hogy az indulási esélyek ennyire egyenlőtlenek?"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "contrastive-discourse-markers"
+        "rhetorical-questions"
       ]
     }
   ]

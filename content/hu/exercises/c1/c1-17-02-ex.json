@@ -4,17 +4,17 @@
     {
       "id": "c1-17-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mi az *ütközőzóna*?",
+      "question": "Why does the verb *kiemelik* take definite conjugation in *Kiemelik, hogy a határ menti térség fejlődik*?",
       "options": [
-        "Két nagyhatalom közötti terület, amely elválasztja őket egymástól.",
-        "Két nagyhatalom közötti terület, amelyet közösen védenek.",
-        "Egy nagyhatalom belső területe, amelyet nem védenek."
+        "Because the subordinate *hogy*-clause counts as a definite object.",
+        "Because the noun phrase *határ menti térség* is in the plural.",
+        "Because Hungarian verbs always take definite endings in news prose."
       ],
       "correct": 0,
       "teaches": [
-        "c1-regional-geopolitics-vocab"
+        "definite-indefinite-complex"
       ]
     },
     {
@@ -22,12 +22,13 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "Ahonnan a veszély érkezik, _____ kell a védelmet megszervezni.",
-      "english": "From where the danger comes, from there the defence must be organised.",
+      "sentence": "A polgármesterek _____ a területi integritás és a jószomszédi viszony fontosságát.",
+      "hint": "hangsúlyoz, 3pl definite present",
+      "answer": "hangsúlyozzák",
+      "english": "The mayors emphasise the importance of territorial integrity and good-neighbourly relations.",
       "teaches": [
-        "ahol-amikor"
-      ],
-      "answer": "onnan"
+        "definite-indefinite-complex"
+      ]
     },
     {
       "id": "c1-17-02-controlled-3",
@@ -36,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "ütközőzóna",
-          "két nagyhatalmat elválasztó terület"
+          "szomszédos térség",
+          "neighbouring region"
+        ],
+        [
+          "határ menti",
+          "cross-border"
         ],
         [
           "befolyási övezet",
-          "terület, ahol egy nagyhatalom szava sokat számít"
+          "sphere of influence"
         ],
         [
           "területi integritás",
-          "az államhatárok sérthetetlensége"
+          "territorial integrity"
         ],
         [
-          "stratégiai mélység",
-          "a védekezéshez szükséges hátország"
+          "átjárhatóság",
+          "permeability, ease of crossing"
         ]
       ],
       "teaches": [
@@ -61,12 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "_____ a folyó folyik, arra húzódik a határ is.",
-      "hint": "in which direction",
-      "answer": "Amerre",
-      "english": "In the direction the river flows, the border runs that way too.",
+      "sentence": "A kutatók óva intenek a szomszédos térség egyoldalú befolyási övezetre _____.",
+      "hint": "felosztás + -ától/-étől",
+      "answer": "felosztásától",
+      "english": "Researchers warn against dividing the neighbouring region into a one-sided sphere of influence.",
       "teaches": [
-        "ahol-amikor"
+        "verb-case-governance-c1"
       ]
     },
     {
@@ -75,84 +80,95 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Ott,",
-        "ahol",
-        "két",
-        "nagyhatalom",
-        "találkozik,",
-        "gyakran",
-        "feszültség",
-        "keletkezik."
+        "Úgy",
+        "vélik,",
+        "hogy",
+        "a",
+        "határok",
+        "átjárhatósága",
+        "mindenkit",
+        "segít."
       ],
       "solution": [
-        "Ott,",
-        "ahol",
-        "két",
-        "nagyhatalom",
-        "találkozik,",
-        "gyakran",
-        "feszültség",
-        "keletkezik."
+        "Úgy",
+        "vélik,",
+        "hogy",
+        "a",
+        "határok",
+        "átjárhatósága",
+        "mindenkit",
+        "segít."
       ],
-      "english": "There, where two great powers meet, tension often arises.",
+      "english": "They believe that the permeability of borders helps everyone.",
       "teaches": [
-        "ahol-amikor"
+        "definite-indefinite-complex"
       ]
     },
     {
-      "id": "c1-17-02-dialogue-6",
+      "id": "c1-17-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A szakértők azt remélik, hogy a határ menti utak javítják az átjárhatóságot.",
+      "english": "The experts hope that cross-border roads improve ease of crossing.",
+      "teaches": [
+        "definite-indefinite-complex"
+      ]
+    },
+    {
+      "id": "c1-17-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Biztonságpolitikus",
-          "text": "Merre erősítsük meg a határvédelmet?"
+          "speaker": "Elemző",
+          "text": "Mi a közös célja a szomszédos térség új közlekedési projektjeinek?"
         },
         {
-          "speaker": "Geopolitikus",
-          "text": "_____ a támadás várható, arra."
+          "speaker": "Tervező",
+          "text": "Elsősorban az, hogy ne csak ígéreteket tegyünk, hanem valóban _____ a vasútvonalakat."
         }
       ],
       "options": [
-        "Amerre",
-        "Ahonnan",
-        "Ahol"
+        "bővítsünk",
+        "bővítsük",
+        "bővítünk"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "ahol-amikor"
+        "definite-indefinite-complex"
       ]
     },
     {
-      "id": "c1-17-02-production-7",
+      "id": "c1-17-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about where tension arises, starting with *Ott, ahol …*.",
-          "answer": "Ott, ahol két nagyhatalom befolyási övezete találkozik, a kisebb államok mozgástere szűk."
+          "prompt": "Write one formal sentence using 'tudják, hogy' and 'átjárhatóság'.",
+          "answer": "A helyi vállalkozók jól tudják, hogy a határok átjárhatósága élénkíti a kereskedelmet."
         }
       ],
       "teaches": [
-        "ahol-amikor"
+        "definite-indefinite-complex"
       ]
     },
     {
-      "id": "c1-17-02-check-8",
+      "id": "c1-17-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence matches the verb's case requirement accurately?",
       "options": [
-        "Amerre a folyó folyik, arra húzódik a határ.",
-        "Amerre a folyó folyik, onnan húzódik a határ.",
-        "Ahol a folyó folyik, arra húzódik a határ."
+        "A tervezet hozzájárul a határ menti gazdaság fejlődését.",
+        "A tervezet hozzájárul a határ menti gazdaság fejlődésével.",
+        "A tervezet hozzájárul a határ menti gazdaság fejlődéséhez."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "ahol-amikor"
+        "verb-case-governance-c1"
       ]
     }
   ]

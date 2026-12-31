@@ -4,17 +4,17 @@
     {
       "id": "c1-28-01-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az 'intermodális csomópont'?",
+      "question": "Which sentence uses a formal scalar adverb to describe a substantial reduction in waiting time?",
       "options": [
-        "Olyan állomás, ahol többféle közlekedési eszköz kapcsolódik.",
-        "Olyan állomás, ahol csak egyféle vonat áll meg.",
-        "Olyan útkereszteződés, ahol lámpa van."
+        "A járatsűrítés talán kicsit változtatott a csúcsidei várakozáson.",
+        "A járatsűrítés számottevően csökkentette a csúcsidei várakozást.",
+        "A járatsűrítés reggel kezdődött el a csúcsidei várakozás miatt."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-railway-modernization-vocab"
+        "scalar-adverbs"
       ]
     },
     {
@@ -22,15 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A vonal kapacitását reggel _____ kihasználják.",
-      "hint": "fully",
-      "english": "In the morning the line's capacity is used to the full.",
+      "sentence": "A járatritkítás _____ megnehezítette a vidéki ingázók napi útját.",
+      "hint": "scalar adverb: considerably, substantially",
+      "answer": "jócskán",
+      "english": "The reduction in service frequency considerably complicated the daily trip for rural commuters.",
       "teaches": [
         "scalar-adverbs"
-      ],
-      "answers": [
-        "teljes mértékben",
-        "teljesen"
       ]
     },
     {
@@ -40,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "hálózati topológia",
-          "a közlekedési vonalak térbeli elrendeződése"
+          "csúcsidő",
+          "rush hour, peak period"
         ],
         [
-          "átbocsátóképesség",
-          "a pálya által egységnyi idő alatt átengedhető vonatok száma"
+          "holtidő",
+          "off-peak period"
         ],
         [
-          "menetrendi szinkron",
-          "csatlakozásokat biztosító ütemes menetrend"
+          "ütemes menetrend",
+          "clock-face timetable"
         ],
         [
-          "kötöttpályás közlekedés",
-          "síneken futó vasúti és villamoshálózat"
+          "járatsűrítés",
+          "increase in frequency"
+        ],
+        [
+          "járatritkítás",
+          "reduction in frequency"
         ]
       ],
       "teaches": [
@@ -65,15 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A járatok _____ jól csatlakoznak a fővonalakhoz.",
-      "hint": "outstandingly",
-      "english": "The services connect outstandingly well to the main lines.",
+      "sentence": "Holtidőben nem _____ vissza drasztikusan a vonatokat, hanem átszervezték a fordulókat.",
+      "hint": "past 3pl of vág before split preverb vissza",
+      "answer": "vágták",
+      "english": "Off-peak, they did not cut trains drastically, but reorganised the turnarounds.",
       "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "kiemelkedően",
-        "nagyon"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -82,64 +80,80 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Délután",
+        "Az",
+        "ütemes",
+        "menetrend",
+        "érdemben",
+        "javította",
         "a",
-        "vonal",
-        "csak",
-        "részben",
-        "kihasznált."
+        "járatok",
+        "megbízhatóságát."
       ],
       "solution": [
-        "Délután",
+        "Az",
+        "ütemes",
+        "menetrend",
+        "érdemben",
+        "javította",
         "a",
-        "vonal",
-        "csak",
-        "részben",
-        "kihasznált."
+        "járatok",
+        "megbízhatóságát."
       ],
-      "english": "In the afternoon the line is only partly used.",
+      "english": "The clock-face timetable materially improved the reliability of services.",
       "teaches": [
         "scalar-adverbs"
       ]
     },
     {
-      "id": "c1-28-01-dialogue-6",
+      "id": "c1-28-01-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Csúcsidőben jócskán megnő a zsúfoltság, ezért szeptembertől fokozatos járatsűrítést terveznek.",
+      "options": [
+        "Off-peak crowding disappears entirely, so the city plans fewer evening buses.",
+        "Weekend timetables stay fixed because demand dropped dramatically last autumn.",
+        "During rush hour crowding rises sharply, so gradual frequency increases are planned."
+      ],
+      "correct": 2,
+      "teaches": [
+        "scalar-adverbs"
+      ]
+    },
+    {
+      "id": "c1-28-01-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Közlekedésmérnök",
-          "text": "Mennyire használják ki a vonalat délután?"
+          "speaker": "Utas",
+          "text": "Hogyan fog működni a reggeli vonatforgalom az új menetrenddel?"
         },
         {
-          "speaker": "Tervező",
-          "text": "Délután a vonal csak _____ kihasznált."
-        },
-        {
-          "speaker": "Közlekedésmérnök",
-          "text": "Akkor több járatot nem indítunk."
+          "speaker": "Forgalomszervező",
+          "text": "Csúcsidőben _____ a vonatokat, hogy ne legyen nagy zsúfoltság."
         }
       ],
       "options": [
-        "részben",
-        "nagyon",
-        "kiemelkedően"
+        "számottevően sűrítjük",
+        "érdemben ritkítjuk majd",
+        "fokozatosan leállítjuk"
       ],
       "correct": 0,
       "teaches": [
-        "scalar-adverbs"
+        "preverb-nuance-c1"
       ]
     },
     {
-      "id": "c1-28-01-production-7",
+      "id": "c1-28-01-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about how far a line is used, with a degree adverb (*teljes mértékben*, *részben*, *alig*).",
-          "answer": "A vonal kapacitását reggel teljes mértékben kihasználják."
+          "prompt": "Write one formal sentence comparing rush hour ('csúcsidő') and off-peak ('holtidő') using 'számottevően' or 'drasztikusan'.",
+          "answer": "Míg csúcsidőben számottevően nő a forgalom, holtidőben nem érdemes drasztikusan ritkítani az ütemes menetrendet."
         }
       ],
       "teaches": [
@@ -147,19 +161,19 @@
       ]
     },
     {
-      "id": "c1-28-01-check-8",
+      "id": "c1-28-01-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat mondja azt, hogy a csatlakozás nagyon jó?",
+      "question": "Which sentence shows correct prefix placement when negating a service cut?",
       "options": [
-        "A csatlakozás kiemelkedően jó.",
-        "A csatlakozás alig jó.",
-        "A csatlakozás részben jó."
+        "A vállalat nem visszavágta a holtidei vonatokat az ősszel.",
+        "A vállalat nem vágta vissza a holtidei vonatokat az ősszel.",
+        "A vállalat vágta vissza nem a holtidei vonatokat az ősszel."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "scalar-adverbs"
+        "preverb-nuance-c1"
       ]
     }
   ]

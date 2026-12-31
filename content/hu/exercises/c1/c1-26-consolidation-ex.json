@@ -6,15 +6,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik kifejezés mond biztosat?",
+      "question": "Which sentence cleanly marks the shift from news report to editorial evaluation?",
       "options": [
-        "kétséget kizáróan",
-        "feltehetőleg",
-        "nem zárható ki, hogy"
+        "A tényközlés vége itt van, és biztosan hibáztak a döntéshozók.",
+        "Szerkesztőségi szempontból a kommentár túlságosan részrehajló.",
+        "Egy gyors lapszemle szerint a lapok mind azonosan írnak ma."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "epistemic-hedging"
+        "framing-markers"
       ]
     },
     {
@@ -22,15 +22,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik szerkezet írja le a manipulatív cikket?",
+      "question": "Which option expresses cautious doubt during fact-checking?",
       "options": [
-        "a tényeket eltorzító cikk",
-        "a tényeket bemutató cikk",
-        "a tényekről szóló cikk"
+        "A minisztérium már pontosan elfogadta a teljes javaslatot.",
+        "Kétségkívül hibátlan minden adat ebben a reggeli cikkben.",
+        "Aligha hihető, hogy ez a forrás teljesen szavahihető volna."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "participial-clauses"
+        "epistemic-hedging"
       ]
     },
     {
@@ -40,24 +40,24 @@
       "stage": "recognize",
       "pairs": [
         [
-          "tényellenőrzés",
-          "állítások valóságtartalmának szisztematikus vizsgálata"
+          "mérvadó",
+          "authoritative, reputable"
         ],
         [
-          "karaktergyilkosság",
-          "személy erkölcsi megsemmisítésére irányuló hadjárat"
+          "sarkít",
+          "to polarise, sharpen"
         ],
         [
-          "deliberatív demokrácia",
-          "racionális nyilvános érvelésen alapuló döntéshozatal"
+          "keresztellenőrzés",
+          "cross-checking"
         ],
         [
-          "nyelvrontás",
-          "a fogalmak eltorzítása a propaganda által"
+          "visszhangkamra",
+          "echo chamber"
         ],
         [
-          "polgári ethosz",
-          "a szabad és felelős egyén erkölcsi tartása"
+          "médiaműveltség",
+          "media literacy"
         ]
       ],
       "teaches": [
@@ -67,27 +67,27 @@
     {
       "id": "c1-26-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Szándékosan terjesztett, félrevezető információ: ez a _____.",
-      "hint": "disinformation",
-      "english": "Deliberately spread, misleading information: this is disinformation.",
+      "sentence": "A szerkesztőség nyilvánosan elhatárolódott a _____ szalagcímtől.",
+      "hint": "sensationalist",
+      "answer": "szenzációhajhász",
+      "english": "The editorial board publicly distanced itself from the sensationalist headline.",
       "teaches": [
-        "c1-press-freedom-vocab"
-      ],
-      "answer": "dezinformáció"
+        "verb-case-governance-c1"
+      ]
     },
     {
       "id": "c1-26-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Ha az író maga korlátozza, amit leír, az _____.",
-      "hint": "self-censorship",
-      "answer": "öncenzúra",
-      "english": "If a writer limits what he writes himself, that is self-censorship.",
+      "sentence": "Könnyen _____, hogy a két forrás másképpen értelmezte ugyanazt az adatot.",
+      "hint": "it may well be",
+      "answer": "meglehet",
+      "english": "It may well be that the two sources interpreted the same figure differently.",
       "teaches": [
-        "c1-press-freedom-vocab"
+        "epistemic-modality"
       ]
     },
     {
@@ -95,28 +95,23 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "Nem _____ ki, hogy a hír hamis.",
-      "hint": "zár, can (-hat/-het)",
-      "answer": "zárható",
-      "english": "It cannot be ruled out that the news is false.",
+      "sentence": "_____ módon több mérvadó sajtóorgánum is elbagatellizálta a hibát.",
+      "hint": "regrettably",
+      "answer": "Sajnálatos",
+      "english": "Regrettably, several reputable media outlets also downplayed the error.",
       "teaches": [
-        "epistemic-hedging"
+        "evaluative-stance"
       ]
     },
     {
       "id": "c1-26-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "Az állítással _____ a valóságban csak néhány irat elérhető.",
-      "hint": "contrary to",
-      "english": "Contrary to the claim, in reality only a few documents are available.",
+      "sentence": "Végső soron nem a hangos szalagcím, hanem a keresztellenőrzés dönti el egy hír hitelességét.",
+      "english": "Ultimately, it is not the loud headline but cross-checking that decides a report's credibility.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "szemben",
-        "ellentétben"
+        "conclusive-markers"
       ]
     },
     {
@@ -124,15 +119,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "A szerkesztő szakmailag _____ döntött.",
-      "hint": "irreproachably",
-      "english": "The editor decided in a professionally irreproachable way.",
+      "sentence": "A szerkesztőség nem _____ el a kínos hibát, hanem helyreigazítást adott ki.",
+      "hint": "hushed up, past 3sg before split preverb",
+      "answer": "tussolta",
+      "english": "The editorial board did not cover up the awkward error, but issued a correction.",
       "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "feddhetetlenül",
-        "kifogástalanul"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -140,73 +132,98 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "context",
-      "question": "Mit fejez ki az 'éppen ellenkezőleg'?",
+      "question": "Which sentence chooses the right conjugation for a specific disclosed report?",
       "options": [
-        "Azt, hogy a valóság a vád ellentéte.",
-        "Azt, hogy a vád csak részben igaz.",
-        "Azt, hogy a vád pontos."
+        "A publicista ma reggel nyilvánosságra hozza a jelentést.",
+        "A publicista ma reggel nyilvánosságra hozott a jelentést.",
+        "A publicista ma reggel nyilvánosságra hozzon a jelentést."
       ],
       "correct": 0,
       "teaches": [
-        "contrastive-discourse-markers"
+        "definite-indefinite-complex"
       ]
     },
     {
       "id": "c1-26-consolidation-10",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "stage": "produce",
-      "tiles": [
-        "A",
-        "szabad",
-        "nyilvánosság",
-        "a",
-        "demokrácia",
-        "nélkülözhetetlen",
-        "védőpajzsa."
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Szerkesztő",
+          "text": "Hogyan foglalnád össze ezt a vitát a záró bekezdésben?"
+        },
+        {
+          "speaker": "Publicista",
+          "text": "_____ nem a gyorsaság, hanem a szavahihető tényközlés számít."
+        }
       ],
-      "solution": [
-        "A",
-        "szabad",
-        "nyilvánosság",
-        "a",
-        "demokrácia",
-        "nélkülözhetetlen",
-        "védőpajzsa."
+      "options": [
+        "Állítólag még",
+        "Végső soron",
+        "Minden egyes"
       ],
-      "english": "The free public sphere is the indispensable protective shield of democracy.",
+      "correct": 1,
       "teaches": [
-        "c1-press-freedom-vocab"
+        "conclusive-markers"
       ]
     },
     {
       "id": "c1-26-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write one sentence that contrasts a claim with the facts, with *ezzel szemben a valóságban*.",
-          "answer": "A hír szerint minden irat nyilvános, ezzel szemben a valóságban csak néhány elérhető."
-        }
+      "type": "sentence-builder",
+      "category": "grammar",
+      "stage": "produce",
+      "tiles": [
+        "A",
+        "mérvadó",
+        "lap",
+        "ragaszkodik",
+        "a",
+        "sajtóetika",
+        "szabályaihoz."
       ],
+      "solution": [
+        "A",
+        "mérvadó",
+        "lap",
+        "ragaszkodik",
+        "a",
+        "sajtóetika",
+        "szabályaihoz."
+      ],
+      "english": "The reputable paper insists on the rules of press ethics.",
       "teaches": [
-        "contrastive-discourse-markers"
+        "verb-case-governance-c1"
       ]
     },
     {
       "id": "c1-26-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write one sentence that judges a journalist's conduct with a degree adverb.",
-          "answer": "A riporter szakmailag feddhetetlenül dolgozott."
+          "prompt": "Write a two-clause rebuttal contrasting a sensational headline with cross-checked facts using 'nem..., hanem...'.",
+          "answer": "A hír nem a szenzációhajhász szalagcímtől lesz hiteles, hanem a gondos keresztellenőrzéstől és a pontos helyesbítéstől."
         }
       ],
       "teaches": [
-        "scalar-adverbs"
+        "rhetorical-argument"
+      ]
+    },
+    {
+      "id": "c1-26-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Write a concise closing sentence on media literacy using 'összességében' and 'visszhangkamra'.",
+          "answer": "Összességében csak a tudatos médiaműveltség segít kilépni a saját visszhangkamránkból."
+        }
+      ],
+      "teaches": [
+        "conclusive-markers"
       ]
     }
   ]

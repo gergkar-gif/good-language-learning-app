@@ -60,7 +60,7 @@
 | **U35** (`c1-35`) | `digital-ethics` | **`public-speaking-presentations`** — *Presentations, Speeches & Structured Monologues* | **DONE 2026-12-31** | Drills `essay-oratory-style`, `rhetorical-questions`, `rhetorical-argument`; 26 lemmas; 59 ex (89.5% C1gr, 8 C1 skills, 6 listening); `c1-35-eloadas.json`; frozen. |
 | **U36** (`c1-36`) | `democratic-tradition` | **`own-voice-c1-hu`** — *Synthesis: Your Own Voice in C1 Hungarian* | **DONE 2026-12-31** | Full **22 / 22** C1 grammar skill synthesis; 26 lemmas; 59 ex (89.5% C1gr, 6 listening); `c1-36-sajathang.json`; frozen. |
 
-### 3B. 27 Reframed HU C1 Core Units (`c1-02` + Batch 1 `c1-01, 03..08` + Batch 2 `c1-09..11, 13..16` DONE; 12 Remaining)
+### 3B. 27 Reframed HU C1 Core Units (**ALL 27 / 27 DONE 2026-12-31 — 36 / 36 HU C1 Core Complete & Frozen!**)
 Permanent `id` and `c1-<id>-vocab` retained; trim vocab from ~49 → 25–30 practical lemmas, strip PhD/linguistics metalanguage, add 1 listening item/lesson, and drill C1 grammar skills >= 30%:
 - **DONE (2026-12-24):** `U02 syntactic-compression` (*Concise Formal Writing & Participial Style*, teaches `non-finite-stylistics-c1` @ `c1-02-02-a-gr`, 26 lemmas, 6 listening items, frozen).
 - **DONE (2026-12-31, Batch 1):**
@@ -79,19 +79,20 @@ Permanent `id` and `c1-<id>-vocab` retained; trim vocab from ~49 → 25–30 pra
   - `U14 energy-transition` → *Climate, Energy & Environmental Responsibility* (26 lemmas, 59 ex, 6 listening, `89.5%` C1gr; preserves `*-va/-ve*` on `c1-14-01-a-gr`; **teaches `productive-word-formation` @ `c1-14-05-a-gr`**, 14 ex; frozen).
   - `U15 artificial-intelligence` → *AI, Automation & Practical Technology* (26 lemmas, 59 ex, 6 listening, `89.5%` C1gr; preserves `*nem annyira … mint inkább*` on `c1-15-03-a-gr`; frozen).
   - `U16 public-sphere` → *Public Forums, Framing & Community Debate* (26 lemmas, 59 ex, 6 listening, `89.5%` C1gr; preserves `*-va/-ve*` on `c1-16-05-a-gr`; frozen).
-- **Open (12):**
-  - `U17 regional-geopolitics` → *Hungary in Europe, Migration & Regional Ties* (keep `*miként … akként*`)
-  - `U18 digital-sovereignty` → *Digital Privacy, Online Security & Living Language* (**keep `*elengedhetetlen*` on `c1-18-02-a-gr`** for 3 frozen culture recaps)
-  - `U19 social-stratification` → *Social Mobility, Data Trends & Demographics* (preserve `scalar-adverbs` @ `c1-19-05-a-gr`, + `*számottevően*`, `*drasztikusan*`)
-  - `U21 labour-economics` → *Work, Career Changes & Workplace Dynamics* (keep `*szembeötlően*`; drill `verb-case-governance-c1`, `preverb-nuance-c1`)
-  - `U23 urban-preservation` → *Cities, Housing & Neighbourhood Life* (keep `*míg … addig*`; drill `preverb-nuance-c1`)
-  - `U24 academic-autonomy` → *Education, Universities & Lifelong Learning* (drill `non-finite-stylistics-c1`, `productive-word-formation`)
-  - `U26 press-freedom` → *Opinion Pieces, Editorials & Media Literacy*
-  - `U28 railway-modernization` → *Commuting, Public Transport & Regional Mobility*
-  - `U29 museums-monuments` → *Contemporary Hungarian Film, Theatre & Visual Arts*
-  - `U31 historical-trauma` → *History, Collective Memory & Public Debate*
-  - `U33 literary-modernism` → *Discussing Books, Essays & Literature Naturally*
-  - `U34 philosophy-of-science` → *Science, Research & Explaining Complex Ideas*
+- **DONE (2026-12-31, Batch 3):**
+  - `U17 regional-geopolitics` → *Hungary in Europe, Migration & Regional Ties* (26 lemmas, 59 ex, 6 listening, `89.5%` C1gr; preserves `*miként … akként*` on `c1-17-05-a-gr`; frozen).
+  - `U18 digital-sovereignty` → *Digital Privacy, Online Security & Living Language* (26 lemmas, 59 ex, 6 listening, `89.5%` C1gr; **preserves `*elengedhetetlen*` on `c1-18-02-a-gr`** for 3 frozen culture recaps; frozen).
+  - `U19 social-stratification` → *Social Mobility, Data Trends & Demographics* (26 lemmas, 59 ex, 6 listening, `87.7%` C1gr; **preserves `scalar-adverbs` @ `c1-19-05-a-gr`**, 12 ex, 0 in `01..04`; frozen).
+  - `U21 labour-economics` → *Work, Career Changes & Workplace Dynamics* (26 lemmas, 59 ex, 6 listening, `86.0%` C1gr; preserves `*szembeötlően*` on `c1-21-04-a-gr`; frozen).
+  - `U23 urban-preservation` → *Cities, Housing & Neighbourhood Life* (26 lemmas, 59 ex, 6 listening, `86.0%` C1gr; preserves `*míg … addig*` on `c1-23-03-a-gr`; frozen).
+  - `U24 academic-autonomy` → *Education, Universities & Lifelong Learning* (26 lemmas, 59 ex, 6 listening, `86.0%` C1gr; frozen).
+  - `U26 press-freedom` → *Opinion Pieces, Editorials & Media Literacy* (26 lemmas, 59 ex, 6 listening, `89.5%` C1gr; fixed pre-existing `c1-26-04` A2 Unit 21 recap ref; frozen).
+  - `U28 railway-modernization` → *Commuting, Public Transport & Regional Mobility* (26 lemmas, 59 ex, 6 listening, `89.5%` C1gr; frozen).
+  - `U29 museums-monuments` → *Contemporary Hungarian Film, Theatre & Visual Arts* (26 lemmas, 59 ex, 6 listening, `89.5%` C1gr; frozen).
+  - `U31 historical-trauma` → *History, Collective Memory & Public Debate* (26 lemmas, 59 ex, 6 listening, `87.7%` C1gr; frozen).
+  - `U33 literary-modernism` → *Discussing Books, Essays & Literature Naturally* (26 lemmas, 59 ex, 6 listening, `87.7%` C1gr; frozen).
+  - `U34 philosophy-of-science` → *Science, Research & Explaining Complex Ideas* (26 lemmas, 59 ex, 6 listening, `87.7%` C1gr; frozen).
+- **HU C1 Core Total Status (2026-12-31):** **36 / 36 core units DONE & FROZEN** (`hu c1: 72 / 72 frozen` incl. untouched 36-unit `culture` track; **216 / 216** lessons have 1 listening item; **0** zero-C1-grammar units; every C1 core unit `43.9%–89.5%` C1 grammar).
 
 ---
 

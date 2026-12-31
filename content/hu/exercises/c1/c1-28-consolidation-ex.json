@@ -6,15 +6,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik kifejezés mondja azt, hogy valami nagyon jól működik?",
+      "question": "Which sentence pairs a formal condition and a clear pass rule?",
       "options": [
-        "kiemelkedően jól működik",
-        "alig működik jól",
-        "csak részben működik jól"
+        "A bérlet érvényes, és végül is a busz ma pontosan indult.",
+        "A bérlet érvényes, mert ugyebár sokan utaznak a vonalon.",
+        "A bérlet érvényes, feltéve, hogy nem lépi át a zónahatárt."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "scalar-adverbs"
+        "felteve-hogy-kiveve-ha"
       ]
     },
     {
@@ -22,15 +22,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik szerkezet helyes?",
+      "question": "Which sentence accurately reflects informal commuter speech?",
       "options": [
-        "a közutat tehermentesítő vasút",
-        "a közutat tehermentesítve vasút",
-        "a közutat tehermentesítés vasút"
+        "Tulajdonképpen egész héten késtek a vonatok a vágányzár miatt.",
+        "Felsővezeték-hiba következtében sebességkorlátozás lépett életbe.",
+        "A jegyérvényesítés elmulasztása esetén teljes árú díj fizetendő."
       ],
       "correct": 0,
       "teaches": [
-        "participial-clauses"
+        "spoken-discourse-particles"
       ]
     },
     {
@@ -40,24 +40,24 @@
       "stage": "recognize",
       "pairs": [
         [
-          "intermodális csomópont",
-          "különböző közlekedési ágak átszállóhelye"
+          "ütemes menetrend",
+          "clock-face timetable"
         ],
         [
-          "modális váltás",
-          "forgalom átterelése közútról vasútra"
+          "átszállásmentes",
+          "transfer-free"
         ],
         [
-          "ETCS rendszer",
-          "európai digitális vasúti vonatbefolyásoló rendszer"
+          "vágányzár",
+          "track closure"
         ],
         [
-          "zónatarifa-rendszer",
-          "az 1889-ben bevezetett zónák szerinti díjszabás"
+          "vármegyebérlet",
+          "county travel pass"
         ],
         [
-          "átbocsátóképesség",
-          "a pálya által lebonyolítható maximális forgalom"
+          "szárnyvonal",
+          "branch line"
         ]
       ],
       "teaches": [
@@ -67,57 +67,51 @@
     {
       "id": "c1-28-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A forgalom áttérése a közútról a vasútra: ez a _____ váltás.",
-      "hint": "modal",
-      "english": "The shift of traffic from road to rail: this is the modal shift.",
+      "sentence": "A csúcsidei járatsűrítés _____ csökkentette a peronokon a torlódást.",
+      "hint": "scalar adverb: significantly",
+      "answer": "számottevően",
+      "english": "Increasing service frequency at peak hour significantly reduced crowding on platforms.",
       "teaches": [
-        "c1-railway-modernization-vocab"
-      ],
-      "answer": "modális"
+        "scalar-adverbs"
+      ]
     },
     {
       "id": "c1-28-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Baross Gábort a köztudat _____ néven ismeri.",
-      "hint": "Iron Minister",
-      "english": "Baross Gábor is known by the name 'iron minister'.",
+      "sentence": "Az új átszállópont teljesen _____ lett, így minden utas könnyen eléri a peront.",
+      "hint": "step-free, ending in -mentes",
+      "answer": "akadálymentes",
+      "english": "The new interchange became completely step-free, so every passenger reaches the platform easily.",
       "teaches": [
-        "c1-railway-modernization-vocab"
-      ],
-      "answer": "vasminiszter"
+        "productive-word-formation"
+      ]
     },
     {
       "id": "c1-28-consolidation-6",
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "Délután a vonal csak _____ kihasznált.",
-      "hint": "partly",
-      "english": "In the afternoon the line is only partly used.",
+      "sentence": "Az országbérlet szinte mindenhová jó, _____, ha helyjegy váltása kötelező.",
+      "hint": "except, before comma + ha",
+      "answer": "kivéve",
+      "english": "The national pass is good almost everywhere, unless buying a seat reservation is mandatory.",
       "teaches": [
-        "scalar-adverbs"
-      ],
-      "answer": "részben"
+        "felteve-hogy-kiveve-ha"
+      ]
     },
     {
       "id": "c1-28-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "Hétköznap sok az utas, hétvégén _____ kevés.",
-      "hint": "however",
-      "english": "On weekdays there are many passengers; at the weekend, however, few.",
+      "sentence": "Összességében a megbízható menetidő és a tiszta tarifarendszer növeli leginkább a kihasználtságot.",
+      "english": "Overall, reliable journey times and a clear fare structure increase ridership the most.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "viszont",
-        "azonban",
-        "ellenben"
+        "conclusive-markers"
       ]
     },
     {
@@ -125,16 +119,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "A jegyárak a reform után _____ csökkentek.",
-      "hint": "considerably",
-      "english": "Ticket prices fell considerably after the reform.",
+      "sentence": "Az igényeket _____, érdemes bővítenünk a csatlakozó járatok számát.",
+      "hint": "lát, elevated -ván/-vén participle",
+      "answer": "látván",
+      "english": "Seeing the demand, it is worth our expanding the number of connecting services.",
       "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "számottevően",
-        "drasztikusan",
-        "jelentősen"
+        "non-finite-stylistics-c1"
       ]
     },
     {
@@ -142,69 +132,102 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "context",
-      "question": "Melyik mondat állítja szembe a közutat a vasúttal?",
+      "question": "Which phrasing maintains official register inside a ticket notice?",
       "options": [
-        "Míg a kamion a közúton halad, addig a tehervonat a síneken.",
-        "Mivel a kamion a közúton halad, addig a tehervonat a síneken.",
-        "Ha a kamion a közúton halad, addig a tehervonat a síneken."
+        "Ugyebár, ha nincs jegyed, akkor teljes árat kérnek tőled.",
+        "Jegyérvényesítés hiányában teljes árú jegyet kell váltani.",
+        "Végül is érvényesítsd a jegyedet, különben drága lesz."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "contrastive-discourse-markers"
+        "register-shifting-c1"
       ]
     },
     {
       "id": "c1-28-consolidation-10",
-      "type": "sentence-builder",
-      "category": "vocabulary",
-      "stage": "produce",
-      "tiles": [
-        "A",
-        "zónatarifa",
-        "1889-ben",
-        "lépett",
-        "életbe."
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Utas",
+          "text": "Nem értettem, miért álltunk húsz percet a nyílt pályán."
+        },
+        {
+          "speaker": "Másik utas",
+          "text": "_____ műszaki hiba volt a felsővezetéknél, legalábbis ezt mondták."
+        }
       ],
-      "solution": [
-        "A",
-        "zónatarifa",
-        "1889-ben",
-        "lépett",
-        "életbe."
+      "options": [
+        "E tekintetben",
+        "Mindazonáltal",
+        "Tulajdonképpen"
       ],
-      "english": "The zone tariff came into force in 1889.",
+      "correct": 2,
       "teaches": [
-        "c1-railway-modernization-vocab"
+        "spoken-discourse-particles"
       ]
     },
     {
       "id": "c1-28-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write one sentence about the aim of a railway investment, with *érdekében*, *céljából* or *végett*.",
-          "answer": "A menetidő csökkentése céljából felújították a vasúti pályát."
-        }
+      "type": "sentence-builder",
+      "category": "grammar",
+      "stage": "produce",
+      "tiles": [
+        "A",
+        "társaság",
+        "holtidőben",
+        "nem",
+        "ritkította",
+        "tovább",
+        "a",
+        "helyközi",
+        "járatokat."
       ],
+      "solution": [
+        "A",
+        "társaság",
+        "holtidőben",
+        "nem",
+        "ritkította",
+        "tovább",
+        "a",
+        "helyközi",
+        "járatokat."
+      ],
+      "english": "The company did not reduce the interurban services further off-peak.",
       "teaches": [
-        "formal-purpose"
+        "preverb-nuance-c1"
       ]
     },
     {
       "id": "c1-28-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write one sentence about the effect of the zone tariff, with a degree adverb.",
-          "answer": "A zónatarifa után az utasok száma jelentősen nőtt."
+          "prompt": "Write one official fare condition with 'vármegyebérlet' and 'feltéve, hogy'.",
+          "answer": "A vármegyebérlet minden helyközi buszon érvényes, feltéve, hogy az utazás a zónahatáron belül marad."
         }
       ],
       "teaches": [
-        "scalar-adverbs"
+        "official-register"
+      ]
+    },
+    {
+      "id": "c1-28-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Write a concise closing sentence evaluating regional mobility using 'összességében' and 'menetidő'.",
+          "answer": "Összességében csak a kiszámítható menetidő és az akadálymentes átszállás tartja versenyképesen a közösségi közlekedést."
+        }
+      ],
+      "teaches": [
+        "conclusive-markers"
       ]
     }
   ]

@@ -6,15 +6,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik mondat jelenti ezt: 'Although output grew, wages hardly rose'?",
+      "question": "Which concessive sentence weighs a promotion against growing strain formally?",
       "options": [
-        "Jóllehet nőtt a termelés, mindamellett a bérek alig emelkedtek.",
-        "Mivel nőtt a termelés, ezért a bérek alig emelkedtek.",
-        "Jóllehet nőtt a termelés, ezért a bérek alig emelkedtek."
+        "Jóllehet a belső előléptetés elismerés, hanem mégis növeli a terhelést.",
+        "Jóllehet a belső előléptetés elismerés, mindamellett növeli a terhelést.",
+        "Jóllehet a belső előléptetés elismerés, tehát ezért növeli a terhelést."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "concessive-annak-ellenere"
+        "rhetorical-argument"
       ]
     },
     {
@@ -22,15 +22,15 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "recognize",
-      "question": "Melyik mondat mondja el, mi történt, anélkül hogy megnevezné, ki tette?",
+      "question": "Which sentence reports a restructuring without stiff *került sor* officialese?",
       "options": [
-        "Tavaly háromszáz dolgozót bocsátottak el.",
-        "Tavaly a cég háromszáz dolgozót bocsátott el.",
-        "Tavaly háromszáz dolgozó bocsátott el."
+        "A cégben a munkaszervezés átalakításának lebonyolítására került sor.",
+        "A cégben átalakították a munkaszervezést, és új beosztást vezettek be.",
+        "A cégben az új beosztás bevezetése megvalósításra került a héten."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "agentless-constructions"
+        "official-register"
       ]
     },
     {
@@ -40,24 +40,24 @@
       "stage": "recognize",
       "pairs": [
         [
-          "prekariátus",
-          "létbizonytalanságban élő kiszolgáltatott dolgozói réteg"
+          "karrierváltás",
+          "career change"
         ],
         [
-          "bérletörés",
-          "a fizetések szintjének mesterséges leszorítása"
+          "végkielégítés",
+          "severance pay"
         ],
         [
-          "kógens szabály",
-          "eltérést nem engedő kötelező munkajogi előírás"
+          "csapatkohézió",
+          "team cohesion"
         ],
         [
-          "inflációs erózió",
-          "a drágulás miatti vásárlóerő-vesztés"
+          "bérfeszültség",
+          "wage tension"
         ],
         [
-          "napszámos sors",
-          "napról napra küzdő cselédek és idénymunkások helyzete"
+          "méltányos bánásmód",
+          "fair treatment"
         ]
       ],
       "teaches": [
@@ -67,29 +67,27 @@
     {
       "id": "c1-21-consolidation-4",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "A bizonytalan állásban élő dolgozók rétegét _____ nevezzük.",
-      "hint": "precariat",
-      "answer": "prekariátusnak",
-      "english": "The layer of workers in insecure jobs is called the precariat.",
+      "sentence": "Az új igazgató következetesen ragaszkodik a világos feladatkör-átadás _____.",
+      "hint": "szabály + governed suffix",
+      "answer": "szabályához",
+      "english": "The new director consistently insists on a clear rule for handing over duties.",
       "teaches": [
-        "c1-labour-economics-vocab"
+        "verb-case-governance-c1"
       ]
     },
     {
       "id": "c1-21-consolidation-5",
       "type": "fill-blank",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "recall",
-      "sentence": "Olyan szabály, amelytől nem lehet eltérni: ez a _____.",
-      "hint": "mandatory rule",
-      "english": "A rule you cannot depart from: this is the mandatory rule.",
+      "sentence": "A bérek közti eltérés _____ nagy maradt még a tárgyalások után is.",
+      "hint": "strikingly",
+      "answer": "szembeötlően",
+      "english": "The gap between wages remained strikingly large even after the talks.",
       "teaches": [
-        "c1-labour-economics-vocab"
-      ],
-      "answers": [
-        "kógens szabály"
+        "scalar-adverbs"
       ]
     },
     {
@@ -97,32 +95,23 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "recall",
-      "sentence": "A cég csak rövid szerződéseket kötött, létbizonytalanságot _____ a dolgozók között.",
-      "hint": "teremt, to create, adverbial participle",
-      "english": "The company signed only short contracts, creating insecurity among the workers.",
+      "sentence": "A vezetőség rugalmatlansága visszafordíthatatlan kárt tett, _____ a munkamorált.",
+      "hint": "aláás, -va/-ve participle",
+      "answer": "aláásva",
+      "english": "Management's inflexibility caused irreversible harm, undermining work morale.",
       "teaches": [
-        "participial-clauses"
-      ],
-      "answers": [
-        "teremtve",
-        "okozva",
-        "szülve"
+        "preverb-nuance-c1"
       ]
     },
     {
       "id": "c1-21-consolidation-7",
-      "type": "fill-blank",
-      "category": "grammar",
+      "type": "dictation",
+      "category": "listening",
       "stage": "context",
-      "sentence": "A dolgozók vásárlóereje _____ csökkent a drágulás idején.",
-      "hint": "drastically",
-      "english": "The workers' purchasing power fell drastically at the time of rising prices.",
+      "sentence": "Noha a munkahelyváltás nem könnyű, ugyanakkor megóvhat a tartós kiégéstől.",
+      "english": "Even though changing jobs is not easy, at the same time it can protect against lasting burnout.",
       "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "drasztikusan",
-        "számottevően"
+        "rhetorical-argument"
       ]
     },
     {
@@ -130,15 +119,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "context",
-      "sentence": "A munkáltató köteles _____ a biztonságos munkahelyet.",
-      "hint": "ensure",
-      "english": "The employer is obliged to ensure a safe workplace.",
+      "sentence": "A munkáltató _____ méltányos bért fizetni és betartani a kógens szabályokat.",
+      "hint": "obliged",
+      "answer": "köteles",
+      "english": "The employer is obliged to pay a fair wage and observe binding rules.",
       "teaches": [
-        "formal-obligation"
-      ],
-      "answers": [
-        "biztosítani",
-        "garantálni"
+        "official-register"
       ]
     },
     {
@@ -146,71 +132,102 @@
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "context",
-      "question": "Milyen hangulatú ez a mondat: 'A túlórák kifizetésre kerültek.'?",
+      "question": "Which option keeps the preverb split accurately in a negated workplace report?",
       "options": [
-        "Hivatalos és nehézkes; egyszerűbben: kifizették a túlórákat.",
-        "Baráti és könnyed; így beszélnek a barátok egymással.",
-        "Hibás; magyarul ilyen mondatot nem lehet mondani."
+        "A két fél végül nem megállapodott az új prémiumrendszer részleteiről.",
+        "A két fél végül meg nem állapodott az új prémiumrendszer részleteiről.",
+        "A két fél végül nem állapodott meg az új prémiumrendszer részleteiről."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "agentless-constructions"
+        "preverb-nuance-c1"
       ]
     },
     {
       "id": "c1-21-consolidation-10",
+      "type": "dialogue-complete",
+      "category": "dialogue",
+      "stage": "context",
+      "prompt": [
+        {
+          "speaker": "Klára",
+          "text": "Hogyan hatott a bértárgyalás a hangulatra a részlegben?"
+        },
+        {
+          "speaker": "Ádám",
+          "text": "Sajnos csak elenyésző _____ csökkentette a bérfeszültséget a két csapat között."
+        }
+      ],
+      "options": [
+        "mértékben",
+        "arányban",
+        "lépésben"
+      ],
+      "correct": 0,
+      "teaches": [
+        "scalar-adverbs"
+      ]
+    },
+    {
+      "id": "c1-21-consolidation-11",
       "type": "sentence-builder",
       "category": "grammar",
       "stage": "produce",
       "tiles": [
         "A",
-        "munkáltató",
-        "köteles",
-        "kifizetni",
+        "bérkiegyenlítés",
+        "után",
+        "enyhült",
         "a",
-        "túlórákat."
+        "feszültség,",
+        "új",
+        "lendületet",
+        "adva."
       ],
       "solution": [
         "A",
-        "munkáltató",
-        "köteles",
-        "kifizetni",
+        "bérkiegyenlítés",
+        "után",
+        "enyhült",
         "a",
-        "túlórákat."
+        "feszültség,",
+        "új",
+        "lendületet",
+        "adva."
       ],
-      "english": "The employer is obliged to pay the overtime.",
+      "english": "After the pay adjustment, tension eased, giving fresh momentum.",
       "teaches": [
-        "formal-obligation"
-      ]
-    },
-    {
-      "id": "c1-21-consolidation-11",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write one sentence about the precariat with 'noha … ugyanakkor'.",
-          "answer": "Noha a gyár nyereséges, ugyanakkor a dolgozók bizonytalan szerződést kapnak."
-        }
-      ],
-      "teaches": [
-        "concessive-annak-ellenere"
+        "non-finite-stylistics-c1"
       ]
     },
     {
       "id": "c1-21-consolidation-12",
       "type": "structured-writing",
       "category": "writing",
-      "stage": "production",
+      "stage": "produce",
       "template": [
         {
-          "prompt": "Write one sentence with 'köteles' about a worker's right.",
-          "answer": "A munkáltató köteles tiszteletben tartani a dolgozók jogait."
+          "prompt": "Write one formal sentence combining a concessive frame ('noha ... ugyanakkor') with 'karrierváltás' or 'munkahelyváltás'.",
+          "answer": "Noha a karrierváltás komoly alkalmazkodást kíván, ugyanakkor tartósabb elégedettséget hozhat."
         }
       ],
       "teaches": [
-        "formal-obligation"
+        "rhetorical-argument"
+      ]
+    },
+    {
+      "id": "c1-21-consolidation-13",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "produce",
+      "template": [
+        {
+          "prompt": "Write one sentence describing fair workplace rules using 'köteles' and 'méltányos bánásmód'.",
+          "answer": "Minden munkáltató köteles biztosítani a méltányos bánásmódot és az átlátható fizetési sávokat."
+        }
+      ],
+      "teaches": [
+        "official-register"
       ]
     }
   ]

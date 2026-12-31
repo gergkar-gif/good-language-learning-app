@@ -4,17 +4,17 @@
     {
       "id": "c1-33-04-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent az *intertextualitás*?",
+      "question": "Which sentence compares two works accurately using a formal scalar adverb?",
       "options": [
-        "A szövegek közötti párbeszéd: egy mű utal más művekre.",
-        "A szöveg betűinek és szavainak pontos száma egy műben.",
-        "Az a módszer, amellyel a kiadó terjeszti a műveket."
+        "A két szerző közötti szellemi rokonság talán legerősebb a külső hasonlóságnál.",
+        "A két szerző közötti szellemi rokonság kicsit erősebb a külső hasonlóságnál.",
+        "A két szerző közötti szellemi rokonság számottevően erősebb a külső hasonlóságnál."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "c1-literary-modernism-vocab"
+        "scalar-adverbs"
       ]
     },
     {
@@ -22,15 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A kritikus szerint a fordítás _____ gazdagította a magyar nyelvet.",
-      "hint": "considerably (adverb)",
-      "english": "According to the critic, the translation enriched the Hungarian language considerably.",
+      "sentence": "Az igazán _____ versekben a régi kérdések új korban is megszólalnak.",
+      "hint": "timeless, enduring; -álló adjective",
+      "answer": "időtálló",
+      "english": "In truly timeless poems, old questions still speak in a new era.",
       "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "számottevően",
-        "jelentősen"
+        "productive-word-formation"
       ]
     },
     {
@@ -40,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "intertextualitás",
-          "intertextuality"
-        ],
-        [
-          "kánonformálás",
-          "canon formation"
-        ],
-        [
           "szellemi rokonság",
           "intellectual kinship"
         ],
         [
-          "kulturális transzfer",
-          "cultural transfer"
+          "párhuzam",
+          "parallel, correspondence"
+        ],
+        [
+          "továbbél",
+          "to live on, endure"
+        ],
+        [
+          "fordítási hűség",
+          "fidelity in translation"
+        ],
+        [
+          "időtálló",
+          "timeless, enduring"
         ]
       ],
       "teaches": [
@@ -65,14 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "Az új fordítás _____ kapcsolódik az eredetihez, mint a régi.",
-      "hint": "szerves (organic), comparative adverb",
-      "english": "The new translation connects more organically to the original than the old one.",
+      "sentence": "A fordítási hűség _____ jelent szolgaian merev, élettelen mondatokat.",
+      "hint": "not by any means; scalar negative",
+      "answer": "korántsem",
+      "english": "Fidelity in translation does not by any means signify slavishly stiff, lifeless sentences.",
       "teaches": [
-        "comparative-bb"
-      ],
-      "answers": [
-        "szervesebben"
+        "scalar-adverbs"
       ]
     },
     {
@@ -82,92 +81,95 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "hatás",
+        "párhuzam",
+        "mögött",
         "számottevően",
-        "nőtt",
-        "a",
-        "következő",
-        "években."
+        "mélyebb",
+        "szellemi",
+        "rokonság",
+        "húzódik."
       ],
       "solution": [
         "A",
-        "hatás",
+        "párhuzam",
+        "mögött",
         "számottevően",
-        "nőtt",
-        "a",
-        "következő",
-        "években."
+        "mélyebb",
+        "szellemi",
+        "rokonság",
+        "húzódik."
       ],
-      "english": "The influence grew considerably in the following years.",
+      "english": "Behind the parallel lies a significantly deeper intellectual kinship.",
       "teaches": [
         "scalar-adverbs"
       ]
     },
     {
-      "id": "c1-33-04-dialogue-6",
+      "id": "c1-33-04-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "Egy valóban időtálló műben a régi motívumok meglepően frissen élnek tovább.",
+      "english": "In a genuinely timeless work, old motifs live on surprisingly freshly.",
+      "teaches": [
+        "productive-word-formation"
+      ]
+    },
+    {
+      "id": "c1-33-04-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Összehasonlító irodalmár",
-          "text": "Mennyire hatott az antik költészet erre a versre?"
+          "speaker": "Szerkesztő",
+          "text": "Nem lett túl szabad ez az új versfordítás?"
         },
         {
-          "speaker": "Kutató",
-          "text": "Az antik hatás _____ látszik a vers képein."
-        },
-        {
-          "speaker": "Összehasonlító irodalmár",
-          "text": "Akkor érdemes összevetni az eredeti forrásokkal."
+          "speaker": "Műfordító",
+          "text": "A hűség _____ nem csak szó szerinti egyezést jelent, hanem hangulatot is."
         }
       ],
       "options": [
-        "szembeötlően",
-        "szembeötlő",
-        "szembeötlőbb"
+        "korántsem",
+        "alaposan",
+        "végképpen"
       ],
       "correct": 0,
-      "teaches": [
-        "scalar-adverbs"
-      ],
-      "distractor_skills": {
-        "2": "comparative-bb"
-      }
-    },
-    {
-      "id": "c1-33-04-production-7",
-      "type": "structured-writing",
-      "category": "writing",
-      "stage": "production",
-      "template": [
-        {
-          "prompt": "Write one sentence that says how strongly a tradition shaped a poem, with a degree adverb.",
-          "answer": "A hagyomány szembeötlően formálta a költő első verseit."
-        }
-      ],
       "teaches": [
         "scalar-adverbs"
       ]
     },
     {
-      "id": "c1-33-04-check-8",
+      "id": "c1-33-04-production-8",
+      "type": "structured-writing",
+      "category": "writing",
+      "stage": "production",
+      "template": [
+        {
+          "prompt": "Write one sentence comparing two books using a -szerű or -álló adjective and 'számottevően' or 'korántsem'.",
+          "answer": "Az új esszészerű regény korántsem utánzat, hanem számottevően önállóbb hangon folytatja a hagyományt."
+        }
+      ],
+      "teaches": [
+        "productive-word-formation"
+      ]
+    },
+    {
+      "id": "c1-33-04-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which formed adjective means 'essay-like' in Hungarian literary prose?",
       "options": [
-        "A második kötet szervesebben kapcsolódik a hagyományhoz, mint az első.",
-        "A második kötet szerves kapcsolódik a hagyományhoz, mint az első.",
-        "A második kötet szervesen kapcsolódik a hagyományhoz, mint az első."
+        "esszételen",
+        "esszészerű",
+        "esszésítő"
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "comparative-bb"
-      ],
-      "distractor_skills": {
-        "2": "an-en-adverb"
-      }
+        "productive-word-formation"
+      ]
     }
   ]
 }

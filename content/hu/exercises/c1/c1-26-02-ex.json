@@ -4,17 +4,17 @@
     {
       "id": "c1-26-02-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'karaktergyilkosság'?",
+      "question": "Which verb prefix clearly adds a negative nuance of 'too far / to excess'?",
       "options": [
-        "Egy ember jó hírének szándékos tönkretétele hazugságokkal.",
-        "Egy politikus szakmai hibáinak nyugodt bírálata.",
-        "Egy cikk végén megjelenő olvasói vélemény."
+        "A cikk megírja a tegnapi nyilvános vita legfontosabb részleteit.",
+        "A cikk túlontúl leegyszerűsíti a bonyolult gazdasági helyzetet.",
+        "A cikk összeállítja a minisztérium előző évi adatait röviden."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
-        "c1-press-freedom-vocab"
+        "preverb-nuance-c1"
       ]
     },
     {
@@ -22,15 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A tényeket _____ cikk félrevezeti az olvasót.",
-      "hint": "distort, present participle",
-      "english": "An article that distorts the facts misleads the reader.",
+      "sentence": "A szenzációhajhász szalagcím _____ felfújta a kisebb szervezési hibát.",
+      "hint": "scalar adverb: considerably, substantially",
+      "answer": "jócskán",
+      "english": "The sensationalist banner headline considerably blew up the minor organisational error.",
       "teaches": [
-        "participial-clauses"
-      ],
-      "answers": [
-        "eltorzító",
-        "elferdítő"
+        "scalar-adverbs"
       ]
     },
     {
@@ -40,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "karaktergyilkosság",
-          "személy szándékos erkölcsi megsemmisítése"
+          "szalagcím",
+          "banner headline"
         ],
         [
-          "bűnbakképzés",
-          "mások hibáztatására épülő bűnbakkeresés"
+          "szenzációhajhász",
+          "sensationalist"
         ],
         [
-          "narratív keretezés",
-          "a valóság egyoldalú értelmezési keretbe szorítása"
+          "leegyszerűsít",
+          "to oversimplify"
         ],
         [
-          "ellenségkép-gyártás",
-          "mesterséges politikai ellenségek képzése"
+          "sarkít",
+          "to polarise, sharpen"
+        ],
+        [
+          "felfúj",
+          "to blow out of proportion"
         ]
       ],
       "teaches": [
@@ -65,12 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A kontextusból _____ mondatokkal nem lehet tisztességes vitát folytatni.",
-      "hint": "kiragad, past participle",
-      "answer": "kiragadott",
-      "english": "With sentences torn out of context one cannot conduct a fair debate.",
+      "sentence": "Ez a lap nem tájékoztat, hanem tudatosan _____ fújja fel a botrányokat.",
+      "hint": "split prefix: NOT here — type the scalar adverb meaning excessively",
+      "answer": "indokolatlanul",
+      "english": "This paper does not inform, but deliberately blows scandals up unjustifiably.",
       "teaches": [
-        "participial-clauses"
+        "scalar-adverbs"
       ]
     },
     {
@@ -79,86 +80,99 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "Az",
-        "indulatokat",
-        "szító",
-        "cím",
-        "félrevezeti",
-        "az",
-        "olvasót."
+        "A",
+        "szerző",
+        "nem",
+        "fújja",
+        "fel",
+        "a",
+        "kérdést,",
+        "hanem",
+        "józanul",
+        "elemez."
       ],
       "solution": [
-        "Az",
-        "indulatokat",
-        "szító",
-        "cím",
-        "félrevezeti",
-        "az",
-        "olvasót."
+        "A",
+        "szerző",
+        "nem",
+        "fújja",
+        "fel",
+        "a",
+        "kérdést,",
+        "hanem",
+        "józanul",
+        "elemez."
       ],
-      "english": "A headline that stirs up passions misleads the reader.",
+      "english": "The author does not blow the issue out of proportion, but analyses it soberly.",
       "teaches": [
-        "participial-clauses"
+        "preverb-nuance-c1"
       ]
     },
     {
-      "id": "c1-26-02-dialogue-6",
+      "id": "c1-26-02-listening-6",
+      "type": "dictation",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A hangos szalagcím jócskán sarkítja a vitát, miközben a cikk árnyaltabb képet ad.",
+      "english": "The loud headline considerably polarises the debate, while the article gives a more nuanced picture.",
+      "teaches": [
+        "scalar-adverbs"
+      ]
+    },
+    {
+      "id": "c1-26-02-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Elemző",
-          "text": "Mit lehet mondani erről a cikkről?"
+          "speaker": "Olvasó",
+          "text": "Tényleg olyan drámai a helyzet, mint amit a mai szalagcím ír?"
         },
         {
-          "speaker": "Szociológus",
-          "text": "Ez egy a közvéleményt _____ és a tényeket elferdítő cikk."
-        },
-        {
-          "speaker": "Elemző",
-          "text": "Akkor érdemes ellenőrizni a tényeket."
+          "speaker": "Újságíró",
+          "text": "Dehogy, a cím csak _____ az adatokat a több kattintásért."
         }
       ],
       "options": [
-        "félrevezető",
-        "félrevezetve",
-        "félrevezet"
+        "nyugodtan és pártatlanul közli",
+        "visszafogottan és pontosan idézi",
+        "leegyszerűsíti és erősen sarkítja"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "participial-clauses"
+        "preverb-nuance-c1"
       ]
     },
     {
-      "id": "c1-26-02-production-7",
+      "id": "c1-26-02-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about an article, using a participle before the noun (*a tényeket eltorzító*, *a kontextusból kiragadott*).",
-          "answer": "A tényeket eltorzító cikk félrevezeti az olvasót."
+          "prompt": "Write one sentence with a split prefix ('nem ... fel' or 'nem ... le') criticising a sensationalist headline.",
+          "answer": "Egy komoly lap nem egyszerűsíti le a szakmai vitát egyetlen szenzációhajhász szalagcímre."
         }
       ],
       "teaches": [
-        "participial-clauses"
+        "preverb-nuance-c1"
       ]
     },
     {
-      "id": "c1-26-02-check-8",
+      "id": "c1-26-02-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat helyes?",
+      "question": "Which sentence shows correct prefix splitting under negation in formal Hungarian?",
       "options": [
-        "A kontextusból kiragadott idézet félrevezeti az olvasót.",
-        "A kontextusból kiragadva idézet félrevezeti az olvasót.",
-        "A kontextusból kiragadó idézet félrevezeti az olvasót."
+        "Az elemző nem egyszerűsítette le a választási okokat.",
+        "Az elemző egyszerűsítette le nem a választási okokat.",
+        "Az elemző nem leegyszerűsítette a választási okokat."
       ],
       "correct": 0,
       "teaches": [
-        "participial-clauses"
+        "preverb-nuance-c1"
       ]
     }
   ]

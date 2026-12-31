@@ -4,17 +4,17 @@
     {
       "id": "c1-29-03-introduce-1",
       "type": "multiple-choice",
-      "category": "vocabulary",
+      "category": "grammar",
       "stage": "introduce",
-      "question": "Mit jelent a 'pastiche'?",
+      "question": "Which sentence uses a figurative metaphor rather than a plain factual description?",
       "options": [
-        "Egy régi stílus utánzása, amely nem eredeti.",
-        "Egy régi épület eredeti, megőrzött fala.",
-        "Egy új épület terve, amelyet még nem építettek meg."
+        "Az installáció görbe tükröt tart a modern fogyasztás elé.",
+        "Az installáció öt fehér székből és két fém tükörből áll.",
+        "A tárlat keddtől vasárnapig tíz és hat óra között látható."
       ],
       "correct": 0,
       "teaches": [
-        "c1-museums-monuments-vocab"
+        "metaphor"
       ]
     },
     {
@@ -22,15 +22,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "controlled",
-      "sentence": "A díszletekkel _____ a romok hiteles kordokumentumok.",
-      "hint": "against, in contrast",
-      "english": "As against stage sets, ruins are authentic documents of their time.",
+      "sentence": "A kurátor úgy rendezte be a kiállítóteret, hogy a csend is élő _____ legyen a képekkel.",
+      "hint": "figurative noun: dialogue, conversation",
+      "answer": "párbeszédben",
+      "english": "The curator arranged the exhibition space so that silence too is in live dialogue with the paintings.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "szemben",
-        "ellentétben"
+        "metaphor"
       ]
     },
     {
@@ -40,20 +37,24 @@
       "stage": "controlled",
       "pairs": [
         [
-          "pastiche",
-          "régi stílust utánzó, nem eredeti építmény"
+          "tárlat",
+          "exhibition, show"
         ],
         [
-          "kulisszaépítészet",
-          "szép homlokzat, amely mögött nincs régi épület"
+          "kurátor",
+          "curator"
         ],
         [
-          "hamis kontinuitás",
-          "úgy látszik, mintha a múlt nem szakadt volna meg"
+          "installáció",
+          "art installation"
         ],
         [
-          "traumanyom",
-          "a háború nyoma egy épületen"
+          "időszaki kiállítás",
+          "temporary exhibition"
+        ],
+        [
+          "kiállítótér",
+          "exhibition space"
         ]
       ],
       "teaches": [
@@ -65,15 +66,12 @@
       "type": "fill-blank",
       "category": "grammar",
       "stage": "practice",
-      "sentence": "A másolat szép. Ezzel _____ az eredeti kő a kor tanúja.",
-      "hint": "in contrast",
-      "english": "The copy is beautiful. In contrast, the original stone is a witness of its time.",
+      "sentence": "Az időszaki kiállítás központi darabja finom _____ a városi rohanásnak.",
+      "hint": "noun with possessive -ja: satire",
+      "answer": "szatírája",
+      "english": "The central piece of the temporary exhibition is a subtle satire of urban haste.",
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "answers": [
-        "szemben",
-        "ellentétben"
+        "satire-parody"
       ]
     },
     {
@@ -83,94 +81,102 @@
       "stage": "practice",
       "tiles": [
         "A",
-        "díszletekkel",
-        "szemben",
+        "nyári",
+        "tárlat",
+        "maró",
+        "iróniával",
+        "rajzolja",
+        "meg",
         "a",
-        "romok",
-        "hiteles",
-        "kordokumentumok."
+        "divatvilágot."
       ],
       "solution": [
         "A",
-        "díszletekkel",
-        "szemben",
+        "nyári",
+        "tárlat",
+        "maró",
+        "iróniával",
+        "rajzolja",
+        "meg",
         "a",
-        "romok",
-        "hiteles",
-        "kordokumentumok."
+        "divatvilágot."
       ],
-      "english": "As against stage sets, ruins are authentic documents of their time.",
+      "english": "The summer exhibition sketches the fashion world with biting irony.",
       "teaches": [
-        "contrastive-discourse-markers"
+        "satire-parody"
       ]
     },
     {
-      "id": "c1-29-03-dialogue-6",
+      "id": "c1-29-03-listening-6",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A kurátor szerint a szatirikus installáció nem kioktat, hanem játékos tükröt tart a látogató elé.",
+      "options": [
+        "The curator removed the installation because visitors ignored the wall labels.",
+        "The curator says the satirical installation playfully mirrors us instead of lecturing.",
+        "The exhibition space stays closed until the permanent collection returns next spring."
+      ],
+      "correct": 1,
+      "teaches": [
+        "satire-parody"
+      ]
+    },
+    {
+      "id": "c1-29-03-dialogue-7",
       "type": "dialogue-complete",
       "category": "dialogue",
       "stage": "dialogue",
       "prompt": [
         {
-          "speaker": "Urbanista",
-          "text": "Miért bírálják a szakemberek a betonra épített, régi stílust utánzó házakat?"
+          "speaker": "Látogató",
+          "text": "Miért lógnak reklámszlogenek a klasszikus portrék fölött ebben a teremben?"
         },
         {
-          "speaker": "Kritikus",
-          "text": "Mert a hiteles _____ szemben ezek csak díszletek."
-        },
-        {
-          "speaker": "Urbanista",
-          "text": "Értem: a díszlet eltakarja a múlt nyomait."
+          "speaker": "Tárlatvezető",
+          "text": "Ezzel a gesztussal a művész _____ tart a fogyasztói szokásoknak."
         }
       ],
       "options": [
-        "romokkal",
-        "romoknak",
-        "romokat"
+        "pontos számlát és blokkot",
+        "nyitvatartási időrendet",
+        "finoman ironikus görbe tükröt"
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "distractor_skills": {
-        "1": "verb-government-nak-nek",
-        "2": "how-the-accusative-t-works"
-      }
+        "metaphor"
+      ]
     },
     {
-      "id": "c1-29-03-production-7",
+      "id": "c1-29-03-production-8",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence that praises a copy and then adds a reservation with *mindazonáltal*.",
-          "answer": "A másolat szép, mindazonáltal nem helyettesítheti az eredeti kőfalat."
+          "prompt": "Write one sentence describing a gallery installation using 'görbe tükröt tart' or 'párbeszédbe lép'.",
+          "answer": "A kurátor két korszakot állított egymás mellé, így az installáció élő párbeszédbe lép a régi képekkel."
         }
       ],
       "teaches": [
-        "contrastive-discourse-markers"
+        "metaphor"
       ]
     },
     {
-      "id": "c1-29-03-check-8",
+      "id": "c1-29-03-check-9",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'As against the copy, the original stone is a witness of its time'?",
+      "question": "Which review sentence clearly identifies satire or parody in a visual artwork?",
       "options": [
-        "A másolattal szemben az eredeti kő a kor tanúja.",
-        "A másolatnak szemben az eredeti kő a kor tanúja.",
-        "A másolatot szemben az eredeti kő a kor tanúja."
+        "A szobor a túlzott ünnepélyesség szellemes paródiája.",
+        "A szobor bronzból készült és három méter magas.",
+        "A szobor a kiállítótér bal sarkában kapott helyet."
       ],
       "correct": 0,
       "teaches": [
-        "contrastive-discourse-markers"
-      ],
-      "distractor_skills": {
-        "1": "verb-government-nak-nek",
-        "2": "how-the-accusative-t-works"
-      }
+        "satire-parody"
+      ]
     }
   ]
 }

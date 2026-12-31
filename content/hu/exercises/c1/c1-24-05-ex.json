@@ -6,54 +6,46 @@
       "type": "multiple-choice",
       "category": "vocabulary",
       "stage": "introduce",
-      "question": "Mit kapott Szent-Györgyi Albert 1937-ben?",
+      "question": "What does *haszonelvűség* warn against in the text about Szent-Györgyi Albert?",
       "options": [
-        "Nobel-díjat a szegedi kutatásaiért.",
-        "Béke Nobel-díjat a szegedi kutatásaiért.",
-        "Nobel-díjat a bécsi kutatásaiért."
+        "Allowing curiosity and free imagination to guide basic experiments.",
+        "Judging research only by short-term profit and rigid utility.",
+        "Sharing scientific results openly with younger university students."
       ],
-      "correct": 0,
+      "correct": 1,
       "teaches": [
         "c1-academic-autonomy-vocab"
       ]
     },
     {
       "id": "c1-24-05-controlled-2",
-      "type": "fill-blank",
-      "category": "grammar",
-      "stage": "controlled",
-      "sentence": "A felfedezés _____ módon alakította át a tudományterületet.",
-      "hint": "epoch-making",
-      "english": "The discovery transformed the field in an epoch-making way.",
-      "teaches": [
-        "scalar-adverbs"
-      ],
-      "answers": [
-        "korszakalkotó",
-        "forradalmi"
-      ]
-    },
-    {
-      "id": "c1-24-05-controlled-3",
       "type": "matching",
       "category": "vocabulary",
       "stage": "controlled",
       "pairs": [
         [
-          "korszakalkotó felfedezés",
-          "egy tudományterületet alapjaiban megújító áttörés"
+          "kutatói függetlenség",
+          "research independence"
         ],
         [
-          "tudományos integritás",
-          "az igazság feltétlen tisztelete a politikai és pénzügyi érdekekkel szemben"
+          "iskolateremtő",
+          "trailblazing"
         ],
         [
-          "szegedi iskola",
-          "a Szent-Györgyi köré szerveződő nemzetközi hírű biokémiai műhely"
+          "szellemi műhely",
+          "intellectual workshop"
         ],
         [
-          "tudósi felelősség",
-          "a kutató erkölcsi kötelessége a társadalom védelmében"
+          "felfedezés öröme",
+          "joy of discovery"
+        ],
+        [
+          "haszonelvűség",
+          "utilitarianism"
+        ],
+        [
+          "töretlen",
+          "unbroken, undiminished"
         ]
       ],
       "teaches": [
@@ -61,17 +53,30 @@
       ]
     },
     {
-      "id": "c1-24-05-reading-4",
-      "type": "multiple-choice",
-      "category": "reading",
+      "id": "c1-24-05-controlled-3",
+      "type": "fill-blank",
+      "category": "grammar",
+      "stage": "controlled",
+      "sentence": "A tudós felelősségét _____, Szent-Györgyi nyíltan kiállt a kutatói függetlenség mellett.",
+      "hint": "lát, elevated -ván/-vén participle",
+      "answer": "látván",
+      "english": "Seeing the scientist's responsibility, Szent-Györgyi openly stood up for research independence.",
+      "teaches": [
+        "non-finite-stylistics-c1"
+      ]
+    },
+    {
+      "id": "c1-24-05-practice-4",
+      "type": "fill-blank",
+      "category": "grammar",
       "stage": "practice",
-      "question": "Mit jelent a felfedezésről szóló mondás?",
-      "options": [
-        "Ugyanazt látni, de újat gondolni róla.",
-        "Új műszert építeni a laboratóriumban.",
-        "A régi elméletet pontosan követni."
-      ],
-      "correct": 0
+      "sentence": "A szegedi szellemi műhely eredményei _____ növelték a magyar tudomány presztízsét.",
+      "hint": "undeniably",
+      "answer": "vitathatatlanul",
+      "english": "The achievements of the Szeged intellectual workshop undeniably raised the prestige of Hungarian science.",
+      "teaches": [
+        "scalar-adverbs"
+      ]
     },
     {
       "id": "c1-24-05-practice-5",
@@ -79,59 +84,103 @@
       "category": "grammar",
       "stage": "practice",
       "tiles": [
-        "A",
-        "felfedezés",
-        "alapjaiban",
-        "írta",
-        "át",
+        "Végső",
+        "soron",
         "a",
-        "tudomány",
-        "történetét."
+        "felfedezés",
+        "öröme",
+        "és",
+        "töretlen",
+        "kíváncsisága",
+        "vezette."
       ],
       "solution": [
-        "A",
-        "felfedezés",
-        "alapjaiban",
-        "írta",
-        "át",
+        "Végső",
+        "soron",
         "a",
-        "tudomány",
-        "történetét."
+        "felfedezés",
+        "öröme",
+        "és",
+        "töretlen",
+        "kíváncsisága",
+        "vezette."
       ],
-      "english": "The discovery at its foundations rewrote the history of science.",
+      "english": "Ultimately the joy of discovery and his unbroken curiosity guided him.",
+      "teaches": [
+        "conclusive-markers"
+      ]
+    },
+    {
+      "id": "c1-24-05-reading-6",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Milyen feltételeket tartott elengedhetetlennek Szent-Györgyi Albert a valódi alapkutatáshoz?",
+      "options": [
+        "Szigorú bürokratikus tervezést és gyors, rövid távú haszonelvűséget.",
+        "Kíváncsiságot, nyitott gondolkodást és valódi szellemi szabadságot.",
+        "A fiatal hallgatók elszigetelését a nemzetközi egyetemi élettől."
+      ],
+      "correct": 1
+    },
+    {
+      "id": "c1-24-05-reading-7",
+      "type": "multiple-choice",
+      "category": "reading",
+      "stage": "reading",
+      "question": "Mit mutat meg Szent-Györgyi 1943-as békemissziója a tudós szerepéről alkotott nézeteiről?",
+      "options": [
+        "Azt, hogy erkölcsi felelőssége nem ér véget a laboratórium ajtajánál.",
+        "Azt, hogy a kutatóknak inkább távol kell maradniuk a közéleti kérdésektől.",
+        "Azt, hogy a tudomány eredményei elsősorban a laboratóriumon belül érvényesek."
+      ],
+      "correct": 0
+    },
+    {
+      "id": "c1-24-05-listening-8",
+      "type": "listening-choice",
+      "category": "listening",
+      "stage": "listening",
+      "sentence": "A szegedi iskolateremtő műhely alapjaiban formálta át a hazai biokémiai kutatást.",
+      "options": [
+        "The Szeged archive merely translated foreign chemistry manuals for students.",
+        "The Szeged trailblazing circle fundamentally reshaped local biochemistry work.",
+        "The Szeged committee postponed every independent lab project until peace came."
+      ],
+      "correct": 1,
       "teaches": [
         "scalar-adverbs"
       ]
     },
     {
-      "id": "c1-24-05-production-6",
+      "id": "c1-24-05-production-9",
       "type": "structured-writing",
       "category": "writing",
       "stage": "production",
       "template": [
         {
-          "prompt": "Write one sentence about a discovery with 'korszakalkotó módon' or 'alapjaiban'.",
-          "answer": "A felfedezés alapjaiban változtatta meg a kutatók gondolkodását."
+          "prompt": "Write one concluding sentence explaining why research independence matters using 'végső soron' and 'haszonelvűség'.",
+          "answer": "Végső soron a puszta haszonelvűséggel szemben a kutatói függetlenség és a felfedezés öröme hoz valódi áttörést."
         }
       ],
       "teaches": [
-        "scalar-adverbs"
+        "conclusive-markers"
       ]
     },
     {
-      "id": "c1-24-05-check-7",
+      "id": "c1-24-05-check-10",
       "type": "multiple-choice",
       "category": "grammar",
       "stage": "check",
-      "question": "Melyik mondat jelenti ezt: 'The discovery changed the field at its foundations'?",
+      "question": "Which sentence combines an elevated *-ván/-vén* opening with an inclusive infinitive accurately?",
       "options": [
-        "A felfedezés alapjaiban változtatta meg a tudományterületet.",
-        "A felfedezés alig változtatott a tudományterületen.",
-        "A felfedezés az alapjait változatlanul hagyta."
+        "A szabadság értékét felismert érdemes támogatnunk a független műhelyeket.",
+        "A szabadság értékét felismervén érdemes támogatniuk a független műhelyeket.",
+        "A szabadság értékét felismervén érdemes támogatnunk a független műhelyeket."
       ],
-      "correct": 0,
+      "correct": 2,
       "teaches": [
-        "scalar-adverbs"
+        "non-finite-stylistics-c1"
       ]
     }
   ]
