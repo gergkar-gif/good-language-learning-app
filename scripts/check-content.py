@@ -26,6 +26,7 @@ may freeze it again: a changed freeze record counts).
 Not covered here: schemas, tags and skill rules (validate-content.py), and
 everything a reader has to judge (brief § 8.2).
 """
+import atexit
 import json
 import re
 import subprocess
@@ -221,15 +222,44 @@ NOT_TEXT = {"id", "teaches", "type", "category", "stage", "english", "explanatio
 
 class Source:
     def __init__(self, rev=None):
-        self.rev, self.cache = rev, {}
+        self.rev, self.cache, self._cat = rev, {}, None
+
+    def close(self):
+        proc, self._cat = self._cat, None
+        if proc is not None:
+            for stream in (proc.stdin, proc.stdout):
+                if stream:
+                    stream.close()
+            proc.wait()
+
+    def _cat_read(self, rel):
+        if "\n" in rel or "\r" in rel:
+            return None
+        if self._cat is None:
+            self._cat = subprocess.Popen(
+                ["git", "cat-file", "--batch"], cwd=ROOT,
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            )
+            atexit.register(self.close)
+        self._cat.stdin.write(f"{self.rev}:{rel}\n".encode("utf-8"))
+        self._cat.stdin.flush()
+        hdr = self._cat.stdout.readline()
+        if not hdr or hdr.rstrip(b"\r\n").endswith((b" missing", b" ambiguous")):
+            return None
+        parts = hdr.split()
+        if len(parts) < 3 or not parts[2].isdigit():
+            return None
+        data = self._cat.stdout.read(int(parts[2]))
+        self._cat.stdout.readline()  # drain trailing newline
+        return data if parts[1] == b"blob" else None
 
     def read(self, rel):
         rel = rel.replace("\\", "/")
         if rel not in self.cache:
             try:
                 if self.rev:
-                    out = subprocess.run(["git", "show", f"{self.rev}:{rel}"], cwd=ROOT, capture_output=True)
-                    self.cache[rel] = json.loads(out.stdout.decode("utf-8")) if out.returncode == 0 else None
+                    raw = self._cat_read(rel)
+                    self.cache[rel] = json.loads(raw.decode("utf-8")) if raw is not None else None
                 else:
                     p = ROOT / rel
                     self.cache[rel] = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
@@ -1163,54 +1193,62 @@ def story_units(src, course):
     return src.cache[key]
 
 
-def changed_units():
+def changed_units(head=None, base=None):
     """{(course, level, unit id)} for every content file that differs from origin/master."""
     names = set()
     for args in (["diff", "--name-only", "origin/master"], ["diff", "--name-only", "origin/master...HEAD"],
                  ["ls-files", "--others", "--exclude-standard", "content"]):
         r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
         names |= {n for n in r.stdout.split() if n.startswith("content/")}
-    head, base = Source(), Source("origin/master")
-    out = set()
-    for n in names:
-        parts = n.split("/")
-        if len(parts) < 4:
-            continue
-        course = parts[1]
-        if parts[2] in ("curriculum",) and parts[-1].endswith(".json") and parts[3] == "units":
-            # only the rows that differ: appending a new unit doesn't touch the frozen ones
-            level = parts[-1][:-5]
-            before = {u.get("id"): u for u in units_of(base, course, level)}
-            out |= {(course, level, u.get("id")) for u in units_of(head, course, level)
-                    if before.get(u.get("id")) != u}
-            continue
-        if parts[2] == "stories":
-            # a story file is named by story (a1-05.json), not by lesson stem: map it
-            # through the lessons that show it, or a frozen unit's story could be
-            # edited without unfreezing it (found 2026-10-16)
-            out |= story_units(head, course).get("/".join(parts[2:]), set())
-            continue
-        level = parts[3] if len(parts) > 4 else None
-        stem = re.sub(r"(-ex|-voc|-gr|-[ab]-gr)?\.json$", "", parts[-1])
-        for lv in ([level] if level in LEVELS else LEVELS):
-            for u in units_of(head, course, lv):
-                if any(stem == s or stem.startswith(s + "-") for s in u.get("stems", [])):
-                    out.add((course, lv, u.get("id")))
-    return out
+    own_base = base is None
+    head, base = head or Source(), base or Source("origin/master")
+    try:
+        out = set()
+        for n in names:
+            parts = n.split("/")
+            if len(parts) < 4:
+                continue
+            course = parts[1]
+            if parts[2] in ("curriculum",) and parts[-1].endswith(".json") and parts[3] == "units":
+                # only the rows that differ: appending a new unit doesn't touch the frozen ones
+                level = parts[-1][:-5]
+                before = {u.get("id"): u for u in units_of(base, course, level)}
+                out |= {(course, level, u.get("id")) for u in units_of(head, course, level)
+                        if before.get(u.get("id")) != u}
+                continue
+            if parts[2] == "stories":
+                # a story file is named by story (a1-05.json), not by lesson stem: map it
+                # through the lessons that show it, or a frozen unit's story could be
+                # edited without unfreezing it (found 2026-10-16)
+                out |= story_units(head, course).get("/".join(parts[2:]), set())
+                continue
+            level = parts[3] if len(parts) > 4 else None
+            stem = re.sub(r"(-ex|-voc|-gr|-[ab]-gr)?\.json$", "", parts[-1])
+            for lv in ([level] if level in LEVELS else LEVELS):
+                for u in units_of(head, course, lv):
+                    if any(stem == s or stem.startswith(s + "-") for s in u.get("stems", [])):
+                        out.add((course, lv, u.get("id")))
+        return out
+    finally:
+        if own_base:
+            base.close()
 
 
 def gate():
     head, base = Source(), Source("origin/master")
     new, blocked = [], []
-    for course, level, uid in sorted(changed_units()):
-        key = f"{level}/{uid}"
-        was, now = frozen_units(base, course).get(key), frozen_units(head, course).get(key)
-        if was is not None and was == now:  # still frozen and not re-frozen in this change
-            blocked.append(f"{course} {key}")
-        is_new = course not in LEGACY_COURSES
-        now = run(head, course, [level], uid, shape=is_new)
-        before = set() if is_new else {(c, i) for *_, c, i, _m, _f in run(base, course, [level], uid)}
-        new += [x for x in now if (x[3], x[4]) not in before]
+    try:
+        for course, level, uid in sorted(changed_units(head, base)):
+            key = f"{level}/{uid}"
+            was, now = frozen_units(base, course).get(key), frozen_units(head, course).get(key)
+            if was is not None and was == now:  # still frozen and not re-frozen in this change
+                blocked.append(f"{course} {key}")
+            is_new = course not in LEGACY_COURSES
+            now = run(head, course, [level], uid, shape=is_new)
+            before = set() if (is_new or not now) else {(c, i) for *_, c, i, _m, _f in run(base, course, [level], uid)}
+            new += [x for x in now if (x[3], x[4]) not in before]
+    finally:
+        base.close()
     show(new)
     if blocked:
         print("\ncheck-content: these units are frozen (content/<course>/frozen-units.json) and were edited: "
