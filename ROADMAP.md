@@ -43,9 +43,9 @@ exception.
 
 167. **C1 grammar explanations in the target language (added 2026-12-17).** **PARKED (content closed 2026-12-04).** Rewrite C1 grammar explanations across courses (`hu`, `es-es`, `es-latam`, and any future C1 courses under item 149) in the target language instead of English. Revisit when lesson content reopens or before generating new C1 courses; update `docs/course-generation-brief.md` and course authoring guides alongside the change.
 
-168. **Remaining Spanish C1 exercise rebalance (added 2026-12-22; HU B2 & C1 core overhaul + `c1-test.json` + Phase 4 Sync DONE 2026-12-31 — ACHIEVED.md 168).**
-    - **HU B2 & C1 scope:** **DONE 2026-12-31** (all 36 HU B2 core + all 36 HU C1 core units complete & frozen, `hu a1: 33/33, a2: 47/47, b1: 75/75, b2: 72/72, c1: 72/72 frozen`, both 36-unit `culture` tracks untouched, `content/hu/tests/c1-test.json` rewritten with 22/22 C1 grammar skills & 200–250w writing, Phase 4 HU sync + `audit-exercise-audio.js` verified). See `docs/hu-b2-c1-core-redo-map.md` and `ACHIEVED.md` Item 168.
-    - **Open / PARKED:** Optional broader B1/B2-to-C1 exercise rebalancing across the remaining 14 zero-C1-grammar ES C1 units remains **PARKED** (Spanish C1 surgical polish done 2026-12-22).
+168. **Remaining CEFR alignment items (added 2026-12-22; HU B2 & C1 core overhaul + `c1-test.json` + Phase 4 Sync DONE 2026-12-31; low-cost CEFR polish pass across HU/ES B2–C1 core DONE 2027-01-02 — ACHIEVED.md 168).**
+    - **Done:** All 36 HU B2 core + 36 HU C1 core units complete & frozen (`c1-test.json` rewritten, Phase 4 sync done); ES B2 plain-English titles, `es-es` `b2-13-02` `el fontanero`, `b2-32-02` `así sea`, ES C1 `c1-02`/`c1-25` metalanguage cleanup + `es-latam` parity, and HU/ES B2–C1 core grammar jargon strip done 2027-01-02. See `docs/hu-b2-c1-core-redo-map.md` and `ACHIEVED.md` Item 168.
+    - **Open / PARKED (while launch 157 is active):** HU A1–B1 listening (0% in A1 and B1 core); HU B2 & C1 `culture` tracks (72 untouched frozen units with archival/poli-sci bloat, 0% listening, 2010–2026 policy essays); literary-criticism readings in ES B2 (36/36) and `classic` literary/history profiles in HU B2 (30/36) & C1 (27/36) core; broader B1/B2-to-C1 exercise rebalancing across the remaining 14 zero-C1-grammar ES C1 units.
 
 ---
 
